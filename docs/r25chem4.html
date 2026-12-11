@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>25·chem4 · How Much Binds, and How Tightly?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r25chem3.html">← 25·chem3 which solid falls first when many can?</a><a href="r25chem5.html">next: 25·chem5 how do you make mostly one hand of a molecule? →</a></p>
+  <div class="tags"><span class="tag vcls">materials and polymers</span><span class="tag chem">25·chem4 · chemistry</span></div>
+  <h1>How Much Binds, and How Tightly?</h1>
+  <p data-pid="13f5c1">How much binds, and how tightly? A spoonful of a grey powder can have the inside area of a football pitch. A crystal full of pores lets one shape of a molecule through and holds the other back. A protein sits on one stretch of DNA and nowhere else. In every case something sits on sites: gas on a solid, a molecule in a pocket, a protein on a strand. 10bio’s curve, the share of sites filled at level c is c/(K + c), counted the sites and read the firmness from the level that fills half of them, and 17meas29 let two gases share them. This page stacks gas in layers to measure the area of a powder by a straight line, counts the sites of a crystal sieve and compares its pores with molecules, writes the rate of a change between two gases held side by side and finds the firmness of hold that is best, reads a cast polymer’s pockets against a blank, weighs binding by the heat of each small addition, and finds where a protein sits on DNA and how firmly.</p>
+  <p class="gesture" data-pid="16a35b">Count the sites, then read how firmly they hold from the level that fills half of them. Measure the filling against a blank or a fit, never by eye, and turn the fitted numbers into the quantity wanted: square metres, sites per gram, turns per second, an energy.</p>
+</header>
+
+<section class="class step" data-step="25chem41">
+  <h2 class="sthead"><span class="stno">25chem41</span>Layers on Layers: Area From a Line</h2>
+  <p data-pid="37d784">Joy has a gram of a black carbon powder made for filters and wants its surface area. She cools it in liquid nitrogen and lets nitrogen gas in step by step, measuring how much the powder takes up at each pressure. Above a few hundredths of the pressure at which nitrogen turns liquid, the uptake keeps climbing: a second layer sits on the first, and a third on the second.</p>
+  <p data-pid="1309ba">From here on, x is the pressure over the liquid’s own vapour pressure, v the amount taken up per gram, and v_m the amount that would just cover the surface one molecule deep. The first layer holds by its own firmness c; every later layer holds as the liquid holds itself. Summing the layers by the two sums of a geometric run (rung 22) gives one curve, and it has a straight form.</p>
+  <pre class="lines" data-k="ember" data-label="the layer curve and its line">
+\theta_1 = c\,x\,\theta_0,\ \ \theta_{i+1} = x\,\theta_i @@ θᵢ: share of sites i deep
+\tfrac{v}{v_m} = \tfrac{c\,x}{(1 - x)(1 - x + c\,x)} @@ molecules per site, summed
+\tfrac{x}{v(1 - x)} = \tfrac{1}{v_m c} + \tfrac{c - 1}{v_m c}\,x @@ a line in x
+  </pre>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>x</th><th>v, mmol/g</th><th>x/(v(1 − x)), g/mmol</th></tr>
+    <tr><td>0.05</td><td>3.54</td><td>0.0149</td></tr>
+    <tr><td>0.10</td><td>4.08</td><td>0.0272</td></tr>
+    <tr><td>0.20</td><td>4.81</td><td>0.0520</td></tr>
+    <tr><td>0.30</td><td>5.58</td><td>0.0767</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s powder">
+\text{slope } 0.2475,\ \text{crossing } 0.0025 @@ best line (13stat2)
+v_m = \tfrac{1}{0.2475 + 0.0025} = 4.0\ \text{mmol/g} @@ one over slope plus crossing
+4.0 \times 10^{-3} \times 6.02 \times 10^{23} \times 0.162\ \text{nm}^2 @@ each N₂ covers 0.162 nm²
+\htmlClass{new}{\approx 390\ \text{m}^2\ \text{per gram}} @@ c = 1 + slope/crossing = 100
+  </pre>
+  <p data-pid="a6a111">Layer-line technique: <b>plot x/(v(1 − x)) against x for x between about 0.05 and 0.3; the best line’s slope and crossing give the one-layer amount v_m = 1/(slope + crossing), and v_m times the number of molecules in a mole times the area each covers is the surface area.</b> Outside that span the line bends: below it the first sites are uneven, above it gas begins to fill fine pores as liquid.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">25·chem4.1.1</span><span class="ph understand">understand</span>How does stacking gas in layers give a straight line, and how do its slope and crossing give a powder’s surface area?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="25chem42">
+  <h2 class="sthead"><span class="stno">25chem42</span>Counting Sites in a Crystal Sieve</h2>
+  <p data-pid="9f8f48">Evita’s air beds of 13space22 are a zeolite: a frame of silicon and aluminium atoms, each sitting among four oxygens and sharing every oxygen with a neighbour. A silicon there leaves the frame neutral, but an aluminium carries one charge less, so each aluminium leaves the frame one charge short. A swappable cation such as Na⁺ sits in the pores to make it up; swap it for H⁺ and the site is an acid.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a frame with two and a half Si to each Al">
+\mathrm{NaAlO_2} + 2.5\,\mathrm{SiO_2} @@ one Al and its partners
+82.0 + 2.5 \times 60.1 \approx 232\ \text{g} @@ mass that holds one site
+\htmlClass{new}{\tfrac{1}{232} \approx 4.3\ \text{mmol of sites per gram}} @@ Na⁺ to swap, or H⁺ as acid
+  </pre>
+  <p data-pid="3c922d">Two aluminiums never share an oxygen, so a frame has at most one aluminium in every two of its atoms. The pores are windows of fixed width, rings of 8, 10 or 12 oxygens. A molecule passes only if it is narrower than the window.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>window</th><th>width, nm</th><th>lets in</th><th>holds back</th></tr>
+    <tr><th>8 ring, K⁺ in it</th><td>0.3</td><td>water</td><td>ethanol</td></tr>
+    <tr><th>8 ring, Na⁺ in it</th><td>0.4</td><td>carbon dioxide, methane</td><td>branched chains</td></tr>
+    <tr><th>10 ring</th><td>0.55</td><td>straight chains, para-xylene</td><td>ortho- and meta-xylene</td></tr>
+    <tr><th>12 ring</th><td>0.74</td><td>most small rings</td><td>bulky molecules</td></tr>
+  </table></div>
+  <p data-pid="8df909">Sieve technique: <b>count one swappable cation or one acid site for each aluminium in the frame, so the sites per gram are one over the mass of frame that holds one aluminium; and judge which molecules get in or out by comparing each molecule’s width with the window’s.</b> Inside a 10 ring, xylene’s three forms trade places, but the slim para form leaves hundreds of times faster than the others, so that is what comes out. Layered clays carry swappable cations between their sheets in the same way, and silica cast with wide, even channels takes molecules too big for any zeolite.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">25·chem4.2.1</span><span class="ph understand">understand</span>How does each aluminium in a sieve’s frame give one site, and how does comparing widths decide which molecules pass?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="25chem43">
+  <h2 class="sthead"><span class="stno">25chem43</span>Two Gases Side by Side on a Surface</h2>
+  <p data-pid="267878">Claire’s car has a converter in which carbon monoxide and oxygen meet on platinum. Both must be held on neighbouring sites to react. Strangely, more carbon monoxide can make the change slower. Each gas holds its share of sites as 17meas29 found, and the rate is in proportion to both shares.</p>
+  <pre class="lines" data-k="ember" data-label="gas A and gas B on shared sites">
+\theta_A = \tfrac{K_A p_A}{1 + K_A p_A + K_B p_B} @@ share held by A (17meas29)
+r = k\,\theta_A\theta_B = \tfrac{k K_A p_A K_B p_B}{(1 + K_A p_A + K_B p_B)^2} @@ both held, side by side
+(1 + K_B p_B + K_A p_A) - 2K_A p_A = 0 @@ slope in p_A is zero (14)
+\htmlClass{new}{K_A p_A = 1 + K_B p_B} @@ past it, A crowds B off
+  </pre>
+  <p data-pid="90b072">If instead A is held and B strikes it straight from the gas, the rate is kθ_A p_B. It climbs toward the ceiling k p_B as p_A grows and never falls. So a rate that falls as one gas is added marks the side-by-side path. From here on, a <i>turn rate</i> is the rate per site: molecules made each second over sites counted, as 25chem41 counts them. A catalyst making 2.0 µmol a second on 4.0 µmol of sites turns each site 0.5 times a second.</p>
+  <p data-pid="e9f1e0">Fix the gas and change the metal, which changes K. At fixed p, Kp/(1 + Kp)² is greatest at Kp = 1, half the sites held, by the same slope. Hold too weakly and few molecules are there to react; hold too firmly and they clog the sites and never leave. Plotted against firmness, the rates of many metals rise and fall in a peak.</p>
+  <p data-pid="8e4bc2">Shared-surface technique: <b>when two held gases react side by side, the rate is k θ_A θ_B with shared sites, so it rises with one gas, peaks where K_A p_A = 1 + K_B p_B, and then falls as that gas crowds the other off; and the best catalyst holds neither too weakly nor too firmly, near half its sites filled.</b> Rate per counted site makes catalysts of different areas comparable.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">25·chem4.3.1</span><span class="ph understand">understand</span>Why can adding more of one gas slow a change between two gases held on a surface, and why is the best catalyst neither the weakest nor the firmest holder?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="25chem44">
+  <h2 class="sthead"><span class="stno">25chem44</span>A Cast With the Template Washed Out</h2>
+  <p data-pid="ddad60">Jean wants a plastic that picks out vanillin from a mix of lookalikes. She sets a network of polymer round vanillin molecules, then washes them out, leaving pockets of their shape. A blank is made the same way with no vanillin. Both are shaken with vanillin at several levels, and the amount bound per gram is measured.</p>
+  <pre class="lines" data-k="ember" data-label="this page: fitted as q = q_max C/(K + C)">
+\text{cast: } q_{max} = 20\ \mu\text{mol/g},\ K = 0.05\ \text{mM} @@ 1/q against 1/C, best line (10bio8)
+\text{blank: } q_{max} = 20\ \mu\text{mol/g},\ K = 1.0\ \text{mM} @@ 
+C = 0.1:\ \ 13.3 \text{ against } 1.8\ \mu\text{mol/g} @@ 
+\htmlClass{new}{\text{cast over blank} \approx 7.3} @@ the pockets add the difference
+  </pre>
+  <p data-pid="50a658">Cast-and-blank technique: <b>measure binding by the cast polymer and by a blank made the same way without the template, fit each to the site curve, and credit the pockets with the difference: the ratio of bound amounts at one level says how much the cast adds, and the same ratio for a lookalike molecule says how well the pockets tell the two apart.</b></p>
+  <p data-pid="e1e095">Real casts have pockets of many firmnesses, and then a power law, q = kC^m, fits better than one site curve; log q against log C is the line (17c). Ethyl vanillin, one carbon longer, binds the cast less than vanillin does; the ratio of the two is the cast’s choosiness.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">25·chem4.4.1</span><span class="ph understand">understand</span>Why is a cast polymer’s binding measured against a blank, and what do the two ratios of bound amounts say?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="25chem45">
+  <h2 class="sthead"><span class="stno">25chem45</span>Heat From Each Small Addition</h2>
+  <p data-pid="81a3f8">Sarah studies a protein that grips a small sugar. In a calorimeter held at fixed temperature, 1.4 mL of protein at 20 µM takes in 10 µL of sugar at 200 µM at a time. Each addition gives a pulse of heat as new sugar is gripped. The area under each pulse is its heat (rung 16), and the heat is ΔH times the amount newly bound.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one site, half-fill level 1 µM, ΔH = −40 kJ/mol">
+(M - x)(L - x) = K\,x @@ bound x, half-fill level K
+x^2 - (M + L + K)\,x + M L = 0 @@ the smaller root (25·chem.2)
+\text{first: } L = 1.43,\ x \approx 1.36\ \mu\text{M} @@ nearly all of it gripped
+q_1 = 40\ \text{kJ/mol} \times 1.36\ \mu\text{M} \times 1.4\ \text{mL} @@ 
+\htmlClass{new}{q_1 \approx 76\ \mu\text{J}} @@ heat given out
+  </pre>
+  <p data-pid="de8461">Early pulses, when nearly every addition is gripped, give ΔH per mole. Late pulses, with every site full, give almost nothing. The sum of all of them is ΔH times the sites times the protein, so it counts the sites per protein, n. How sharply the pulses fall from one level to the other gives K. For the fall to be readable, n times the protein level over K should lie between about 10 and 1000: lower and the curve is too flat, higher and it is a step.</p>
+  <p data-pid="7dc6cd">Heat-pulse technique: <b>add the partner in small amounts, take each pulse’s area as ΔH times the amount newly bound, computed from the root in the window of the binding quadratic, and choose K, ΔH and n so that the computed heats best match the measured ones; one run gives all three, and ΔG = RT ln K by 25·chem.4.</b> Here ΔG ≈ −34.2 kJ/mol against ΔH = −40 kJ/mol; the leftover, ΔG − ΔH ≈ +5.8 kJ/mol, is the part owed to order, which 28·chem reads.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">25·chem4.5.1</span><span class="ph understand">understand</span>How does each heat pulse measure the amount newly bound, and how does one run give the firmness, the heat and the number of sites?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="25chem46">
+  <h2 class="sthead"><span class="stno">25chem46</span>Where a Protein Sits on DNA</h2>
+  <p data-pid="984f35">Terry has a protein that switches a gene off by sitting on the DNA in front of it, and wants to know where. He marks a piece of DNA at one end and cuts it very lightly at random, so that each strand is cut about once. A gel sorts the marked pieces by length (6bio2): a ladder of bands, one for every place a cut can fall. Where the protein sits, the cutter cannot reach, and those bands are missing.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a 200-letter piece, marked at one end">
+\text{bands } 1 \text{ to } 60:\ \text{present} @@ 
+\text{bands } 61 \text{ to } 80:\ \text{missing with protein} @@ 
+\htmlClass{new}{\text{protein covers about } 20 \text{ letters, } 61 \text{ to } 80} @@ counted from the mark
+  </pre>
+  <p data-pid="942480">To find how firmly, Terry mixes a trace of the DNA with protein at several levels and runs a gel. DNA with protein on it moves more slowly, so bound and free run as two bands, and their shares can be measured. With the DNA far scarcer than the protein, the share bound is 10bio’s curve, P/(K + P), and K is the level that binds half (10bio5).</p>
+  <pre class="lines" data-k="ember" data-label="this page: protein at 1, 3, 10, 30 nM">
+\text{share bound: } 0.25,\ 0.50,\ 0.77,\ 0.91 @@ 
+\htmlClass{new}{K = 3\ \text{nM}} @@ where half is bound
+  </pre>
+  <p data-pid="6bea61">Gap-and-shift technique: <b>to find where a protein sits, cut end-marked DNA lightly at random and look for the run of missing bands, counted from the mark; to find how firmly, measure the share of DNA bound at several protein levels with the DNA scarce, and the level binding half is K.</b> A copying enzyme stopped by a ribosome sitting on a message gives the same kind of reading: the length of the stopped copy says where the ribosome sits.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">25·chem4.6.1</span><span class="ph understand">understand</span>How does a run of missing bands show where a protein sits on DNA, and how does the share bound at several levels give its firmness?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="25chem47">
+  <h2 class="sthead"><span class="stno">25chem47</span>Moves to Watch Out For</h2>
+  <p data-pid="3474b1">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{fit the layer line over every pressure}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only from about 0.05 to 0.3; outside it the line bends (25chem41)
+\text{every silicon atom is a site}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; each aluminium, one charge short, makes one site (25chem42)
+\text{more of one gas always speeds the change}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; past K_A p_A = 1 + K_B p_B it crowds the other off (25chem43)
+\text{the firmest holder is the best catalyst}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it clogs its sites; the best holds about half of them (25chem43)
+\text{bound by the cast, so held in its pockets}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; subtract the blank; only the difference is the pockets (25chem44)
+\text{each pulse’s heat is } \Delta H \text{ per addition}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; only while nearly all is gripped; later only part binds (25chem45)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">25·chem4.7.1</span><span class="ph understand">understand</span>Which move above credits a binding material with everything it binds, and what measurement corrects it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">25·chem4.8.1</span><span class="tagq">do</span>Choose a one-layer amount and a first-layer firmness, compute the uptake at four pressures, and recover both from the layer line.</div>
+  <div class="chq"><span class="chid">25·chem4.8.2</span><span class="tagq">make</span>Make up a sieve with a ratio of silicon to aluminium of your choice, find its sites per gram, and say which of two molecules of known widths it would let in.</div>
+  <div class="chq"><span class="chid">25·chem4.8.3</span><span class="tagq">converse</span>A rate that falls as one gas is added marks the side-by-side path. Decide whether a rate that never falls proves the strike-from-the-gas path, and give a reason.</div>
+  <div class="chq"><span class="chid">25·chem4.8.4</span><span class="tagq">edge</span>Let the protein level in a calorimeter run far above the half-fill level, and then far below it. Say what the heat pulses look like in each case and which of the three numbers each case still gives.</div>
+  <div class="chq"><span class="chid">25·chem4.8.5</span><span class="tagq">open</span>A cast polymer’s pockets come in many firmnesses. Say what you would measure to tell how many kinds of pocket there are, and how well a sum of site curves could ever tell them apart.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r25chem3.html">← 25·chem3 · which solid falls first when many can?</a><a href="r25chem5.html">25·chem5 · how do you make mostly one hand of a molecule? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="97f46f">Gas held on a surface is <b>adsorption</b>, and the layer curve is the <b>BET isotherm</b>; its straight form is the <b>BET plot</b>, v_m the <b>monolayer capacity</b>, c the <b>BET constant</b>, and the area per gram the <b>specific surface area</b>; filling of fine pores as liquid is <b>capillary condensation</b>. The crystal sieve is a <b>zeolite</b> or <b>molecular sieve</b>; the 0.3 and 0.4 nm sieves are <b>3A</b> and <b>4A</b>, the 10 ring frame is <b>ZSM-5</b> (Zeolite Socony Mobil), the 12 ring frame of zeolite Y is <b>faujasite</b>, and wide even channels are <b>mesoporous silica</b> such as <b>MCM-41</b>. Swapping the cations is <b>ion exchange</b>, the sites per gram the <b>ion-exchange capacity</b>, and the acid sites <b>Brønsted acid sites</b>; the rule that two aluminiums never share an oxygen is <b>Löwenstein’s rule</b>. Copper swapped into zeolite Y is <b>Cu-Y</b>; a sieve grown as a film is a <b>zeolite membrane</b>; the layered clay is <b>montmorillonite</b>. Letting out the slim form is <b>shape-selective catalysis</b>. The side-by-side path is the <b>Langmuir-Hinshelwood mechanism</b>, striking from the gas the <b>Eley-Rideal mechanism</b>, the turn rate the <b>turnover frequency</b>, the best middle firmness the <b>Sabatier principle</b>, and its peak a <b>volcano plot</b>. The converter is a <b>catalytic converter</b>. The cast is a <b>molecularly imprinted polymer</b>, made by <b>molecular imprinting</b>; the blank is a <b>non-imprinted polymer</b>, and cast over blank the <b>imprinting factor</b>. Heat from each addition is <b>isothermal titration calorimetry</b> (ITC); n is the <b>stoichiometry</b>, and n times the level over K the <b>c-value</b> or <b>Wiseman parameter</b>. The missing bands are a <b>DNA footprint</b>, made by <b>DNase I footprinting</b> or by hydroxyl radical cuts; the slowed band is the <b>electrophoretic mobility shift assay</b> (EMSA), or <b>gel shift</b>; the stopped copy is <b>toeprinting</b>. Terry’s kind of protein is a <b>repressor</b>, such as the <b>lac repressor</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="d45bda">Irving Langmuir set out adsorption on sites in 1916 to 1918, and the side-by-side path in 1921; Cyril Hinshelwood applied it to rates in the 1920s, and Daniel Eley and Eric Rideal proposed striking from the gas in 1938. Paul Sabatier stated the middle-firmness idea in his book of 1913. Stephen Brunauer, Paul Emmett and Edward Teller published the layer curve in 1938. Axel Fredrik Cronstedt named zeolite in 1756; Walter Löwenstein gave his rule in 1954; Mobil chemists patented ZSM-5 in 1972 and reported MCM-41 in 1992. M. V. Polyakov made imprinted silica in 1931; Günter Wulff made imprinted polymers in 1972, and Klaus Mosbach’s group the non-bonded kind in the 1980s. Thomas Wiseman and colleagues set out the c-value in 1989. David Galas and Albert Schmitz introduced footprinting in 1978, with the lac repressor. Mark Fried and Donald Crothers, and Mark Garner and Arnold Revzin, published the gel shift in 1981; toeprinting was reported in 1988.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

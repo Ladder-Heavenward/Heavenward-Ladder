@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>25·math · What Happens When You Turn a Circle Inside Out?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r25econ2.html">← 25·econ2 why do some economies keep growing and others stall?</a><a href="r25math2.html">next: 25·math2 where do a polynomial’s complex roots sit? →</a></p>
+  <div class="tags"><span class="tag vcls">geometry</span><span class="tag math">25·math · mathematics</span></div>
+  <h1>What Happens When You Turn a Circle Inside Out?</h1>
+  <p data-pid="1d21b0">What happens when you turn a circle inside out? 25f2’s circle swap sends the inside of the circle of size 1 to the outside, and 25f3 showed that it sends circles and lines to circles and lines. This page swaps about any circle, and uses the swap to straighten touching circles into lines. It finds the line of points with equal products for two circles (18h2), the circles that cross two given circles square on, and the families of circles that a map of 25f4 makes concentric. Then it closes chains of circles in a crescent and between two circles, finds the fourth circle that touches three with 21math82’s bend rule, fills a gap with circles whose bends are all whole numbers, finds a circle touching three given circles, and draws the curves on which a product of distances stays fixed.</p>
+  <p class="gesture" data-pid="92ed95">Pick the point where the trouble is, and swap about a circle centred there: circles through it become lines, touching stays touching, and a crowded picture becomes a strip, a pair of lines or a ring of equal circles. Solve the easy picture, then swap back. Where distances are multiplied, read them as sizes of complex numbers: a product of distances to fixed points is the size of one polynomial.</p>
+</header>
+
+<section class="class step" data-step="25math1">
+  <h2 class="sthead"><span class="stno">25math1</span>A Circle Swap About Any Circle</h2>
+  <p data-pid="e29262">Evita looks into a polished steel ball and sees the garden squeezed inside it: far trees crowd near the middle, and a straight path bends into an arc. 25f2’s circle swap, z ↦ 1/z̄, does the same to the plane about the circle of size 1. Move it and scale it, and it does it about any circle.</p>
+  <p data-pid="9229b9">From here on, the <i>swap about the circle</i> with centre c and radius ρ sends each point z ≠ c to the point on the same ray from c at distance ρ²/|z − c| from it. It is z ↦ c + ρ²/(z̄ − c̄): a slide by −c, the circle swap scaled by ρ², and a slide back, each of which sends circles and lines to circles and lines (25f1, 25f3, and the flip keeps them too).</p>
+  <pre class="lines" data-k="ember" data-label="this page: what the swap does">
+z \mapsto c + \tfrac{\rho^2}{\overline{z - c}} @@ distance ρ²/|z − c|, same ray
+\text{the circle } |z - c| = \rho \text{ stays, point by point} @@ 
+\text{a circle through } c \to \text{a line not through } c @@ and back
+\htmlClass{new}{\text{touching} \to \text{touching}} @@ one meeting point stays one
+  </pre>
+  <p data-pid="9ad270">Two circles touch exactly when they meet in one point, and the swap is one-to-one away from c, so touching circles go to touching circles or lines; two circles touching at c itself go to two parallel lines, which meet nowhere. And a circle that c lies outside can be swapped onto itself.</p>
+  <p data-pid="9f5eb6">Self-swap technique: <b>the swap about the circle centred at c with ρ² equal to c’s product for a circle Γ, the touching length squared (18h2), sends Γ onto itself.</b> Every line through c meets Γ at two points P and Q on the same side of c with |cP|·|cQ| = ρ² by 18h2’s same product, so the swap trades P and Q.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a circle swapped onto itself">
+\Gamma:\ |z - 5| = 3,\ \ c = 0 @@ 
+\rho^2 = 5^2 - 3^2 = 16 @@ 18h2’s product
+2 \mapsto \tfrac{16}{2} = 8 @@ the near end to the far end
+2.6 + 1.8i \mapsto \tfrac{16}{10}(2.6 + 1.8i) @@ 16/z̄ = 16z/|z|²
+\htmlClass{new}{= 4.16 + 2.88i} @@ still on Γ: |−0.84 + 2.88i| = 3
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">25·math.1.1</span><span class="ph understand">understand</span>What does the swap about a circle do to circles, lines and touching, and which radius swaps a given circle onto itself?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="25math2">
+  <h2 class="sthead"><span class="stno">25math2</span>Equal Products, and Circles Square to Each Other</h2>
+  <p data-pid="51043d">Jean has two round ponds in a park, x² + y² = 25 and (x − 10)² + y² = 9, in metres. She wants a straight path along which the touching length to the first pond’s edge always equals the touching length to the second’s.</p>
+  <p data-pid="b0cec1">From here on, the <i>product</i> of a point P for a circle is d² − r², d its distance from the centre and r the radius: 18h2’s same product, with a sign, negative inside. For a circle written x² + y² + Dx + Ey + F = 0 (18d1), the product of (x, y) is the left side at (x, y), since completing the squares gives (x + D/2)² + (y + E/2)² − r².</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s equal path">
+x^2 + y^2 - 25 = x^2 + y^2 - 20x + 91 @@ equal products
+20x = 116 @@ the squares cancel
+\htmlClass{new}{x = 5.8} @@ a line, square to the line of centres
+  </pre>
+  <p data-pid="40ca0e">Equal-product technique: <b>the points with equal products for two circles with different centres make a line square to the line of centres, found by subtracting the two equations; where the circles cross it is the line through both crossing points; and the three such lines of three circles with centres not in a line meet in one point.</b> At that point all three products are equal, since equal to the first and to the second makes the second and third equal.</p>
+  <p data-pid="151555">Two circles <i>cross square</i>, from here on, when at a crossing point their radii are square to each other. By 18a4 that is d² = r₁² + r₂², with d the distance between centres: the second centre’s product for the first circle is r₂². So the circles that cross both ponds square have centres on Jean’s path, with radius equal to the touching length from there.</p>
+  <pre class="lines" data-k="ember" data-label="this page: circles square to both ponds">
+(5.8, t):\ \ 5.8^2 + t^2 - 25 = 8.64 + t^2 @@ the product for either pond
+\text{radius } \sqrt{8.64 + t^2} @@ the touching length
+\htmlClass{new}{t = 0:\ \text{radius} \approx 2.94} @@ the smallest of them
+  </pre>
+  <p data-pid="c736c6">Square-crossing technique: <b>two circles cross square exactly when d² = r₁² + r₂²; the swap about either sends the other onto itself (25math1); and the circles crossing two given circles square are those centred on their equal-product line with radius the touching length from the centre.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">25·math.2.1</span><span class="ph understand">understand</span>Why is the set of points with equal products for two circles a line, and how does it give every circle that crosses both square?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="25math3">
+  <h2 class="sthead"><span class="stno">25math3</span>Families of Circles That a Map Makes Concentric</h2>
+  <p data-pid="ef046a">All of Jean’s square-crossing circles pass through two points on the line of centres: at t = 0, the points 5.8 ± 2.94, about 2.86 and 8.74. Those two points are swapped by the swap about either pond: 25/2.86 ≈ 8.74, and from the second centre 7.14 × 1.26 ≈ 9. They mark the family the two ponds belong to.</p>
+  <p data-pid="a85b27">Shift and scale so the two points are L and −L. From here on, a <i>shared-line family</i> is the circles x² + y² − 2ax + L² = 0, one for each a with a² &gt; L²; any two of them have the y-axis as equal-product line, and its two <i>end points</i> ±L are where the circle shrinks to a point as a² comes down to L².</p>
+  <pre class="lines" data-k="ember" data-label="this page: the family as circles of ratio">
+|z - L| = k\,|z + L| @@ 18math5’s circle of ratio
+(1 - k^2)(x^2 + y^2) - 2L(1 + k^2)x + (1 - k^2)L^2 = 0 @@ square out
+x^2 + y^2 - 2ax + L^2 = 0,\ \ a = L\tfrac{1 + k^2}{1 - k^2} @@ divide by 1 − k²
+w = \tfrac{z - L}{z + L} @@ a map of 25f4
+\htmlClass{new}{\text{the family} \to |w| = k:\ \text{concentric circles}} @@ 
+  </pre>
+  <p data-pid="b2d03c">End-point technique: <b>two circles that do not meet belong to one shared-line family, whose end points are the two points on the line of centres swapped by both swaps; the map w = (z − L)/(z + L) sends the end points to 0 and the far point, every circle of the family to a circle centred at 0, and every circle through both end points to a line through 0.</b> So any two circles that do not meet, even one inside the other, can be mapped to two circles with one centre.</p>
+  <p data-pid="4569c5">Two circles with one centre and radii R and r are traded by the swap about the circle of radius √(Rr) with that centre, since Rr/R = r. So any two circles that do not meet are traded by a circle swap, carried back through the map.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">25·math.3.1</span><span class="ph understand">understand</span>What are the end points of a family of circles sharing an equal-product line, and why does a map of the rung’s quotient kind make the family concentric?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="25math4">
+  <h2 class="sthead"><span class="stno">25math4</span>A Chain of Circles Turned Into a Row</h2>
+  <p data-pid="16b4ac">Claire cuts a leather pattern: a half disc on the segment from A = 0 to B = 1, with the half discs on A to C = ½ and on C to B cut away, leaving a curved blade. She packs round discs into the blade’s upper gap: the first on CB, each next one touching the last and both big arcs. How high is the n-th disc?</p>
+  <p data-pid="5b4d43">Swap about A. The two big circles pass through A, where they touch, so they become two parallel lines square to AB; the discs become equal discs stacked between them. Choose ρ² as A’s product for the n-th disc, and the n-th disc swaps onto itself (25math1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s first disc">
+\text{centre } (\tfrac12, \tfrac13),\ \text{radius } \tfrac16 @@ the first disc
+\rho^2 = \tfrac14 + \tfrac19 - \tfrac1{36} = \tfrac13 @@ A’s product (25math2)
+1 \mapsto \tfrac13,\ \ \tfrac12 \mapsto \tfrac23 @@ the big circles become x = ⅓ and x = ⅔
+\text{the disc on } CB \to \text{centre } (\tfrac12, 0),\ \text{radius } \tfrac16 @@ the strip’s width
+\htmlClass{new}{\text{first disc: height } \tfrac13 = 1 \times \text{its diameter}} @@ one disc up the strip
+  </pre>
+  <p data-pid="7140c0">Row technique: <b>in a chain of circles touching two circles that touch each other, the swap about the touching point makes the chain a row of equal circles between parallel lines; so the centre of the n-th circle of the chain, counting the one on the base line as 0, is n times its own diameter above the base line.</b></p>
+  <p data-pid="85e965">Ring technique: <b>between two circles that do not meet, map them to two circles with one centre (25math3); a ring of n equal circles fits between those, each touching its neighbours, exactly when sin(π/n) = (R − r)/(R + r); and since the map keeps touching, a chain between the first two circles closes up after n steps either from every starting circle or from none.</b> Two circles with radii in the ratio 3 to 1 hold a ring of six, since sin(π/6) = ½ = 2/4.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">25·math.4.1</span><span class="ph understand">understand</span>How does a swap about the touching point turn a chain of circles into a row, and why does a closed chain between two circles close from every start?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="25math5">
+  <h2 class="sthead"><span class="stno">25math5</span>Four Circles That All Touch</h2>
+  <p data-pid="0476aa">Joy has three round coasters of radius 1, each touching the other two. Which coaster fits the gap between them, touching all three, and which ring of radius bigger than all of them touches all three from outside?</p>
+  <p data-pid="e72d64">Write 21math82’s bend rule as a quadratic in the fourth bend k₄. With S = k₁ + k₂ + k₃, the two solutions add to 2S and are S ± 2√(k₁k₂ + k₂k₃ + k₃k₁); a negative bend means the circle holds the others inside it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s coasters">
+k_4^2 - 2Sk_4 + \big(2(k_1^2 + k_2^2 + k_3^2) - S^2\big) = 0 @@ the bend rule, expanded
+k_4 = 3 \pm 2\sqrt{3} @@ S = 3
+3 + 2\sqrt3 \approx 6.46:\ \text{radius} \approx 0.155 @@ the gap
+\htmlClass{new}{3 - 2\sqrt3 \approx -0.46:\ \text{radius} \approx 2.15} @@ the ring outside
+  </pre>
+  <p data-pid="174668">Fourth-circle technique: <b>given three circles that each touch the other two, the circles touching all three have bends S ± 2√(k₁k₂ + k₂k₃ + k₃k₁), and the two add to 2S; so replacing a circle by the other one that touches its three partners turns k₄ into 2S − k₄.</b> The swap about a touching point shows the picture: the two circles that touch there become parallel lines, the third an equal circle between them, and the two answers the two equal circles beside it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a gap filled with whole bends">
+(-1, 2, 2, 3) @@ a ring of bend −1 round two circles of bend 2
+2(-1 + 2 + 3) - 2 = 6 @@ replace a 2
+2(-1 + 3 + 6) - 2 = 14 @@ replace the other 2
+\htmlClass{new}{\text{every circle of the filling has a whole bend}} @@ each step is 2S − k₄
+  </pre>
+  <p data-pid="d42c5b">Mike stands a circle of diameter 1/q² on the number line at each fraction p/q in lowest terms. Two of them, at p/q and r/s, touch exactly when |ps − qr| = 1, and never overlap. Between two that touch, the one in the gap stands at (p + r)/(q + s): its bend, by the fourth-circle technique with the line’s bend 0, is 2q² + 2s² + 4qs = 2(q + s)².</p>
+  <pre class="lines" data-k="ember" data-label="this page: circles on fractions">
+d^2 = (\tfrac pq - \tfrac rs)^2 + (\tfrac{1}{2q^2} - \tfrac{1}{2s^2})^2 @@ centres (18a2)
+(\tfrac{1}{2q^2} + \tfrac{1}{2s^2})^2 = \text{(sum of radii)}^2 @@ 
+\htmlClass{new}{d^2 - (r_1 + r_2)^2 = \tfrac{(ps - qr)^2 - 1}{q^2 s^2}} @@ never below 0 for different fractions
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">25·math.5.1</span><span class="ph understand">understand</span>How does the bend rule give the circles that touch three given circles, and why does replacing a circle turn its bend into twice the sum of its partners’ bends less its own?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="25math6">
+  <h2 class="sthead"><span class="stno">25math6</span>A Circle Touching Three Circles</h2>
+  <p data-pid="adae39">Evita wants a round fountain that touches three round flower beds of different sizes. Shrink all three beds by the smallest radius: the smallest becomes a point P. A circle through P touching the other two shrunken beds from outside, shrunk itself by that same radius, is a fountain touching all three.</p>
+  <p data-pid="16b970">Now swap about P. Circles through P become lines, so the fountain becomes a line touching the swapped images of the other two beds: one of their common touching lines, at most four. Swap each back. Other choices of growing and shrinking, for beds touched from inside, give the rest.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s steps">
+\text{beds } r_1 \ge r_2 \ge r_3:\ \text{shrink all by } r_3 @@ bed 3 a point P
+\text{swap about } P @@ the fountain becomes a line
+\text{common touching lines of two circles} @@ up to four
+\htmlClass{new}{\text{swap back, shrink by } r_3} @@ a fountain touching all three
+  </pre>
+  <p data-pid="78c28f">Three-circle technique: <b>to find a circle touching three given circles, change every radius by the same amount so one circle becomes a point, swap about that point so the wanted circle becomes a common touching line of the other two images, and swap and change back; running through the ways each circle can be touched, from outside or inside, gives up to eight answers.</b> Each step is a straightedge and compass step (18j), so every answer can be drawn.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">25·math.6.1</span><span class="ph understand">understand</span>How does shrinking three circles to make one a point, and then swapping about it, turn the circle that touches all three into a touching line?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="25math7">
+  <h2 class="sthead"><span class="stno">25math7</span>A Fixed Product of Distances</h2>
+  <p data-pid="844b2f">Terry lays two long straight wires side by side carrying the same charge, and looks along them, so each is a point, at −a and a. The pull of each long wire falls as one over the distance, so its voltage changes by the log of the distance, and the lines of equal voltage are where ln|z − a| + ln|z + a| stays fixed (17c1): where the product of the distances stays fixed.</p>
+  <p data-pid="0f72ac">From here on, a <i>product oval</i> with focus points −a and a is the set of points whose distances to them multiply to b². In complex numbers the product is |z − a||z + a| = |z² − a²| (25c1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the product oval’s equation">
+\big((x - a)^2 + y^2\big)\big((x + a)^2 + y^2\big) = b^4 @@ 
+(x^2 + y^2 + a^2)^2 - 4a^2x^2 = b^4 @@ a difference of squares
+(x^2 + y^2)^2 - 2a^2(x^2 - y^2) = b^4 - a^4 @@ 
+y = 0:\ \ x^2 = a^2 \pm b^2 @@ where it meets the line of the foci
+\htmlClass{new}{b = a:\ (x^2 + y^2)^2 = 2a^2(x^2 - y^2)} @@ the figure of eight of 21math72
+  </pre>
+  <p data-pid="45fca5">Product-oval technique: <b>the product oval |z − a||z + a| = b² is two loops, one round each focus, when b &lt; a; a figure of eight through the middle point when b = a; one oval pinched in at its waist when a &lt; b &lt; a√2; and one oval bulging out everywhere when b ≥ a√2.</b> For b &lt; a the line of the foci is met four times, at x² = a² ± b²; when b reaches a, the two inner crossings meet at 0; past that only a² + b² is left.</p>
+  <p data-pid="dd416f">The figure of eight is 21math72’s slice of a ring with R = 2r, there with a² = 4r²: the r⁴ terms cancelled there because b⁴ − a⁴ = 0 here.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">25·math.7.1</span><span class="ph understand">understand</span>How does the product oval change as the fixed product passes the square of the half distance between the focus points, and why is the middle case a figure of eight?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="25math8">
+  <h2 class="sthead"><span class="stno">25math8</span>Equal Products Round Many Points</h2>
+  <p data-pid="85e06e">Terry adds a third wire, so the three sit at the three cube roots of 1 (21·cb20.3). The lines of equal voltage are now where the product of three distances stays fixed: |z − 1||z − ω||z − ω²| = |z³ − 1| = c.</p>
+  <p data-pid="2f88ee">From here on, a <i>level curve</i> of a polynomial p is the set |p(z)| = c, c &gt; 0; the product oval is the level curve of z² − a². For small c it is n small loops, one round each root, since |p| is small only near a root; for large c it is one curve close to the circle of size c^(1/n), since there the top term wins (25d1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: three wires">
+|z^3 - 1| = c @@ the level curve
+\text{small } c:\ \text{three loops} @@ round 1, ω, ω²
+p'(z) = 3z^2 = 0 \text{ at } z = 0,\ \ |p(0)| = 1 @@ where the slope is 0
+\htmlClass{new}{c = 1:\ \text{the three loops meet at } 0} @@ a three-leafed curve
+  </pre>
+  <p data-pid="1a142b">Level-curve technique: <b>the level curves |p(z)| = c of a polynomial of degree n run from n loops round the roots, for small c, to one curve close to a circle, for large c; loops join only at roots of the slope p′, at the levels c = |p(w)| with p′(w) = 0.</b> Near a point w with p′(w) ≠ 0, p is close to the straight map z ↦ p(w) + p′(w)(z − w) (23a), which keeps the curve a single smooth arc. Where p′(w) = 0, p is close to p(w) plus a multiple of (z − w)², and squaring doubles angles (21·cb20.2), so two arcs cross there at right angles.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">25·math.8.1</span><span class="ph understand">understand</span>How do the level curves of a polynomial change from many loops to one curve as the level grows, and why can the loops join only at roots of the slope?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="25math9">
+  <h2 class="sthead"><span class="stno">25math9</span>Moves to Watch Out For</h2>
+  <p data-pid="a70635">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the swap sends a circle’s centre to the new centre}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; centres are not kept; only circles and touching are (25math1)
+\text{the equal-product line runs through both centres}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it is square to the line of centres (25math2)
+\text{one circle inside another: no map makes them concentric}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the end points of their family go to 0 and the far point (25math3)
+\text{the chain closed from this start, so only from this one}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; it closes from every start or from none (25math4)
+k_4 = k_1 + k_2 + k_3\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; add or take away 2√(k₁k₂ + k₂k₃ + k₃k₁) (25math5)
+b < a:\ \text{the product oval is one oval}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; it is two loops, one round each focus (25math7)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">25·math.9.1</span><span class="ph understand">understand</span>Which move above expects the swap about a circle to keep something it does not keep, and what does it keep instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">25·math.10.1</span><span class="tagq">do</span>Choose two circles that cross, find their equal-product line, and check that it passes through both crossing points.</div>
+  <div class="chq"><span class="chid">25·math.10.2</span><span class="tagq">make</span>Make a crescent of two touching circles of your own, swap about the touching point, and find the size and height of the second circle of the chain.</div>
+  <div class="chq"><span class="chid">25·math.10.3</span><span class="tagq">converse</span>Circles that cross square have centres a distance apart whose square is the sum of the radii squared. Turn it round: must two circles with that distance between centres cross at all, and if so, at right angles?</div>
+  <div class="chq"><span class="chid">25·math.10.4</span><span class="tagq">edge</span>Find what the fourth-circle technique gives when two of the three given circles are parallel lines, and when all three are lines.</div>
+  <div class="chq"><span class="chid">25·math.10.5</span><span class="tagq">open</span>Nobody has proved which level curve of size one of a polynomial of given degree with top number one is the longest. Choose a degree, compare the lengths of a few such curves, and say what a proof would have to show.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r25econ2.html">← 25·econ2 · why do some economies keep growing and others stall?</a><a href="r25math2.html">25·math2 · where do a polynomial’s complex roots sit? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="3d9326">The swap about a circle is <b>inversion</b> in a circle, and the swap about a circle trading two others is their <b>circle of antisimilitude</b> or <b>mid-circle</b>. A point’s product is its <b>power</b> with respect to a circle, the equal-product line is the <b>radical axis</b>, and the point where three meet the <b>radical centre</b>. Circles that cross square are <b>orthogonal circles</b>. A shared-line family is a <b>coaxal</b> (or <b>coaxial</b>) <b>family</b> or <b>pencil</b> of circles, its end points the <b>limiting points</b>, and the circles through them the <b>orthogonal family</b>. The blade is the <b>arbelos</b>, the chain in it the <b>Pappus chain</b>, the ring between two circles a <b>Steiner chain</b>, and its closing from every start <b>Steiner’s porism</b>. The bend rule is <b>Descartes’ formula</b>; the filling with whole bends is an <b>integral Apollonian gasket</b>; the circles on fractions are <b>Ford circles</b>, and (p + r)/(q + s) is the <b>mediant</b>. The circle touching three circles is the <b>problem of Apollonius</b>. The product oval is a <b>Cassini oval</b>, its figure of eight the <b>lemniscate of Bernoulli</b>; a level curve of a polynomial is a <b>polynomial lemniscate</b>, and the longest one of size one is the subject of the <b>Erdős lemniscate problem</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="ea3b6e">Apollonius of Perga posed the three-circle problem in his lost work Tangencies, about 200 BCE, and Pappus of Alexandria described the chain in the arbelos about 300 CE. François Viète solved the three-circle problem with straightedge and compass about 1600. René Descartes stated the bend rule in a letter of 1643. Jakob Steiner studied chains between two circles and used inversion in the 1820s, and Ludwig Immanuel Magnus and others developed it by the 1830s. Louis Gaultier named the radical axis in 1813. Giovanni Domenico Cassini proposed his ovals in 1680, and Jacob Bernoulli wrote of the lemniscate in 1694. Lester Ford described his circles in 1938. Paul Erdős, Frank Herzog and George Piranian posed the longest level curve question in 1958.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

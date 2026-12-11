@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>28·math · How Can Straight Lines and Circles Sweep a Surface?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r28logi2.html">← 28·logi2 how does a search close in on the best point?</a><a href="r28math2.html">next: 28·math2 how do you turn a hard optimisation into a bowl? →</a></p>
+  <div class="tags"><span class="tag vcls">geometry</span><span class="tag math">28·math · mathematics</span></div>
+  <h1>How Can Straight Lines and Circles Sweep a Surface?</h1>
+  <p data-pid="0e73f1">How can straight lines and circles sweep a surface? A lampshade woven from straight rods has a curved waist. A spiral ramp in a car park is laid from straight beams turned as they climb. A groove cut by a round-ended cutter is the trail of a ball, and a ring cake sliced at the right tilt falls apart along two perfect circles. Each surface is swept by something simple moving with one knob, and a point on it is picked by two knobs: which member, and where on it. That is 28p3’s patch. This page sweeps surfaces by lines, by a profile turned and slid, and by balls, finds the circle each ball leaves, measures a screw surface’s area, and finds two circles hidden in a ring.</p>
+  <p class="gesture" data-pid="960005">Name the moving thing and its knob, write the point as a patch r(u, v), and check against the surface’s equation by putting the patch in. Area is 28p3’s total of |r_u × r_v|; a curve left by a ball comes from 24math4’s pair: the ball’s equation and its slope in the knob.</p>
+</header>
+
+<section class="class step" data-step="28math1">
+  <h2 class="sthead"><span class="stno">28math1</span>A Curved Waist From Straight Rods</h2>
+  <p data-pid="4a394b">Jean makes a lampshade from two wire rings, each of radius √2, held 2 apart, one above the other. Straight rods join them. If each rod runs straight up, the shade is a can. She turns the top ring a quarter turn and fits longer rods, each still straight, and the shade pulls in to a waist of radius 1 halfway up.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one rod, and its check">
+a(\theta) = (\cos\theta,\ \sin\theta,\ 0) @@ a point at the waist
+d(\theta) = (-\sin\theta,\ \cos\theta,\ 1) @@ the rod’s direction
+x = \cos\theta - t\sin\theta,\ \ y = \sin\theta + t\cos\theta @@ r = a + t d
+x^2 + y^2 = 1 + t^2,\ \ z = t @@ the cross terms cancel
+\htmlClass{new}{x^2 + y^2 - z^2 = 1} @@ for every rod and every t
+  </pre>
+  <p data-pid="2d2411">From here on, a <i>line-swept surface</i> is a patch r(u, t) = a(u) + t d(u): a curve a(u) to start from, and a direction d(u) from each of its points. To show a line-swept surface lies on a surface given by an equation, put the patch in and check the equation for every u and t.</p>
+  <p data-pid="00d27d">Turning the rods the other way gives a second family of rods on the same shade, so through every point pass two straight lines lying wholly on it. The equation shows why: it factors two ways, and each ratio of the factors is a pair of flat planes meeting in a line.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two families from a factorisation">
+(x - z)(x + z) = (1 - y)(1 + y) @@ the equation, regrouped
+x - z = \lambda(1 - y),\ \ \lambda(x + z) = 1 + y @@ multiply: the equation
+x - z = \lambda(1 + y),\ \ \lambda(x + z) = 1 - y @@ the second family
+\htmlClass{new}{z = xy:\ \ x = x_0 \Rightarrow z = x_0\,y} @@ the saddle holds lines too
+  </pre>
+  <p data-pid="6b9fe2">Line-sweep technique: <b>a surface swept by a line is r(u, t) = a(u) + t d(u), and it lies on a surface F = 0 when F(a(u) + t d(u)) = 0 for every u and t; when F = 0 can be written as a product equal to a product, each ratio of the factors gives a line on it, and a second way of pairing the factors gives a second family.</b> Two lines of one family never meet; each line of one family meets every line of the other, or runs parallel to it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·math.1.1</span><span class="ph understand">understand</span>How do you check that a surface swept by straight lines lies on a surface given by an equation, and why does a factorisation give a whole family of lines?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28math2">
+  <h2 class="sthead"><span class="stno">28math2</span>Turn and Slide: Ramps, Threads and Shells</h2>
+  <p data-pid="7f051e">Terry’s car park has a spiral ramp from radius 1 m to 3 m round a central post, climbing 3 m in each turn. A straight beam from the post outward, turned steadily as it climbs, sweeps the ramp. The beam is the profile; the turn and the climb are tied together.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the ramp as a patch">
+r(u, v) = (u\cos v,\ u\sin v,\ hv),\ \ h = \tfrac{3}{2\pi} @@ u out from the post, v the turn
+r_u \times r_v = (h\sin v,\ -h\cos v,\ u) @@ the cross technique (27k3)
+\text{area} = \textstyle\int_0^{2\pi}\!\int_1^3 \sqrt{u^2 + h^2}\,du\,dv @@ 28p3
+\htmlClass{new}{\approx 25.9 \text{ m}^2 \text{ a turn}} @@ flat ring: 8π ≈ 25.1
+  </pre>
+  <p data-pid="31db7d">The inner total has a slope check: the slope of ½(u√(u² + h²) + h² ln(u + √(u² + h²))) is √(u² + h²), by the slope techniques of rung 13 and 17b1. So the answer can be read off without new integration.</p>
+  <p data-pid="1a9e0e">From here on, a <i>screw surface</i> is a profile curve (ρ(u), z(u)) in a half plane through an axis, turned about the axis by v and slid along it by hv. With h = 0 it is 21o’s spun surface. A thread is a screw surface with a triangle for a profile; the ramp is one with a line. Scale the profile by e^(kv) as it turns, and it sweeps a shell that widens as it coils.</p>
+  <pre class="lines" data-k="ember" data-label="this page: any screw surface">
+r = (\rho\cos v,\ \rho\sin v,\ z + hv) @@ ρ, z read at u
+|r_u\times r_v|^2 = \rho^2(\rho^{\prime 2} + z^{\prime 2}) + h^2\rho^{\prime 2} @@ the v terms cancel
+\htmlClass{new}{\text{a turn} = 2\pi\textstyle\int |r_u\times r_v|\,du} @@ no v left to total
+h = 0:\ \ 2\pi\textstyle\int \rho\,\sqrt{\rho^{\prime 2} + z^{\prime 2}}\,du @@ 21o’s skin, again
+  </pre>
+  <p data-pid="e862e6">Screw-surface technique: <b>turn a profile curve about an axis by v while sliding it along by hv, and the patch is (ρ cos v, ρ sin v, z + hv); the size of r_u × r_v does not depend on v, so the area of one turn is 2π times a single total along the profile, which is the spun skin when h = 0.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·math.2.1</span><span class="ph understand">understand</span>How is a screw surface written as a patch, and why does the area of one turn come down to a single total along the profile?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28math3">
+  <h2 class="sthead"><span class="stno">28math3</span>The Circle a Moving Ball Leaves</h2>
+  <p data-pid="f2685c">Claire cuts a groove in a wooden board with a round-ended cutter. The cutter’s tip is a ball of radius ρ, and its centre follows a path c(t). The groove is the surface every ball position touches: the outer skin of all the balls.</p>
+  <p data-pid="a11900">That is 24math4’s touching-curve technique, one dimension up. The family is the balls, F(x, t) = |x − c(t)|² − ρ(t)² = 0, with the radius allowed to change as well. The skin solves F = 0 and its knob slope F_t = 0 together.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the circle from one ball">
+F_t = -2\,(x - c)\cdot c^{\prime} - 2\rho\rho^{\prime} = 0 @@ chain of slopes (28c3)
+(x - c)\cdot c^{\prime} = -\rho\rho^{\prime} @@ a flat plane, square to c′
+d = \tfrac{\rho\,|\rho^{\prime}|}{|c^{\prime}|} @@ its distance from the centre
+\htmlClass{new}{\text{radius} = \sqrt{\rho^2 - d^2}} @@ ball meets plane: a circle (18a4)
+  </pre>
+  <p data-pid="a59629">From here on, a <i>ball-swept surface</i> is the skin of a family of balls with one knob, and the circle where each ball meets its plane is that ball’s <i>touching circle</i>. Claire’s cutter has a fixed radius, so d = 0: each touching circle is a great circle of its ball, square to the path. With the path a straight line and the radius growing in step with it, the circles shrink toward a point and the skin is a cone; with the path a circle and the radius fixed, it is a ring.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the cases">
+\rho\ \text{fixed}:\ \text{tube round the path} @@ d = 0
+c = (0, 0, t),\ \rho = \tfrac t2:\ z = \tfrac{3t}{4},\ \text{radius } \tfrac{\sqrt3}{4}t @@ a cone
+c = R(\cos t,\ \sin t,\ 0),\ \rho = r:\ \text{a ring} @@ the torus
+  </pre>
+  <p data-pid="447511">Ball-swept technique: <b>the skin of balls with centre c(t) and radius ρ(t) is swept by circles: each ball meets the plane (x − c)·c′ = −ρρ′, which lies ρ|ρ′|/|c′| from its centre, in a circle; when ρ is fixed the circle is a great circle square to the path.</b> Where |ρ′| exceeds |c′| the ball grows faster than it moves, and no circle forms.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·math.3.1</span><span class="ph understand">understand</span>Which pair of equations gives the circle a moving ball leaves on the skin of the family, and how do tubes, cones and rings come out as cases?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28math4">
+  <h2 class="sthead"><span class="stno">28math4</span>Two Circles Hidden in a Ring</h2>
+  <p data-pid="a2f891">Sarah bakes a ring cake: its tube has radius 3 cm, and the tube’s centre runs round a circle of radius 5 cm. She cuts it with one flat knife stroke through the centre of the ring, tilted so the blade just touches the top of the cake on one side and the bottom on the other. The cut face is outlined by two whole circles, each of radius 5 cm, crossing each other.</p>
+  <p data-pid="4f65f7">Write the ring as 28math3’s ball-swept ring: a point is r from the circle of radius R round the axis. Clear the root by squaring. Tilt the knife plane by the slope r/c, where c² = R² − r², and measure in it by s along the slope and y across.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the cut">
+(\sqrt{x^2 + y^2} - R)^2 + z^2 = r^2 @@ the ring
+(x^2 + y^2 + z^2 + c^2)^2 = 4R^2(x^2 + y^2) @@ c² = R² − r²; squared
+x = \tfrac{c}{R}s,\ \ z = \tfrac{r}{R}s @@ the tilted plane
+(s^2 + y^2 + c^2)^2 = 4c^2s^2 + 4R^2y^2 @@ put in
+\htmlClass{new}{(s^2 + (y - r)^2 - R^2)(s^2 + (y + r)^2 - R^2) = 0} @@ multiply out both sides
+  </pre>
+  <p data-pid="afde65">Moved to one side, the cut’s equation and the product of the two circles multiply out to the same polynomial, (s² + y²)² − 2c²s² − 2(R² + r²)y² + c⁴, using c² = R² − r². So the cut is two circles of radius R, centred r either side of the ring’s centre. For Sarah’s cake c = 4 and the tilt is 3 in 4.</p>
+  <p data-pid="62a8db">Ring-cut technique: <b>a plane through the centre of a ring, tilted so that it touches the ring at two points, cuts it in two circles of the ring’s large radius R, centred the small radius r either side of the centre along the line the plane shares with the ring’s flat middle; to show it, put the plane into the squared ring equation and factor.</b> Turning the plane about the axis gives a whole family of such circles, and through every point of the ring pass four circles: two from the cuts and the two the ring is made of.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·math.4.1</span><span class="ph understand">understand</span>Which plane cuts a ring into two circles, and how does putting the plane into the ring’s equation show that the cut is circles?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28math5">
+  <h2 class="sthead"><span class="stno">28math5</span>Moves to Watch Out For</h2>
+  <p data-pid="3d1e8d">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{curved surface, so no straight line lies on it}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; put a line into the equation; the waisted shade holds two families (28math1)
+\text{one factorisation, two families}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; each way of pairing the factors gives one family (28math1)
+\text{screw area} = \text{spun area}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the slide adds h²ρ′² under the root (28math2)
+\text{touching circle through the ball’s centre}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only when the radius is fixed; it sits ρ|ρ′|/|c′| off (28math3)
+\text{every slant cut through the centre is circles}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only the tilt whose plane touches the ring twice (28math4)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·math.5.1</span><span class="ph understand">understand</span>Which move above trusts the look of a surface instead of putting a line or plane into its equation, and what does the check show?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">28·math.6.1</span><span class="tagq">do</span>Find both families of lines on a waisted surface of your choice, and show that two lines of one family never meet.</div>
+  <div class="chq"><span class="chid">28·math.6.2</span><span class="tagq">make</span>Make a shell of your own by scaling a profile as it turns and slides, write its patch, and find the size of r_u × r_v.</div>
+  <div class="chq"><span class="chid">28·math.6.3</span><span class="tagq">converse</span>A line-swept surface holds a straight line through every point. Say whether a surface with a straight line through every point must be line-swept, and what one knob would pick the lines.</div>
+  <div class="chq"><span class="chid">28·math.6.4</span><span class="tagq">edge</span>Let the tilt of the cutting plane grow past the tilt that touches the ring twice, and say what the cut becomes, and what happens at the touching tilt that does not happen beside it.</div>
+  <div class="chq"><span class="chid">28·math.6.5</span><span class="tagq">open</span>Some screw and ball-swept surfaces are the least area that a wire frame can hold, as a soap film is. Choose a family, say how you would test whether a member has least area for its frame, and what you would have to show to be sure.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r28logi2.html">← 28·logi2 · how does a search close in on the best point?</a><a href="r28math2.html">28·math2 · how do you turn a hard optimisation into a bowl? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="5eb9fa">A line-swept surface is a <b>ruled surface</b>; one with two families is <b>doubly ruled</b>. Jean’s shade is a <b>hyperboloid of one sheet</b>, each family of its lines a <b>regulus</b>, and z = xy a <b>hyperbolic paraboloid</b>; with the plane these are the only doubly ruled surfaces. A screw surface is a <b>generalized helicoid</b>; the ramp is a <b>helicoid</b>, the thread a <b>screw thread</b> surface, and the shrinking one a <b>seashell surface</b> built on a <b>logarithmic spiral</b>. A ball-swept surface is a <b>channel surface</b> or <b>canal surface</b>, its touching circles the <b>characteristic circles</b>, and the fixed-radius case a <b>pipe surface</b> or <b>tube</b>. The ring is a <b>torus</b>, the knife plane a <b>bitangent plane</b>, and the two circles the <b>Villarceau circles</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="d96bda">Christopher Wren showed in 1669 that the hyperboloid of one sheet is ruled. Vladimir Shukhov built towers of straight steel bars on hyperboloids from 1896. Leonhard Euler described the helicoid in 1774 and Jean Meusnier showed in 1776 that it has least area for its frame. Gaspard Monge studied canal surfaces around 1800, and Charles Dupin the cyclides among them in 1822. Henry Moseley described shells as logarithmic spirals in 1838. Yvon Villarceau published the circles in the ring in 1848.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

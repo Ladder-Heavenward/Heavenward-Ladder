@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>28·bio2 · When Do Two Species Live Together?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r28now.html">← 28·now how does a machine learn from its mistakes?</a><a href="r28chem2.html">next: 28·chem2 which way will a reaction go when heat says one thing and disorder another? →</a></p>
+  <div class="tags"><span class="tag vcls">ecology</span><span class="tag bio">28·bio2 · biology</span></div>
+  <h1>When Do Two Species Live Together?</h1>
+  <p data-pid="ba09ea">When do two species live together? 28·bio proved that foxes and rabbits go round closed loops, and that a little crowding turns the loops into spirals in. Real pairs do more. Fertilise a pond and its water fleas can swing wildly instead of settling. Mites on oranges die out on a few fruit and last on many. A wood full of nesting birds keeps a park nearby stocked with birds that could never last there alone. Plankton bloom each spring and are grazed down. Two kinds of fish that fight for the same holes on a reef both stay, year after year. This page draws two linked rates in the plane, finds where their rest lines cross, and reads at each crossing, with 27·cb24.3’s sum and determinant and 28f2’s slope of a curve given by an equation, whether the two counts settle, cycle or one takes over. Then it asks a sharper question, whether each kind can grow when it is rare, and uses that one test for reef fish, for the evolution of a trait, and, last, for two pools of brain cells that excite and brake each other.</p>
+  <p class="gesture" data-pid="46c2df">Write the two rates. Draw each one’s rest line, where it is 0, and find where they cross. At a crossing, the slope of each rest line, read by 28f2, fixes the sign of the tangent grid’s sum and determinant (27·cb24.4), and so whether the rest holds, spirals out or is a saddle. When the question is whether two kinds can live together, test each in turn: let it be rare while the other sits at its own rest, and ask whether it grows.</p>
+</header>
+
+<section class="class step" data-step="28bio21">
+  <h2 class="sthead"><span class="stno">28bio21</span>Eaters That Get Full, and a Humped Rest Line</h2>
+  <p data-pid="10d34d">Jean keeps a pond where tiny green algae grow and water fleas eat them. The algae alone would level off at a ceiling K set by the pond’s nutrients. A water flea can only eat so fast: when algae are thick it is busy eating, so its intake levels off instead of rising for ever, as 10bio3’s ceiling and half-way law. Jean measures in units where the counts and rates are small numbers.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the pond, made up">
+x' = x\big(1 - \tfrac{x}{K}\big) - \tfrac{xy}{1 + x} @@ algae: growth, ceiling, eaten
+y' = y\big(\tfrac{0.5\,x}{1 + x} - 0.25\big) @@ fleas: half of what they eat, less dying
+y' = 0:\ \ \tfrac{0.5x}{1 + x} = 0.25,\ \ x^* = 1 @@ the fleas’ rest line: upright
+x' = 0:\ \ y = \big(1 - \tfrac{x}{K}\big)(1 + x) @@ the algae’s rest line: a hump
+\htmlClass{new}{\text{top of the hump at } x = \tfrac{K - 1}{2}} @@ its slope is 0 there (14f1)
+  </pre>
+  <p data-pid="ee360c">From here on, a <i>rest line</i> of one count is the curve where that count’s rate is 0. The crossing of the two is the rest. At it the fleas’ rate is 0 along an upright line, so the corner of the tangent grid for fleas against fleas is 0. The algae’s corner is x* times the slope of the bracket g = 1 − x/K − y/(1 + x) in x, and by 28f2 that slope has the sign of the hump’s slope at x*, since g falls as y rises. The two cross corners have opposite signs, so the determinant is above 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the grid at the rest">
+J = \begin{pmatrix} x^* g_x & -\tfrac{x^*}{1 + x^*} \\ \tfrac{y^*}{8} & 0 \end{pmatrix} @@ partial slopes (28a2)
+T = x^* g_x,\ \ \Delta = \tfrac{y^*}{16} \gt 0 @@ 
+K = 2:\ y^* = 1,\ g_x = -\tfrac12 + \tfrac14 = -\tfrac14 @@ T below 0: spirals in
+\htmlClass{new}{K = 4:\ y^* = 1.5,\ g_x = -\tfrac14 + \tfrac38 = \tfrac18} @@ T above 0: spirals out
+  </pre>
+  <p data-pid="b55051">Hump technique: <b>when the eaters’ intake levels off and the prey has a ceiling, the prey’s rest line is a hump and the eaters’ is upright; their crossing holds when it lies on the falling side of the hump, to the right of the top, and spirals out when it lies on the rising side, since the sign of the grid’s sum is the sign of the hump’s slope there and the determinant is above 0.</b></p>
+  <p data-pid="09de69">So Jean’s fertiliser does something strange. Raising K moves the top of the hump right and leaves x* where it was. Past K = 3 the top passes x*, the rest spirals out, and the counts swing round a loop (27·cb24.5) that dips close to nought, where a pond can lose its fleas. Enriching the pond buys more fleas at rest, never more algae, and then buys swings. Ecologists argue over whether eating depends on the count of prey or on the prey shared out per eater; written the second way, enriching raises both counts and the swings do not come.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·bio2.1.1</span><span class="ph understand">understand</span>Why does the slope of the prey’s rest line at the crossing decide whether the rest holds, and why can enriching the prey’s food make the counts swing?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28bio22">
+  <h2 class="sthead"><span class="stno">28bio22</span>Reading Real Cycles Against the Model</h2>
+  <p data-pid="35bae7">Claire keeps plant-eating mites on oranges in a tray, with a hunting mite that eats them. On a few oranges set close together, the hunters find every colony, eat them all and then starve: one wave and an end. She spreads the oranges out, part-covers each with paper, puts barriers of grease between them, and sets up little posts from which the plant-eaters drift on the air to new fruit. Now the counts rise and fall in waves for months.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>reading</th><th>how it is read</th><th>what the model says</th></tr>
+    <tr><th>period</th><td>time from one prey peak to the next</td><td>about 2π/√(ac) near the rest (28·bio.3)</td></tr>
+    <tr><th>lag</th><td>time from a prey peak to the next eater peak, over the period</td><td>a quarter near the rest (28·bio.1)</td></tr>
+    <tr><th>growth of swings</th><td>peaks getting higher, lower or staying level</td><td>loops, spirals in or spirals out (28bio21)</td></tr>
+    <tr><th>lows</th><td>how near nought each low comes</td><td>a low near nought risks losing a kind</td></tr>
+  </table></div>
+  <p data-pid="be3803">Claire’s first tray fails because the two-count statements put every mite on one fruit: the hunters reach every colony at once. In the spread tray each orange is a patch that the plant-eaters win and the hunters later empty, and the plant-eaters reach new fruit before the hunters do. That is 24bio25’s patches won and lost, with eaters in place of a stronger kind.</p>
+  <p data-pid="63ed0a">Long records from the wild are harder. Wolves on an island in a large lake have been counted with the moose they eat each winter for over sixty years. The wolves’ high years come after the moose’s, as the model says, but hard winters, the moose’s own food and the wolves’ small numbers push both counts too, so the waves are uneven and no single period fits well.</p>
+  <p data-pid="8ba842">Cycle-reading technique: <b>read a cycle record for its period, for the lag of the eaters’ peaks behind the prey’s as a share of the period, a quarter near the rest, for whether the swings grow or fade, and for how near nought the lows come; a pair that dies out in one small arena and lasts in a patchy one is held up by patches won and lost, not by the two-count statements alone.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·bio2.2.1</span><span class="ph understand">understand</span>What four things are read from a record of eater and prey counts, and why can a pair that dies out in one small arena last in a patchy one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28bio23">
+  <h2 class="sthead"><span class="stno">28bio23</span>A Patch That Lives on Its Neighbour’s Surplus</h2>
+  <p data-pid="59ce68">Evita counts a songbird in an oak wood and in a town park beside it. In the wood more chicks are raised than adults die, up to a ceiling of 100 pairs. In the park cats and noise mean more adults die than chicks are raised. Each year a share of the wood’s birds move to the park. From here on, a <i>source</i> is a patch where births beat deaths, and a <i>sink</i> one where deaths beat births.</p>
+  <pre class="lines" data-k="ember" data-label="this page: wood and park, made up">
+u' = 0.5\,u\big(1 - \tfrac{u}{100}\big) - 0.2\,u @@ the wood: growth, ceiling, leaving
+v' = -0.3\,v + 0.2\,u @@ the park: dying, arriving
+u^* = 100(1 - 0.4) = 60,\ \ v^* = \tfrac{0.2 \times 60}{0.3} = 40 @@ both rates 0
+J = \begin{pmatrix} -0.3 & 0 \\ 0.2 & -0.3 \end{pmatrix} @@ stretches −0.3, −0.3: holds
+  </pre>
+  <p data-pid="7a3288">At the rest the wood raises 0.5u(1 − u/100) = 12 pairs a year more than it loses, and exactly those 12 leave for the park. The park, with no arrivals, would fall as e^(−0.3t). So the park’s 40 pairs live entirely on the wood’s surplus. If the park’s birds died more slowly, at 0.1 a year, it would hold 120 pairs, more than the wood: the patch with most birds can be the one where they cannot last.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what each patch gives">
+\text{surplus of the wood} = 0.2\,u^* = 12 @@ births less deaths, at rest
+v^* = \tfrac{\text{surplus}}{\text{death rate in the park}} @@ 
+\htmlClass{new}{0.1:\ v^* = 120 \gt u^* = 60} @@ the sink outnumbers the source
+  </pre>
+  <p data-pid="a5d14e">Source-sink technique: <b>when a source that rests below its ceiling sends a share m of its count to a sink whose deaths beat its births by d, the sink rests at m u*/d, which is the source’s surplus over the sink’s loss rate; cut the link and the sink falls to nothing, so a count is no guide to which patch keeps a species alive, and a sink can outnumber its source.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·bio2.3.1</span><span class="ph understand">understand</span>Why does a sink last only on its source’s surplus, and why can it hold more animals than the source?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28bio24">
+  <h2 class="sthead"><span class="stno">28bio24</span>Food, Grazers and the Spring Bloom</h2>
+  <p data-pid="974157">Mike samples a lake through the spring. In winter there is plenty of dissolved nitrogen and few plankton plants; as the light comes back the plants bloom, use up the nitrogen, and then tiny grazing animals multiply and crop them down. Nitrogen passes round three boxes: dissolved, in plants, in grazers. Plants take it up at 10bio3’s ceiling and half-way rate; grazers eat plants in proportion to how often they meet; a share of what is eaten, and all dead matter, goes back to the dissolved box.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three boxes, made up">
+P' = \tfrac{N}{1 + N}P - 0.4PZ - 0.1P @@ plants: uptake, grazed, dying
+Z' = 0.3 \times 0.4PZ - 0.2Z @@ grazers keep three tenths of what they eat
+N' = -\tfrac{N}{1 + N}P + 0.1P + 0.7 \times 0.4PZ + 0.2Z @@ the rest comes back
+\htmlClass{new}{N' + P' + Z' = 0:\ N + P + Z = 10} @@ the total is kept (27·then.6)
+  </pre>
+  <p data-pid="6ca131">The kept total turns three statements into two: N is 10 less P less Z. Mike steps forward from a winter start, N = 9.8, P = 0.1, Z = 0.1, a small step at a time (24k). The first day by hand: the plants take up 9.8/10.8 × 0.1 ≈ 0.091 and lose 0.004 to grazing and 0.01 to dying, so P climbs to about 0.18.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>day</th><th>dissolved N</th><th>plants P</th><th>grazers Z</th></tr>
+    <tr><td>0</td><td>9.8</td><td>0.1</td><td>0.1</td></tr>
+    <tr><td>4</td><td>7.7</td><td>2.2</td><td>0.06</td></tr>
+    <tr><td>6</td><td>1.4</td><td>8.5</td><td>0.13</td></tr>
+    <tr><td>8</td><td>0.5</td><td>8.7</td><td>0.8</td></tr>
+    <tr><td>10</td><td>2.4</td><td>4.6</td><td>3.0</td></tr>
+    <tr><td>12</td><td>5.3</td><td>1.1</td><td>3.6</td></tr>
+    <tr><td>16</td><td>7.7</td><td>0.3</td><td>2.0</td></tr>
+  </table></div>
+  <p data-pid="73653d">The bloom eats nearly all the nitrogen by day 8; the grazers peak after the plants, and the plants crash. Then smaller swings follow, closing on the rest where the grazers’ rate is 0, P* = 0.2/(0.3 × 0.4) ≈ 1.67. The rest’s plant count is set by the grazers’ rates alone, as 27·then.3’s crossed rest says, however much nitrogen the lake holds.</p>
+  <p data-pid="f4aa82">Bloom technique: <b>pass a fixed total of nutrient round dissolved, plant and grazer boxes, with uptake that levels off, grazing in proportion to meetings and recycling of the rest; the kept total removes one statement, stepping forward shows the bloom draining the nutrient and the grazers peaking after the plants, and at rest the plants sit at the level the grazers’ own rates set.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·bio2.4.1</span><span class="ph understand">understand</span>How does a kept total of nutrient reduce three box statements to two, and why do the plants at rest sit at a level the grazers set?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28bio25">
+  <h2 class="sthead"><span class="stno">28bio25</span>Daisies That Set the Planet’s Warmth</h2>
+  <p data-pid="aa2389">Imagine a planet sown with two kinds of daisy, white and black, on grey bare ground. White daisies send back three quarters of the sunlight, black ones a quarter, bare ground half. Each kind grows fastest at 22.5 °C and not at all below 5 °C or above 40 °C. A black patch is warmer than the planet as a whole, a white one cooler. The sun slowly brightens. This made-up world is a test of how living things can feed back on their own surroundings.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the daisy world">
+w' = w\big(x\beta(T_w) - 0.3\big) @@ white cover; x the bare share
+b' = b\big(x\beta(T_b) - 0.3\big) @@ black cover
+\beta(T) = 1 - 0.003265\,(22.5 - T)^2 @@ growth by warmth, in °C
+\sigma T_e^4 = S L (1 - A) @@ heat in equals heat out (9space5)
+T_i^4 = T_e^4 + q\,(A - A_i) @@ a patch’s own warmth
+  </pre>
+  <p data-pid="a5d0fb">Both kinds rest only when xβ(T_w) = xβ(T_b) = 0.3, so β(T_w) = β(T_b), and the two warmths sit equally far either side of 22.5 °C. Their fourth powers differ by the fixed amount q(A_w − A_b). Two fixed facts fix both warmths, whatever the sun does: about 17 °C on the white daisies and 27 °C on the black. As the sun brightens the white cover spreads and the black shrinks, until only white is left, and then the daisies fail.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>brightness L</th><th>planet with daisies, °C</th><th>white share</th><th>black share</th><th>bare planet, °C</th></tr>
+    <tr><td>0.7</td><td>1</td><td>none</td><td>none</td><td>1</td></tr>
+    <tr><td>0.8</td><td>25</td><td>0.12</td><td>0.55</td><td>11</td></tr>
+    <tr><td>1.0</td><td>22</td><td>0.40</td><td>0.27</td><td>27</td></tr>
+    <tr><td>1.2</td><td>20</td><td>0.57</td><td>0.10</td><td>41</td></tr>
+    <tr><td>1.3</td><td>47</td><td>none</td><td>none</td><td>47</td></tr>
+  </table></div>
+  <p data-pid="18bfcf">Feedback-rest technique: <b>when living things grow at rates set by their surroundings and change those surroundings by how much of them there is, find the rest by setting each growth rate to 0; where those conditions fix the surroundings, as two daisies resting fix both their warmths, the surroundings hold steady while the outside push changes, until one kind runs out of room.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·bio2.5.1</span><span class="ph understand">understand</span>How do the conditions for two kinds to rest fix their surroundings, and why does the steadiness end?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28bio26">
+  <h2 class="sthead"><span class="stno">28bio26</span>Can Each Grow From Rare?</h2>
+  <p data-pid="949f27">Terry grows two kinds of duckweed in tanks. Alone, the first levels off at 100 fronds and the second at 80. Together, each frond of the second takes 0.6 of a first-kind frond’s room from the first kind, and each of the first takes 0.9 from the second. Will they live together? From here on, the <i>rare-growth rate</i> of a kind is its growth rate per head when it is so rare that the other kind sits at its own rest alone.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the duckweeds, made up">
+u' = u\big(1 - \tfrac{u + 0.6v}{100}\big) @@ the first kind
+v' = v\big(1 - \tfrac{v + 0.9u}{80}\big) @@ the second kind
+\text{first, rare: } 1 - \tfrac{0.6 \times 80}{100} = 0.52 \gt 0 @@ the second at 80
+\text{second, rare: } 1 - \tfrac{0.9 \times 100}{80} = -0.125 \lt 0 @@ the first at 100
+\htmlClass{new}{0.7 \text{ in place of } 0.9:\ 1 - 0.875 = 0.125 \gt 0} @@ now both pass
+  </pre>
+  <p data-pid="4b621b">With 0.9 the first kind takes over; with 0.7 both pass and they live together, at the crossing of their rest lines. Each kind pressing harder on itself than on the other, as when they eat partly different food or use different depths of water, is what lets both pass. Sharing out a fixed thing matters too: in a contest the winner takes the whole site, in a scramble every comer gets a share, and when a big plant takes more than its share of light for its size, the small one’s rare-growth rate falls further.</p>
+  <p data-pid="91513b">Rare-growth technique: <b>two kinds live together when each has a rare-growth rate above 0 while the other sits at its own rest; if only one passes, it takes over, and with the duckweeds’ rates both pass exactly when each presses on the other less than the other’s ceiling over its own allows.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·bio2.6.1</span><span class="ph understand">understand</span>What is the rare-growth test, and why does each kind pressing harder on itself than on the other let both pass?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28bio27">
+  <h2 class="sthead"><span class="stno">28bio27</span>Good Years and Long Lives</h2>
+  <p data-pid="d12c1e">Randy dives a reef where two kinds of damselfish hold holes in the coral. Adults live long, and each year a share δ of them die. Every hole that falls empty is taken by a young fish settling from the open sea, and the kind that sends more young that year takes more holes. Some years suit one kind’s young, some years the other’s. Neither kind is better on average.</p>
+  <p data-pid="4bf65c">Let one kind be rare. The other holds nearly every hole. If the rare kind’s young outnumber the common kind’s, head for head, by a factor R in a year, it keeps 1 − δ of its adults and wins R times its share of the δ empty holes. Its count is multiplied that year by λ = 1 − δ + δR. Over many years the count grows when the average of ln λ is above 0 (17c).</p>
+  <pre class="lines" data-k="ember" data-label="this page: years that take turns, R = 2 and ½">
+(1 - \delta + 2\delta)(1 - \delta + \tfrac{\delta}{2}) @@ two years in a row
+= 1 + \delta(1 - \delta)\big(2 + \tfrac12 - 2\big) @@ multiply out
+\delta = 0.1:\ 1.045,\ \ \tfrac12\ln 1.045 \approx 0.022 \gt 0 @@ long lives: the rare kind grows
+\htmlClass{new}{\delta = 1:\ 2 \times \tfrac12 = 1,\ \ \ln 1 = 0} @@ all die each year: no gain
+  </pre>
+  <p data-pid="8b1c10">For any R other than 1 and any δ between 0 and 1, the product is 1 + δ(1 − δ)(R + 1/R − 2), and R + 1/R − 2 = (√R − 1/√R)² is above 0, so both kinds pass the rare-growth test of 28bio26. Long-lived adults store the gains of a good year and lose little in a bad one. A fish that lives one year has no such store, and the gain is gone.</p>
+  <p data-pid="2668fc">Good-year technique: <b>when sites go to whichever kind’s young are many that year, a rare kind grows when the average over years of ln(1 − δ + δR) is above 0; with years that favour each kind in turn and adults that outlive one year, the product of a good year and a bad one is above 1, so both kinds grow from rare and live together, while kinds that all die each year do not.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·bio2.7.1</span><span class="ph understand">understand</span>Why do years that favour each kind in turn let two long-lived kinds both grow from rare, and why does the gain vanish when every adult dies each year?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28bio28">
+  <h2 class="sthead"><span class="stno">28bio28</span>Mutants Against Residents</h2>
+  <p data-pid="13e635">Sarah studies a finch whose beak depth suits seeds of a certain size. Seeds of middling size are most plentiful, so the ceiling K(x) of a finch with beak x is highest at the middle, x = 0, and falls away to either side. Finches with similar beaks compete hard, with an overlap α(y − x) that is 1 for equal beaks and falls as the beaks differ. A rare mutant with beak y meets a resident crowd of beak x at its ceiling.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the mutant’s rare-growth rate">
+s(y, x) = 1 - \alpha(y - x)\tfrac{K(x)}{K(y)} @@ the rare-growth test (28bio26)
+K(y) = K_0e^{-y^2/2\sigma_K^2},\ \ \alpha(d) = e^{-d^2/2\sigma_\alpha^2} @@ widths of seed and of overlap
+\partial_y s\,(x, x) = -\tfrac{x}{\sigma_K^2} @@ one-knob slope (28a2)
+\htmlClass{new}{\partial_y^2 s\,(0, 0) = \tfrac{1}{\sigma_\alpha^2} - \tfrac{1}{\sigma_K^2}} @@ the second slope at the middle
+  </pre>
+  <p data-pid="1fd09b">From here on, the <i>invasion picture</i> shades every point (x, y) where s(y, x) is above 0: there a mutant with beak y spreads among residents with beak x. The diagonal y = x is always a border, since a mutant like the resident neither gains nor loses. The slope along y at the diagonal says which way small mutants win. Here it is below 0 for x above 0 and above 0 for x below 0, so beaks creep toward the middle from either side: the middle is reachable.</p>
+  <p data-pid="48124f">Whether the middle can then be held depends on the second slope. If seeds spread wider than the overlap, σ_α below σ_K, the second slope is above 0: at the middle, every mutant on either side spreads, so the crowd splits into two beak sizes that move apart. If the overlap is wider, σ_α above σ_K, no mutant can spread at the middle, and the beak stays there.</p>
+  <p data-pid="1361e6">Invasion-picture technique: <b>shade where a rare mutant’s growth rate s(y, x) is above 0; a resident where ∂s/∂y at y = x is 0 is reachable when that slope, taken along the diagonal, falls through 0, and can be held when ∂²s/∂y² there is below 0; a point that is reachable but cannot be held is a splitting point, where one kind becomes two.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·bio2.8.1</span><span class="ph understand">understand</span>How is it read from the invasion picture whether a trait value is reachable, whether it can be held, and whether one kind splits into two there?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28bio29">
+  <h2 class="sthead"><span class="stno">28bio29</span>Two Pools That Excite and Brake</h2>
+  <p data-pid="b0fa65">A small patch of the brain’s outer layer holds two pools of cells: one that excites every cell it reaches, and one that brakes them. The excitatory pool excites itself and the braking pool; the braking pool brakes both. Each pool’s activity, a share from 0 to 1, chases an S-shaped response to its input, 24l’s logistic curve S(u) = 1/(1 + e^(−u)), whose slope is S(1 − S). From here on, the <i>self-feed</i> a is the excitatory pool’s weight on itself times that slope at the rest.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the two pools">
+\tau_E E' = -E + S(w_{EE}E - w_{EI}I + P) @@ P: input from outside
+\tau_I I' = -I + S(w_{IE}E - w_{II}I) @@ 
+a = w_{EE}S_E,\ b = w_{EI}S_E,\ c = w_{IE}S_I,\ d = w_{II}S_I @@ S_E, S_I: the slopes of S at the rest
+\text{slopes of the rest lines: } \tfrac{a - 1}{b},\ \tfrac{c}{1 + d} @@ by 28f2
+  </pre>
+  <p data-pid="03e075">Where the self-feed is strong, the excitatory pool’s rest line is S-shaped with a rising middle, where a is above 1. The tangent grid gives the sum (a − 1)/τ_E − (1 + d)/τ_I, and a determinant that is b(1 + d)/(τ_Eτ_I) times the braking line’s slope less the exciting line’s. So a crossing where the exciting line is the steeper is a saddle; three crossings give two holding rests and a saddle between, a switch. One crossing on the rising middle, with slow braking, spirals out to a lasting rhythm (27·cb24.5).</p>
+  <pre class="lines" data-k="ember" data-label="this page: one crossing, a = 3, b = c = 2, d = 0.5">
+\tfrac{a - 1}{b} = 1 \lt \tfrac{c}{1 + d} = 1.33 @@ not a saddle
+\tau_E = 1,\ \tau_I = 2:\ T = 2 - 0.75 = 1.25 \gt 0 @@ slow braking: a rhythm
+\htmlClass{new}{\tau_I = 0.5:\ T = 2 - 3 = -1 \lt 0} @@ quick braking: it holds
+  </pre>
+  <p data-pid="79f234">Two-pool technique: <b>draw each pool’s rest line; a crossing where the self-feeding line is steeper than the braking line is a saddle, so three crossings make a switch between two holding rests; a single crossing on the rising part of the self-feeding line holds when braking is quick and becomes a lasting rhythm when braking is slow, by the sign of the grid’s sum.</b> Small random kicks can tip a switch from one rest to the other and back, so the pools linger in each in turn.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·bio2.9.1</span><span class="ph understand">understand</span>How do the slopes of the two rest lines at a crossing tell a saddle, and when does a crossing on the rising part give a rhythm?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28bio210">
+  <h2 class="sthead"><span class="stno">28bio210</span>Moves to Watch Out For</h2>
+  <p data-pid="527a3c">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{more food for the prey, so more prey at rest}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the eaters’ rest line fixes the prey; enriching adds eaters and then swings (28bio21)
+\text{the crossing holds wherever it lies}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; on the rising side of the hump the grid’s sum is above 0 (28bio21)
+\text{the park holds most birds, so protect only the park}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a sink lives on its source’s surplus (28bio23)
+\text{both rest lines cross, so they live together}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; test each kind growing from rare against the other at rest (28bio26)
+\text{average the yearly factor, not its log}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; long-run growth is the average of ln λ (28bio27)
+\text{reachable, so it is held}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the second slope may be above 0, and the kind splits (28bio28)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·bio2.10.1</span><span class="ph understand">understand</span>Which move above judges whether two kinds live together without letting each be rare in turn, and what test should replace it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">28·bio2.11.1</span><span class="tagq">do</span>Choose rates for an eater whose intake levels off and a prey with a ceiling, find the ceiling past which the rest spirals out, and check it by the grid’s sum.</div>
+  <div class="chq"><span class="chid">28·bio2.11.2</span><span class="tagq">make</span>Make up a source and a sink joined by movement both ways, write the two by two grid, and find when the sink’s count at rest exceeds the source’s.</div>
+  <div class="chq"><span class="chid">28·bio2.11.3</span><span class="tagq">converse</span>Two kinds that each grow from rare live together. Decide whether two kinds that live together must each grow from rare, and give a case to test it.</div>
+  <div class="chq"><span class="chid">28·bio2.11.4</span><span class="tagq">edge</span>Say what the good-year technique gives as the adults’ yearly death share nears nought, and why the gain then comes so slowly.</div>
+  <div class="chq"><span class="chid">28·bio2.11.5</span><span class="tagq">open</span>Whether real ponds swing more when enriched is still argued. Say what records you would collect to tell eating by prey count from eating by prey per eater, and what each would predict.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r28now.html">← 28·now · how does a machine learn from its mistakes?</a><a href="r28chem2.html">28·chem2 · which way will a reaction go when heat says one thing and disorder another? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="bdbb6d">An intake that levels off is a <b>Holling type II functional response</b>; the eater and prey with a ceiling is the <b>Rosenzweig-MacArthur model</b>, rest lines are <b>nullclines</b> or <b>isoclines</b>, and the swings caused by enriching are the <b>paradox of enrichment</b>; eating by prey per eater is <b>ratio-dependent predation</b>. The mites on oranges are <b>Huffaker’s mite experiment</b>, and the island is <b>Isle Royale</b> in Lake Superior, with the <b>wolves and moose of Isle Royale</b>. Patches where births beat deaths and where they do not are <b>sources</b> and <b>sinks</b>, in <b>source-sink dynamics</b>. The three boxes are an <b>NPZ model</b> (nutrient, phytoplankton, zooplankton), and the bloom is the <b>spring bloom</b>. The daisy planet is <b>Daisyworld</b>, and the planet’s whiteness its <b>albedo</b>. The rare-growth rate is the <b>invasion growth rate</b> or <b>growth rate when rare</b>, and the test is <b>mutual invasibility</b> in <b>coexistence theory</b>; partly different food is <b>niche segregation</b>, contest and scramble are <b>contest competition</b> and <b>scramble competition</b>, and big plants taking more than their share is <b>size-asymmetric competition</b>. The reef is the <b>lottery model</b>, and the store of long lives is the <b>storage effect</b>. The invasion picture is a <b>pairwise invasibility plot</b> in <b>adaptive dynamics</b>; a mutant’s growth rate is its <b>invasion fitness</b>, a reachable point is <b>convergence stable</b>, a held one an <b>evolutionarily stable strategy</b>, and a splitting point an <b>evolutionary branching point</b>. The two pools are the <b>Wilson-Cowan model</b>, one of the <b>models of neural computation</b>, and lingering by turns near two rests is <b>metastability</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="2f0050">C. S. Holling described the levelling intake in 1959. Michael Rosenzweig and Robert MacArthur drew the humped rest line in 1963, and Rosenzweig named the paradox of enrichment in 1971; Roger Arditi and Lev Ginzburg proposed ratio dependence in 1989. Carl Huffaker published his oranges in 1958. Wolves reached Isle Royale over the ice about 1949, and Durward Allen began the yearly counts in 1958. Ronald Pulliam set out sources and sinks in 1988. Box models of plankton go back to Gordon Riley in the 1940s; Peter Franks, John Wroblewski and Glenn Flierl gave a standard NPZ form in 1986. Andrew Watson and James Lovelock published Daisyworld in 1983. Peter Sale proposed the lottery for reef fish in 1977, and Peter Chesson and Robert Warner showed the storage effect in 1981; Chesson drew coexistence theory together in 2000. Johan Metz, Roger Nisbet and Stefan Geritz introduced the invasion picture in 1992, and Geritz, Éva Kisdi, Géza Meszéna and Metz set out branching in 1998. Hugh Wilson and Jack Cowan published the two pools in 1972.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

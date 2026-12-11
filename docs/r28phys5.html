@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>28·phys5 · How Do Coils Measure and Shape a Field?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r28phys4.html">← 28·phys4 what does a moving wire make?</a><a href="r28phys6.html">next: 28·phys6 how does flow go round an obstacle? →</a></p>
+  <div class="tags"><span class="tag vcls">electricity and magnetism</span><span class="tag phys">28·phys5 · physics</span></div>
+  <h1>How Do Coils Measure and Shape a Field?</h1>
+  <p data-pid="bcec21">How do coils measure and shape a field? 28phys5 found the field round a long wire from the circulation law, but only because the wire’s field had to run round circles. A loop of wire has no such shape to lean on. This page first adds up a current piece by piece to get the field of a loop anywhere, then uses that field to read the earth’s field with a compass, to make a field flat over a bench with two or three coils, and to see why magnets turned a quarter at a time hold on one side only. It winds coils that cancel their own field, pickups that cancel hum, iron loops whose gap sets a coil’s inductance, a transformer of one winding, a coil that reads a current without touching it, and a balance that weighs by a coil.</p>
+  <p class="gesture" data-pid="30865b">A current’s field is fixed by its shape: add the pieces, and the field follows. Shape it, and fields add where wanted and cancel where not; two equal coils wound opposite ways cancel whatever reaches both alike. And where the circulation law can be used, use it: round a closed path the circulation counts only the current threading it, whatever the path’s shape and wherever the wire sits inside.</p>
+</header>
+
+<section class="class step" data-step="28phys51">
+  <h2 class="sthead"><span class="stno">28phys51</span>Adding Up a Current Piece by Piece</h2>
+  <p data-pid="abad64">Randy winds 50 turns of wire into a loop of radius 0.1 m and passes 2 A. He wants the field at the centre and along the axis. The circulation law of 28phys5 holds, but nothing in a loop says what path the field takes, so it cannot be read off.</p>
+  <p data-pid="5bff7f">A second law, found by measurement, gives each short piece of current its own share of field. A piece dl carrying I, seen from a point at distance s in direction ŝ, adds a field μ₀I dl × ŝ/(4πs²), square to the piece and to the line joining them. Add the pieces along the wire, a total along a curve (28p). Checked on the long straight wire, it gives 28phys5’s answer.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the rule, and the check on a long wire">
+dB = \tfrac{\mu_0 I}{4\pi}\,\tfrac{dl \times \hat s}{s^2} @@ each piece’s share
+\text{wire: } B = \tfrac{\mu_0 I}{4\pi}\int_{-\infty}^{\infty} \tfrac{d\,dz}{(d^2 + z^2)^{3/2}} @@ sin of the angle is d/s
+\htmlClass{new}{= \tfrac{\mu_0 I}{4\pi}\cdot\tfrac{2}{d} = \tfrac{\mu_0 I}{2\pi d}} @@ as 28phys5 found
+  </pre>
+  <p data-pid="fb3141">On the loop’s axis every piece sits at the same distance √(R² + z²) and square to the line from it. The parts across the axis cancel round the loop; the parts along it add, each with the share R/√(R² + z²).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s loop">
+B_z = \tfrac{\mu_0 N I}{4\pi}\cdot\tfrac{2\pi R}{R^2 + z^2}\cdot\tfrac{R}{\sqrt{R^2 + z^2}} @@ length round, times share
+= \tfrac{\mu_0 N I R^2}{2(R^2 + z^2)^{3/2}} @@ the field on the axis
+z = 0:\ \ \tfrac{\mu_0 N I}{2R} = \tfrac{4\pi \times 10^{-7} \times 100}{0.2} @@ 
+\htmlClass{new}{B \approx 6.3 \times 10^{-4}\ \text{T};\ \ z = R:\ 2.2 \times 10^{-4}} @@ falling off along the axis
+  </pre>
+  <p data-pid="1629e9">Piece-by-piece technique: <b>where symmetry does not fix the field’s path, add each piece of current’s share μ₀I dl × ŝ/(4πs²) along the wire; for a loop of N turns and radius R it gives μ₀NIR²/(2(R² + z²)^{3/2}) on the axis, μ₀NI/(2R) at the centre.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·phys5.1.1</span><span class="ph understand">understand</span>When is the circulation law not enough to find a current’s field, and how does adding piece by piece give the field on a loop’s axis?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28phys52">
+  <h2 class="sthead"><span class="stno">28phys52</span>A Compass in a Coil Reads the Earth’s Field</h2>
+  <p data-pid="5c1466">Sarah stands a coil of 10 turns, radius 0.1 m, upright in the north to south line, with a compass at its centre. With no current the needle points north. With 0.5 A the coil adds a field to the east, and the needle swings to 57.5°, pointing along the sum of the two fields.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s coil">
+B_c = \tfrac{\mu_0 N I}{2R} = \tfrac{4\pi \times 10^{-7} \times 5}{0.2} \approx 31.4\ \mu\text{T} @@ footing 1, east
+\tan\theta = \tfrac{B_c}{B_h} @@ the needle lies along the sum (21)
+\htmlClass{new}{B_h = \tfrac{31.4}{\tan 57.5^\circ} = \tfrac{31.4}{1.570} = 20.0\ \mu\text{T}} @@ the earth’s level field
+  </pre>
+  <p data-pid="140344">A second reading needs no angle. A needle acts as a small loop of 28phys45’s magnetic strength μ: on a rectangle of sides a and b turned θ from the field, two sides feel BIb in opposite ways, each with lever (a/2) sin θ, so the turning effect is μB sin θ. For small swings that is 24h’s steady swing, with rate squared μB/J, J the needle’s rotational inertia. Count swings with the coil’s field set along the earth’s and then without: μ and J cancel in the ratio.</p>
+  <pre class="lines" data-k="ember" data-label="this page: counting swings">
+\tau = 2 \cdot BIb \cdot \tfrac a2 \sin\theta = \mu B\sin\theta @@ μ = Iab
+\omega^2 = \tfrac{\mu B}{J} @@ small swings (24h)
+\tfrac{f_2^2}{f_1^2} = \tfrac{B_h + B_c}{B_h} = \tfrac{51.4}{20} @@ coil along, then off
+\htmlClass{new}{10 \text{ swings a minute} \to 16.0} @@ the same 20 μT
+  </pre>
+  <p data-pid="eae01d">Coil-compass technique: <b>set a coil’s known field μ₀NI/(2R) square to the earth’s level field and read tan θ = B_coil/B_earth from the needle; or set it along the earth’s field and compare swing rates, whose squares stand as the total fields, so the needle’s own strength cancels.</b> The coil must lie in the north to south line, and iron must be kept away.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·phys5.2.1</span><span class="ph understand">understand</span>How does a coil of known field let a compass needle measure the earth’s field, by its angle or by its swings?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28phys53">
+  <h2 class="sthead"><span class="stno">28phys53</span>Two or Three Coils for a Flat Field</h2>
+  <p data-pid="7688a0">Mike needs the earth’s level field cancelled over a bench, so that a test needle feels nothing. One loop’s field falls off along its axis, by footing 1. Two equal loops of radius R on one axis, a distance 2a apart, with the same current, give a field that is the same on both sides of the middle, so its odd terms in the distance z from the middle cancel. The spacing is chosen to cancel the z² term too, by 23h’s series.</p>
+  <pre class="lines" data-k="ember" data-label="this page: choosing the spacing">
+g(x) = (R^2 + x^2)^{-3/2} @@ footing 1, one coil
+B(z) \propto g(z - a) + g(z + a) @@ two coils
+B = B(0) + \tfrac12 B''(0)\,z^2 + \cdots @@ odd terms cancel (23h)
+B''(0) = 2g''(a) = \tfrac{6(4a^2 - R^2)}{(R^2 + a^2)^{7/2}} @@ 
+a = \tfrac R2:\ \text{spacing equal to the radius} @@ the z² term gone
+B(0) = \big(\tfrac45\big)^{3/2}\tfrac{\mu_0 N I}{R} \approx 0.716\,\tfrac{\mu_0 N I}{R} @@ the field in the middle
+\htmlClass{new}{R = 0.5:\ NI = \tfrac{20 \times 10^{-6} \times 0.5}{0.716\,\mu_0} \approx 11\ \text{A turns}} @@ to cancel 20 μT
+  </pre>
+  <p data-pid="4a8f0d">What is left starts at z⁴: 0.01% off a tenth of a radius from the middle, 0.18% at a fifth. A third coil cancels the z⁴ term as well. With the middle coil of radius R, two outer coils of radius √(4/7) R, a distance √(3/7) R either side, each with 49 turns for every 64 of the middle one, the first term left is z⁶: 0.0002% off at a tenth of a radius, 0.012% at a fifth. Two conditions, z² and z⁴, are met by two choices, the outer coils’ place and their share of turns.</p>
+  <p data-pid="84648d">Flat-field technique: <b>coils on one axis, placed the same on both sides of the middle, cancel every odd term of the field’s change along the axis; two equal coils a radius apart also cancel the z² term, leaving the field flat to z⁴, and a third coil, placed and wound to cancel z⁴ as well, leaves it flat to z⁶.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·phys5.3.1</span><span class="ph understand">understand</span>Why do coils placed the same on both sides of a middle point cancel half the terms of the field’s change, and how are the spacing and turns chosen to cancel more?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28phys54">
+  <h2 class="sthead"><span class="stno">28phys54</span>Magnets Turned a Quarter at a Time</h2>
+  <p data-pid="65fba0">Sarah’s fridge magnet holds the door firmly by one face and hardly at all by the other. Its sheet is not magnetised in one direction: walking along it, the direction of magnetism turns a quarter turn every short step, up, along, down, back, up again. From here on, such a row is a <i>turning row</i>.</p>
+  <p data-pid="f2327f">Take as given what a later rung’s field sums show. A row of magnets pointing alternately up and down with wavelength λ makes, on each side, a field whose arrow turns once each wavelength as you walk along, and whose size falls off as e^(−2πy/λ) with distance y from the row. Above the row the arrow turns one way, below it the other. A row pointing alternately along and back makes the same turning fields, shifted a quarter wavelength. Write each as a turning arrow, as 26elec31 did, and add the two rows a quarter wavelength apart.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the two rows added">
+\text{above: } A e^{ikx} + A e^{ikx} = 2A e^{ikx} @@ the shifts meet in step
+\text{below: } A e^{-ikx} + A e^{-ikx}e^{i\pi} = 0 @@ half a turn apart
+|B| \propto e^{-2\pi y/\lambda} @@ falls off fast
+\lambda = 4\ \text{mm},\ y = 1\ \text{mm}:\ e^{-\pi/2} \approx 0.21 @@ a card in the way
+\htmlClass{new}{\text{four steps a wave: } \tfrac{\sin(\pi/4)}{\pi/4} \approx 0.90} @@ of the smooth row’s field
+  </pre>
+  <p data-pid="554156">So on the strong side the field is twice either row’s, and on the weak side nothing, for a row whose turning is smooth; with only four blocks to a wavelength, a quarter turn each, about nine tenths of that. The field’s reach is set by the wavelength: a fine pattern holds strongly at contact and lets go a millimetre away. Rings of such blocks put a strong even field inside and almost none outside.</p>
+  <p data-pid="b88aa7">Turning-row technique: <b>magnets whose direction turns a quarter turn per block along a row add their fields on one side and cancel them on the other, because the field of the up and down pattern and that of the along and back pattern meet in step on one side and half a turn apart on the other; the field falls off as e^(−2πy/λ), so the wavelength sets its reach.</b> The field sums behind the turning arrows are carried by rung 34.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·phys5.4.1</span><span class="ph understand">understand</span>Why does a row of magnets whose direction turns a quarter turn per block have a strong side and a weak side, and what sets how far its field reaches?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28phys55">
+  <h2 class="sthead"><span class="stno">28phys55</span>Windings That Cancel Their Own Field</h2>
+  <p data-pid="7ade51">Claire needs a 100 Ω resistor for a circuit that switches a million times a second. She winds 200 turns of resistance wire on a former 10 mm across and 50 mm long. Wound plainly, it is also a coil. By 28phys5 the field inside is μ₀NI/ℓ; each turn holds its flux, and by 28elec31 the voltage is N times that flux’s rate of change.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s plain winding">
+V = N A\,\tfrac{\mu_0 N}{\ell}\,I' = L\,I' @@ flux through each turn
+L = \tfrac{\mu_0 N^2 A}{\ell} = \tfrac{4\pi \times 10^{-7} \times 40\,000 \times 7.85 \times 10^{-5}}{0.05} @@ 
+L \approx 79\ \mu\text{H} @@ 
+\htmlClass{new}{\omega L = 2\pi \times 10^6 \times 79 \times 10^{-6} \approx 500\ \Omega} @@ five times the resistance
+  </pre>
+  <p data-pid="ccc0c7">So she winds two windings of 200 Ω each, one over the other in opposite directions, and joins them side by side to give 100 Ω. Each carries half the current, round the former opposite ways, and their fields cancel everywhere except in the thin space between the two layers. What is left is at most about the share that space has of the former’s area: with 0.05 mm between layers, about a fiftieth, under 2 μH.</p>
+  <p data-pid="eb40f2">Folding the wire in half and winding it doubled cancels the field as well, but it lays the two ends side by side, with the whole voltage between neighbouring turns. Turns close together with a voltage between them store charge as 28phys4’s plates do, and that store with the coil rings at 1/√(LC) (26phys4); above that pace the winding acts as a store, not a resistor or coil. In the two opposite windings, the crossing turns of the two layers sit at the same voltage, so little charge moves between them. Coils wound for radios space or criss-cross their turns so that neighbours are far apart, to cut the store the same way.</p>
+  <p data-pid="8ddb34">Self-cancelling technique: <b>wind a resistor as two equal windings in opposite directions joined side by side, so their fields cancel and only the field between the layers is left, a share of about that space’s area over the former’s; keep turns at very different voltages apart, by placing equal voltages together or by spacing and criss-crossing the turns, since the store between them sets the pace above which the winding stops behaving.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·phys5.5.1</span><span class="ph understand">understand</span>How does winding a resistor as two opposite windings cancel its field, and what must be done about the store of charge between its turns?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28phys56">
+  <h2 class="sthead"><span class="stno">28phys56</span>Two Coils That Keep the Note and Lose the Hum</h2>
+  <p data-pid="c7a2b1">Terry’s guitar pickup is a coil round a magnet under the steel strings. The magnet makes each string a small magnet; a vibrating string changes the flux through the coil and makes a voltage (28phys25). But the coil also catches the changing field of an amplifier’s transformer nearby, and 28elec3’s ring of area turns it into a buzz at the mains pace.</p>
+  <p data-pid="aaf875">A second coil beside the first is wound the other way round and sits on a magnet turned the other way up. The string’s flux in it is reversed by the magnet and reversed again by the winding, so its note adds to the first coil’s. The stray field reaches both coils alike, and is reversed only by the winding, so it subtracts.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>source</th><th>coil one</th><th>coil two: magnet flipped</th><th>coil two: winding flipped</th><th>joined</th></tr>
+    <tr><th>the string’s note</th><td>+</td><td>−</td><td>+</td><td>doubled</td></tr>
+    <tr><th>the stray field</th><td>+</td><td>+</td><td>−</td><td>cancelled</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s pickup">
+100 + 100 = 200\ \text{mV} @@ the note
+20 - 20 = 0\ \text{mV} @@ the hum, coils equal
+\htmlClass{new}{20 - 19 = 1\ \text{mV}} @@ coils 5% unequal
+  </pre>
+  <p data-pid="637aa5">The old cousin is a pair of compass needles fixed on one stem pointing opposite ways: the earth’s field turns them equally and oppositely, so it has no hold on the pair, while a coil wound round one needle alone turns it freely. Hum-cancelling technique: <b>join two equal coils wound in opposite directions, each on a magnet of opposite sense, so a signal that reverses with the magnet adds and a stray field that reaches both alike cancels; what is left of the stray field is set by how unequal the coils are and how uneven the stray field is between them.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·phys5.6.1</span><span class="ph understand">understand</span>How do two coils wound opposite ways on magnets of opposite sense keep a signal and lose a stray field, and what limits the cancelling?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28phys57">
+  <h2 class="sthead"><span class="stno">28phys57</span>Why the Air Gap Sets a Coil’s Inductance</h2>
+  <p data-pid="5560b3">Sarah winds a coil of 500 turns on an iron loop of 0.2 m path and 4 cm² section, and cuts a 1 mm gap in the iron. 8elec25 counted the coil’s drive, current times turns, as flow times total hindrance. 28phys5 now says why: the circulation law round the loop, and the measured fact that iron needs only 1/μᵣ of the circulation for the same field, with μᵣ about 2000. The field’s flux out of any closed surface is 0, so the same flux crosses every section of the loop.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s choke">
+\tfrac{B}{\mu_r}\ell + B g = \mu_0 N I @@ circulation round the loop
+\Phi = BA:\ \ \Phi\Big(\tfrac{\ell}{\mu_r\mu_0 A} + \tfrac{g}{\mu_0 A}\Big) = NI @@ drive = flow × hindrance (8elec25)
+\tfrac{0.2}{2000\,\mu_0 A} \approx 2.0 \times 10^5,\ \ \tfrac{0.001}{\mu_0 A} \approx 2.0 \times 10^6 @@ iron, then gap
+V = N\Phi' = \tfrac{N^2}{\mathcal R}\,I' @@ by 28elec31
+\htmlClass{new}{L = \tfrac{500^2}{2.19 \times 10^6} \approx 0.11\ \text{H}} @@ without the gap, 1.26 H
+  </pre>
+  <p data-pid="77ce7c">Why cut a gap that loses nine tenths of the inductance? Iron carries at most about 1.5 T before it fills and stops helping. The current that fills it is the full flux times the total hindrance over the turns. The gap lets the coil carry ten times the current before the iron fills, and its hindrance, unlike the iron’s, does not change with the iron’s state.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the current before the iron fills">
+\Phi_{\max} = 1.5 \times 4 \times 10^{-4} = 6 \times 10^{-4} @@ 
+\text{with gap: } \tfrac{6 \times 10^{-4} \times 2.19 \times 10^6}{500} \approx 2.6\ \text{A} @@ 
+\htmlClass{new}{\text{without: } \tfrac{6 \times 10^{-4} \times 2.0 \times 10^5}{500} \approx 0.24\ \text{A}} @@ 
+  </pre>
+  <p data-pid="bc0e8c">Gap technique: <b>the circulation law round an iron loop, with iron needing 1/μᵣ of the circulation, gives drive = flux × total hindrance, each piece ℓ/(μᵣμ₀A); a coil on the loop has inductance N² over the total hindrance, so a small gap sets the inductance, and it trades inductance for the current the coil can carry before the iron fills.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·phys5.7.1</span><span class="ph understand">understand</span>Why does the circulation law make a coil’s drive equal flux times hindrance, and what does an air gap trade when it sets the inductance?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28phys58">
+  <h2 class="sthead"><span class="stno">28phys58</span>A Transformer of One Winding</h2>
+  <p data-pid="8de70b">Evita needs 115 V from a 230 V supply for a 1150 W tool. A transformer of two windings, by 28elec33, would carry 5 A in its 230 V winding and 10 A in its 115 V one. Instead she uses one winding tapped at its middle: the supply across the whole, the tool across the lower half. The upper half carries the supply’s 5 A; in the lower half the two currents flow opposite ways, so it carries only 10 − 5 = 5 A.</p>
+  <pre class="lines" data-k="ember" data-label="this page: how much winding does the work">
+\text{two windings: } 230 \times 5 + 115 \times 10 = 2300\ \text{VA} @@ volts times amps of copper
+\text{one: } 115 \times 5 + 115 \times (10 - 5) = 1150\ \text{VA} @@ half the copper work
+\text{ratio } a:\ \text{share transformed} = 1 - \tfrac1a @@ the rest passes straight through
+\htmlClass{new}{a = \tfrac{230}{207}:\ 1 - 0.9 = 10\%} @@ a small change is nearly free
+  </pre>
+  <p data-pid="144153">In general, with a ratio a between the high and low voltages, both parts of the winding handle the power times 1 − 1/a; the rest passes along the wire, never through the iron. A small transformer can also be wired with its low-voltage winding in the line, adding or taking away its few volts: a 230 to 12 V transformer so wired turns 230 V into 242 V or 218 V for a 10 A load, while handling only 12 × 10 = 120 VA. The price is that the two sides are joined by wire, so the low side is not separated from the supply as a two-winding transformer’s is.</p>
+  <p data-pid="673b84">One-winding technique: <b>a single winding tapped to give a ratio a carries in its shared part the difference of the two currents, so it handles only the share 1 − 1/a of the power, the rest passing straight through; a small transformer with its low winding in the line adds or takes away its voltage while handling only that voltage times the load current; neither separates the two sides.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·phys5.8.1</span><span class="ph understand">understand</span>Why does a transformer of one tapped winding handle only part of the power it passes, and what does it give up for that saving?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28phys59">
+  <h2 class="sthead"><span class="stno">28phys59</span>Reading a Current Without Touching It</h2>
+  <p data-pid="747cad">Randy must read the current in a busbar. 9meas66 closed an iron ring round a conductor and cancelled its drive with a winding of many turns, and held in trust why only a changing current works. 28elec32 settles it: the bar is a winding of one turn, the ring’s winding has N, so their currents stand as 1 to N, and a steady current changes no flux and passes nothing (28elec34).</p>
+  <p data-pid="87b2e1">For a fast pulse or a current too large for iron, Randy wraps a flexible coil with no iron round the bar and closes its ends. It has n turns a metre, each of area A. The flux through all its turns is nA times the circulation of B round the coil’s path, and by 28phys5’s law that is μ₀ times the current threading it, whatever the path’s shape and wherever the bar sits inside. Currents outside the loop add nothing.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s flexible coil">
+N\Phi = nA\oint B\cdot dr = \mu_0 n A\,I @@ circulation law (28phys5)
+V = M I',\ \ M = \mu_0 n A @@ by 28elec31
+M = 4\pi \times 10^{-7} \times 2000 \times 3 \times 10^{-5} \approx 7.5 \times 10^{-8}\ \text{H} @@ 
+\text{1000 A at 50 Hz: } I'_{\max} = 2\pi \times 50 \times 1000 @@ 
+\htmlClass{new}{V_{\max} \approx 7.5 \times 10^{-8} \times 3.1 \times 10^5 \approx 24\ \text{mV}} @@ then a running total gives I
+  </pre>
+  <p data-pid="aa6bec">The coil reads the current’s rate of change, so its voltage is fed to a running total, which gives the current itself (15). With no iron it never fills, so it reads surges of many thousands of amps, and it reacts fast. It cannot read a steady current.</p>
+  <p data-pid="50efb6">Clip-on technique: <b>a ring of iron round one conductor is a transformer of one turn to N, whose winding carries the current over N while the current changes; a closed coil with no iron, of n turns a metre of area A, gives a voltage μ₀nA times the current’s rate of change whatever the conductor’s place inside, and a running total of that voltage gives the current.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·phys5.9.1</span><span class="ph understand">understand</span>Why does an iron-free closed coil round a conductor read its current’s rate of change whatever the conductor’s position, and how is the current itself recovered?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28phys510">
+  <h2 class="sthead"><span class="stno">28phys510</span>A Balance Whose Coil’s Shape Cancels</h2>
+  <p data-pid="a55e46">Before 2019 the ampere was defined by the pull between two wires (28phys24), and laboratories weighed it with coils on a balance, working out the pull from each coil’s measured shape by footing 1. The coils could not be measured better than a few parts in a million, and that limited the ampere. 21meas84’s balance weighs and then moves one coil, so that its shape cancels. Here the reason is seen for a coil of any shape.</p>
+  <p data-pid="5f1b86">Jean’s coil has flux Φ(z) from the magnet through it, which changes with its height z. Moved up at v, the flux changes at v dΦ/dz, so by 28phys25 its voltage is U = v dΦ/dz. When a current I flows against that voltage the circuit takes power UI from the motion, so the push on the coil is F with Fv = UI, which is F = I dΦ/dz. The same dΦ/dz sits in both, however the coil is wound.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s balance, power for power">
+\text{weighing: } I\,\tfrac{d\Phi}{dz} = mg @@ the push holds the mass
+\text{moving: } U = v\,\tfrac{d\Phi}{dz} @@ the voltage made
+\htmlClass{new}{UI = mgv} @@ dΦ/dz cancels: power for power
+\tfrac{d\Phi}{dz} = 400:\ I = \tfrac{9.81}{400} \approx 0.0245\ \text{A} @@ 1 kg
+U = 400 \times 0.002 = 0.8\ \text{V} @@ at 2 mm/s
+0.8 \times 0.0245 \approx 0.0196 = 9.81 \times 0.002 @@ both sides
+  </pre>
+  <p data-pid="85450c">Power-balance technique: <b>a coil’s push per amp in a magnet and its voltage per unit speed are the same number dΦ/dz, since the power it takes from motion is UI = Fv; so a weighing and a moving run with one coil give m = UI/(gv), free of the coil’s shape, which the older balance had to calculate from measured sizes.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·phys5.10.1</span><span class="ph understand">understand</span>Why are a coil’s push per amp and its voltage per unit speed the same number, and what did that free the weighing of current and mass from?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28phys511">
+  <h2 class="sthead"><span class="stno">28phys511</span>Moves to Watch Out For</h2>
+  <p data-pid="97e48d">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the circulation law gives a loop’s field anywhere}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it fixes the field only where symmetry gives its path; add the pieces instead (28phys51)
+\text{two coils a radius apart: flat everywhere inside}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; flat only near the middle, to the z⁴ term (28phys53)
+\text{opposite windings cancel the note too}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the flipped magnet reverses the note once more, so it adds (28phys56)
+\text{the air gap is waste: close it}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it sets the inductance and lets the coil carry more current before the iron fills (28phys57)
+\text{one winding transforms all the power}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; only the share 1 − 1/a; the rest passes along the wire (28phys58)
+\text{an iron-free coil reads a steady current}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it reads only the rate of change (28phys59)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·phys5.11.1</span><span class="ph understand">understand</span>Which move above treats a field rule as fixing the field where the symmetry it needs is missing, and what rule should be used instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">28·phys5.12.1</span><span class="tagq">do</span>Find the field at the centre of a square loop of wire by adding its four sides piece by piece, and compare it with a round loop of the same width.</div>
+  <div class="chq"><span class="chid">28·phys5.12.2</span><span class="tagq">make</span>Design a set of coils that gives a field changing evenly with distance along the axis, the same size but opposite direction on each side of the middle, and say which terms of the change your design cancels.</div>
+  <div class="chq"><span class="chid">28·phys5.12.3</span><span class="tagq">converse</span>Two coils that cancel a stray field reaching both alike are wound in opposite directions. Say whether every arrangement that cancels such a stray field must also cancel a signal, and how the signal can be kept.</div>
+  <div class="chq"><span class="chid">28·phys5.12.4</span><span class="tagq">edge</span>Say what happens to a coil’s inductance on an iron loop as the gap is made very small and then very large, and which piece of the loop sets it at each extreme.</div>
+  <div class="chq"><span class="chid">28·phys5.12.5</span><span class="tagq">open</span>A balance that ties mass to electrical units is limited by many small effects. Choose one, say how you would find its size, and say what you think would most improve the agreement between different balances.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r28phys4.html">← 28·phys4 · what does a moving wire make?</a><a href="r28phys6.html">28·phys6 · how does flow go round an obstacle? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="536634">The piece-by-piece rule is the <b>Biot-Savart law</b>. Sarah’s coil and compass is a <b>tangent galvanometer</b>, and counting swings the <b>oscillation method</b>; magnetic strength is the <b>magnetic moment</b>. Two coils a radius apart are a <b>Helmholtz coil</b> pair, and the three coils a <b>Maxwell coil</b>. A turning row is a <b>Halbach array</b>, and fridge magnets are a flexible version of one. Claire’s two opposite windings are an <b>Ayrton-Perry winding</b>, the doubled wire a <b>bifilar coil</b>, the spaced and criss-crossed turns <b>basket winding</b> and <b>jumble winding</b>, the store between turns <b>stray capacitance</b> or <b>parasitic capacitance</b>, and its pace the <b>self-resonant frequency</b>; a strip folded back on itself with a half twist is a <b>Möbius resistor</b>. Terry’s pickup is a <b>humbucker</b>, the needles on one stem an <b>astatic</b> pair. The iron loop is a <b>magnetic circuit</b>, its drive <b>magnetomotive force</b>, its hindrance <b>reluctance</b>, μᵣ the <b>relative permeability</b>, and a filled iron <b>saturated</b>. The one-winding transformer is an <b>autotransformer</b>, and the small one in the line a <b>buck-boost transformer</b>. The iron ring is a <b>current transformer</b>, used in a <b>current clamp</b>; the iron-free coil is a <b>Rogowski coil</b>, and its running total an <b>integrator</b>. The older balance is the <b>current balance</b> or <b>ampere balance</b>, and Jean’s the <b>Kibble balance</b>, once the <b>watt balance</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="05f06c">Jean-Baptiste Biot and Félix Savart measured the field of a current in 1820. Claude Pouillet described the tangent galvanometer in 1837, and Carl Friedrich Gauss measured the earth’s field absolutely by deflections and swings in 1832. Hermann von Helmholtz’s name is given to the coil pair, and James Clerk Maxwell set out the three-coil arrangement in his Treatise of 1873. Klaus Halbach proposed his arrays for particle beams in 1980, after John Mallinson’s one-sided flux of 1973. William Ayrton and John Perry described their winding in the 1880s. Seth Lover patented the hum-cancelling pickup, filed in 1955 and granted in 1959. Walter Rogowski and W. Steinhaus described their coil in 1912. Lord Kelvin built current balances in the nineteenth century, and Lord Rayleigh measured with one in the 1880s. Bryan Kibble proposed the moving-coil balance in 1975.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

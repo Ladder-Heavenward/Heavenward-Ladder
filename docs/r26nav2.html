@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>26·nav2 · Can Circles on Circles Track a Planet?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r26mech2.html">← 26·mech2 how do ships push, steer and steady themselves?</a><a href="r26nav3.html">next: 26·nav3 how does a shift in pitch reveal motion? →</a></p>
+  <div class="tags"><span class="tag vcls">celestial navigation</span><span class="tag nav">26·nav2 · navigation</span></div>
+  <h1>Can Circles on Circles Track a Planet?</h1>
+  <p data-pid="99bc15">Can circles on circles track a planet? Watched for months, Mars creeps east among the stars, stops, backs west for about ten weeks, stops again and goes on. Seen from a moving earth, a planet’s place is the sum of two turnings: its own round the sun, and the earth’s, taken the other way. This page reads the backing-up from sight lines, finds the sizes of the orbits from a widest angle, a right angle and two sightings of Mars a Mars year apart, writes a planet’s place as the sum of two turning arrows and times its backing-up, reads 23nav32’s series for the angle from the sun as an off-centre viewpoint, and adds the Moon’s named terms to its mean place. It leans on 26a3’s turning arrow, 21r3’s rate of turn, 21h’s sine and cosine rules, 21k3’s products into sums and 23nav32’s series in the stretch.</p>
+  <p class="gesture" data-pid="b37078">Put the sun at the centre and draw the sight line from the earth. Every angle you can measure from the earth is an angle in a triangle with the sun at one corner, so the sizes come from the sine and cosine rules. Every place is a sum of turning arrows, so its rate of turn, its loops and its periods come from adding turnings: their rates add when the arrows multiply, and their tips add when the arrows add.</p>
+</header>
+
+<section class="class step" data-step="26nav21">
+  <h2 class="sthead"><span class="stno">26nav21</span>Sight Lines That Back Up</h2>
+  <p data-pid="6c0dcf">Sarah plots Mars against the stars every clear night for a year. For most of that year it moves slowly east; around the night it stands opposite the sun, highest at midnight, it moves west. Draw the sun at the centre, the earth on an inner circle and Mars on an outer one, both going the same way round. The earth is faster, and at opposition both are moving the same way, side by side.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the two speeds">
+v_E = \tfrac{2\pi \times 149.6 \times 10^6 \text{ km}}{365.25 \text{ days}} @@ about 29.8 km/s
+v_M = \tfrac{2\pi \times 1.524 \times 149.6 \times 10^6 \text{ km}}{687 \text{ days}} @@ about 24.1 km/s
+\text{gap} = 0.524 \times 149.6 \times 10^6 \approx 78.4 \times 10^6 \text{ km} @@ 
+  </pre>
+  <p data-pid="c258b8">At opposition the earth gains on Mars sideways at the difference of the speeds, and Mars is the gap away. A small angle is an arc over its radius (21a3), so the sight line turns back at that sideways gain over the gap.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mars at opposition">
+\tfrac{24.1 - 29.8}{78.4 \times 10^6} \approx -7.3 \times 10^{-8} \text{ per s} @@ radians
+\times 86\,400 \approx -0.0063 \text{ a day} @@ 
+\htmlClass{new}{\approx -0.36^\circ \text{ a day}} @@ westward among the stars
+  </pre>
+  <p data-pid="ce1c12">Oppositions come round each time the earth gains a whole turn on Mars. The earth turns 1/365.25 of a turn a day, Mars 1/687, so the gain is their difference, and a whole turn takes about 780 days. Seen from Venus or Mercury, the earth would back up the same way; seen from the earth, they back up when they pass between the earth and the sun.</p>
+  <pre class="lines" data-k="ember" data-label="this page: from one backing-up to the next">
+\tfrac{1}{S} = \tfrac{1}{365.25} - \tfrac{1}{687} @@ turns gained a day
+\htmlClass{new}{S \approx 780 \text{ days}} @@ about two years and seven weeks
+  </pre>
+  <p data-pid="9b8001">Passing technique: <b>a planet seems to back up when the earth and it move the same way side by side and the inner one, being faster, overtakes; at that moment the sight line turns at the difference of their speeds over the gap between them; it happens once for every whole turn the inner one gains, every S days, where 1/S is the difference of the two planets’ turns a day.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·nav2.1.1</span><span class="ph understand">understand</span>Why does an outer planet seem to move backward when the earth passes it, and how often does that come round?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26nav22">
+  <h2 class="sthead"><span class="stno">26nav22</span>Sizes From a Widest Angle and a Right Angle</h2>
+  <p data-pid="4a5eec">Mike watches Venus in the evening sky. Night by night it draws away from the sun, then stops and falls back. Its widest angle from the sun is about 46.3°. At that moment the sight line from the earth just touches Venus’s orbit, so it is square to the radius from the sun to Venus (18d3), and the triangle of sun, earth and Venus has its right angle at Venus.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Venus at its widest angle">
+\sin 46.3^\circ = \tfrac{r_V}{r_E} @@ opposite over longest side
+\htmlClass{new}{r_V \approx 0.723\, r_E} @@ in earth distances
+  </pre>
+  <p data-pid="2ab27f">An outer planet never stands between the earth and the sun, so it needs a different right angle. Mike times Mars from opposition, when sun, earth and Mars lie in a line, to the night it stands a right angle from the sun: 106 days. Mars turns once in 687 days, found from the 780 days of footing 1 (1/687 is 1/365.25 less 1/780). In 106 days the earth gains an angle θ on Mars, as seen from the sun; the triangle has its right angle at the earth.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mars at a right angle from the sun">
+\theta = 360^\circ \times 106 \times \big(\tfrac{1}{365.25} - \tfrac{1}{687}\big) @@ 
+\theta \approx 48.9^\circ @@ 
+\cos\theta = \tfrac{r_E}{r_M} @@ side by longest side
+\htmlClass{new}{r_M \approx \tfrac{1}{0.657} \approx 1.52\, r_E} @@ 
+  </pre>
+  <p data-pid="726f17">These are shares of the earth’s distance from the sun. Their size in kilometres waits for one distance measured outright, as 21nav193 found it. Mercury’s widest angle swings from about 18° to about 28° from one showing to the next: its orbit is far from round.</p>
+  <p data-pid="9ccb30">Widest-angle technique: <b>at an inner planet’s widest angle ε from the sun the sight line touches its orbit, so its distance from the sun is sin ε earth distances; an outer planet’s distance is 1/cos θ, where θ is the angle the earth gains on it, seen from the sun, between opposition and the night it stands a right angle from the sun, found from that time and the two planets’ turns a day.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·nav2.2.1</span><span class="ph understand">understand</span>How does the widest angle of an inner planet from the sun give the size of its orbit, and what right angle does an outer planet supply instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26nav23">
+  <h2 class="sthead"><span class="stno">26nav23</span>Mars Fixed From Two Places of the Earth</h2>
+  <p data-pid="34ac92">Joy wants one point of Mars’s orbit, not just its average size. She takes two sightings exactly 687 days apart, a Mars year, so Mars is back at the same point M. The earth is not: in 687 days it goes round 1.881 times, 42.9° short of two turns. The earth’s two places E₁ and E₂ are each one earth distance from the sun S, 42.9° apart as seen from it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the earth’s two places">
+E_1E_2 = 2\sin 21.45^\circ \approx 0.731 @@ the base
+\angle S E_1 E_2 = \tfrac{180^\circ - 42.9^\circ}{2} \approx 68.6^\circ @@ and the same at E₂
+  </pre>
+  <p data-pid="3b7b64">At each sighting she measures the angle between the sun and Mars: 140.1° at E₁ and 116.0° at E₂. Take off the base angles and the triangle E₁E₂M has two known angles on a known base. The sine rule gives a side (21h3), and the cosine rule in the triangle S E₁ M gives Mars’s distance from the sun (21h2).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mars’s distance at that point">
+\angle E_1 = 140.1 - 68.6 = 71.5^\circ @@ 
+\angle E_2 = 116.0 - 68.6 = 47.4^\circ,\ \angle M \approx 61.1^\circ @@ 
+E_1M = \tfrac{0.731 \sin 47.4^\circ}{\sin 61.1^\circ} \approx 0.615 @@ sine rule
+SM^2 = 1 + 0.615^2 - 2(0.615)\cos 140.1^\circ @@ cosine rule
+\htmlClass{new}{SM \approx 1.524 \text{ earth distances}} @@ 
+  </pre>
+  <p data-pid="ecf36d">Each pair of sightings a Mars year apart fixes one point, with its direction from the sun read off the same triangle. Many pairs draw the orbit point by point, with no guess about its shape. Run backwards, sightings of Mars at one point from many places of the earth draw the earth’s own orbit the same way.</p>
+  <p data-pid="964e58">Two-places technique: <b>sightings of an outer planet one of its own periods apart find it at the same point from two places of the earth whose angle apart, seen from the sun, follows from the earth’s period; the base between them and the measured angles from the sun give a triangle, solved by the sine rule, and the cosine rule then gives the planet’s distance from the sun at that point, so many pairs draw its orbit without assuming its shape.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·nav2.3.1</span><span class="ph understand">understand</span>Why are two sightings of an outer planet taken one of its periods apart enough to fix one point of its orbit?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26nav24">
+  <h2 class="sthead"><span class="stno">26nav24</span>A Circle Carried on a Circle</h2>
+  <p data-pid="3c5bcd">Randy builds a model that keeps the earth still. Mars as seen from the earth is Mars’s place less the earth’s place, both measured from the sun. Each is a turning arrow (26a3). So Mars’s place from the earth is a big arrow, Mars’s own, plus a small arrow of one earth distance pointing opposite to the earth’s and turning once a year. From here on, the big circle is the <i>carrier</i> and the small one riding on its tip the <i>rider</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mars from the earth, in earth distances and years">
+z = A e^{i\alpha t} - B e^{i\beta t} @@ carrier less earth
+A = 1.524,\ \alpha = 2\pi \times 0.532 @@ Mars: 365.25 over 687
+\htmlClass{new}{B = 1,\ \beta = 2\pi} @@ the rider: once a year
+  </pre>
+  <p data-pid="6475e9">The sight line turns at the rate of 21r3, which in arrows is the upright part of z̄ z′ over the size of z squared. The slope of each arrow is i times its rate times itself (26d2). Multiplied out, only the angle φ between the two arrows is left.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the sight line’s rate of turn">
+z\,\text{turns at}\ \tfrac{\operatorname{Im}(\bar z\, z\prime)}{|z|^2} @@ (21r3)
+\operatorname{Im}(\bar z\, z\prime) = \alpha A^2 + \beta B^2 - AB(\alpha + \beta)\cos\varphi @@ 
+\varphi = 0:\ (A - B)(\alpha A - \beta B) @@ arrows lined up: opposition
+\htmlClass{new}{\text{back up when } \beta B > \alpha A} @@ the rider’s tip outruns the carrier’s
+  </pre>
+  <p data-pid="8d353f">Backing-up starts and ends where the upright part is zero. φ grows at β less α, once round in 780 days, so the backing-up lasts the share of 780 days that φ spends within that angle of zero.</p>
+  <pre class="lines" data-k="ember" data-label="this page: how long Mars backs up">
+\cos\varphi_0 = \tfrac{\alpha A^2 + \beta B^2}{AB(\alpha + \beta)} = \tfrac{1.235 + 1}{2.335} @@ 
+\cos\varphi_0 \approx 0.957,\ \varphi_0 \approx 16.8^\circ @@ (21m1)
+\htmlClass{new}{\tfrac{2 \times 16.8}{360} \times 780 \approx 73 \text{ days}} @@ about ten weeks
+  </pre>
+  <p data-pid="9e82eb">Circles are only near the truth for Mars, whose orbit is a stretched ellipse; real backings-up run from about two months to about eleven weeks. Rung 32 carries the rest: a sum of enough turning arrows can follow any closed path.</p>
+  <p data-pid="4b1553">Carrier-and-rider technique: <b>a planet’s place seen from the earth is the sum of two turning arrows, its own orbit and the earth’s orbit taken the other way; the sight line turns at the upright part of z̄ z′ over the size of z squared, so it backs up around the moment the arrows line up when the rider’s tip is faster than the carrier’s, for as long as the angle between them stays within the angle where that rate is zero.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·nav2.4.1</span><span class="ph understand">understand</span>Why does the sum of two turning arrows back up around the moment they line up, and what fixes how long the backing-up lasts?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26nav25">
+  <h2 class="sthead"><span class="stno">26nav25</span>The Off-Centre Viewpoint</h2>
+  <p data-pid="4f5afc">23nav32 found the angle from the sun ν from the share of the turn M as a series in the stretch e: ν = M + 2e sin M + (5/4)e² sin 2M. Evita asks what a circle can do toward that. For Mars, e = 0.0934; she lets the planet move on a circle of radius 1, steadily, and looks from different points inside it.</p>
+  <p data-pid="d0a723">If it moves steadily about the circle’s centre and the sun sits e from the centre, the sight lines from the sun and from the centre differ by the sideways part of the e between them over the distance, about e sin M (21a3): only half the first term. Now let it move steadily about a point Q on the far side of the centre, e beyond it, with the sun e on the near side. The sun and Q are 2e apart, so the angles differ by 2e sin M, which is the first term exactly.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mars, three ways, in degrees">
+2e = 0.187 \text{ rad} \approx 10.70^\circ @@ 
+M = 45^\circ:\ 53.19,\ 53.07,\ 49.05 @@ series, Q, centre
+M = 90^\circ:\ 100.70,\ 100.63,\ 95.34 @@ 
+\htmlClass{new}{M = 135^\circ:\ 141.94,\ 142.08,\ 138.55} @@ Q within about 0.14°
+  </pre>
+  <p data-pid="1acdea">From here on, Q is the <i>steady point</i>. The circle with the sun and the steady point on either side of its centre catches the term in e and misses only the term in e², about 0.6° at most for Mars and far less for the earth. The same first term gives the Moon, with e = 0.0549, a swing of 2e ≈ 6.29° either side of its mean place, the largest of the Moon’s terms in the next footing.</p>
+  <p data-pid="b5c2a4">Steady-point technique: <b>the first term 2e sin M of the angle from the sun is the difference between the sight lines from two points 2e apart; so a circle traced steadily about a point e beyond its centre, seen from the sun e on the near side, matches the ellipse to the first power of e, while steady motion about the centre gives only e sin M.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·nav2.5.1</span><span class="ph understand">understand</span>Why does steady motion about a point beyond the circle’s centre catch the first term of the series for the angle from the sun, while steady motion about the centre catches only half of it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26nav26">
+  <h2 class="sthead"><span class="stno">26nav26</span>The Moon’s Named Terms</h2>
+  <p data-pid="7a7706">Claire wants the Moon’s place along its path for a given night. She starts from its mean place L, which runs on steadily, and adds terms, each a sine of a steady angle: M′, the Moon’s share of its turn from nearest point; M, the sun’s, likewise; and D, the Moon’s angle ahead of the sun.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the largest terms, in degrees">
+\lambda = L + 6.29 \sin M\prime @@ the off-centre term (26nav25)
+\quad + 1.27 \sin(2D - M\prime) @@ the first sun term
+\quad + 0.66 \sin 2D @@ the second sun term
+\htmlClass{new}{\quad - 0.19 \sin M} @@ the year’s term
+  </pre>
+  <p data-pid="532ea5">From here on, the <i>stretch-swing term</i> is the one in 2D − M′, the <i>half-month term</i> the one in 2D, and the <i>year’s term</i> the one in M. On a night with D = 45°, M′ = 60° and M = 100°, they add 5.45, 0.64, 0.66 and −0.18, so the Moon stands 6.56° ahead of its mean place.</p>
+  <p data-pid="0ac159">Each period follows from rates adding. A sine of 2D − M′ is the upright part of e to the i(2D − M′), which is e to the 2iD times e to the −iM′ (26b1); so its rate is twice D’s rate less M′’s. D comes round in 29.531 days, M′ in 27.555.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the periods">
+\tfrac{2}{29.531} - \tfrac{1}{27.555} \approx \tfrac{1}{31.8} @@ stretch-swing: 31.8 days
+\tfrac{2}{29.531} = \tfrac{1}{14.77} @@ half-month: 14.77 days
+\htmlClass{new}{M:\ 365.26 \text{ days}} @@ year’s term
+  </pre>
+  <p data-pid="2e5f06">Why each is there. The sun stretches the Moon’s orbit along the sun line, so the Moon’s stretch e swells and shrinks with the angle between the orbit’s long axis and the sun. A stretch that swings as cos 2(D − M′), times 23nav32’s sin M′, turns by 21k3 into sines of sums and differences, and one of them is 2D − M′. The half-month term is the sun hurrying the Moon toward new and full and holding it back at the quarters, twice a month. The year’s term is the sun’s pull, stronger in early January when the earth is nearest, lengthening the Moon’s month a little.</p>
+  <p data-pid="eaadd3">Each term here is read alone. The slow wanderings that the terms’ periods make together are beats, and rung 32 carries them. The Moon’s nearest point itself turns round once in about 8.85 years, which is why M′ comes round in 27.555 days and not the 27.322 the Moon takes against the stars.</p>
+  <p data-pid="efb30f">Named-terms technique: <b>the Moon’s place is its mean place plus a sum of sines of steady angles built from the Moon’s and the sun’s shares of their turns and the Moon’s angle ahead of the sun; the period of each term follows by adding the rates of the angles in it, as turning arrows multiply; and each term has a cause in the sun’s pull, the largest after the off-centre term coming from the sun swelling and shrinking the Moon’s stretch.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·nav2.6.1</span><span class="ph understand">understand</span>How does the period of a term in a sum of sines follow from the steady angles it is built from, and why must a stretch that swells and shrinks add new terms?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26nav27">
+  <h2 class="sthead"><span class="stno">26nav27</span>Moves to Watch Out For</h2>
+  <p data-pid="85fce9">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{backing up, so the planet turns round}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it only seems to: the earth overtakes it (26nav21)
+\text{outer planet: } r = \sin(\text{widest angle})\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; an outer planet has no widest angle; use the right angle from the sun (26nav22)
+\text{two sightings a year apart fix Mars}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; they must be a Mars year apart, so Mars is at the same point (26nav23)
+\text{rider bigger, so it must back up}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the rider’s tip speed must beat the carrier’s, not its size (26nav24)
+\text{steady about the centre, sun } e \text{ off}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; that gives e sin M, half the first term; move the steady point beyond the centre (26nav25)
+\text{period of } \sin(2D - M\prime) \text{ is twice } D\text{’s}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; rates add: twice D’s rate less M′’s (26nav26)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·nav2.7.1</span><span class="ph understand">understand</span>Which move above judges whether the sum of two turning arrows backs up by the sizes of the arrows alone, and what must be compared instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">26·nav2.8.1</span><span class="tagq">do</span>Choose an outer planet’s distance and period on circles, find how often it backs up, how fast its sight line turns at the middle of a backing-up, and how long the backing-up lasts.</div>
+  <div class="chq"><span class="chid">26·nav2.8.2</span><span class="tagq">make</span>Make up a carrier and a rider with sizes and rates, plot the sum of the arrows through a few turns, and check that the loops fall where the arrows line up.</div>
+  <div class="chq"><span class="chid">26·nav2.8.3</span><span class="tagq">converse</span>A steady point beyond the centre catches the first term of the angle from the sun. Decide whether a circle that catches that term must have its steady point there, and give a reason.</div>
+  <div class="chq"><span class="chid">26·nav2.8.4</span><span class="tagq">edge</span>Say what happens to the backing-up of an outer planet as its orbit grows larger and larger, and what happens to it as its orbit shrinks toward the earth’s.</div>
+  <div class="chq"><span class="chid">26·nav2.8.5</span><span class="tagq">open</span>A sum of enough turning arrows follows any closed path. Say what would decide how many arrows a planet’s path needs to be followed to a given angle, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r26mech2.html">← 26·mech2 · how do ships push, steer and steady themselves?</a><a href="r26nav3.html">26·nav3 · how does a shift in pitch reveal motion? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="071854">Backing-up is <b>apparent retrograde motion</b>, its turning points <b>stationary points</b>, the time between backings-up the <b>synodic period</b> and the time against the stars the <b>sidereal period</b>; a planet opposite the sun is at <b>opposition</b>, and one a right angle from the sun at <b>quadrature</b>. The widest angle is the <b>greatest elongation</b>, the earth distance the <b>astronomical unit</b>, and fixing Mars from two places of the earth <b>Kepler’s triangulation</b>, part of the <b>Copernican</b> way of finding <b>planetary distances</b>. The carrier is the <b>deferent</b> and the rider the <b>epicycle</b>; the steady point is the <b>equant</b>, a circle with the sun off its centre an <b>eccentric</b>, and placing sun and equant either side of the centre the <b>bisection of the eccentricity</b>. ν is the <b>true anomaly</b>, M the <b>mean anomaly</b> and their difference the <b>equation of the centre</b>. The Moon’s mean place is its <b>mean longitude</b>, D its <b>mean elongation</b>; the stretch-swing term is the <b>evection</b>, the half-month term the <b>variation</b>, the year’s term the <b>annual equation</b>, all <b>lunar inequalities</b>. The month of M′ is the <b>anomalistic month</b>, of D the <b>synodic month</b>; the turning of the nearest point is <b>apsidal precession</b>, and the slow backward turning of the line where the Moon’s path crosses the sun’s is the regression of the <b>lunar nodes</b>, once in about 18.6 years.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="650d2e">Apollonius of Perga described the deferent and epicycle around 200 BC, and Hipparchus used them for the sun and Moon around 150 BC. Claudius Ptolemy, around AD 150, added the equant and found the evection. Nicolaus Copernicus gave the sizes of the planets’ orbits in earth distances in 1543. Tycho Brahe found the variation in the 1590s, and he and Johannes Kepler the annual equation. Kepler fixed points of Mars’s orbit from sightings 687 days apart, found that the best circle with an equant missed Tycho’s observations by up to eight minutes of arc, and published the ellipse in 1609. The name evection is due to Ismaël Boulliau in the 1640s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

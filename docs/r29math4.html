@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>29·math4 · What Can Cross-Ratios Measure?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r29math3.html">← 29·math3 how does an arrow turn on a curved surface?</a><a href="r29math5.html">next: 29·math5 what does curvature say about a closed curve? →</a></p>
+  <div class="tags"><span class="tag vcls">geometry</span><span class="tag math">29·math4 · mathematics</span></div>
+  <h1>What Can Cross-Ratios Measure?</h1>
+  <p data-pid="d1d5cf">What can cross-ratios measure? 29q3 found one number made from four points on a line that every painter’s move keeps, and used it to measure a photograph. This page uses the same number to measure distance in a drawing of the disc plane whose lines are straight, and to measure angles through two points that no real picture shows. It follows a star drawn inside a pentagon back to a painter’s copy of the pentagon, builds a plane where a famous figure fails to close, writes a line in space by six numbers, and finds depth from two photographs with one 3 × 3 grid.</p>
+  <p class="gesture" data-pid="c2e7a2">Painter’s moves keep straight lines and the four-point ratio, nothing more. So anything to be measured must be built from straight lines and four-point ratios, against some fixed figure: a circle for distance, two unseen points for angle, a second eye for depth. When a figure seems to need more, check whether the plane it lives in sits inside a space of three dimensions at all.</p>
+</header>
+
+<section class="class step" data-step="29math41">
+  <h2 class="sthead"><span class="stno">29math41</span>Distance From Four Points on a Chord</h2>
+  <p data-pid="6c22cb">Randy wants a drawing of the disc plane (29c) in which every line can be drawn with a ruler. Inside a circle of radius 1, he lets the lines be the straight chords. On a chord with ends A and B, the distance between two points P and Q, in the order A, P, Q, B, must come from the four points alone.</p>
+  <p data-pid="3f0179">From here on, the <i>chord plane</i> is the inside of a circle with its chords as lines and the distance below. Chord-distance technique: <b>in the chord plane, d(P, Q) = ½ ln(|AQ| |PB| / (|AP| |QB|)), half the log of a four-point ratio of P, Q and the chord’s ends; it adds along each chord, every painter’s move that keeps the circle keeps it, and the map w = 2z/(1 + |z|²) carries the disc plane onto the chord plane, lines to chords and distance to distance.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: why it works">
+\tfrac{|AR|\,|PB|}{|AP|\,|RB|} = \tfrac{|AQ|\,|PB|}{|AP|\,|QB|}\cdot\tfrac{|AR|\,|QB|}{|AQ|\,|RB|} @@ ratios multiply, so logs add (17)
+\text{moves keeping the circle keep } A, B \text{ as ends} @@ four-point ratio kept (29q3)
+|z|^2 + 1 = 2x\sec\alpha @@ a disc-plane line, ending at e^(±iα)
+\mathrm{Re}\,w = \tfrac{2x}{1 + |z|^2} = \cos\alpha @@ its image: a straight chord
+\htmlClass{new}{r = \tfrac{2\rho}{1 + \rho^2}:\ \tfrac12\ln\tfrac{1 + r}{1 - r} = \ln\tfrac{1 + \rho}{1 - \rho}} @@ from the centre: the disc distance (29d4)
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s drawing">
+P = 0,\ Q = 0.8,\ A = -1,\ B = 1 @@ along a diameter
+\tfrac12\ln\tfrac{1.8 \times 1}{1 \times 0.2} = \tfrac12\ln 9 = \ln 3 @@ the chord distance
+\rho = 0.5:\ \ \tfrac{2 \times 0.5}{1 + 0.25} = 0.8 @@ the disc point that lands at 0.8
+\htmlClass{new}{d_{\text{disc}}(0, 0.5) = \ln 3} @@ the same distance (29n2)
+  </pre>
+  <p data-pid="8f9268">Lines are straight in the chord plane, but angles are not true there, except at the centre. The same half log of four points gives a distance inside any region with no dents, a triangle or an oval, with its straight lines as the shortest paths.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·math4.1.1</span><span class="ph understand">understand</span>How is distance measured in the chord plane, and why do painter’s moves that keep the circle keep it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29math42">
+  <h2 class="sthead"><span class="stno">29math42</span>Angle From Four Lines Through a Point</h2>
+  <p data-pid="4dd074">Jean’s map shows two roads crossing, one running east, with slope 0, and one with slope 1, at an eighth of a turn between them. Painter’s moves do not keep angles, so an angle must be a four-point ratio against something fixed. The fixed things are two lines through the crossing that no real map shows, with slopes i and −i (25).</p>
+  <p data-pid="cb188f">Lines through one point are named by their slopes t, and a painter’s move fixing the point changes slopes by a four-number map (25f4), so the four-point ratio of four slopes is kept (29q3). In 29q2’s notation the two lines head for the points at infinity [1 : i : 0] and [1 : −i : 0]. Angle-ratio technique: <b>two lines through a point at angles α and β to the floor make the four-point ratio e^(2i(α − β)) with the lines of slope i and −i through that point; so the angle between them is (1/2i) times a logarithm of that ratio, fixed up to whole multiples of π.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: why">
+\tan\alpha - i = \tfrac{\sin\alpha - i\cos\alpha}{\cos\alpha} = \tfrac{-i\,e^{i\alpha}}{\cos\alpha} @@ e^(iα) = cos α + i sin α (26a)
+\tan\alpha + i = \tfrac{i\,e^{-i\alpha}}{\cos\alpha} @@ the same way
+\tfrac{(\tan\alpha - i)(\tan\beta + i)}{(\tan\beta - i)(\tan\alpha + i)} = \tfrac{e^{i\alpha}e^{-i\beta}}{e^{i\beta}e^{-i\alpha}} @@ the four-point ratio (29q3); cos α cos β cancels
+\htmlClass{new}{= e^{2i(\alpha - \beta)},\ \ \alpha - \beta = \tfrac{1}{2i}\log(\cdot)} @@ every logarithm (26c1)
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s roads">
+\tfrac{(1 - i)(0 + i)}{(0 - i)(1 + i)} = \tfrac{1 + i}{1 - i} = i @@ slopes 1 and 0
+\mathrm{Log}\,i = i\tfrac{\pi}{2} @@ main value (26c2)
+\htmlClass{new}{\tfrac{1}{2i}\cdot i\tfrac{\pi}{2} = \tfrac{\pi}{4}} @@ an eighth of a turn
+  </pre>
+  <p data-pid="092e08">So distance in the chord plane and angle in the flat plane are the same kind of thing: half a logarithm of a four-point ratio, measured against a fixed figure. For distance the figure is a circle; for angle it is the pair of points at infinity that every circle passes through, as the cellar explains.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·math4.2.1</span><span class="ph understand">understand</span>How can an angle between two lines be written as a four-point ratio, and why is it fixed only up to whole multiples of half a turn?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29math43">
+  <h2 class="sthead"><span class="stno">29math43</span>Stars Inside Pentagons</h2>
+  <p data-pid="a4f1d4">Joy draws a pentagon, joins each corner to the two corners not beside it, and gets a star with a small pentagon at its middle. She does the same to the small pentagon, and again. For a pentagon with equal sides and angles, each new pentagon is the old one turned a half turn and shrunk by about 0.382. For a lopsided pentagon the shapes look different each time, yet they are not.</p>
+  <p data-pid="359508">From here on, the <i>star map</i> sends a polygon P₁ … Pₙ to the polygon whose corner Qᵢ is where the diagonals Pᵢ₋₁Pᵢ₊₁ and PᵢPᵢ₊₂ meet, found by 29q2’s meet-by-cross. The <i>corner ratio</i> at a corner is the four-point ratio of the slopes of the lines from it to the other four corners in order; painter’s moves keep it, as in 29math42. Star-map technique: <b>the star map sends every pentagon to a painter’s copy of itself, with the corners relabelled; and applied twice it sends every hexagon to a painter’s copy of itself.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s lopsided pentagon">
+(0, 0),\ (4, 0),\ (5, 3),\ (2, 5),\ (-1, 2) @@ the corners
+Q_1 = (\tfrac85, \tfrac{24}{25}),\ \ Q_2 = (\tfrac{100}{31}, \tfrac{60}{31}),\ \dots @@ meet by cross
+\text{at } (0, 0):\ \tfrac{(0 - \frac52)(\frac35 + 2)}{(\frac35 - \frac52)(0 + 2)} = \tfrac{65}{38} @@ slopes 0, 3/5, 5/2, −2
+P:\ \tfrac{65}{38},\ \tfrac{85}{63},\ \tfrac{323}{143},\ \tfrac{133}{100},\ \tfrac{91}{51} @@ the five corner ratios
+\htmlClass{new}{Q:\ \tfrac{133}{100},\ \tfrac{91}{51},\ \tfrac{65}{38},\ \tfrac{85}{63},\ \tfrac{323}{143}} @@ the same five, moved round by three
+  </pre>
+  <p data-pid="3c7995">Why equal corner ratios mean a painter’s copy: a painter’s move can send any four points, no three in a line, to any other four, since its 3 × 3 grid has eight free numbers up to a multiple and each point fixes two. Send four corners of the new pentagon to the matching four of the old. The lines from two of them to the fifth corner are then fixed by their corner ratios, so the fifth corners match too. That the ratios agree for every pentagon, and the hexagon’s case, are checked here on examples and held in trust in general; the algebra with letters is long.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·math4.3.1</span><span class="ph understand">understand</span>What does the star map do to a pentagon, and why do equal corner ratios mean the new pentagon is a painter’s copy of the old?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29math44">
+  <h2 class="sthead"><span class="stno">29math44</span>A Plane Where a Famous Figure Fails</h2>
+  <p data-pid="624c19">Sarah draws a plane on squared paper where every line that climbs to the right bends as it crosses the upright axis: left of it the line keeps its slope m, right of it the slope doubles to 2m. Lines that are upright, level or falling stay straight.</p>
+  <p data-pid="e10260">Two triangles ABC and A′B′C′ are <i>in perspective from a point</i> O when the lines AA′, BB′, CC′ all pass through O. In the flat plane, if AB is parallel to A′B′ and AC to A′C′, then BC is parallel to B′C′: the stretch about O by k that sends A to A′ sends line AB to the parallel line through A′, so it sends B to B′, likewise C to C′, and B′ − C′ = k(B − C). Bent-plane technique: <b>in Sarah’s plane any two points lie on exactly one line and through a point off a line passes exactly one line that never meets it, yet two triangles can be in perspective from a point with two pairs of sides parallel and the third pair meeting; so the parallel-sides figure cannot be proved from those two rules alone.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: one line through two points">
+y = mx + b\ (x \le 0),\ \ y = 2mx + b\ (x > 0) @@ a bent line, m > 0
+(x_1, y_1),\ (x_2, y_2),\ x_1 < 0 < x_2,\ y_1 < y_2 @@ points across the axis, climbing
+y_2 - y_1 = 2mx_2 - mx_1 @@ subtract the two conditions
+\htmlClass{new}{m = \tfrac{y_2 - y_1}{2x_2 - x_1} > 0,\ \text{one line}} @@ and lines with the same m never meet
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: the figure that will not close">
+O = (-6, 0);\ A, B, C = (-4, 2), (-5, -3), (-2, -1) @@ k = 2: X′ = 2X + (6, 0)
+A^{\prime}, B^{\prime}, C^{\prime} = (-2, 4), (-4, -6), (2, -2) @@ only C′ right of the axis
+AB, A^{\prime}B^{\prime}:\ \text{slope } 5;\ \ AC, A^{\prime}C^{\prime}:\ -\tfrac32 @@ parallel pairs, nothing bent
+BC:\ y = \tfrac23 x + \tfrac13;\ \ B^{\prime}C^{\prime}:\ y = \tfrac12 x - 4\ (x \le 0) @@ B′C′ crosses the axis climbing: m = 1/2
+\htmlClass{new}{BC \text{ and } B^{\prime}C^{\prime} \text{ meet at } (-26, -17)} @@ not parallel
+  </pre>
+  <p data-pid="d66fa4">The flat proof used a stretch about O, and Sarah’s plane has none that keeps its lines. The figure always closes in a plane that sits inside a space of three dimensions, and in every plane given coordinates by a number system; so Sarah’s plane is neither.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·math4.4.1</span><span class="ph understand">understand</span>Why does the parallel-sides figure close in the flat plane, and how does a plane with bent lines show it cannot follow from the rules about lines through points alone?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29math45">
+  <h2 class="sthead"><span class="stno">29math45</span>Six Numbers for a Line in Space</h2>
+  <p data-pid="bd94ff">Claire strings washing lines across a garden, and wants to know which pairs touch. 27math1 tested two lines by a 3 × 3 determinant made from a point on each. A line has many points, though; a better name for it would not depend on which one was picked.</p>
+  <p data-pid="ce8021">From here on, a line through P with direction d has <i>line numbers</i> (d, m), with m = P × d its <i>turning part</i>. Any other point P + td gives the same m, since d × d = 0 (27k3); the six numbers are fixed up to one common multiple, and d · m = 0. Line-number technique: <b>two lines with line numbers (d₁, m₁) and (d₂, m₂) lie in one plane, and so meet or run parallel, exactly when d₁ · m₂ + d₂ · m₁ = 0; otherwise they pass at a clearance |d₁ · m₂ + d₂ · m₁| / |d₁ × d₂|; and the point of a line nearest O is d × m / |d|².</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: why the one sum">
+(P_1 - P_2)\cdot(d_1 \times d_2) = 0 @@ one plane (27math1)
+P_1\cdot(d_1 \times d_2) = d_2\cdot(P_1 \times d_1) = d_2\cdot m_1 @@ the triple product turns round (27)
+P_2\cdot(d_1 \times d_2) = -d_1\cdot(P_2 \times d_2) = -d_1\cdot m_2 @@ and swaps sign
+\htmlClass{new}{(P_1 - P_2)\cdot(d_1 \times d_2) = d_1\cdot m_2 + d_2\cdot m_1} @@ clearance: 27math3’s formula
+d \times (P \times d) = |d|^2 P - (d\cdot P)\,d @@ the foot of the square from O
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s lines">
+\text{1: } d = (1, 0, 0),\ m = (0, 2, 0) @@ through (0, 0, 2), along the garden at height 2
+\text{2: } d = (0, 2, 2),\ m = (-4, -2, 2) @@ through (1, −1, 1)
+-4 + 4 = 0 @@ they touch, at (1, 0, 2)
+\text{3: } d = (0, 2, 2),\ m = (-2, -2, 2) @@ through (1, −1, 0)
+\htmlClass{new}{-2 + 4 = 2:\ \ \text{clearance } \tfrac{2}{2\sqrt2} \approx 0.71} @@ |d₁ × d₃| = |(0, −2, 2)|
+  </pre>
+  <p data-pid="89eb4d">The test sum is a two-slot reading of the six numbers that is the same with the slots swapped (27h2), and a line read against itself gives 2d · m = 0. So the lines of space are the points of one quadric in a six-number space, taken up to multiples.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·math4.5.1</span><span class="ph understand">understand</span>What are the six numbers of a line in space, and how does one sum of them say whether two lines meet?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29math46">
+  <h2 class="sthead"><span class="stno">29math46</span>Depth From Two Pictures</h2>
+  <p data-pid="fdfe89">Mike photographs a garden from two cameras side by side, B = 0.1 m apart, both facing the same way, each a painter’s window at distance 1 (29q1). A gnome shows at across-place u = 0.05 in the left picture and u′ = 0.03 in the right, on the same row.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s gnome">
+u = \tfrac{x}{z},\ \ u^{\prime} = \tfrac{x - B}{z} @@ the painter’s window, eyes B apart
+u - u^{\prime} = \tfrac{B}{z} @@ subtract
+\htmlClass{new}{z = \tfrac{0.1}{0.05 - 0.03} = 5 \text{ m}} @@ near things shift more
+  </pre>
+  <p data-pid="bdd70a">In general the second eye sits at b and its window is turned by a turn grid T (27o), so a point seen along p from the first eye is seen along Tp′ from the second, with p = (u, w, 1). The rays and b lie in one plane through the first eye. The map x ↦ b × x is straight, so it has a grid, written [b]× (27d1). Two-view technique: <b>matching picture points p and p′ obey pᵀ G p′ = 0 for the one grid G = [b]× T; so the match of p′ lies on the line [G p′] of the first window, every such line passes through the picture of the second eye, and the depth comes from solving s p = b + s′ T p′ for s and s′.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: why one grid">
+p\cdot(b \times T p^{\prime}) = 0 @@ three vectors in one plane (27math1)
+b \times x = [b]_{\times}\,x @@ columns b × e_j (27d1)
+p^{\mathsf T}\,[b]_{\times}T\,p^{\prime} = 0 @@ G = [b]× T
+b^{\mathsf T}[b]_{\times} = 0 @@ b · (b × x) = 0: b lies on every line
+\htmlClass{new}{T = I,\ b = (B, 0, 0):\ \ G p^{\prime} = (0, -B, Bw^{\prime})} @@ p · Gp′ = B(w′ − w): the same row
+  </pre>
+  <p data-pid="2bdb09">So a search for a match runs along one line, not over the whole picture. When b and T are not known, each match gives one straight condition on the nine entries of G, and eight matches fix G up to a multiple by elimination (27l). With noisy matches the two rays nearly meet, and the depth is taken where they pass closest (27math3).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·math4.6.1</span><span class="ph understand">understand</span>What does the one grid between two pictures say about a pair of matching points, and how does it shorten the search for a match?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29math47">
+  <h2 class="sthead"><span class="stno">29math47</span>Moves to Watch Out For</h2>
+  <p data-pid="d9d589">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{chord-plane distance is the flat length along the chord}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it is half the log of a four-point ratio with the chord’s ends (29math41)
+\text{the angle is exactly } \tfrac{1}{2i}\,\mathrm{Log}\text{ of the ratio}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a logarithm has many values; the angle is fixed up to multiples of π (29math42)
+\text{the star map gives back the same pentagon}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it gives a painter’s copy, with the corners relabelled (29math43)
+\text{one line per two points and one parallel, so the figure closes}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; Sarah’s bent plane keeps both rules and the figure fails (29math44)
+\text{two lines not parallel must meet}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; in space they meet only when d₁ · m₂ + d₂ · m₁ = 0 (29math45)
+\text{a match may be anywhere in the other picture}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; it lies on the one line [G p′] (29math46)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·math4.7.1</span><span class="ph understand">understand</span>Which move above forgets that lines in space can miss each other, and what single sum decides it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">29·math4.8.1</span><span class="tagq">do</span>Find the line numbers of two lines of your own in space, decide whether they meet, and check by finding the meeting point or the clearance.</div>
+  <div class="chq"><span class="chid">29·math4.8.2</span><span class="tagq">make</span>Make a pentagon of your own, draw its star map, and compute the corner ratios of both to see them match.</div>
+  <div class="chq"><span class="chid">29·math4.8.3</span><span class="tagq">converse</span>Lines that meet have test sum zero. If the test sum is zero, must the lines meet? Say what else can happen and how the directions tell.</div>
+  <div class="chq"><span class="chid">29·math4.8.4</span><span class="tagq">edge</span>Say what happens to the chord-plane distance as one of the two points moves out to the circle, and what happens to the depth from two pictures as the shift between them falls to zero.</div>
+  <div class="chq"><span class="chid">29·math4.8.5</span><span class="tagq">open</span>The star map sends polygons with many corners to new ones, and their shapes up to painter’s moves wander. Choose a polygon with many corners, follow it through several steps, and say what you would have to show about where it goes.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r29math3.html">← 29·math3 · how does an arrow turn on a curved surface?</a><a href="r29math5.html">29·math5 · what does curvature say about a closed curve? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="a707e6">The four-point ratio is the <b>cross-ratio</b>. The chord plane is the <b>Beltrami-Klein model</b> or <b>projective model</b> of the hyperbolic plane, its distance the <b>Cayley-Klein metric</b>, and the same rule inside any convex region the <b>Hilbert metric</b>. The lines of slope ±i head for the <b>circular points at infinity</b>, through which every circle passes, and the angle rule is <b>Laguerre’s formula</b>. The star map is the <b>pentagram map</b>, and a corner ratio is one of its <b>corner invariants</b>. Sarah’s plane is the <b>Moulton plane</b>; the figure is <b>Desargues’ configuration</b>, and a plane where it fails is a <b>non-Desarguesian plane</b>. Line numbers are <b>Plücker coordinates</b>, with the direction and the <b>moment</b>; the test sum is the <b>reciprocal product</b>, and the six-number quadric is the <b>Klein quadric</b>. The one grid is the <b>essential matrix</b>, or the <b>fundamental matrix</b> when the windows’ scales are not known; [G p′] is an <b>epipolar line</b>, the picture of the other eye an <b>epipole</b>, depth from a shift is <b>stereo disparity</b>, and the eight-match method is the <b>eight-point algorithm</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="d44542">Girard Desargues published his figure about 1639 and Arthur Cayley built distance from a fixed conic in 1859; Edmond Laguerre gave his angle formula in 1853. Eugenio Beltrami drew the chord plane in 1868, Felix Klein named the metric’s place in 1871, and David Hilbert gave his metric for convex regions in 1895. Julius Plücker wrote lines by six numbers in the 1860s. Forest Ray Moulton described his plane in 1902. Richard Schwartz introduced the pentagram map in 1992; that pentagons return to painter’s copies was known to Theodore Motzkin and others earlier (not yet revisited). H. Christopher Longuet-Higgins gave the essential matrix and the eight-match method in 1981.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

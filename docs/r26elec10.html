@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>26·elec10 · How Does a Radio Pick Out One Station?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r26cvl.html">← 26·cvl how do waves carry energy, and what if a load outruns them?</a><a href="r26elec2.html">next: 26·elec2 how do many wires aim one beam? →</a></p>
+  <div class="tags"><span class="tag vcls">radio and antennas</span><span class="tag elec">26·elec10 · electrical engineering</span></div>
+  <h1>How Does a Radio Pick Out One Station?</h1>
+  <p data-pid="709270">How does a radio pick out one station? 26phys4 tuned one coil and one store to the station wanted, and 26phys5 found the catch: one tuned circuit cannot keep a station’s whole band and also shut out its neighbour. This page builds the rest of a receiver. Tuned stages are set in a row and pulled a little apart so that their product has a flat top and steep sides. Feedback sharpens a single tuned circuit, or lets it grow and quenches it. Two mixers a quarter turn apart bring a station straight down to sound, and mixing twice cancels a drifting oscillator. Then the message is taken off the wave, from its swelling outline or from its swing in pace, and the receiver’s own oscillator is set to any pace wanted by counting cycles or by adding steps round a counter that wraps. Everything here leans on 26phys5’s band, 21phys75’s mixing, 24elec2’s RC time and 26a’s turning arrow.</p>
+  <p class="gesture" data-pid="f69a80">Write every swing as a turning arrow and every tuned circuit as the share of power it passes. Stages in a row multiply their shares; feedback moves the resistance; a mixer multiplies by a turning arrow and so shifts every pace by the same amount. To make a pace, count: divide a fast one by a whole number, or add a fixed step to a counter each tick and read the turn it has reached.</p>
+</header>
+
+<section class="class step" data-step="26elec101">
+  <h2 class="sthead"><span class="stno">26elec101</span>Tuned Stages in a Row</h2>
+  <p data-pid="c2f4b4">Joy’s receiver shifts every station to one fixed pace, 455 kHz, by mixing (21phys75), and amplifies it there in two tuned stages. 26phys5 gave one stage’s share of power. Measure the distance from the centre in half bands: from here on, x is the <i>detune</i>, the gap from the centre over half the band.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one stage, then two in a row">
+x = \tfrac{2Q\,(f - f_0)}{f_0} @@ the detune (26phys5)
+\text{one stage: } \tfrac{1}{1 + x^2} @@ half power at x = 1
+\text{two alike: } \tfrac{1}{(1 + x^2)^2} @@ shares multiply
+\htmlClass{new}{x = 1:\ \tfrac14} @@ the band’s own edges cut
+  </pre>
+  <p data-pid="564aa6">Two stages tuned alike cut the neighbours harder but also cut the station’s own high notes. So Joy tunes one stage a half band high and the other a half band low, at x = 1 and x = −1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two stages pulled apart">
+\big(1 + (x - 1)^2\big)\big(1 + (x + 1)^2\big) @@ 
+= (2 + x^2)^2 - 4x^2 = 4 + x^4 @@ the x² terms cancel
+\text{share} = \tfrac{4}{4 + x^4} @@ scaled to 1 at the centre
+\htmlClass{new}{x = 1:\ 0.8;\quad x = 4:\ 0.015} @@ flat top, steep sides
+  </pre>
+  <p data-pid="b35854">Several stages tuned together at the station’s own pace, with no shift, make a receiver too, but a fixed Q gives a band f₀/Q that widens as the dial goes up; shifting every station to one pace first lets the stages be set once. Two tuned circuits coupled just enough give the same flat top as two stages pulled apart. Stagger technique: <b>tuned stages in a row multiply their shares of power, so stages tuned alike steepen the sides but round off the top; pulling two stages apart by half a band each way cancels the x² term and leaves a share 4/(4 + x⁴), flat across the band and falling as the fourth power outside it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·elec10.1.1</span><span class="ph understand">understand</span>Why do tuned stages in a row multiply their shares, and why does pulling two stages apart give a flatter top than tuning them alike?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26elec102">
+  <h2 class="sthead"><span class="stno">26elec102</span>Feedback That Sharpens a Tuned Circuit</h2>
+  <p data-pid="6f7914">Mike’s one-transistor set has a tuned circuit with Q = 50, too blunt to part two stations. He feeds a little of the amplified swing back into the coil, in step with the current. Each swing the feedback puts back some of the energy the resistance takes out. 26phys4 wrote the circuit as a damped spring, Lq″ + Rq′ + q/C = 0; feedback in step works as a resistance below zero added to R.</p>
+  <pre class="lines" data-k="ember" data-label="this page: feedback cancels most of R">
+R_{\text{net}} = R - R_f @@ feedback in step
+Q = \tfrac{\omega_0 L}{R_{\text{net}}} @@ 26phys5’s Q
+R_f = 0.9R:\ Q = 50 \times 10 = 500 @@ a band a tenth as wide
+\htmlClass{new}{R_f \ge R:\ \text{the swing grows}} @@ the circuit rings by itself
+  </pre>
+  <p data-pid="eaa08d">Turned up past R, the circuit no longer waits for a station: it oscillates at its own pace (26·cb24’s spring with the damping below zero). Mike sets the knob just short of that edge. A separate stage that feeds back into a fixed tuned circuit this way, to sharpen one already in a receiver, does the same job.</p>
+  <p data-pid="5ca446">Feedback can also come uninvited. An amplifying part leaks a little of its output back to its input through a tiny stray capacitance, and in a tuned stage that leak can make it ring. Feeding back an equal leak turned half a turn, through a small capacitor of the same size from a point where the swing is reversed, cancels it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a leak and its cancelling twin">
+\text{leak: } i\omega C_s\,V @@ through the stray capacitance
+\text{twin: } i\omega C_n\,(-V) @@ from a reversed point
+\htmlClass{new}{C_n = C_s:\ \text{sum } 0} @@ at every pace
+  </pre>
+  <p data-pid="b1642f">Feedback technique: <b>feeding back part of a tuned stage’s output in step with its current acts as a resistance below zero, so it narrows the band by R/(R − R_f) and makes the circuit oscillate once it cancels all of R; unwanted feedback through a stray capacitance is cancelled at every pace by an equal capacitance fed from a point where the swing is reversed.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·elec10.2.1</span><span class="ph understand">understand</span>How does feedback in step narrow a tuned circuit’s band, what happens when it cancels all the resistance, and how is an unwanted leak cancelled at every pace?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26elec103">
+  <h2 class="sthead"><span class="stno">26elec103</span>Let It Grow, Then Quench It</h2>
+  <p data-pid="a99f37">Evita’s garage door opener has one transistor and must hear a weak call. Its tuned circuit is given more feedback than resistance, so any swing in it grows as e^(βt). Many thousand times a second the feedback is cut, the swing dies, and it starts again. Each time it starts from whatever the aerial is giving at that moment.</p>
+  <pre class="lines" data-k="ember" data-label="this page: time to grow to a set level">
+v(t) = v_s\,e^{\beta t} @@ growing from the station’s v_s
+t_L = \tfrac{1}{\beta}\ln\tfrac{v_L}{v_s} @@ reaching the level v_L (17)
+v_s \times 10:\ t_L \text{ shorter by } \tfrac{\ln 10}{\beta} @@ 
+\htmlClass{new}{\text{time spent big grows with } \ln v_s} @@ the output follows the log
+  </pre>
+  <p data-pid="c46506">A stronger call reaches the level sooner, so the swing spends longer large before each cut, and the average output rises with the log of the call. Growth by a million times in one start gives enormous gain from one part, at the cost of a broad band and a hiss when no call is there. The quench must come faster than twice the highest note sent (21phys77).</p>
+  <p data-pid="cb0da9">An older trick also gets two jobs from one part: the transistor amplifies the radio pace, the detector takes the sound off, and the sound is sent back through the same transistor to be amplified again. A tuned load passes the radio pace and a resistor with a bypass store passes the sound, so the two never meet. Grow-and-quench technique: <b>a tuned circuit given more feedback than resistance grows as e^(βt) from whatever the aerial gives, so cutting it off many times a second makes its average output rise with the log of the station’s strength, a huge gain from one part; and one part can amplify a radio pace and a sound pace at once when tuned loads keep them apart.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·elec10.3.1</span><span class="ph understand">understand</span>Why does a circuit that grows from the incoming signal and is cut off again give an output that follows the log of the signal, and what does it give up?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26elec104">
+  <h2 class="sthead"><span class="stno">26elec104</span>Mixing Straight Down, or Twice</h2>
+  <p data-pid="292800">Sarah mixes the aerial’s signal with an oscillator at the station’s own pace, f₀. By 21phys75 the difference comes out as sound at once, with no fixed middle pace. But a tone 1 kHz above f₀ and a tone 1 kHz below both give 1 kHz: from one mixer the two sides fold on top of each other.</p>
+  <p data-pid="103dfe">So she uses two mixers, fed by the oscillator a quarter turn apart, cos and sin. Read their two outputs as one complex number, from here on the <i>pair output</i>: it is the signal times e^(−iω₀t), with the fast part filtered off (26k3 writes the cosine as two arrows).</p>
+  <pre class="lines" data-k="ember" data-label="this page: a tone δ above, through the pair">
+\cos(\omega_0 + \delta)t = \tfrac12 e^{i(\omega_0 + \delta)t} + \tfrac12 e^{-i(\omega_0 + \delta)t} @@ 
+\times e^{-i\omega_0 t}:\ \tfrac12 e^{i\delta t} + \tfrac12 e^{-i(2\omega_0 + \delta)t} @@ 
+\text{filter: } \tfrac12 e^{i\delta t} @@ the fast arrow goes
+\htmlClass{new}{\delta > 0 \text{ turns one way, } \delta < 0 \text{ the other}} @@ the sides stay apart
+  </pre>
+  <p data-pid="92f8bd">A receiver with a fixed middle pace has its own folding: with a 455 kHz middle and the oscillator at 1455 kHz for a station at 1000 kHz, a station at 1910 kHz also lands on 455. A broad tuned stage ahead of the mixer keeps that far one out. A third trick tames a drifting oscillator: mix the station up with it, make a second oscillator from the same drifting one by mixing it with a steady comb of whole megahertz, and mix again. The drift ε enters both and cancels.</p>
+  <pre class="lines" data-k="ember" data-label="this page: mixing twice">
+f_s + (f_1 + \varepsilon) @@ up with the drifting oscillator
+(f_1 + \varepsilon) - n \text{ MHz} @@ the second oscillator
+\htmlClass{new}{\text{difference: } f_s + n \text{ MHz}} @@ ε has gone
+  </pre>
+  <p data-pid="dc0406">Down-mix technique: <b>two mixers fed a quarter turn apart give a pair output equal to the signal times e^(−iω₀t), so a tone above the oscillator turns one way and a tone below the other and the two sides stay apart; a receiver with a fixed middle pace must keep out the station that lands there from the far side, twice the middle pace away, by a tuned stage ahead of the mixer; and mixing up and back down with the same drifting oscillator cancels its drift.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·elec10.4.1</span><span class="ph understand">understand</span>Why does one mixer at the station’s own pace fold the two sides together, and how do two mixers a quarter turn apart keep them apart?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26elec105">
+  <h2 class="sthead"><span class="stno">26elec105</span>Taking the Sound Off a Swelling Wave</h2>
+  <p data-pid="182fb7">Randy’s set receives a station at 1 MHz whose size swells with the sound, up to 5 kHz. A diode lets the wave charge a store to each peak, and a resistor drains it between peaks. The store must hold over one cycle of the carrier, 1 μs, and still fall as fast as the sound’s outline, 200 μs a cycle at the top note. 24elec2 says RC is the time it takes.</p>
+  <pre class="lines" data-k="ember" data-label="this page: choosing RC">
+1\ \mu\text{s} \ll RC \ll 200\ \mu\text{s} @@ carrier period, sound period
+R = 10\ \text{k}\Omega,\ C = 2\ \text{nF} @@ 
+\htmlClass{new}{RC = 20\ \mu\text{s}} @@ well inside
+  </pre>
+  <p data-pid="c0d32b">Too long an RC and the store cannot fall with a deep, quick swell, and the loud high notes are clipped; too short and the carrier’s ripple comes through. When only one side of the band is sent and no carrier, there are no peaks to follow. Then the wave is multiplied by a local sine at the carrier’s pace, and 21phys75’s difference is the sound itself. If the local sine lags by φ, the sound is multiplied by cos φ.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a product detector out of step">
+m(t)\cos\omega t \cdot \cos(\omega t - \varphi) @@ 
+= \tfrac12 m(t)\big(\cos\varphi + \cos(2\omega t - \varphi)\big) @@ the sum formulas (21d)
+\htmlClass{new}{\text{filtered: } \tfrac12 m(t)\cos\varphi} @@ silent at a quarter turn
+  </pre>
+  <p data-pid="fe7e8e">So the local sine must be held in step. With two arms, cos and sin as in footing 4, the cos arm gives ½m cos φ and the sin arm ½m sin φ; their product, ¼m² sin 2φ, has the sign of φ whatever the sound, and nudging the local sine by it pulls φ to 0. How such a locked loop settles is carried by rung 37. Outline technique: <b>a diode charging a store through a resistor follows the outline of a swelling wave when RC is long against the carrier’s period and short against the sound’s; with no carrier sent, multiplying by a local sine gives the sound times cos φ, so the local sine is held in step by the product of a cos arm and a sin arm, which has the sign of the lag.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·elec10.5.1</span><span class="ph understand">understand</span>Why must a diode detector’s RC sit between the carrier’s period and the sound’s, and why must a local sine used for detection be held in step?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26elec106">
+  <h2 class="sthead"><span class="stno">26elec106</span>Turning a Swing in Pace Into a Voltage</h2>
+  <p data-pid="4d38cb">Terry’s set receives a station whose pace, not its size, swings with the sound, around a middle pace of 10.7 MHz. He takes two tuned circuits, one tuned half a band above the middle and one half a band below, detects each, and subtracts. Use footing 1’s detune x and share 1/(1 + x²).</p>
+  <pre class="lines" data-k="ember" data-label="this page: two circuits, subtracted">
+\tfrac{1}{1 + (x - 1)^2} - \tfrac{1}{1 + (x + 1)^2} @@ 
+= \tfrac{(1 + (x + 1)^2) - (1 + (x - 1)^2)}{4 + x^4} @@ footing 1’s product below
+= \tfrac{4x}{4 + x^4} @@ 
+\htmlClass{new}{\approx x \text{ for small } x} @@ output in proportion to the swing
+  </pre>
+  <p data-pid="e624bf">The output is a straight line in the pace near the middle, and its sign says which side. One coupled pair of tuned circuits can give the same curve by comparing the lag across them. A noisy station also swells in size, and a swell would leak through; taking the ratio of the two detected voltages, not their difference, makes the output blind to the overall size.</p>
+  <p data-pid="7f30e8">The same output, filtered slow, says how far the receiver’s own oscillator has drifted, so it is fed back to nudge the oscillator, as 24elec3’s heater was driven in proportion to the gap. A gain k round that loop leaves a drift only 1/(1 + k) of what it was. Pace-to-voltage technique: <b>two tuned circuits set either side of the middle pace, each detected and the two subtracted, give an output 4x/(4 + x⁴), in proportion to the swing in pace near the middle with the sign of its side; taking a ratio instead of a difference ignores swells in size, and feeding the slow output back to the oscillator cuts its drift by 1 + k.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·elec10.6.1</span><span class="ph understand">understand</span>How do two tuned circuits set either side of the middle pace turn a swing in pace into a voltage, and why is a ratio of the two better than a difference against a swelling signal?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26elec107">
+  <h2 class="sthead"><span class="stno">26elec107</span>Any Whole Ratio by Counting</h2>
+  <p data-pid="f0f83b">Jean’s receiver must set its oscillator to any of 100.1, 100.2, 100.3 MHz and so on, each a whole multiple N of a steady 100 kHz. A loop compares the oscillator divided by N with the 100 kHz and steers it until they match; how the loop steers is carried by rung 37. Here the job is the divider: at 100 MHz a counter whose count can be set is too slow.</p>
+  <p data-pid="8d84a6">So a fast first counter divides only by P or by P + 1, chosen each time it rolls over. A slow counter counts its outputs to B and starts again; for the first A of them the fast counter is told to divide by P + 1. Division with remainder (4j) gives every N.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a fast divide-by-10 or 11">
+N = A(P + 1) + (B - A)P = BP + A @@ 
+P = 10:\ N = 1001 = 100 \times 10 + 1 @@ B = 100, A = 1
+N = 1009:\ B = 100,\ A = 9 @@ 
+\htmlClass{new}{\text{needs } A \le B;\ \text{every } N \ge P(P - 1)} @@ A is the remainder
+  </pre>
+  <p data-pid="ae8f6f">To go up in pace instead, a swing is bent so it holds multiples of its pace, and a tuned circuit picks the one wanted (26phys4). Squaring and cubing a cosine show the multiples, by 21d and 26k3.</p>
+  <pre class="lines" data-k="ember" data-label="this page: multiples from powers">
+\cos^2\theta = \tfrac12 + \tfrac12\cos 2\theta @@ a doubler
+\htmlClass{new}{\cos^3\theta = \tfrac34\cos\theta + \tfrac14\cos 3\theta} @@ a tripler
+  </pre>
+  <p data-pid="838e10">Counting technique: <b>a fast divider that divides by P + 1 for A of every B rollovers and by P for the rest divides by BP + A, any whole number from P(P − 1) up, with A the remainder of N by P; a pace is multiplied by bending its swing and picking the wanted multiple with a tuned circuit.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·elec10.7.1</span><span class="ph understand">understand</span>How does switching a fast divider between two neighbouring ratios make any whole ratio, and what does the switching count have to be?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26elec108">
+  <h2 class="sthead"><span class="stno">26elec108</span>A Counter That Wraps Round, and a Table of Sines</h2>
+  <p data-pid="9314f1">Claire’s signal maker has a 32-place binary counter (4i) that wraps round to 0 after 2³² and a clock at 100 MHz. Each tick it adds a fixed step M. Read the counter as a turn: 2³² is one whole turn, as 2π is for e^(iθ) (26b). The top places of the counter look up a table of sines, and the sine is sent out.</p>
+  <pre class="lines" data-k="ember" data-label="this page: pace from the step">
+\text{turns a second} = \tfrac{M\,f_c}{2^{n}} @@ M of 2ⁿ each tick
+\text{finest step} = \tfrac{10^8}{2^{32}} \approx 0.023 \text{ Hz} @@ M = 1
+1 \text{ MHz}:\ M = \tfrac{10^6 \times 2^{32}}{10^8} \approx 42\,949\,673 @@ 
+\htmlClass{new}{\text{a new } M \text{ changes pace at the next tick}} @@ no settling
+  </pre>
+  <p data-pid="0f393e">The sine is only sampled once a tick, so the output must stay below half the clock (21phys77), and a filter smooths the steps. The counter wraps, so the turn it holds is always the remainder after whole turns, and the swing carries on without a jump when M is changed. Cutting the counter down to the top places for the table leaves small unwanted tones beside the wanted one; finding them needs rung 32’s sums of turnings.</p>
+  <p data-pid="9d1508">Step-and-wrap technique: <b>adding a fixed step M each tick to an n-place counter that wraps at 2ⁿ, and reading the count as a share of a turn through a table of sines, makes a sine at M f_c / 2ⁿ, set in steps of f_c / 2ⁿ, changed at once and without a jump, and good only below half the clock.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·elec10.8.1</span><span class="ph understand">understand</span>Why does adding a fixed step to a counter that wraps round make a steady pace, and what sets the finest step and the highest pace it can make?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26elec109">
+  <h2 class="sthead"><span class="stno">26elec109</span>Moves to Watch Out For</h2>
+  <p data-pid="104348">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{two stages tuned alike: same band, steeper sides}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the share at the band’s edge falls to a quarter: pull them apart (26elec101)
+\text{more feedback, always sharper}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; once feedback cancels all of R the circuit oscillates by itself (26elec102)
+\text{one mixer at } f_0 \text{ keeps the two sides apart}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; tones above and below give the same difference; use two mixers a quarter turn apart (26elec104)
+RC \text{ as long as possible, to hold the peaks}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it then cannot fall with a quick swell and clips the loud high notes (26elec105)
+N = BP + A \text{ with } A > B\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the fast divider can be set to P + 1 only for A of the B rollovers (26elec107)
+\text{step and wrap up to the clock’s own pace}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; sampled once a tick, the output must stay below half the clock (26elec108)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·elec10.9.1</span><span class="ph understand">understand</span>Which move above would push a tuned circuit past the point where it stops waiting for a station, and what happens there?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">26·elec10.10.1</span><span class="tagq">do</span>Choose a detune for each of three tuned stages in a row, find their product of shares, and pick the detunes that make the top as flat as you can.</div>
+  <div class="chq"><span class="chid">26·elec10.10.2</span><span class="tagq">make</span>Make up a fast divider with two neighbouring ratios and a list of wanted whole ratios, and set the two counts for each, checking which ratios it cannot reach.</div>
+  <div class="chq"><span class="chid">26·elec10.10.3</span><span class="tagq">converse</span>Two tuned circuits pulled apart by half a band each way give a flat top. Decide whether every pair of stages whose product is flat at the centre must be pulled apart by exactly that, and give a reason.</div>
+  <div class="chq"><span class="chid">26·elec10.10.4</span><span class="tagq">edge</span>Say what a grow-and-quench receiver gives when no station is there, and what happens to its log-shaped output as the station grows so strong that the swing reaches its level at once.</div>
+  <div class="chq"><span class="chid">26·elec10.10.5</span><span class="tagq">open</span>A step-and-wrap source and a counting loop each make a chosen pace. Say which you would trust for a pace that must jump quickly and which for one that must be clean, and what you would measure to decide.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r26cvl.html">← 26·cvl · how do waves carry energy, and what if a load outruns them?</a><a href="r26elec2.html">26·elec2 · how do many wires aim one beam? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="855c60">A stage with a tuned load is a <b>tuned amplifier</b>; two coupled tuned circuits make a <b>double-tuned amplifier</b>, coupled just enough at <b>critical coupling</b>; stages pulled apart are <b>staggered tuning</b>, and the pair pulled half a band each way is the <b>maximally flat</b> or <b>Butterworth</b> pair. The fixed middle pace is the <b>intermediate frequency</b> (IF), the receiver that uses one the <b>superheterodyne</b>, and the power to part neighbours its <b>selectivity</b>. Stages tuned together at the station’s pace make a <b>tuned radio frequency receiver</b>. Feedback in step is <b>regeneration</b> and the set a <b>regenerative receiver</b>; a separate stage that sharpens a tuned circuit is a <b>Q multiplier</b>; cancelling the stray leak is <b>neutralisation</b>, the classic set the <b>Neutrodyne</b>, the leak itself the grid-to-plate or <b>Miller capacitance</b>. Grow and quench is the <b>superregenerative receiver</b>, the cutting the <b>quench</b>; one part used twice is a <b>reflex receiver</b>. Mixing straight to sound is a <b>direct-conversion</b> or <b>zero-IF receiver</b>, the two arms <b>I</b> (in phase) and <b>Q</b> (quadrature), and the station from the far side the <b>image frequency</b>, kept out by a <b>preselector</b>; mixing twice to cancel drift is the <b>Wadley loop</b>. The diode and RC are an <b>envelope detector</b>, the multiplier a <b>product detector</b>, the one-side signal <b>single-sideband</b>, holding the local sine in step <b>carrier recovery</b>, and the two-arm loop a <b>Costas loop</b>. The two tuned circuits subtracted make a <b>discriminator</b>, the lag-comparing kind the <b>Foster-Seeley discriminator</b>, the ratio kind the <b>ratio detector</b>, and the drift-cutting feedback <b>automatic frequency control</b> (AFC). The two-ratio divider is a <b>dual-modulus prescaler</b> in a <b>phase-locked loop</b> synthesizer, the multiplier a <b>frequency multiplier</b>; step and wrap is <b>direct digital synthesis</b> by a <b>numerically controlled oscillator</b> with a <b>phase accumulator</b>, M the <b>tuning word</b>, and the small tones <b>spurs</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="5b0a29">Edwin Armstrong patented regeneration in 1914, the superheterodyne in 1918 and superregeneration in 1922. Louis Hazeltine’s Neutrodyne sets came on sale in 1923. Dudley Foster and Stuart Seeley described their discriminator in 1937. Trevor Wadley made his loop in South Africa in the late 1940s. Direct digital synthesis was described by Joseph Tierney, Charles Rader and Bernard Gold in 1971. John Costas described his loop in 1956.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>29·phys8 · What Does Fast Motion Do to Light?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r29phys7.html">← 29·phys7 how do you do sums with fast particles?</a><a href="r29phys9.html">next: 29·phys9 how do spinning stars and galaxies keep their shape? →</a></p>
+  <div class="tags"><span class="tag vcls">astronomy and space</span><span class="tag phys">29·phys8 · physics</span></div>
+  <h1>What Does Fast Motion Do to Light?</h1>
+  <p data-pid="58ec34">What does fast motion do to light? The jet from the heart of a giant galaxy shows knots that seem to cross the sky at several times the speed of light, and the jet on the far side is too faint to see. A ring of magnets turns a beam of electrons into X-rays. Dust between the planets falls slowly into the sun, dragged by the very sunlight that pushes it out. A gamma ray sent up a tower comes out lower in pitch by a few parts in a thousand million million. Each is light seen by an observer moving against its source, or sitting higher than it. This page gets the whole shift of light from bounced pulses, reads the jets, the X-rays and the dust from it, and measures the shift with height, with 29phys2’s turns, 29phys4’s moving energy, 14nav21’s push of light and 29now1’s higher clocks.</p>
+  <p class="gesture" data-pid="7ed1d2">Think of light as a train of pulses, and ask how the gaps between them change between sender and receiver. Moving apart stretches every gap by one factor, the same both ways; a moving sender’s own clock is slow, and a sender moving toward you catches up with its own earlier light. Then follow the energy: what the gaps do to the frequency, the arrival rate and the direction does to brightness, momentum and drag.</p>
+</header>
+
+<section class="class step" data-step="29phys81">
+  <h2 class="sthead"><span class="stno">29phys81</span>Light Pulses Sent and Bounced Back</h2>
+  <p data-pid="90ee95">Jean flies away from Mike’s station at a steady speed; they set their clocks to 0 as she passes. Mike sends a light pulse at time T on his clock, and she bounces it straight back. From here on, k is the factor by which the gaps between pulses stretch from one steady traveller to another moving away; by the first law (29phys1) it is the same factor whichever of the two sends.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one bounced pulse">
+\text{sent at } T,\ \text{reaches her at } kT,\ \text{back at } k^2T @@ each leg stretches by k
+t = \tfrac{T + k^2T}{2},\ \ x = c\,\tfrac{k^2T - T}{2} @@ half the round trip, by radar
+\beta = \tfrac{x}{ct} = \tfrac{k^2 - 1}{k^2 + 1} @@ 
+\htmlClass{new}{k = \sqrt{\tfrac{1 + \beta}{1 - \beta}}} @@ solve for k²
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: everything else from k">
+\tfrac{t}{kT} = \tfrac{k + 1/k}{2} @@ his time over her clock, one event
+k = e^u:\ \tfrac{t}{kT} = \cosh u = \gamma,\ \ \beta = \tanh u @@ 29phys2
+k_{13} = k_{12}\,k_{23} \Rightarrow u_{13} = u_{12} + u_{23} @@ a relay of three: speeds add (29phys3)
+\htmlClass{new}{f_{\text{heard}} = \tfrac{f}{k} \text{ going away},\ f k \text{ coming}} @@ a wave is a train of pulses
+  </pre>
+  <p data-pid="2ec337">For slow speeds k ≈ 1 + β, the shift 21phys151 tracked spacecraft by. The whole factor shows in hydrogen atoms driven at about half a percent of c: light sent forward and backward comes out at λ/k and λk, and their average is longer than λ by the slowed clock alone.</p>
+<div class="eqline c6" data-tex="\tfrac{\lambda k + \lambda/k}{2} = \gamma\lambda \approx \lambda\big(1 + \tfrac{\beta^2}{2}\big)"></div>
+  <p data-pid="8e282d">Bounced-pulse technique: <b>pulses sent at steady gaps by one steady traveller reach another moving away at βc with gaps stretched by k = √((1 + β)/(1 − β)) = e^u, the same factor both ways by the first law; bouncing a pulse gives an event’s time and place from the sending and return times alone, and from it come the clock slowing γ = (k + 1/k)/2, speeds adding as the k’s multiply, and light’s frequency divided by k going away and multiplied by k coming.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·phys8.1.1</span><span class="ph understand">understand</span>How does one bounced pulse give the stretch factor of light between two steady travellers, and why does the slowing of clocks follow from it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29phys82">
+  <h2 class="sthead"><span class="stno">29phys82</span>Jets That Seem to Outrun Light</h2>
+  <p data-pid="438c1f">Randy compares pictures of the jet from the giant galaxy M87 taken years apart. Bright knots in it have moved across the sky as if at about six times the speed of light. A knot moves at βc at an angle θ to the line toward us, and sends two flashes a time Δt apart.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the knot’s two flashes">
+\text{second flash nearer by } v\,\Delta t\cos\theta @@ so it arrives early
+\text{arrival gap} = \Delta t\,(1 - \beta\cos\theta) @@ 
+\beta_{\text{seen}} = \tfrac{\beta\sin\theta}{1 - \beta\cos\theta} @@ sideways move over arrival gap
+\text{slope in } \theta \text{ is } 0 \text{ at } \cos\theta = \beta @@ top of a quotient (14a)
+\htmlClass{new}{\beta_{\text{seen}} \le \beta\gamma} @@ its value there
+\beta_{\text{seen}} = 6 \Rightarrow \gamma \ge \sqrt{37} \approx 6.1 @@ γ² = 1 + β²γ²
+  </pre>
+  <p data-pid="435574">Nothing outruns light: the knot nearly keeps up with its own flashes, so they arrive bunched. Bunching also brightens. The knot’s own clock runs slow by γ, and its waves arrive bunched by 1 − β cos θ; from here on, δ is the <i>raising factor</i> of its light. Lumps arrive δ times as often and each carries δ times the energy, and they are crowded forward into a narrower cone, so brightness grows as a power of δ, three or four for a knot, held in trust here.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the near jet and the far one">
+\delta = \tfrac{1}{\gamma\,(1 - \beta\cos\theta)} @@ slow clock, bunched arrivals
+\theta = 0:\ \delta = k @@ footing 1
+\gamma = 6:\ k \approx 11.9,\ \text{far jet } \tfrac{1}{k} @@ pointing straight at us and away
+\htmlClass{new}{\text{brightness ratio} \approx k^6 \approx 3 \times 10^6} @@ δ³ each, held in trust
+  </pre>
+  <p data-pid="59d83c">Fast-jet technique: <b>a blob moving at βc at angle θ to the line toward us sends flashes whose arrival gaps shrink by 1 − β cos θ, so it seems to cross the sky at β sin θ/(1 − β cos θ), as much as βγ at cos θ = β, which passes 1 once β passes 1/√2; its light is raised in frequency by δ = 1/(γ(1 − β cos θ)) and brightened by a power of δ, so a jet toward us outshines its twin moving away.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·phys8.2.1</span><span class="ph understand">understand</span>How can a blob moving slower than light seem to cross the sky faster than light, and why does the jet toward us outshine the one moving away?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29phys83">
+  <h2 class="sthead"><span class="stno">29phys83</span>A Wiggling Beam Makes X-Rays</h2>
+  <p data-pid="839754">Sarah works at the X-ray laser at Menlo Park. Electrons of 13.6 GeV run through a row of magnets whose pull alternates every 3 cm, and come out sending light of 0.15 nm, a wavelength two hundred million times shorter. In the electron’s own frame the magnets rush past, shortened.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a shortening and a squeeze">
+\text{own frame: } \lambda' = \tfrac{\lambda_u}{\gamma} @@ the magnets’ period, shortened (29phys2)
+k = \sqrt{\tfrac{1 + \beta}{1 - \beta}} \approx 2\gamma @@ 1 + β ≈ 2, 1 − β ≈ 1/(2γ²)
+\htmlClass{new}{\lambda \approx \tfrac{\lambda_u}{2\gamma^2}} @@ divided by k (29phys81)
+  </pre>
+  <p data-pid="a7aafb">The wiggle itself costs forward speed. From here on, the <i>wiggle strength</i> K is γ times the largest slant of the electron’s path. While the electron runs one period, its light gets ahead of it by λ_u(1/β̄ − 1), where β̄ is its average forward speed, and that is the wavelength.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the wiggle slows the drift">
+\lambda = \lambda_u\big(\tfrac{1}{\bar\beta} - 1\big) \approx \lambda_u\,(1 - \bar\beta) @@ light’s lead each period
+\text{slant} = \tfrac{K}{\gamma}\cos\tfrac{2\pi z}{\lambda_u} @@ 
+\bar\beta \approx \beta\big(1 - \tfrac{K^2}{4\gamma^2}\big) @@ cos ≈ 1 − slant²/2; cos² averages ½
+\htmlClass{new}{\lambda = \tfrac{\lambda_u}{2\gamma^2}\big(1 + \tfrac{K^2}{2}\big)} @@ 1 − β ≈ 1/(2γ²)
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: the X-ray laser">
+\gamma = \tfrac{13\,600}{0.511} \approx 26\,600,\ \ \gamma^2 \approx 7.08 \times 10^8 @@ 
+\htmlClass{new}{\lambda = \tfrac{0.03 \times 7.1}{2 \times 7.08 \times 10^8} \approx 1.5 \times 10^{-10} \text{ m}} @@ K = 3.5
+  </pre>
+  <p data-pid="f14226">Wiggler technique: <b>an electron of factor γ sent through magnets alternating with period λ_u sees them shortened to λ_u/γ and wiggles at that period, and its light is squeezed forward by k ≈ 2γ, so it comes out at λ_u(1 + K²/2)/(2γ²), the K term being the forward speed the wiggle takes; turning up the beam energy or turning down the magnets’ strength shortens the light.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·phys8.3.1</span><span class="ph understand">understand</span>Why does light from electrons wiggled by magnets come out shorter than the magnets’ period by about twice the square of the electrons’ factor, and why does a stronger wiggle lengthen it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29phys84">
+  <h2 class="sthead"><span class="stno">29phys84</span>Dust That Sunlight Drags Inward</h2>
+  <p data-pid="362319">Evita follows a round grain of dust 10 μm in radius, of rock three times as dense as water, circling the sun at the earth’s distance. Sunlight soaks into it and pushes it outward with the power caught over c (14nav21). But the grain moves at v across the sunlight, so in its own frame the light comes in from slightly ahead, tilted by v/c, as rain falls slanted on a runner. Part of the push is backward.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the backward share">
+W = L\,\tfrac{\pi s^2}{4\pi r^2} @@ power caught, grain radius s
+\text{push } \tfrac{W}{c},\ \text{tilted by } \tfrac{v}{c} @@ light from slightly ahead
+\htmlClass{new}{\text{drag} = \tfrac{Wv}{c^2}} @@ the backward share
+  </pre>
+  <p data-pid="baf089">From the sun’s frame the same drag appears another way. The grain sends the caught power out again as heat, evenly in its own frame; but that energy is moving with the grain, and moving energy carries momentum (29phys4), Wv/c² each second along its path. The grain’s turning momentum drains away, and it spirals in.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the slow spiral">
+\ell = m\sqrt{GMr},\ \ \tfrac{d\ell}{dt} = -\tfrac{Wv}{c^2}\,r @@ a circle’s turning momentum; drag times r
+\tfrac{dr}{dt} = -\tfrac{2Wr}{mc^2} = -\tfrac{L s^2}{2mc^2\,r} @@ chain technique (13), v = √(GM/r)
+t = \tfrac{mc^2r^2}{L s^2} = \tfrac{4\pi\rho\,s\,c^2r^2}{3L} @@ sum r dr down to the sun (15)
+\htmlClass{new}{s = 10\ \mu\text{m},\ \rho = 3000:\ t \approx 21\,000 \text{ yr}} @@ from the earth’s distance, L = 3.83 × 10²⁶ W
+  </pre>
+  <p data-pid="8e021c">Light-drag technique: <b>a grain circling the sun at speed v that soaks up sunlight at power W feels, besides the outward push W/c, a backward drag Wv/c², because in its own frame the light comes from slightly ahead, or, from the sun’s frame, because the heat it sends out carries the momentum of moving energy; the drag spirals it in from distance r in a time 4πρsc²r²/(3L) for a round grain of radius s and density ρ.</b> Smaller grains spiral in faster, until the outward push wins and blows the smallest out of the solar system.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·phys8.4.1</span><span class="ph understand">understand</span>Why does sunlight that pushes a circling grain outward also drag it backward, and why does a smaller grain fall into the sun sooner?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29phys85">
+  <h2 class="sthead"><span class="stno">29phys85</span>A Gamma Ray Sent up a Tower</h2>
+  <p data-pid="573e9f">Terry wants to see 29now1’s higher-clock gain in a lab tower 22.5 m tall: a share gh/c² of about 2.5 × 10⁻¹⁵. He needs light whose frequency is sharper than that. An iron 57 nucleus sends out a gamma ray of 14.4 keV whose line has a share width of about 3 × 10⁻¹³. But a free nucleus recoils.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the recoil of a free nucleus">
+p = \tfrac{E}{c},\ \ E_R = \tfrac{p^2}{2M} = \tfrac{E^2}{2Mc^2} @@ the ray’s momentum (29phys5)
+E = 14.4 \text{ keV},\ \ Mc^2 = 57 \times 931.5 \text{ MeV} @@ iron 57 (29phys7)
+E_R \approx 1.9 \times 10^{-3} \text{ eV} @@ 
+\text{line width } \Gamma \approx 4.7 \times 10^{-9} \text{ eV} @@ from its life, held in trust (32f)
+\htmlClass{new}{2E_R \approx 8 \times 10^5\,\Gamma:\ \text{no absorption}} @@ the ray comes out low, the absorber needs it high
+  </pre>
+  <p data-pid="f7be0c">Bound in a crystal, the nucleus can hand its kick to the whole crystal in a fair share of events, and then M is the crystal’s mass and the recoil vanishes. The line is as sharp as the nucleus’s life allows. Terry puts the source at the bottom and an absorber of the same iron at the top. The climbing ray arrives low by gh/c²; moving the source upward at v raises it by v/c (29phys81), and the speed at which the absorber takes it best measures the shift.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the tower test">
+\tfrac{gh}{c^2} = \tfrac{9.81 \times 22.5}{(3.00 \times 10^8)^2} \approx 2.5 \times 10^{-15} @@ higher clocks (29now1)
+k \approx 1 + \beta:\ \beta = \tfrac{gh}{c^2} @@ move the source to make it up
+\htmlClass{new}{v = \tfrac{gh}{c} \approx 7.4 \times 10^{-7} \text{ m/s}} @@ under a micrometre a second
+  </pre>
+  <p data-pid="432df3">Recoil-free technique: <b>a free nucleus that sends out a ray of energy E recoils and keeps E²/(2Mc²), and an absorber needs as much again, which for a sharp nuclear line is far more than its width; bound in a crystal, the whole crystal can take the kick, the shift vanishes, and the line is sharp enough to show a share of a few parts in 10¹⁵, so the height shift gh/c² is read as the source speed gh/c that cancels it.</b> Swapping source and absorber turns the shift over, which separates it from shifts that do not depend on height; a later run matched the prediction to about one percent.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·phys8.5.1</span><span class="ph understand">understand</span>Why can a free nucleus not absorb the ray sent out by a free nucleus like it, and how does binding both in crystals make a shift with height measurable?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29phys86">
+  <h2 class="sthead"><span class="stno">29phys86</span>Moves to Watch Out For</h2>
+  <p data-pid="fe6577">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+k = 1 + \beta \text{ at every speed}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; only for slow speeds; in full k = √((1 + β)/(1 − β)) (29phys81)
+\text{seen to cross faster than light} \Rightarrow v > c\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; arrivals bunch: β sin θ/(1 − β cos θ) passes 1 with β below 1 (29phys82)
+\lambda = \tfrac{\lambda_u}{\gamma}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; that is in the electron’s frame; the forward squeeze divides again by about 2γ (29phys83)
+\text{sunlight only pushes a grain outward}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; light from slightly ahead also drags it back by Wv/c² (29phys84)
+\text{a free nucleus takes its twin’s ray}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; two recoils move the line far past its width; bind both in crystals (29phys85)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·phys8.6.1</span><span class="ph understand">understand</span>Which move above reads a blob seen to cross the sky faster than light as moving faster than light, and what makes the seen speed larger than the true one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">29·phys8.7.1</span><span class="tagq">do</span>Choose a speed for a blob in a jet, find the angle at which it seems to cross the sky fastest and that seen speed, and find how much brighter it is than its twin moving the other way.</div>
+  <div class="chq"><span class="chid">29·phys8.7.2</span><span class="tagq">make</span>Make up a relay of three steady travellers, find each stretch factor from bounced pulses, and check that the end-to-end factor is the product and that the speeds add as turns.</div>
+  <div class="chq"><span class="chid">29·phys8.7.3</span><span class="tagq">converse</span>Light from a source coming toward us is raised in frequency. Decide whether every raised frequency means a source coming toward us, naming what else on this page and in the higher-clock technique could raise it.</div>
+  <div class="chq"><span class="chid">29·phys8.7.4</span><span class="tagq">edge</span>Say what the stretch factor and the forward squeeze do as a speed nears that of light, and what the seen sideways speed does when a blob’s path points straight at the watcher.</div>
+  <div class="chq"><span class="chid">29·phys8.7.5</span><span class="tagq">open</span>Dust grains near a star are pushed out by its light, dragged in by it and stirred by planets. Say what decides which grains end up circling in a ring, and what you would observe to find out.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r29phys7.html">← 29·phys7 · how do you do sums with fast particles?</a><a href="r29phys9.html">29·phys9 · how do spinning stars and galaxies keep their shape? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="7b3803">The bounced-pulse method is the <b>Bondi k-calculus</b>, its times from a bounced pulse <b>radar time</b>, and the change of frequency the <b>relativistic Doppler effect</b>; the slowed-clock part, seen across the line of motion, is the <b>transverse Doppler effect</b>, and the forward-and-backward test the <b>Ives-Stilwell experiment</b>. The seen speed is <b>superluminal motion</b>, δ the <b>Doppler factor</b>, the brightening <b>relativistic beaming</b> or Doppler boosting, and the crowding of directions <b>relativistic aberration</b>; the knots are in the <b>M87 jet</b>. The magnets are an <b>undulator</b>, or a <b>wiggler</b> when K is large, both <b>insertion devices</b>; K is the <b>undulator parameter</b> or deflection parameter, the formula the <b>undulator equation</b>, and the machine at Menlo Park a <b>free-electron laser</b>, the <b>Linac Coherent Light Source</b>. The drag is the <b>Poynting-Robertson effect</b>, the tilt of light the <b>aberration of light</b>, the outward push <b>radiation pressure</b>, and the dust that spirals in <b>interplanetary dust</b>, seen as <b>zodiacal light</b>. Recoil-free sending and taking of rays is the <b>Mössbauer effect</b>, the share of such events the <b>recoil-free fraction</b>, the height shift <b>gravitational redshift</b>, and the tower test the <b>Pound-Rebka experiment</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="c41a4e">Christian Doppler proposed the shift in 1842, and Albert Einstein gave its full form in 1905. Herbert Ives and George Stilwell measured the slowed-clock part in 1938. Hermann Bondi set out the bounced-pulse method in the early 1960s, in his book Relativity and Common Sense of 1964. Martin Rees predicted seen speeds above light in 1966, and they were found in radio maps of quasars in 1971; John Biretta and colleagues measured knots in M87’s jet at about six times light’s speed in 1999. John Henry Poynting worked out the drag in 1903, and Howard Robertson put it in relativity in 1937. Vitaly Ginzburg proposed the undulator in 1947, Hans Motz built one in the early 1950s, and John Madey invented the free-electron laser in 1971; the X-ray laser at Menlo Park first shone in 2009. Rudolf Mössbauer found recoil-free rays in 1958. Robert Pound and Glen Rebka sent rays up a tower at Harvard in 1959, and Pound and Joseph Snider matched the prediction to about one percent in 1964.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

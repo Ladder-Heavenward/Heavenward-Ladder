@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30·bio6 · How Do Populations Drift Apart?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r30bio5.html">← 30·bio5 how do you map a gene from families?</a><a href="r30bio7.html">next: 30·bio7 how do you know a species is in trouble? →</a></p>
+  <div class="tags"><span class="tag vcls">evolution</span><span class="tag bio">30·bio6 · biology</span></div>
+  <h1>How Do Populations Drift Apart?</h1>
+  <p data-pid="39d392">How do populations drift apart? Trout in three lakes that were one lake long ago now carry the forms of a gene at different shares. Frogs in a string of ponds stay alike while a few hop between them each year. Snails change colour across a valley where wood gives way to field. Songbirds a few valleys apart sing different songs. 30·bio followed one population (30·bio.4). This page follows many at once, splits the spread of a share into the part inside groups and the part between them with 30g2’s spread, sets migrants against drift with the first of two waits (30o2), sets travel against selection with 30n1’s walk, measures how far apart two populations are with a dot product, and asks, with 30p3’s settled list, which of two habits a group keeps in the long run.</p>
+  <p class="gesture" data-pid="55b0b7">Between groups, the shares of a form have a spread of their own, and that spread is exactly the shortfall of mixed kinds when the groups are pooled. Drift pushes the shares apart; migrants pull them together; selection sets them where it acts; and the balance is read as a race between waits that forget.</p>
+</header>
+
+<section class="class step" data-step="30bio61">
+  <h2 class="sthead"><span class="stno">30bio61</span>Splitting the Spread of a Share</h2>
+  <p data-pid="34fc8c">Evita samples trout from three lakes that were joined at the end of the ice. The share of one form of a gene is 0.2 in the first lake, 0.5 in the second and 0.8 in the third, and in each lake the three kinds of fish sit at their resting shares (30·bio.1). She pools the three samples, and finds far fewer mixed fish than the pooled share predicts.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s lakes, made up">
+\bar p = 0.5,\ \ \operatorname{Var}(p) = \tfrac{0.09 + 0 + 0.09}{3} = 0.06 @@ spread over the lakes (30g2)
+H_S = \tfrac{0.32 + 0.50 + 0.32}{3} = 0.38 @@ mixed fish inside the lakes, on average
+H_T = 2 \times 0.5 \times 0.5 = 0.50 @@ mixed fish if pooled at rest
+\htmlClass{new}{H_T - H_S = 0.12 = 2 \times 0.06} @@ the shortfall is twice the spread
+  </pre>
+  <p data-pid="76a8c1">From here on, for a set of groups with shares p of one form, H<sub>S</sub> is the average share of mixed kinds inside the groups, H<sub>T</sub> = 2p̄q̄ the share one pooled population at rest would have, and the <i>split share</i> F is Var(p)/(p̄q̄). The shortfall is always twice the spread.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why">
+\overline{2pq} = 2\bar p - 2\,\overline{p^2} @@ q = 1 − p, averaged over groups
+\overline{p^2} = \bar p^2 + \operatorname{Var}(p) @@ an average square (30g2)
+H_S = 2\bar p\bar q - 2\operatorname{Var}(p) @@ 
+\htmlClass{new}{F = \tfrac{\operatorname{Var}(p)}{\bar p\bar q} = 1 - \tfrac{H_S}{H_T}} @@ divide by H_T
+  </pre>
+  <p data-pid="e8410e">Split-share technique: <b>for groups with shares p of one form, the split share F = Var(p)/(p̄q̄) = 1 − H<sub>S</sub>/H<sub>T</sub> measures how far the groups have drifted apart; a sample pooled from groups shows too few mixed kinds, short by 2 Var(p), even when every group is at rest; and groups of N cut off from one start drift apart as F = 1 − (1 − 1/(2N))^t.</b> The last part is 30·bio’s shrinking-mix technique (30·bio.4) in each group, while pooling keeps H<sub>T</sub> where it was. So a shortfall of mixed kinds in a sample is no proof of mating among kin: the sample may cover groups that rarely meet.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·bio6.1.1</span><span class="ph understand">understand</span>Why does a sample pooled from several groups show too few mixed kinds even when each group is at rest, and what does the split share measure?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30bio62">
+  <h2 class="sthead"><span class="stno">30bio62</span>Drifting Apart, Held Together by Migrants</h2>
+  <p data-pid="c29526">Joy studies frogs in twenty ponds of about 100 breeding frogs each. Each pond drifts on its own (30·bio.4), but each generation a share m of each pond’s breeders hatched elsewhere, from the ponds as a whole. How many migrants does it take to keep the ponds alike?</p>
+  <p data-pid="0eb643">Take F as the chance that two copies drawn from one pond came whole from one copy since the ponds began. Both copies stayed with chance (1 − m)². Then, a generation back, either they were copies of one parent copy, with chance 1/(2N), or they were not, and were already alike with chance F.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the rest">
+F' = (1 - m)^2\big[\tfrac{1}{2N} + \big(1 - \tfrac{1}{2N}\big)F\big] @@ both stayed, then met or were alike
+F^* \approx \tfrac{1/(2N)}{1/(2N) + 2m} @@ m small, N large: leave out m² and m/N
+\htmlClass{new}{F^* \approx \tfrac{1}{1 + 4Nm}} @@ multiply through by 2N
+Nm = 1:\ \ F^* \approx \tfrac15;\ \ \ Nm = 10:\ \ F^* \approx \tfrac{1}{41} @@ Joy’s ponds, made up
+  </pre>
+  <p data-pid="54da8d">The same answer comes from tracing two lines back in one pond. They meet at rate 1/(2N) a generation, and one of them leaves for another pond at rate 2m. By 30o2, they meet first with chance (1/(2N))/(1/(2N) + 2m), which is 1/(1 + 4Nm).</p>
+  <p data-pid="84e27f">Migrant-balance technique: <b>when a share m of each group’s breeders comes each generation from the groups as a whole, the split share rests near 1/(1 + 4Nm), set by Nm, the number of migrants a generation, and not by N or m apart; one migrant a generation holds the groups near a fifth, and far fewer lets them drift far apart.</b> A large pond drifts slowly but needs a small share of migrants; a small one drifts fast and needs a large share; the count is the same. Real groups differ in size and swap migrants unevenly, so a split share read back as a count of migrants is rough.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·bio6.2.1</span><span class="ph understand">understand</span>Why does the resting split share depend on the number of migrants a generation and not on the size of the group or the share of migrants apart?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30bio63">
+  <h2 class="sthead"><span class="stno">30bio63</span>Travel Against Selection</h2>
+  <p data-pid="55a424">Mike walks a valley where shady wood meets open field. In the wood, birds that hunt snails by sight find light shells, and dark snails do better; in the field the reverse. Across the edge, the share of the dark form falls from near 1 to near 0 over a zone some distance wide. A young snail settles at a distance from its parents with spread width σ, about 20 metres a generation, and the wrong form is selected against at s, about 0.04 a generation.</p>
+  <p data-pid="e0f146">Two clocks race. A copy carried by travel wanders σ√t in t generations, 30n1’s walk. Selection clears a wrong form in about 1/s generations, as the odds-growth technique (30·bio.2) moves the odds by the factor 1 + s each generation. In that time a copy wanders σ√(1/s) from the edge.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s valley, made up">
+\text{wander in } t \text{ generations} = \sigma\sqrt t @@ the root-n technique (30n1)
+\text{time to clear a form} \approx \tfrac1s @@ 
+\text{width} \propto \tfrac{\sigma}{\sqrt s} = \tfrac{20}{0.2} = 100 @@ metres
+q' \approx q(1 - s) + m @@ a patch: selection, then migrants
+\htmlClass{new}{q^* \approx \tfrac ms = \tfrac{0.005}{0.05} = 0.1} @@ the wrong form kept in a patch
+  </pre>
+  <p data-pid="569833">Cline technique: <b>where selection favours different forms on two sides of an edge, the share changes across a zone whose width grows as σ/√s, with σ the spread width of a generation’s travel and s the strength of selection; a patch that receives the wrong form at share m a generation, against selection s, keeps it near m/s while m is much less than s; and where travel is only between neighbours, the split share between two places grows with the distance between them.</b> The factor in front of σ/√s depends on how selection acts at the edge, and rung 33’s rates in space and time find it.</p>
+  <p data-pid="027dca">So a zone ten times as wide means a hundred times weaker selection, or ten times farther travel. In a patch of wood that takes in light snails from the field at m = 0.005 against s = 0.05, a tenth of the copies stay light. Along a valley where snails reach only their neighbours, two places far apart share their ancestors further back than two close ones, so they differ more, even with no edge at all.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·bio6.3.1</span><span class="ph understand">understand</span>Why does a cline’s width grow with how far the young travel and shrink as selection strengthens, and what share of a wrong form does a patch keep against selection?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30bio64">
+  <h2 class="sthead"><span class="stno">30bio64</span>How Far Apart Are Two Populations?</h2>
+  <p data-pid="a20037">Sarah compares deer on two islands at a marker with four forms. On the first island the shares are 0.5, 0.3, 0.2 and 0; on the second, 0.4, 0.2, 0.2 and 0.2. She wants one number for how alike the two are, one that grows steadily with the time since they split.</p>
+  <p data-pid="79de87">Write each island’s shares as a vector x and y, one entry for each form (18a1). Two copies, one drawn from each island, are the same form with chance x · y, the dot product, since the draws are independent (30f2); two copies from one island match with chance x · x = |x|². By 18b1, x · y is at most |x||y|, with equality only when one vector is a multiple of the other, and two share vectors that each add to 1 are then equal.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s islands, made up">
+x \cdot y = 0.20 + 0.06 + 0.04 + 0 = 0.30 @@ a copy from each matches
+|x|^2 = 0.38,\ \ |y|^2 = 0.28 @@ two from one island match
+I = \tfrac{0.30}{\sqrt{0.38 \times 0.28}} \approx 0.92 @@ at most 1 (18b1)
+\htmlClass{new}{D = -\ln I \approx 0.084} @@ 
+  </pre>
+  <p data-pid="da2f4c">Why −ln? At the split the two were one population, so I = 1. Since then, a copy from each matches only if neither line has changed in t generations, each with chance (1 − μ)^t, close to e^(−μt) (17e4), while each island’s own matching rests, as in the match technique (30bio45). So I shrinks by the factor e^(−2μt), and −ln I grows in step with time.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a clock">
+I_t \approx e^{-2\mu t} @@ both lines unchanged
+D = -\ln I_t \approx 2\mu t @@ undo the exponential (17e1)
+\htmlClass{new}{\mu = 0.00002:\ \ t \approx \tfrac{0.084}{0.00004} \approx 2100} @@ generations, made up
+  </pre>
+  <p data-pid="9fcc89">Share-angle technique: <b>treat each population’s shares of the forms as a vector; the dot product of two populations’ vectors is the chance that a copy from each is the same form, and divided by the root of the product of their squared lengths it gives an identity I from 0 to 1, equal to 1 only when the shares agree; the distance −ln I grows as 2μt with the generations since the split, while each population’s own matching rests.</b> Over many markers the dot products and squared lengths are added before dividing, and one marker alone is a poor clock.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·bio6.4.1</span><span class="ph understand">understand</span>Why is the identity between two populations never above one, and why does minus its log grow steadily with time since they split?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30bio65">
+  <h2 class="sthead"><span class="stno">30bio65</span>Which Habit Lasts?</h2>
+  <p data-pid="ec47b4">Randy follows songbirds in a valley where each young male copies the song most of his neighbours sing. A male whose song matches a neighbour’s holds his ground more cheaply. Song one matched pays 4, song two matched pays 3; a song-one male next to a song-two male gets 0, and the song-two male gets 2. Now and then a young male copies wrong, at a small chance ε.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s valley, made up">
+\text{song one: } 4p,\ \ \text{song two: } 2p + 3(1 - p) @@ p the share singing song one
+4p \gt 3 - p \iff p \gt \tfrac35 @@ song one is the better reply
+\text{leave song one: } 5 \text{ of } 10 \text{ errors} @@ p falls to 1/2
+\text{leave song two: } 7 \text{ of } 10 \text{ errors} @@ p rises to 7/10
+\htmlClass{new}{\pi_{\text{one}} = \tfrac{\beta}{\alpha + \beta} \approx \tfrac{\varepsilon^7}{\varepsilon^5 + \varepsilon^7} \to 0} @@ the settled list (30p3)
+  </pre>
+  <p data-pid="eea85b">Both all-song-one and all-song-two are rests: once a group sings one song, every male’s best reply is to sing it too, as in 7econ25’s meeting without talking. A group leaves a rest only when enough males err at once to tip it, and k errors at once come at a rate like ε^k. So the group is a two-state chain that leaves song one at rate α, like ε^5, and song two at rate β, like ε^7. By 30p3’s settled list, it sings song one a share β/(α + β) of the time, which heads to 0 as ε shrinks.</p>
+  <p data-pid="147b71">Long-run-rest technique: <b>when members usually copy the best reply but now and then err at a small chance ε, count the errors needed to tip the group out of each rest; leaving a rest that needs k errors comes at a rate like ε^k, so as ε heads to 0 the group spends nearly all its time in the rest that needs more errors to leave, which need not be the rest that pays most.</b> Song one pays more; song two is safer, 7econ24’s safer pair, and song two lasts. Neighbouring valleys each sit on one song for long spells, so they drift apart in habit as well as in genes.</p>
+  <p data-pid="79c61d">At the mix p = 3/5 the two songs earn the same, 2.4 each: in any mixed rest, every behaviour in the mix earns exactly what the mix earns, or the better one would grow, as in 14bio33’s mix of fighters and yielders. If the two songs paid exactly the same in every meeting, every mix would be a rest that a newcomer only ties with, a rest that holds only weakly, and the whole set of such mixes would hold together against outsiders while drift wandered along it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·bio6.5.1</span><span class="ph understand">understand</span>Why does a group with rare errors spend nearly all its time in the rest that takes more errors to leave, and why need that rest not be the one that pays most?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30bio66">
+  <h2 class="sthead"><span class="stno">30bio66</span>Moves to Watch Out For</h2>
+  <p data-pid="f66fd4">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{too few mixed kinds, so mating among kin}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; pooling groups that rarely meet gives the same shortfall, twice the spread (30bio61)
+F^* \approx \tfrac{1}{1 + 4m}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the number of migrants Nm sets the rest, not the share m alone (30bio62)
+\text{twice the group, twice the migrants needed}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the count of migrants is what holds groups together, so the share can halve (30bio62)
+\text{width} \propto \tfrac{\sigma}{s}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a copy wanders as the root of time, so the width goes as the root of 1/s (30bio63)
+D = 1 - I\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a fair measure of difference, but it does not grow in step with time; −ln I does (30bio64)
+\text{the rest that pays most wins in the long run}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the rest that takes more errors to leave wins (30bio65)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·bio6.6.1</span><span class="ph understand">understand</span>Which move above reads a shortfall of mixed kinds as proof of mating among kin, and what other cause gives the same shortfall?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">30·bio6.7.1</span><span class="tagq">do</span>Take shares of one form in several groups of your own making, find their split share, and check it against the shortfall of mixed kinds in the pooled sample.</div>
+  <div class="chq"><span class="chid">30·bio6.7.2</span><span class="tagq">make</span>Make two populations whose identity is high at one marker and low at another, and say how many markers you would want before trusting a distance.</div>
+  <div class="chq"><span class="chid">30·bio6.7.3</span><span class="tagq">converse</span>A steady trickle of migrants keeps the split share small. If the split share is small, must the groups be swapping migrants? Give another history that keeps it small.</div>
+  <div class="chq"><span class="chid">30·bio6.7.4</span><span class="tagq">edge</span>Find what the long-run-rest technique says when both rests take the same number of errors to leave, and what then decides which lasts.</div>
+  <div class="chq"><span class="chid">30·bio6.7.5</span><span class="tagq">open</span>How to read a count of migrants from split shares when groups differ in size and swap migrants unevenly is still argued. Say what you would measure to count migrants more directly, and what it would cost.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r30bio5.html">← 30·bio5 · how do you map a gene from families?</a><a href="r30bio7.html">30·bio7 · how do you know a species is in trouble? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="21e879">The split share is <b>F<sub>ST</sub></b>, the <b>fixation index</b>, one of <b>Wright’s F-statistics</b> (with F<sub>IS</sub> and F<sub>IT</sub>); H<sub>S</sub> and H<sub>T</sub> are the <b>expected heterozygosities</b> within groups and in the total, and the pooled shortfall is the <b>Wahlund effect</b>. Groups fed by migrants from the whole make Wright’s <b>island model</b>, and Nm is the <b>number of migrants per generation</b>. A change of share across space is a <b>cline</b>, and the zone where two forms meet is a <b>hybrid zone</b> or <b>tension zone</b>; the wrong form kept in a patch is <b>migration-selection balance</b>, and splits that grow with distance are <b>isolation by distance</b>. The identity is <b>Nei’s genetic identity</b>, and −ln I is <b>Nei’s standard genetic distance</b>; other measures are the <b>chord distance</b> and <b>Reynolds’ distance</b>. The long-run rest is a <b>stochastically stable equilibrium</b>, and the safer rest is <b>risk dominant</b>. That every behaviour in a mixed rest earns the same is the <b>Bishop-Cannings</b> result; a rest that a newcomer only ties with is a <b>weak ESS</b> or <b>neutrally stable strategy</b>, and a set of such mixes that holds together is an <b>evolutionarily stable set</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="c7393b">Sten Wahlund described the pooled shortfall in 1928. Sewall Wright gave the island model in 1931, the F-statistics in 1951, and isolation by distance in 1943; Gustave Malécot worked out relatedness over distance in the 1940s and 1950s. J. B. S. Haldane gave the width of a cline in 1948, and Montgomery Slatkin worked out the general form in 1973. Masatoshi Nei defined his identity and distance in 1972; Luca Cavalli-Sforza and Anthony Edwards gave the chord distance in 1967. Dean Foster and Peyton Young defined stochastic stability in 1990; Michihiro Kandori, George Mailath and Rafael Rob, and Young, worked it out for games in 1993. Tim Bishop and Chris Cannings proved the equal-earnings result in 1978, and Bernhard Thomas defined evolutionarily stable sets in 1985.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30·stat11 · How Does the Chance of a Response Rise With the Dose?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r30stat10.html">← 30·stat10 how can a small sample speak for the whole?</a><a href="r30stat12.html">next: 30·stat12 how do percentiles and chances set real rules? →</a></p>
+  <div class="tags"><span class="tag vcls">regression and models</span><span class="tag stat">30·stat11 · statistics</span></div>
+  <h1>How Does the Chance of a Response Rise With the Dose?</h1>
+  <p data-pid="a61967">How does the chance of a response rise with the dose? Add sugar to a drink and liking climbs, tops out, then falls. Walk from dry ground to wet and the chance of finding a moss climbs along an S. Walk up a hill and the chance of finding a flower climbs, peaks, and falls away again. From here on, the <i>dose</i> is how much of one thing is put in or found: sugar in a cup, water in a soil, height up a slope; and the <i>response</i> is what is scored or seen at that dose. This page fits a hump through three averages with 18e1’s parabola, fits an S of chances with 24l1’s curve and 30r1’s likelihood, chooses among five shapes with 30t’s likelihood ratio, reads the best dose and the range a living thing can stand, and multiplies curves into a map with 30f2’s independence.</p>
+  <p class="gesture" data-pid="8204e3">Ask first what shape the response can take: a rise, a rise that levels, a hump, a lopsided hump. Fit the simplest shape that the data do not reject. Then read off what the rule needs: the top, the half-way dose, or the range where the response stays above a chosen share of its best.</p>
+</header>
+
+<section class="class step" data-step="30stat111">
+  <h2 class="sthead"><span class="stno">30stat111</span>The Sweetest Cup</h2>
+  <p data-pid="e92ca0">Jean runs a taste panel for a new lemon drink. Forty tasters score cups made with three amounts of sugar, evenly spaced, on a scale from one to nine. She averages the scores at each amount.</p>
+  <pre class="lines" data-k="ember" data-label="this page: average liking at three sugar levels">
+6\text{ g}:\ 5.2 \qquad 10\text{ g}:\ 6.8 \qquad 14\text{ g}:\ 6.0 @@ per 100 ml
+\text{middle above both ends} @@ so a top lies inside
+  </pre>
+  <p data-pid="04714a">A parabola passes through any three points with different doses. Put the middle dose at t = 0 and the step at h; call the three averages a, b, c. The parabola through them peaks where its slope is 0 (18e1 moved it to its top).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the top of the parabola">
+y = b + \tfrac{c - a}{2h}\,t + \tfrac{a - 2b + c}{2h^2}\,t^2 @@ 
+t^* = \tfrac{h\,(c - a)}{2\,(2b - a - c)} @@ a top when 2b > a + c
+t^* = \tfrac{4 \times 0.8}{2 \times 2.4} \approx 0.67 @@ 
+\htmlClass{new}{\text{best near } 10.7 \text{ g, liking } 6.83} @@ 
+  </pre>
+  <p data-pid="8a7df3">From here on, the <i>sweet spot</i> is the dose at the top of a fitted hump. Each average wobbles by about its spread width over the root of forty (30q1), so the spot is only as sure as the averages. A panel can also hide two camps: half who like it sweet, half who like it sharp. Their average is a flat top that neither camp likes best, so the scores are first split into camps and a spot read for each.</p>
+  <p data-pid="372d30">Sweet-spot technique: <b>when a response rises and then falls with the dose, average it at three evenly spaced doses whose middle beats both ends, put a parabola through the three averages, and read its top at t* = h(c − a)/(2(2b − a − c)) from the middle dose; a top found outside the doses tried is not trusted, and a panel that splits into camps gets one spot per camp.</b> Fitting many doses at once by least squares is carried by rung 31.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat11.1.1</span><span class="ph understand">understand</span>How is the top of a response read from averages at three evenly spaced doses, and when should that top not be trusted?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat112">
+  <h2 class="sthead"><span class="stno">30stat112</span>An S of Chances Along a Slope</h2>
+  <p data-pid="3276fb">Mike surveys a moss on a hillside that runs from dry to wet. He marks out fifty small plots at each of four wetness bands, given as the share of water in the soil, and records whether the moss is in each plot.</p>
+  <pre class="lines" data-k="ember" data-label="this page: plots holding the moss">
+10\%:\ \tfrac{6}{50} = 0.12 \qquad 20\%:\ \tfrac{13}{50} = 0.26 @@ 
+30\%:\ \tfrac{25}{50} = 0.50 \qquad 40\%:\ \tfrac{37}{50} = 0.74 @@ 
+  </pre>
+  <p data-pid="ea8c43">A chance cannot climb along a straight line for ever, since it must stay between 0 and 1. The S of 24l1 can. Turn each share into its log odds, the logarithm of 30l4’s odds, and the S becomes a straight line.</p>
+  <pre class="lines" data-k="ember" data-label="this page: shares to log odds">
+p = \tfrac{1}{1 + e^{-b(x - x_{1/2})}} @@ the S, 24l1 with K = 1
+\ln \tfrac{p}{1 - p} = b\,(x - x_{1/2}) @@ a straight line
+-1.99,\ -1.05,\ 0.00,\ 1.05 @@ the four bands
+\htmlClass{new}{b \approx 0.1 \text{ a point},\ x_{1/2} = 30\%} @@ 
+  </pre>
+  <p data-pid="1902eb">From here on, the <i>half-way dose</i> is where the chance is one half, and b is the <i>steepness</i>. The chance goes from a quarter to three quarters over a width of 2 ln 3 / b, here about 22 points of wetness. Banded shares give a quick fit; the full fit takes every plot as a 0 or a 1 and finds the b and half-way dose that make the record most likely (30r1), stepped uphill by a computer.</p>
+<div class="eqline c6" data-tex="\ell = \textstyle\sum \big[y \ln p + (1 - y)\ln(1 - p)\big]"></div>
+  <p data-pid="890324">S-chance technique: <b>when the chance of a response climbs with the dose, model it as the S p = 1/(1 + e^(−b(x − x½))), whose log odds are a straight line in the dose; read the steepness b and the half-way dose x½ from banded log odds, or best from the most likely fit to every 0 and 1, and quote the width 2 ln 3 / b over which the chance climbs from a quarter to three quarters.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat11.2.1</span><span class="ph understand">understand</span>Why are chances along a dose fitted by an S whose log odds are straight, and what do the steepness and the half-way dose each say?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat113">
+  <h2 class="sthead"><span class="stno">30stat113</span>Five Shapes, the Simplest That Fits</h2>
+  <p data-pid="148953">Claire records a flower on two hundred plots spread up a hill, present or absent. It might ignore height, climb with it, climb and level off, rise and fall evenly, or rise and fall lopsidedly. Write S(t) = 1/(1 + e^(−t)) for the S. A hump is a rising S times a falling S.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a ladder of five shapes">
+\text{I}:\ p = S(a) @@ flat, 1 knob
+\text{II}:\ p = S(a + bx) @@ a rise or a fall, 2
+\text{III}:\ p = S(a + bx)\,S(c) @@ levels off below 1, 3
+\text{IV}:\ p = S(a + bx)\,S(c - bx) @@ an even hump, 3
+\text{V}:\ p = S(a + bx)\,S(c - dx) @@ a lopsided hump, 4
+  </pre>
+  <p data-pid="252097">Each shape is fitted by its most likely knobs (30r1), and its best log likelihood ℓ recorded. A shape with more knobs always fits at least as well, so a knob must earn its place. 30t’s cellar gave the rule for large samples: twice the gain in ℓ is spread like 30s4’s χ² when the simpler shape is true, so one extra knob is kept only if it raises 2ℓ by at least 3.84, which is 1.96².</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s five fits">
+\ell:\ \text{I}\ {-62.4},\ \text{II}\ {-55.1},\ \text{III}\ {-54.8} @@ 
+\ell:\ \text{IV}\ {-48.3},\ \text{V}\ {-47.9} @@ 
+\text{II over I}:\ 2 \times 7.3 = 14.6 @@ keep the rise
+\text{III over II}:\ 0.6;\ \text{IV over II}:\ 13.6 @@ the hump wins
+\htmlClass{new}{\text{V over IV}:\ 0.8 < 3.84,\ \text{so IV}} @@ an even hump
+  </pre>
+  <p data-pid="cceb83">III and IV have the same number of knobs, so between them the larger ℓ wins outright. From here on, the <i>shape ladder</i> is these five shapes climbed from the bottom, each rung kept only when its gain clears the bar.</p>
+  <p data-pid="f7428f">Shape-ladder technique: <b>fit a response along a dose by a ladder of shapes, flat, rise, rise that levels, even hump, lopsided hump, each a product of S curves fitted by its most likely knobs; climb only when twice the gain in log likelihood clears the χ² bar for the extra knobs, 3.84 for one, and between shapes with equal knobs take the larger likelihood.</b> The simplest shape the data do not reject is reported, since extra knobs fit noise as readily as signal.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat11.3.1</span><span class="ph understand">understand</span>Why must a shape with an extra knob clear a bar before it is chosen, and how is the bar set?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat114">
+  <h2 class="sthead"><span class="stno">30stat114</span>The Best Height and the Range It Can Stand</h2>
+  <p data-pid="aea00b">Claire’s even hump came out, in heights h counted in hundreds of metres, as a rise centred at 4 times a fall centred at 10, both of steepness 1. Where a rising S and a falling S of equal steepness meet, the product is greatest, so the top is midway.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the flower’s hump">
+p(h) = S(h - 4)\,S(10 - h) @@ 
+\text{top at } h = \tfrac{4 + 10}{2} = 7 @@ 700 m
+p(7) = S(3)^2 \approx 0.907 @@ the best chance
+  </pre>
+  <p data-pid="1fd8dd">From here on, the <i>best dose</i> is the dose at the top, and the <i>range of tolerance</i> is the stretch of dose where the chance stays above a chosen share of the top. Here the share is a half. The edges have no closed form, so they are trapped by 12e’s bisection.</p>
+  <pre class="lines" data-k="ember" data-label="this page: where the chance is half the top">
+p(h) = \tfrac{0.907}{2} \approx 0.454 @@ 
+p(3.8) \approx 0.449,\ p(3.9) \approx 0.474 @@ a trap
+\htmlClass{new}{h \approx 3.82 \text{ to } 10.18} @@ by symmetry, 380 m to 1020 m
+  </pre>
+  <p data-pid="a137e1">Best-dose technique: <b>a hump that is a rising S times a falling S of equal steepness tops out midway between their centres; the range of tolerance is the stretch where the fitted chance stays above a chosen share of the top, its edges found by bisection; and a lopsided hump has its top nearer its steeper side, found where the slope of ln p is 0.</b> Beyond the edges the response falls away, whether the dose is too little or too much.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat11.4.1</span><span class="ph understand">understand</span>How are the best dose and the range of tolerance read from a fitted hump, and why does a lopsided hump move its top?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat115">
+  <h2 class="sthead"><span class="stno">30stat115</span>Curves Multiplied Into a Map</h2>
+  <p data-pid="47136b">Randy wants to map where the moss of footing 2 and the flower’s hill of footing 4 overlap: where can a plant needing both a fitting height and wet ground live? He reads the height and the wetness of each square of a map, and the fitted chance along each.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four squares">
+700\text{ m},\ 40\%:\ 0.907 \times 0.731 \approx 0.66 @@ best
+400\text{ m},\ 45\%:\ 0.499 \times 0.818 \approx 0.41 @@ 
+1100\text{ m},\ 50\%:\ 0.269 \times 0.881 \approx 0.24 @@ 
+\htmlClass{new}{900\text{ m},\ 15\%:\ 0.726 \times 0.182 \approx 0.13} @@ too dry
+  </pre>
+  <p data-pid="12258c">Multiplying is right only if the two act separately: the chance along height is the same at every wetness, as 30f2’s independent events multiply. If a dry hilltop is worse than its height and dryness alone predict, the two must be fitted together as one curve with a term for both. From here on, a <i>suitability map</i> is such a map of fitted chances.</p>
+  <p data-pid="019d43">A suitability map says where a living thing could live, not where it does. A good square may be empty because the plant never reached it, and a poor one occupied by plants spilling over from a good one nearby.</p>
+  <p data-pid="55f038">Suitability-map technique: <b>to map where a living thing can live, fit its chance along each factor and multiply the chances in each square, which is right only when the factors act independently; when they do not, fit one curve in all factors together; and read the map as where it could live, since spread and spill-over decide where it does.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat11.5.1</span><span class="ph understand">understand</span>When may the chances fitted along separate factors be multiplied into a map, and what does such a map not tell?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat116">
+  <h2 class="sthead"><span class="stno">30stat116</span>Moves to Watch Out For</h2>
+  <p data-pid="c80a4f">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{three averages, top read outside them}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a parabola is trusted only between the doses tried (30stat111)
+\text{average of two camps, one sweet spot}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a split panel gets one spot per camp (30stat111)
+p = \alpha + \beta x \text{ for a chance}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; a line leaves 0 and 1; fit the S, straight in the log odds (30stat112)
+\text{lopsided hump, more knobs, so better}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it fits better by construction; keep it only if 2Δℓ clears the bar (30stat113)
+\text{top of an even hump at a centre}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the top is midway between the two centres (30stat114)
+p_{\text{map}} = p_1\,p_2 \text{ always}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only when the factors act independently (30stat115)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat11.6.1</span><span class="ph understand">understand</span>Which move above keeps a shape for fitting better without asking whether the gain could be noise, and what bar settles it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">30·stat11.7.1</span><span class="tagq">do</span>Take banded shares of a response at several doses, turn them into log odds, and read the steepness and the half-way dose from the line through them.</div>
+  <div class="chq"><span class="chid">30·stat11.7.2</span><span class="tagq">make</span>Make up a hump as a rising S times a falling S of different steepness, and find its top and its range of tolerance at half the top.</div>
+  <div class="chq"><span class="chid">30·stat11.7.3</span><span class="tagq">converse</span>An S whose log odds are straight in the dose gives a chance that climbs with the dose. Decide whether every chance that climbs with the dose has straight log odds, and give a reason.</div>
+  <div class="chq"><span class="chid">30·stat11.7.4</span><span class="tagq">edge</span>Say what the sweet-spot recipe gives when the middle average equals the mean of the two end averages, and what a panel should do next.</div>
+  <div class="chq"><span class="chid">30·stat11.7.5</span><span class="tagq">open</span>A suitability map multiplies chances along separate factors. Say how you would test, from presence records alone, whether two factors act separately, and what would make the test weak.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r30stat10.html">← 30·stat10 · how can a small sample speak for the whole?</a><a href="r30stat12.html">30·stat12 · how do percentiles and chances set real rules? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="34522b">The sweet spot is the <b>bliss point</b>; finding it by a parabola is fitting a <b>quadratic response surface</b> and reading its <b>vertex</b>, and splitting the panel into camps is <b>preference segmentation</b>. A response that climbs with the dose is a <b>dose-response curve</b>; the S is the <b>logistic curve</b>, its log odds the <b>logit</b>, and fitting it to 0s and 1s is <b>logistic regression</b>; the half-way dose is the <b>midpoint</b> or <b>inflection point</b>. A chance of presence along a factor is a <b>species response curve</b>; the five shapes are the <b>Huisman, Olff and Fresco models</b>, HOF models I to V; the rule 2Δℓ against χ² is the <b>likelihood ratio test</b>, and choosing the simplest adequate shape is <b>model selection</b> by <b>parsimony</b>. The best dose is the <b>optimum</b>, the range of tolerance appears in <b>Shelford’s law of tolerance</b>, and the space of doses a living thing can stand is its <b>ecological niche</b>. A suitability map is the output of <b>species distribution modelling</b> or <b>habitat suitability modelling</b>, and the gap between where a species could live and where it does is the gap between its <b>fundamental</b> and <b>realized niche</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="faaf3d">Justus von Liebig argued in 1840 that growth is held back by the scarcest need, and Victor Shelford added in 1911 to 1913 that too much of a factor limits as surely as too little. Pierre François Verhulst named the logistic curve in 1838, and Joseph Berkson fitted it to 0 and 1 data as the logit in 1944. Robert Whittaker described plant responses along gradients as humps in the 1950s and 1960s. Jef Huisman, Han Olff and Louis Fresco published their ladder of five shapes in 1993. Howard Moskowitz built the study of the bliss point in food from the 1970s on.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

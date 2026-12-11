@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>27·math2 · What Tricks Do Special Matrices Hide?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r27math.html">← 27·math how do you find where lines in space meet?</a><a href="r27math3.html">next: 27·math3 when must convex shapes overlap or hold a grid point? →</a></p>
+  <div class="tags"><span class="tag vcls">linear algebra</span><span class="tag math">27·math2 · mathematics</span></div>
+  <h1>What Tricks Do Special Matrices Hide?</h1>
+  <p data-pid="5c7c4e">What tricks do special matrices hide? Rung 27 found the determinant of any grid by moves down the stairs (27m1), and its powers by straightening it out (27f3). Some grids give far more, in one line. This page finds the determinant of a whole family of grids of fractions, and sees why one of them wrecks a solve; applies any function, a square root or a logarithm, to a grid through its stretches; takes the square root of a grid with two rows straight from its middle sum and determinant; reads the choosing table of 4k12 off the growth function of a grid with one diagonal; finds the determinant of a product of grids that are not square; multiplies grids whose order of multiplying leaves a trace; and solves a step that divides one line by another by the powers of one grid.</p>
+  <p class="gesture" data-pid="176f5c">Look for the shape before you compute. A grid whose entries follow a rule often has a determinant that factors, because it is 0 whenever two rows or two columns agree (27e4). A function of a grid is the same function of its stretches, carried back by the stretched vectors. And a step that looks curved, a fraction of two straight expressions, is a straight step on pairs in disguise.</p>
+</header>
+
+<section class="class step" data-step="27math21">
+  <h2 class="sthead"><span class="stno">27math21</span>Grids of Fractions With a Determinant in One Line</h2>
+  <p data-pid="b45915">Jean wants a curve a + bx + cx² on 0 to 1 that matches a measured curve in three ways: the same area under it, the same area when each height is weighted by x, and the same when weighted by x². The area under x to the power k from 0 to 1 is 1/(k + 1), so her three conditions are three samenesses whose grid has 1/(i + j − 1) in row i, column j.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s grid and its determinant">
+\begin{pmatrix} 1 & \tfrac12 & \tfrac13 \\ \tfrac12 & \tfrac13 & \tfrac14 \\ \tfrac13 & \tfrac14 & \tfrac15 \end{pmatrix} @@ areas of 1, x, x², x³, x⁴
+\det = \tfrac{1}{2160} @@ down the stairs (27m1)
+\text{stretches} \approx 1.41,\ 0.12,\ 0.0027 @@ 
+\htmlClass{new}{\text{magnifier} \approx \tfrac{1.41}{0.0027} \approx 524} @@ the grid equals itself turned (27j2)
+  </pre>
+  <p data-pid="b86f5f">A tiny determinant warns that some direction is nearly flattened. A change in Jean’s measured areas in the third decimal place can move her answer in the first. With four rows the magnifier is about 15 500, with five about 476 000. The undo of her grid holds whole numbers only: rows (9, −36, 30), (−36, 192, −180), (30, −180, 180).</p>
+  <p data-pid="d4e427">From here on, a <i>fraction grid</i> has 1/(xᵢ + yⱼ) in row i, column j, for numbers x₁, …, xₙ and y₁, …, yₙ with no sum xᵢ + yⱼ equal to 0. Jean’s grid is the fraction grid with xᵢ = i and yⱼ = j − 1. Fraction-grid technique: <b>the determinant of a fraction grid is the product of all the differences xⱼ − xᵢ and yⱼ − yᵢ with i before j, over the product of all the sums xᵢ + yⱼ.</b></p>
+<div class="eqline c6" data-tex="\det\Big(\tfrac{1}{x_i + y_j}\Big) = \dfrac{\prod_{i&lt;j}(x_j - x_i)(y_j - y_i)}{\prod_{i,j}(x_i + y_j)}"></div>
+  <p data-pid="1c7fb4">Why: multiply row i by every sum xᵢ + yⱼ in it. The determinant becomes a polynomial in the 2n letters (27m7). It is 0 when two x’s agree, since two rows agree, and when two y’s agree, so it has every difference as a factor (9g3). Counting degrees leaves only a number in front, and one term shows it is 1. A grid whose row i is f₁(xᵢ), …, fₙ(xᵢ) for n fixed functions is 0 whenever two x’s agree in the same way, so when the f’s are polynomials its determinant is the product of differences of 27m’s fourth standing question times a polynomial. Over a field of p members, raising to the powers p, p², … gives a cousin whose determinant is 0 exactly when the entries are not free over the small field; finite fields wait for rung 44.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·math2.1.1</span><span class="ph understand">understand</span>Why does the determinant of a fraction grid factor into differences over sums, and what does a tiny determinant warn about solving with that grid?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27math22">
+  <h2 class="sthead"><span class="stno">27math22</span>Any Function of a Grid</h2>
+  <p data-pid="1b9842">Claire runs a bike share with two stations. Each day, of the bikes at the first station 0.7 stay and 0.3 ride to the second; of those at the second, 0.8 stay and 0.2 ride to the first. She wants the grid for half a day, and a grid of rates she can run for any time.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the day grid, straightened out">
+A = \begin{pmatrix} 0.7 & 0.2 \\ 0.3 & 0.8 \end{pmatrix} @@ columns: where bikes go
+A\binom{2}{3} = \binom{2}{3},\ \ A\binom{1}{-1} = 0.5\binom{1}{-1} @@ stretches 1 and 0.5
+E_1 = \tfrac{A - 0.5I}{1 - 0.5} = \begin{pmatrix} 0.4 & 0.4 \\ 0.6 & 0.6 \end{pmatrix} @@ keeps (2, 3), loses (1, −1)
+E_2 = \tfrac{A - I}{0.5 - 1} = \begin{pmatrix} 0.6 & -0.4 \\ -0.6 & 0.4 \end{pmatrix} @@ the other way round
+\htmlClass{new}{A = 1\,E_1 + 0.5\,E_2} @@ and E₁ + E₂ = I
+  </pre>
+  <p data-pid="0bf872">E₁ and E₂ are flattenings (27f7): each keeps one stretched vector and loses the other. Any power of A is 1ᵏE₁ + 0.5ᵏE₂ (27f3). So put any function in place of the power.</p>
+  <pre class="lines" data-k="ember" data-label="this page: half a day, and the rates">
+\sqrt A = E_1 + \sqrt{0.5}\,E_2 @@ 
+= \begin{pmatrix} 0.824 & 0.117 \\ 0.176 & 0.883 \end{pmatrix} @@ squares back to A
+\ln A = \ln 0.5\ E_2 @@ ln 1 = 0
+= \begin{pmatrix} -0.416 & 0.277 \\ 0.416 & -0.277 \end{pmatrix} @@ rates per day
+\htmlClass{new}{e^{t \ln A} = A^t \text{ for every } t \ge 0} @@ growth function of a grid (27·cb24.2)
+  </pre>
+  <p data-pid="b8c2e6">Function-of-a-grid technique: <b>if A has n different stretches λ₁, …, λₙ, then f(A) = f(λ₁)E₁ + ⋯ + f(λₙ)Eₙ, where Eᵢ is the product of (A − λⱼI)/(λᵢ − λⱼ) over every j other than i; it is the grid that keeps the vectors stretched by λᵢ and loses the rest.</b> Both sides do the same to every stretched vector, so they agree (27d1). For a polynomial f it gives the same grid as putting A into f.</p>
+  <p data-pid="c71552">When a stretch λ repeats and the grid will not straighten, A = λI + N with N fading out (27g5). For two rows N² = 0, and the slopes of 23a give f(A) = f(λ)I + f′(λ)N: the correction is the slope times N. A stretch of 0 has no logarithm, and a negative one no real square root, so a grid with such a stretch has no real logarithm of this kind.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·math2.2.1</span><span class="ph understand">understand</span>How is any function applied to a grid with different stretches, and what changes when a stretch repeats and the grid will not straighten?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27math23">
+  <h2 class="sthead"><span class="stno">27math23</span>The Square Root of a Grid With Two Rows</h2>
+  <p data-pid="480e6d">Claire wants the half-day grid again without finding the stretched vectors. A grid with two rows obeys its own polynomial (27g3), and that is enough.</p>
+  <p data-pid="7b0482">Say R² = A. R obeys R² − s(R)R + (det R)I = 0, where s is the middle sum (27n1). Put A for R², and det R = ±√det A (27e3). That gives A + (det R)I = s(R)R. Take the middle sum of both sides: s(A) + 2 det R = s(R)². So R is A plus a number times I, over another number.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s grid in one line">
+s(A) = 1.5,\ \det A = 0.5 @@ 
+\sigma = \sqrt{0.5} \approx 0.707 @@ det R
+\tau = \sqrt{1.5 + 2\sigma} \approx 1.707 @@ s(R)
+R = \tfrac{A + 0.707\,I}{1.707} = \begin{pmatrix} 0.824 & 0.117 \\ 0.176 & 0.883 \end{pmatrix} @@ as in 27math22
+\sigma = -0.707:\ \begin{pmatrix} -0.08 & 0.68 \\ 1.02 & 0.32 \end{pmatrix} @@ squares to A too
+\htmlClass{new}{\text{only the first is a share grid}} @@ no negative shares
+  </pre>
+  <p data-pid="58a275">Two-row root technique: <b>if A has two rows and is not a number times I, every grid R with R² = A is (A + σI)/τ, where σ² = det A and τ² = s(A) + 2σ, with τ ≠ 0; each choice of the signs of σ and τ gives one root, so there are up to four.</b> When s(A) + 2σ is 0 for both choices of σ, this form gives no root; a grid that fades out, other than 0, has none at all.</p>
+<div class="eqline c6" data-tex="\sqrt A = \dfrac{A + \sigma I}{\sqrt{s(A) + 2\sigma}},\quad \sigma = \pm\sqrt{\det A}"></div>
+  <p data-pid="5c6a47">The roots differ by sign, ±R, and by the choice of σ, which picks which stretches of R are negative. The root the job wants is the one whose stretches are the positive roots of A’s, here the share grid.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·math2.3.1</span><span class="ph understand">understand</span>How do the middle sum and the determinant of a grid with two rows give its square roots, and how many roots can there be?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27math24">
+  <h2 class="sthead"><span class="stno">27math24</span>The Choosing Table From One Diagonal</h2>
+  <p data-pid="4a6c8c">Randy’s club picks a committee, and the committee picks a working party from among its members. Counting all the ways one size at a time is slow. A grid with a single diagonal does it in one product.</p>
+  <p data-pid="c89110">Let N have 1, 2, 3, … just below the middle and 0 elsewhere. N fades out (27g5), so the growth function e^N of 27·cb24.2 is a sum that stops. It is the choosing table of 4k12, read down its rows. Put xN for N and the table carries powers of x.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four rows of the table">
+N = \begin{pmatrix} 0&0&0&0 \\ 1&0&0&0 \\ 0&2&0&0 \\ 0&0&3&0 \end{pmatrix} @@ 
+e^{N} = I + N + \tfrac{N^2}{2} + \tfrac{N^3}{6} @@ N⁴ = 0
+= \begin{pmatrix} 1&0&0&0 \\ 1&1&0&0 \\ 1&2&1&0 \\ 1&3&3&1 \end{pmatrix} @@ the choosing table
+\htmlClass{new}{e^{2N} = \begin{pmatrix} 1&0&0&0 \\ 2&1&0&0 \\ 4&4&1&0 \\ 8&12&6&1 \end{pmatrix}} @@ twice the choice, at each size
+  </pre>
+  <p data-pid="788e10">Randy’s count is e^N times e^N: choose a committee of k from i, then a party of j from the k. Since N swaps with itself, e^N e^N = e^(2N), whose entries are the choosing numbers times 2^(i − j): choose the party first, then let each other member join the committee or not.</p>
+  <p data-pid="447958">Choosing-grid technique: <b>if N has 1, 2, …, n − 1 just below the middle and 0 elsewhere, e^(xN) holds (i choose j) x^(i − j) in row i, column j, counting from 0; and since e^(xN) e^(yN) = e^((x + y)N), every product of two such grids is a sum identity for choosing numbers.</b> With y = −x the undo of the choosing table is the table with alternating signs, and x = y = 1 gives the identity above.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·math2.4.1</span><span class="ph understand">understand</span>Why does the growth function of a grid with one diagonal below the middle give the choosing table, and how does one product of two such grids become a sum identity?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27math25">
+  <h2 class="sthead"><span class="stno">27math25</span>The Determinant of a Product of Grids That Are Not Square</h2>
+  <p data-pid="a30d0d">Terry fits a solar panel on a sloping roof. Its two edges from one corner are u = (2, 1, 2) and v = (0, 1, 2) metres, x east, y north, z up. He wants its area, and the areas of its shadows on the floor and on two walls.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s panel">
+A = [\,u\ v\,],\ \ A^{\mathsf T} A = \begin{pmatrix} 9 & 5 \\ 5 & 5 \end{pmatrix} @@ dots of u and v (27k1)
+\det(A^{\mathsf T}A) = 45 - 25 = 20 @@ 
+\text{small dets: } 2,\ 4,\ 0 @@ rows xy, xz, yz of A
+2^2 + 4^2 + 0^2 = 20 @@ the same
+\htmlClass{new}{\text{area} = \sqrt{20} \approx 4.47 \text{ m}^2} @@ |u × v| (27k3)
+  </pre>
+  <p data-pid="f11b07">Each small determinant of A, two of its rows, is the signed area of the panel’s shadow on one plane: 2 m² on the floor, 4 m² on the north wall, 0 on the east wall, where the panel is seen edge on. The panel’s area squared is the sum of its shadows’ areas squared.</p>
+  <p data-pid="9184da">Product-of-shapes technique: <b>if A has m rows and n columns and B has n rows and m columns, with m ≤ n, then det(AB) is the sum, over every choice S of m of the n places, of det(A with only the columns in S) times det(B with only the rows in S); when m > n, det(AB) = 0.</b> For m = n there is one choice, and it is 27e3. For m > n, AB reaches no more than n dimensions (27c2), so it flattens.</p>
+<div class="eqline c6" data-tex="\det(AB) = \sum_{S} \det A_{\cdot S}\,\det B_{S \cdot}"></div>
+  <p data-pid="df1e9f">Why, in short: each side is straight in each column of B and changes sign when two columns of B swap, so both are fixed by their values when the columns of B are columns of I (27e2), and there they agree. From here on, the <i>k-minor grid</i> of A lists every k × k small determinant of A, one for each choice of k rows and k columns. The technique, applied to every pair of choices at once, says the k-minor grid of AB is the k-minor grid of A times that of B.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·math2.5.1</span><span class="ph understand">understand</span>How is the determinant of a product of two grids that are not square found from their small determinants, and why does it vanish when the inner size is the smaller?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27math26">
+  <h2 class="sthead"><span class="stno">27math26</span>Moves Whose Order Leaves a Trace</h2>
+  <p data-pid="faf54d">Sarah’s robot mower keeps a tally as it drives in steps east and north: each step north adds its length times how far east the mower is. The tally, the area to the left of the path back to the west edge, lets it check how much lawn a loop has closed in. She stores position and tally in one grid.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the mower’s grid">
+g(x, y, z) = \begin{pmatrix} 1 & x & z \\ 0 & 1 & y \\ 0 & 0 & 1 \end{pmatrix} @@ east, north, tally
+g(x, y, z)\,g(a, b, c) @@ old grid, then a step
+= g(x + a,\ y + b,\ z + c + xb) @@ the tally grows by x · b
+g(a,0,0)\,g(0,b,0)\,g(-a,0,0)\,g(0,-b,0) @@ east, north, west, south
+\htmlClass{new}{= g(0, 0, ab)} @@ home, with the loop’s area
+  </pre>
+  <p data-pid="b5853d">The mower comes back to where it started, but the grid is not I: the tally holds ab, the area of the loop. Driven north first and then east, the loop runs the other way round and the tally is −ab. So the order of the steps leaves a trace in the third place, and only there.</p>
+  <p data-pid="1d2257">From here on, the <i>corner grids</i> are the grids g(x, y, z) with 1 down the middle, x, y, z above it and 0 below. They form a group (27d3): the product is above, and the undo of g(a, b, c) is g(−a, −b, ab − c). Corner-grid technique: <b>for corner grids g and h, the grid g h g⁻¹ h⁻¹ is g(0, 0, ab′ − a′b), where a, b and a′, b′ are their first two places; and every g(0, 0, c) swaps with every corner grid.</b></p>
+<div class="eqline c6" data-tex="g h g^{-1} h^{-1} = g(0,\,0,\,ab^{\prime} - a^{\prime}b)"></div>
+  <p data-pid="a9a3c1">So every such loop of two moves lands among the grids that swap with everything, and the amount is the signed area of the parallelogram on (a, b) and (a′, b′), the third place of 27k3’s vector at right angles to two. The same grids carry the rule linking where a particle is and how it moves in the physics of the very small, which is why they bear a physicist’s name.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·math2.6.1</span><span class="ph understand">understand</span>What does undoing two corner-grid moves in the wrong order leave behind, and why does that amount swap with every corner grid?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27math27">
+  <h2 class="sthead"><span class="stno">27math27</span>Steps That Divide One Line by Another</h2>
+  <p data-pid="cd0af1">Mike builds a ladder of 1 Ω resistors. Each new rung sets the network so far side by side with one resistor (7phys2), then adds one resistor in a row. Starting from a single resistor, what does the ladder become?</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s ladder">
+R^{\prime} = 1 + \tfrac{R}{R + 1} = \tfrac{2R + 1}{R + 1} @@ side by side, then in a row
+R = \tfrac{p}{q}:\ \binom{p^{\prime}}{q^{\prime}} = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}\binom{p}{q} @@ top and bottom as a pair
+\binom11 \to \binom32 \to \binom85 \to \binom{21}{13} @@ R: 1, 1.5, 1.6, 1.615
+\text{stretches } \tfrac{3 \pm \sqrt5}{2} \approx 2.618,\ 0.382 @@ λ² − 3λ + 1 = 0 (27n1)
+\htmlClass{new}{R_n \to \tfrac{1 + \sqrt5}{2} \approx 1.618\ \Omega} @@ the larger stretch’s vector
+  </pre>
+  <p data-pid="cf6782">The pairs are every other number of 4k20’s list, as in 27n3. The fraction of the pair heads to the ratio in the vector the larger stretch stretches (27n2), here (1.618, 1), whatever the start, so a long ladder looks like 1.618 Ω from its end.</p>
+  <p data-pid="0b85a0">Fraction-step technique: <b>the step x′ = (ax + b)/(cx + d) is the grid M with rows (a, b), (c, d) acting on pairs (p, q) with x = p/q; so xₙ is the first entry of Mⁿ(x₀, 1) over the second, the resting places are the ratios in M’s stretched vectors, and if M has two stretches of different sizes, every start not on the smaller one’s vector heads to the larger one’s ratio.</b> Scaling M changes nothing, since a fraction is unchanged when top and bottom are scaled together.</p>
+  <p data-pid="8dc416">When the two stretches are complex with equal size, xₙ never settles; it cycles exactly when the ratio of the stretches is a root of 1. When the stretch repeats and M does not straighten, xₙ creeps to the one resting place, the gap falling like 1/n.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·math2.7.1</span><span class="ph understand">understand</span>How does a step that divides one straight expression by another become the powers of one grid, and where does it head when the grid has stretches of different sizes?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27math28">
+  <h2 class="sthead"><span class="stno">27math28</span>Moves to Watch Out For</h2>
+  <p data-pid="0fc6a1">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\det \text{ tiny, so the grid is nearly } 0\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the fraction grids have entries near 1 and still a tiny determinant; it measures flattening, not size (27math21)
+\sqrt{\begin{pmatrix} a & b \\ c & d \end{pmatrix}} = \begin{pmatrix} \sqrt a & \sqrt b \\ \sqrt c & \sqrt d \end{pmatrix}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a function goes through the stretches, not the entries (27math22)
+A^2 = B \text{ has exactly one answer}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; up to four roots, by the signs of σ and τ (27math23)
+\det(AB) = \det A \cdot \det B \text{ for any shapes}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; non-square grids have no determinant of their own; sum over choices of columns (27math25)
+\text{back home, so the grid is } I\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the order of the moves leaves the area in the corner (27math26)
+x^{\prime} = \tfrac{ax + b}{cx + d} \text{ is not a straight step}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it is straight on pairs (p, q); use the powers of the grid (27math27)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·math2.8.1</span><span class="ph understand">understand</span>Which move above applies a function to the entries of a grid instead of to its stretches, and what goes wrong?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">27·math2.9.1</span><span class="tagq">do</span>Find the determinant of the fraction grid with three rows for chosen numbers by the formula and again down the stairs, and check that they agree.</div>
+  <div class="chq"><span class="chid">27·math2.9.2</span><span class="tagq">make</span>Make a grid with two rows and whole entries that has a square root with whole entries, and find all its square roots by the middle sum and the determinant.</div>
+  <div class="chq"><span class="chid">27·math2.9.3</span><span class="tagq">converse</span>Every square root of a grid with two rows that is not a number times I has the form A + σI over τ. Turn it round: does every grid of that form, with σ and τ chosen as the technique says, square to the grid? Prove it, and find the square roots of a number times I, which the form misses.</div>
+  <div class="chq"><span class="chid">27·math2.9.4</span><span class="tagq">edge</span>Find what the fraction step does when its grid has a repeated stretch and will not straighten, and show the gap to the resting place falls like one over the number of steps.</div>
+  <div class="chq"><span class="chid">27·math2.9.5</span><span class="tagq">open</span>Nobody has a simple rule for which real grids have a real logarithm of every size. Find the rule for grids with two rows, and say what new cases appear with three.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r27math.html">← 27·math · how do you find where lines in space meet?</a><a href="r27math3.html">27·math3 · when must convex shapes overlap or hold a grid point? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="cbb1d3">A fraction grid is a <b>Cauchy matrix</b>, and its formula <b>Cauchy’s determinant</b>; Jean’s grid is the <b>Hilbert matrix</b>, the classic <b>ill-conditioned</b> grid, and the magnifier is its <b>condition number</b>. A grid with rows f₁(xᵢ), …, fₙ(xᵢ) is an <b>alternant matrix</b>, the Vandermonde matrix its plainest case, and its finite-field cousin the <b>Moore matrix</b>. A function of a grid is a <b>matrix function</b>; the formula through the Eᵢ is <b>Sylvester’s formula</b>, the Eᵢ are <b>Frobenius covariants</b>, and the repeated-stretch correction comes from the <b>Jordan normal form</b>. A square root of a grid is a <b>matrix square root</b>, and a logarithm a <b>matrix logarithm</b>; Claire’s grid is a <b>Markov</b> or <b>stochastic matrix</b>, and its logarithm a <b>generator</b> or <b>rate matrix</b>. The choosing grid is the <b>Pascal matrix</b>, and the committee-then-party identity is <b>trinomial revision</b>. The product-of-shapes technique is the <b>Cauchy-Binet formula</b>; A transposed times A is the <b>Gram matrix</b>, the sum of squared shadows the <b>Lagrange identity</b>, and the k-minor grid the <b>k-th compound matrix</b>. The corner grids form the <b>Heisenberg group</b>, g h g⁻¹ h⁻¹ is the <b>commutator</b>, and the grids that swap with everything its <b>centre</b>. The fraction step is a <b>rational difference equation</b> or <b>Riccati difference equation</b>, and the map x ↦ (ax + b)/(cx + d) a <b>Möbius transformation</b>; Mike’s ladder is a <b>ladder network</b>, and its limit the <b>golden ratio</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="b51861">Augustin-Louis Cauchy gave the fraction grid’s determinant in 1841. David Hilbert studied his grid in 1894, in a question about approximating by polynomials. E. H. Moore gave the finite-field grid in 1896. Jacques Binet and Cauchy both gave the product formula in 1812. Arthur Cayley took square roots of grids with two rows in his memoir of 1858, and James Joseph Sylvester gave the formula through the stretches in 1883. The corner grids carry the name of Werner Heisenberg, whose quantity-and-rate rule of 1925 they carry; Hermann Weyl described the group in 1928. Alan Edelman and Gilbert Strang gathered the facts of the choosing grid in 2004.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

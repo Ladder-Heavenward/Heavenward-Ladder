@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>28·phys7 · Which Heat Quantities Hang Together?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r28phys6.html">← 28·phys6 how does flow go round an obstacle?</a><a href="r28stat.html">next: 28·stat how can a few runs test many knobs? →</a></p>
+  <div class="tags"><span class="tag vcls">heat and thermodynamics</span><span class="tag phys">28·phys7 · physics</span></div>
+  <h1>Which Heat Quantities Hang Together?</h1>
+  <p data-pid="7233f2">Which heat quantities hang together? A table for water lists how it swells when warmed, how it gives when squeezed, and the heat a kilogram takes per degree. It does not list how much sea water warms when it sinks, or how many degrees of freedom a bucket of ice and salt has left, or how a glass’s softening point moves under pressure. Those need no new meters. Second slopes taken in either order agree (28d), slope grids multiply (28c), and one quantity can be swapped for another as a knob (28e), so a few measured numbers fix the rest. This page counts what a mixture can still choose, finds the one tie among the strengths of each phase, turns any slope among the heat quantities into a ratio of determinants, finds the slope of a boundary where nothing jumps but the slopes, and finds that two cross-effects in a hot wire share one number.</p>
+  <p class="gesture" data-pid="e14f10">Count knobs against equations. Double every amount and watch what doubles. Write a wanted slope as a determinant of slopes along temperature and pressure, divided by another, and fill the grid from three measured numbers. Where a boundary has no jump to divide by, follow the slopes along it instead. Where two flows push each other, write the grid that links them and ask whether it equals itself turned on its side.</p>
+</header>
+
+<section class="class step" data-step="28phys71">
+  <h2 class="sthead"><span class="stno">28phys71</span>Why Parts Less Phases Plus Two</h2>
+  <p data-pid="1dfa3a">Mike packs an ice cream bucket with crushed ice and rock salt, and stirs until some salt lies undissolved. Brine, ice and solid salt now sit together, and the thermometer settles near −21 °C whatever the start. 12chem32 counted it: two parts, three phases, pressure fixed by the air, so 2 − 3 + 1 leaves nothing to choose. This footing says where the count comes from.</p>
+  <p data-pid="428e8d">Count the knobs. Phases that touch share one temperature and one pressure. Each phase also has a make-up: the shares of its C parts, which add to 1, so C − 1 of them are free. Now count the equations. A part that cost more in one phase than another would move across, so at rest each part has one chemical potential in every phase (28then5): P − 1 equations for each of the C parts.</p>
+  <pre class="lines" data-k="ember" data-label="this page: knobs less equations">
+\text{knobs: } 2 + P(C - 1) @@ temperature, pressure, shares
+\text{equations: } C(P - 1) @@ equal cost, part by part
+2 + PC - P - CP + C @@ knobs less equations
+\htmlClass{new}{F = C - P + 2} @@ 12chem32’s count
+  </pre>
+  <p data-pid="97f407">Each equation that is not built from the others fixes one knob near a point, by 28e’s local undoing, just as 28then5’s single equation fixed the boiling pressure as a function of temperature. So the freedoms are the knobs left over. In the bucket C = 2 and P = 3, so F = 1; the air fixes the pressure, and the temperature is forced.</p>
+  <p data-pid="9ffdd4">Counting technique: <b>a mixture of C parts in P phases at rest has 2 + P(C − 1) knobs, its temperature, its pressure and the free shares of each phase, tied by C(P − 1) equations, one for each part and each extra phase, saying that part costs the same everywhere; when the equations are free of each other the freedoms are their difference, C − P + 2.</b> If a reaction ties the parts, or a share is fixed by how the sample was made, each such tie is one more equation.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·phys7.1.1</span><span class="ph understand">understand</span>Why are the freedoms of a mixture at rest the knobs left after the equal-cost conditions between its phases are counted against them?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28phys72">
+  <h2 class="sthead"><span class="stno">28phys72</span>One Tie Among the Strengths of a Phase</h2>
+  <p data-pid="cc7ea0">Jean has a flask of water and alcohol with vapour above it, at a fixed temperature. For every share of alcohol she measures the alcohol’s vapour pressure. The water’s vapour pressure she never measures, and she does not need to: inside one phase the chemical potentials cannot all change freely.</p>
+  <p data-pid="7de3dd">Double every amount in a phase at a fixed temperature and pressure, and its free energy G doubles. Take the slope of that along the doubling, using 28c’s roads-add technique, and G comes out as a sum. From here on, μᵢ is the slope of G along the amount nᵢ, the chemical potential of 28then4 for each part.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what doubling says">
+G(T, p, \lambda n_1, \lambda n_2) = \lambda\,G(T, p, n_1, n_2) @@ scale every amount
+\text{slope along } \lambda \text{ at } 1:\ n_1\mu_1 + n_2\mu_2 = G @@ roads add (28c)
+dG = -S\,dT + V\,dp + \mu_1 dn_1 + \mu_2 dn_2 @@ 28then4, amounts as knobs
+dG = \mu_1 dn_1 + \mu_2 dn_2 + n_1 d\mu_1 + n_2 d\mu_2 @@ step of the sum
+\htmlClass{new}{n_1 d\mu_1 + n_2 d\mu_2 = -S\,dT + V\,dp} @@ the tie
+  </pre>
+  <p data-pid="42b956">At a fixed temperature the vapour above sets each μ as μ° + RT ln p (28then4), so the tie reads x₁ d(ln p₁) + x₂ d(ln p₂) = 0, with x the shares. Suppose Jean finds the alcohol’s pressure in proportion to its share over the whole range. Then the water’s must be too.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one pressure fixes the other">
+x_1\,d\ln p_1 + x_2\,d\ln p_2 = 0 @@ fixed T and p, over n
+p_1 = x_1 p_1^{*} \Rightarrow d\ln p_1 = \tfrac{dx_1}{x_1} @@ measured
+x_2\,d\ln p_2 = -dx_1 = dx_2 @@ shares add to 1
+\htmlClass{new}{p_2 \propto x_2} @@ undo the slope (17a)
+  </pre>
+  <p data-pid="07c393">Shared-strength technique: <b>in one phase, the temperature, the pressure and the C chemical potentials are tied by one equation, S dT − V dp + Σ nᵢ dμᵢ = 0, because doubling every amount doubles G; so a phase has only C + 1 free strengths, and at a fixed temperature and pressure one part’s potential across the shares fixes the other’s.</b> P phases sharing C + 2 strengths with one tie each leave C + 2 − P: the count of footing 1 again.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·phys7.2.1</span><span class="ph understand">understand</span>Why does doubling every amount in a phase tie its temperature, pressure and chemical potentials together, and what does that let one measured part say about another?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28phys73">
+  <h2 class="sthead"><span class="stno">28phys73</span>Any Slope as a Ratio of Two Determinants</h2>
+  <p data-pid="c924b5">Claire studies sea water that sinks slowly in the deep ocean, taking in no heat, while the pressure on it climbs. She wants how fast its temperature rises with pressure at fixed entropy. No table lists that slope. It lists slopes along temperature and along pressure, which is all she needs.</p>
+  <p data-pid="5a46d0">Take any two quantities x and z of the state, both functions of T and p. From here on, [x, z] is the determinant of their slope grid along T and p (27e). Wherever [y, z] is not 0, 28e’s local undoing lets y and z serve as the knobs in place of T and p.</p>
+<div class="eqline c6" data-tex="[x, z] = \tfrac{\partial x}{\partial T}\tfrac{\partial z}{\partial p} - \tfrac{\partial x}{\partial p}\tfrac{\partial z}{\partial T}"></div>
+  <p data-pid="b4fdf1">With y and z as the knobs, the grid of (x, z) along (y, z) has a row 0, 1 for z, so its determinant is the wanted slope. Chain it through T and p.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the ratio rule">
+\det\tfrac{\partial(x, z)}{\partial(y, z)} = \big(\tfrac{\partial x}{\partial y}\big)_z @@ z’s row is 0, 1
+\tfrac{\partial(x, z)}{\partial(T, p)} = \tfrac{\partial(x, z)}{\partial(y, z)}\cdot\tfrac{\partial(y, z)}{\partial(T, p)} @@ grids multiply (28c)
+\htmlClass{new}{\big(\tfrac{\partial x}{\partial y}\big)_z = \tfrac{[x, z]}{[y, z]}} @@ determinants multiply (27e)
+  </pre>
+  <p data-pid="6889b5">Ratio technique: <b>any slope of one state quantity along another, with a third held still, is the determinant of the slopes of the first and the held one along temperature and pressure, divided by the same determinant for the second and the held one: (∂x/∂y)_z = [x, z]/[y, z].</b> Swapping the two inside a bracket turns its sign, and [T, p] = 1.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·phys7.3.1</span><span class="ph understand">understand</span>Why can every slope among the heat quantities, with one held still, be written as one determinant of slopes along temperature and pressure over another?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28phys74">
+  <h2 class="sthead"><span class="stno">28phys74</span>Three Measured Numbers Give the Rest</h2>
+  <p data-pid="6780f5">Claire’s table gives three numbers for water at 20 °C. From here on, the <i>swell</i> α is (1/V)(∂V/∂T) at fixed pressure, the <i>give</i> κ is −(1/V)(∂V/∂p) at fixed temperature, and c_p is the heat per degree at fixed pressure, which is T(∂S/∂T) at fixed pressure by 28then1. The last slope, of S along p, is −Vα by 28then4’s cross relation from G.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the brackets from three numbers">
+[V, p] = V\alpha,\quad [V, T] = V\kappa @@ slopes of V
+[S, p] = \tfrac{c_p}{T},\quad [S, T] = V\alpha @@ S along p is −Vα
+\big(\tfrac{\partial T}{\partial p}\big)_S = \tfrac{[T, S]}{[p, S]} = \tfrac{-V\alpha}{-c_p/T} @@ footing 3
+\htmlClass{new}{\big(\tfrac{\partial T}{\partial p}\big)_S = \tfrac{T V \alpha}{c_p}} @@ the sinking water
+  </pre>
+  <p data-pid="8c0701">For a kilogram of water at 20 °C, V = 1.0 × 10⁻³ m³, α = 2.07 × 10⁻⁴ per kelvin, c_p = 4182 J/K: the slope is about 0.015 K for each megapascal. Sinking a kilometre adds about 10 MPa, so the water warms by about 0.15 K. Cold deep water swells less when warmed, and so warms less when squeezed; water at 4 °C, where α is 0, does not warm at all.</p>
+  <pre class="lines" data-k="ember" data-label="this page: heat per degree at fixed volume">
+c_V = T\tfrac{[S, V]}{[T, V]} @@ footing 3
+[S, V] = -\tfrac{c_p V\kappa}{T} + V^2\alpha^2,\ \ [T, V] = -V\kappa @@ expand both
+\htmlClass{new}{c_p - c_V = \tfrac{T V \alpha^2}{\kappa}} @@ never below 0
+\text{water, } \kappa = 4.59 \times 10^{-10}:\ 27 \text{ J/K} @@ under 1% of c_p
+\text{ideal gas: } \alpha = \tfrac1T,\ \kappa = \tfrac1p \Rightarrow nR @@ R for each mole
+  </pre>
+  <p data-pid="c090de">Three-number technique: <b>with temperature and pressure as the knobs, every first slope among pressure, volume, temperature, entropy and the energies comes from footing 3’s ratio once the brackets are filled from three measured numbers, the swell α, the give κ and the heat per degree c_p, using the cross relation (∂S/∂p)_T = −Vα; so (∂T/∂p)_S = TVα/c_p and c_p − c_V = TVα²/κ.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·phys7.4.1</span><span class="ph understand">understand</span>Which three measured numbers fill every bracket of slopes along temperature and pressure, and how do they give the warming of a substance squeezed with no heat taken in?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28phys75">
+  <h2 class="sthead"><span class="stno">28phys75</span>When Only the Slopes Jump</h2>
+  <p data-pid="49e1cc">Randy tests a clear plastic near its softening point (21chem88). Warmed through it, the plastic takes in no heat of change and its volume does not jump. What jumps is its heat per degree, its swell and its give. 28then5’s boundary slope is the heat of the change over T times the jump in volume: 0 over 0, which says nothing.</p>
+  <p data-pid="078fca">Follow the slopes along the boundary instead. On both sides the entropy of a mole is the same along the line p(T), so its slope along the line is the same on both sides; so is the volume’s. Each slope is a road-adding sum (28c), with footing 4’s pieces.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two ways to the slope of the line">
+\tfrac{d s}{dT} = \tfrac{c_p}{T} - v\alpha\,p' @@ entropy along the line
+\tfrac{\Delta c_p}{T} - v\,\Delta\alpha\;p' = 0 @@ same on both sides
+\tfrac{dv}{dT} = v\alpha - v\kappa\,p' @@ volume along the line
+\htmlClass{new}{p' = \tfrac{\Delta c_p}{T v \Delta\alpha} = \tfrac{\Delta\alpha}{\Delta\kappa}} @@ two answers that must agree
+  </pre>
+  <p data-pid="3c1ca1">The two answers come from one line, so they must agree: Δc_p Δκ = T v (Δα)². For a true change of this kind they do, and a measured jump in heat per degree predicts the pressure shift of the change. For a glass they usually do not, and the ratio of the two sides comes out above 1: a sign that a glass is not at rest at its softening point, but frozen in where it fell out of step.</p>
+  <p data-pid="abdcad">Slope-jump technique: <b>where two phases meet with no heat of change and no jump in volume, the boundary’s slope is found by following the entropy and the volume along it, giving dp/dT = Δc_p/(TvΔα) = Δα/Δκ; the two must agree, so Δc_p Δκ = Tv(Δα)² is a test of whether the change is one between states at rest.</b> 14i’s slope-ratio technique, applied to 28then5’s 0 over 0, reaches the first of the two as well.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·phys7.5.1</span><span class="ph understand">understand</span>When nothing jumps at a boundary but the slopes, how is the boundary’s slope found, and what does it mean if the two ways of finding it disagree?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28phys76">
+  <h2 class="sthead"><span class="stno">28phys76</span>One Shared Number for Two Cross-Effects</h2>
+  <p data-pid="d9dcd2">Evita’s small drinks cooler has no moving parts. Its cold plate is a row of semiconductor blocks; current through them carries heat from one face to the other. 14phys54’s stove fan ran the other way: a temperature difference across such blocks made a voltage, about 200 microvolts per kelvin for each block. Two cross-effects, one material. Are they tied?</p>
+  <p data-pid="b0a4f6">Write each flow as a grid times the pushes. Charge flows with the electric field over T; heat flows with the slope of 1/T. From here on, the <i>link grid</i> is the grid L of numbers joining the two pushes to the two flows. The finding, from molecules whose motions would look the same run backwards, is that L equals itself turned on its side (27g1): L₁₂ = L₂₁. Its reason needs the chance of rung 30; this page uses it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two flows, one grid">
+J = L_{11}\tfrac{E}{T} + L_{12}\,\nabla\tfrac1T @@ charge
+q = L_{21}\tfrac{E}{T} + L_{22}\,\nabla\tfrac1T @@ heat
+\nabla T = 0:\ \Pi = \tfrac{q}{J} = \tfrac{L_{21}}{L_{11}} @@ heat carried per charge
+J = 0:\ \tfrac{E}{\nabla T} = \tfrac{L_{12}}{T L_{11}} = \sigma_s @@ volts per kelvin
+\htmlClass{new}{L_{12} = L_{21} \Rightarrow \Pi = T\,\sigma_s} @@ the tie
+  </pre>
+  <p data-pid="6d7b7e">So one measured number gives the other. Blocks with 200 microvolts per kelvin at 300 K carry 300 × 0.0002 = 0.06 joules of heat for each coulomb, 0.06 watts for each ampere. Heat flowing in a crystal obeys the same symmetry: the grid from temperature slopes to heat flows is symmetric, so heat never swirls round in a loop of its own accord.</p>
+  <p data-pid="af12fb">Symmetric-link technique: <b>near rest, coupled flows are a grid times their driving pushes, and with the pushes chosen so that their products with the flows give the rate entropy is made, that grid equals itself turned on its side; so one cross-effect predicts the other, and for heat and charge the heat carried per charge is T times the volts per kelvin.</b> The same holds for heat and matter: a mix that parts in a temperature slope makes a heat flow when its make-up has a slope.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·phys7.6.1</span><span class="ph understand">understand</span>When two flows each drive the other, what does a symmetric link grid say, and how does it tie the heat carried by a current to the voltage made by a temperature difference?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28phys77">
+  <h2 class="sthead"><span class="stno">28phys77</span>Moves to Watch Out For</h2>
+  <p data-pid="085b75">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+F = C - P + 2 \text{ with a reaction among the parts}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; each reaction is one more equation, one fewer freedom (28phys71)
+\text{each } \mu \text{ in a phase measured on its own}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; doubling ties them: one follows from the rest (28phys72)
+\big(\tfrac{\partial x}{\partial y}\big)_z = \tfrac{\partial x / \partial T}{\partial y / \partial T}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the held quantity must be in both brackets (28phys73)
+c_V > c_p \text{ for some liquid}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; c_p − c_V = TVα²/κ, never below 0 (28phys74)
+\text{no jump in volume, so a flat boundary}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; follow the slopes along the line instead of dividing 0 by 0 (28phys75)
+\text{Seebeck and Peltier measured apart}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; legal, but the symmetric grid gives one from the other (28phys76)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·phys7.7.1</span><span class="ph understand">understand</span>Which move above divides by a jump that is not there, and what is followed instead to find the slope of the boundary?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">28·phys7.8.1</span><span class="tagq">do</span>Choose a liquid and look up its swell, give and heat per degree at one temperature, and find how much it warms when squeezed with no heat taken in, and how far its heat per degree at fixed volume falls below that at fixed pressure.</div>
+  <div class="chq"><span class="chid">28·phys7.8.2</span><span class="tagq">make</span>Make up a mixture with a reaction among its parts and a fixed starting share, count its knobs and equations, and say how many freedoms it has with two phases present.</div>
+  <div class="chq"><span class="chid">28·phys7.8.3</span><span class="tagq">converse</span>A symmetric link grid makes two cross-effects equal up to the temperature. Decide whether two cross-effects found equal in every material would force the grid to be symmetric, and give a reason.</div>
+  <div class="chq"><span class="chid">28·phys7.8.4</span><span class="tagq">edge</span>Say what the ratio rule gives when the held quantity and the denominator’s quantity have a bracket that vanishes, and what that means for using them as knobs.</div>
+  <div class="chq"><span class="chid">28·phys7.8.5</span><span class="tagq">open</span>Some changes in solids show a heat per degree that spikes instead of stepping. Say what would have to be measured to decide whether the slope-jump test still says anything there.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r28phys6.html">← 28·phys6 · how does flow go round an obstacle?</a><a href="r28stat.html">28·stat · how can a few runs test many knobs? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="ab7fa5">The count of footing 1 is the <b>Gibbs phase rule</b>, the parts are <b>components</b>, the freedoms the <b>degrees of freedom</b> or <b>variance</b>, and the bucket’s forced point a <b>eutectic</b>. The tie of footing 2 is the <b>Gibbs-Duhem equation</b>, the doubling property makes G an <b>extensive</b> quantity and the sum the <b>Euler</b> form, and the two-pressure statement the <b>Duhem-Margules equation</b>; pressure in proportion to share is <b>Raoult’s law</b>. The brackets are <b>Jacobians</b>, and the ratio rule is the <b>Jacobian method</b> in thermodynamics; a full table of slopes in terms of c_p, α and κ is <b>Bridgman’s thermodynamic equations</b>, and the cross relations are the <b>Maxwell relations</b>. The swell is the <b>coefficient of thermal expansion</b>, the give the <b>isothermal compressibility</b>, c_p and c_V the <b>heat capacities</b>, and the warming on sinking the <b>adiabatic temperature gradient</b>, which oceanographers remove to give <b>potential temperature</b>. A change with no heat of change is a <b>second-order phase transition</b> in Ehrenfest’s scheme, footing 5’s slopes the <b>Ehrenfest equations</b>, and the ratio for a glass the <b>Prigogine-Defay ratio</b>; the softening point is the <b>glass transition</b>. The link grid is the grid of <b>Onsager reciprocal relations</b>, the cross-effects the <b>Seebeck effect</b> and <b>Peltier effect</b>, Π the <b>Peltier coefficient</b>, and Π = Tσ_s the <b>second Thomson relation</b> or <b>Kelvin relation</b>; heat and matter together are the <b>Soret effect</b> and <b>Dufour effect</b>, and the cooler is a <b>thermoelectric cooler</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="06f088">J. Willard Gibbs set out the phase rule and the tie among a phase’s potentials in <i>On the Equilibrium of Heterogeneous Substances</i>, 1875 to 1878; Pierre Duhem developed the tie in 1886, and Max Margules gave the two-pressure form in 1895. Percy Bridgman published his table of formulas in 1914, and A. N. Shaw set out the Jacobian method in 1935. Paul Ehrenfest proposed his scheme of orders of change in 1933. Jean Charles Athanase Peltier found heat carried by a current at a junction in 1834, and William Thomson, later Lord Kelvin, gave the tie between the two cross-effects in the 1850s from an argument Onsager later justified. Lars Onsager published the reciprocal relations in 1931 and received the Nobel Prize in Chemistry in 1968.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

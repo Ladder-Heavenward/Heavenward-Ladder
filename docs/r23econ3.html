@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>23·econ3 · Why Can a Fair-Looking Bet Shrink Your Money?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r23econ2.html">← 23·econ2 how much does a bond’s price move when rates move?</a><a href="r23elec.html">next: 23·elec what new frequencies does a bent response make? →</a></p>
+  <div class="tags"><span class="tag vcls">accounting and finance</span><span class="tag econ">23·econ3 · economics</span></div>
+  <h1>Why Can a Fair-Looking Bet Shrink Your Money?</h1>
+  <p data-pid="aefaf0">Why can a fair-looking bet shrink your money? A fund that rises by half one year and falls by two fifths the next has an average yearly gain of five per cent, and has lost a tenth of its money. 8econ3 saw a smaller version: up ten, down ten, and less than you started with. Money grows by multiplying, and multiplying turns into adding only through the log (17c1). So the mean of the logs of the growth factors, not the mean return, decides where money goes in the long run. This page meets a game whose expected prize is endless and that no one would pay much to play, prices it by a bank that can run dry and by logs, finds the drag that swings put on growth with 23’s rebuilt log, shows how rebalancing between cash and a swinging holding can grow when neither grows alone, and finds the share of a pot to stake on a good bet, and where that rule can mislead. It uses 5stat3’s expected value, 8stat1’s variance, 17’s logs, 22d’s endless sums and 23’s rebuilt functions.</p>
+  <p class="gesture" data-pid="d2ee3e">When money is staked again and again, follow one path through time, not the average over many people. Take logs, so that each round’s growth factor becomes a step that adds; the mean step, the mean of the logs, is the growth rate of a typical path. Then choose the stake, or the mix, that makes the mean log largest, and remember that large swings take about half their square off the mean return.</p>
+</header>
+
+<section class="class step" data-step="23econ31">
+  <h2 class="sthead"><span class="stno">23econ31</span>A Prize Worth More Than Any Sum</h2>
+  <p data-pid="e9e728">Terry offers Joy a game. A pot starts at 2. He tosses a fair coin; each head doubles the pot, and the first tail ends the game and Joy takes the pot. A tail on the first toss pays 2, on the second 4, on the kth 2 to the k, with chance one over 2 to the k.</p>
+  <pre class="lines" data-k="ember" data-label="the expected prize (5stat3)">
+\sum_{k \ge 1} \dfrac{1}{2^k} \cdot 2^k = 1 + 1 + 1 + \cdots @@ 
+\text{running totals } 1, 2, 3, \ldots @@ 22d1
+\htmlClass{new}{\text{no total: passes every ceiling}} @@ 
+  </pre>
+  <p data-pid="b874ce">By expected value alone, Joy should pay any price at all to play. Yet she would not pay 20: half the time she wins 2, and three times in four no more than 4. The endless expected prize is carried by long runs of heads so rare that she will never see one. Something is missing from expected value as a price, and the next two footings supply two different somethings.</p>
+  <p data-pid="65212f">Endless-prize technique: <b>a gamble whose prizes grow as fast as their chances shrink has an expected prize with no total, by 22d1’s running totals, yet is worth little to anyone, because nearly all of that expectation sits in outcomes too rare ever to happen; expected value alone cannot price it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·econ3.1.1</span><span class="ph understand">understand</span>How can a gamble have an endless expected prize and still be worth little to anyone who plays it once?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23econ32">
+  <h2 class="sthead"><span class="stno">23econ32</span>A Bank That Can Run Dry</h2>
+  <p data-pid="0a8838">Terry cannot pay more than he has. Say his bank can pay at most 2 to the 40, about 1.1 million million. Every run longer than that pays the same capped sum.</p>
+  <pre class="lines" data-k="ember" data-label="the capped game">
+\sum_{k = 1}^{40} \dfrac{2^k}{2^k} = 40 @@ the uncapped part
+\sum_{k > 40} \dfrac{2^{40}}{2^k} = 1 @@ the capped part, a geometric sum (15i3)
+\htmlClass{new}{\text{expected prize} = 41} @@ 
+  </pre>
+  <p data-pid="b3e96d">A bank a thousand times larger adds only about 10, since a thousand is about 2 to the 10. The expected prize grows like the log of the bank to the base 2, plus one, so even a bank the size of the world’s wealth makes the game worth well under a hundred.</p>
+  <p data-pid="f15b38">Capped-bank technique: <b>if the prize cannot pass what the payer holds, about 2 to the L, the doubling game’s expected prize is L + 1, the log to the base 2 of the bank plus one; a finite bank turns an endless expectation into a small one.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·econ3.2.1</span><span class="ph understand">understand</span>Why does capping the prize at what the payer holds turn the endless expected prize into a small one, and how does it grow with the bank?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23econ33">
+  <h2 class="sthead"><span class="stno">23econ33</span>Worth Measured by Logs</h2>
+  <p data-pid="d22725">A second answer says that a second fortune is worth less to its owner than the first. Measure a prize’s worth by its log, so that each doubling adds the same worth (17c1). The expected log of the prize then has a total.</p>
+  <pre class="lines" data-k="ember" data-label="expected log of the prize">
+\sum_{k \ge 1} \dfrac{\ln 2^k}{2^k} = \ln 2 \sum_{k \ge 1} \dfrac{k}{2^k} @@ log of a power (17c2)
+\sum_{k \ge 1} k\,x^k = \dfrac{x}{(1 - x)^2} @@ slopes of the geometric sum (23e4)
+x = \tfrac12:\ \ \ln 2 \times 2 = \ln 4 @@ 
+\htmlClass{new}{\text{a sure } 4 \text{ has the same expected log}} @@ 
+  </pre>
+  <p data-pid="8c9a7e">Counting what Joy already has makes the answer depend on her wealth: she should pay the most c for which the expected log of her wealth after paying and playing is still at least the log of her wealth now. With 1000 she should pay up to about 11; a millionaire, about 21.</p>
+  <pre class="lines" data-k="ember" data-label="paying from a wealth w">
+\sum_{k \ge 1} \dfrac{\ln(w - c + 2^k)}{2^k} = \ln w @@ solved for c by halving (12e)
+\htmlClass{new}{w = 1000:\ c \approx 10.95} @@ 
+  </pre>
+  <p data-pid="5ffba0">Log-worth technique: <b>measure a gamble’s worth by the expected log of the wealth it leaves; then the doubling game’s expected log has a total, because the log of each prize grows only like k while its chance shrinks like one over 2 to the k, and the fair price is the sure sum with the same expected log, small and rising slowly with wealth.</b> Logs are one choice of worth; rung 31’s annex weighs others.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·econ3.3.1</span><span class="ph understand">understand</span>Why does measuring worth by logs give the doubling game a finite price, and why does that price depend on wealth already held?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23econ34">
+  <h2 class="sthead"><span class="stno">23econ34</span>Up by Half, Down by Two Fifths</h2>
+  <p data-pid="65b305">Sarah’s fund, each year, rises by half or falls by two fifths, with equal chance. Its expected gain each year is 5 per cent, and the expected value of a pot grows by 1.05 a year (5stat3). But follow one pot: over two years with one rise and one fall, it ends at 1.5 × 0.6 = 0.9.</p>
+  <pre class="lines" data-k="ember" data-label="one path, through time">
+\ln(\text{end}) = \sum \ln(\text{factor}) @@ products become sums (17c1)
+\tfrac12(\ln 1.5 + \ln 0.6) \approx -0.053 @@ the mean log a year
+\htmlClass{new}{e^{-0.053} \approx 0.95:\ \text{about } 5\% \text{ lost a year}} @@ the steady rate (8econ4)
+  </pre>
+  <p data-pid="ccb908">Over many years nearly every pot has about as many rises as falls, and shrinks by about 5 per cent a year. The average over all pots still grows by 1.05, carried by a few pots with long lucky runs, as in footing 1. Why the share of rises in a long run settles near the chance is carried by rung 30.</p>
+  <p data-pid="8924f1">From here on, the <i>path growth</i> of a repeated bet is e to the mean log of its growth factor: what a typical pot grows by each round. The expected return is the growth of the average over many pots, which no single pot lives through.</p>
+  <p data-pid="fa2017">Path-growth technique: <b>when money is staked again and again on the same chances, a typical pot grows each round by e to the mean of the log of the growth factor, not by the mean factor; a bet with a positive expected return can have a negative mean log and shrink nearly every pot that takes it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·econ3.4.1</span><span class="ph understand">understand</span>Why can a bet with a positive expected return shrink nearly every pot that takes it again and again?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23econ35">
+  <h2 class="sthead"><span class="stno">23econ35</span>The Drag of Swings</h2>
+  <p data-pid="2debd8">Mike wants a quick rule for path growth from the two numbers a fund reports: its mean return μ and the spread of its returns σ (8stat1). 23a2 rebuilds the log near 1 from its slopes, and the expected value of each term follows.</p>
+  <pre class="lines" data-k="ember" data-label="the log rebuilt about one">
+\ln(1 + r) = r - \tfrac12 r^2 + \tfrac13 r^3 - \cdots @@ 23a3
+E\,r^2 = \sigma^2 + \mu^2 @@ 8stat1’s shortcut
+E\ln(1 + r) \approx \mu - \tfrac12(\sigma^2 + \mu^2) @@ 
+\htmlClass{new}{\approx \mu - \tfrac12\sigma^2} @@ when μ is small
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s fund">
+\mu = 0.05,\ \sigma = 0.45 @@ 
+0.05 - \tfrac12 \times 0.2025 \approx -0.051 @@ the rule
+\htmlClass{new}{\text{exact: } -0.053} @@ the cube term left out (23b1)
+  </pre>
+  <p data-pid="801fa0">From here on, the <i>swing drag</i> is half the square of the spread. Doubling the swings of a holding quadruples its drag. Two funds with the same mean return grow at very different rates over time if one swings more, and that is why spreading money across holdings that do not swing together can raise growth without raising the mean return.</p>
+  <p data-pid="f4a282">Swing-drag technique: <b>a holding’s path growth rate is about its mean return less half the square of the spread of its returns, the first two terms of the rebuilt log; the drag grows with the square of the swings, and the rule is good when returns are small, with an error from the terms of third order and up.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·econ3.5.1</span><span class="ph understand">understand</span>Why does a holding’s growth over time fall short of its mean return by about half the square of its spread?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23econ36">
+  <h2 class="sthead"><span class="stno">23econ36</span>Growing by Rebalancing</h2>
+  <p data-pid="7187b5">Claire holds a share that, each round, doubles or halves with equal chance. Its mean log is ½ ln 2 + ½ ln ½ = 0, so a pot held in it alone goes nowhere along a typical path. Cash earns nothing. Yet Claire keeps half her pot in each and, after every round, moves money back to half and half.</p>
+  <pre class="lines" data-k="ember" data-label="half and half, rebalanced">
+\text{doubles}:\ \tfrac12 \times 2 + \tfrac12 = 1.5 @@ 
+\text{halves}:\ \tfrac12 \times \tfrac12 + \tfrac12 = 0.75 @@ 
+\tfrac12(\ln 1.5 + \ln 0.75) = \tfrac12 \ln 1.125 \approx 0.059 @@ 
+\htmlClass{new}{\text{path growth} \approx 1.06 \text{ a round}} @@ 
+  </pre>
+  <p data-pid="8f3a83">Rebalancing sells some of the share after it doubles and buys after it halves. The half-and-half pot swings by half as much, so its swing drag is a quarter as large, and that more than pays for having half in cash. Holding a share f, the mean log is ½ ln(1 + f) + ½ ln(1 − f/2); its slope is zero at f = ½ (14a1), so half is best here. Every trade costs a little, and those costs can eat a small gain.</p>
+  <p data-pid="1f1a85">Rebalancing technique: <b>keeping a fixed share in a swinging holding and the rest in a steady one, and trading back to that share after every move, lowers the swings of the whole and so the swing drag; the mix can have path growth above either part alone, and the best share makes the mean log of the whole largest.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·econ3.6.1</span><span class="ph understand">understand</span>How can a fixed mix of cash and a holding that goes nowhere grow, and what does rebalancing do to the swings?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23econ37">
+  <h2 class="sthead"><span class="stno">23econ37</span>How Much of the Pot to Stake</h2>
+  <p data-pid="7fdcf1">Jean has found a game in her favour: a bent coin that lands heads six times in ten, and a friend who pays even money on heads. Staking everything each time is ruin at the first tail. Staking a little grows slowly. She stakes a share f of her pot each time and looks for the f that makes path growth greatest.</p>
+  <pre class="lines" data-k="ember" data-label="the mean log for a stake f">
+G(f) = p\ln(1 + bf) + q\ln(1 - f) @@ b paid for each unit staked, q = 1 − p
+G^{\prime}(f) = \dfrac{pb}{1 + bf} - \dfrac{q}{1 - f} = 0 @@ the flat top (14a1)
+\htmlClass{new}{f = p - \dfrac{q}{b}} @@ the best share
+  </pre>
+  <p data-pid="79ea01">Both logs bend down (17b3), so G bends down and the flat point is the top. From here on, the <i>best stake</i> is that share. For Jean, it is 0.6 − 0.4 = 0.2.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s coin, b = 1">
+f = 0.2:\ G \approx 0.0201 @@ about 2% a toss
+f = 0.1:\ G \approx 0.0150 @@ safer, slower
+\htmlClass{new}{f = 0.4:\ G \approx -0.0024} @@ twice the best stake shrinks the pot
+  </pre>
+  <p data-pid="cdee6a">Below the best stake, growth is lower but the swings far smaller; above it, growth falls fast and at twice the best stake it is about zero. Since the chance p is only estimated, many stake half the best share, giving up a quarter of the growth for half the swings. If the bet is not in her favour, p − q/b is negative: the best stake is none.</p>
+  <p data-pid="cb2b59">Best-stake technique: <b>for a repeated bet that wins b for each unit staked with chance p and loses the stake otherwise, the share of the pot that makes path growth greatest is p − q/b, found where the slope of the mean log is zero; staking more than about twice that share makes the pot shrink, and a bet not in your favour is best not taken.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·econ3.7.1</span><span class="ph understand">understand</span>Why does the stake that grows a pot fastest lie strictly between nothing and everything, and what happens when it is overshot?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23econ38">
+  <h2 class="sthead"><span class="stno">23econ38</span>Better Odds, Bigger Stake</h2>
+  <p data-pid="7a6414">Randy believes an event has an even chance. He is offered 2 to 1 on it, so footing 7 says stake ½ − ½/2 = 0.25 of his pot. Then another seller offers 5 to 1 on the same event. With the first stake in place, he chooses a further stake x to make his mean log greatest.</p>
+  <pre class="lines" data-k="ember" data-label="the second stake">
+\tfrac12\ln(1.5 + bx) + \tfrac12\ln(0.75 - x) @@ win or lose the first stake too
+\dfrac{b}{1.5 + bx} = \dfrac{1}{0.75 - x} @@ the flat top
+x = \dfrac{0.75b - 1.5}{2b} @@ 
+\htmlClass{new}{b = 5:\ x = 0.225,\ \text{in all } 0.475} @@ 
+  </pre>
+  <p data-pid="716b12">As the second offer improves without end, x heads to 0.375, so Randy’s total at stake heads to 0.625. Yet a bettor offered only the best odds would stake ½ − ½/b, which stays below 0.5. Taking each offer as it comes leaves Randy with more at stake than the rule would ever allow at any one price.</p>
+  <p data-pid="550496">The rule is right for each choice, given what is already staked, but it does not look ahead to better offers to come. Offers that keep improving are also a sign that others think the chance is lower than Randy does, which is a reason to stake less, not more.</p>
+  <p data-pid="76f5f8">Stepwise-stake technique: <b>applying the best-stake rule offer by offer, each time given the stakes already placed, can build a total stake larger than the rule allows for any single offer; choose with the whole set of likely offers in view, and allow for an estimated chance being wrong by staking a fraction of the best share.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·econ3.8.1</span><span class="ph understand">understand</span>How can following the best-stake rule offer by offer leave more at stake than the rule allows at any one price?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23econ39">
+  <h2 class="sthead"><span class="stno">23econ39</span>Moves to Watch Out For</h2>
+  <p data-pid="2d9f13">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{expected prize endless, so pay anything}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; nearly all of it sits in runs too rare to happen; price by a capped bank or by logs (23econ31)
+\text{mean return } +5\%, \text{ so a pot grows}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a typical pot grows by e to the mean log, here negative (23econ34)
+\text{path growth} = \mu - \sigma^2\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; half the square: μ − σ²/2 (23econ35)
+\text{neither part grows, so the mix cannot}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; rebalancing cuts the swings and their drag (23econ36)
+\text{stake more, grow faster}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; past the best stake growth falls, and at about twice it is gone (23econ37)
+\text{each stake best, so the total is best}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; stakes taken offer by offer can pass what the rule allows at any one price (23econ38)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·econ3.9.1</span><span class="ph understand">understand</span>Which move above judges a repeated bet by its mean return, and what should judge it instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">23·econ3.10.1</span><span class="tagq">do</span>Choose a chance of winning and a payout for a repeated bet in your favour, find the best stake, and find the path growth at half, one and twice that stake.</div>
+  <div class="chq"><span class="chid">23·econ3.10.2</span><span class="tagq">make</span>Make up a holding that swings between two growth factors, and find whether some fixed mix with cash, rebalanced every round, grows along a typical path.</div>
+  <div class="chq"><span class="chid">23·econ3.10.3</span><span class="tagq">converse</span>A bet with a negative mean log shrinks a typical pot. Decide whether a bet with a negative expected return must have a negative mean log, and give a reason.</div>
+  <div class="chq"><span class="chid">23·econ3.10.4</span><span class="tagq">edge</span>Say what the best stake becomes as the payout grows without end, and as the chance of winning nears one.</div>
+  <div class="chq"><span class="chid">23·econ3.10.5</span><span class="tagq">open</span>The best stake assumes the chance is known. Say how you would choose a stake when the chance is only estimated from past results, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r23econ2.html">← 23·econ2 · how much does a bond’s price move when rates move?</a><a href="r23elec.html">23·elec · what new frequencies does a bent response make? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="fe58d0">The doubling game is the <b>St. Petersburg paradox</b>, priced by a finite bank in its <b>finite St. Petersburg lotteries</b> resolution and by logs as <b>expected utility</b> with a <b>logarithmic utility function</b>, the sure sum being the <b>certainty equivalent</b> and the falling worth of more money <b>diminishing marginal utility</b>. Path growth is the <b>time-average growth rate</b>, against the <b>ensemble average</b>, and the question of whether they agree <b>ergodicity</b>; the steady rate of a path is the <b>geometric mean return</b>. The swing drag is <b>volatility drag</b> or the <b>volatility tax</b>, and μ − σ²/2 the <b>arithmetic-geometric mean gap</b>. Growth from rebalancing is the <b>rebalancing premium</b> or <b>diversification return</b>, and the double-or-half example <b>Shannon’s demon</b>. The best stake is the <b>Kelly criterion</b>, staking a part of it <b>fractional Kelly</b>, half of it <b>half Kelly</b>. Footing 8 is <b>Proebsting’s paradox</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="1e143f">Nicolas Bernoulli posed the doubling game in a letter of 1713, and Daniel Bernoulli answered it with the log of wealth in a paper of 1738 printed at St. Petersburg; Gabriel Cramer had suggested a similar answer in 1728. John Kelly published the best stake in 1956, and Edward Thorp used it at cards and in markets. Claude Shannon described the rebalancing example in lectures in the 1960s. Todd Proebsting posed footing 8’s puzzle to Thorp in the 2000s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

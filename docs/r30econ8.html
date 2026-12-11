@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30·econ8 · How Likely Is a Borrower to Default, and What Is That Worth?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r30econ7.html">← 30·econ7 when should you stop looking and take the offer?</a><a href="r30econ9.html">next: 30·econ9 how likely is one vote to decide it? →</a></p>
+  <div class="tags"><span class="tag vcls">accounting and finance</span><span class="tag econ">30·econ8 · economics</span></div>
+  <h1>How Likely Is a Borrower to Default, and What Is That Worth?</h1>
+  <p data-pid="678509">How likely is a borrower to default, and what is that worth? A lender who is not repaid in full loses part of what is owed. 8econ56 sorted firms by a weighted score without giving a chance, and 15econ2 priced bonds as if every payment would come. This page puts a chance on it: it multiplies the chance of default by the share lost and the amount owed, reads a chance out of the extra rate a borrower pays, prices a firm’s shares as a right to buy its assets, turns a points score into odds and a cut-off, prices a contract that pays out if a borrower fails, measures how such contracts move, and follows what a partner may owe through the life of a contract.</p>
+  <p class="gesture" data-pid="ebca48">Three numbers make a credit loss: the chance of default, the share of what is owed that is lost, and what is owed when it happens. Their product, averaged, is the expected loss, and the extra rate a lender charges is mostly that expected loss spread over the years. Where the chance is not known, read it backwards from a price; where what is owed moves, follow it through time.</p>
+</header>
+
+<section class="class step" data-step="30econ81">
+  <h2 class="sthead"><span class="stno">30econ81</span>Chance, Share Lost, and What Is Owed</h2>
+  <p data-pid="79c8bb">Randy’s bank lends a bakery 200 thousand for a year. The bakery fails within the year with chance 2%; if it does, the bank sells what the bakery pledged and gets back 60% of what is owed, so it loses 40%.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s expected loss">
+0.02 \times 0.40 \times 200 = 1.6 @@ chance × share lost × owed
+\text{book of loans: add the expected losses} @@ averages add (30g1)
+\htmlClass{new}{\text{spreads add only when defaults are independent}} @@ 30g3
+  </pre>
+  <p data-pid="9f3887">From here on, the <i>share lost</i> is the part of what is owed that is not got back after a default, and <i>what is owed at default</i> is the amount outstanding at that moment, which for a line of credit is what has been drawn by then.</p>
+  <p data-pid="67d35e">The expected losses of many loans add, whatever the links between them. The spread of the total loss does not: firms in one town fail together in a bad year, and 30g2’s co-spreads make the total far wider than independent loans would give. A bank prices loans by the expected loss and holds capital for the spread.</p>
+  <p data-pid="78f393">Expected-loss technique: <b>the expected credit loss on a loan is the chance of default times the share lost times what is owed at default, when the three are independent; the expected losses of a book add, but the spread of its loss depends on how defaults move together.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·econ8.1.1</span><span class="ph understand">understand</span>What three numbers make up the expected loss on a loan, and why do the expected losses of many loans add while the spread of their total loss need not?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30econ82">
+  <h2 class="sthead"><span class="stno">30econ82</span>A Chance of Default Read From the Extra Rate</h2>
+  <p data-pid="9708ed">The bank could instead lend to the government at 4% for a year, with no doubt of repayment. What rate r on the bakery’s loan gives the same average repayment?</p>
+  <pre class="lines" data-k="ember" data-label="this page: the rate that covers the expected loss">
+(1 + r)(1 - 0.02 \times 0.40) = 1.04 @@ average repayment
+1 + r = \tfrac{1.04}{0.992} = 1.0484 @@ 
+\text{extra rate } 0.84\% \approx 0.02 \times 0.40 @@ chance × share lost
+\htmlClass{new}{\text{chance} \approx \tfrac{\text{extra rate}}{\text{share lost}}} @@ read backwards
+  </pre>
+  <p data-pid="9e2d58">Backwards: a borrower whose bonds pay 2% a year over the government’s, with 40% lost at default, is priced as failing about 5% a year. For longer bonds take a steady hazard h (24stat2): the chance of lasting t years is e^{−ht}, and the extra rate is about h times the share lost.</p>
+  <p data-pid="e5ddfa">The chance read this way is under the copying weights of 8econ45, not a count of past failures. Lenders also ask pay for bearing the risk and for bonds that are hard to sell, so chances read from extra rates usually stand above the share of such borrowers that has failed in the past.</p>
+  <p data-pid="6afb1a">Extra-rate technique: <b>the extra rate a borrower pays over a safe lender is about its yearly chance of default times the share lost, so dividing a market’s extra rate by the share lost reads off a chance of default; that chance carries the market’s pay for risk and is larger than past failure rates.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·econ8.2.1</span><span class="ph understand">understand</span>How is a chance of default read from the extra rate a borrower pays, and why is a chance read this way usually larger than the past failure rate?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30econ83">
+  <h2 class="sthead"><span class="stno">30econ83</span>Shares as a Right to Buy the Firm</h2>
+  <p data-pid="c15e6d">A firm owns assets worth 100 and owes 80, all due in a year. If the assets are then worth more than 80, the owners pay and keep the rest; if less, they hand the assets over. So the shares pay max(V − 80, 0): a right to buy the assets at 80, priced by the bell price of 30econ21.</p>
+  <pre class="lines" data-k="ember" data-label="this page: σ = 25% a year, bank rate 5%">
+d_1 = \tfrac{\ln(100/80) + 0.05 + 0.03125}{0.25} = 1.218 @@ 
+d_2 = 0.968 @@ 
+\text{shares } = 100\,\Phi(d_1) - 80\,e^{-0.05}\,\Phi(d_2) = 25.4 @@ 
+\text{what lenders hold } = 100 - 25.4 = 74.6 @@ their rate 7.0%: 2.0% extra
+\htmlClass{new}{P(\text{default}) = \Phi(-d_2) = 0.17} @@ under the copying weights
+  </pre>
+  <p data-pid="7cbde6">Lenders hold the assets less the owners’ right: a safe loan less a right to sell the assets at 80. The wider the assets’ wobble, the more the shares are worth and the less the loans. From here on, the <i>distance to default</i> is d₂: how many widths the assets stand above what is owed, after a year’s drift.</p>
+  <p data-pid="680508">Shares-as-option technique: <b>a firm’s shares are a right to buy its assets at what it owes, payable when that falls due, so the bell price gives the shares, the assets less the shares give what lenders hold and their extra rate, and Φ(−d₂) gives a chance of default.</b> Real firms owe many sums at many dates, and the asset width must itself be read from the shares’ wobble.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·econ8.3.1</span><span class="ph understand">understand</span>Why are a firm’s shares a right to buy its assets at what it owes, and how does that give both the extra rate its lenders earn and a chance of default?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30econ84">
+  <h2 class="sthead"><span class="stno">30econ84</span>Points That Double the Odds</h2>
+  <p data-pid="fc508f">Evita’s bank scores loan seekers. 8econ56 weighted ratios into a score that gave no chance; 17stat33 rounded fitted log-odds weights into points. Evita’s card is set so that 600 points means odds of repaying 50 to 1, and every 20 more points doubles the odds.</p>
+  <pre class="lines" data-k="ember" data-label="this page: points and odds">
+\text{points} = 487 + 28.85\,\ln(\text{odds}) @@ 20/ln 2 = 28.85
+580:\ 25\!:\!1,\ \ 600:\ 50\!:\!1,\ \ 620:\ 100\!:\!1 @@ 
+\text{good loan earns } 1,\ \text{bad loses } 20 @@ 
+\text{lend when odds} > 20:\ 600 + 28.85\ln\tfrac{20}{50} @@ 
+\htmlClass{new}{\text{cut-off} \approx 574} @@ 
+  </pre>
+  <p data-pid="8cd721">Because points add log-odds, each trait’s points are its fitted weight times 28.85, and they add. Letter grades are bands of score, or of a firm’s judged strength, each tied to the share of its holders that has failed in a year; from year to year holders move between grades by a chance grid (30p1), with default a state that is never left.</p>
+  <p data-pid="753ea2">Odds-points technique: <b>set a points card so that a chosen number of points doubles the odds of repaying, making points a fixed multiple of the log-odds; lend above the score whose odds equal the loss on a bad loan over the profit on a good one; and read each letter grade as the yearly default rate of its band.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·econ8.4.1</span><span class="ph understand">understand</span>Why does setting a fixed number of points to double the odds make points add, and how is a cut-off score set from the profit of a good loan and the loss on a bad one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30econ85">
+  <h2 class="sthead"><span class="stno">30econ85</span>Paying for Protection</h2>
+  <p data-pid="b8fa71">Claire’s firm holds bonds of a borrower with face 10 million and buys protection for five years. She pays a yearly rate s on the 10 million while the borrower stands; if it defaults, she is paid the share lost. Take a steady hazard of 2% a year, 60% lost, and a bank rate of 4%, added without pause (17j).</p>
+  <pre class="lines" data-k="ember" data-label="this page: two sides of the contract">
+\text{she pays: } sN\!\int_0^5 e^{-(r + h)t}\,dt @@ while the borrower stands
+\text{she gets: } N L h\!\int_0^5 e^{-(r + h)t}\,dt @@ default in each short stretch
+\text{equal: } s = hL = 0.02 \times 0.60 @@ 
+\htmlClass{new}{s = 1.2\% = 120 \text{ basis points}} @@ 
+  </pre>
+  <p data-pid="1d28df">From here on, a <i>basis point</i> is a hundredth of a per cent. Both sides are averages over when default comes, brought back to today, and they share the same integral, so the rate is the hazard times the share lost whatever the bank rate. The chance of a default within the five years is 1 − e^{−0.1}, about 9.5%.</p>
+  <p data-pid="f6a60b">Protection technique: <b>a contract that pays the share lost at default in return for a yearly rate while the borrower stands is fair when the two sides, each averaged over the time of default and brought back to today, are equal; with a steady hazard and payment without pause the rate is the hazard times the share lost.</b> Payments made quarterly, and a part-period owed at default, move it by a little.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·econ8.5.1</span><span class="ph understand">understand</span>Why are the two sides of a protection contract equal when the yearly rate is the hazard times the share lost, and why does the bank rate drop out?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30econ86">
+  <h2 class="sthead"><span class="stno">30econ86</span>An Index, a One-Point Move, and a Note</h2>
+  <p data-pid="809fac">Mike trades protection on an index: one contract on many borrowers in equal shares, each paying out its share at its own default. Take three borrowers at 100, 120 and 200 basis points, 60% lost and a bank rate of 4%, for five years.</p>
+  <pre class="lines" data-k="ember" data-label="this page: worth of one basis point a year">
+\tfrac{1 - e^{-5(r + h)}}{r + h}:\ 4.35,\ 4.32,\ 4.19 @@ h = rate over share lost
+\tfrac{100(4.35) + 120(4.32) + 200(4.19)}{4.35 + 4.32 + 4.19} = 139 @@ index rate
+\text{plain average } 140 @@ the riskier pay for less time
+\htmlClass{new}{\text{one point on 10 million: } 4.32 \times 1000 = 4320} @@ the slope
+  </pre>
+  <p data-pid="05cc0b">The index rate is the average of the borrowers’ rates, each weighted by how long its payments are expected to run, so it sits a little under the plain average. From here on, the <i>one-point worth</i> of a contract is the change in its worth when the borrower’s rate rises by one basis point: the face times the weighted years times a basis point.</p>
+  <p data-pid="0d61ca">A note can carry the same risk: Terry pays 10 million for a note that pays the bank rate plus 120 points while the borrower stands and, at default, pays back only what remains after the share lost. He holds a safe bond and has sold protection.</p>
+  <p data-pid="6ab6f1">Index-and-note technique: <b>an index’s rate is its borrowers’ rates weighted by how long each is expected to pay; a contract’s one-point worth is its face times those weighted years times a basis point; and a note whose repayment falls by the share lost at a default is a safe bond with protection sold.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·econ8.6.1</span><span class="ph understand">understand</span>Why is an index rate a weighted average that sits under the plain average, and why is a note that repays less at a default the same as a safe bond with protection sold?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30econ87">
+  <h2 class="sthead"><span class="stno">30econ87</span>What a Partner May Owe, Through Time</h2>
+  <p data-pid="0a3c1a">Joy’s bank has a five-year swap with a firm (15econ32), worth 0 to both today. As rates move its worth wanders; as payments are made there is less left to wander. If the firm defaults when the swap is worth something to the bank, the bank loses that; if the swap is worth something to the firm, the bank still owes it.</p>
+  <p data-pid="8d6839">Joy simulates many paths of rates (30v4) and values the swap on each at each year. Here the worth at year t is a bell with middle 0 and width √t(5 − t) thousand. The average of max(worth, 0) for a bell is the width over √(2π) (30m1); the high point 95% of paths stay below is 1.645 widths (30m3).</p>
+  <pre class="lines" data-k="ember" data-label="this page: width, average exposure, high point">
+t = 1, 2, 3, 4:\ \text{width } 4.0,\ 4.2,\ 3.5,\ 2.0 @@ 
+\text{average exposure } 1.60,\ 1.69,\ 1.38,\ 0.80 @@ width × 0.399
+\text{high point } 6.6,\ 7.0,\ 5.7,\ 3.3 @@ width × 1.645
+\text{charge} \approx 0.60 \times 0.02 \times 5.47 @@ share lost × yearly chance × sum
+\htmlClass{new}{\approx 0.066 \text{ thousand}} @@ before bringing back
+  </pre>
+  <p data-pid="6e3adf">Exposure technique: <b>simulate a contract’s worth forward, take at each date the average of its positive part and a high point that most paths stay below; the credit charge is the share lost times the sum, over dates, of the average exposure times the chance of default in that period, brought back to today; exposure that is 0 today may still carry a charge.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·econ8.7.1</span><span class="ph understand">understand</span>Why does a contract worth nothing today still carry a credit charge, and how is the average exposure at each date combined with the chance of default to give it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30econ88">
+  <h2 class="sthead"><span class="stno">30econ88</span>Moves to Watch Out For</h2>
+  <p data-pid="640928">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{expected loss} = \text{chance} \times \text{owed}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; multiply by the share lost; part is got back (30econ81)
+\text{spread of a book’s loss} = \text{sum of spreads}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; defaults move together, and co-spreads widen the total (30econ81)
+\text{extra rate} = \text{chance of default}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; divide by the share lost, and the chance carries pay for risk (30econ82)
+\text{assets below what is owed: shares worth } 0\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; before the date the right to buy still has worth (30econ83)
+\text{points add chances}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; points add log-odds; chances come from the odds (30econ84)
+\text{worth } 0 \text{ today, so no credit charge}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; exposure grows before it shrinks; average it through time (30econ87)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·econ8.8.1</span><span class="ph understand">understand</span>Which move above treats a contract worth nothing today as carrying no credit charge, and what must be followed through time instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">30·econ8.9.1</span><span class="tagq">do</span>For a loan of your choosing, find the expected loss, the extra rate that covers it, and the yearly protection rate that a steady hazard with the same chance would give.</div>
+  <div class="chq"><span class="chid">30·econ8.9.2</span><span class="tagq">make</span>Make up a firm’s assets, what it owes and an asset width, price its shares by the bell price, and see how the lenders’ extra rate changes as the width grows.</div>
+  <div class="chq"><span class="chid">30·econ8.9.3</span><span class="tagq">converse</span>A higher score means higher odds of repaying. Decide whether a card that ranks loan seekers well must also give the right odds at each score, and say how you would check it.</div>
+  <div class="chq"><span class="chid">30·econ8.9.4</span><span class="tagq">edge</span>Let the share lost at default fall to zero. Say what happens to the expected loss, the extra rate and the protection rate, and why.</div>
+  <div class="chq"><span class="chid">30·econ8.9.5</span><span class="tagq">open</span>Defaults cluster in bad years in ways no single co-spread captures. Say what data you would gather, and what you would compare, to judge a model of how defaults move together.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r30econ7.html">← 30·econ7 · when should you stop looking and take the offer?</a><a href="r30econ9.html">30·econ9 · how likely is one vote to decide it? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="e7f70b">The three numbers are <b>probability of default</b> (PD), <b>loss given default</b> (LGD) and <b>exposure at default</b> (EAD), and their product <b>expected loss</b>; the extra rate is the <b>credit spread</b>, and a chance read from it a <b>risk-neutral default probability</b>. Shares as a right to buy the firm is the <b>Merton model</b>, its d₂ the <b>distance to default</b>; the weighted ratio score is the <b>Altman Z-score</b>. The points card is a <b>credit scorecard</b>, set by <b>points to double the odds</b>; letter grades are <b>credit ratings</b> and the chance grid a <b>rating migration matrix</b>. Protection is a <b>credit default swap</b>, its two sides the <b>premium leg</b> and the <b>protection leg</b>, and s = hL the <b>credit triangle</b>; a basis point is a <b>bp</b>. The index is a <b>credit default swap index</b>, the one-point worth <b>CS01</b>, and the note a <b>credit-linked note</b>. The high point is <b>potential future exposure</b>, the average of the positive part <b>expected exposure</b>, and the credit charge the <b>credit valuation adjustment</b> (CVA).</p>
+  <h3>Who said it first</h3>
+  <p data-pid="336df5">Robert Merton priced a firm’s shares as an option on its assets in 1974. Edward Altman published his weighted score in 1968. William Fair and Earl Isaac began selling scorecards in the late 1950s. Credit default swaps were first arranged in the 1990s, and traded indexes of them followed in the early 2000s. Robert Jarrow and Stuart Turnbull in 1995, and Darrell Duffie and Kenneth Singleton in 1999, priced credit by a hazard of default.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

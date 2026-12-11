@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>22·crypt3 · Can a Small Mixer Be Chained Into a Fingerprint?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r22crypt2.html">← 22·crypt2 can a recorder or a scrambler stop a copy?</a><a href="r22crypt4.html">next: 22·crypt4 can one fingerprint vouch for a million files? →</a></p>
+  <div class="tags"><span class="tag vcls">hashes and signatures</span><span class="tag crypt">22·crypt3 · cryptography</span></div>
+  <h1>Can a Small Mixer Be Chained Into a Fingerprint?</h1>
+  <p data-pid="77789d">Can a small mixer be chained into a fingerprint? 22·crypt asked how soon two files share a fingerprint, but not how a fingerprint takes in a file of any length. The usual answer is a chain: a mixer that takes a fixed amount at a time is fed the file block by block, each answer passed on to the next step. This page builds that chain with 9b1’s composing, shows why a collision of the chain is a collision of the mixer, and then shows what the chaining itself gives away: anyone can carry a known fingerprint further, and collisions found one block at a time multiply. It makes a mixer out of 20crypt2’s cipher with 9crypt2’s ⊕, builds a sponge that keeps part of its state out of sight, and ends with a package that is useless until every block is in hand.</p>
+  <p class="gesture" data-pid="b7398d">Feed a long thing through a short mixer one block at a time, passing the mixer’s answer along. Then ask what an outsider can do with the passed-along value: continue from it, branch from it, or run it backwards. Keep a hidden part, or fold the input back in, so that the value passed along is not a point anyone can stand on.</p>
+</header>
+
+<section class="class step" data-step="22crypt31">
+  <h2 class="sthead"><span class="stno">22crypt31</span>A Fixed Mixer, Chained</h2>
+  <p data-pid="1fe8db">Claire has a mixer f that takes a 256-bit value and a 512-bit block and gives a new 256-bit value, scrambled beyond recognition. She wants a fingerprint for files of any length. She pads the file to a whole number of blocks: a 1 bit, then 0 bits, then the file’s length written in the last 64 bits. She starts from a fixed value h₀ printed in the standard, and feeds the blocks in one at a time.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the chain">
+h_1 = f(h_0, M_1) @@ the fixed start, the first block
+h_2 = f(h_1, M_2) @@ each answer passed on
+h_s = f(h_{s-1}, M_s) @@ the last block holds the length
+\htmlClass{new}{F(M) = h_s} @@ f composed with itself s times (9b1)
+  </pre>
+  <p data-pid="917438">From here on, the <i>mixer</i> is f, the <i>passed value</i> is each hᵢ, and the whole is a <i>chained fingerprint</i>. If two files collide, walk back from the end. At the last step the mixer gave equal outputs; if its inputs differ there, that is a collision of the mixer. If they are equal, the passed values before were equal, so step back again. The files differ, so somewhere the inputs differ. Files of different lengths differ in the last block, which holds the length.</p>
+  <p data-pid="cb29b9">Chain technique: <b>a mixer that takes a fixed-size passed value and block gives a fingerprint for any length, by padding the file with its length and feeding the blocks through the mixer in turn from a fixed start; any collision of the whole gives a collision of the mixer, found by walking back from the end, so a mixer hard to collide makes a chain hard to collide.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·crypt3.1.1</span><span class="ph understand">understand</span>How does the chain technique fingerprint a file of any length, and why does a collision of the whole give a collision of the mixer?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22crypt32">
+  <h2 class="sthead"><span class="stno">22crypt32</span>Carrying a Known Fingerprint On</h2>
+  <p data-pid="815bd9">Terry’s server tags each order with the chained fingerprint of a secret s followed by the order m, thinking only a holder of s can make a tag. Joy sees one order and its tag, and knows how long s and m are together, but not s.</p>
+  <p data-pid="fe07a0">The tag is the passed value after the last padded block. That is just where the chain would stand if the file had gone on. So Joy appends the padding Terry’s server added, then any text x of her own, and runs the mixer on from the tag. She never needs s.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a tag carried on">
+\text{tag} = F(s \,\|\, m) @@ seen with the order
+p = \text{the padding of } s \,\|\, m @@ fixed by the length alone
+F(s \,\|\, m \,\|\, p \,\|\, x) = f(\text{tag}, x \text{ padded}) @@ the chain from the tag
+\htmlClass{new}{\text{a good tag for the order } m \,\|\, p \,\|\, x} @@ made without s
+  </pre>
+  <p data-pid="295fab">This is why 22crypt6 put the key in twice: the outer fingerprint begins with the key again, so the inner passed value is never shown.</p>
+  <p data-pid="664a8e">Carry-on technique: <b>a chained fingerprint’s output is the passed value the chain would continue from, so anyone who sees F(s ‖ m) and knows its length can compute F(s ‖ m ‖ p ‖ x) for any x without s; a secret placed only in front of a chained fingerprint does not make a tag.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·crypt3.2.1</span><span class="ph understand">understand</span>Why can anyone carry a chained fingerprint on from its output, and what does that mean for a tag made by putting a secret in front?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22crypt33">
+  <h2 class="sthead"><span class="stno">22crypt33</span>Many Collisions for the Price of a Few</h2>
+  <p data-pid="937613">Evita attacks a chained fingerprint of b bits. Finding one collision of the mixer from the start h₀ costs about 2ᵇᐟ² tries by 22crypt4’s square root: two first blocks A₀ and A₁ with the same passed value h₁. From h₁ she finds two second blocks B₀ and B₁ with the same h₂, for the same price again.</p>
+  <pre class="lines" data-k="ember" data-label="this page: collisions stacked">
+A_0, A_1 \to h_1;\ \ B_0, B_1 \to h_2 @@ two collisions, one after another
+A_0B_0,\ A_0B_1,\ A_1B_0,\ A_1B_1 \to h_2 @@ four files, one fingerprint
+\htmlClass{new}{k \text{ steps}:\ 2^k \text{ files for } k \cdot 2^{b/2} \text{ tries}} @@ a choice at each step
+  </pre>
+  <p data-pid="6d35ac">From here on, a <i>many-collision</i> is a set of files that all share one fingerprint. Now someone glues two chained fingerprints F and G of b bits each side by side, hoping for 2b bits of strength. Evita makes 2ᵇᐟ² files that all share F, which takes b/2 steps. Among them, by the square root again, two share G.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two fingerprints glued">
+\tfrac{b}{2} \text{ steps}:\ 2^{b/2} \text{ files, one } F @@ (b/2) · 2ᵇᐟ² tries
+\text{among them, two share } G @@ about 2ᵇᐟ² more
+b = 128:\ 64 \cdot 2^{64} + 2^{64} \approx 2^{70} @@ 
+\htmlClass{new}{\text{not } 2^{128}} @@ gluing adds little
+  </pre>
+  <p data-pid="b51019">Many-collision technique: <b>in a chained fingerprint of b bits, k collisions found one after another, each from the passed value the last one reached, give 2ᵏ files with one fingerprint for about k · 2ᵇᐟ² tries; so two chained fingerprints glued side by side are little stronger than the stronger one alone.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·crypt3.3.1</span><span class="ph understand">understand</span>How do collisions found one after another in a chain multiply into many files with one fingerprint, and what does that do to two fingerprints glued together?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22crypt34">
+  <h2 class="sthead"><span class="stno">22crypt34</span>A Mixer Made From a Cipher</h2>
+  <p data-pid="f8dfae">Sarah has a good block cipher (20crypt2) that scrambles a 256-bit block under a 512-bit key, and wants a mixer from it. The cipher already takes two inputs and scrambles, so she tries the passed value as the block and the file’s block as the key: f(h, M) = E_M(h).</p>
+  <p data-pid="2dae22">That fails at once, because the cipher can be run backwards (20crypt23). Anyone who wants a chosen output y picks any block M and runs the cipher backwards on y under M, which gives the passed value h that leads to y. So she folds the input back in with ⊕, from here on a <i>fold-back</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the cipher, folded back">
+f(h, M) = E_M(h) @@ runs backwards from any y
+\htmlClass{new}{f(h, M) = E_M(h) \oplus h} @@ the fold-back
+\text{to hit } y:\ E_M(h) = y \oplus h @@ h on both sides
+\text{backwards: } h = E_M^{-1}(y \oplus h) @@ needs h to find h
+  </pre>
+  <p data-pid="c032d1">To hit a chosen output now, running backwards needs the answer it is looking for, so the attacker is left to try values of h. Each block of the file is used as a key, so the cipher’s key setup runs once a block, and it must be strong even when the attacker chooses the key.</p>
+  <p data-pid="b16618">Fold-back technique: <b>a block cipher becomes a mixer by using the file’s block as the key and the passed value as the block, then folding the passed value back in with ⊕, f(h, M) = E_M(h) ⊕ h; without the fold-back the cipher can be run backwards from any chosen output, and with it the backward run needs its own answer.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·crypt3.4.1</span><span class="ph understand">understand</span>Why does a mixer made from a cipher need its input folded back in, and what does the fold-back stop an attacker from doing?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22crypt35">
+  <h2 class="sthead"><span class="stno">22crypt35</span>A Sponge With a Hidden Part</h2>
+  <p data-pid="fda448">Randy builds a fingerprint another way. He keeps a wide state of r + c bits and one fixed shuffle P of all those bits, public and easy to run either way. From here on, the r bits the file touches are the <i>open part</i> and the c bits it never touches the <i>hidden part</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: soak, then squeeze">
+\text{state} = 0 \ldots 0 @@ r + c bits
+\text{open part} \mathrel{\oplus}= M_i;\ \ \text{state} \leftarrow P(\text{state}) @@ soak in each block
+\text{read the open part};\ \ \text{state} \leftarrow P(\text{state}) @@ squeeze, as often as wanted
+\htmlClass{new}{r = 1088,\ c = 512,\ P \text{ on } 1600 \text{ bits}} @@ the 2015 standard, 256-bit output
+  </pre>
+  <p data-pid="16b567">Two files collide inside if they bring the whole state to one value. The attacker can set the open part as he likes by his choice of block, but not the hidden part; so he must wait for two hidden parts to match, about 2ᶜᐟ² tries by the square root (22crypt4). And the output shows only the open part. The hidden part, needed to carry the chain on, is never shown, so footing 2’s carrying on fails.</p>
+  <p data-pid="647212">Sponge technique: <b>keep a state of an open part and a hidden part; soak in each block by ⊕ into the open part followed by a fixed shuffle of the whole state, then squeeze out the open part between shuffles; collisions inside need the hidden parts to match, about 2ᶜᐟ² tries, and since the hidden part is never output, the fingerprint cannot be carried on from its output.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·crypt3.5.1</span><span class="ph understand">understand</span>What does the hidden part of a sponge stop, and why does its size set the sponge’s strength?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22crypt36">
+  <h2 class="sthead"><span class="stno">22crypt36</span>A Package Useless Until Whole</h2>
+  <p data-pid="edecb6">Joy sends a file in blocks over several routes, and wants anyone who catches some blocks but not all to learn nothing. She picks a random key K, masks each block with a value made from K and the block’s number, and adds one last block: K folded with a fingerprint of all the masked blocks. Here, to work by hand, the mask for block i is K ⊕ i, a stand-in for a cipher, and the fingerprint is the ⊕ of all the masked blocks, a stand-in for a real one.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three blocks of four bits, K = 0110">
+c_1 = 1010 \oplus (0110 \oplus 0001) = 1101 @@ 
+c_2 = 0111 \oplus (0110 \oplus 0010) = 0011 @@ 
+c_3 = 1100 \oplus (0110 \oplus 0011) = 1001 @@ 
+T = 1101 \oplus 0011 \oplus 1001 = 0111 @@ the stand-in fingerprint
+\htmlClass{new}{c_4 = K \oplus T = 0001} @@ the key, folded
+  </pre>
+  <p data-pid="059437">The receiver with all four blocks finds T from the first three, K as c₄ ⊕ T, and then each message block as cᵢ ⊕ K ⊕ i. One who lacks c₂ cannot find T, so cannot find K, so cannot unmask even the blocks held. With a real fingerprint and 128-bit blocks, each guess at the missing block gives a different, unrelated K.</p>
+  <pre class="lines" data-k="ember" data-label="this page: unpacking">
+T = c_1 \oplus c_2 \oplus c_3 = 0111 @@ 
+K = c_4 \oplus T = 0110 @@ 
+\htmlClass{new}{m_1 = c_1 \oplus K \oplus 0001 = 1010} @@ and so on
+  </pre>
+  <p data-pid="1f32e3">From here on, this is an <i>all-or-nothing package</i>. It has no secret key to share: K travels inside it. What it adds is that a short secret elsewhere, such as locking just one block, protects the whole.</p>
+  <p data-pid="746c22">All-or-nothing technique: <b>mask each block with a value made from a random key and the block’s number, and append the key folded with a fingerprint of all the masked blocks; anyone with every block recovers the key and the file, while anyone missing a single block cannot find the key and so learns nothing from the blocks held.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·crypt3.6.1</span><span class="ph understand">understand</span>How does an all-or-nothing package hide everything while a single block is missing, and how does the receiver with every block undo it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22crypt37">
+  <h2 class="sthead"><span class="stno">22crypt37</span>Moves to Watch Out For</h2>
+  <p data-pid="164119">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{secret in front, so a tag}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the output is a passed value; anyone carries it on (22crypt32)
+\text{two fingerprints glued: double the bits}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; stacked collisions make it about k · 2ᵇᐟ² (22crypt33)
+f(h, M) = E_M(h) \text{ is enough}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it runs backwards from any output; fold h back in (22crypt34)
+\text{sponge strength set by its output alone}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; collisions inside need about 2ᶜᐟ²: the hidden part counts (22crypt35)
+\text{a chain collision need not break the mixer}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; walk back from the end to a mixer collision (22crypt31)
+\text{the package needs a shared key}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the key travels inside it, folded with the fingerprint (22crypt36)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·crypt3.7.1</span><span class="ph understand">understand</span>Which move above takes a secret put in front of a chained fingerprint as a safe tag, and what lets anyone forge one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">22·crypt3.8.1</span><span class="tagq">do</span>Take a toy mixer on a few bits, chain it over a padded message, and carry a known output on to a longer message without the start of the message.</div>
+  <div class="chq"><span class="chid">22·crypt3.8.2</span><span class="tagq">make</span>Make a toy many-collision: with a small mixer, find two collisions one after another and list every message they give with the same output.</div>
+  <div class="chq"><span class="chid">22·crypt3.8.3</span><span class="tagq">converse</span>A chained fingerprint built on a mixer that is hard to collide is hard to collide. Decide whether a chained fingerprint that is hard to collide must have a mixer that is hard to collide, and give a reason.</div>
+  <div class="chq"><span class="chid">22·crypt3.8.4</span><span class="tagq">edge</span>Say what happens to a sponge’s strength as its hidden part shrinks to nothing, and what as its open part shrinks to one bit.</div>
+  <div class="chq"><span class="chid">22·crypt3.8.5</span><span class="tagq">open</span>Nobody has proved that any practical mixer is hard to collide. Say what the chain technique still guarantees without such a proof, and what it leaves resting on trust.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r22crypt2.html">← 22·crypt2 · can a recorder or a scrambler stop a copy?</a><a href="r22crypt4.html">22·crypt4 · can one fingerprint vouch for a million files? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="2abb43">The chain is the <b>Merkle-Damgård construction</b>, the mixer a <b>compression function</b>, the passed value the <b>chaining value</b> or <b>intermediate hash</b>, h₀ the <b>initialization vector</b>, and padding with the length <b>Merkle-Damgård strengthening</b>; MD5, SHA-1 and SHA-256 are built this way. Carrying a fingerprint on is the <b>length extension attack</b>, and the doubled-key tag of 22crypt6 is <b>HMAC</b>. A many-collision is a <b>multicollision</b>, and the stacked search <b>Joux’s multicollision attack</b>; gluing fingerprints side by side is <b>concatenation</b> of hash functions. A mixer made from a cipher is a <b>one-way compression function</b>, and the fold-back form E_M(h) ⊕ h is <b>Davies-Meyer</b>; its relatives are <b>Matyas-Meyer-Oseas</b> and <b>Miyaguchi-Preneel</b>. The sponge is the <b>sponge construction</b>, soaking is <b>absorbing</b> and squeezing the <b>squeezing phase</b>; the open part is the <b>rate</b>, the hidden part the <b>capacity</b>, and the shuffle a <b>permutation</b>, in SHA-3 <b>Keccak-f[1600]</b>; the standard of 2015 is <b>SHA-3</b> (FIPS 202), and the 256-bit form <b>SHA3-256</b>. The package is an <b>all-or-nothing transform</b>, and Rivest’s form the <b>package transform</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="824708">Ralph Merkle and Ivan Damgård each published the chain and its proof in 1989. The weakness of a secret placed only in front was widely noted in the 1990s, and Mihir Bellare, Ran Canetti and Hugo Krawczyk published HMAC in 1996. Antoine Joux published multicollisions in 2004. The fold-back form is credited to Donald Davies and Carl Meyer from the 1980s. Guido Bertoni, Joan Daemen, Michaël Peeters and Gilles Van Assche published the sponge in 2007, and their Keccak became SHA-3, published as a standard in 2015. Ron Rivest proposed the all-or-nothing transform in 1997.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

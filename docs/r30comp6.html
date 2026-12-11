@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30·comp6 · How Does a Site Guess What You’ll Like Next?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r30comp5.html">← 30·comp5 how does a camera tell shapes from background?</a><a href="r30comp7.html">next: 30·comp7 how do you weigh a risk before it happens? →</a></p>
+  <div class="tags"><span class="tag vcls">machine learning and AI</span><span class="tag comp">30·comp6 · computing</span></div>
+  <h1>How Does a Site Guess What You’ll Like Next?</h1>
+  <p data-pid="18f8da">How does a site guess what you’ll like next? A film site knows two things about its visitors: what each one rated, and which pages each one clicked through. Both are rung 27 and rung 30 objects. The ratings of a film by everyone make a vector, and two films are alike when their vectors point the same way (27k1). The clicks make a chance grid (30p1), and where a walk on the links settles says what matters (27now). This page scores films by the cosine of their rating columns, sees how a few fake visitors can push a film and how to damp them, reads the common paths and exits from a click grid, reruns the page rank with the jump sent only to trusted pages or with every link reversed, ranks pages by independent experts, and turns random walks into vectors.</p>
+  <p class="gesture" data-pid="5af2e6">Put likeness in a vector and compare by cosine; put movement in a chance grid and follow it to where it settles. Then ask who could have written the data: a recommender is only as good as the visitors it trusts.</p>
+</header>
+
+<section class="class step" data-step="30comp61">
+  <h2 class="sthead"><span class="stno">30comp61</span>Films Alike by Their Rating Columns</h2>
+  <p data-pid="b51e82">Four visitors rate three films from 1 to 5; a blank means not seen. Randy has not seen film A. Should the site show it to him?</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th></th><th>A</th><th>B</th><th>C</th></tr>
+    <tr><th>Joy</th><td>5</td><td>4</td><td>1</td></tr>
+    <tr><th>Evita</th><td>4</td><td>5</td><td>2</td></tr>
+    <tr><th>Randy</th><td></td><td>2</td><td>5</td></tr>
+    <tr><th>Jean</th><td>1</td><td>1</td><td>4</td></tr>
+  </table></div>
+  <p data-pid="04bd4d">From here on, a film’s <i>column</i> is the list of its ratings, with 0 for a blank, and two films’ <i>likeness</i> is the cosine of the angle between their columns (27k1): near 1 when the same visitors rate both high and both low.</p>
+  <pre class="lines" data-k="ember" data-label="this page: likeness to film A">
+A\cdot B = 20 + 20 + 0 + 1 = 41 @@ 
+\cos(A, B) = \tfrac{41}{\sqrt{42}\sqrt{46}} \approx 0.93 @@ very alike
+\cos(A, C) = \tfrac{17}{\sqrt{42}\sqrt{46}} \approx 0.39 @@ less alike
+  </pre>
+  <p data-pid="bde1ef">Film-likeness technique: <b>predict a visitor’s rating of an unseen film as the average of his ratings of other films, each weighted by its likeness to the unseen one; likeness between films changes slowly, so it can be worked out once and reused for every visitor.</b> Randy rated B low and C high, and A is far more like B.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy and film A">
+\tfrac{0.93 \times 2 + 0.39 \times 5}{0.93 + 0.39} @@ weighted by likeness
+\htmlClass{new}{\approx 2.9} @@ below his usual: do not push A
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·comp6.1.1</span><span class="ph understand">understand</span>How is the likeness of two items found from their rating columns, and how does it turn a visitor’s past ratings into a guess for an item he has not rated?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30comp62">
+  <h2 class="sthead"><span class="stno">30comp62</span>A Few Fake Visitors</h2>
+  <p data-pid="6bb461">Someone wants film C shown to everyone who liked film A. They add fake visitors who each rate A 5 and C 5 and nothing else. Each fake adds 25 to A · C and makes the two columns point more alike.</p>
+  <pre class="lines" data-k="ember" data-label="this page: likeness to A, as fakes are added">
+0 \text{ fakes: } B\ 0.93,\ C\ 0.39 @@ B is most like A
+1 \text{ fake: } B\ 0.74,\ C\ 0.61 @@ 
+\htmlClass{new}{2 \text{ fakes: } B\ 0.63,\ C\ 0.71} @@ C now tops the list
+  </pre>
+  <p data-pid="01d8f8">Two fakes among six visitors were enough. Neighbour methods trust every visitor equally, and a small site has few real visitors per film, so each fake weighs a lot. From here on, a <i>planted profile</i> is a visitor made up to move a recommendation.</p>
+  <p data-pid="eb3416">Damping technique: <b>planted profiles tend to be near copies of each other and far from the average on the films they push, so weight each visitor down by the number of near copies of it, or leave out the visitors farthest from the averages, before working out likeness; then a block of copies counts as about one visitor.</b> Weighted so, the two fakes count as one, and B is again most like A.</p>
+<div class="eqline c6" data-tex="\text{two copies, weight } \tfrac12 \text{ each: } B\ 0.74 &gt; C\ 0.61"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·comp6.2.1</span><span class="ph understand">understand</span>Why can a few planted profiles move a neighbour recommender so far, and what two features of planted profiles let a site damp them?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30comp63">
+  <h2 class="sthead"><span class="stno">30comp63</span>The Paths People Click</h2>
+  <p data-pid="8f8223">A shop site logs every click. From a day’s log it counts, for each page, where visitors went next, and divides by the visits to that page to get the given chances (30f2).</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>from</th><th>search</th><th>item</th><th>basket</th><th>leave</th></tr>
+    <tr><th>home</th><td>0.6</td><td>0.3</td><td></td><td>0.1</td></tr>
+    <tr><th>search</th><td></td><td>0.5</td><td></td><td>0.5</td></tr>
+    <tr><th>item</th><td>0.4</td><td></td><td>0.2</td><td>0.4</td></tr>
+  </table></div>
+  <p data-pid="bece4b">From here on, the <i>click grid</i> is this table read as 30p’s chance grid, with basket and leave as ends a visit never leaves. The chance of a whole path is the product along its branches (30l2), so the common paths can be listed by hand.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two paths to the basket">
+\text{home, search, item, basket: } 0.6 \cdot 0.5 \cdot 0.2 = 0.06 @@ 
+\text{home, item, basket: } 0.3 \cdot 0.2 = 0.06 @@ equally common
+  </pre>
+  <p data-pid="7f7c6c">Path technique: <b>the chance of ending in the basket from each page satisfies one equation per page: it is the sum, over the next pages, of the chance of going there times the chance of the basket from there; solve them together (27l), and the page whose leave chance most lowers the result is the exit to fix first.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: chance of the basket">
+b_{\text{search}} = 0.5\,b_{\text{item}} @@ 
+b_{\text{item}} = 0.2 + 0.4\,b_{\text{search}} \Rightarrow b_{\text{item}} = 0.25 @@ 
+\htmlClass{new}{b_{\text{home}} = 0.6 \cdot 0.125 + 0.3 \cdot 0.25 = 0.15} @@ one visit in about seven buys
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·comp6.3.1</span><span class="ph understand">understand</span>How does a click grid give the chance of a whole path, and how are the chances of reaching a goal page from every page found together?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30comp64">
+  <h2 class="sthead"><span class="stno">30comp64</span>Ranks Seeded From Trusted Pages, and Ranks Run Backwards</h2>
+  <p data-pid="421bc0">Two pages that link only to each other trap the random reader of 27now: every jump that lands there stays a while. A search site with five pages, three ordinary and two that link only to each other, finds the pair ranked above an ordinary page.</p>
+  <pre class="lines" data-k="ember" data-label="this page: five pages, jump share 0.15">
+\text{links: } T \to A, B;\ A \to B;\ B \to T @@ three ordinary pages
+S_1 \to S_2,\ S_2 \to S_1 @@ a closed pair
+\text{rank: } T\ 0.23,\ A\ 0.13,\ B\ 0.24,\ S_1, S_2\ 0.20 @@ the jump lands anywhere
+  </pre>
+  <p data-pid="1c8429">Send the jump only to pages checked by hand. From here on, the <i>seeded rank</i> is the settled list of 27now’s rounds with the jump going to a trusted set only. Rank then reaches a page only along links from trusted pages, and fades with each link it crosses.</p>
+  <pre class="lines" data-k="ember" data-label="this page: jump to T only">
+\htmlClass{new}{T\ 0.45,\ A\ 0.19,\ B\ 0.36,\ S_1, S_2\ 0} @@ no trusted path reaches the pair
+  </pre>
+  <p data-pid="0d6a38">Seeded-rank technique: <b>run the random reader with the jump sent only to a trusted set; a page’s rank is then what flows to it along links from trusted pages, so a group no trusted page links to gets nothing, however many links it gives itself.</b> Reverse every link and rerun, and the rank instead rewards pages that link to many well-linked pages: the guides and directories. Comparing the two rankings shows which pages are sought and which are signposts.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·comp6.4.1</span><span class="ph understand">understand</span>Why does sending the jump only to trusted pages starve a closed group of pages, and what kind of page does the ranking with every link reversed reward?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30comp65">
+  <h2 class="sthead"><span class="stno">30comp65</span>Ranked by Independent Experts</h2>
+  <p data-pid="711638">A search for “tide tables” should favour pages that people who know tides point to. A search site looks for <i>expert pages</i>, from here on pages on the topic that link to many sites with different owners, such as a sailing club’s page of links.</p>
+  <p data-pid="9c745e">Experts on one host, or one owner, are not independent: one owner can make a hundred of them. So among experts that share a host, keep only one. Then score each candidate page by the number of kept experts that link to it with the search words near the link.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>candidate</th><th>experts linking</th><th>after one per host</th><th>score</th></tr>
+    <tr><th>page P</th><td>5</td><td>4</td><td>4</td></tr>
+    <tr><th>page Q</th><td>6</td><td>1</td><td>1</td></tr>
+    <tr><th>page R</th><td>2</td><td>2</td><td>2</td></tr>
+  </table></div>
+  <p data-pid="280f1a">Expert-count technique: <b>rank a page for a topic by the number of independent expert pages on that topic linking to it, counting experts that share a host or owner as one, and rank no page that fewer than two independent experts point to.</b> It needs only counting and filtering, no settled list, and it ignores links from pages off the topic. Here Q’s six experts were all on one host, and it falls below R.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·comp6.5.1</span><span class="ph understand">understand</span>Why are expert pages that share a host counted once, and what does a page need before it is ranked at all?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30comp66">
+  <h2 class="sthead"><span class="stno">30comp66</span>Walks Turned Into Vectors</h2>
+  <p data-pid="654863">A shop links two items when they are often bought together (5comp2). To find items to suggest, it wants each item as a vector, with items close in the links close as vectors. Take many random walks on the links, and treat each walk as a sentence whose words are items.</p>
+  <p data-pid="d721f5">From here on, two items <i>share a window</i> when they appear within w steps of each other on some walk. Give every item a vector, and read u · v as how strongly u and v belong together: the chance guess is 1/(1 + e^(−u·v)). Learn the vectors by 30comp6’s rule, stepping downhill (28q1) on the surprise of the pairs that share windows, and of a few random pairs that should not.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one learning step">
+g = \tfrac{1}{1 + e^{-u \cdot v}} @@ the guess that u and v belong together
+u \leftarrow u + \eta\,(1 - g)\,v @@ a pair that shares a window
+\htmlClass{new}{u \leftarrow u - \eta\,g\,v} @@ a random pair: push apart
+  </pre>
+  <p data-pid="2619e6">The walk can be bent. Coming to item v from item t, weight a step back to t by 1/p, a step to a neighbour of t by 1, and a step farther away by 1/q, then scale the weights to add to 1. Small q sends the walk outward and gathers items that play the same part in different corners; small p keeps it near home and gathers close communities.</p>
+  <pre class="lines" data-k="ember" data-label="this page: p = 2, q = ½">
+\text{back } \tfrac12,\ \text{beside } 1,\ \text{out } 2,\ \text{out } 2 @@ v’s four neighbours
+\htmlClass{new}{\tfrac{1}{11},\ \tfrac{2}{11},\ \tfrac{4}{11},\ \tfrac{4}{11}} @@ divided by 5.5
+  </pre>
+  <p data-pid="434d66">Walk-vector technique: <b>take biased random walks on a graph, count pairs of nodes that share a window, and learn vectors whose dot products predict those pairs; nodes that walks visit together end up with nearby vectors, and the bias chooses between nearness in the graph and likeness of role.</b> Walks on a second graph that links nodes of like role, wherever they sit, gather likeness of role alone.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·comp6.6.1</span><span class="ph understand">understand</span>How do random walks on a graph become vectors whose dot products say which nodes belong together, and what does biasing the walk change?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30comp67">
+  <h2 class="sthead"><span class="stno">30comp67</span>Moves to Watch Out For</h2>
+  <p data-pid="cc10d8">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{likeness from the raw dot product}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a film rated by many would be like everything; divide by the lengths (30comp61)
+\text{every visitor counts the same}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; near copies can move a small site; weight them down (30comp62)
+\text{the commonest path is the only way in}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; add every path to the goal by solving the page equations together (30comp63)
+\text{jump anywhere, rank cannot be gamed}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a closed group keeps the rank that jumps bring it (30comp64)
+\text{count every expert that links}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; experts on one host count once (30comp65)
+\text{walks that step back often find roles}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; stepping back keeps the walk near home and finds close groups; outward steps find roles (30comp66)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·comp6.7.1</span><span class="ph understand">understand</span>Which move above lets a group of pages or profiles controlled by one hand count many times, and which footings guard against it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">30·comp6.8.1</span><span class="tagq">do</span>Make a small rating table of your own, work out the likeness of every pair of items, and predict one missing rating.</div>
+  <div class="chq"><span class="chid">30·comp6.8.2</span><span class="tagq">make</span>Make a small click grid with two goal pages and work out, for each page, the chance of reaching each goal first.</div>
+  <div class="chq"><span class="chid">30·comp6.8.3</span><span class="tagq">converse</span>Planted profiles are near copies of each other. Decide whether every group of near copies must be planted, and say what a site loses by weighting real look-alike visitors down.</div>
+  <div class="chq"><span class="chid">30·comp6.8.4</span><span class="tagq">edge</span>Say what the film-likeness method predicts for a new item that nobody has rated yet, and what a site could use instead.</div>
+  <div class="chq"><span class="chid">30·comp6.8.5</span><span class="tagq">open</span>No one has a test that catches every planted profile without catching real visitors too. Say what such a test would have to tell apart, and why a careful planter makes that hard.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r30comp5.html">← 30·comp5 · how does a camera tell shapes from background?</a><a href="r30comp7.html">30·comp7 · how do you weigh a risk before it happens? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="c67f33">Predicting from likeness of items is <b>item-based collaborative filtering</b> (<b>item-item</b>), one of the <b>neighbourhood methods</b>; the likeness is <b>cosine similarity</b>. Planted profiles are a <b>shilling attack</b> or <b>profile injection attack</b>, and damping them is <b>robust collaborative filtering</b>. The click grid is <b>clickstream</b> data read by <b>path analysis</b> as a <b>Markov chain</b> with <b>absorbing states</b>; the pages where visits end are <b>exit pages</b>. The random reader is the <b>random surfer</b> of <b>PageRank</b>; the seeded rank is <b>TrustRank</b>, a <b>personalised PageRank</b>, and the rank with links reversed is <b>CheiRank</b>; a closed group built to hold rank is a <b>link farm</b>. Ranking by independent experts is the <b>Hilltop algorithm</b>, and experts that share a host are <b>affiliated</b>. Turning walks into vectors is a <b>graph embedding</b>: <b>DeepWalk</b> with plain walks, <b>node2vec</b> with the return weight p and in-out weight q, and <b>struc2vec</b> with walks on a graph of like roles; the learning rule is <b>skip-gram</b> with <b>negative sampling</b>, from <b>word2vec</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="d1b7b4">Badrul Sarwar, George Karypis, Joseph Konstan and John Riedl published item-based collaborative filtering in 2001, and Greg Linden, Brent Smith and Jeremy York described its use at Amazon in 2003. Shyong Lam and John Riedl, and Michael O’Mahony and colleagues, studied shilling attacks in 2004. Zoltán Gyöngyi, Hector Garcia-Molina and Jan Pedersen proposed TrustRank in 2004; Alexei Chepelianskii and Dima Shepelyansky’s group introduced CheiRank around 2010. Krishna Bharat and George Mihaila described Hilltop in 1999. Tomas Mikolov and colleagues published word2vec in 2013; Bryan Perozzi, Rami Al-Rfou and Steven Skiena DeepWalk in 2014; Aditya Grover and Jure Leskovec node2vec in 2016; Leonardo Ribeiro, Pedro Saverese and Daniel Figueiredo struc2vec in 2017.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

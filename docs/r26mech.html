@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>26·mech · How Fast Do Swings Die Away?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r26math5.html">← 26·math5 which special functions solve what elementary ones cannot?</a><a href="r26mech2.html">next: 26·mech2 how do ships push, steer and steady themselves? →</a></p>
+  <div class="tags"><span class="tag vcls">vibration and balance</span><span class="tag mech">26·mech · mechanical engineering</span></div>
+  <h1>How Fast Do Swings Die Away?</h1>
+  <p data-pid="838fec">How fast do swings die away? A plucked diving board rings for a few seconds, a drawer on a spring stops after a couple of swings, and a watch balance would stop in minutes if nothing kept it going. This page reads the damping of a structure off its own swings and off its resonance peak, shows that rubbing friction kills a swing in straight steps and stops it dead, adds up the swings set off by any load in time, sets the rate of a balance wheel and keeps it driving, and compares three ways of holding a sea platform so its own heave sits away from the waves. It builds on 26·cb24’s damped spring, 26phys5’s sharpness and 24phys2’s keeping number.</p>
+  <p class="gesture" data-pid="6335b6">Read damping from what the swing does, not from what the parts are. A viscous brake takes a fixed share each swing, so peaks fall in a straight line on log paper; a rubbing brake takes a fixed amount, so they fall in a straight line on plain paper. Then design the swing: set its period where the drive or the sea cannot reach it, and give it its push where the push disturbs it least.</p>
+</header>
+
+<section class="class step" data-step="26mech1">
+  <h2 class="sthead"><span class="stno">26mech1</span>Reading the Damping Off the Swings</h2>
+  <p data-pid="356e95">Randy plucks a diving board and records its tip. The peaks fall from 40 mm to 12 mm over 10 swings, each 0.5 s. 26·cb24.4 read the damping b off two peaks; over many swings the same reading is steadier, since an error in one peak is shared over all of them.</p>
+  <p data-pid="1d265d">From here on, the <i>damping share</i> ζ is b/ω, the damping over the undamped pace; it is 1/(2Q) for 24phys2’s keeping number Q. The light-brake technique gives ω_d = ω√(1 − ζ²), so the log of the peak ratio per swing depends on ζ alone.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s board, by the peaks">
+\delta = \tfrac{1}{n}\ln\tfrac{h_0}{h_n} = \tfrac{1}{10}\ln\tfrac{40}{12} \approx 0.1204 @@ log of the ratio, per swing
+\delta = bT_d = \tfrac{2\pi\zeta}{\sqrt{1 - \zeta^2}} @@ T_d = 2π/ω_d (26·cb24.3)
+\zeta = \tfrac{\delta}{\sqrt{4\pi^2 + \delta^2}} \approx \tfrac{\delta}{2\pi} @@ solved for ζ
+\htmlClass{new}{\zeta \approx 0.0192,\ \ Q \approx 26} @@ 
+  </pre>
+  <p data-pid="c503cf">Randy then shakes the board at a steady pace and slowly sweeps the pace, recording how far the tip swings. The swing peaks near 2.00 swings a second. 26phys6 gave the swing’s size; near the peak, ω₀² − ω² ≈ 2ω₀(ω₀ − ω), so the square of the swing falls to half its peak where |ω − ω₀| = b, as 26phys5 found for the circuit.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s board, by the peak">
+|Y|^2 \approx \tfrac{F^2}{4\omega_0^2\big((\omega_0 - \omega)^2 + b^2\big)} @@ near ω₀
+\text{half its top where } |\omega - \omega_0| = b @@ 
+1.962 \text{ and } 2.038 \text{ swings a second} @@ the half-power paces, read off
+\htmlClass{new}{\zeta = \tfrac{f_2 - f_1}{2f_0} = \tfrac{0.076}{4} = 0.019} @@ agrees with the peaks
+  </pre>
+  <p data-pid="c1ee95">Damping-share technique: <b>the damping share ζ = b/ω is read from free swings as δ/√(4π² + δ²), with δ the log of the peak ratio per swing taken over many swings, or from a steady shake as the width between the paces where the swing’s square is half its top, over twice the peak pace; the two must agree when the damping is a viscous brake.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·mech.1.1</span><span class="ph understand">understand</span>How is the damping share read from free swings and from a resonance peak, and why is a reading over many swings steadier than one over two?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26mech2">
+  <h2 class="sthead"><span class="stno">26mech2</span>Rubbing That Stops a Swing Dead</h2>
+  <p data-pid="3ef7ff">Sarah pulls a 1 kg block 95 mm out on a spring of 100 N/m along a bench and lets go. The bench rubs with a steady 1 N against the motion, whatever the speed (21phys2). It swings to −75 mm, back to 55, to −35, to 15, and stops at 5 mm, out of centre.</p>
+  <p data-pid="90dedb">While the block moves toward negative x, rubbing pushes it with +F, so mx″ = −kx + F, which is 24h2’s steady swing about the shifted centre F/k. Each half swing is half a steady swing about a centre on the far side from where it started.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s block">
+x^{\prime\prime} = -\omega^2\big(x - \tfrac{F}{k}\big) @@ moving toward negative x
+x_0 \to 2\tfrac{F}{k} - x_0 @@ half a swing about F/k
+\tfrac{F}{k} = 10 \text{ mm}:\ 95 \to {-75} \to 55 \to {-35} \to 15 @@ each half swing 20 mm less
+15 \to 20 - 15 = 5,\ \ |5| < 10 @@ rubbing now holds it
+\htmlClass{new}{\text{stopped after } 5 \text{ half swings} \approx 1.57 \text{ s}} @@ half swing π/ω, ω = 10
+  </pre>
+  <p data-pid="4fd16a">From here on, the <i>dead band</i> is the stretch |x| ≤ F/k in which the spring cannot overcome the rubbing. Rubbing-brake technique: <b>steady rubbing F shrinks each half swing by 2F/k, so 4F/k each full swing, at the undamped pace; the peaks fall in a straight line on plain paper, not on log paper; and the swing stops dead at the first turn inside the dead band |x| ≤ F/k, usually off centre.</b></p>
+  <p data-pid="5a6d03">So the shape of the dying peaks tells which brake is at work: a straight line on log paper (17phys17) for a viscous brake, a straight line on plain paper for rubbing. A gauge needle that sticks short of its true reading is the dead band at work, and 9meas54’s tapping before each reading shakes it out.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·mech.2.1</span><span class="ph understand">understand</span>How does steady rubbing shrink a swing, why does it stop off centre, and how do the dying peaks tell rubbing from a viscous brake?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26mech3">
+  <h2 class="sthead"><span class="stno">26mech3</span>Any Load as a Run of Taps</h2>
+  <p data-pid="64aa29">Mike sets a 20 kg crate onto a platform scale. Lowered slowly, the needle reads 20 kg. Let go just touching the platform, the needle swings to 40 kg and back. To find what any load in time does to a swinging spring, cut the load into taps.</p>
+  <p data-pid="b38d8c">A tap of size I on the spring at rest gives it speed I/m at once and no stretch, and then it swings freely: 26·cb24.2 with height 0 and slope I/m. From here on, that free swing per unit tap is the spring’s <i>tap reply</i> h(t). A load F(τ) over a short time dτ is a tap F(τ) dτ, and the replies add, since the statement is linear.</p>
+  <pre class="lines" data-k="ember" data-label="this page: taps added up">
+h(t) = \tfrac{1}{m\omega_d}\,e^{-bt}\sin\omega_d t @@ the tap reply (26·cb24.2)
+x(t) = \int_0^t F(\tau)\,h(t - \tau)\,d\tau @@ the replies of every tap, added (15)
+b = 0,\ F = F_0:\ x = \tfrac{F_0}{m\omega}\int_0^t \sin\omega(t - \tau)\,d\tau @@ the crate let go
+\htmlClass{new}{x = \tfrac{F_0}{k}(1 - \cos\omega t),\ \ \text{top } 2\tfrac{F_0}{k}} @@ twice the slow reading
+  </pre>
+  <p data-pid="7429c3">Tap-sum technique: <b>a spring at rest under a load F(t) moves as x(t) = ∫₀ᵗ F(τ) h(t − τ) dτ, where h is its free swing after a unit tap, (1/(mω_d))e^(−bt) sin ω_d t; a load put on suddenly gives twice the slow stretch, and a load raised evenly over a time T_r leaves a swing of size (F₀/k)|sin(ωT_r/2)|/(ωT_r/2) about the slow stretch.</b></p>
+  <p data-pid="a9e8b8">So a load raised evenly over exactly one natural period leaves no swing at all, and a load raised over many periods acts as a slow one. Rung 32 names this kind of weighted sum and reads it with waves.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·mech.3.1</span><span class="ph understand">understand</span>How is the motion of a spring under any load in time found from its swing after one tap, and why does a suddenly applied load stretch it twice as far?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26mech4">
+  <h2 class="sthead"><span class="stno">26mech4</span>Setting the Rate of a Balance Wheel</h2>
+  <p data-pid="4850ff">Jean regulates a watch that beats 28 800 times an hour, four full swings a second (5meas25). Its balance is a rim turning on an axle, with spin sum I (17phys141), held by a hairspring that twists back with turning effect κθ when the balance has turned θ.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s watch">
+I\theta^{\prime\prime} = -\kappa\theta @@ turning effect is spin sum times turn rate’s slope
+T = 2\pi\sqrt{I/\kappa} = 0.25 \text{ s} @@ even-time (24phys1), with I for m
+\tfrac{\Delta T}{T} = \tfrac12\tfrac{\Delta I}{I} - \tfrac12\tfrac{\Delta\kappa}{\kappa} @@ slope of ln T (17b)
+\text{spring } 0.02\% \text{ shorter}:\ \kappa \text{ up } 0.02\% @@ stiffness goes as 1/length
+\htmlClass{new}{\text{gain} = 0.0001 \times 86\,400 \approx 8.6 \text{ s a day}} @@ 
+  </pre>
+  <p data-pid="6cc462">A strip bent along its length turns through an angle in step with its length, so the hairspring’s κ goes as one over its working length; 5meas25’s pointer moves that length. A rim of 200 mg with timing screws at its edge, lightened by 0.01 mg, has I smaller by the same share as its mass, 0.005%, and gains 2.2 s a day.</p>
+  <p data-pid="0534ac">Balance-rate technique: <b>a balance of spin sum I on a hairspring of twist stiffness κ swings with period 2π√(I/κ), whatever its swing while κ stays steady; a small share change in I changes the period by half that share, and a share change in κ by half that share the other way; times 86 400 it is the seconds gained or lost each day.</b> Warmth softens a steel spring and spreads the rim, both slowing the watch, which is why 5meas25’s nickel alloy matters.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·mech.4.1</span><span class="ph understand">understand</span>How does the period of a balance wheel depend on its spin sum and its spring, and how is a small change in either turned into seconds a day?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26mech5">
+  <h2 class="sthead"><span class="stno">26mech5</span>Keeping the Train Driving</h2>
+  <p data-pid="1b398e">Terry restores three old watches. The first, from early days, evens its mainspring with a cam and a roller; the second, with a cone and chain (9nav24), keeps going while it is wound; the third strikes the time on a bell when a slide is pushed. Each solves a problem of driving the balance.</p>
+  <p data-pid="c57b52">Where the push goes matters most. 24phys27 showed that a nudge given at the middle of a swing shifts the timing least. A lever with a forked end, from here on the <i>fork</i>, sits between the escape wheel and the balance; a pin on the balance enters the fork only as the balance passes the middle of its swing, unlocks one tooth and takes its push, and the balance swings free of the train for the rest of its swing. The pivots run in holes in hard polished jewels, so their rubbing is small and steady.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s three watches">
+\text{cam and roller: } M_{\text{spring}} - M_{\text{cam}} \approx \text{steady} @@ the roller pushes back hardest when fully wound
+\text{winding: a small kept spring drives the train} @@ the main drive is off for a moment
+\htmlClass{new}{\text{strikes} = \text{teeth a rack falls onto a stepped cam}} @@ the cam turns with the hour hand
+  </pre>
+  <p data-pid="a1dd7a">From here on, <i>keeping power</i> is a small spring held wound by the main drive that pushes the train while the main drive is taken off for winding, so the balance never loses its push and the wheels never run back. Train-keeping technique: <b>keep the drive to the balance steady and well placed: give the push only at the middle of the swing through a fork and leave the balance free otherwise; even the mainspring by a cone and chain or by a cam and spring roller; carry the train through winding by keeping power; and run the pivots in jewels; a striking watch reads the hour from the depth of a stepped cam.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·mech.5.1</span><span class="ph understand">understand</span>Why should a balance be pushed only at the middle of its swing, and how do keeping power and an evened mainspring keep its drive steady?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26mech6">
+  <h2 class="sthead"><span class="stno">26mech6</span>Three Ways to Hold a Platform Still</h2>
+  <p data-pid="86bc4e">Claire compares three oil platforms for three depths of sea. Storm waves mostly come every 5 to 20 seconds, so a platform that heaves on its own with a period inside that band would be pumped by them (21marine33). Each design keeps its heave out of the band in a different way.</p>
+  <p data-pid="a355a8">In shallow water a concrete base sits on the seabed and holds by weight: its weight less its lift, times the seabed’s rubbing factor μ, must beat the sideways storm load, and it does not heave at all. In deep water a hull is made lighter than the water it displaces and pulled down onto taut steel tubes anchored below; from here on, these are <i>tethers</i>. The excess lift is the tethers’ pull, and their stretch stiffness EA/L is the spring.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s tethered hull">
+\rho g V = 1025 \times 9.81 \times 60\,000 \approx 603 \text{ MN} @@ lift
+603 - 441 = 162 \text{ MN};\ \ 16 \text{ tethers}: 10.1 \text{ MN each} @@ less its weight of 45 000 t
+16\,\tfrac{EA}{L} = 16\,\tfrac{2\times10^{11} \times 0.05}{900} \approx 178 \text{ MN/m} @@ steel tubes 900 m long
+\htmlClass{new}{T_h = 2\pi\sqrt{\tfrac{6\times10^{7}}{1.9\times10^{8}}} \approx 3.5 \text{ s}} @@ carried water (24phys24); waterline adds 13 MN/m
+  </pre>
+  <p data-pid="b0e123">The third floats free in heave: a deep upright cylinder, weighted low, whose waterline area is small for its volume. 21marine37’s heave period, with V = Ad for a straight cylinder of draught d, depends on the draught alone.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s deep cylinder">
+T_h = 2\pi\sqrt{\tfrac{V}{gA}} = 2\pi\sqrt{\tfrac{d}{g}} @@ V = Ad
+\htmlClass{new}{d = 200 \text{ m}:\ T_h \approx 28 \text{ s}} @@ carried water stretches it further
+  </pre>
+  <p data-pid="c0bbbf">Station-keeping technique: <b>a platform holds still by weight on the seabed, when μ(W − B) beats the sideways load; or by tethers pulled taut by its excess lift ρgV − W, which make its heave period 2π√(m/(nEA/L + ρgA)) short, below the waves; or as a deep cylinder floating free, whose heave period 2π√(d/g) is long, above the waves.</b> A small platform may also leave its drilling gear on a separate floating tender moored alongside, so the platform carries less.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·mech.6.1</span><span class="ph understand">understand</span>How does each of the three ways of holding a platform keep its heave out of the band of wave periods, and what sets the pull in a tether?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26mech7">
+  <h2 class="sthead"><span class="stno">26mech7</span>Moves to Watch Out For</h2>
+  <p data-pid="ebd0ba">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\zeta \text{ from two peaks is as good as from ten}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; one bad peak spoils it; spread the log ratio over many swings (26mech1)
+\text{rubbing takes the same share each swing}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it takes the same amount, 4F/k a cycle, a straight line on plain paper (26mech2)
+\text{it stops at the centre}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it stops at the first turn inside the dead band, usually off centre (26mech2)
+\text{a load let go reads its weight at once}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a sudden load swings to twice the slow stretch (26mech3)
+\text{shorter hairspring, the watch loses}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; a shorter spring is stiffer, so the period shortens and it gains (26mech4)
+\text{tethers heave like a free hull}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; their stretch stiffness makes the heave period short, below the waves (26mech6)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·mech.7.1</span><span class="ph understand">understand</span>Which move above confuses a brake that takes a fixed share with one that takes a fixed amount, and how do the dying peaks show the difference?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">26·mech.8.1</span><span class="tagq">do</span>Record the dying swings of something springy, plot the peaks on plain and on log paper, and say which kind of brake is at work and what its damping share or rubbing force is.</div>
+  <div class="chq"><span class="chid">26·mech.8.2</span><span class="tagq">make</span>Make a load history that raises a load on a spring without leaving any swing behind, and show from the tap reply why it works.</div>
+  <div class="chq"><span class="chid">26·mech.8.3</span><span class="tagq">converse</span>A viscous brake gives peaks in a straight line on log paper. Say whether peaks in a straight line on log paper prove the brake is viscous, and what else could give them.</div>
+  <div class="chq"><span class="chid">26·mech.8.4</span><span class="tagq">edge</span>Follow a balance wheel’s rate as its swing grows so wide that the hairspring no longer twists back in proportion to the angle, and say what happens to the even time.</div>
+  <div class="chq"><span class="chid">26·mech.8.5</span><span class="tagq">open</span>Real structures mix rubbing in joints with viscous losses in their material, and the damping share measured in a test often differs from the one in a storm. Choose a structure and ask what measurements would pin down its damping in large swings.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r26math5.html">← 26·math5 · which special functions solve what elementary ones cannot?</a><a href="r26mech2.html">26·mech2 · how do ships push, steer and steady themselves? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="743932">The damping share is the <b>damping ratio</b>, δ the <b>logarithmic decrement</b>, and the width between the half-power paces the <b>half-power bandwidth</b>, the method the <b>half-power method</b>; Q is the <b>quality factor</b>. Rubbing damping is <b>Coulomb damping</b> or <b>dry-friction damping</b>, and the dead band the <b>stick zone</b>. The tap reply is the <b>impulse response</b> and the tap sum is <b>Duhamel’s integral</b>, a <b>convolution</b>; the twice-slow-stretch rule is the <b>dynamic amplification</b> of a <b>suddenly applied load</b>. The balance is the <b>balance wheel</b> and the hairspring the <b>balance spring</b>; the fork is the <b>pallet fork</b> of the <b>lever escapement</b>, the pin the <b>impulse jewel</b> or roller jewel, and the jewels are <b>jewel bearings</b>; the cam and roller is the <b>stackfreed</b>, the cone and chain the <b>fusee</b>, keeping power is <b>maintaining power</b>, and a striking watch is a <b>repeater</b>, its stepped cam the <b>snail</b>. The base that sits by weight is a <b>gravity-based structure</b>; the tethered hull is a <b>tension-leg platform</b> and its tethers <b>tendons</b>; the deep cylinder is a <b>spar platform</b>; and the floating tender is a <b>tender rig</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="2b1618">Charles-Augustin de Coulomb set out his laws of friction in 1785. Jean-Marie Duhamel published the tap sum in 1833 for heat flow. Christiaan Huygens made the balance spring work in 1675, and Robert Hooke claimed it earlier. John Harrison invented maintaining power for clocks about 1735. Thomas Mudge invented the detached lever escapement about 1755, and Nicolas Fatio de Duillier and Peter Debaufre patented jewel bearings in 1704. The stackfreed appeared in German watches of the 1500s. Edward Barlow and Daniel Quare devised repeating mechanisms in the 1680s. The Hibernia gravity base off Newfoundland, built to withstand icebergs, began producing in 1997. The Olympus tension-leg platform in the Gulf of Mexico started in 2014, and the Aasta Hansteen spar in the Norwegian Sea, among the largest spars, in 2018.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

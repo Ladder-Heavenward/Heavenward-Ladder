@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30·phys2 · How Do You Measure Free Energy by Simulation?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r30nav4.html">← 30·nav4 how should a map shade its numbers?</a><a href="r30phys3.html">next: 30·phys3 how much of a picture is noise? →</a></p>
+  <div class="tags"><span class="tag vcls">heat and thermodynamics</span><span class="tag phys">30·phys2 · physics</span></div>
+  <h1>How Do You Measure Free Energy by Simulation?</h1>
+  <p data-pid="32444f">How do you measure free energy by simulation? 30phys2 wrote the free energy of a body as F = −kT ln Z, where Z adds a Boltzmann factor for every state. No computer can add up every arrangement of a glass of water, but it can visit arrangements at random, each with chance in proportion to its Boltzmann factor, and average. This page builds such a visiting chain for a grid of small magnets and makes it move whole patches at once near the point where single moves stall. Then it turns averages of exponentials into free-energy gaps: from one side, from both sides at once, across a rare region by adding a known bias and taking it out again, and from many fast, wasteful pulls. It uses 30phys1’s Boltzmann factor, 30p’s chains that settle, 30g’s averages and 17’s e and ln.</p>
+  <p class="gesture" data-pid="e2a0ea">Never add up every state: visit states with chance in proportion to e^(−E/kT) and average. A ratio of two sums over states is an average of an exponential of an energy difference, so a free-energy gap is minus kT times the log of an average. Where the average is ruled by states you seldom visit, bias the visits and divide the bias out, or meet the other state halfway from both sides.</p>
+</header>
+
+<section class="class step" data-step="30phys21">
+  <h2 class="sthead"><span class="stno">30phys21</span>Magnets on a Grid, Flipped in Patches</h2>
+  <p data-pid="fe841c">Terry simulates a square grid of small magnets, each pointing up or down. Each pair of side-by-side magnets adds −J to the energy if they agree and +J if they disagree. At temperature T a whole arrangement should turn up with weight e^(−E/kT) (30phys1), but there are far too many arrangements to list.</p>
+  <p data-pid="0a2f1c">So Terry runs a chain (30p). Pick a magnet at random and propose to flip it. If the flip lowers the energy, do it; if it raises the energy by ΔE, do it with chance e^(−ΔE/kT). From here on, this is the <i>flip-or-stay chain</i>. It keeps the Boltzmann list because the flow from a to b balances the flow back.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why the flip-or-stay chain keeps the list">
+\pi(a) \propto e^{-E_a/kT},\ \ E_b > E_a @@ b costs ΔE more than a
+\pi(a)\,P(a \to b) \propto e^{-E_a/kT}\,e^{-\Delta E/kT} @@ up the hill: with chance e^(−ΔE/kT)
+\pi(b)\,P(b \to a) \propto e^{-E_b/kT} \cdot 1 @@ down the hill: always
+\htmlClass{new}{\textstyle\sum_a \pi(a)P(a \to b) = \pi(b)} @@ flows balance pair by pair, so π is settled
+  </pre>
+  <p data-pid="d90467">Below a certain temperature most magnets agree; above it they point every which way. On the square grid that temperature is kT = 2/ln(1 + √2) J, about 2.27J. Near it the grid fills with patches of agreeing magnets of every size. A magnet inside a patch has four agreeing neighbours, and the chain almost never flips it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: single flips near kT ≈ 2.27J">
+\text{inside a patch: } \Delta E = 8J,\ e^{-8/2.27} \approx 0.03 @@ about one try in thirty
+\text{one neighbour disagrees: } \Delta E = 4J,\ e^{-4/2.27} \approx 0.17 @@ 
+\htmlClass{new}{\text{patches change only from their edges}} @@ the chain needs very many steps
+  </pre>
+  <p data-pid="4c2f17">The fix is to flip whole patches. Pick a seed magnet. Add each agreeing neighbour to the patch with chance p = 1 − e^(−2J/kT), and keep growing from every magnet added, until no more join. Then flip the whole patch, always. Near kT ≈ 2.27J, e^(−2J/kT) = √2 − 1, so p = 2 − √2 ≈ 0.59. From here on, this is the <i>grown-patch flip</i>.</p>
+  <p data-pid="454831">Why it keeps the list: the patch has m agreeing pairs across its edge before and n after the flip, and each was refused once, with chance 1 − p. Growing the same patch back from b is the mirror case.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why the grown patch is fair">
+\tfrac{P(a \to b)}{P(b \to a)} = \tfrac{(1 - p)^m}{(1 - p)^n} = e^{-2J(m - n)/kT} @@ the inside of the patch is grown alike both ways
+E_b - E_a = 2J(m - n) @@ m agreeing edge pairs become n
+\htmlClass{new}{\tfrac{P(a \to b)}{P(b \to a)} = \tfrac{\pi(b)}{\pi(a)}} @@ the flows balance
+  </pre>
+  <p data-pid="28272e">Patch-flip technique: <b>to visit arrangements of agreeing magnets with Boltzmann weights near the temperature where patches of every size appear, grow a patch from a random seed by adding agreeing neighbours each with chance 1 − e^(−2J/kT), then flip the whole patch; the chance of growing it, against growing it back, is exactly the ratio of Boltzmann factors, so the chain keeps the Boltzmann list while changing big patches in one move.</b> A second way bonds every agreeing pair at once with that chance and flips each bonded patch with chance one half.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·phys2.1.1</span><span class="ph understand">understand</span>Why does a chain of single flips stall near the temperature where patches of every size appear, and why does growing and flipping a whole patch still visit arrangements with the right weights?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30phys22">
+  <h2 class="sthead"><span class="stno">30phys22</span>A Free-Energy Gap From One Side</h2>
+  <p data-pid="d8a4e5">Joy has a simulation of a molecule in water and wants the free-energy gap when one small group of the molecule is switched off. State 0 has energy U₀ for every arrangement; state 1 has U₁. The gap is ΔF = F₁ − F₀ = −kT ln(Z₁/Z₀). The ratio of the two sums is an average over state 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the gap as an average">
+Z_1 = \textstyle\sum_x e^{-U_1/kT} = \sum_x e^{-U_0/kT}\,e^{-\Delta U/kT} @@ ΔU = U₁ − U₀, arrangement by arrangement
+\tfrac{Z_1}{Z_0} = \big\langle e^{-\Delta U/kT} \big\rangle_0 @@ an average over arrangements of state 0 (30g)
+\htmlClass{new}{\Delta F = -kT \ln \big\langle e^{-\Delta U/kT} \big\rangle_0} @@ 
+  </pre>
+  <p data-pid="793623">Joy samples arrangements of state 0, and for each computes ΔU, in units of kT: 1.0, 2.0, 0.5, 3.0, 1.5.</p>
+  <pre class="lines" data-k="ember" data-label="this page: five samples, in kT">
+e^{-1} + e^{-2} + e^{-0.5} + e^{-3} + e^{-1.5} \approx 1.383 @@ 
+\Delta F \approx -\ln \tfrac{1.383}{5} \approx 1.29\,kT @@ 
+\htmlClass{new}{\text{the sample } 0.5 \text{ gives } 0.61 \text{ of the } 1.383} @@ the lowest ΔU rules the average
+  </pre>
+  <p data-pid="3fdfed">The average is ruled by the samples with the lowest ΔU, the arrangements of state 0 that look most like state 1, which are the rarest. So the answer leans on a few lucky samples, and settles slowly unless the two states overlap well. And since e^x ≥ 1 + x (17), ΔF is never more than the plain average of ΔU, 1.6kT here.</p>
+  <p data-pid="9d897e">One-side technique: <b>the free-energy gap between two states of the same arrangements is ΔF = −kT ln ⟨e^(−ΔU/kT)⟩₀, the average taken over arrangements of state 0; it is at most the average of ΔU, and it is ruled by the rare arrangements of state 0 that look like state 1, so it is reliable only when the two states overlap.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·phys2.2.1</span><span class="ph understand">understand</span>Why is a free-energy gap an average of an exponential over one state, and why is that average ruled by its rarest samples?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30phys23">
+  <h2 class="sthead"><span class="stno">30phys23</span>A Free-Energy Gap From Both Sides</h2>
+  <p data-pid="eb39c1">Joy also samples state 1 and computes ΔU there: 0.2, 1.0, −0.5, 0.8, 1.5. The one-side technique run backwards gives ΔF = kT ln ⟨e^(ΔU/kT)⟩₁ ≈ 0.81kT, against 1.29kT from state 0. Each side trusts its own rare samples. Both sets together do better.</p>
+  <p data-pid="65f40d">From here on, the <i>soft step</i> is s(x) = 1/(1 + e^x): near 1 for x well below 0, near 0 well above, one half at 0. For any number C, the two states’ sums tie together through it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the two sides joined, in kT">
+\tfrac{e^{-U_1}}{e^{-U_0} + e^{-(U_1 - C)}} = e^{-C}\,s(\Delta U - C) @@ divide top and bottom by e^(−U₀)
+\tfrac{e^{-U_0}}{e^{-U_0} + e^{-(U_1 - C)}} = s(C - \Delta U) @@ the same weight, the other side
+Z_0 \langle w\,e^{-U_1} \rangle_0 = \textstyle\sum_x w\,e^{-U_0 - U_1} = Z_1 \langle w\,e^{-U_0} \rangle_1 @@ any weight w
+\htmlClass{new}{\tfrac{Z_1}{Z_0} = e^{-C}\,\tfrac{\langle s(\Delta U - C) \rangle_0}{\langle s(C - \Delta U) \rangle_1}} @@ with w the shared bottom
+  </pre>
+  <p data-pid="8e746c">Choose C so the two averages are equal. Then ΔF = C. With equal numbers of samples from each side, that choice gives the smallest spread of any weight: proved by the method’s author, held in trust here.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s ten samples, in kT">
+C = 1.0:\ 0.378 \text{ against } 0.413 @@ state 0’s average too small: raise C
+C = 1.5:\ 0.483 \text{ against } 0.309 @@ too large: lower C
+\htmlClass{new}{C \approx 1.08:\ \text{both} \approx 0.395,\ \Delta F \approx 1.08\,kT} @@ between the two one-side answers
+  </pre>
+  <p data-pid="bf12bd">Both-sides technique: <b>with samples of ΔU from both states, the free-energy gap is the C that makes the average of s(ΔU − C) over state 0 equal the average of s(C − ΔU) over state 1, where s(x) = 1/(1 + e^x); then ΔF = C, and the soft step gives weight to the samples where the two states overlap rather than to either side’s rare tail.</b> With unequal numbers of samples the matching C shifts by kT times the log of their ratio.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·phys2.3.1</span><span class="ph understand">understand</span>How does the both-sides way use samples from each state, and why does it lean less on rare samples than either side alone?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30phys24">
+  <h2 class="sthead"><span class="stno">30phys24</span>Bias the Visits, Then Divide the Bias Out</h2>
+  <p data-pid="f8f99e">Mike simulates a molecule that can twist about one bond. From here on, the <i>twist</i> ξ is the angle that measures how far round it is. Two twists are comfortable and the twist between them costs so much that the chain visits it perhaps once in a million steps. Yet the height of that hump is what he wants.</p>
+  <p data-pid="400274">He adds a known extra energy w(ξ) that lifts the comfortable twists and lowers the hump, runs the chain on U + w, and takes the bias out of every average afterwards.</p>
+  <pre class="lines" data-k="ember" data-label="this page: an average with the bias taken out">
+\langle A\,e^{w/kT} \rangle_b = \tfrac{\sum A\,e^{-U/kT}}{Z_b} @@ the biased weights times e^(w/kT)
+\langle e^{w/kT} \rangle_b = \tfrac{Z}{Z_b} @@ the same with A = 1
+\htmlClass{new}{\langle A \rangle = \tfrac{\langle A\,e^{w/kT} \rangle_b}{\langle e^{w/kT} \rangle_b}} @@ the true average, from biased visits
+  </pre>
+  <p data-pid="aa5c3a">From here on, the <i>free-energy profile</i> along the twist is A(ξ) = −kT ln P(ξ), where P(ξ) is the share of time the unbiased molecule spends near ξ. One bias rarely covers the whole range, so Mike runs several windows, each held near its own twist by a spring w = ½K(ξ − ξᵢ)². In each window the unbiased profile is the biased one less the spring, up to a constant, since one window does not know its share of the whole.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two windows stitched, in kT">
+A_i(\xi) = -kT \ln P_{b,i}(\xi) - w_i(\xi) + c_i @@ each window, with its own unknown cᵢ
+\text{overlap: window 1 gives } 2.0,\ 2.5;\ \text{window 2 gives } 0.4,\ 0.9 @@ the same shape, shifted
+\htmlClass{new}{c_2 - c_1 = 1.6} @@ shift window 2 up to match
+  </pre>
+  <p data-pid="d41d36">Stitching window to window across the overlaps gives the whole profile, hump included. The usual way weights every window’s count at each ξ and solves for all the constants at once. An adaptive run builds the bias as it goes: wherever the molecule has been, add a little energy, until every twist is visited about equally; the bias then stands in for minus the profile.</p>
+  <p data-pid="3ad6d4">Window technique: <b>to sample a region the chain seldom visits, add a known bias w along a chosen coordinate, average with each visit weighted by e^(w/kT) to undo it, and cover a long range with overlapping windows whose profiles −kT ln P − w are each known up to a constant and are stitched by matching where they overlap; or grow the bias where the run has been until the visits are even.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·phys2.4.1</span><span class="ph understand">understand</span>Why can a bias be added to a simulation and then taken out of every average, and how are windows that each know the profile only up to a constant stitched into one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30phys25">
+  <h2 class="sthead"><span class="stno">30phys25</span>Many Fast Pulls Give the Slow Answer</h2>
+  <p data-pid="c58b0f">Claire pulls one end of a folded molecule in a simulation, from its folded length to a stretched one, in a fixed short time, and records the work W each pull takes. Pulled slowly, the work would be the free-energy gap ΔF. Pulled fast, some work is wasted as warmth, and W varies from pull to pull. Her five pulls give, in kT: 3.0, 4.5, 2.0, 5.0, 3.5.</p>
+  <p data-pid="21823c">Pulling-average technique: <b>if each pull starts from the Boltzmann list of the first state, then however fast the pull, ⟨e^(−W/kT)⟩ = e^(−ΔF/kT), so ΔF = −kT ln ⟨e^(−W/kT)⟩; and ⟨W⟩ ≥ ΔF.</b> Cut the pull into steps. Each step first changes the energy suddenly, which costs work equal to the energy change, then lets the chain run at the new energy, which costs none and keeps the new Boltzmann list. Follow the weight e^(−W/kT) along.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why it holds, step by step">
+\text{start: } \rho(x)\,\langle e^{-W/kT} \rangle_x = \tfrac{e^{-U_0(x)/kT}}{Z_0} @@ no work yet
+\text{sudden change: } \times\, e^{-(U_{k+1} - U_k)/kT} @@ now in proportion to the next step’s Boltzmann factor
+\text{chain runs: list } e^{-U_{k+1}/kT} \text{ kept} @@ 30p’s settled list
+\htmlClass{new}{\text{end: } \textstyle\sum_x \tfrac{e^{-U_N/kT}}{Z_0} = \tfrac{Z_N}{Z_0} = e^{-\Delta F/kT}} @@ 
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s five pulls, in kT">
+\langle W \rangle = 3.6 @@ 
+\tfrac{1}{5}\big(e^{-3} + e^{-4.5} + e^{-2} + e^{-5} + e^{-3.5}\big) \approx 0.0466 @@ 
+\htmlClass{new}{\Delta F \approx -\ln 0.0466 \approx 3.07\,kT} @@ about half a kT wasted on average
+  </pre>
+  <p data-pid="572543">The waste: e^(−β(W − ΔF)) ≥ 1 − β(W − ΔF) by e^x ≥ 1 + x (17), and averaging gives 1 ≥ 1 − β(⟨W⟩ − ΔF). As with footing 2, the average is ruled by the rare pulls with the least work, so the faster the pulls, the more of them are needed.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·phys2.5.1</span><span class="ph understand">understand</span>Why does the average of e to the minus work over kT give the free-energy gap however fast the pull, and why does a faster pull need more repeats?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30phys26">
+  <h2 class="sthead"><span class="stno">30phys26</span>Forward and Back Pulls Cross at the Gap</h2>
+  <p data-pid="b9b440">Claire now also pulls backwards: from the stretched state, given its Boltzmann list, back to folded. A forward pull that costs W is mirrored by a back pull that costs −W. She draws a bar chart of forward works and one of the back works with their signs changed.</p>
+  <p data-pid="e79328">For a single sudden change the two charts are tied by footing 3’s identity with w picking out the arrangements where ΔU = W. Forward, the work is ΔU from state 0; back, it is −ΔU from state 1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one sudden change">
+Z_1 P_1(\Delta U = W) = \textstyle\sum_{\Delta U = W} e^{-U_1/kT} @@ the arrangements with that gap
+= e^{-W/kT} \textstyle\sum_{\Delta U = W} e^{-U_0/kT} = e^{-W/kT} Z_0 P_0(\Delta U = W) @@ U₁ = U₀ + W there
+\htmlClass{new}{\tfrac{P_F(W)}{P_R(-W)} = e^{(W - \Delta F)/kT}} @@ Z₁/Z₀ = e^(−ΔF/kT)
+  </pre>
+  <p data-pid="bc7f21">Crossing technique: <b>for pulls that start from the Boltzmann list of each end, the chance of forward work W over the chance of back work −W is e^((W − ΔF)/kT); so the two charts cross exactly at W = ΔF, and multiplying by e^(−W/kT) and adding over W gives footing 5’s average.</b> For a single sudden change the lines above prove it; for a pull of many steps the proof follows each path forward and back, held in trust here.</p>
+  <p data-pid="d2bf57">Where the forward and back charts overlap, the crossing reads ΔF by eye, and footing 3’s both-sides matching applied to the works reads it with the least spread. Where they do not overlap, the pulls were too fast for the number of repeats, and no average will rescue them.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·phys2.6.1</span><span class="ph understand">understand</span>Where do the charts of forward work and of back work with its sign changed cross, and why does that point give the free-energy gap?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30phys27">
+  <h2 class="sthead"><span class="stno">30phys27</span>Moves to Watch Out For</h2>
+  <p data-pid="eadf95">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{accept every downhill and refuse every uphill flip} @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; that finds the lowest energy, not the Boltzmann list; accept uphill with chance e^(−ΔE/kT) (30phys21)
+\text{flip a grown patch only if the energy falls} @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the growing chance already balances the flows; flip it always (30phys21)
+\Delta F = \langle \Delta U \rangle_0 @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the gap is −kT ln of the average of e^(−ΔU/kT), at most the plain average (30phys22)
+\text{average the two one-side answers} @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; match the two soft-step averages; that weights the overlap (30phys23)
+\langle A \rangle = \langle A \rangle_b \text{ with the bias on} @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; weight each biased visit by e^(w/kT) and divide by the average weight (30phys24)
+\Delta F = \langle W \rangle \text{ for fast pulls} @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the plain average overstates the gap by the wasted work; average e^(−W/kT) (30phys25)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·phys2.7.1</span><span class="ph understand">understand</span>Which move above takes the plain average of work or energy gap where an average of an exponential is needed, and what does it overstate?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">30·phys2.8.1</span><span class="tagq">do</span>Take a handful of energy gaps sampled from each of two states, find the free-energy gap from each side alone and by matching soft-step averages, and say which samples carry each answer.</div>
+  <div class="chq"><span class="chid">30·phys2.8.2</span><span class="tagq">make</span>Make up a system of only a few arrangements, each with an energy in two states, and check the one-side technique by adding every Boltzmann factor directly.</div>
+  <div class="chq"><span class="chid">30·phys2.8.3</span><span class="tagq">converse</span>A chain whose flows balance pair by pair keeps the Boltzmann list. Decide whether every chain that keeps the list must balance its flows pair by pair, and give a reason or an example.</div>
+  <div class="chq"><span class="chid">30·phys2.8.4</span><span class="tagq">edge</span>Say what the pulling average gives when every pull costs exactly the same work, and what that says about how the pulls were done.</div>
+  <div class="chq"><span class="chid">30·phys2.8.5</span><span class="tagq">open</span>Patch flips work for agreeing magnets because the growing chance cancels the energy change exactly. Say what you would test to decide whether a similar patch move can be built for magnets that prefer to disagree with their neighbours.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r30nav4.html">← 30·nav4 · how should a map shade its numbers?</a><a href="r30phys3.html">30·phys3 · how much of a picture is noise? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="e0fe91">Visiting states with chance in proportion to their weight is <b>Markov chain Monte Carlo</b>; the flip-or-stay chain is the <b>Metropolis algorithm</b> and the balance of flows <b>detailed balance</b>. The grid of agreeing magnets is the <b>Ising model</b>, its temperature where patches of every size appear the <b>critical point</b> (Curie point), and the stall of single flips there <b>critical slowing down</b>. The grown-patch flip is the <b>Wolff algorithm</b>, and bonding every pair at once is the <b>Swendsen-Wang algorithm</b>: together, <b>cluster algorithms</b>. The one-side technique is <b>free energy perturbation</b> (the Zwanzig formula, exponential averaging); the both-sides technique is the <b>Bennett acceptance ratio</b> (BAR), its soft step the <b>Fermi function</b>. Biased windows are <b>umbrella sampling</b>, their stitching the <b>weighted histogram analysis method</b> (WHAM), the profile the <b>potential of mean force</b>, and a bias grown where the run has been <b>adaptive biasing</b>, as in <b>metadynamics</b>. The pulling average is the <b>Jarzynski equality</b>, the crossing technique the <b>Crooks fluctuation</b> relation, and the twist a <b>reaction coordinate</b> or <b>collective variable</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="45c123">Nicholas Metropolis, Arianna and Marshall Rosenbluth, and Augusta and Edward Teller published the flip-or-stay chain in 1953. Lars Onsager found the critical temperature of the square grid in 1944. Robert Swendsen and Jian-Sheng Wang gave their patch method in 1987, and Ulli Wolff his single-patch version in 1989. Robert Zwanzig gave the one-side formula in 1954, and Charles Bennett the acceptance ratio in 1976. Glenn Torrie and John Valleau introduced umbrella sampling in 1977. Christopher Jarzynski published his equality in 1997 and Gavin Crooks his relation in 1999; Jan Liphardt and others checked the pulling average on a real folded strand of RNA pulled by optical tweezers in 2002.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

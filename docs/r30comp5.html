@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30·comp5 · How Does a Camera Tell Shapes From Background?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r30comp4.html">← 30·comp4 how does a picture travel in fewer bits?</a><a href="r30comp6.html">next: 30·comp6 how does a site guess what you’ll like next? →</a></p>
+  <div class="tags"><span class="tag vcls">graphics and signals</span><span class="tag comp">30·comp5 · computing</span></div>
+  <h1>How Does a Camera Tell Shapes From Background?</h1>
+  <p data-pid="309223">How does a camera tell shapes from background? A camera hands a computer a grid of greys and nothing else: no edges, no objects, no idea what is near and what is far. Rung 30 gives it the tools to decide. A grey level chosen from the spread of all the greys cuts dark from light; a running average of each dot says what the empty scene looks like; shrinking and regrowing a shape sieves it by size; counted pairs of greys tell one texture from another. Then each shape found is measured by its average position and spread, or by the directions round its outline. This page builds each of these, and ends with an eye’s pattern turned into bits and compared by chance.</p>
+  <p class="gesture" data-pid="fe7ef6">Turn each question about a picture into a count, an average or a spread of greys, which rung 30 can handle, and decide by comparing it with what chance alone would give. Find the shapes first, then describe them by numbers that stay the same when the shape is slid or turned.</p>
+</header>
+
+<section class="class step" data-step="30comp51">
+  <h2 class="sthead"><span class="stno">30comp51</span>The Grey Level That Splits Best</h2>
+  <p data-pid="022486">A camera over a sorting belt sees dark nuts on a pale belt. Every dot is one of 8 greys, 0 for black to 7 for white, and a patch of 16 dots gives these counts.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>grey</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr>
+    <tr><th>dots</th><td>1</td><td>3</td><td>1</td><td>1</td><td>1</td><td>4</td><td>4</td><td>1</td></tr>
+  </table></div>
+  <p data-pid="3951a0">Any cut, say greys 0 to 3 as nut and 4 to 7 as belt, splits the dots into two groups. Score each cut by how far apart the two groups’ averages sit, weighted by their shares: w₀w₁(μ₀ − μ₁)². Working out Var X = E X² − μ² (30g2) inside each group shows that the whole spread is this between-group part plus the shares’ average of the two groups’ own spreads, so the cut that makes the between part largest makes the groups tightest.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three cuts">
+\text{cut below 3: } \tfrac{5}{16}\cdot\tfrac{11}{16}(1 - \tfrac{58}{11})^2 \approx 3.92 @@ 
+\text{cut below 4: } \tfrac{6}{16}\cdot\tfrac{10}{16}(\tfrac43 - \tfrac{11}{2})^2 \approx 4.07 @@ 
+\text{cut below 5: } \tfrac{7}{16}\cdot\tfrac{9}{16}(\tfrac{12}{7} - \tfrac{17}{3})^2 \approx 3.84 @@ 
+\htmlClass{new}{\text{best: greys 0 to 3 are nut}} @@ the largest between part
+  </pre>
+  <p data-pid="9ba6b7">Best-split technique: <b>try every cut of the greys into dark and light; the best is the one with the largest w₀w₁(μ₀ − μ₁)², which is the one with the least spread inside the two groups, since the two parts always add to the whole spread.</b> One pass over the counts finds it, however large the picture.</p>
+<div class="eqline c6" data-tex="\sigma^2 = \underbrace{w_0\sigma_0^2 + w_1\sigma_1^2}_{\text{inside}} + \underbrace{w_0 w_1(\mu_0 - \mu_1)^2}_{\text{between}}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·comp5.1.1</span><span class="ph understand">understand</span>Why does making the between-group part largest give the tightest two groups of greys, and what is scored for each cut?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30comp52">
+  <h2 class="sthead"><span class="stno">30comp52</span>The Empty Scene, Kept Up to Date</h2>
+  <p data-pid="05d860">Terry’s camera watches the garden for Murphy. The lawn sways and the light changes through the day, so a single photo of the empty garden soon goes stale. Instead, keep for each dot a running average of its grey and a running spread.</p>
+  <p data-pid="062a61">From here on, a dot’s <i>background</i> is its running average: after each new reading x, it moves a small share α of the way toward x. The running spread is updated the same way from the squared gap. A dot whose reading sits more than k spread widths from its background is flagged as something moving.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one dot on the lawn">
+B = 120,\ \sigma = 4,\ \alpha = 0.1 @@ the dot so far
+x = 124:\ B \to 120 + 0.1(124 - 120) = 120.4 @@ one spread width away: lawn
+\htmlClass{new}{x = 160:\ |160 - 120| = 10\sigma} @@ flagged: Murphy is here
+  </pre>
+  <p data-pid="1abe4f">Moving-thing technique: <b>keep for each dot a running average and spread of its readings, flag any reading more than k spread widths from the average, and let the average follow slow changes so that only quick ones are flagged.</b> By 30h2, a still dot strays k widths with chance at most 1/k², so k = 3 flags at most one still reading in 9, and far fewer when the readings are bell-shaped (30j3).</p>
+<div class="eqline c6" data-tex="B \leftarrow (1 - \alpha)B + \alpha x"></div>
+  <p data-pid="2a65c1">Where a dot sometimes reads leaf and sometimes sky, a running middle value of the last few readings serves better than the average, since one odd reading cannot drag the middle far. A thing that stops moving melts into the background, at a pace set by α.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·comp5.2.1</span><span class="ph understand">understand</span>How does a running average let a camera flag what moves while ignoring slow changes of light, and what sets the share of still dots wrongly flagged?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30comp53">
+  <h2 class="sthead"><span class="stno">30comp53</span>Sieving Shapes by Size</h2>
+  <p data-pid="06be98">A scanner sees grains of rice as black blobs on white. To learn how big the grains run, sieve the picture: shrink every blob by a disc of radius r, then grow what is left by the same disc.</p>
+  <p data-pid="dc9fe4">From here on, <i>shrinking</i> by a disc keeps only the dots where the whole disc, centred there, fits inside the black; <i>growing</i> by a disc adds every dot within the disc of a black dot; and <i>sieving</i> is shrinking then growing. A blob too small for the disc vanishes at the shrink and cannot come back; a blob that holds the disc comes back as it was, less only its sharpest corners.</p>
+  <p data-pid="1e4b26">To see the counting, take one row of the scan, where the disc is a run of L dots. Its black runs are 2, 5, 3, 5 and 8 long, 23 dots in all. A sieve of length L removes every run shorter than L and keeps the rest whole.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what survives each sieve">
+L = 1, 2:\ 23 @@ all runs
+L = 3:\ 21,\ \ L = 4, 5:\ 18 @@ the 2 goes, then the 3
+L = 6, 7, 8:\ 8 @@ both 5s go
+\htmlClass{new}{L = 9:\ 0} @@ the 8 goes
+  </pre>
+  <p data-pid="c7075a">Size-sieve technique: <b>sieve the picture with discs of growing radius and record the black area that survives; each drop in the area is the area of the blobs of that size, so the drops, divided by the whole, give the share of the area held by each size.</b> Here the drops 2, 3, 10 and 8 out of 23 say that most of the rice by area is in grains 5 to 8 long.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·comp5.3.1</span><span class="ph understand">understand</span>What does sieving a black-and-white picture by a disc remove and what does it keep, and how do the drops in surviving area give the spread of sizes?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30comp54">
+  <h2 class="sthead"><span class="stno">30comp54</span>How Far to the Background, and the Middle Line</h2>
+  <p data-pid="fa3719">A scanned road map has thick black roads. A route planner wants each road as a thin centre line, with its width remembered. Write in every black dot the number of steps, up, down, left or right, to the nearest white dot.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th></th><th></th><th></th><th></th><th></th><th></th><th></th></tr>
+    <tr><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+    <tr><td>1</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>1</td></tr>
+    <tr><td>1</td><td>2</td><td>3</td><td>3</td><td>3</td><td>2</td><td>1</td></tr>
+    <tr><td>1</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>1</td></tr>
+    <tr><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+  </table></div>
+  <p data-pid="4dc74b">Two sweeps fill the numbers. Down and to the right, each black dot takes one more than the least of the dot above and the dot to its left; then up and to the left, each takes the least of its number and one more than the dot below or to its right. From here on, a dot’s <i>depth</i> is that number, and the <i>middle line</i> is the set of dots whose depth no neighbour beats.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the two sweeps">
+d \leftarrow 1 + \min(d_{\text{up}},\ d_{\text{left}}) @@ first sweep
+\htmlClass{new}{d \leftarrow \min(d,\ 1 + d_{\text{down}},\ 1 + d_{\text{right}})} @@ second sweep
+  </pre>
+  <p data-pid="beb780">Middle-line technique: <b>every dot of the middle line is the centre of a diamond of its depth that fits inside the shape and in no larger one, and the union of those diamonds is the whole shape; so the middle line with its depths stores the shape exactly.</b> In the block above it is the row of 3s and the diagonals running to the corners.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·comp5.4.1</span><span class="ph understand">understand</span>How do two sweeps give every dot its depth, and why does the middle line with its depths store the whole shape?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30comp55">
+  <h2 class="sthead"><span class="stno">30comp55</span>Growing From Seeds, and Flooding From Low Points</h2>
+  <p data-pid="09a67c">Coins lie on a tray, some touching. A cut by grey makes two touching coins one blob. Two ways split a picture into regions instead.</p>
+  <p data-pid="05a97d">Growing: start from a seed dot inside a coin, and add any neighbour whose grey is within a set tolerance of the region’s average so far; stop when no neighbour qualifies. Flooding: read the depths of 30comp54 as a landscape turned upside down, so each coin’s centre is a low point. Raise water from every low point at once; where two floods would meet, build a wall. The walls are the cuts.</p>
+  <pre class="lines" data-k="ember" data-label="this page: depths along a row across two touching coins">
+1\ 2\ 3\ 2\ 2\ 3\ 2\ 1 @@ two peaks, a neck between
+-1\ {-2}\ {-3}\ {-2}\ {-2}\ {-3}\ {-2}\ {-1} @@ turned upside down
+\htmlClass{new}{\text{wall between the two } {-2}\text{s}} @@ the floods meet at the neck
+  </pre>
+  <p data-pid="9f00e3">Flooding technique: <b>treat a picture’s values as heights, raise water from every low point at once, and build a wall wherever water from two low points would meet; the walls cut the picture into one region for each low point.</b> Run on upside-down depths it cuts touching blobs at their necks; run on greys it cuts along ridges of brightness.</p>
+  <p data-pid="585729">Every small dip makes its own low point, so a noisy picture floods into too many regions. The cure is to choose the low points first, as seeds, and flood only from those.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·comp5.5.1</span><span class="ph understand">understand</span>How does flooding from low points cut two touching blobs apart, and why does a noisy picture give too many regions?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30comp56">
+  <h2 class="sthead"><span class="stno">30comp56</span>Telling Textures by Counting</h2>
+  <p data-pid="96bbfa">A camera checking cloth on a loom must tell smooth weave from a snagged patch, though both have the same average grey. Count how greys sit beside each other instead. Take a small patch with greys 0 to 3 and count each pair of a dot and its right-hand neighbour.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a patch and its pairs">
+0\,0\,1\,1 \ /\ 0\,0\,1\,1 \ /\ 0\,2\,2\,2 \ /\ 2\,2\,3\,3 @@ the rows
+(0,0)\!:2,\ (0,1)\!:2,\ (1,1)\!:2,\ (0,2)\!:1 @@ 
+(2,2)\!:3,\ (2,3)\!:1,\ (3,3)\!:1 @@ 12 pairs
+\htmlClass{new}{\text{contrast} = \tfrac{2 \cdot 1 + 1 \cdot 4 + 1 \cdot 1}{12} = \tfrac{7}{12}} @@ average of (i − j)²
+  </pre>
+  <p data-pid="ff816c">From here on, a <i>pair table</i> counts, for a fixed offset, how often grey i has grey j at that offset. Smooth cloth fills the table near its diagonal; a coarse or snagged patch spreads it out, and the contrast, the average of (i − j)² over the pairs, rises. A second count needs no greys at all: compare each dot with its 8 neighbours, write 1 for each neighbour at least as bright, read the 8 bits round the ring as one byte, and count the bytes over the patch.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one ring code">
+90\ 80\ 60\ /\ 95\ [70]\ 40\ /\ 100\ 75\ 65 @@ centre 70
+1\,1\,0\,0\,0\,1\,1\,1 @@ clockwise from top left
+\htmlClass{new}{= 199} @@ one byte
+  </pre>
+  <p data-pid="674eff">Texture-count technique: <b>describe a patch by a table of counts, pairs of greys at an offset, ring codes, or colours, and tell two patches apart by comparing their tables as shares; a code that compares only brighter and darker stays the same when the whole patch brightens.</b> A third reading, with a band where a neighbour counts as equal, keeps small flickers from changing the code.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·comp5.6.1</span><span class="ph understand">understand</span>Why can two patches with the same average grey have very different pair tables, and why does a ring code not change when the light grows brighter?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30comp57">
+  <h2 class="sthead"><span class="stno">30comp57</span>An Outline That Slides Into Place</h2>
+  <p data-pid="14e3dd">A camera on a beach survey wants the outline of a rock pool in a photo. Start with a rough ring of points round it, and let each point slide to where three costs together are least: the ring’s stretch, its bend, and how weak the picture’s edge is there.</p>
+  <p data-pid="f6197a">From here on, a <i>sliding outline</i> is a closed ring of points v₁, v₂, …, vₙ with a cost made of three sums. The stretch sums |vᵢ₊₁ − vᵢ|², the bend sums |vᵢ₋₁ − 2vᵢ + vᵢ₊₁|², and the edge term subtracts the edge strength at each point. It is 29p’s best-path cost with the slopes written as differences of neighbouring points.</p>
+<div class="eqline c6" data-tex="\textstyle\sum |v_{i+1} - v_i|^2 + \sum |v_{i-1} - 2v_i + v_{i+1}|^2 - \gamma \sum e(v_i)"></div>
+  <p data-pid="112461">Take one point with neighbours at (0, 0) and (4, 0), now at (2, 2). An edge runs along the row y = 1, of strength 1, and γ = 10. The point tries three places.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one point’s three tries">
+(2, 2):\ 16 + 16 - 0 = 32 @@ stretch, bend, edge
+(2, 0):\ 8 + 0 - 0 = 8 @@ 
+\htmlClass{new}{(2, 1):\ 10 + 4 - 10 = 4} @@ on the edge: least cost
+  </pre>
+  <p data-pid="a8f12e">Sliding-outline technique: <b>let each point in turn move to the neighbouring place where the total cost is least, and repeat until no point moves; stretch and bend keep the ring smooth, and the edge term pulls it onto the edge.</b> Each move lowers the cost, which is bounded below, so the sliding stops; but it may stop in a nearer, poorer outline, so the start must be near the true edge (28q3).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·comp5.7.1</span><span class="ph understand">understand</span>What do the stretch, bend and edge costs each do to a sliding outline, and why must the starting ring be placed near the true edge?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30comp58">
+  <h2 class="sthead"><span class="stno">30comp58</span>Reading a Shape by Its Averages and Its Outline</h2>
+  <p data-pid="9b9d93">A machine reading hand-written postcodes on letters has found a blob of ink. To match it to a digit, it describes the blob by numbers that do not change when the blob is slid or turned.</p>
+  <p data-pid="4edb9c">Pick a dot of the blob at random. Its area is the count of dots, its <i>centre</i> is the average position, and its spread along x, along y and together come from 30g. The blob of five dots below has centre (0.6, 0.6). The spreads give the long direction of the blob and how stretched it is, whatever its place.</p>
+  <pre class="lines" data-k="ember" data-label="this page: an L of five dots">
+(0,0), (1,0), (2,0), (0,1), (0,2) @@ the dots
+\bar x = \bar y = \tfrac35 @@ centre
+\textstyle\sum (x - \bar x)^2 = \sum (y - \bar y)^2 = 3.2 @@ spread along each, times 5
+\htmlClass{new}{\textstyle\sum (x - \bar x)(y - \bar y) = -1.8} @@ leans across the diagonal
+  </pre>
+  <p data-pid="226f67">The outline gives a second description. From a starting dot, walk round the edge and write the direction of each step as one of 8, 0 for east and counting a turn of 45° anticlockwise each. From here on, that string is the <i>direction code</i>. A triangle with corners (0, 0), (2, 0), (0, 2) has code 0 0 3 3 6 6; its length is 4 straight steps and 2 slanting ones, 4 + 2√2.</p>
+  <p data-pid="c13b5d">Shape-reading technique: <b>describe a blob by its area, centre and spreads, which do not change when it slides, and its outline by a direction code, whose step-to-step changes do not change when it turns by a multiple of 45°; then match the blob to the stored shape whose description is nearest.</b> A quarter turn adds 2 to every direction, so the changes 0 3 0 3 0 2 stay the same.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·comp5.8.1</span><span class="ph understand">understand</span>Which numbers describing a blob stay the same when it slides, which part of a direction code stays the same when it turns, and how is a blob matched to a stored shape?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30comp59">
+  <h2 class="sthead"><span class="stno">30comp59</span>An Eye’s Pattern as Bits</h2>
+  <p data-pid="020cd9">Some door locks recognise a person by the pattern of fibres in the coloured ring of the eye. A camera turns the pattern into 2,048 bits. To compare two eyes, count the share of the bits that differ.</p>
+  <p data-pid="813511">Two photos of the same eye differ in few bits, well under a third. For two different eyes, each bit is like a fair coin: the share differing has average ½. Neighbouring bits are linked, so the 2,048 bits behave like only about 249 independent coins. With 30q1’s spread width the share of a different eye clusters tightly round ½.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two different eyes">
+\sigma = \sqrt{\tfrac{1/4}{249}} \approx 0.032 @@ spread width of the share
+\tfrac{0.5 - 0.32}{0.032} \approx 5.7 \text{ widths} @@ from ½ to the cut 0.32
+\le \tfrac{1}{5.7^2} \approx 0.03 @@ guaranteed (30h2)
+\htmlClass{new}{\approx 10^{-8}} @@ bell-shaped (30j3)
+  </pre>
+  <p data-pid="91d93a">Bit-match technique: <b>call two bit codes the same source when the share of differing bits is below a cut far under ½; for unrelated codes the share behaves like the share of heads in n independent tosses, so the chance of a false match is the tail of that count beyond the cut, which shrinks fast as the cut falls or n grows.</b> The cut trades false matches against true ones missed, as 30s3 traded two kinds of error.</p>
+<div class="eqline c6" data-tex="P(\text{false match}) = P\bigl(\tfrac{K}{n} \le c\bigr),\ \ K \text{ heads in } n"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·comp5.9.1</span><span class="ph understand">understand</span>Why does the share of differing bits between unrelated codes cluster near one half, and what does moving the cut trade?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30comp510">
+  <h2 class="sthead"><span class="stno">30comp510</span>Moves to Watch Out For</h2>
+  <p data-pid="2feb72">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{cut at the average grey}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the best cut makes the between-group part largest, which need not sit at the average (30comp51)
+\text{one photo of the empty scene will do}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; light and leaves change, so the background must follow by a running average (30comp52)
+\text{sieving shrinks every blob a little}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a blob that holds the disc comes back whole; only smaller ones vanish (30comp53)
+\text{flood from every dip}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; every small dip makes a region; choose the low points first (30comp55)
+\text{same average grey, same texture}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; textures differ in how greys sit beside each other, which a pair table counts (30comp56)
+\text{all 2048 bits are independent coins}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; neighbouring bits are linked; they behave like about 249 (30comp59)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·comp5.10.1</span><span class="ph understand">understand</span>Which move above trusts a single fixed picture of the scene, and what kept quantity replaces it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">30·comp5.11.1</span><span class="tagq">do</span>Make a grey count of your own with two clear humps, and find the best cut by scoring every split.</div>
+  <div class="chq"><span class="chid">30·comp5.11.2</span><span class="tagq">make</span>Make a small black shape on squared paper, fill in every dot’s depth by the two sweeps, and mark its middle line.</div>
+  <div class="chq"><span class="chid">30·comp5.11.3</span><span class="tagq">converse</span>A sieve removes blobs smaller than its disc. Decide whether every shape that survives a sieve unchanged must contain a copy of the disc at each of its dots, and say why.</div>
+  <div class="chq"><span class="chid">30·comp5.11.4</span><span class="tagq">edge</span>Say what the best-split cut does to a picture whose grey count has one hump only, and what that tells about using it there.</div>
+  <div class="chq"><span class="chid">30·comp5.11.5</span><span class="tagq">open</span>A sliding outline stops where no single point can lower the cost. Say how one could know whether a different outline with lower cost exists, and why that is hard in general.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r30comp4.html">← 30·comp4 · how does a picture travel in fewer bits?</a><a href="r30comp6.html">30·comp6 · how does a site guess what you’ll like next? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="a49c8f">Cutting a picture into regions is <b>image segmentation</b>; the best cut by grey is <b>Otsu’s method</b>, the score is the <b>between-class variance</b>, and cutting by a grey is <b>thresholding</b>. The running average of the empty scene is <b>background subtraction</b> with a <b>running Gaussian average</b>, and the middle value version a <b>running median</b>. Shrinking, growing and sieving are <b>erosion</b>, <b>dilation</b> and <b>opening</b> by a <b>structuring element</b>, the field of <b>mathematical morphology</b>; the record of surviving area is a <b>granulometry</b>, and the drops its <b>pattern spectrum</b>. Depth is the <b>distance transform</b> (here the city-block distance), and the middle line is the <b>medial axis</b> or <b>skeleton</b>. Growing from seeds is <b>region growing</b>, and flooding is the <b>watershed transform</b>; seeds chosen first make <b>marker-controlled watershed</b>. The pair table is the <b>grey-level co-occurrence matrix</b>; the ring code is the <b>local binary pattern</b>, and the version with a band of equals the <b>local ternary pattern</b>; tables of colours are <b>colour histograms</b>. The sliding outline is an <b>active contour</b> or <b>snake</b>, and the costs its <b>internal</b> and <b>external energy</b>; moving one point at a time is the <b>greedy</b> method. Averages and spreads of a blob are <b>image moments</b>, those that ignore sliding and turning are <b>invariant moments</b>, and the direction code is a <b>Freeman chain code</b>. Reading written digits is <b>optical character recognition</b>. The eye’s code is an <b>iris code</b>, compared by <b>fractional Hamming distance</b>; the count of independent coins is its <b>degrees of freedom</b>, and the false-match chance a <b>binomial tail</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="22f840">Nobuyuki Otsu published his cut in 1979. Azriel Rosenfeld and John Pfaltz described the distance transform in 1966, and Harry Blum the medial axis in 1967. Georges Matheron and Jean Serra founded mathematical morphology at Fontainebleau from 1964, and Matheron wrote of granulometry in 1967. Serge Beucher and Christian Lantuéjoul gave the watershed in 1979. Robert Haralick, K. Shanmugam and Its’hak Dinstein published the co-occurrence features in 1973; Timo Ojala, Matti Pietikäinen and David Harwood the local binary pattern in 1994; Xiaoyang Tan and Bill Triggs the ternary version in 2007; Michael Swain and Dana Ballard colour histogram matching in 1991. Michael Kass, Andrew Witkin and Demetri Terzopoulos introduced snakes in 1987, and Donna Williams and Mubarak Shah the greedy method in 1992. Herbert Freeman gave the chain code in 1961 and Ming-Kuei Hu invariant moments in 1962. Christopher Wren and colleagues used a running average in 1997. John Daugman devised the iris code in the early 1990s and measured its 249 degrees of freedom.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

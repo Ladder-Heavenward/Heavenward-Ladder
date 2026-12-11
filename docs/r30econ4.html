@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30·econ4 · What Happens When Many Simple Players Meet?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r30econ3.html">← 30·econ3 how does an insurer know it will not run dry?</a><a href="r30econ5.html">next: 30·econ5 how should chances be weighed before you choose? →</a></p>
+  <div class="tags"><span class="tag vcls">games and auctions</span><span class="tag econ">30·econ4 · economics</span></div>
+  <h1>What Happens When Many Simple Players Meet?</h1>
+  <p data-pid="faa868">What happens when many simple players meet? 7econ2 out-thought one opponent at a time, and 7econ23 found that a bank can have two stuck pairs. Here the players are many and simple: they follow a rule about their neighbours, copy the people before them, trade at random, or send signals nobody agreed on. This page runs such crowds: households that move when too few neighbours match, guests who join once enough others have, diners who copy, traders who know nothing, a dealer minding her stock, a code that grows from reinforcement, free advice from someone who leans, savers who each see the bank through a little noise, buyers who forget what a sale reveals, and players whose best replies tremble.</p>
+  <p class="gesture" data-pid="dae3fe">Write down each player’s simple rule, then let the crowd run: by hand when it is small, by the computer as coin (30v4) when it is not. Where players reason, give them the chances of 30f and 30l and look for the rule that answers itself: a crossing, a cutoff, or a pair of mixes each answering the other.</p>
+</header>
+
+<section class="class step" data-step="30econ41">
+  <h2 class="sthead"><span class="stno">30econ41</span>Moving When Too Few Neighbours Match</h2>
+  <p data-pid="5ec331">Mike models a town on a board of 20 by 20 squares, one square in ten empty and the rest holding households of two kinds, red and blue, placed at random. Each household is content if at least a third of its neighbours, among the up to eight squares around it, are of its own kind; a discontent household moves to a random empty square. Nobody asks to be in a majority: a third is a mild wish.</p>
+  <p data-pid="3c0db4">He runs the board in rounds until no one is discontent, ten times from ten random starts, the computer drawing the starts and the moves as 30v4’s coin. He records the share of each household’s neighbours that match it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: ten runs of Mike’s board">
+\text{start: matching neighbours } 50\% @@ placed at random
+\text{wish of a third: } 75\% \text{ after about } 13 \text{ rounds} @@ average of ten runs
+\htmlClass{new}{\text{wish of a half: } 87\%} @@ sharper still
+  </pre>
+  <p data-pid="165279">The sorting comes from the chain of moves, not from any one wish. A move that makes one household content can leave a former neighbour with too few of its kind, and that neighbour moves in turn. A board of mild rules can end far more sorted than anyone asked for, and the end cannot be read from the rule: it must be run.</p>
+  <p data-pid="f98315">Mild-wish technique: <b>give each member of a crowd a simple rule that looks only at its neighbours, run the rule round after round until no one wants to move, and compare the end with the rule; crowd patterns far sharper than any member’s wish can come from the knock-on moves alone.</b> Several runs from random starts give the spread of the end, as 30v4’s run count gives the spread of a share.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·econ4.1.1</span><span class="ph understand">understand</span>Why can a crowd following a mild rule about its neighbours end far more sorted than any member asked for, and how is the end found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30econ42">
+  <h2 class="sthead"><span class="stno">30econ42</span>A Crowd That Joins at Its Own Threshold</h2>
+  <p data-pid="645402">At Joy’s party, 100 guests stand by the wall. Each will dance once enough others are dancing: the first guest needs nobody, the next needs one dancer, the next two, and so on, the last needing 99. The first starts, the second follows, and one by one the whole room dances.</p>
+  <p data-pid="9551f2">Swap the guest who needs one dancer for one who needs two. The first guest dances alone, nobody else ever has enough, and the night stays quiet. Two rooms differing in one guest end at everyone and at one.</p>
+  <p data-pid="1ed7e7">From here on, the <i>joining curve</i> F(x) is the share of the crowd whose threshold is at most a share x. If a share x is dancing, a share F(x) wants to; the crowd moves to F(x), then to F(F(x)), and stops at the first crossing x = F(x) above where it started, as rung 12’s repeated steps stop at a crossing.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two rooms">
+F(0) = 0.01,\ F(0.01) = 0.02,\ \dots @@ room one: no crossing short of 1
+F(0) = 0.01,\ F(0.01) = 0.01 @@ room two: a crossing at once
+\htmlClass{new}{\text{one guest moves the crossing from } 1 \text{ to } 0.01} @@ 
+  </pre>
+  <p data-pid="abf475">Threshold technique: <b>list each member’s threshold, draw the joining curve F, and start from the share who need nobody; the crowd settles at the first crossing x = F(x), and where the curve runs close to the diagonal a tiny change in a few thresholds can move the crossing from a handful to everyone.</b> A tipping point is a crossing where F passes upward through the diagonal: push the share past it and the crowd runs to the next crossing above. 14econ6’s tipping share for a network is one such point.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·econ4.2.1</span><span class="ph understand">understand</span>How does a joining curve decide where a crowd with different thresholds settles, and why can a small change in a few thresholds tip it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30econ43">
+  <h2 class="sthead"><span class="stno">30econ43</span>Following the Line Over Your Own Hint</h2>
+  <p data-pid="1275e1">Diners arrive one at a time at two new cafés side by side. Each has a private hint, from a friend or a review, that points to the better café with chance 0.7, and each sees where earlier diners sat but not their hints. Claire arrives first and follows her hint. Randy follows his own hint when it agrees with Claire’s choice, and also when it disagrees, since then the two hints cancel and his own breaks the tie.</p>
+  <p data-pid="246830">Jean, third, sees both seated at café A. Her hint says B. By 30l4’s odds update, each hint for A multiplies the odds for A by 0.7/0.3, and each hint for B divides them by it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s odds for A">
+\text{before any hint: } 1 @@ the two cafés alike
+\text{two hints for A: } \big(\tfrac{0.7}{0.3}\big)^2 = 5.44 @@ read from the two choices
+\text{her hint for B: } 5.44 \times \tfrac{0.3}{0.7} = 2.33 > 1 @@ A still ahead
+\htmlClass{new}{\text{she sits at A, and so does everyone after}} @@ her choice shows nothing
+  </pre>
+  <p data-pid="34d052">From Jean on, every diner sits at A whatever their hint, so no later choice reveals anything and the crowd learns no more. The first two agree on the wrong café with chance 0.09 and on the right one with 0.49; with chance 0.42 they disagree and the count starts again. So a crowd locks onto the wrong café with chance 0.09/(0.09 + 0.49) = 0.155, though every diner’s own hint is right 7 times in 10.</p>
+  <p data-pid="6a89a5">Copying technique: <b>when each person has a private hint and sees only the earlier choices, as soon as the choices lean two hints one way the public odds outweigh any one private hint; from then on everyone copies, no new hint is revealed, and the crowd can lock onto the wrong choice with a chance that does not shrink however many follow.</b> One person who makes a hint public, by a review, can break the lock.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·econ4.3.1</span><span class="ph understand">understand</span>How can a crowd in which every person holds a fairly good private hint lock onto the wrong choice, and why does the lock stop the crowd from learning?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30econ44">
+  <h2 class="sthead"><span class="stno">30econ44</span>Random Traders Find the Price</h2>
+  <p data-pid="f404db">Terry runs a market game in class. 10 buyers each hold a card with the most they may pay for one unit, from 200 down to 110 in tens; 10 sellers each hold a card with the least they may take, from 60 up to 150. 12econ22’s staircases cross at 8 units and a price of 130, with gains of 560 to share.</p>
+  <p data-pid="9aa4ea">She replaces the people with a computer whose traders know nothing. Each turn a random trader calls a random price: a buyer anything below its card, a seller anything above its card, drawn as 30v4’s coin. A call that meets the best standing call on the other side trades at the standing price, and both traders leave.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 2000 runs of the market">
+\text{held to their cards: } 98\% \text{ of the gains} @@ 8.1 trades, prices averaging 129.5
+\text{free of their cards: } 89\% @@ 10 trades, some at a loss
+\htmlClass{new}{\text{price scatter: } 23 \text{ against } 72} @@ the cards narrow it
+  </pre>
+  <p data-pid="0a36cb">Random-trader technique: <b>to see how much of a market’s result comes from its rules rather than its traders’ wits, run it with traders who call random prices inside their budgets; if the result lands near the crossing of the staircases, the rules and the budgets are doing the work.</b> Traders who may not trade at a loss cannot make the poor matches, and the double auction’s matching does the rest. This says nothing about how real traders think; it says how little thinking such a market needs.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·econ4.4.1</span><span class="ph understand">understand</span>What does a market of traders calling random prices within their budgets show about where the market’s results come from?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30econ45">
+  <h2 class="sthead"><span class="stno">30econ45</span>A Dealer’s Stock, and Gaps That Stay Open</h2>
+  <p data-pid="a78b95">Joy is a dealer in a share worth about 50. She posts a price at which she buys and a price at which she sells, 49.5 and 50.5, and trades with whoever comes. Each unit she holds is a risk: if the worth moves, she gains or loses on all of it. So she lowers both prices by 0.2 for each unit she holds, and raises them by 0.2 for each unit she has sold without owning.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s prices by her stock">
+\text{stock } 0:\ 49.5 \text{ and } 50.5 @@ 
+\text{stock } 5:\ 48.5 \text{ and } 49.5 @@ cheap to buy from her
+\htmlClass{new}{\text{stock } {-5}:\ 50.5 \text{ and } 51.5} @@ dear to buy from her
+  </pre>
+  <p data-pid="ba50f2">A cheaper selling price draws buyers and a lower buying price turns sellers away, so her stock is pulled back toward 0, like 30n’s walk with a pull toward its start. The gap between her two prices pays for holding stock and for the traders who know more than she does.</p>
+  <p data-pid="e2be5e">Sarah sees a share selling at 60 that will pay exactly 50 at the year’s end, and sells it before owning it (9econ44), expecting to gain 10. Traders who trade on noise push the price to 70 first; her lender asks for more cash; if she has none, she must buy back at 70 and lose 10. A gap between a price and its worth can stay open because closing it needs cash for an unknown time.</p>
+  <p data-pid="f7d7b2">Dealer-and-gap technique: <b>a dealer sets a middle price that falls as her stock grows and posts her prices a fixed gap either side, so her stock is pulled back toward 0; and a price can stay away from its worth when those who would close the gap have limited cash and an unknown wait, because noise can widen the gap before it closes.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·econ4.5.1</span><span class="ph understand">understand</span>Why does a dealer lower both her prices as her stock grows, and why can a gap between a price and its worth stay open?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30econ46">
+  <h2 class="sthead"><span class="stno">30econ46</span>A Code Nobody Agreed</h2>
+  <p data-pid="a84416">Evita and Mike work at the two ends of a noisy workshop. Evita sees whether a job needs the big drill or the small one, each half the time, and can raise a red card or a blue card; Mike sees only the card and brings a drill. They have never agreed what the cards mean, and both are paid when the right drill arrives.</p>
+  <p data-pid="05cd6a">From here on, a <i>shared code</i> is a pair of rules, a card for each job and a drill for each card, under which the right drill always comes. Evita has 2² = 4 rules and Mike 4, and exactly 2 of the 16 pairs are shared codes: red for big and blue for small, or the other way round. With n jobs, n cards and n drills there are n! shared codes, and nothing in the cards picks one.</p>
+  <p data-pid="972433">They learn by jars. Evita keeps a jar of red and blue balls for each job, Mike a jar of drill balls for each card, one ball of each kind to start. Each draws from the matching jar; when the right drill comes, both add a ball of the kind they drew.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 300 runs of 20 000 rounds">
+2 \text{ jobs: right } 95\% \text{ or more in } 97\% \text{ of runs} @@ the rest still climbing
+3 \text{ jobs: } 77\% \text{ of runs reach a shared code} @@ 
+\htmlClass{new}{\text{the rest stall near } \tfrac23 \text{ right}} @@ one card for two jobs
+  </pre>
+  <p data-pid="76c2f2">Shared-code technique: <b>with n states, n signals and n acts, n! pairs of rules are shared codes, all equally good; simple reinforcement, adding weight to whatever just worked, reaches one with two states, and usually but not always with more, where some runs stall with one signal covering two states.</b> Which code is reached is luck; that one is reached needs no agreement made beforehand.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·econ4.6.1</span><span class="ph understand">understand</span>How many shared codes can link states, signals and acts, and how can simple reinforcement reach one with no agreement made beforehand?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30econ47">
+  <h2 class="sthead"><span class="stno">30econ47</span>How Much Free Advice Can Say</h2>
+  <p data-pid="07257f">Terry advises Claire where along a road to put a new stall. Terry knows the best spot θ, anywhere from 0 to 1 with no part likelier, an even density (30m1); Claire picks the spot and loses the square of her miss. Terry, paid by a supplier near the far end, wants the spot at θ + 0.1. Talk is free and cannot be checked.</p>
+  <p data-pid="33a99a">If Terry names a spot, Claire knows he leans and discounts it, so no exact spot can be believed. What can be believed is a coarse message, “low” or “high”. Told a range, Claire picks its middle, the spot with least average square miss (30g2). At the cutoff a, Terry must find the two middles equally good.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two messages, lean b = 0.1">
+\text{middles: } \tfrac{a}{2} \text{ and } \tfrac{1 + a}{2} @@ one per range
+a + 0.1 - \tfrac{a}{2} = \tfrac{1 + a}{2} - (a + 0.1) @@ Terry’s spot halfway
+a = 0.3:\ \text{middles } 0.15 \text{ and } 0.65 @@ 
+\htmlClass{new}{\text{average square miss } \tfrac{0.3^3 + 0.7^3}{12} = 0.031} @@ against 1/12 = 0.083 with no talk
+  </pre>
+  <p data-pid="997229">With N messages the ranges grow by 4b from one to the next, so N ranges fit only while 2N(N − 1)b < 1. With b = 0.1 that is two at most. With b at 1/4 or more even two fail, and talk conveys nothing.</p>
+  <p data-pid="8e7461">Free-talk technique: <b>when an adviser who leans by b talks freely to a chooser, the believable messages split the adviser’s knowledge into ranges, the chooser takes each range’s middle, each cutoff leaves the adviser indifferent between the neighbouring middles, the ranges grow by 4b each step, and no more ranges fit than the largest N with 2N(N − 1)b < 1; the smaller the lean, the finer the talk.</b> These sizes hold for an even density and a square loss.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·econ4.7.1</span><span class="ph understand">understand</span>Why can free talk from an adviser who leans convey only ranges, and how does the size of the lean limit how many?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30econ48">
+  <h2 class="sthead"><span class="stno">30econ48</span>A Little Noise Picks One Cutoff</h2>
+  <p data-pid="55a0c1">7econ23’s bank had two stuck pairs: everyone stays, or everyone asks. Now let the bank’s strength θ vary. A saver who keeps her money in gets θ − 1 + ℓ, where ℓ is the share of the other savers who keep theirs in; a saver who asks gets 0. Above θ = 1 staying pays whatever others do; below 0 asking does; in between, expectation alone decides, as before.</p>
+  <p data-pid="4cbea4">Each saver sees θ only through a private reading x = θ + σε, where ε follows the bell (30j) with chance curve Φ and σ is small. Look for one cutoff x*: stay when the reading is above it. The saver who reads exactly x* must find staying and asking equally good. The others stay when their readings pass x*, so ℓ = 1 − Φ((x* − θ)/σ), and for her (x* − θ)/σ is just her own noise ε.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the saver at the cutoff">
+\ell = 1 - \Phi(\varepsilon) @@ her own noise sets the share
+P(\Phi(\varepsilon) \le u) = u @@ so ℓ is even on 0 to 1
+E\,\ell = \tfrac12 @@ an even density (30m1)
+\htmlClass{new}{\theta^* - 1 + \tfrac12 = 0:\ \ \theta^* = \tfrac12} @@ one cutoff
+  </pre>
+  <p data-pid="d8d444">The middle band, where anything could happen, is gone: as σ shrinks, savers stay when the strength is above 1/2 and ask when it is below. A bank of strength 0.4, which would survive if everyone stayed, still faces a run. The noise has not made the savers foolish; it has made each unsure what the others saw.</p>
+  <p data-pid="c6cf07">Noisy-reading technique: <b>add small private noise to each player’s reading of a shared state in a game where players gain by matching; at the cutoff reading, a player’s belief about the share acting as she does is even on 0 to 1, so the single cutoff is where her payoff, averaged over an even share, is 0, and the band of many stuck pairs shrinks to it.</b> It needs the readings’ noise to be small against what is known of the state beforehand, so that before the reading the state is nearly unknown.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·econ4.8.1</span><span class="ph understand">understand</span>How does a little private noise in each player’s reading pick a single cutoff in a matching game with many stuck pairs?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30econ49">
+  <h2 class="sthead"><span class="stno">30econ49</span>Forgetting What a Sale Reveals</h2>
+  <p data-pid="219387">31econ22’s used-car market unravelled because buyers knew that the cars on offer were the worse ones. Mike is offered a small firm whose owner knows its worth v to her, even from 0 to 100; in Mike’s hands it would be worth 1.5v. He names a price p, and she sells if v is below p.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what a sale reveals">
+\text{sold: } v \text{ even on } 0 \text{ to } p,\ \text{average } \tfrac{p}{2} @@ an even density (30m1)
+\text{worth to Mike given a sale: } 0.75p < p @@ every offer loses
+\text{forgetting the sale: } 1.5 \times 50 = 75 @@ the average of all firms
+\htmlClass{new}{\text{offer } 37.5:\ \text{expects } {+}14.1,\ \text{gets } {-}3.5} @@ per offer made
+  </pre>
+  <p data-pid="44f0f3">From here on, a player is <i>cursed</i> who reads others’ actions correctly on average but forgets that those actions depend on what the others know. Mike knows she sells some of the time, but values the firms she sells as if they were all firms. A partly cursed player mixes the two beliefs: a share χ the forgetful one, 1 − χ the right one.</p>
+  <p data-pid="0cd36a">Cursed technique: <b>to test whether a result depends on players reading what others’ actions reveal, solve the game again with each player believing that others’ actions are unrelated to their private knowledge, or a mix of that belief and the right one; a large gap marks a game where forgetting is costly, as when winning, or a sale, is itself bad news.</b> 16econ25’s winner who guessed too high is cursed in just this way.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·econ4.9.1</span><span class="ph understand">understand</span>What does a cursed player forget about others’ actions, and in what kinds of game does that forgetting cost most?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30econ410">
+  <h2 class="sthead"><span class="stno">30econ410</span>Best Replies That Tremble</h2>
+  <p data-pid="fa124f">Randy and Jean play for points. Randy picks top or bottom, Jean picks left or right. Top with left pays Randy 9, bottom with right pays him 1, and the other two pay him 0. Jean scores 1 for top with right or bottom with left, and 0 otherwise. 7econ41’s even-making mix has Jean play left 1 time in 10, leaving Randy nothing to gain, and Randy play top half the time, whatever the 9.</p>
+  <p data-pid="a51c4a">Players in games of this shape take the rich row far more than half the time. From here on, a <i>trembling reply</i> chooses each move with chance in proportion to e^{λ × its average payoff}, as 24econ3 weighted moves by e to their gains: λ = 0 is a coin, and a large λ is nearly a best reply. A <i>trembling pair</i> is a pair of mixes, each a trembling reply to the other.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the trembling pair">
+p = 1 \big/ \big(1 + e^{-\lambda(9q - (1 - q))}\big) @@ Randy’s chance of top
+q = 1 \big/ \big(1 + e^{-\lambda((1 - p) - p)}\big) @@ Jean’s chance of left
+\lambda = 1:\ p = 0.89,\ q = 0.31 @@ step each toward the other until both settle
+\htmlClass{new}{\lambda = 20:\ p = 0.56,\ q = 0.10} @@ near the even-making mix
+  </pre>
+  <p data-pid="5875e0">Trembling-reply technique: <b>let each player choose each move with chance in proportion to e^{λ × its average payoff against the other’s mix}, and solve the two equations together; the pair moves from even coins at λ = 0 to the even-making mixes as λ grows, and at middle λ a large payoff pulls its own player toward it, as the even-making mix never does.</b> λ is fitted to recorded play as the most likely parameter (30r1).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·econ4.10.1</span><span class="ph understand">understand</span>How is a trembling pair found, and how does it move between even coins and the even-making mixes as the sharpness grows?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30econ411">
+  <h2 class="sthead"><span class="stno">30econ411</span>Moves to Watch Out For</h2>
+  <p data-pid="2ed425">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{sharp sorting} \Rightarrow \text{strong wishes}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; mild wishes give sharp sorting through knock-on moves (30econ41)
+\text{a crowd’s result from its average threshold}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the first crossing of the joining curve decides it, and one threshold can move it (30econ42)
+\text{a long line of choosers proves the choice}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; once the lock starts, choices reveal no hints (30econ43)
+\text{talk is free, so say exactly what you know}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; with a lean only ranges are believed (30econ47)
+\text{value a firm by the average of all firms}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a sale is news: average over the firms that would be sold (30econ49)
+\text{play the even-making mix and ignore payoffs}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; real play leans toward large payoffs, and the trembling pair follows it (30econ410)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·econ4.11.1</span><span class="ph understand">understand</span>Which move above treats a long line of people making the same choice as proof that the choice is good, and why does it fail?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">30·econ4.12.1</span><span class="tagq">do</span>Run a neighbour-sorting rule on a small board, by hand or by computer, with a wish of your choice, and record how sorted the end is against the start.</div>
+  <div class="chq"><span class="chid">30·econ4.12.2</span><span class="tagq">make</span>Make up a list of thresholds for a crowd in which removing one member stops the crowd from joining at all, and draw its joining curve.</div>
+  <div class="chq"><span class="chid">30·econ4.12.3</span><span class="tagq">converse</span>The trembling pair heads to an even-making mix as the sharpness grows. Decide whether every stuck pair of a game is reached that way, and give a reason or a game where one is not.</div>
+  <div class="chq"><span class="chid">30·econ4.12.4</span><span class="tagq">edge</span>Let the adviser’s lean shrink toward nothing in free talk. Say what happens to the number of ranges and to the chooser’s average miss.</div>
+  <div class="chq"><span class="chid">30·econ4.12.5</span><span class="tagq">open</span>Shared codes arise from reinforcement in small games. Say what you would vary, and what you would record, to find how often reinforcement stalls as the number of states grows.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r30econ3.html">← 30·econ3 · how does an insurer know it will not run dry?</a><a href="r30econ5.html">30·econ5 · how should chances be weighed before you choose? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="b1cc53">The neighbour board is <b>Schelling’s model of segregation</b>, an early <b>agent-based model</b>. Joining at one’s own threshold is a <b>threshold model</b> of collective behaviour, the crossing where a crowd runs away a <b>tipping point</b> or <b>critical mass</b>. Copying the line over one’s own hint is an <b>information cascade</b>, a form of <b>herd behaviour</b>. Random traders held to their cards are <b>zero-intelligence traders</b> (ZI-C, and ZI-U when free of their cards) in a <b>continuous double auction</b>. The dealer is a <b>market maker</b> whose quotes follow an <b>inventory model</b>, the gap between her prices the <b>bid-ask spread</b>, and the better-informed traders bring <b>adverse selection</b>; traders on noise are <b>noise traders</b>, and gaps that stay open are the <b>limits to arbitrage</b>. The workshop game is the <b>Lewis signalling game</b>, a shared code a <b>signalling system</b>, learning by jars <b>Roth-Erev reinforcement</b> or <b>urn learning</b>, and the stall <b>partial pooling</b>. Free advice is <b>cheap talk</b>, its ranges a <b>partition equilibrium</b>, and talk that says nothing a <b>babbling equilibrium</b>. Noisy readings make a <b>global game</b>, and the even belief at the cutoff is the <b>Laplacian belief</b>; the cursed player is in a <b>cursed equilibrium</b>, and the firm offered is the <b>acquiring-a-company game</b>. The trembling pair is a <b>quantal response equilibrium</b>, here the <b>logit</b> form, and the game Randy and Jean play an <b>asymmetric matching pennies</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="08d4ef">Thomas Schelling published his neighbour model in 1969 and 1971, and Mark Granovetter threshold models in 1978. Sushil Bikhchandani, David Hirshleifer and Ivo Welch, and separately Abhijit Banerjee, described cascades in 1992. Dhananjay Gode and Shyam Sunder ran zero-intelligence traders in 1993. Mark Garman modelled a dealer’s stock in 1976, and Thomas Ho and Hans Stoll set quotes by inventory in 1981; Lawrence Glosten and Paul Milgrom explained the spread by better-informed traders in 1985. Bradford De Long, Andrei Shleifer, Lawrence Summers and Robert Waldmann studied noise traders in 1990, and Shleifer and Robert Vishny the limits to arbitrage in 1997. David Lewis posed the signalling game in <i>Convention</i> in 1969, and Brian Skyrms with others studied learning in it; Raffaele Argiento, Robin Pemantle, Skyrms and Stanislav Volkov proved the two-state case in 2009. Vincent Crawford and Joel Sobel solved cheap talk in 1982. Hans Carlsson and Eric van Damme introduced global games in 1993, and Stephen Morris and Hyun Song Shin applied them to runs in 1998. Erik Eyster and Matthew Rabin defined cursed equilibrium in 2005; William Samuelson and Max Bazerman posed the firm game in 1985. Richard McKelvey and Thomas Palfrey defined quantal response equilibrium in 1995, and Jacob Goeree and Charles Holt reported play in asymmetric matching pennies in 2001.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30·logi7 · Where Should You Look Next?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r30logi6.html">← 30·logi6 when should a part be replaced before it breaks?</a><a href="r30logi8.html">next: 30·logi8 how should a contract split the risk? →</a></p>
+  <div class="tags"><span class="tag vcls">planning and project management</span><span class="tag logi">30·logi7 · logistics</span></div>
+  <h1>Where Should You Look Next?</h1>
+  <p data-pid="c0e6bc">Where should you look next? A ring lost on a beach, an instrument box come down somewhere on a moor, a new recipe that might sell better than the old, a flat to rent that must be taken or let go on the spot: each time there are places or options, chances spread over them, and a choice of where to spend the next hour. 18stat7 searched the cell where chance times finding chance is largest. This page finds that finding chance from the width swept and the length walked, spreads hours of effort over a map with 30u’s belief update, splits tries between the option that looks best and those not yet known, and decides when to stop looking with the area under 1/t (22f) and the logarithm.</p>
+  <p class="gesture" data-pid="be92a7">Spread a chance over the places or options, try the one that promises most, and update the chances by what you did or did not find. A miss is evidence too: it lowers the chance where you looked and raises it everywhere else. Where trying teaches as well as earns, give the little-tried a bonus; where you cannot go back, let a fixed share pass before you choose.</p>
+</header>
+
+<section class="class step" data-step="30logi71">
+  <h2 class="sthead"><span class="stno">30logi71</span>Sweeping at Random</h2>
+  <p data-pid="49fc69">Sarah has lost a ring on a strip of beach of 4000 square metres. Her metal detector finds it if it passes within half a metre, so it sweeps a path 1 metre wide. She walks 2000 metres. In neat side-by-side rows, the path covers 2000 square metres, half the strip, and finds the ring with chance 0.5. But she wanders, and a wandering path crosses itself.</p>
+  <p data-pid="e80285">From here on, the <i>swept share</i> of a search is the width W times the length L over the area A, the share a perfect set of rows would cover. Cut a wandering path into k short pieces, each landing anywhere on the strip apart from the others. Each covers the share WL/(kA) and misses the ring with chance 1 − WL/(kA). All k miss with that chance to the power k, which heads to e<sup>−WL/A</sup> as k grows (22j).</p>
+  <pre class="lines" data-k="ember" data-label="this page: rows against wandering">
+\tfrac{WL}{A} = \tfrac{1 \times 2000}{4000} = 0.5 @@ the swept share
+\text{rows: } 0.5,\ \ \text{wandering: } 1 - e^{-0.5} \approx 0.39 @@ 
+\htmlClass{new}{L = 4000:\ \ \text{rows } 1,\ \ \text{wandering } 0.63} @@ twice the walk, not twice the finds
+  </pre>
+  <p data-pid="24a27e">Each metre walked at random lowers the chance of still missing by the same share, as a steady hazard does (24stat2). So the first hour of wandering is worth more than the second, and rows are worth more than either. A search over rough ground, or by tired eyes, behaves more like wandering than like rows.</p>
+  <p data-pid="8a44a6">Random-sweep technique: <b>a search that sweeps a path of width W and length L, placed at random over an area A, finds a target somewhere in the area with chance 1 − e<sup>−WL/A</sup>; that is below the swept share WL/A of perfect rows, and the gap grows with the effort, since each further stretch of path lowers the chance of missing by the same share.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·logi7.1.1</span><span class="ph understand">understand</span>Why does a path placed at random find a target with a chance that falls short of the share it sweeps, and how does that chance grow with the length walked?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30logi72">
+  <h2 class="sthead"><span class="stno">30logi72</span>Hours Spread Over a Map</h2>
+  <p data-pid="8f9191">Terry looks for an instrument box that came down somewhere over three zones of moor. From the last track he puts the chances that it is in each at 0.5, 0.3 and 0.2. Zone 1 is deep heather, so an hour there sweeps a share 0.2 of it; zones 2 and 3 are open grass, 0.6 an hour. By footing 1, an hour in a zone finds the box, if it is there, with chance 0.181, 0.451 and 0.451.</p>
+  <p data-pid="eaec39">18stat7 searched where chance there times finding chance is largest, and after a miss lowered that cell and raised the rest. In 30u1’s terms, the belief before is the list of zone chances, and the likelihood of “not found” is e<sup>−cz</sup> for a zone swept at rate c for z hours, and 1 for a zone not searched.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s first two hours">
+\text{scores: } 0.091,\ 0.135,\ 0.090 @@ search zone 2
+\text{miss: } 0.5 + 0.3\,e^{-0.6} + 0.2 = 0.865 @@ the chance of no find
+\text{after: } 0.578,\ 0.190,\ 0.231 @@ the belief-update technique (30u1)
+\htmlClass{new}{\text{scores: } 0.105,\ 0.086,\ 0.104} @@ now zone 1
+  </pre>
+  <p data-pid="ce8800">After z<sub>i</sub> hours in each zone, zone i’s chance is in proportion to p<sub>i</sub>e<sup>−c<sub>i</sub>z<sub>i</sub></sup>, in whatever order the hours were spent, and the chance the box has been found by then is 1 − Σ p<sub>i</sub>e<sup>−c<sub>i</sub>z<sub>i</sub></sup>. Spending effort in small slices, each where chance now times sweep rate is largest, gives the best split of every total effort; that is held in trust. It levels chance now times sweep rate across the zones searched.</p>
+  <p data-pid="60c3a9">Effort-spread technique: <b>with chances p<sub>i</sub> over zones and sweep rates c<sub>i</sub>, effort z<sub>i</sub> in each zone leaves zone i a chance in proportion to p<sub>i</sub>e<sup>−c<sub>i</sub>z<sub>i</sub></sup>, whatever the order, and has found the target with chance 1 − Σ p<sub>i</sub>e<sup>−c<sub>i</sub>z<sub>i</sub></sup>; the next slice of effort goes where chance now times sweep rate is largest.</b> A zone searched and missed is never crossed off; it only falls.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·logi7.2.1</span><span class="ph understand">understand</span>How does effort spread over zones change each zone’s chance, and why does the order in which the hours were spent not matter?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30logi73">
+  <h2 class="sthead"><span class="stno">30logi73</span>Try or Stay</h2>
+  <p data-pid="55bffd">Evita sells bread at a market stall and has three new recipes. Each day she bakes one tray of one of them and notes whether it sells out. After 10 days: recipe A tried 5 times, sold out 3; B tried 3 times, sold out 2; C tried twice, sold out neither. Should she simply bake the best so far for ever? C’s two bad days may have been bad luck.</p>
+  <p data-pid="98655e">From here on, an option’s <i>index</i> is its share of successes so far plus a bonus that shrinks as it is tried: the root of twice the log of all tries over its own tries. Each day she bakes the option of largest index. A little-tried option keeps a large bonus, so it gets tried again unless it really is poor.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the three indices after 10 days">
+\text{index} = \tfrac{s_i}{n_i} + \sqrt{\tfrac{2 \ln n}{n_i}} @@ n = 10
+A:\ 0.60 + 0.96 = 1.56 @@ 
+B:\ 0.67 + 1.24 = 1.91 @@ bake B
+\htmlClass{new}{C:\ 0 + 1.52 = 1.52} @@ C not shut out for good
+  </pre>
+  <p data-pid="bc874d">A second way uses beliefs. Start each recipe with a flat beta belief; after s sell-outs in n tries it is beta(1 + s, 1 + n − s) (30u2). Each day draw one share from each belief, with the computer as a coin (30v4), and bake the recipe of largest draw. Either way the shortfall against always baking the best grows only like the log of the days, and no rule can do better than that by more than a constant factor; both are held in trust.</p>
+  <p data-pid="8fdcce">Index technique: <b>when each try of an option both earns and teaches, try each option once, then each time choose the option of largest share of successes so far plus a bonus that shrinks with its own tries and grows slowly with all tries; the best option is tried more and more, and the others just often enough that one unlucky start does not shut out the best for good.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·logi7.3.1</span><span class="ph understand">understand</span>Why should an option that looks worse sometimes still be tried, and how does the index rule decide how often?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30logi74">
+  <h2 class="sthead"><span class="stno">30logi74</span>Look, Then Leap</h2>
+  <p data-pid="67eada">Claire is looking for a flat to rent. Ten are on offer; she views them one a day, in no particular order, and at each viewing must say yes or no on the spot: a flat let go is gone. She wants the best of the ten. Her rule: let the first r − 1 go, then take the first that beats every one seen.</p>
+  <p data-pid="ee94aa">The best flat is at viewing k with chance 1/n. The rule takes it exactly when k is at least r and the best of the first k − 1 lies among the r − 1 let go, with chance (r − 1)/(k − 1). The whole-chance technique (30f3) adds these over k.</p>
+  <pre class="lines" data-k="ember" data-label="this page: ten flats">
+P(r) = \tfrac{r - 1}{n} \textstyle\sum_{k = r}^{n} \tfrac{1}{k - 1} @@ over where the best lies
+r = 3:\ 0.366,\ \ r = 4:\ 0.399,\ \ r = 5:\ 0.398 @@ 
+\htmlClass{new}{\text{let } 3 \text{ go, then leap: } 0.399} @@ against 0.1 for the first flat
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: many candidates">
+x = \tfrac{r}{n}:\ \ P \approx x \int_x^1 \tfrac{dt}{t} = -x \ln x @@ the sum as an area (22f)
+-\ln x - 1 = 0:\ \ x = \tfrac{1}{e} @@ the slope at the top
+\htmlClass{new}{P = \tfrac{1}{e} \approx 0.37} @@ however many there are
+  </pre>
+  <p data-pid="4cc7ac">Her rule decides to stop using only what she has seen so far, as 30k’s stopping techniques do. That no such rule of any kind does better than the best of this form is held in trust.</p>
+  <p data-pid="e4c906">Look-then-leap technique: <b>to pick the best of n candidates seen one at a time in random order, each taken or lost on the spot, let about n/e of them pass, then take the first that beats every one seen; this picks the very best with chance near 1/e, about 37 in a hundred, however large n is.</b> If no candidate beats the first batch, the rule ends with the last, whatever it is.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·logi7.4.1</span><span class="ph understand">understand</span>Why does letting a share of the candidates pass before choosing give the best chance of the very best, and why does that chance not fall as the candidates grow many?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30logi75">
+  <h2 class="sthead"><span class="stno">30logi75</span>Moves to Watch Out For</h2>
+  <p data-pid="8f3b45">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{walk twice as far, find twice as often}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; wandering finds with 1 − e^(−WL/A): 0.39, then 0.63 (30logi71)
+\text{the order of the hours changes the chances}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only the total hours in each zone count (30logi72)
+\text{searched and missed, so crossed off}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the zone keeps a chance in proportion to p e^(−cz) (30logi72)
+\text{always bake the best average so far}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; one unlucky start can shut out the best for good; add a bonus that shrinks with tries (30logi73)
+\text{take the first that beats the first}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; let about n/e pass first, then take the first that beats them all (30logi74)
+\text{more candidates, so the chance falls to } 0\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the chance of the best stays near 1/e (30logi74)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·logi7.5.1</span><span class="ph understand">understand</span>Which move above stops trying an option after a bad start, and what keeps a rule from shutting the best out for good?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">30·logi7.6.1</span><span class="tagq">do</span>Choose a number of candidates, work out the chance of picking the very best for every number let pass, and find the best number to let pass.</div>
+  <div class="chq"><span class="chid">30·logi7.6.2</span><span class="tagq">make</span>Make up three options with hidden shares of success, run the index rule by hand with dice for a few dozen rounds, and compare what it earns with always choosing the best average so far.</div>
+  <div class="chq"><span class="chid">30·logi7.6.3</span><span class="tagq">converse</span>A path placed at random finds less than perfect rows of the same length. Decide whether some planned path can find less than a random path of the same length, and give an example or a reason.</div>
+  <div class="chq"><span class="chid">30·logi7.6.4</span><span class="tagq">edge</span>Say what the look-then-leap rule gives when there are very few candidates, and what changes when a candidate let go can still be recalled later.</div>
+  <div class="chq"><span class="chid">30·logi7.6.5</span><span class="tagq">open</span>The index rule’s bonus is one choice among many. Say what you would test to decide which bonus does best when the options’ shares of success drift over time.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r30logi6.html">← 30·logi6 · when should a part be replaced before it breaks?</a><a href="r30logi8.html">30·logi8 · how should a contract split the risk? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="da1619">The random-sweep chance is the <b>random search formula</b>, W the <b>sweep width</b>, WL/A the <b>coverage</b>, and e<sup>−WL/A</sup> an <b>exponential detection function</b>. Searching zones by their chances is <b>Bayesian search theory</b>: the zone chance is the <b>probability of containment</b>, the finding chance the <b>probability of detection</b>, their product the <b>probability of success</b>, and the best split of effort <b>optimal search allocation</b>, which here is <b>uniformly optimal</b>. Try or stay is the <b>multi-armed bandit</b> problem and its <b>exploration and exploitation trade-off</b>; the index rule is <b>UCB1</b>, an <b>upper confidence bound</b> rule, the beta-draw rule is <b>Thompson sampling</b>, the shortfall is <b>regret</b>, and its log growth the <b>Lai and Robbins bound</b>; for a future that counts less each step, the best rule follows the <b>Gittins index</b>. Look, then leap is the <b>secretary problem</b>, also the <b>best-choice problem</b>, a problem of <b>optimal stopping</b>; its answer is the <b>37% rule</b> or <b>1/e law</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="53b882">Bernard Koopman set out the random search formula and the theory of search in the 1940s, publishing it in 1946 and in papers of 1956 and 1957. Lawrence Stone wrote <i>Theory of Optimal Search</i> in 1975, and his Bayesian search helped find the wreck of the SS Central America, lost in 1857, in 1988. William R. Thompson proposed drawing from beliefs in 1933, and Herbert Robbins posed the bandit problem in 1952. John Gittins and David Jones gave the index for a fading future in 1974. Tze Leung Lai and Robbins proved the log bound in 1985, and Peter Auer, Nicolò Cesa-Bianchi and Paul Fischer gave UCB1 in 2002. Arthur Cayley worked a form of the stopping problem in 1875; Martin Gardner spread the secretary problem in 1960, and Dennis Lindley solved it in 1961, with Eugene Dynkin in 1963. Thomas Ferguson told its history in 1989.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

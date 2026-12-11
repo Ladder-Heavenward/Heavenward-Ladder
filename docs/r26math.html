@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>26·math · How Do Loops in the Complex Plane Evaluate Real Sums?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r26elec9.html">← 26·elec9 how does an antenna aim without moving?</a><a href="r26math2.html">next: 26·math2 how does a squeeze act like a turn? →</a></p>
+  <div class="tags"><span class="tag vcls">analysis and calculus</span><span class="tag math">26·math · mathematics</span></div>
+  <h1>How Do Loops in the Complex Plane Evaluate Real Sums?</h1>
+  <p data-pid="164b45">How do loops in the complex plane evaluate real sums? 26m closed the line with a half circle and read real integrals off residues (26h2). This page carries that further in five ways. It gives a value to an integral that runs straight through a pole, by cutting out a centred gap, and finds what a small detour round such a pole is worth. It shows a substitution that changes nothing over the whole line, builds the integral that turns squeezing into sliding and reads its poles off a power sum, reads such an integral straight from a power sum’s coefficients, and turns a sum whose terms alternate in sign into a loop round the whole numbers.</p>
+  <p class="gesture" data-pid="8cfb8b">Leave the line, go round, come back. A real integral or a real sum is one piece of a loop; the loop’s total is fixed by a few residues; and the other pieces either fade or are a known multiple of the piece you want. When no loop is handy, look for a change of variable that keeps the whole line whole, or for a pole that a power sum puts there.</p>
+</header>
+
+<section class="class step" data-step="26math1">
+  <h2 class="sthead"><span class="stno">26math1</span>Cutting Out a Centred Gap</h2>
+  <p data-pid="d463c9">Jean wants the area under 1/x from −1 to 2. The curve climbs past every height at 0, upward on the right and downward on the left. 16i’s improper integral asks each side to settle alone, and neither does: the right side is ln 2 − ln ε, which passes every bound as ε shrinks (17a). Yet the two runaways look as if they cancel.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s two runaways">
+\int_{-1}^{-\varepsilon}\tfrac{dx}{x} = \ln\varepsilon @@ ln of the size, backwards (17b)
+\int_{\varepsilon}^{2}\tfrac{dx}{x} = \ln 2 - \ln\varepsilon @@ passes every bound
+\htmlClass{new}{\text{centred gap: } \ln 2} @@ the ln ε pieces cancel
+\int_{-1}^{-\varepsilon} + \int_{2\varepsilon}^{2} = \ln\varepsilon + \ln 2 - \ln 2\varepsilon @@ a gap cut off centre
+= 0 @@ another answer
+  </pre>
+  <p data-pid="a86492">From here on, the <i>balanced value</i> of an integral through a bad point c is the limit, as ε shrinks, of the integral with the gap from c − ε to c + ε cut out; over the whole line, the ends are cut at −R and R as well, and R grows. Balanced-value technique: <b>when an integral through a bad point diverges on each side, cutting out a gap centred on the point and letting it close may still give a limit, the balanced value; the answer depends on the gap being centred, and when the integral converges, the balanced value is the integral.</b></p>
+  <p data-pid="bf0567">The last clause holds because a convergent integral settles however the two sides close in, centred or not. The balanced value is a new number only where the improper integral has none, and it must always be named as such.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·math.1.1</span><span class="ph understand">understand</span>What is the balanced value of an integral through a bad point, and why must the gap that is cut out be centred?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26math2">
+  <h2 class="sthead"><span class="stno">26math2</span>A Detour Round a Pole on the Floor</h2>
+  <p data-pid="6d6315">Randy wants the integral of sin x / x over the whole line again, this time from e^(ix)/x, which has a pole of order 1 at 0, on the floor. The half-disc loop of 26m1 cannot run through the pole, so he steps over it on a small half circle of radius ε.</p>
+  <p data-pid="bd0c97">Detour technique: <b>if f has a pole of order 1 at c on the floor, a small half circle over the top of c, run from c − ε to c + ε, totals −πi Res(f, c) in the limit as ε shrinks: half a loop takes half the residue, with the sign of going clockwise.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: the small half circle">
+f(z) = \tfrac{b}{z-c} + h(z) @@ the pole split (26h1); b is the residue
+z = c + \varepsilon e^{it},\ t \text{ from } \pi \text{ to } 0 @@ over the top, clockwise
+\int_\pi^0 \tfrac{b\,i\varepsilon e^{it}}{\varepsilon e^{it}}\,dt = -\pi i b @@ the path integral (26e1)
+\htmlClass{new}{\big|\textstyle\int h\big| \le M\pi\varepsilon \to 0} @@ h is bounded near c: the path fence (26e1)
+  </pre>
+  <p data-pid="f62ea3">Randy’s loop runs along the floor from −R to −ε, over the detour, along the floor from ε to R, and back over the big arc. No pole lies inside, so the total is 0 (26f2). The big arc fades by 26m4’s sine chord.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s loop">
+\text{floor} + \text{detour} + \text{arc} = 0 @@ no pole inside
+\text{detour} \to -\pi i,\ \ \text{arc} \to 0 @@ the residue of e^(iz)/z at 0 is 1
+\text{balanced } \textstyle\int \tfrac{e^{ix}}{x}\,dx = \pi i @@ the floor pieces, ε shrinking, R growing
+\htmlClass{new}{\textstyle\int_{-\infty}^{\infty}\tfrac{\sin x}{x}\,dx = \pi} @@ the upright part; the cosine part is odd, 0
+  </pre>
+  <p data-pid="231394">In general, over the whole line, the balanced value is 2πi times the residues above the floor plus πi times the residues of the poles of order 1 on it, when the big arc fades. A pole on the floor counts half.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·math.2.1</span><span class="ph understand">understand</span>Why does a small half circle round a pole on the floor take half the residue, and with which sign?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26math3">
+  <h2 class="sthead"><span class="stno">26math3</span>A Substitution That Keeps the Whole Line</h2>
+  <p data-pid="79a56a">Terry needs the area under e^(−(x − 1/x)²) over the whole line. No undoing is in sight. The substitution u = x − 1/x has two branches: on x > 0 it climbs from far below to far above, and on x < 0 it does the same. Each branch covers the whole line once.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two branches, one stretch">
+u = x - \tfrac{a}{x},\ \ a > 0 @@ slope 1 + a/x², always above 0
+x_1 = \tfrac12\big(u + \sqrt{u^2 + 4a}\big) > 0 @@ the right branch, by 8i’s formula
+x_2 = \tfrac12\big(u - \sqrt{u^2 + 4a}\big) < 0 @@ the left branch
+\htmlClass{new}{\tfrac{dx_1}{du} + \tfrac{dx_2}{du} = 1} @@ the square-root pieces cancel
+  </pre>
+  <p data-pid="b80abd">Two-branch technique: <b>for a > 0, and F whose integral over the line converges in size, the integral of F(x − a/x) over the whole line equals the integral of F(u) over the whole line: each branch of the substitution covers the line, and their stretches add to exactly 1.</b> On each half line the substitution is one-to-one and climbing, so 16d applies out to the cuts and 16i’s limits finish; adding the two pieces adds the stretches.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s area, and one more">
+\textstyle\int e^{-(x - 1/x)^2}dx = \int e^{-u^2}du = \sqrt\pi @@ the bell area (26n3), both halves
+F(u) = \tfrac{1}{1 + u^2}:\ F\big(x - \tfrac1x\big) = \tfrac{x^2}{x^4 - x^2 + 1} @@ multiply top and bottom by x²
+\htmlClass{new}{\textstyle\int_{-\infty}^{\infty} \tfrac{x^2\,dx}{x^4 - x^2 + 1} = \pi} @@ as for 1/(1 + u²) (26m2)
+  </pre>
+  <p data-pid="340f92">The second integral by residues needs the roots of x⁴ − x² + 1, two of them above the floor. The substitution needs none. Sliding the whole line by a constant first, u = x − a/x − c, changes nothing either.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·math.3.1</span><span class="ph understand">understand</span>How does a substitution with two branches leave an integral over the whole line unchanged, and what must the two stretches add to?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26math4">
+  <h2 class="sthead"><span class="stno">26math4</span>The Integral That Turns Squeezing Into Sliding</h2>
+  <p data-pid="9cd5e6">Sarah notes that Γ(s) (26n1) is the integral from 0 to ∞ of x^(s − 1) against e^(−x). She feeds in e^(−2x) instead. The substitution y = 2x gives 2^(−s)Γ(s): squeezing the input by 2 multiplied the answer by 2^(−s).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s squeeze">
+\textstyle\int_0^\infty x^{s-1}e^{-2x}\,dx @@ 
+= \textstyle\int_0^\infty \big(\tfrac{y}{2}\big)^{s-1}e^{-y}\,\tfrac{dy}{2} @@ y = 2x (16d)
+\htmlClass{new}{= 2^{-s}\,\Gamma(s)} @@ 
+  </pre>
+  <p data-pid="782ac7">From here on, the <i>scale integral</i> of f is Sf(s), the integral from 0 to ∞ of x^(s − 1) f(x), for the s where it converges. Scale technique: <b>if f behaves like x^a near 0 and like x^b far out, Sf converges on the band −a < s < −b; squeezing the input, f(cx), multiplies Sf by c^(−s), and a factor x^k slides s by k.</b> The band comes from 16i2 at each end. Under x = e^t, squeezing x is sliding t by ln c, which is why the scale integral turns products of scales into sums.</p>
+  <p data-pid="fc3745">Near 0, let f be a power sum c₀ + c₁x + c₂x² + ⋯. The piece of Sf from 0 to 1 is then a sum of simple pieces, and that sum makes sense left of the band, except at s = 0, −1, −2, and so on. Pole technique: <b>each term c x^k of f near 0 puts a pole at s = −k with residue c into the scale integral carried leftward; the slower a term fades as x shrinks, the further right its pole.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: poles from a power sum">
+\textstyle\int_0^1 x^{s-1}x^k\,dx = \tfrac{1}{s+k} @@ for s > −k (16i2)
+e^{-x} = \textstyle\sum \tfrac{(-1)^k}{k!}x^k @@ the sum for e^z (26a2)
+\htmlClass{new}{\operatorname{Res}(\Gamma, -k) = \tfrac{(-1)^k}{k!}} @@ the step-down technique (26n4)
+  </pre>
+  <p data-pid="3e3ac6">Reading the other way, from the poles back to how f behaves, needs the scale integral’s undoing, a loop integral up an upright line; rung 32’s frequencies carry that.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·math.4.1</span><span class="ph understand">understand</span>What does the scale integral do to a squeeze of its input, and where do the terms of a power sum near zero put its poles?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26math5">
+  <h2 class="sthead"><span class="stno">26math5</span>Reading the Integral From the Coefficients</h2>
+  <p data-pid="dc8145">Joy writes e^(−x) as the sum of φ(k)(−x)^k / k! with every φ(k) = 1, and 1/(1 + x) as the same kind of sum with φ(k) = k!, since 1/(1 + x) is the sum of (−x)^k (15i). Here k! is Γ(k + 1), so φ has a formula for every s, not just whole k.</p>
+  <p data-pid="8d0e05">Coefficient-reading technique: <b>if f(x) is the sum of φ(k)(−x)^k / k! near 0, and φ is a formula in k that grows slowly enough off the floor, then Sf(s) = Γ(s)φ(−s) on the band of f.</b> Why it should hold: both sides have a pole at each s = −k with residue φ(k)(−1)^k / k!, on the left by 26math4’s pole technique and on the right by Γ’s residues. The growth condition that makes two such functions agree everywhere is held in trust.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s two checks">
+\varphi = 1:\ S\big[e^{-x}\big] = \Gamma(s) @@ Γ’s own area (26n1)
+\varphi(k) = \Gamma(k+1):\ S\big[\tfrac{1}{1+x}\big] = \Gamma(s)\Gamma(1-s) @@ band 0 < s < 1
+  </pre>
+  <p data-pid="41cc02">The second needs the scale integral of 1/(1 + x) found another way. Put x = e^t, and total round a rectangle of height 2π on the floor. 26m1 carried the residue technique from a circle to the half-disc; it carries to a rectangle the same way, held in trust here.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the rectangle">
+I = \textstyle\int_{-\infty}^{\infty}\tfrac{e^{st}}{1+e^t}\,dt @@ x = e^t (16d)
+\text{top edge} = -e^{2\pi i s}\, I @@ e^(2πi) = 1 (26b3); run backwards
+\text{one pole, at } \pi i:\ \operatorname{Res} = -e^{\pi i s} @@ p/q′ (26h1), e^(πi) = −1
+I\big(1 - e^{2\pi i s}\big) = -2\pi i\,e^{\pi i s} @@ the short ends fade for 0 < s < 1
+\htmlClass{new}{I = \tfrac{\pi}{\sin \pi s}} @@ divide by e^(πis) (26k3)
+  </pre>
+  <p data-pid="f293cc">So Γ(s)Γ(1 − s) = π / sin πs for 0 < s < 1; at s = ½ it reads Γ(½)² = π, as 26n3 found. The formula for φ must be the natural, slowly growing one: φ(k) + sin πk agrees with φ at every whole k, yet sin πs grows fast off the floor and would give a wrong answer.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·math.5.1</span><span class="ph understand">understand</span>What does the coefficient-reading technique say, and why must the formula for the coefficients be one that grows slowly off the floor?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26math6">
+  <h2 class="sthead"><span class="stno">26math6</span>Alternating Sums as Loops</h2>
+  <p data-pid="b918ae">Mike works out the sum over k from 0 to n of the choices C(n, k) (4k) times (−1)^k / (k + 1), for small n. The terms are large and alternate in sign; the answers are tiny and tidy.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s sums">
+n = 1:\ 1 - \tfrac12 = \tfrac12 @@ 
+n = 2:\ 1 - 1 + \tfrac13 = \tfrac13 @@ 
+n = 3:\ 1 - \tfrac32 + 1 - \tfrac14 = \tfrac14 @@ 
+\htmlClass{new}{\text{guess: } \tfrac{1}{n+1}} @@ 
+  </pre>
+  <p data-pid="c0ef62">The function n! / (z(z − 1)⋯(z − n)) has a pole of order 1 at each whole k from 0 to n, and its residue there is (−1)^(n − k) C(n, k). Alternating-loop technique: <b>if f has a complex slope on a region holding 0, 1, …, n, the sum of C(n, k)(−1)^k f(k) is (−1)^n / 2πi times the loop total of f(z) n! / (z(z − 1)⋯(z − n)) round those points; widen the loop until the far total fades, and the sum is (−1)^(n + 1) times the residues of the whole integrand at the poles of f, so the pole of f with the largest floor part sets the sum’s size as n grows.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: why the kernel works">
+\operatorname{Res}_k = \tfrac{n!}{\prod_{j \ne k}(k - j)} @@ p/q′ (26h1)
+= \tfrac{n!}{k!\,(-1)^{n-k}(n-k)!} @@ k of the factors above 0, n − k below
+\htmlClass{new}{= (-1)^{n-k}\,C(n,k)} @@ times (−1)ⁿ: (−1)ᵏ C(n, k)
+  </pre>
+  <p data-pid="fee883">For Mike’s sum, f(z) = 1/(z + 1), with one pole, at −1. Far out the whole integrand shrinks like a power of 1/z of degree n + 2, so a large circle’s total fades (26e1). So the small loop’s total is minus 2πi times the residue at −1. A pole of f at w gives a piece of size about n to the power of w’s floor part, so the pole furthest right wins.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s answer">
+\operatorname{Res}_{-1} = \tfrac{n!}{(-1)(-2)\cdots(-(n+1))} @@ 
+= \tfrac{(-1)^{n+1}}{n+1} @@ 
+\htmlClass{new}{\text{sum} = (-1)^n \cdot \tfrac{-(-1)^{n+1}}{n+1} = \tfrac{1}{n+1}} @@ the guess, for every n
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·math.6.1</span><span class="ph understand">understand</span>How does a loop round the whole numbers turn an alternating sum into residues, and which poles of the function set the sum’s size?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26math7">
+  <h2 class="sthead"><span class="stno">26math7</span>Moves to Watch Out For</h2>
+  <p data-pid="3fe079">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\textstyle\int_{-1}^{2}\tfrac{dx}{x} = \ln 2 \text{ as an integral}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; each side diverges alone; ln 2 is only the balanced value, and only for a centred gap (26math1)
+\text{a detour over a floor pole takes } 2\pi i\operatorname{Res}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; half a loop takes half, and over the top run left to right the sign is minus: −πi Res (26math2)
+\textstyle\int_0^\infty F\big(x - \tfrac1x\big)dx = \int F(u)\,du\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; one branch alone has stretch less than 1; only both branches, over the whole line, add to 1 (26math3)
+S\big[f(2x)\big] = 2^{s}\,Sf\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the substitution gives 2^(−s): a squeeze of the input divides by 2^s (26math4)
+\varphi(k) + \sin \pi k \text{ in place of } \varphi(k)\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it matches at every whole k but grows fast off the floor; only the slowly growing formula reads the integral (26math5)
+\text{sum} = +\text{residues at the poles of } f\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the small loop’s total is minus the residues at the poles of f, and (−1)ⁿ comes in front: the sign is (−1)^(n + 1) (26math6)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·math.7.1</span><span class="ph understand">understand</span>Which move above treats a balanced value as an ordinary integral, and what would have to be true for the two to agree?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">26·math.8.1</span><span class="tagq">do</span>Find the balanced value of an integral through a pole of order one that sits off the centre of its interval, and say which part of the answer the centring of the gap decides.</div>
+  <div class="chq"><span class="chid">26·math.8.2</span><span class="tagq">make</span>Make an integral over the whole line that the two-branch substitution turns into one you already know, and check its value by a loop of residues.</div>
+  <div class="chq"><span class="chid">26·math.8.3</span><span class="tagq">converse</span>When an integral converges, its balanced value is the integral. Decide whether a function with a balanced value must have a convergent integral, and give an example either way.</div>
+  <div class="chq"><span class="chid">26·math.8.4</span><span class="tagq">edge</span>Try the alternating-loop technique with a function that has a pole at one of the whole numbers being summed, and say what the loop then counts.</div>
+  <div class="chq"><span class="chid">26·math.8.5</span><span class="tagq">open</span>The alternating sum of one over the squares of the odd numbers is known to very many digits, and nobody knows whether it is a fraction. Write it as a loop total with the ideas of this page, and say what a proof that it is not a fraction would have to show.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r26elec9.html">← 26·elec9 · how does an antenna aim without moving?</a><a href="r26math2.html">26·math2 · how does a squeeze act like a turn? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="13a3cf">The balanced value is the <b>Cauchy principal value</b>, written p.v. or PV. The detour is an <b>indentation</b>, and the half residue it takes is the <b>half-residue</b> or <b>small semicircle</b> rule. The two-branch technique is <b>Glasser’s master</b> result, also called the <b>Cauchy-Schlömilch substitution</b>. The scale integral is the <b>Mellin transform</b>, its band the <b>fundamental strip</b>, and reading poles from a power sum near 0 is part of <b>Mellin asymptotics</b>. The coefficient-reading technique is <b>Ramanujan’s master</b> formula, and its growth condition is Hardy’s; Γ(s)Γ(1 − s) = π / sin πs is <b>Euler’s reflection formula</b>. The alternating-loop technique is the <b>Nørlund-Rice integral</b>, and its use for sizes <b>Rice’s method</b>. The sum of one over the odd squares, with alternating signs, is <b>Catalan’s constant</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="b5e429">Augustin-Louis Cauchy gave principal values in his work on definite integrals in the 1820s, and used the substitution of the two-branch technique in 1823; Oskar Schlömilch used it in the 1850s, and M. Lawrence Glasser stated the general form in 1983. Bernhard Riemann used the scale integral in 1859; Hjalmar Mellin made a theory of it in the 1890s. Srinivasa Ramanujan used the coefficient-reading formula in his work of about 1913; G. H. Hardy proved it under his growth condition. Leonhard Euler found the reflection formula in the 1700s. Niels Erik Nørlund wrote the alternating sums as loop integrals in 1924; Stephen Rice used them, and Philippe Flajolet and Robert Sedgewick made them a method in 1995. Eugène Catalan studied his constant in the 1860s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

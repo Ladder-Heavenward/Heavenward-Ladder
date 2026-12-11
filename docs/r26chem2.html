@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>26·chem2 · How Do You Run a Reactor That Keeps Changing?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r26auto.html">← 26·auto how does a car ride over bumps?</a><a href="r26chem3.html">next: 26·chem3 why do tiny particles clump or keep apart? →</a></p>
+  <div class="tags"><span class="tag vcls">reactions and quantities</span><span class="tag chem">26·chem2 · chemistry</span></div>
+  <h1>How Do You Run a Reactor That Keeps Changing?</h1>
+  <p data-pid="8a1e20">How do you run a reactor that keeps changing? 26·chem solved a tank and a pipe that never change: the same feed, the same flow, the same rate law for ever. Real reactors drift. A tank of yeast grows heavier by the hour and must be fed more and more. Too much sugar slows the yeast instead of feeding it. A catalyst loses its strength to poisons, soot and heat. A plastic thickens to a paste as it forms and gives out heat that has nowhere to go. This page feeds a growing culture with 17’s exp, holds a continuous one steady by flow or by feedback, finds the best sugar level with 14f’s slope test and two resting states with a quadratic and 24m’s test of a resting place, writes catalyst decay as a rate statement (24a) and sizes the fresh catalyst that keeps it working with 26chem2’s stirred tank, picks the liquid a plastic is made in by a heat balance, and reads the best train of reactors off the edge of everything mixing and reacting can reach, with 13k’s tangent lines.</p>
+  <p class="gesture" data-pid="2675da">Write the balance again, but let what used to be fixed move: the volume, the amount of living matter, the catalyst’s strength. Ask what must be added, and when, to hold the thing that matters steady. Then ask whether the steady state you aimed for holds when nudged, and if not, hold something else by feedback. When there is a choice of reactors, draw every state you can reach and let its edge choose.</p>
+</header>
+
+<section class="class step" data-step="26chem21">
+  <h2 class="sthead"><span class="stno">26chem21</span>Feeding a Culture That Keeps Growing</h2>
+  <p data-pid="9793e7">Jean grows baker’s yeast in a tank that starts with 1000 litres holding 10 g of yeast a litre. Given all the sugar it wants, yeast turns some into alcohol and wastes it. So Jean starts with almost no sugar and feeds a strong syrup, 500 g of sugar a litre, just fast enough that the yeast eats it as it arrives. Each gram of sugar makes half a gram of yeast. She wants the yeast to grow at 0.1 an hour.</p>
+  <p data-pid="624e5b">The volume now changes, so balance amounts, not concentrations. The yeast amount XV grows at μ times itself (17f). The sugar in the tank stays near zero, so the sugar fed each hour must equal the sugar eaten.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s feed, made up">
+\tfrac{d(XV)}{dt} = \mu\,XV @@ yeast grows at its set rate
+XV = X_0V_0\,e^{\mu t} @@ 17f3
+F\,S_f = \tfrac{\mu}{Y}\,XV @@ sugar in equals sugar eaten
+F = \tfrac{\mu X_0 V_0}{Y S_f}\,e^{\mu t} @@ 
+F_0 = \tfrac{0.1 \times 10 \times 1000}{0.5 \times 500} = 4 \text{ L/h} @@ 
+\htmlClass{new}{t = 10 \text{ h}:\ F = 4e \approx 10.9 \text{ L/h}} @@ the feed grows as the yeast does
+  </pre>
+  <p data-pid="0a05b6">The feed must grow as an exponential. A steady feed would starve the yeast more each hour, and a feed that grows too fast would pile sugar up and waste it. The volume grows too, and the run stops when the tank is full or the yeast can get no more air. From here on, a tank fed this way, with nothing drawn off, is a <i>growing feed</i> tank.</p>
+  <p data-pid="d91621">Growing-feed technique: <b>in a tank that is fed and not drawn off, balance amounts, not concentrations; to hold a growth rate μ with the food kept near zero, feed food at μ/Y times the living amount, so the feed rises as e^(μt) from μX₀V₀/(YS_f), until the tank is full or another supply runs short.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·chem2.1.1</span><span class="ph understand">understand</span>Why must the feed to a growing culture rise as an exponential, and why are amounts balanced rather than concentrations?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26chem22">
+  <h2 class="sthead"><span class="stno">26chem22</span>Holding the Flow, or Holding the Cloudiness</h2>
+  <p data-pid="89893c">Terry runs a continuous yeast tank: syrup flows in at 10 g of sugar a litre and broth flows out at the same rate, so the volume stays put. From here on, the <i>wash rate</i> D is the flow over the volume, one over 26chem1’s holding time. The yeast grows as 10bio’s ceiling and half-way law, with its top rate 0.4 an hour and its half-way sugar level 0.1 g a litre.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s tank at rest, made up">
+\mu(S) = \tfrac{\mu_m S}{K_s + S} @@ ceiling and half-way (10bio3)
+\tfrac{dX}{dt} = (\mu - D)X = 0 \Rightarrow \mu(\bar S) = D @@ grown equals washed out
+\bar S = \tfrac{K_s D}{\mu_m - D},\ \ \bar X = Y(S_f - \bar S) @@ 
+D = 0.3:\ \bar S = 0.3,\ \bar X = 0.5 \times 9.7 = 4.85 @@ 
+\htmlClass{new}{D_c = \tfrac{\mu_m S_f}{K_s + S_f} = \tfrac{4}{10.1} \approx 0.396} @@ faster flow washes it all out
+  </pre>
+  <p data-pid="9a9f92">The wash rate sets the growth rate. Below D_c the tank holds a steady crowd of yeast; above it the yeast cannot keep up and washes out. Near D_c the trouble is that a tiny change in the pump moves S̄ a long way, so a tank meant to run fast drifts off the edge.</p>
+  <p data-pid="db0cbc">So Terry turns the control round. A light beam reads how cloudy the broth is, and the pump speeds up when it is too cloudy and slows when it is too clear. Now the yeast amount is held and the wash rate follows it. Near the top rate this works well, because there a small change of wash rate makes a large change in cloudiness, which the light reads easily. The same feedback can hold the acidity or another reading in place of cloudiness.</p>
+  <p data-pid="c83c4e">Hold-the-flow technique: <b>a continuous culture at wash rate D rests where its growth rate equals D, at food S̄ = K_sD/(μ_m − D) and living amount Y(S_f − S̄), and washes out above D_c = μ_mS_f/(K_s + S_f); holding the flow fixed is steady well below D_c, while holding the cloudiness or another reading fixed by feedback, and letting the flow follow, stays steady near the top rate.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·chem2.2.1</span><span class="ph understand">understand</span>Why does a continuous culture with a fixed flow drift near its washout rate, and how does holding the cloudiness instead keep it steady?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26chem23">
+  <h2 class="sthead"><span class="stno">26chem23</span>Too Much Food Slows the Growth</h2>
+  <p data-pid="77150e">Evita grows a culture that eats a sharp-tasting chemical from waste water. A little feeds it; a lot poisons it. Its growth law gets a third term on the bottom that matters only at high food. Take μ_m = 0.5 an hour, K_s = 1 g a litre and, from here on, the <i>choke level</i> K_i = 25 g a litre.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the best food level">
+\mu(S) = \tfrac{\mu_m S}{K_s + S + S^2/K_i} @@ 
+\mu'(S) = \mu_m\tfrac{K_s - S^2/K_i}{(K_s + S + S^2/K_i)^2} @@ the quotient technique (13i3)
+\mu' = 0:\ S^{*} = \sqrt{K_s K_i} = 5 @@ the top, by the first test (14f1)
+\htmlClass{new}{\mu(5) = \tfrac{2.5}{1 + 5 + 1} \approx 0.36 \text{ an hour}} @@ the fastest it can grow
+  </pre>
+  <p data-pid="2bf3f8">Now run it in a continuous tank at wash rate 0.25. Rest needs μ(S) = D, and that is a quadratic with two roots: one on each side of the top.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two resting states">
+0.5S = 0.25\,(1 + S + S^2/25) @@ 
+S^2 - 25S + 25 = 0 @@ 
+S = \tfrac{25 \pm \sqrt{525}}{2} \approx 1.04 \text{ or } 23.96 @@ 
+\htmlClass{new}{\text{low: holds;}\ \text{high: does not}} @@ the slope of μ decides (24m1)
+  </pre>
+  <p data-pid="c2bfb9">At the low state, a little extra food speeds growth, the culture eats it back down, and the state holds. At the high state, μ falls as food rises: a little extra food slows growth, less is eaten, more food builds, and the culture washes out. A shock of strong feed can push a healthy tank past the high root and lose it.</p>
+  <p data-pid="4bd922">Choke technique: <b>when high food slows growth, write μ = μ_mS/(K_s + S + S²/K_i); setting its slope to zero gives the fastest growth at S* = √(K_sK_i); a continuous tank then has two resting states where μ = D, the one below S* holding and the one above it running away to washout, so feed is kept well below the upper root.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·chem2.3.1</span><span class="ph understand">understand</span>Why does a continuous culture whose growth slows at high food have two resting states, and why does only one of them hold?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26chem24">
+  <h2 class="sthead"><span class="stno">26chem24</span>A Catalyst That Weakens as It Works</h2>
+  <p data-pid="7f87c8">Mike runs a bed of nickel catalyst that adds hydrogen to an oil. Day by day it converts less. Traces of sulfur sit on the nickel and block it; carbon builds up as soot on its surface; long heat lets its tiny grains run together into fewer, bigger ones with less surface. From here on, the <i>strength</i> a of a catalyst is its rate now over its rate when fresh.</p>
+  <p data-pid="40a761">Each way of weakening is a rate statement on a (24a). A poison that blocks sites at random takes a fixed share of the strength left each day. Grains that run together merge in pairs, so they lose strength faster when there are many, as a square.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two decay laws">
+\tfrac{da}{dt} = -k_d\,a \Rightarrow a = e^{-k_d t} @@ first order (24a3)
+\tfrac{da}{dt} = -k_d\,a^2 \Rightarrow a = \tfrac{1}{1 + k_d t} @@ second order, by parting the letters (24f)
+\htmlClass{new}{k_d t = 1:\ 0.37 \text{ against } 0.50} @@ the square slows as it goes
+  </pre>
+  <p data-pid="0186ed">To hold the conversion, Mike warms the bed as it weakens. For a reaction at rate a k C in a pipe, the conversion is fixed while a k is fixed (26chem3). 17chem71’s rule doubles k for each ten degrees, so each halving of a costs ten degrees.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s bed, made up">
+k_d = 0.002 \text{ a day}:\ a(365) = e^{-0.73} \approx 0.48 @@ 
+\text{warm by } 10 \log_2 \tfrac{1}{a} = 10 \times 1.05 @@ 17h1
+\htmlClass{new}{\approx 10.5 \text{ degrees in a year}} @@ a steady climb
+  </pre>
+  <p data-pid="f054b2">A cousin of poison is put in on purpose. A small amount of a substance that stops a reaction until it is used up, from here on a <i>stopper</i>, keeps a stored liquid from setting; a substance that only slows it is a <i>brake</i>.</p>
+  <p data-pid="7772eb">Weakening technique: <b>write the catalyst’s strength a, its rate over its fresh rate, as a rate statement: blocking by poison as first order, a = e^(−k_dt), and grains running together as second order, a = 1/(1 + k_dt); hold the conversion by keeping a times k fixed, warming the bed as a falls, until the bed is renewed.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·chem2.4.1</span><span class="ph understand">understand</span>How is the loss of a catalyst’s strength written as a rate statement, and how is the conversion held while the strength falls?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26chem25">
+  <h2 class="sthead"><span class="stno">26chem25</span>Fresh Catalyst In, Old Catalyst Out</h2>
+  <p data-pid="e2decd">Sarah runs a cracking unit whose catalyst powder circulates without stop, its soot burned off each lap, while its slow, lasting loss of strength piles up. She cannot stop to renew it. So each day she adds fresh powder and draws off the same mass of mixed powder. The powder is so well mixed that what she draws off is a fair sample of all of it: a stirred tank of catalyst, with grains in place of molecules (26chem2).</p>
+  <p data-pid="7be94f">From here on, the <i>stay</i> θ of the powder is the mass held over the mass added each day. A grain’s lasting strength falls as e^(−k_dt), and grains leave the stirred stock as 26chem2’s molecules do, so the mean strength of the stock follows the stirred tank’s result.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s unit, made up">
+\bar a = \tfrac{1}{1 + k_d\theta} @@ the stirred tank, 26chem2
+\bar a = 0.6,\ k_d = 0.05:\ \theta = \tfrac{1/0.6 - 1}{0.05} \approx 13.3 \text{ days} @@ 
+\htmlClass{new}{150 \text{ t held}:\ 150/13.3 \approx 11 \text{ t a day}} @@ fresh powder added
+  </pre>
+  <p data-pid="6538f1">Adding more each day shortens the stay and lifts the mean strength, at the cost of fresh powder. From here on, the mixed powder at rest is the <i>settled stock</i>; its strength, not the fresh powder’s, is what the unit runs on.</p>
+  <p data-pid="37fd2f">Make-up technique: <b>a well-mixed stock of catalyst renewed by adding fresh and drawing off mixed acts as a stirred tank: with first-order loss k_d and stay θ, the mass held over the mass added a day, its mean strength is 1/(1 + k_dθ), so the make-up rate that holds a strength ā is the mass held times k_d over 1/ā − 1.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·chem2.5.1</span><span class="ph understand">understand</span>Why does a well-mixed catalyst stock renewed a little each day act as a stirred tank, and how is the make-up rate chosen?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26chem26">
+  <h2 class="sthead"><span class="stno">26chem26</span>Choosing the Liquid a Plastic Is Made In</h2>
+  <p data-pid="addc21">Randy must make a clear plastic from its liquid building block. Every kilogram that links up gives out heat, about 550 kJ for this one, and the liquid holds about 2 kJ for each kilogram and degree. With no heat taken away, the batch would warm by hundreds of degrees.</p>
+  <pre class="lines" data-k="ember" data-label="this page: heat per kilogram, made up">
+\Delta\theta = \tfrac{q}{c} = \tfrac{550}{2} = 275 \text{ degrees} @@ all of it linked, no cooling
+\tfrac{\text{wall}}{\text{volume}} \propto \tfrac{1}{\text{size}} @@ heat leaves through the wall
+\htmlClass{new}{\text{half block, half solvent}:\ \Delta\theta \approx 140} @@ the solvent shares the heat
+  </pre>
+  <p data-pid="a73dcd">Worse, as chains grow the liquid thickens toward a paste. Stirring fails, heat stops reaching the wall, the chains cannot meet to end each other (24chem4), so they grow faster and give out more heat: a runaway. So the choice of liquid is a choice of where the heat goes and how thick the mix gets.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>made in</th><th>heat</th><th>thickness</th><th>used when</th></tr>
+    <tr><td>the block alone</td><td>all of it, in the product</td><td>rises to a paste</td><td>small or thin pieces; purest product</td></tr>
+    <tr><td>a solvent</td><td>shared with the solvent</td><td>stays runny</td><td>the solvent must be removed after</td></tr>
+    <tr><td>drops in water</td><td>carried off by the water</td><td>stays like water</td><td>beads that filter out</td></tr>
+    <tr><td>a liquid the plastic will not dissolve in</td><td>shared</td><td>stays runny</td><td>the plastic comes out as grains</td></tr>
+  </table></div>
+  <p data-pid="34bc76">Medium technique: <b>find the warming per kilogram, heat given out over heat held, and compare it with what the wall can carry away, which falls with size; where the heat or the thickening is too much, make the plastic in a solvent, as drops in water or in a liquid it will not dissolve in, so the liquid shares the heat and the mix stays runny, at the cost of removing that liquid after.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·chem2.6.1</span><span class="ph understand">understand</span>How does a heat balance per kilogram decide whether a plastic can be made from its building block alone, and what does each other liquid trade?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26chem27">
+  <h2 class="sthead"><span class="stno">26chem27</span>Everything Mixing and Reacting Can Reach</h2>
+  <p data-pid="bc97db">Claire runs a reaction that its own product speeds up: A turns into B at rate k a b. Her feed is almost all A, with a trace of B to start it. With a + b = 1 and k = 1, the rate is a(1 − a), slow at first, fastest at a = ½, slow again at the end. She wants to bring a down to 0.1 with the least holding time.</p>
+  <p data-pid="53e2bc">Draw every state she could make as a point: holding time across, the A left upward. A pipe traces a curve whose slope is minus the rate (26chem3). A stirred tank lands on a point whose line back to the feed has slope minus the rate at the outlet (26chem2). Mixing two streams averages both their holding times and their A by the same shares, so it reaches every point on the segment between them (18a5). From here on, the set of every point some arrangement can reach is the <i>reach</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s three trains, feed a = 0.99">
+\text{tank alone}:\ \tau = \tfrac{0.99 - 0.1}{0.1 \times 0.9} \approx 9.9 @@ 
+\text{pipe alone}:\ \tau = \ln\tfrac{0.9 \times 0.99}{0.1 \times 0.01} \approx 6.8 @@ b/a grows as e^τ (24l)
+\text{tank to } \tfrac12:\ \tau = \tfrac{0.49}{0.25} = 1.96 @@ at the top rate
+\text{then pipe}:\ \ln\tfrac{0.9/0.1}{0.5/0.5} = \ln 9 \approx 2.20 @@ 
+\htmlClass{new}{\text{tank, then pipe}:\ 4.16} @@ the least
+  </pre>
+  <p data-pid="54804e">The reach has no dents, since mixing fills any segment, and its edge reads the answer. Near the feed the pipe’s curve bends the wrong way, so a straight line from the feed lies beyond it. The steepest such line runs to the stirred tank working at the top rate, and is tangent there to the pipe curve leaving that point (13k2). So the edge is: a tank at the top rate, then a pipe. For a mild target the edge is that line: a tank at the top rate with part of the feed sent round it.</p>
+  <p data-pid="a8347e">With two products the points are pairs of concentrations and the same three moves, pipe, tank and mixing, fill a region in the plane; the edge again names the train.</p>
+  <p data-pid="af79ce">Reach technique: <b>draw every state as a point; a pipe moves along the rate, a stirred tank lands where the line from its feed runs along the rate at its outlet, and mixing fills the segment between any two points, so the reach is the smallest region without dents holding all of them; its edge, made of pipe curves, tank points and tangent mixing lines, names the best train for each target.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·chem2.7.1</span><span class="ph understand">understand</span>Why has the region of everything mixing and reacting can reach no dents, and how does its edge name the best train of reactors?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26chem28">
+  <h2 class="sthead"><span class="stno">26chem28</span>Moves to Watch Out For</h2>
+  <p data-pid="26abd2">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a steady feed to a growing culture}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the yeast grows as e^(μt), so the feed must too (26chem21)
+\text{run a fixed flow right at washout}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it rests there only on paper; hold the cloudiness instead (26chem22)
+\text{more food, faster growth, always}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; past √(K_sK_i) the growth slows (26chem23)
+\text{both resting states hold}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; above the top, more food slows growth and it runs to washout (26chem23)
+\bar a = e^{-k_d\theta} \text{ for a mixed stock}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; that is one grain; a stirred stock gives 1/(1 + k_dθ) (26chem25)
+\text{one pipe beats any train}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; for a self-speeding reaction a tank at the top rate first wins (26chem27)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·chem2.8.1</span><span class="ph understand">understand</span>Which move above treats a resting state where more food slows growth as if it held, and what happens to a culture there?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">26·chem2.9.1</span><span class="tagq">do</span>Choose a set growth rate, a starting living amount, a yield and a syrup strength, write the feed that holds the rate, and find when the tank is full.</div>
+  <div class="chq"><span class="chid">26·chem2.9.2</span><span class="tagq">make</span>Make up a growth law with a choke level and a wash rate, find both resting states, and check by a small nudge which one holds.</div>
+  <div class="chq"><span class="chid">26·chem2.9.3</span><span class="tagq">converse</span>A stock of catalyst that is well mixed has mean strength one over one plus the decay rate times the stay. Decide whether a mean strength of that form proves the stock is well mixed, and give a reason.</div>
+  <div class="chq"><span class="chid">26·chem2.9.4</span><span class="tagq">edge</span>Say what the make-up rate becomes as the target strength nears that of fresh catalyst, and what a growing feed becomes as the set growth rate nears zero.</div>
+  <div class="chq"><span class="chid">26·chem2.9.5</span><span class="tagq">open</span>With many reactions the reach lives in many dimensions and its edge is hard to find. Say how you would test whether a proposed train sits on the edge, and what you would try first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r26auto.html">← 26·auto · how does a car ride over bumps?</a><a href="r26chem3.html">26·chem3 · why do tiny particles clump or keep apart? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="6706f8">The growing-feed tank is a <b>fed-batch culture</b> with <b>exponential feeding</b>; Y is the <b>yield coefficient</b>, and the alcohol made by overfed yeast is the <b>Crabtree effect</b>. The continuous tank is a <b>chemostat</b>, D the <b>dilution rate</b>, D_c the <b>critical dilution rate</b>, and losing the culture <b>washout</b>; the growth law is the <b>Monod equation</b>, K_s the <b>half-saturation constant</b>. Holding cloudiness by feedback is a <b>turbidostat</b>, holding another reading such as pH an <b>auxostat</b>. Growth slowed by high food is <b>substrate inhibition</b>, the law the <b>Haldane</b> or <b>Andrews equation</b>, K_i the <b>inhibition constant</b>, and the two states <b>multiple steady states</b>. Strength is catalyst <b>activity</b>, its loss <b>catalyst deactivation</b>, by <b>poisoning</b>, <b>coking</b> or <b>fouling</b>, and <b>sintering</b>; warming to hold conversion is <b>temperature-rise operation</b>. The settled stock is <b>equilibrium catalyst</b> (e-cat) in <b>fluid catalytic cracking</b>, the fresh additions <b>make-up</b>. A stopper is an <b>inhibitor</b>, a brake a <b>retarder</b>. Making a plastic from its block alone is <b>bulk polymerization</b>, in a solvent <b>solution polymerization</b>, as drops in water <b>suspension polymerization</b>, and in a liquid that will not dissolve it <b>precipitation</b> or <b>dispersion polymerization</b>; the self-feeding thickening is the <b>gel effect</b> or <b>Trommsdorff effect</b>. The reach is the <b>attainable region</b>, a region without dents is <b>convex</b>, and the smallest one holding a set its <b>convex hull</b>; a self-speeding reaction is <b>autocatalytic</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="7125c9">Feeding sugar gradually to baker’s yeast was in use in the early twentieth century. Jacques Monod published the growth law in 1942 and 1949, and in 1950 Monod, and separately Aaron Novick and Leo Szilard, described the chemostat; Vernon Bryson and Wacław Szybalski described a turbidostat in 1952. John Andrews applied the inhibition law to cultures in 1968, after J. B. S. Haldane’s form for enzymes in 1930. Fluid catalytic cracking began in 1942. Ernst Trommsdorff and coworkers described the gel effect in 1948. Fritz Horn introduced the attainable region in 1964, and David Glasser, Diane Hildebrandt and Cliff Crowe developed it from 1987.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

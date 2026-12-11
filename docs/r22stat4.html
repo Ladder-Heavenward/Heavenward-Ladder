@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>22·stat4 · How Do You Watch a Process for Trouble?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r22stat3.html">← 22·stat3 how do you judge a batch by testing a few?</a><a href="r22strc.html">next: 22·strc how do repeated corrections settle a structure? →</a></p>
+  <div class="tags"><span class="tag vcls">quality control</span><span class="tag stat">22·stat4 · statistics</span></div>
+  <h1>How Do You Watch a Process for Trouble?</h1>
+  <p data-pid="6c90c6">How do you watch a process for trouble? A filler puts honey in jars all day, a lathe turns pins, a shop packs orders, and every reading wobbles a little. Most of the wobble is the process being itself; now and then something has changed. This page plots readings in time order before any limits, splits the spread by where and when it arises, sets limits from the readings’ own usual spread, charts shares and counts of faults, catches small drifts with running sums, and shows why adjusting after every miss makes things worse. Then it asks whether the spread fits the tolerance, turns defect counts into yields and spreads, measures a check routine for people, and tests a band rule on prices against chance. It builds on 8eng24’s sorted tally, 15stat23’s chart of a daily check, 15stat28’s running excess and 22stat6’s limits for counts of flaws.</p>
+  <p class="gesture" data-pid="6d8f70">Let the process tell you its own usual spread, from readings close together in time, and draw limits from that. Inside them, leave it alone; outside them, or in a pattern luck seldom makes, look for a cause. Small steady drifts hide inside the limits, so add the misses up and let the sum speak. And never ask more of a process than its spread can give: compare the tolerance with six of its spreads before you promise anything.</p>
+</header>
+
+<section class="class step" data-step="22stat41">
+  <h2 class="sthead"><span class="stno">22stat41</span>Readings in Time Order, Before Any Limits</h2>
+  <p data-pid="64fb53">Randy fills honey jars and weighs one every quarter hour through a morning, 16 in all. 8eng24 would tally the faults and sort them, and 8eng25 would hang causes on a spine; but neither shows when a change happened. So he plots the weights in the order they were taken, and draws a line at their median.</p>
+  <p data-pid="c03986">The first eight weights all sit below the median and the last eight above. From here on, a <i>time plot</i> is a plot of readings in the order they were taken, with a line at their median, drawn before any limits. 6stat46 counted runs on either side of a line; here there are only two.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s sixteen jars">
+\text{below, below, } \ldots \text{ (8), above, } \ldots \text{ (8)} @@ 
+\text{runs} = 2 @@ one change of side
+\text{chance by luck} = \tfrac{2}{\binom{16}{8}} = \tfrac{2}{12\,870} @@ only two orders give two runs (6stat46)
+\htmlClass{new}{\approx 0.000\,16:\ \text{a shift mid-morning}} @@ 
+  </pre>
+  <p data-pid="d17189">Asked, the filler’s operator recalls changing to a new drum of honey at about the eighth jar. The sorted tally can also weigh each kind of fault by its cost, not its count, and the order of the vital few may change when it does.</p>
+  <p data-pid="e60fd6">Time-plot technique: <b>before setting any limits, plot readings in the order they were taken with a line at their median, and count the runs on each side: far too few runs say the level shifted or drifted, far too many say two sources are taking turns; a sorted tally says which fault matters most, and the time plot says when it began.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·stat4.1.1</span><span class="ph understand">understand</span>What can a plot of readings in time order show that a sorted tally of faults cannot?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22stat42">
+  <h2 class="sthead"><span class="stno">22stat42</span>Where the Spread Lives</h2>
+  <p data-pid="4861e4">Claire turns pins on a lathe. Every two hours she measures three pins in a row, each at both ends, and sets the readings out so that the three kinds of spread show as three different lengths on one chart.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>hour</th><th>pin 1 ends</th><th>pin 2 ends</th><th>pin 3 ends</th></tr>
+    <tr><th>8</th><td>10.02, 10.00</td><td>10.03, 10.01</td><td>10.02, 10.00</td></tr>
+    <tr><th>10</th><td>10.05, 10.03</td><td>10.06, 10.04</td><td>10.05, 10.03</td></tr>
+    <tr><th>12</th><td>10.08, 10.06</td><td>10.09, 10.07</td><td>10.08, 10.06</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: three kinds of spread, read off">
+\text{within a pin: } 0.02 \text{ mm} @@ one end always thicker
+\text{pin to pin: } 0.01 \text{ mm} @@ 
+\htmlClass{new}{\text{hour to hour: } 0.03 \text{ mm each time}} @@ the largest: a wearing tool
+  </pre>
+  <p data-pid="c7f275">From here on, a <i>where-and-when chart</i> sets each reading by the part, the place on the part and the time, so the spread within a part, between parts and between times can be compared. The largest family is the one to chase: here the tool wears, and the taper says it also bends. Faults on a surface are split the same way by a drawing of the part with every flaw marked where it lies. Sarah marks each scratch on a drawing of a painted panel, and the marks crowd at the corner that rests on a hook.</p>
+  <p data-pid="4263af">Where-and-when technique: <b>to find where spread comes from, measure several parts in a row, each at several places, at several times, and lay the readings out so that spread within a part, between parts and between times shows as separate lengths; chase the largest; and mark every flaw on a drawing of the part, since flaws that crowd in one place point to what touches it there.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·stat4.2.1</span><span class="ph understand">understand</span>How does laying readings out by place, part and time point to the cause of the largest spread?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22stat43">
+  <h2 class="sthead"><span class="stno">22stat43</span>Limits From Neighbouring Readings</h2>
+  <p data-pid="676d5d">Terry mixes one large batch of dough a day and weighs it. There is no daily check sample of known mean and spread, as 15stat23 had; the limits must come from his own readings. One reading a day means no groups to take a spread within.</p>
+  <pre class="lines" data-k="ember" data-label="this page: twelve daily batches, kg">
+50.2,\ 49.8,\ 50.5,\ 50.1,\ 49.6,\ 50.3 @@ 
+50.0,\ 49.7,\ 50.4,\ 50.2,\ 49.9,\ 50.1 @@ mean 50.07
+  </pre>
+  <p data-pid="eea826">From here on, a <i>step range</i> is the size of the difference between one reading and the next. Neighbours a day apart share nearly the same conditions, so their differences show the short-term spread, unswollen by any slow drift. For bell-shaped readings the mean step range is 1.128 spreads, a number from the bell whose working is carried by rung 30.</p>
+  <pre class="lines" data-k="ember" data-label="this page: limits from the step ranges">
+\text{step ranges: } 0.4, 0.7, 0.4, 0.5, 0.7, 0.3, \ldots @@ eleven of them
+\text{mean step range} = 0.43 @@ 
+\text{spread} \approx \tfrac{0.43}{1.128} \approx 0.38 @@ 
+50.07 \pm 3 \times 0.38 @@ 
+\htmlClass{new}{48.9 \text{ to } 51.2 \text{ kg}} @@ a batch outside: look for a cause
+  </pre>
+  <p data-pid="4bf28e">Then 15stat23’s run rules apply as before: a point outside, or a long run on one side of the mean, is a signal. A spread taken from all twelve at once would be swollen by any shift among them and would set limits too wide to catch it.</p>
+  <p data-pid="d6a909">Step-range technique: <b>for one reading at a time, take the mean of the sizes of differences between neighbouring readings, divide by 1.128 to estimate the short-term spread, and set limits at the mean plus and minus three of those spreads; neighbours share conditions, so a slow drift does not widen the limits it should break.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·stat4.3.1</span><span class="ph understand">understand</span>Why are limits for one reading at a time set from differences between neighbours rather than from the spread of all the readings?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22stat44">
+  <h2 class="sthead"><span class="stno">22stat44</span>Charts for Shares and Counts</h2>
+  <p data-pid="43d452">Evita’s shop packs 200 orders a day and counts the ones packed wrong. Over a month the share wrong is 4%. She wants daily limits. Each order is wrong or right, a reading of 1 or 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the spread of a count of wrong orders">
+\text{one order: mean } p,\ \text{variance } p - p^2 @@ mean of the square less square of the mean (8stat1)
+200 \text{ orders: variance } 200\,p(1 - p) @@ unrelated: variances add (10meas5)
+= 200 \times 0.04 \times 0.96 = 7.68 @@ 
+8 \pm 3\sqrt{7.68} = 8 \pm 8.3 @@ 
+\htmlClass{new}{0 \text{ to } 16 \text{ wrong a day}} @@ share: 0 to 8.2%
+  </pre>
+  <p data-pid="784aea">From here on, a <i>share chart</i> plots each day’s share of faulty items against limits of the mean share plus and minus three times the root of p(1 − p)/n. When the day’s count n changes, the limits widen and narrow with it. A count of flaws, which can be many on one item, uses 22stat6’s limits instead; when the units differ in size, chart flaws per unit, with limits the mean per unit plus and minus three times the root of the mean over the day’s units, since rare counts add (22stat4).</p>
+  <p data-pid="9d7096">When each reading is a small group of measurements, two charts run together: one of the group means, and one of each group’s range or spread, so that a change in spread is caught as well as a change in level. Their limits use factors printed in a table for each group size.</p>
+  <p data-pid="9cb350">Share-chart technique: <b>for items that are faulty or not, chart each period’s share against the mean share plus and minus three times √(p(1 − p)/n), since a count of n unrelated 0-or-1 readings has variance np(1 − p); for flaws per unit, chart against the mean plus and minus three times √(mean/n), since rare counts add; and chart a group’s range beside its mean so that spread is watched too.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·stat4.4.1</span><span class="ph understand">understand</span>Where does the spread used for a chart of shares come from, and why do its limits move when the number of items changes?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22stat45">
+  <h2 class="sthead"><span class="stno">22stat45</span>Small Drifts: Running Sums and Easing Averages</h2>
+  <p data-pid="2e8c1b">Mike runs a filler aimed at 500 g with a spread of 2 g. After the fifth jar a valve starts to stick and the fills creep up by about a spread. No single jar passes three spreads, so footing 3’s chart stays quiet. He writes each fill in spreads from the target.</p>
+  <pre class="lines" data-k="ember" data-label="this page: running sum on the high side">
+S \leftarrow \max(0,\ S + z - 0.5) @@ 15stat28, readings in spreads
+z:\ 0.3, -0.8, 0.5, -0.2, 0.1,\ 1.4, 0.6, 1.1, \ldots @@ 
+S:\ 0, 0, 0, 0, 0,\ 0.9, 1.0, 1.6, 2.9, 3.3, 4.1, 5.2 @@ 
+\htmlClass{new}{S > 5 \text{ at jar } 12;\ \text{last } 0 \text{ at jar } 5} @@ the change began after jar 5
+  </pre>
+  <p data-pid="3d1ce1">15stat28 kept one running excess for counts above what was expected. On a measured reading Mike keeps two, one for the high side and one for the low, with an allowance of half a spread and a bar of five spreads. The last time the alarming sum stood at 0 dates the change.</p>
+  <p data-pid="cd20f1">A second way uses 9econ54’s easing average, E ← a z + (1 − a) E, which weights each older reading by a further factor 1 − a. Its own spread, once settled, follows from a geometric sum (rung 15, 22e2) and the rule that squares of unrelated spreads add (10meas5).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the spread of an easing average">
+E = a z_t + a(1 - a) z_{t-1} + a(1 - a)^2 z_{t-2} + \cdots @@ 
+\text{spread}^2 = a^2\big(1 + (1 - a)^2 + (1 - a)^4 + \cdots\big) @@ squares add (10meas5)
+= \tfrac{a^2}{1 - (1 - a)^2} = \tfrac{a}{2 - a} @@ a geometric sum (22e2)
+a = 0.2:\ \sqrt{0.2/1.8} = \tfrac13 \text{ spread} @@ 
+\htmlClass{new}{\text{limits } \pm 1 \text{ spread: crossed at jar } 12} @@ E reaches 1.03
+  </pre>
+  <p data-pid="06fd42">Drift technique: <b>to catch a small steady shift, keep running sums of each reading’s distance from target less an allowance of half a spread, one for each side, each never below 0, and signal when one passes about five spreads, dating the change at its last 0; or keep an easing average with share a and signal when it leaves the target by three times √(a/(2 − a)) spreads.</b> Both trade a slower signal for a large jump against a faster one for a small drift.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·stat4.5.1</span><span class="ph understand">understand</span>Why does a running sum of small misses catch a drift that a chart of single readings misses, and how does it date the change?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22stat46">
+  <h2 class="sthead"><span class="stno">22stat46</span>Adjusting After Every Miss</h2>
+  <p data-pid="3747de">Sarah drops a marble through a funnel held over a mark on a table. Each marble lands a little off the mark, scattered with spread σ about the point below the funnel. She tries four rules for moving the funnel after each drop.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four rules, in misses from the mark">
+\text{leave it: miss} = e_t @@ spread σ
+\text{move it by minus the miss: } e_t - e_{t-1} @@ spread √2 σ (10meas5)
+\text{set it opposite the last landing: } -\text{miss}_{t-1} + e_t @@ swings wider each drop
+\htmlClass{new}{\text{set it over the last landing: miss}_{t-1} + e_t} @@ wanders: √t σ after t drops
+  </pre>
+  <p data-pid="7c4c03">The second rule seems the sensible one, yet it adds the last drop’s luck, reversed, to the next drop’s luck, and two unrelated spreads add by their squares. The third and fourth pile every past drop’s luck into the next. From here on, <i>chasing</i> is adjusting a steady process in answer to a miss that came from its usual scatter.</p>
+  <p data-pid="566c0b">Chasing technique: <b>a process whose misses are only its usual scatter is made worse by adjusting it after every miss: moving by minus each miss multiplies the spread by √2, and rules that carry each landing into the next aim let the spread grow without end; adjust only on a signal from a chart, and otherwise leave the process alone.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·stat4.6.1</span><span class="ph understand">understand</span>Why does adjusting a steady process after every miss increase its spread rather than reduce it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22stat47">
+  <h2 class="sthead"><span class="stno">22stat47</span>Does the Spread Fit the Tolerance?</h2>
+  <p data-pid="2a3f5e">Joy’s pins must be 10.00 mm, give or take 0.06. Footing 3’s chart says the lathe is steady, with mean 10.02 mm and spread 0.01 mm. Will the pins fit?</p>
+  <pre class="lines" data-k="ember" data-label="this page: the tolerance against the spread">
+\tfrac{\text{tolerance width}}{6\ \text{spreads}} = \tfrac{0.12}{0.06} = 2.0 @@ room if centred
+\tfrac{\text{nearest line} - \text{mean}}{3\ \text{spreads}} = \tfrac{0.04}{0.03} \approx 1.33 @@ room as it stands
+\text{upper line } 4 \text{ spreads away} @@ 
+\htmlClass{new}{\approx 32 \text{ in a million oversize}} @@ from a fuller bell table (15stat7)
+  </pre>
+  <p data-pid="cab187">From here on, the <i>room ratio</i> is the tolerance width over six spreads, and the <i>near-side room</i> the distance from the mean to the nearer line over three spreads. 10meas6 judged a gauge by six of its spreads over the tolerance; here the process itself is judged. Centring the lathe at 10.00 would put each line six spreads away and leave about two pins in a thousand million outside.</p>
+  <p data-pid="4efbad">A common target asks for six spreads from the mean to each line, but allows that the mean may wander by a spread and a half over a long run; the nearer line is then 4.5 spreads away, and the bell table leaves about 3.4 in a million outside. A room figure means anything only for a process whose chart is steady.</p>
+  <p data-pid="bb90a3">Room technique: <b>for a steady process, divide the tolerance width by six spreads to see how well it could fit if centred, and divide the distance from the mean to the nearer line by three spreads to see how well it fits as it stands; read the share outside each line from the bell table in spreads from the mean.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·stat4.7.1</span><span class="ph understand">understand</span>What do the two room figures each measure, and why must the process be steady before either means anything?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22stat48">
+  <h2 class="sthead"><span class="stno">22stat48</span>Yields, Flaws per Million and a Count of Spreads</h2>
+  <p data-pid="4b2f0c">Claire’s boards pass three stations, and 5logi24 multiplied their good shares to get the share right first time, and counted bad joints per million chances. She finds that her boards average 0.2 flaws each, scattered like misprints.</p>
+  <pre class="lines" data-k="ember" data-label="this page: from flaws per board to yield">
+\text{flaws per board: rare count, } \lambda = 0.2 @@ 22stat1
+\text{right first} = e^{-0.2} \approx 0.82 @@ the zero term
+\htmlClass{new}{\text{not } 1 - 0.2 = 0.80} @@ a board with two flaws fails only once
+  </pre>
+  <p data-pid="7f4688">To compare lines that make different things, a flaw rate is often restated as a number of spreads: the place on the bell beyond which that share would lie, plus a spread and a half by the long-run custom of footing 7. From here on, the <i>spread count</i> of a flaw rate is that number.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 3000 bad joints in a million">
+\text{share} = 0.003 @@ 5logi24’s soldering
+\text{bell table: beyond } 2.75 \text{ spreads} @@ 15stat7
+\htmlClass{new}{\text{spread count} = 2.75 + 1.5 = 4.25} @@ 
+  </pre>
+  <p data-pid="51ec9c">The money lost to flaws is counted in four heaps: preventing them, checking for them, flaws caught inside and remade or thrown out, and flaws that reach the buyer and come back. The last two are the cost of poor quality; adding the first two gives what quality costs in all, and spending on the first usually shrinks the last.</p>
+  <p data-pid="2ae191">Spread-count technique: <b>when flaws fall like rare counts with a mean per unit, the share of units right first time is e to the minus that mean; a flaw rate per million chances is restated as the number of spreads on the bell beyond which that share lies, plus a spread and a half by custom; and the money lost to flaws is counted as prevention, checking, failures inside and failures outside.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·stat4.8.1</span><span class="ph understand">understand</span>Why is the share of units right first time e to the minus the mean flaws per unit, and not one less that mean?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22stat49">
+  <h2 class="sthead"><span class="stno">22stat49</span>Point at It and Say It</h2>
+  <p data-pid="b0746e">Jean checks the position of every valve on a plant’s round, 1000 checks a week. In one week, 24 checks are recorded wrong. The next week she uses a routine: point at each valve, say its state aloud, and only then tick it. That week, 4 are wrong.</p>
+  <pre class="lines" data-k="ember" data-label="this page: did the routine help, or was it luck?">
+24 \text{ and } 4 \text{ wrong in } 1000 @@ rare counts (22stat1)
+\text{spread of each: its root (22stat3)} @@ 
+\text{difference } 20,\ \text{spread } \sqrt{24 + 4} \approx 5.3 @@ squares add (10meas5)
+\htmlClass{new}{20 / 5.3 \approx 3.8 \text{ spreads: not luck}} @@ about a sixth the rate
+  </pre>
+  <p data-pid="7b50b2">From here on, a <i>check routine</i> is a fixed set of actions, each with something seen, done and said, for every item checked. Pointing and speaking make eye, hand and voice agree before the tick, so a glance cannot pass for a look. A routine is a designed check like any other: measure its error rate before and after, on the same kind of work, and keep it only if the drop is past luck.</p>
+  <p data-pid="a2dbfc">Two habits work against it. A reading just past a limit is let through once with no harm, then again, and the limit has quietly moved to where the readings were; the guard is a written limit, set from the data as in footing 3, not from last week’s habit. And a checker who sees each item but not what the items mean together, or where they are heading, misses what the routine was for.</p>
+  <p data-pid="0072de">Check-routine technique: <b>give every check a fixed action, such as pointing at the item and saying its state aloud before recording it; measure the error rate before and after on like work, and judge the drop against the rare count’s scatter; and keep written limits set from data, so that a limit is not moved by the readings that broke it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·stat4.9.1</span><span class="ph understand">understand</span>How is a check routine shown to work, and what quietly moves a limit when it is not written down?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22stat410">
+  <h2 class="sthead"><span class="stno">22stat410</span>Bands and Crossings on a Price</h2>
+  <p data-pid="6d1e6f">Randy watches the daily closing price of a share. Each day he takes the mean and spread of the last 20 closes, and draws bands two spreads either side of the moving mean. A close above the upper band, some say, means the price has run too far; others watch for a short moving average crossing a long one.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what the bands would hold">
+\text{band} = \text{moving mean} \pm 2 \text{ moving spreads} @@ 
+\text{if bell-shaped: inside } \approx 95\% @@ 15stat7
+\htmlClass{new}{\text{real closes leave it more often}} @@ long tails (17stat5)
+  </pre>
+  <p data-pid="c4a926">The bands are limits from the price’s own recent spread, like footing 3’s, but a price is not a steady process: its level wanders by design. So the question is not whether a close is outside but whether trading on the signal beats chance. From here on, a <i>chance test</i> of a rule compares its past results with the same number of trades made on days drawn at random. 9econ59 counted a threshold rule’s past calls the same way.</p>
+  <pre class="lines" data-k="ember" data-label="this page: forty past signals">
+23 \text{ of } 40 \text{ signals gained} @@ 
+\text{chance: } 20 \pm \sqrt{40 \cdot \tfrac12 \cdot \tfrac12} = 20 \pm 3.2 @@ footing 4’s variance
+\htmlClass{new}{23 \text{ is under one spread above: no evidence}} @@ 
+  </pre>
+  <p data-pid="ff5848">Trying many band widths and window lengths on the same past prices will find one that looks good by luck, as 7stat35’s small groups swung furthest. The fair test keeps some past data aside, unseen while the rule is chosen, and scores the rule on that alone.</p>
+  <p data-pid="159186">Band technique: <b>draw bands at the moving mean plus and minus a number of moving spreads, or watch where a short moving average crosses a long one; then before trusting either, count its past signals against the same number of trades on days drawn at random, choose its settings on one stretch of data and score it on another it never saw.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·stat4.10.1</span><span class="ph understand">understand</span>How is a signal rule on prices tested against chance, and why must its settings be scored on data not used to choose them?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22stat411">
+  <h2 class="sthead"><span class="stno">22stat411</span>Moves to Watch Out For</h2>
+  <p data-pid="52f7fe">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{nudge the setting after every off reading}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; chasing a steady process adds spread: √2 or more (22stat46)
+\text{limits from the spread of all readings}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a shift swells that spread; use neighbours’ differences (22stat43)
+\text{room ratio } 2.0, \text{ so almost none out}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; an off-centre mean can put a line near; read the near-side room (22stat47)
+\text{room figure from an unsteady process}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; chart it steady first; otherwise the figure means nothing (22stat47)
+\text{right first} = 1 - \text{flaws per unit}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; flaws fall like rare counts: e to the minus the mean (22stat48)
+\text{the band rule paid last year, so use it}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; test against random trades on data not used to choose it (22stat410)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·stat4.11.1</span><span class="ph understand">understand</span>Which move above adjusts a process after every miss, and what does that do to its spread?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">22·stat4.12.1</span><span class="tagq">do</span>Take a run of readings of something you can measure daily, plot them in time order, set limits from the differences between neighbours, and say whether any point or run is a signal.</div>
+  <div class="chq"><span class="chid">22·stat4.12.2</span><span class="tagq">make</span>Make up a steady process and a small shift partway through, and find how many readings the running sums and an easing average each take to signal it.</div>
+  <div class="chq"><span class="chid">22·stat4.12.3</span><span class="tagq">converse</span>A process that changes makes points outside the limits. Decide whether a point outside the limits must mean the process has changed, and give a reason.</div>
+  <div class="chq"><span class="chid">22·stat4.12.4</span><span class="tagq">edge</span>Say what happens to the room ratio and the share outside as the spread shrinks toward nothing, and what then limits how well parts fit.</div>
+  <div class="chq"><span class="chid">22·stat4.12.5</span><span class="tagq">open</span>A check routine cut the error rate where it was measured. Say what might make the drop fade over months, and how you would watch for it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r22stat3.html">← 22·stat3 · how do you judge a batch by testing a few?</a><a href="r22strc.html">22·strc · how do repeated corrections settle a structure? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="a395e5">The time plot is a <b>run chart</b>; the sorted tally with its running share a <b>Pareto chart</b>, and the spine of causes a <b>cause-and-effect</b> or <b>Ishikawa diagram</b>. The where-and-when chart is a <b>multi-vari chart</b>, its three families <b>positional</b>, <b>cyclical</b> and <b>temporal</b> variation, and the marked drawing a <b>defect concentration diagram</b>. A chart of single readings with limits from step ranges is a <b>Shewhart individuals chart</b> or <b>XmR chart</b>, the step range the <b>moving range</b>, and 1.128 the constant <b>d₂</b> for pairs. The share chart is the <b>p chart</b>, its count form the <b>np chart</b>, the flaws chart the <b>c chart</b> and flaws per unit the <b>u chart</b>; the group charts are the <b>x̄ and R chart</b> and <b>x̄ and s chart</b>. Running sums with an allowance are the <b>CUSUM</b> chart, the allowance k and the bar h, and dating the change <b>change-point estimation</b>; the easing average chart is the <b>EWMA</b> chart. Chasing is <b>tampering</b> or <b>over-adjustment</b>, shown by the <b>funnel experiment</b>. The room ratio is the <b>process capability index</b> C<sub>p</sub>, the near-side room C<sub>pk</sub>; the target of six spreads with a shift of one and a half is <b>Six Sigma</b>, and its working cycle of define, measure, analyse, improve and control <b>DMAIC</b>. The share right first time across stations is <b>rolled throughput yield</b>, flaws per million chances <b>DPMO</b>, the spread count the <b>sigma level</b>, and the four heaps of money the <b>cost of quality</b>: prevention, appraisal, internal failure and external failure, the last two the <b>cost of poor quality</b>. The check routine is <b>pointing and calling</b>; seeing, understanding and looking ahead is <b>situation awareness</b>, and the quiet moving of a limit the <b>normalization of deviance</b>. The bands are <b>Bollinger Bands</b>, the crossing rule a <b>moving average crossover</b>, and scoring on data kept aside <b>out-of-sample testing</b>; a setting that only fits the past is <b>overfitted</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="c50a82">Walter Shewhart drew the first control chart at Western Electric in 1924 and set out charts for means, ranges and shares in 1931. Joseph Juran named the vital few after Vilfredo Pareto’s counts of wealth, and Kaoru Ishikawa drew the spine of causes in the 1960s. Leonard Seder published the multi-vari chart in 1950. E. S. Page proposed the cumulative sum chart in 1954 and S. W. Roberts the EWMA chart in 1959. Lloyd Nelson devised the funnel experiment, and W. Edwards Deming used it in his teaching through the 1980s and in a book of 1993. Juran and colleagues used capability ratios from the 1970s, and Victor Kane set out C<sub>pk</sub> in 1986. Bill Smith at Motorola started Six Sigma in 1986. Juran wrote of the cost of poor quality in 1951, and Armand Feigenbaum sorted quality costs into heaps in the 1950s. Pointing and calling began on Japanese railways early in the twentieth century, and a 1994 study by Japan’s Railway Technical Research Institute found it cut errors by about 85 percent. Mica Endsley set out situation awareness in 1995, and Diane Vaughan named the normalization of deviance in 1996. John Bollinger devised his bands in the early 1980s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

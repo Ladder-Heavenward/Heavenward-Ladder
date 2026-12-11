@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30·stat15 · How Do You Run a Fair Trial?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r30stat14.html">← 30·stat14 how do you design a fair experiment on people?</a><a href="r30stat16.html">next: 30·stat16 can you trust a trial’s verdict? →</a></p>
+  <div class="tags"><span class="tag vcls">design of experiments</span><span class="tag stat">30·stat15 · statistics</span></div>
+  <h1>How Do You Run a Fair Trial?</h1>
+  <p data-pid="3ede5e">How do you run a fair trial? 30v3 proved that a fair draw makes the arms alike on average. Running a real trial raises the next questions. What if some classes drop the new scheme halfway? How do you keep the arms equal in size as units trickle in? Can each machine serve as its own comparison? Can one shop be a whole trial? What if every shop must get the change in the end, or the better arm should get more of the later runs, or the choice comes in two stages? And how do you know a website’s split went as planned? This page answers each with 30v’s fair split, 30s’s tests, 30stat2’s sign test, 30f’s given chances and 13stat31’s change of changes.</p>
+  <p class="gesture" data-pid="c6e2a1">Let a rule nobody can steer make every assignment, and analyse every unit in the arm the rule gave it. Then pick the layout the question needs: units as their own comparison, switches staggered in time, an urn that leans, a second draw at the second choice. Before reading any result, check that the split itself came out as planned.</p>
+</header>
+
+<section class="class step" data-step="30stat151">
+  <h2 class="sthead"><span class="stno">30stat151</span>Keep Every Class in Its Drawn Arm</h2>
+  <p data-pid="9def53">Twenty classes take part in a trial of a new reading scheme; a fair draw gives it to ten. Three of those ten teachers stop using it after a month, mostly in the hardest classes. At the end, each class’s average gain in reading score is recorded.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three ways to compare">
+\text{drawn new: } \tfrac{7 \times 8 + 3 \times 3}{10} = 6.5 @@ all ten, as drawn
+\text{drawn old: } 5 @@ 
+6.5 - 5 = 1.5 @@ as drawn
+8 - 5 = 3 @@ only the classes that kept it
+\htmlClass{new}{8 - \tfrac{10 \times 5 + 3 \times 3}{13} \approx 3.5} @@ users against everyone else
+  </pre>
+  <p data-pid="664521">Only the first comparison is guaranteed by the fair split (30v3). The other two let a teacher’s choice, not the draw, decide who counts as treated, and that choice moved with how hard the class was: 30v1’s hidden third, let back in. From here on, a trial is analysed <i>as drawn</i> when every unit stays in the arm the draw gave it, whatever happened next.</p>
+  <p data-pid="b686cb">As-drawn technique: <b>compare the arms as the draw made them, counting every unit in its drawn arm whether or not it kept to it; that comparison estimates the effect of offering the change, and it is fair because only the draw decided the arms.</b> A unit with no final reading at all is the hard case: whatever is assumed for it must be stated, and 24stat4’s leavers show why ignoring it leans.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat15.1.1</span><span class="ph understand">understand</span>Why is a trial compared as drawn rather than by what each unit actually did, and what does the as-drawn comparison estimate?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat152">
+  <h2 class="sthead"><span class="stno">30stat152</span>Draw in Small Balanced Blocks</h2>
+  <p data-pid="f59251">Shops join a trial of a new till layout one at a time over a year. Tossing a coin for each could leave twelve on one arm and six on the other by midyear, and if the year’s trade changes, the arms would differ in when they joined. So Mike draws in blocks of four: each block holds two new and two old, in an order drawn from the six possible.</p>
+  <pre class="lines" data-k="ember" data-label="this page: blocks of four">
+\tbinom42 = 6:\ \text{NNOO, NONO, NOON, ONNO, ONON, OONN} @@ the orders (4k)
+\text{after every block: arms equal} @@ 
+\htmlClass{new}{\text{never more than } 2 \text{ apart}} @@ at any point
+  </pre>
+  <p data-pid="c80699">If blocks are always four, the last shop of a block can be guessed. Mixing blocks of four and six, chosen by draw, hides the end. To keep big and small shops balanced too, keep a separate list of blocks for each size. From here on, a <i>balanced block</i> is a short run of assignments that holds each arm equally often, its order drawn.</p>
+  <p data-pid="d10b2b">Balanced-block technique: <b>draw assignments in short blocks that hold each arm equally often, with block lengths themselves drawn so that no one can guess the next, and keep a separate list of blocks within each kind of unit that matters; the arms then stay near equal in size, in timing and in kind.</b></p>
+  <p data-pid="dcf2da">A long trial is often looked at partway. 30now2 showed that every look raises the false-alarm chance, so the looks and their lines are fixed first. One simple plan stops early only for a result past 3.29 widths, a surprise chance near 0.001, and uses the usual 1.96 at the end; the lost level is then tiny. The full theory of such plans is rung 33’s.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat15.2.1</span><span class="ph understand">understand</span>How do balanced blocks keep two arms near equal as units join, why should block lengths vary, and why are the looks along the way fixed first?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat153">
+  <h2 class="sthead"><span class="stno">30stat153</span>Each Machine Its Own Comparison</h2>
+  <p data-pid="414549">Eight packing machines try two lubricants, A and B. Machines differ far more from each other than the lubricants differ. So each machine runs a month on one and a month on the other, with a week of cleaning between. A draw sends four machines through A then B, and four through B then A.</p>
+  <pre class="lines" data-k="ember" data-label="this page: energy a shift, average of four machines">
+\text{A then B: } 50,\ 53 @@ A − B = −3
+\text{B then A: } 52,\ 50 @@ A − B = −2
+\tfrac{-3 + (-2)}{2} = -2.5 @@ the lubricant
+\htmlClass{new}{\tfrac{(-2) - (-3)}{2} = 0.5} @@ second month runs higher
+  </pre>
+  <p data-pid="312ee2">Each machine’s difference is free of how that machine differs from the others: 30v3’s blocking, with the machine as its own block. The second month drifts up a little; because half the machines met each order, the drift cancels in the average. The danger is a lubricant that lingers: then each machine’s total over both months would differ between the two orders. Here the totals are 103 and 102, close.</p>
+  <p data-pid="63f746">Own-comparison technique: <b>give every unit each treatment in turn, in an order drawn so that each order is used equally often, with a gap between; read the effect from the units’ own differences, averaged over the orders so that a drift in time cancels, and check for lingering by comparing the units’ totals between the orders.</b> With eight machines, all eight favouring one lubricant would have a sign-test chance of 2 in 256 (30stat22).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat15.3.1</span><span class="ph understand">understand</span>How does giving each unit both treatments in drawn orders cancel a drift in time, and how is lingering checked?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat154">
+  <h2 class="sthead"><span class="stno">30stat154</span>One Shop, Switched Back and Forth</h2>
+  <p data-pid="46bfbf">Randy has one shop and wants to know whether a new shelf layout sells more. He pairs off twelve weeks into six pairs. In each pair a coin picks which week gets the new layout; the other gets the old.</p>
+  <pre class="lines" data-k="ember" data-label="this page: six pairs of weeks">
+\text{new week beat old week: } 6 \text{ of } 6 @@ 
+P(6 \text{ of } 6 \mid \text{no effect}) = \tfrac{1}{2^6} = \tfrac{1}{64} @@ the sign technique (30stat22)
+\htmlClass{new}{\text{either way: } \tfrac{2}{64} \approx 0.031} @@ under 0.05
+  </pre>
+  <p data-pid="f55cb4">The coin is what makes this a test: with no effect, each pair is equally likely to favour either week, so the chance is a count of coin patterns, exactly. Switching back and forth also rules out a slow rise in trade, which would favour the later week of each pair only half the time. From here on, a <i>switch-back trial</i> is a trial on one unit that alternates the arms in drawn periods.</p>
+  <p data-pid="de798f">With three shops, a second layout: start the new layout at a different week in each shop, the start weeks drawn. If sales jump at each shop’s own start, and not at a shared date, the calendar cannot explain it. Draw the starts from a long enough list that the number of ways to give them out is large, or the shuffle test of 30stat3 cannot get small.</p>
+  <p data-pid="b7786f">Switch-back technique: <b>on a single unit, alternate the arms in periods whose order is drawn, and test by counting how many drawn orders give a pattern as strong; across a few units, start the change at drawn, staggered times, and credit it only if each unit changes at its own start.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat15.4.1</span><span class="ph understand">understand</span>What makes a trial on a single unit into a test, and how do staggered starts across a few units rule out the calendar?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat155">
+  <h2 class="sthead"><span class="stno">30stat155</span>Switching One Shop at a Time</h2>
+  <p data-pid="655d13">A chain will move every one of four shops to a new rota; the only question is the order. So the switch is staggered: in each of four periods one more shop switches, the order drawn. Trade is rising all year, so comparing switched periods with unswitched ones would credit the rota with the rise.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>shop</th><th>period 1</th><th>period 2</th><th>period 3</th><th>period 4</th><th>period 5</th></tr>
+    <tr><th>A</th><td>20</td><td>22</td><td>27*</td><td>29*</td><td>31*</td></tr>
+    <tr><th>B</th><td>22</td><td>24</td><td>26</td><td>28</td><td>33*</td></tr>
+    <tr><th>C</th><td>18</td><td>23*</td><td>25*</td><td>27*</td><td>29*</td></tr>
+    <tr><th>D</th><td>24</td><td>26</td><td>28</td><td>33*</td><td>35*</td></tr>
+  </table></div>
+  <p data-pid="de1ff4">Compare within each period, so the calendar sits on both sides. Take each shop’s change since period 1, and set the switched shops’ changes against the unswitched ones’: 13stat31’s change of changes, one period at a time.</p>
+  <pre class="lines" data-k="ember" data-label="this page: within each period (* switched)">
+\text{period 2: C } 5;\ \text{A, B, D } 2 @@ gap 3
+\text{period 3: A, C } 7;\ \text{B, D } 4 @@ gap 3
+\text{period 4: A, C, D } 9;\ \text{B } 6 @@ gap 3
+\htmlClass{new}{\text{the rota adds } 3 \text{ in every period}} @@ the rise of 2 a period cancels
+  </pre>
+  <p data-pid="9fd0f6">Staggered-switch technique: <b>when every unit must get the change, switch them in a drawn order one step at a time, and read the effect within each period by setting the switched units’ changes against the unswitched ones’, so that the trend in time cancels.</b> Real counts scatter, and the periods hold different numbers on each side; weighing them all in one fit with a column for each period and one for the switch is rung 31’s line fit.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat15.5.1</span><span class="ph understand">understand</span>Why are the switched and unswitched units compared within each period, and what would comparing switched periods with unswitched ones credit to the change?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat156">
+  <h2 class="sthead"><span class="stno">30stat156</span>An Urn That Leans to the Winner</h2>
+  <p data-pid="bef23b">A packing line tries two glues, R and B, on boxes one at a time. Evita wants later boxes to get the better glue more often. An urn starts with one red ball and one blue; before each box a ball is drawn and put back, and its colour picks the glue. When a box seals, a ball of its glue’s colour is added.</p>
+  <pre class="lines" data-k="ember" data-label="this page: chance the second box gets R">
+\text{seal chances: R } 0.8,\ \text{B } 0.5 @@ unknown to the line
+\tfrac12\big(0.8 \cdot \tfrac23 + 0.2 \cdot \tfrac12\big) \approx 0.317 @@ first box R (30l)
+\tfrac12\big(0.5 \cdot \tfrac13 + 0.5 \cdot \tfrac12\big) \approx 0.208 @@ first box B
+\htmlClass{new}{P(\text{second R}) \approx 0.525} @@ leaning to R already
+  </pre>
+  <p data-pid="2b9bd6">The urn leans further with every seal. The price is in the reading: the arms end up unequal in size, so a test has less power than an even split of the same boxes, and if seal rates drift with time the arm used later is judged in later conditions. The shuffle test must replay the urn, drawing again with the same rule, not shuffle labels freely (30stat3).</p>
+  <p data-pid="888345">Leaning-urn technique: <b>to send more units to the arm doing better, draw each unit’s arm from an urn and add a ball for an arm each time it succeeds; the chance for each arm follows the tree of results so far, and a fair test replays the urn’s rule rather than shuffling the labels freely.</b> A related plan keeps one shared untreated arm and lets new arms join and weak arms leave by rules fixed first, so many glues can be tried against one comparison.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat15.6.1</span><span class="ph understand">understand</span>How does an urn that gains a ball for each success lean toward the better arm, and what does the leaning cost when the result is read?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat157">
+  <h2 class="sthead"><span class="stno">30stat157</span>Choices in Two Stages</h2>
+  <p data-pid="ca0491">A school helps weak readers in two stages. First, a draw gives each pupil small-group lessons (S) or a reading program on a tablet (W). After six weeks, pupils who have not improved are drawn again, to add tutoring (T) or to switch to the other help (X). Pupils who improved carry on.</p>
+  <pre class="lines" data-k="ember" data-label="this page: average end scores">
+\text{improved: S } 0.5 \text{ of pupils, score } 70;\ \text{W } 0.4, 72 @@ 
+\text{not improved after S: T } 60,\ X\ 55 @@ best second step: T
+\text{not improved after W: T } 58,\ X\ 64 @@ best second step: X
+  </pre>
+  <p data-pid="cc0d61">Work backwards. For each kind of pupil at the second stage, take the better second step. Then value each first step with the second step chosen well, by 30f’s whole-chance technique.</p>
+  <pre class="lines" data-k="ember" data-label="this page: each first step, valued">
+\text{S first: } 0.5 \times 70 + 0.5 \times 60 = 65 @@ 
+\text{W first: } 0.4 \times 72 + 0.6 \times 64 = 67.2 @@ 
+\htmlClass{new}{\text{W, then X if no gain}} @@ though S helps more pupils at once
+  </pre>
+  <p data-pid="d9c9b7">Two-stage technique: <b>when a choice is made in two stages, draw at both stages, find the best second choice for each state the first leaves, then value each first choice as the average over its states of the results with the best second choice; the best first choice is the one with the highest value, which need not be the one that does best at the first stage alone.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat15.7.1</span><span class="ph understand">understand</span>Why are two-stage choices worked out backwards, and why need the best first choice not be the one that does best at once?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat158">
+  <h2 class="sthead"><span class="stno">30stat158</span>Check the Split Before the Result</h2>
+  <p data-pid="990086">A website sends each visitor to page A or page B, half and half by the computer’s coin (30v4). After 20,000 visitors the counts are 10,300 and 9,700. Before reading the sign-ups, Joy checks the split itself: a fault in the sending, such as one page loading too slowly to count, would make the arms differ in who arrived.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the split, and then the result">
+Z = \tfrac{10\,300 - 10\,000}{\sqrt{20\,000 \times \frac14}} \approx 4.24 @@ the bell test (30s1)
+\chi^2 = Z^2 \approx 18 > 3.84 @@ the two-cell technique (30s4)
+\text{fault found, rerun: } 10\,000 \text{ each} @@ 
+\hat p_A = 0.052,\ \hat p_B = 0.045 @@ sign-up shares
+\htmlClass{new}{Z = \tfrac{0.007}{0.00304} \approx 2.30} @@ two shares, pooled spread (30s2)
+  </pre>
+  <p data-pid="c71973">The number of visitors was fixed before the start by 30stat5’s plots-needed technique, and the result read once at the end, so 30now2’s peeking cannot raise the false alarm. Crossing several changes at once, a heading and a button, is the crossed design of 30stat145, read the same way.</p>
+  <p data-pid="acef08">Split-check technique: <b>before reading a split test, test the arm counts against the planned split by χ²; a mismatch means the sending is faulty and the arms may differ in who arrived, so the result is not read; with the split sound, compare the two shares once, at a number of units fixed in advance.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat15.8.1</span><span class="ph understand">understand</span>Why are the arm counts of a split test checked before its result is read, and why is the number of units fixed in advance?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat159">
+  <h2 class="sthead"><span class="stno">30stat159</span>Moves to Watch Out For</h2>
+  <p data-pid="f019b9">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{compare the classes that kept the scheme}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a teacher’s choice decided who counts; compare as drawn (30stat151)
+\text{a coin for each unit as it joins}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the arms can drift far apart in size and timing; use balanced blocks (30stat152)
+\text{look after every batch at } 1.96\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; every look raises the false alarm; fix the looks and their lines first (30stat152)
+\text{all units on A first, then B}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the drift in time sits in every difference; draw the orders (30stat153)
+\text{switched periods against unswitched}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the trend in time is credited to the change; compare within periods (30stat155)
+\text{read the result, then check the split}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; a faulty split means the arms differ in who arrived (30stat158)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat15.9.1</span><span class="ph understand">understand</span>Which move above lets a choice made after the draw decide who counts as treated, and which comparison corrects it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">30·stat15.10.1</span><span class="tagq">do</span>Write out a list of drawn blocks for two arms and two kinds of unit, with mixed block lengths, and show the arms are never far apart in either kind.</div>
+  <div class="chq"><span class="chid">30·stat15.10.2</span><span class="tagq">make</span>Make up a staggered switch of several units in which comparing switched periods with unswitched ones gives a large effect, yet the within-period comparison gives none.</div>
+  <div class="chq"><span class="chid">30·stat15.10.3</span><span class="tagq">converse</span>Comparing as drawn is fair because only the draw decided the arms. Decide whether comparing as drawn can still mislead about what the change does to units that use it, and give a case.</div>
+  <div class="chq"><span class="chid">30·stat15.10.4</span><span class="tagq">edge</span>Say what the leaning urn does when both arms always succeed, and when both always fail, and what a test can then say.</div>
+  <div class="chq"><span class="chid">30·stat15.10.5</span><span class="tagq">open</span>A two-stage plan with more stages and more choices grows fast. Say how you would decide how many units such a trial needs before it starts.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r30stat14.html">← 30·stat14 · how do you design a fair experiment on people?</a><a href="r30stat16.html">30·stat16 · can you trust a trial’s verdict? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="cd5575">Comparing as drawn is <b>intention-to-treat analysis</b>; comparing only units that kept to their arm is <b>per-protocol analysis</b>, and users against everyone else is <b>as-treated</b>. Balanced blocks are <b>permuted-block randomisation</b>, with <b>random block sizes</b>; separate lists for each kind of unit are <b>stratified randomisation</b>. Looks along the way are an <b>interim analysis</b>, the 0.001 plan is the <b>Haybittle and Peto rule</b>, and planned looks in general are a <b>group sequential design</b>. Each unit as its own comparison is a <b>crossover design</b>, the gap is a <b>washout period</b>, the drift is a <b>period effect</b> and lingering is <b>carry-over</b>. A trial on one unit is an <b>N-of-1 trial</b> or <b>single-subject design</b>, switching back and forth is an <b>ABAB reversal design</b>, and staggered starts are a <b>multiple baseline design</b>. The staggered switch is a <b>stepped-wedge trial</b>. The leaning urn is <b>randomised play-the-winner</b>, a kind of <b>response-adaptive randomisation</b> within <b>adaptive designs</b>; a shared arm with arms joining and leaving is a <b>platform trial</b>. Choices in two stages form a <b>dynamic treatment regime</b>, the trial with a second draw is a <b>sequential multiple assignment randomised trial</b>, and working backwards is <b>backward induction</b>. A website’s split test is an <b>A/B test</b>, a split off plan is a <b>sample ratio mismatch</b>, and crossing several changes is <b>multivariate testing</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="d6b540">Austin Bradford Hill set out the case for analysing trials as drawn in the 1950s and 1960s. John Haybittle proposed the 0.001 line in 1971 and Richard Peto and coworkers in 1976. Marvin Zelen proposed play-the-winner in 1969, and Lee-Jen Wei and Stuart Durham the randomised urn in 1978. Susan Murphy described sequential multiple assignment trials in 2005, building on James Robins’s work on stage-by-stage choices. Michael Hussey and James Hughes gave the standard analysis of the stepped-wedge layout in 2007. Ronald Fisher used Latin square and switch layouts in field and feeding trials in the 1920s and 1930s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

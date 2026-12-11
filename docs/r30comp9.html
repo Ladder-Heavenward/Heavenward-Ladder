@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30·comp9 · Can a Machine Toss a Fair Coin?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r30comp8.html">← 30·comp8 how can a computer breed a solution?</a><a href="r30crypt.html">next: 30·crypt can a computer tell when a guess reads like English? →</a></p>
+  <div class="tags"><span class="tag vcls">algorithms</span><span class="tag comp">30·comp9 · computing</span></div>
+  <h1>Can a Machine Toss a Fair Coin?</h1>
+  <p data-pid="8113d6">Can a machine toss a fair coin? 30v4 let a computer stand in for a coin, R times over, and never asked where its tosses came from. A computer follows its program exactly, so it can only make numbers that look random by a recipe, or gather noise from the world outside it: the timing of key presses, the hiss of a circuit. This page runs some recipes by hand and finds the loops and planes they fall into, combines small recipes into a long one with 5eng7’s repeats, tests a stream against what fair tosses would give with 30s’s tests, turns a biased source into a fair one and counts the cost in 30comp1’s bits, gathers noise in pools drained on 4comp26’s schedule, and shapes even numbers into bell-shaped ones with 30e’s slices and 28k’s change of variables.</p>
+  <p class="gesture" data-pid="f672bb">A recipe has a state, and a finite state must come back to itself: find the loop, and how long it is. Then ask what chance predicts for any count you can make of the output, and whether the stream agrees. Where the source is noise, clean it, judge its bits by the likeliest guess an onlooker could make, and keep fresh noise coming. Shape comes last: an even number turned into any pattern by keeping only the points under its curve.</p>
+</header>
+
+<section class="class step" data-step="30comp91">
+  <h2 class="sthead"><span class="stno">30comp91</span>Square, Take the Middle, and Fall Into a Loop</h2>
+  <p data-pid="916b6f">Joy makes four-digit “random” numbers by hand. She squares the last one, writes the square with eight digits, and keeps the middle four. Started at 5772 the numbers soon die to 0; started at 6100 they go round four numbers for ever.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two seeds">
+5772^2 = 33\,315\,984 \to 3159 @@ keep the middle four
+3159 \to 9792 \to 8832 \to 0042 \to 0017 \to 0002 \to 0000 @@ dead in seven
+6100 \to 2100 \to 4100 \to 8100 \to 6100 @@ a loop of four
+\htmlClass{new}{\text{every seed: a loop of } 1 \text{ or } 4} @@ at most 111 values first
+  </pre>
+  <p data-pid="c02ced">There are only ten thousand four-digit numbers, and each number fixes the next, so a run must repeat a number within ten thousand steps, and from then on it repeats everything. From here on, a recipe’s <i>tail</i> is the stretch before the first repeat and its <i>loop</i> the stretch that repeats. Trying all ten thousand seeds shows every one ends in a loop of length 1 or 4, after at most 111 values.</p>
+  <p data-pid="00e837">A loop can be found without storing the run. Run two copies from the same seed, one taking one step at a time and the other two. Once both are in the loop, the faster gains one place a step, so it lands on the slower within one trip round; then a third copy from the seed, stepped with the slower, meets it where the loop begins.</p>
+  <p data-pid="cedca0">Loop technique: <b>a recipe whose next number depends only on the last of finitely many must fall into a loop; find it by stepping one copy once and another twice until they meet, and judge a recipe first by the length of its loop from every seed, since the output repeats once the loop is entered.</b> Middle squares fall into short loops from every seed.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·comp9.1.1</span><span class="ph understand">understand</span>Why must a recipe whose next number depends only on the last one fall into a loop, and how are two copies stepped at different speeds used to find it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30comp92">
+  <h2 class="sthead"><span class="stno">30comp92</span>The Clock Generator, and Its Planes</h2>
+  <p data-pid="cb551f">Evita’s recipe multiplies by a and adds c, and keeps the remainder on dividing by m, the wrap-round of 4crypt2 on a clock of m hours. With m = 16, a = 5 and c = 3, every one of the sixteen numbers comes up before any repeats: the loop is the whole clock. 43comp1 uses such a clock to stretch a short seed into a long key.</p>
+  <pre class="lines" data-k="ember" data-label="this page: x ← 5x + 3, on a clock of 16">
+7,\ 6,\ 1,\ 8,\ 11,\ 10,\ 5,\ 12 @@ 
+15,\ 14,\ 9,\ 0,\ 3,\ 2,\ 13,\ 4 @@ 
+\htmlClass{new}{\to 7} @@ all sixteen, then 7 again
+  </pre>
+  <p data-pid="93adc2">A long loop is not enough. A widely used recipe of the 1960s took m = 2³¹, c = 0 and a = 65539, which is 2¹⁶ + 3. Square a, drop multiples of 2³¹, and each number is tied to the two before it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why triples lie on planes">
+a^2 = 2^{32} + 6 \cdot 2^{16} + 9 @@ 
+\equiv 6(2^{16} + 3) - 9 = 6a - 9 @@ drop 2³²
+x_{k+2} \equiv 6x_{k+1} - 9x_k @@ on the clock of 2³¹
+9X - 6Y + Z \in \{-5, \dots, 9\} @@ X, Y, Z the numbers over 2³¹
+\htmlClass{new}{\text{every triple on one of } 15 \text{ planes}} @@ 
+  </pre>
+  <p data-pid="e2bbb0">Plotted as points (X, Y, Z) in a cube, its triples fill not the cube but fifteen thin sheets. Every such recipe puts its triples on a family of planes; the better ones on thousands, this one on fifteen. From here on, the <i>planes test</i> is plotting successive triples and looking for sheets.</p>
+  <p data-pid="086408">Clock technique: <b>a recipe x ← (ax + c) on a clock of m loops through all m numbers only for well-chosen a and c; and since each number is a fixed multiple of the last, successive pairs and triples lie on families of parallel lines and planes, few of them for a poor choice of a, so a long loop must also pass the planes test.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·comp9.2.1</span><span class="ph understand">understand</span>Why do successive triples of a multiply-and-add recipe lie on planes, and why is a long loop not enough?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30comp93">
+  <h2 class="sthead"><span class="stno">30comp93</span>Lags, Shifts and Carries</h2>
+  <p data-pid="dac423">Three later recipes each use a bigger state than one number, so their loops can be far longer than the clock. Terry adds two earlier numbers, not the last one: each new number is the one two places back plus the one five back, on a clock of 10.</p>
+  <pre class="lines" data-k="ember" data-label="this page: lags 2 and 5, clock 10">
+x_n = x_{n-2} + x_{n-5} @@ keep the last digit
+1,\ 2,\ 3,\ 4,\ 5 \to 5,\ 7,\ 8,\ 1,\ 3,\ 6,\ 0,\ 4 @@ the state is five numbers
+  </pre>
+  <p data-pid="ad2a27">A second recipe works on the bits of a word. It mixes the word, bit by bit by or-but-not-both, with a copy of itself shifted left, then with a copy shifted right, then left again. Each step can be undone, as 4comp11’s swap was, so no two states lead to the same next state and the loop runs through every nonzero word for good shift sizes. A third multiplies the last number by a, adds a carry kept from the step before, keeps the last digit as the output and the rest as the new carry.</p>
+  <pre class="lines" data-k="ember" data-label="this page: multiply by 6 and carry, in tens">
+6 \times 3 + 1 = 19:\ \text{out } 9,\ \text{carry } 1 @@ 
+6 \times 9 + 1 = 55:\ \text{out } 5,\ \text{carry } 5 @@ 
+6 \times 5 + 5 = 35:\ \text{out } 5,\ \text{carry } 3 @@ 
+\htmlClass{new}{\text{loop of } 58;\ 6 \times 10 - 1 = 59} @@ tied to a prime
+  </pre>
+  <p data-pid="22aacc">Lag, shift and carry technique: <b>a recipe can carry more state than its output, as several earlier numbers added at fixed lags, a word mixed with shifted copies of itself, or a carry kept beside the digit; its loop is bounded by the number of states, not the number of outputs, and each must still pass the tests of footing 5.</b> Short lags, few shifts and small multipliers leave patterns that tests find.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·comp9.3.1</span><span class="ph understand">understand</span>Why can a recipe that carries several numbers of state have a loop far longer than its range of outputs?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30comp94">
+  <h2 class="sthead"><span class="stno">30comp94</span>Three Small Clocks Added</h2>
+  <p data-pid="9fc7cf">Randy has three small clock recipes, with loops of 4, 5 and 6. He adds their outputs, each written as a fraction of its own clock, and keeps only the part after the point. The sum repeats only when all three are back at their starts together, so its loop is the least common multiple of the three, as 5eng7’s bracelet repeats when every string has led.</p>
+  <pre class="lines" data-k="ember" data-label="this page: loops of 4, 5 and 6">
+\text{lcm}(4, 5, 6) = 60 @@ not 4 × 5 × 6 = 120
+\text{lcm}(4, 5, 7) = 140 = 4 \times 5 \times 7 @@ no shared factor (5eng5)
+\text{three clocks near } 30\,300:\ \text{loops } m - 1 @@ each even
+\htmlClass{new}{\text{lcm} \approx 6.95 \times 10^{12}} @@ a quarter of the product
+  </pre>
+  <p data-pid="b03145">A widely used recipe of the 1980s added three clocks with moduli 30269, 30307 and 30323, which share no factor. Their loops, one less than each, are all even, so the least common multiple is a quarter of the product, still near seven million million. That every combination of the three states turns up once in the long loop is the matching of remainders carried by rung 43.</p>
+  <p data-pid="9ce519">Adding helps a second way. If one part is spread evenly between 0 and 1 and the others are independent of it, the fractional part of the sum is spread evenly too, so a flaw in one part is hidden by the others. Later recipes added a clock, a shift recipe and a carry recipe in the same way. From here on, such a recipe is a <i>combined recipe</i>.</p>
+  <p data-pid="65e1a0">Combined technique: <b>add the outputs of several recipes as fractions and keep the fractional part; the sum loops after the least common multiple of their loops, which is their product only when the loops share no factor, and if any one part is even and independent of the rest, the sum is even.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·comp9.4.1</span><span class="ph understand">understand</span>Why is the loop of a combined recipe the least common multiple of its parts’ loops, and when is it their product?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30comp95">
+  <h2 class="sthead"><span class="stno">30comp95</span>Testing a Stream Against Fair Tosses</h2>
+  <p data-pid="601578">Sarah has a stream of bits from a recipe and asks whether it behaves like fair tosses. Each test counts something whose pattern under fair tosses is known, and asks 30s1’s question: how surprising is the count seen? The plainest counts the ones.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 10 000 bits, 5 110 ones">
+\text{fair: average } 5000,\ \text{spread } \tfrac{10\,000}{4} @@ binomial (30g3)
+z = \tfrac{5110 - 5000}{50} = 2.2 @@ width 50
+\htmlClass{new}{|z| \ge 1.96:\ \text{reject}} @@ surprise chance about 0.028
+  </pre>
+  <p data-pid="0525d6">Other tests count other things. Runs of like bits are counted as in 6stat46. The stream cut into blocks of four bits gives sixteen kinds of block, each expected equally often, and 30s4’s count in cells, with fifteen free cells, sets its line near 25.0. Pairs of neighbours, 00, 01, 10 and 11, are counted the same way. And each bit is compared with the bit d places later: under fair tosses they agree half the time, for every d.</p>
+  <p data-pid="6007f9">Batteries of a dozen or more such tests are run together. A fair source fails each test at the 0.05 line once in twenty, so one failure means little; a pattern of failures, or one test failed again and again, means much. And passing never makes a recipe safe for secrets: footing 2’s clock passes many tests and is read from a few outputs (43comp1).</p>
+  <p data-pid="1ad2e9">Fair-toss test technique: <b>count ones, runs, blocks, neighbour pairs and agreements at a lag in a stream, and compare each count with its pattern under fair tosses by the bell test or the count in cells; judge a source by its pattern of passes over many tests and runs, and remember that passing shows only that the tests found nothing.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·comp9.5.1</span><span class="ph understand">understand</span>Why does one failed test at the usual line say little about a source, and what does passing many tests fail to show?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30comp96">
+  <h2 class="sthead"><span class="stno">30comp96</span>A Fair Bit From a Biased Source, and What It Costs</h2>
+  <p data-pid="a75749">Mike’s noise source gives bits that are 1 with chance 0.7. 6stat31’s throw-again rule makes them fair: take bits in pairs, output 1 for 10, 0 for 01, and drop 11 and 00. Here is what it costs, and what it could cost at best.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a source with chance 0.7 of a one">
+\text{pair kept: } 2 \times 0.7 \times 0.3 = 0.42 @@ 
+\text{pairs per fair bit: } \tfrac{1}{0.42} \approx 2.4 @@ a wait for the first kept pair
+= 4.8 \text{ source bits a fair bit} @@ 
+h(0.7) \approx 0.88 \text{ bits a source bit} @@ 30comp1
+\htmlClass{new}{\text{best possible} \approx 1.13 \text{ source bits a fair bit}} @@ 
+  </pre>
+  <p data-pid="e16ae7">The rule wastes most of what the source holds: no method can get more than h(p) fair bits from each source bit, and the rule gets p(1 − p). Feeding the dropped pairs back in, by the same rule on what they still hold, closes most of the gap. A cheaper trick takes the or-but-not-both of two independent bits: with each 1 at chance ½ + e, the result is 1 at chance ½ − 2e², so 0.7 becomes 0.58.</p>
+  <p data-pid="c4e28a">All of it needs bits that come independently. If a 1 makes the next bit more likely 1, pairs 10 and 01 no longer have equal chances, and the output leans. From here on, to <i>clean</i> a source is to turn its biased bits into fair ones.</p>
+  <p data-pid="d685ff">Cleaning technique: <b>from independent bits with chance p of a one, keep pairs 10 and 01 as 1 and 0 and drop the rest, at a cost of 1/(p(1 − p)) source bits a fair bit, against the floor 1/h(p); or-but-not-both of two independent bits shrinks a lean e to 2e²; every method needs the bits to come independently.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·comp9.6.1</span><span class="ph understand">understand</span>What does the throw-again rule cost in source bits, how does that compare with the best possible, and what must be true of the source?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30comp97">
+  <h2 class="sthead"><span class="stno">30comp97</span>Pools of Gathered Noise</h2>
+  <p data-pid="baa400">Claire’s computer feeds its recipe with noise: the last digits of the times of key presses and disk replies. Two questions arise: how many bits of surprise does each event hold, and how can the recipe recover if someone has learned its state?</p>
+  <p data-pid="f87f8e">An onlooker guesses the likeliest value first. So each event is credited not with its average surprise but with the surprise of its likeliest value: if the commonest timing digit turns up once in 16, the event is worth 4 bits, however spread the rest are. From here on, this is an event’s <i>guess-proof bits</i>.</p>
+  <p data-pid="a1b8df">Someone who knows the state and sees most events can try every value of a small batch of unseen bits and keep up. So the events are dealt in turn into 32 pools, and on its rth reseed the recipe drains pool i only when 2ⁱ divides r, the schedule of 4comp26’s tapes. Pool i is drained every 2ⁱ reseeds and gathers 2ⁱ times as much.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 2 unseen bits a pool between reseeds">
+\text{pool } 0:\ 2 \text{ bits each reseed} @@ easily guessed
+\text{pool } i:\ 2 \times 2^i \text{ bits} @@ when it is drained
+2 \times 2^6 = 128 @@ pool 6 suffices
+\htmlClass{new}{64 \text{ reseeds at } 10 \text{ a second: under } 7 \text{ s}} @@ locked out again
+  </pre>
+  <p data-pid="24e96f">Pool technique: <b>credit each event with the surprise of its likeliest value, deal events in turn into many pools, and drain pool i on every reseed whose number 2ⁱ divides, so that some pool always gathers enough unseen bits to shut out anyone who learned the state, however slowly the unseen bits arrive and without needing to estimate their rate.</b> An older design used two pools and estimates; the many-pool design drops the estimates.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·comp9.7.1</span><span class="ph understand">understand</span>Why are events credited with the surprise of their likeliest value, and how do pools drained at different rates recover from a known state?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30comp98">
+  <h2 class="sthead"><span class="stno">30comp98</span>Fast Draws From a Bell</h2>
+  <p data-pid="50c86e">Jean’s simulation needs millions of bell-shaped draws a second. Both methods here rest on one fact. Pick a point evenly from the region under a curve f: by 30e2’s slices, the chance that its x lands in a thin strip is the strip’s area, f(x) times its width, so x has density in proportion to f. A point picked from a bigger box and kept only when it falls under the curve is still even on the region.</p>
+  <p data-pid="5ff40f">The first method stacks rectangles over half the bell, all of equal area, each as wide as the curve at its top, so the stack covers the curve with little to spare. Pick a rectangle evenly, which is fair because their areas are equal, and an x evenly across it. If x is narrower than the rectangle above, the point is under the curve whatever its height, so keep x at once: one multiply and one compare. Only the thin ragged edges, and the tail under the bottom one, need more work.</p>
+  <p data-pid="ba828a">The second picks (u, v) evenly in a box and keeps v/u when u² ≤ f(v/u). Changing variables to u and x = v/u (28k), with stretch factor u, the kept region over a strip of x has area f(x)/2 times the width, so x has density in proportion to f.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the bell, by a ratio">
+u^2 \le e^{-x^2/2} \iff v^2 \le -4u^2 \ln u @@ x = v/u
+0 < u \le 1,\ |v| \le \sqrt{2/e} \approx 0.858 @@ the box
+\text{region} = \tfrac12\sqrt{2\pi} \approx 1.253 @@ half the total of f (30j1)
+\htmlClass{new}{\text{kept: } \tfrac{1.253}{1.716} \approx 73\%} @@ of the points picked
+  </pre>
+  <p data-pid="d5558d">Under-the-curve technique: <b>a point picked evenly under a curve f has x with density in proportion to f; so cover f with equal-area stacked rectangles and keep at once any point inside the next rectangle’s width, or pick (u, v) evenly in a box and keep v/u when u² ≤ f(v/u), which by the change of variables has density in proportion to f.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·comp9.8.1</span><span class="ph understand">understand</span>Why does a point picked evenly under a curve give a draw with that curve’s density, and why must the stacked rectangles have equal areas?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30comp99">
+  <h2 class="sthead"><span class="stno">30comp99</span>Moves to Watch Out For</h2>
+  <p data-pid="38e505">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a long loop, so the stream is random}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; triples can still lie on a few planes (30comp92)
+\text{three clocks, so the loop is their product}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the least common multiple; even loops share a factor (30comp94)
+\text{one test failed, so the source is bad}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a fair source fails one test in twenty at that line (30comp95)
+\text{passes every test, so safe for secrets}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; passing shows only that the tests found nothing (30comp95)
+\text{throw-again on bits that stick together}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the rule needs independent bits, or the output leans (30comp96)
+\text{credit each event its average surprise}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; an onlooker guesses the likeliest value first (30comp97)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·comp9.9.1</span><span class="ph understand">understand</span>Which move above takes a stream that passes tests to be unpredictable, and what does passing really show?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">30·comp9.10.1</span><span class="tagq">do</span>Run the middle-square recipe from a seed of your own, find its tail and loop by stepping two copies at different speeds, and check the answer by listing the run.</div>
+  <div class="chq"><span class="chid">30·comp9.10.2</span><span class="tagq">make</span>Make a small multiply-and-add recipe on a clock of your choosing, plot its successive pairs, and count the lines they fall on for two choices of the multiplier.</div>
+  <div class="chq"><span class="chid">30·comp9.10.3</span><span class="tagq">converse</span>A source made of independent fair bits passes every test with the right share of failures. Decide whether a stream that passes every test with the right share of failures must be independent fair bits, and give a reason.</div>
+  <div class="chq"><span class="chid">30·comp9.10.4</span><span class="tagq">edge</span>Say what the throw-again rule gives as the chance of a one heads to either extreme, and what that does to the cost of each fair bit.</div>
+  <div class="chq"><span class="chid">30·comp9.10.5</span><span class="tagq">open</span>Nobody knows how to prove that any fast recipe cannot be told from fair tosses by any fast test. Say what such a proof would have to rule out, and what evidence you would accept meanwhile.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r30comp8.html">← 30·comp8 · how can a computer breed a solution?</a><a href="r30crypt.html">30·crypt · can a computer tell when a guess reads like English? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="1dc079">A recipe is a <b>pseudorandom number generator</b>, its starting number the <b>seed</b>, its loop the <b>period</b>. Squaring and keeping the middle is the <b>middle-square method</b>; stepping two copies at one and two steps is <b>Floyd’s cycle-finding algorithm</b>, the <b>tortoise and hare</b>. The clock recipe is a <b>linear congruential generator</b>, its full-loop conditions the <b>Hull and Dobell</b> conditions, the recipe with a = 65539 <b>RANDU</b>, and the sheets of its triples the <b>Marsaglia planes</b>, tested by the <b>spectral test</b>. Adding at lags is a <b>lagged Fibonacci generator</b>, shifting and mixing a <b>xorshift</b> generator, and the carry recipe <b>multiply-with-carry</b>. The three clocks added are the <b>Wichmann and Hill</b> generator; the clock, shift and carry added are <b>KISS</b>. The matching of remainders is the <b>Chinese remainder</b> result. Counting ones is the <b>monobit</b> or <b>frequency test</b>; others are the <b>runs test</b>, <b>poker test</b>, <b>serial test</b> and <b>autocorrelation test</b>, gathered in the <b>NIST</b> test suite, the <b>Diehard</b> tests and <b>TestU01</b>; the subject is <b>statistical randomness</b>. Cleaning is <b>randomness extraction</b>, the pair rule the <b>von Neumann extractor</b>, feeding dropped pairs back in the <b>Peres</b> extractor, and guess-proof bits <b>min-entropy</b>. The pools are <b>entropy pools</b>, the two-pool design <b>Yarrow</b> and the many-pool design <b>Fortuna</b>. The stacked rectangles are the <b>ziggurat algorithm</b>, and keeping v/u the <b>ratio of uniforms</b> method; keeping only points under a curve is <b>rejection sampling</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="110665">John von Neumann described the middle-square method around 1949 and the pair rule in 1951. Derrick Lehmer gave the multiply recipe in 1949; Thomas Hull and Alan Dobell gave the full-loop conditions in 1962. RANDU was spread by IBM in the 1960s, and George Marsaglia showed in 1968 that such triples fall on planes. Robert Floyd is credited with stepping two copies. Brian Wichmann and David Hill published their combined generator in 1982. Marsaglia also gave the multiply-with-carry recipe in the early 1990s, KISS in the 1990s, the Diehard tests in 1995, xorshift in 2003, and, with Wai Wan Tsang, the ziggurat in its fast form in 2000. Albert Kinderman and John Monahan gave the ratio of uniforms in 1977. Yuval Peres improved the pair rule in 1992. John Kelsey, Bruce Schneier and Niels Ferguson designed Yarrow in 1999, and Ferguson and Schneier designed Fortuna in 2003.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

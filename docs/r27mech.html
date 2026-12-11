@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>27·mech · How Does a Machine Keep Its Balance?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r27math3.html">← 27·math3 when must convex shapes overlap or hold a grid point?</a><a href="r27mech2.html">next: 27·mech2 how do linked bars, cables and needles place a point in space? →</a></p>
+  <div class="tags"><span class="tag vcls">vibration and balance</span><span class="tag mech">27·mech · mechanical engineering</span></div>
+  <h1>How Does a Machine Keep Its Balance?</h1>
+  <p data-pid="a20a9f">How does a machine keep its balance? A stick stood on a fingertip falls unless the finger moves under it, and the same is true of a robot on a cart, a car on one track, a bicycle and a walker. This page steadies a ball on a tilting beam and finds why pushing back in proportion is not enough; stands a stick on a cart by choosing where the roots of its rate statement go; holds a one-track car up with a spinning wheel; reads a bicycle’s steering as the same feedback, and takes the widest line through a bend; finds the point under a walker where the tipping turns cancel; and shows how a walker with no motor settles into a steady stride down a slope. It uses 27phys’s turning pushes and spin, 27·cb24’s rate statements near a resting place, and 21auto6, 21auto7 and 21auto4 on leaning, trail and grip.</p>
+  <p class="gesture" data-pid="acde96">Near upright, every one of these machines is a rate statement with a root that grows: it falls, slowly at first. Feedback adds terms that move that root to where solutions fade. Push back in proportion to the lean, and push back in proportion to how fast it leans; check the signs of the trial polynomial; and always ask whether the support can move fast enough, and far enough, to get back under the mass centre.</p>
+</header>
+
+<section class="class step" data-step="27mech1">
+  <h2 class="sthead"><span class="stno">27mech1</span>A Ball on a Tilting Beam</h2>
+  <p data-pid="8d6ce5">Joy builds a beam on a motor with a steel ball rolling along it and a sensor that reads where the ball is. She wants the ball to rest at the beam’s middle. A solid ball rolling down a small slope θ gains speed at five sevenths of gθ (13phys34).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s beam, x from the middle in metres">
+x^{\prime\prime} = \tfrac57 g\,\theta @@ rolling (13phys34)
+\theta = -0.5\,x:\ \ x^{\prime\prime} + 3.5\,x = 0 @@ tilt back in proportion
+x = A\cos(1.87\,t) + B\sin(1.87\,t) @@ swings for ever (24h2)
+\theta = -0.5\,x - 0.3\,x^{\prime}:\ \ x^{\prime\prime} + 2.1\,x^{\prime} + 3.5\,x = 0 @@ add the rate
+\htmlClass{new}{\lambda = -1.05 \pm 1.55\,i} @@ swings that fade (26·cb24.2)
+  </pre>
+  <p data-pid="d85de3">Tilting back in proportion to how far the ball is off centre gives a spring with no brake: the ball swings past the middle and back, about every 3.4 s, for ever. Tilting also in proportion to its speed adds the brake. Joy’s ball now settles, each swing smaller than the last by the share e^(−1.05 × 4.06) ≈ 0.014.</p>
+  <p data-pid="974e29">From here on, <i>lean feedback</i> pushes back in proportion to how far a machine is from where it should be, and <i>rate feedback</i> in proportion to how fast it is moving away. Rate-feedback technique: <b>a machine that obeys y″ = ky + u near a resting place, held by u = −Ky − Dy′, obeys y″ + Dy′ + (K − k)y = 0, and every solution fades exactly when D > 0 and K > k; lean feedback alone, D = 0, at best swings for ever.</b> The trial polynomial λ² + Dλ + (K − k) has both roots with real part below 0 exactly when both its numbers are above 0 (24h3, 26·cb24.2).</p>
+  <p data-pid="71019e">A real beam cannot jump to a new tilt: its motor takes time, which adds roots of its own, and too much feedback then swings again. The rate statement of the motor and beam together is one more row of the grid of 27·cb24.1.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·mech.1.1</span><span class="ph understand">understand</span>Why does feedback in proportion to the lean alone leave an unsteady machine swinging, and what must rate feedback add?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27mech2">
+  <h2 class="sthead"><span class="stno">27mech2</span>A Stick Upright on a Cart</h2>
+  <p data-pid="c3c204">Mike’s robot is a cart with a rod 1 m long standing on it on a hinge, its mass at the top. The cart can speed up or slow down at any rate a. Upright, the rod is at a resting place that falls apart.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s rod, θ its small lean forward">
+L\,\theta^{\prime\prime} = g\,\theta - a @@ gravity tips, the cart’s push rights
+a = 0:\ \ \lambda = \pm\sqrt{g/L} \approx \pm 3.13 @@ one root grows (24h3)
+a = 19.8\,\theta + 4\,\theta^{\prime} @@ cart chases the lean
+\theta^{\prime\prime} + 4\,\theta^{\prime} + 10\,\theta = 0 @@ 
+\htmlClass{new}{\lambda = -2 \pm \sqrt6\,i} @@ the growing root moved left
+  </pre>
+  <p data-pid="c804c8">Unheld, a lean grows like e^(3.13t): it trebles in about a third of a second. The cart must chase the lean, harder than gravity tips it, so its lean number must pass g, and it must also chase how fast the rod leans. That is 27mech1 with k = g/L.</p>
+  <p data-pid="6bc7fd">Cart-under technique: <b>a rod of length L on a hinge over a cart whose speed-up is a obeys Lθ″ = gθ − a near upright; with a = Kθ + Dθ′ it obeys Lθ″ + Dθ′ + (K − g)θ = 0, which holds exactly when K > g and D > 0; the support must move under the mass centre faster than gravity tips it over.</b></p>
+<div class="eqline c6" data-tex="\text{holds} \iff K &gt; g,\ D &gt; 0"></div>
+  <p data-pid="28451c">A taller rod falls more slowly, √(g/L) is smaller, which is why a broom is easier to balance on a hand than a pencil.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·mech.2.1</span><span class="ph understand">understand</span>Why must a cart chase the lean of a rod standing on it harder than gravity tips it, and what does the length of the rod change?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27mech3">
+  <h2 class="sthead"><span class="stno">27mech3</span>Bringing the Cart Home Too</h2>
+  <p data-pid="cafd08">Mike’s cart holds the rod up but drifts away across the floor, since nothing asked it to stay. He feeds back the cart’s place x and speed as well: four numbers, so four roots to place.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four gains for four roots, L = 1">
+x^{\prime\prime} = a,\ \ \theta^{\prime\prime} = g\theta - a @@ 
+a = k_1 x + k_2 x^{\prime} + k_3 \theta + k_4 \theta^{\prime} @@ 
+\lambda^4 + (k_4 - k_2)\lambda^3 + (k_3 - g - k_1)\lambda^2 @@ try e^(λt) in all four
+\quad +\, g k_2 \lambda + g k_1 = 0 @@ 
+(\lambda + 2)^4 = \lambda^4 + 8\lambda^3 + 24\lambda^2 + 32\lambda + 16 @@ roots wanted
+\htmlClass{new}{k_1 = 1.63,\ k_2 = 3.27,\ k_3 = 35.4,\ k_4 = 11.3} @@ match the numbers
+  </pre>
+  <p data-pid="ae4c40">Put e^(λt) for every quantity, as 27·cb24.1 did: the four samenesses have an answer not 0 exactly when the determinant of λI less the system’s grid is 0, and that is the polynomial above. Choose the roots, multiply out, and match each number: four samenesses in four gains.</p>
+  <p data-pid="7f7769">Root-placing technique: <b>to hold a machine whose rate statement near rest is x′ = Ax + bu, feed back u = k · x, and choose the gains so that det(λI − A − bk) is the polynomial with the roots you want; when every quantity can be reached by u, there is one choice of gains for each set of roots.</b> All the roots must have real part below 0, and roots far to the left ask for large, fast pushes the motor may not have.</p>
+  <p data-pid="1493bf">k₁ comes out above 0: to bring the cart back from ahead of home, it first speeds forward, which tips the rod back, and the rod’s lean then carries the cart home, as a rider steers away from a turn first (21auto64). The same method holds a double rod, six numbers and six roots; a rod on an arm swinging round in a level circle instead of a cart; and a rod with a heavy wheel at its top, sped up or slowed by a motor so that the wheel’s turning push (27phys2) rights the rod.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·mech.3.1</span><span class="ph understand">understand</span>How are feedback gains chosen to put every root of a balancing machine where it should be, and why must the cart first move away from home to return?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27mech4">
+  <h2 class="sthead"><span class="stno">27mech4</span>A Spinning Wheel That Holds a Car Up</h2>
+  <p data-pid="37b958">Evita sketches a car on one track of wheels, 1200 kg, its mass centre 0.6 m up. Inside spins a steel wheel of spin number I = 4.5 kg m² at 314 rad/s, on a frame a motor can swing about an upright line. A turning push at right angles to a spin turns the spin’s direction at the push over Iω (27phys9).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s car leaning 0.05 rad">
+\text{tipping push} = mgh\,\varphi = 1200 \times 9.8 \times 0.6 \times 0.05 @@ 
+= 353 \text{ N m} @@ 
+I\omega = 4.5 \times 314 \approx 1410 \text{ N m s} @@ 
+\Omega = \tfrac{353}{1410} \approx 0.25 \text{ rad/s} @@ the frame swings by itself
+\htmlClass{new}{\text{motor drives } \Omega \text{ faster:\ } I\omega\Omega > mgh\varphi} @@ the car is pushed upright
+  </pre>
+  <p data-pid="ff061f">Left alone, the spinning wheel only slows the fall: the tipping push swings the frame round, and when the frame reaches its stop the car falls. The motor must hurry the swing. Swinging the frame faster than the push alone would makes a turning push Iω times the swing rate, against the lean, which rights the car; then the frame is swung back while the car is upright.</p>
+  <p data-pid="9cf01e">Spin-hold technique: <b>a spinning wheel on a frame swung at rate Ω makes a turning push IωΩ at right angles to both, so a one-track machine is held upright by swinging the frame, faster than the tipping push alone would swing it, in the way whose push rights the lean; and in a bend it must let the machine lean in by tan φ = v²/(gr) (21auto61), not hold it upright.</b> Two wheels spun opposite ways, their frames swung opposite ways, cancel each other’s pushes when the car turns on the road, and keep their righting pushes.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·mech.4.1</span><span class="ph understand">understand</span>Why does a spinning wheel alone only slow the fall of a one-track machine, and how does swinging its frame faster hold the machine upright?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27mech5">
+  <h2 class="sthead"><span class="stno">27mech5</span>Steering Under the Fall</h2>
+  <p data-pid="f24ba4">Claire rides a bicycle at 5 m/s, its mass centre 1 m up and its wheels 1 m apart. When it leans, she steers into the lean. 21auto72 showed the trail does the same by itself; here the steering is read as the cart of 27mech2.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s bicycle, φ its lean, δ the steer">
+\text{patches speed sideways at } \tfrac{v^2}{w}\,\delta @@ turn radius w/δ
+h\,\varphi^{\prime\prime} = g\varphi - \tfrac{v^2}{w}\,\delta @@ the patches are the cart
+\delta = k\varphi + m\varphi^{\prime}: @@ steer into the lean
+h\varphi^{\prime\prime} + \tfrac{v^2 m}{w}\varphi^{\prime} + \big(\tfrac{v^2 k}{w} - g\big)\varphi = 0 @@ 
+k > \tfrac{gw}{v^2} = \tfrac{9.8}{25} \approx 0.39 @@ at 5 m/s
+\htmlClass{new}{\text{at } 2 \text{ m/s}:\ k > 2.45} @@ slow means large steers
+  </pre>
+  <p data-pid="c71559">Steer-under technique: <b>a moving two-wheeler is a rod on a cart whose sideways speed-up is v²/w times the steer; it holds when the steer follows the lean by more than gw/v² and also follows how fast it leans; so the faster it goes, the smaller the steer that holds it, and at a crawl no steer the bars allow is enough.</b> The trail’s self-steer and the front’s mass (21auto72) supply both parts without the rider, above the weave speed (21auto74).</p>
+  <p data-pid="88733f">The tyre adds its own trail: its sideways force acts a little behind the patch’s middle (21auto42), and that pull straightens the wheel. As grip runs out the force moves forward, so the steering goes light just before the tyre slides, a warning a rider learns to feel. A leaned round tyre also pushes toward its low side by its lean alone (21auto63).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·mech.5.1</span><span class="ph understand">understand</span>How is steering a moving two-wheeler the same feedback as moving a cart under a rod, and why does a slow two-wheeler need much larger steers?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27mech6">
+  <h2 class="sthead"><span class="stno">27mech6</span>The Widest Arc Through a Bend</h2>
+  <p data-pid="ef5fd0">Terry rides a motorcycle round a right-angle bend whose inner edge is a circle of radius 10 m and whose road is 8 m wide. How fast can he go? A turn of radius r asks for a sideways pull mv²/r, and the tyres give at most a share μ of the weight (21auto61), so v² ≤ μgr.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s bend, grip share μ = 1">
+\text{middle of the road: } r = 14 \text{ m} @@ 
+v = \sqrt{9.8 \times 14} \approx 11.7 \text{ m/s} @@ 
+\text{wide, touch the inner edge, wide: } @@ centre on the middle line
+R\,(1 - \tfrac{1}{\sqrt2}) = 18 - \tfrac{10}{\sqrt2} @@ touch both outer edges and the inner
+R \approx 37.3 \text{ m} @@ 
+\htmlClass{new}{v = \sqrt{9.8 \times 37.3} \approx 19.1 \text{ m/s}} @@ more than half as fast again
+  </pre>
+  <p data-pid="5f49fe">Widest-arc technique: <b>the fastest steady way through a bend is the arc of largest radius that fits the road, starting at the outer edge, touching the inner edge at the bend’s middle and ending at the outer edge, since the speed a grip share μ allows is √(μgr).</b> For a right-angle bend with inner radius a and outer radius b, the arc has radius (b − a/√2)/(1 − 1/√2).</p>
+  <p data-pid="519547">Braking for the bend shares the same grip. The tyre’s pull lies inside an oval (21auto44): braking and turning together can ask no more than the grip allows. So Terry brakes hardest in a straight line, just short of the slip that gives the most grip (21auto41), and as he leans in he eases the brake while the turn grows, keeping the total at the oval’s edge. From 30 m/s, braking at g to 19.1 m/s takes (30² − 19.1²)/(2 × 9.8) ≈ 27 m.</p>
+<div class="eqline c6" data-tex="a_{\text{brake}}^2 + \big(\tfrac{v^2}{r}\big)^2 \le (\mu g)^2"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·mech.6.1</span><span class="ph understand">understand</span>Why is the fastest way through a bend the widest arc that fits the road, and how must braking and turning share the grip on the way in?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27mech7">
+  <h2 class="sthead"><span class="stno">27mech7</span>The Point Where the Tipping Turns Cancel</h2>
+  <p data-pid="dfca4b">Sarah’s two-legged robot stands on one foot that runs from 0.05 m behind its ankle to 0.20 m ahead. Its mass centre is 0.8 m up, 0.05 m ahead of the ankle. It wants to speed up forward at 1.5 m/s². Will the foot stay flat?</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s robot, one mass">
+\text{about } P:\ (r - P) \times m(\mathbf g - r^{\prime\prime}) = 0 @@ turning pushes (27phys1, 27k3)
+p = x - \tfrac{h}{g}\,x^{\prime\prime} @@ level part, one mass
+p = 0.05 - \tfrac{0.8}{9.8} \times 1.5 \approx -0.072 \text{ m} @@ behind the heel
+\htmlClass{new}{\text{foot rolls back on its heel}} @@ lean forward first: x ≥ 0.072
+  </pre>
+  <p data-pid="9f485d">From here on, the <i>no-tip point</i> is the point on the floor about which gravity and the pushes that speed up the robot’s parts have no level turning push. The floor can push only through the foot, so the robot stands flat while the no-tip point lies inside the foot’s outline, the band of its corners (21comp21). Speeding up forward moves the point back; to do it Sarah’s robot must first lean its mass centre forward.</p>
+  <p data-pid="70ac50">No-tip-point technique: <b>for a walker of masses mᵢ at places (xᵢ, zᵢ), the no-tip point along the floor is p = Σmᵢ((zᵢ″ + g)xᵢ − xᵢ″zᵢ) / Σmᵢ(zᵢ″ + g), leaving out each part’s own spin; the walker stays flat on its foot exactly while p lies inside the foot’s outline, and a planned gait is one whose p stays inside.</b></p>
+<div class="eqline c6" data-tex="p = \dfrac{\sum m_i\big((z_i^{\prime\prime} + g)\,x_i - x_i^{\prime\prime} z_i\big)}{\sum m_i\,(z_i^{\prime\prime} + g)}"></div>
+  <p data-pid="161586">With both feet down the outline is the band round both feet, so a slow walker shifts its mass over the next foot before lifting the last one.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·mech.7.1</span><span class="ph understand">understand</span>Where is the point under a walker about which the tipping turns cancel, and why must it stay inside the outline of the foot?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27mech8">
+  <h2 class="sthead"><span class="stno">27mech8</span>Walking Downhill With No Motor</h2>
+  <p data-pid="0c1fa9">Jean’s wooden toy walks down a ramp by itself. Model it as a wheel with no rim: spokes 1 m long, 30° apart, its mass at the hub, on a slope of 5°. Each step it rolls over one spoke and lands on the next.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the rimless wheel, u = ω² just after landing">
+\omega_{\text{after}} = \omega_{\text{before}} \cos 30^\circ @@ spin about the new foot kept (27phys2)
+\omega_{\text{before}}^2 = u + \tfrac{4g}{L}\sin 15^\circ \sin 5^\circ @@ energy from the drop of one step
+u^{\prime} = 0.75\,(u + 0.884) @@ one step
+u^{*} = \tfrac{0.75 \times 0.884}{0.25} \approx 2.65 @@ the resting place
+\htmlClass{new}{u: 1 \to 1.41 \to 1.72 \to 1.96 \to \cdots \to 2.65} @@ each gap times 0.75
+  </pre>
+  <p data-pid="977b5b">Each landing keeps the spin about the new foot, since the floor’s push passes through it; the hub’s speed then keeps only its part square to the new spoke, cos 30°. Between landings the hub drops 2L sin 15° sin 5°. So each step loses a share of the energy and gains a fixed amount: the step map has slope 0.75, under 1, and its resting place pulls every start in (24m1). The wheel needs only enough spin to roll over the top, u above 2(g/L)(1 − cos 10°) ≈ 0.30.</p>
+  <p data-pid="9a379d">Stride technique: <b>a rimless wheel with spokes 2α apart on a slope γ has a step map u′ = cos²2α (u + (4g/L) sin α sin γ) for its squared spin just after landing; the map has slope under 1, so its resting place is a steady stride that every start fast enough to roll over pulls into, with no motor and no feedback.</b> A walker with two swinging legs and knees finds a steady gait the same way, with a grid for the slope of its step map in place of one number, holding when every stretch of that grid is under 1 in size.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·mech.8.1</span><span class="ph understand">understand</span>Why does a walker with no motor settle into a steady stride down a slope, and what decides whether it keeps going?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27mech9">
+  <h2 class="sthead"><span class="stno">27mech9</span>Moves to Watch Out For</h2>
+  <p data-pid="ef9ada">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{push back in proportion, and it will settle}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; lean feedback alone gives a spring with no brake; add rate feedback (27mech1)
+\text{chase the lean gently, so as not to overshoot}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the lean gain must pass what gravity tips, K > g (27mech2)
+\text{a spinning wheel alone holds the car up}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it only slows the fall until the frame stops; the frame must be driven (27mech4)
+\text{slow riding needs smaller steers}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the steer must pass gw/v², which grows as speed falls (27mech5)
+\text{the tightest line is the shortest, so the fastest}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; speed goes as the root of the radius; take the widest arc (27mech6)
+\text{mass centre over the foot, so it will not tip}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; speeding up moves the no-tip point; it, not the mass centre, must stay in the foot (27mech7)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·mech.9.1</span><span class="ph understand">understand</span>Which move above treats a balancing machine as held once its mass centre is over its support, and what must also be checked while it speeds up?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">27·mech.10.1</span><span class="tagq">do</span>Find the lean and rate gains that put both roots of a rod on a cart where you choose, and check them by the trial polynomial.</div>
+  <div class="chq"><span class="chid">27·mech.10.2</span><span class="tagq">make</span>Make the rate statement of a ball on a tilting beam whose motor takes time to tilt it, and find how large the lean gain may be before the ball swings again.</div>
+  <div class="chq"><span class="chid">27·mech.10.3</span><span class="tagq">converse</span>If every root of the trial polynomial has real part below zero, every solution fades. Turn it round for a polynomial of degree four: if every number in it is above zero, must every root have real part below zero? Prove it or find a counterexample.</div>
+  <div class="chq"><span class="chid">27·mech.10.4</span><span class="tagq">edge</span>Find what happens to a rimless wheel on a slope so shallow that its steady stride no longer rolls over the top, and say what the step map does there.</div>
+  <div class="chq"><span class="chid">27·mech.10.5</span><span class="tagq">open</span>How little feedback a walker on legs needs to stay up on rough ground is not settled. Choose a measure of “little”, and say what a walker with no motor would need to show to count.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r27math3.html">← 27·math3 · when must convex shapes overlap or hold a grid point?</a><a href="r27mech2.html">27·mech2 · how do linked bars, cables and needles place a point in space? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="c8f16c">Lean feedback is <b>proportional control</b> and rate feedback <b>derivative control</b>, together <b>PD control</b>; the beam is the <b>ball and beam</b> benchmark. The rod on a cart is the <b>inverted pendulum</b>, choosing gains for roots is <b>pole placement</b> by <b>state feedback</b>, and the roots are the <b>poles</b>; the first move away from home is a <b>non-minimum-phase</b> response. The rod on a level swinging arm is the <b>Furuta pendulum</b>, the two rods the <b>double inverted pendulum</b>, and the rod with a wheel an <b>inertia wheel pendulum</b> or <b>reaction wheel</b>. Evita’s car is a <b>gyrocar</b>, the frame a <b>gimbal</b>, its swing <b>precession</b>, and hurrying it <b>forced precession</b>; the rail cousin is the <b>gyro monorail</b>. The tyre’s own trail is <b>pneumatic trail</b>, its push from lean <b>camber thrust</b>; the widest arc is the <b>racing line</b>, the inner touch the <b>apex</b>, braking just short of slip <b>threshold braking</b>, and easing the brake while turning in <b>trail braking</b>; the oval is the <b>friction circle</b>. The no-tip point is the <b>zero moment point</b>, and the foot’s outline the <b>support polygon</b>. Walking with no motor is <b>passive dynamic walking</b>, the spoked model the <b>rimless wheel</b>, the step map a <b>Poincaré map</b>, and the steady stride a <b>limit cycle</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="1bc0a5">Louis Brennan built a gyro-balanced monorail car in the 1900s, and Pyotr Shilovsky a gyrocar about 1912, shown in London in 1914. The rod on a cart became the standard test of feedback in the 1960s. Katsuhisa Furuta built his swinging-arm rod about 1992. Miomir Vukobratović brought in the zero moment point about 1968, naming it in the early 1970s. Tad McGeer showed walking with no motor in 1990, from toys that walked down ramps long before.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

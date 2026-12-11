@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>22·logi2 · How Many Trips Will a New Town Make?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r22econ3.html">← 22·econ3 when does a chain of passing it on run out?</a><a href="r22logi3.html">next: 22·logi3 when should the old lorry be replaced? →</a></p>
+  <div class="tags"><span class="tag vcls">routing and transport</span><span class="tag logi">22·logi2 · logistics</span></div>
+  <h1>How Many Trips Will a New Town Make?</h1>
+  <p data-pid="97669f">How many trips will a new town make? Before a road or a bus line is built, a planner must say how many people will travel, from where, to where. 14cvl9 shared one zone’s trips among the others by pull and named the four steps a planner runs; this page builds the first step, counting trips from households of each kind and from the jobs and shops that draw them. It then fits the pull between two places from counted trips, grows a whole town round from the jobs that bring it there, round after round, until 15i’s endless ratio sum says where it settles, and follows one new home down the chain of moves it sets off.</p>
+  <p class="gesture" data-pid="ff4f05">Count trips from rates that belong to kinds of household, not to the town as a whole, and make the trips drawn add to the trips made. When each round of jobs, households or moves is a fixed share of the round before, the whole chain is the first round over one less that share, as in 22econ1.</p>
+</header>
+
+<section class="class step" data-step="22logi21">
+  <h2 class="sthead"><span class="stno">22logi21</span>Trips Counted From Households by Kind</h2>
+  <p data-pid="2a635e">Claire plans a new zone of 3000 homes. A survey of an older town counted the trips its households make from home on a weekday, and found that two things matter most: how many people live in the home, and whether it has a car. She sorts the households into four kinds and takes each kind’s average.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>kind of household</th><th>trips a day</th><th>homes in the new zone</th><th>trips</th></tr>
+    <tr><th>1 or 2 people, no car</th><td>3</td><td>400</td><td>1200</td></tr>
+    <tr><th>1 or 2 people, a car</th><td>6</td><td>800</td><td>4800</td></tr>
+    <tr><th>3 or more, no car</th><td>6</td><td>300</td><td>1800</td></tr>
+    <tr><th>3 or more, a car</th><td>10</td><td>1500</td><td>15000</td></tr>
+    <tr><th>all</th><td></td><td>3000</td><td>22800</td></tr>
+  </table></div>
+  <p data-pid="5df635">The older town has fewer cars and smaller households. Its one average rate, say 5.5 trips a home, would give 16 500 trips for the new zone, far below 22 800. A single rate is a weighted mean (5stat6), and its weights are the old town’s mix, not the new one’s.</p>
+  <p data-pid="0e1d80">From here on, a <i>rate by kind</i> is the average trips a day of households of one kind, from a survey. Rate-by-kind technique: <b>sort households into kinds by what most changes their travel, take each kind’s rate from a survey of households like them, multiply each rate by the count of that kind in the zone, and add.</b> The rates carry over from one town to another; the mix does not.</p>
+<div class="eqline c6" data-tex="\text{trips made} = \textstyle\sum_{\text{kinds}} \text{rate} \times \text{homes}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·logi2.1.1</span><span class="ph understand">understand</span>Why are a zone’s trips counted from rates for kinds of household rather than from one rate for all, and how are the rates combined?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22logi22">
+  <h2 class="sthead"><span class="stno">22logi22</span>Trips Drawn, and the Four Steps</h2>
+  <p data-pid="fe0c6b">Every trip from home ends somewhere. Claire’s new town has three zones, and its homes make 30 000 trips a day in all. She estimates the trips each zone draws from a second survey: about 3 trips a day for each job there, and 1 for each home.</p>
+  <pre class="lines" data-k="ember" data-label="this page: trips drawn, then matched">
+18\,500 + 7500 + 4500 = 30\,500 @@ centre, mill, hill
+\tfrac{30\,000}{30\,500} \approx 0.984 @@ one factor for every zone
+\htmlClass{new}{18\,197 + 7377 + 4426 = 30\,000} @@ drawn now equals made
+  </pre>
+  <p data-pid="a78c83">Drawing rates come from a different survey and never match exactly. The trips made are trusted more, because households are counted better than jobs, so the drawn trips are scaled to them.</p>
+  <p data-pid="d6593c">Four-step technique: <b>count the trips each zone makes from rates by kind and the trips each zone draws from rates on jobs and homes, scale the drawn trips by one factor so their total equals the trips made, and pass the two lists on: share them between zones by pull (14cvl9), split them among car, bus and foot, and load the car trips onto roads until no driver gains by switching (8logi31).</b> Each step takes the one before as given, so an error in the first is carried through all four.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·logi2.2.1</span><span class="ph understand">understand</span>How are the trips a zone draws estimated and made to agree with the trips made, and what do the later three steps do with them?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22logi23">
+  <h2 class="sthead"><span class="stno">22logi23</span>Pull Fitted From Counted Trips</h2>
+  <p data-pid="40672c">Jean counts trips between three towns. Town A has 40 000 people; towns B and C have 10 000 each. B is 10 km from A and C is 20 km. On a weekday 2000 trips go between A and B, and 600 between A and C.</p>
+  <p data-pid="514152">14cvl9 and 15econ66 took the pull as size over distance squared. Write instead that the trips between two places are a constant times the two sizes multiplied, over the distance to a power b, and let the counts choose b. B and C have equal sizes, so only the distances differ.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s towns">
+\tfrac{2000}{600} = \left(\tfrac{20}{10}\right)^b @@ the sizes cancel
+b = \tfrac{\ln(10/3)}{\ln 2} \approx 1.74 @@ take logs (17c)
+\tfrac{10}{1 + 4^{1/1.74}} \approx 3.1 \text{ km from B} @@ equal pull between A and B
+\htmlClass{new}{\text{with } b = 2:\ \tfrac{10}{1 + 2} \approx 3.3} @@ 15econ66’s line
+  </pre>
+  <p data-pid="4f7dc7">Fitted-pull technique: <b>the trips between two places are a constant times their two sizes multiplied over the distance to a power b; for two pairs of equal sizes, b is the log of the ratio of their trips over the log of the ratio of their distances; and the line of equal pull between two centres a distance D apart lies D over one plus (larger over smaller) to the power 1/b from the smaller.</b> The constant then comes from any one pair. The power differs between trips to work, to shops and to visit, so each purpose is fitted on its own.</p>
+<div class="eqline c6" data-tex="T = k\,\frac{P_1 P_2}{d^{\,b}}, \qquad x = \frac{D}{1 + (P_A/P_B)^{1/b}}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·logi2.3.1</span><span class="ph understand">understand</span>How is the power of distance in the pull between places fitted from counted trips, and where does the line of equal pull between two centres lie for any power?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22logi24">
+  <h2 class="sthead"><span class="stno">22logi24</span>Jobs That Bring Homes That Bring Jobs</h2>
+  <p data-pid="688d1b">Randy plans a town round a new works with 1000 jobs that sell to the outside world. Each job brings a household to live nearby; some households hold two workers, so there are 0.8 households for each job. Each household needs shops, schools and repairs: 0.4 jobs that serve the town for each household.</p>
+  <p data-pid="18ec1f">Those service jobs bring households of their own, which need more service jobs, and so on. Each round multiplies the jobs by 0.8 times 0.4.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s town, round by round">
+1000,\ 320,\ 102.4,\ \ldots @@ each round 0.32 of the last
+\text{jobs} = \tfrac{1000}{1 - 0.32} \approx 1471 @@ endless-ratio-sum (15i3)
+\htmlClass{new}{\text{homes} = 0.8 \times 1471 \approx 1176} @@ every worker needs a home
+  </pre>
+  <p data-pid="7c7756">Town-round technique: <b>start from the jobs that serve the outside world; house their workers at a households a job, give those households b service jobs each, and repeat; each round multiplies the jobs by ab, so when ab is below one the town settles at the outside jobs over one less ab, with a times that many households.</b> To place them, put each round’s households in zones by their pull from where that round’s jobs are (14cvl9), and that round’s service jobs by pull from where the homes are.</p>
+  <p data-pid="aa5b5e">Each zone’s share of a round is at most the round, and the rounds shrink by ab, so each zone’s running total climbs under a ceiling and settles (22a2, 22e1). Planners stop after a few rounds, and cap each zone at the homes its land can hold, moving the rest to the next most pulled zone.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·logi2.4.1</span><span class="ph understand">understand</span>How do rounds of jobs and households settle into a whole town, and what decides where each round is placed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22logi25">
+  <h2 class="sthead"><span class="stno">22logi25</span>One New Home, a Chain of Moves</h2>
+  <p data-pid="db277c">Evita’s town builds one new house. A family moves in from a flat in the town, and the flat is empty. A couple moves into the flat from a rented room, and the room is empty. Each empty home is filled from within the town with chance 0.6, which passes the empty place on; with chance 0.4 it is filled by a household new to the town, or left empty, and the chain ends.</p>
+  <pre class="lines" data-k="ember" data-label="this page: moves set off by one house">
+1 + 0.6 + 0.36 + \cdots = \tfrac{1}{0.4} = 2.5 @@ endless-ratio-sum (15i3)
+\htmlClass{new}{\text{average moves} = 2.5} @@ fresh-try (15stat31), ending as the try that works
+  </pre>
+  <p data-pid="3fa14d">Dearer homes are filled from within more often, by households trading up, and cheaper ones more often by newcomers. Say the chance the chain goes on changes from step to step but always lies between 0.5 and 0.7. The chance of reaching step k is a product of k such chances, which is 22econ3’s between-shares bracket.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a chance that changes">
+\tfrac{1}{1 - 0.5} \le \text{average moves} \le \tfrac{1}{1 - 0.7} @@ between-shares (22econ3)
+\htmlClass{new}{2 \le \text{average moves} \le 3.33} @@ 
+  </pre>
+  <p data-pid="0f30c4">From here on, an <i>empty-home chain</i> is the run of moves that one new home sets off. Empty-home technique: <b>if each empty home is filled from within with chance p, the chain from one new home sets off on average 1/(1 − p) moves; if the chance changes from step to step but stays between b and c, the average lies between 1/(1 − b) and 1/(1 − c).</b> Following the chain through tiers of home, each with its own chances of moving to each other tier, is a chain between states, which rung 30 carries.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·logi2.5.1</span><span class="ph understand">understand</span>How many moves does one new home set off on average when each empty home is filled from within with a fixed chance, and what if that chance changes from step to step?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22logi26">
+  <h2 class="sthead"><span class="stno">22logi26</span>Moves to Watch Out For</h2>
+  <p data-pid="91207a">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{one trip rate for the whole town}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the mix of kinds differs between zones; rate each kind (22logi21)
+\text{trips drawn used as estimated}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; scale them so they add to the trips made (22logi22)
+\text{the power of distance is always two}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; fit it from counted trips, for each purpose (22logi23)
+\text{jobs} = \text{outside jobs} \times (1 + ab)\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; that stops after one round; the total is over one less ab (22logi24)
+\text{one new home, one move}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the chain sets off 1/(1 − p) moves on average (22logi25)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·logi2.6.1</span><span class="ph understand">understand</span>Which move above stops a chain of rounds after its first round, and which footing adds the rest?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">22·logi2.7.1</span><span class="tagq">do</span>Fit the power of distance from counted trips between two pairs of places of equal size, and find the line of equal pull between two centres with that power.</div>
+  <div class="chq"><span class="chid">22·logi2.7.2</span><span class="tagq">make</span>Make a table of rates for households of four kinds and two zones with different mixes, and show how far one shared average rate misses each zone’s trips.</div>
+  <div class="chq"><span class="chid">22·logi2.7.3</span><span class="tagq">converse</span>When each round of jobs and households is a fixed share below one of the round before, the town settles. Decide whether a town that settles must shrink by a fixed share each round, and give a reason or an example.</div>
+  <div class="chq"><span class="chid">22·logi2.7.4</span><span class="tagq">edge</span>Say what the town rounds give as households per job times service jobs per household nears one, and what in a real town would stop the growth first.</div>
+  <div class="chq"><span class="chid">22·logi2.7.5</span><span class="tagq">open</span>How far the moves set off by dear new homes reach households in the cheapest homes is argued over. Say what records of moves you would gather to measure it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r22econ3.html">← 22·econ3 · when does a chain of passing it on run out?</a><a href="r22logi3.html">22·logi3 · when should the old lorry be replaced? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="1a726c">Counting trips from rates is <b>trip generation</b>; rates by kind of household are <b>cross-classification</b> or <b>category analysis</b>; trips made and drawn are <b>productions</b> and <b>attractions</b>, and scaling one to the other is <b>balancing</b>. The four steps are the <b>four-step model</b> of <b>transportation forecasting</b>: trip generation, <b>trip distribution</b>, <b>mode choice</b> and <b>route assignment</b>. The fitted pull is the <b>gravity model</b>, the fall with distance <b>distance decay</b>, and the line of equal pull the <b>breaking point</b> of <b>Reilly’s law of retail gravitation</b>. The town rounds are the <b>Lowry model</b> of <b>land-use forecasting</b>, built on the <b>economic base</b> split of <b>basic</b> and <b>non-basic</b> jobs; the form with rounds summed at once is the <b>Garin and Lowry model</b>. The empty-home chain is a <b>vacancy chain</b>, and homes passing down to households with less is <b>filtering</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="9f9074">The Detroit area traffic study of 1953 and the Chicago Area Transportation Study, begun in 1955, built the four-step model. Rates by kind of household were set out by H. J. Wootton and G. W. Pick in 1967. Henry Carey compared the pull between places to gravity in 1858; William J. Reilly gave his law of retail gravitation in 1931, and Paul D. Converse the breaking point formula in 1949. Ira S. Lowry published <i>A Model of Metropolis</i> for the RAND Corporation in 1964, and Robert Garin summed its rounds in 1966. John B. Lansing, Charles Wade Clifton and James N. Morgan followed the moves from new homes in <i>New Homes and Poor People</i> (1969), and Harrison White gave the general study of vacancy chains in <i>Chains of Opportunity</i> (1970).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

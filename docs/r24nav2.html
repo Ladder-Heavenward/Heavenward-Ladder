@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>24·nav2 · How Do You Steady a Jumpy Sensor or a Wandering Course?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r24mech.html">← 24·mech how thick must a pressure vessel be?</a><a href="r24nav3.html">next: 24·nav3 what makes ships, air and water bob at their own pace? →</a></p>
+  <div class="tags"><span class="tag vcls">position fixing</span><span class="tag nav">24·nav2 · navigation</span></div>
+  <h1>How Do You Steady a Jumpy Sensor or a Wandering Course?</h1>
+  <p data-pid="8be096">How do you steady a jumpy sensor or a wandering course? A boat’s compass swings with every wave while its rate sensor drifts; a chart plotter gets a new position each second, each a few metres off; and a small yacht must hold its angle to the wind for days with no one at the helm. Each is steadied by feedback: a reading pulled a share of the way toward another, a guess corrected by a share of its miss, a rudder turned against a vane. This page writes each as a first-order rate statement or a step rule and reads off how fast errors die and what they leave behind, with 24h1’s shift-to-rest, 24elec3’s droop, 17aero73’s blend and 24h3’s trial.</p>
+  <p class="gesture" data-pid="44df47">Let the quick reading carry the changes and the slow reading carry the level. Every correction moves the guess a share of the way toward what was seen, so its error obeys a rate statement or a step rule. Solve it and read off three things: how fast an old error dies, what a steady push leaves behind, and how much of the jitter gets through.</p>
+</header>
+
+<section class="class step" data-step="24nav21">
+  <h2 class="sthead"><span class="stno">24nav21</span>Quick From the Rate Sensor, Steady From the Compass</h2>
+  <p data-pid="4aa36d">Mike’s boat shows its heading from two sensors. A magnetic compass is right on average but swings with every roll and wave. A rate sensor reads how fast the boat turns, smoothly, but its small steady bias b adds up as time passes (21space53). 17aero73 blended a rate sensor with a gravity sensor in steps, pulling a small share each step. Here the same blend is written as a rate statement, with h the shown heading, θ the true one, ω the rate reading and c the compass reading.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the blend and its error">
+h^{\prime} = \omega + k\,(c - h) @@ carry by the rate, pull toward the compass
+\omega = \theta^{\prime} + b,\ \ c = \theta + n @@ each reading: truth plus bias, or plus jitter
+e = h - \theta:\ \ e^{\prime} = -ke + b + kn @@ the truth’s turning drops out
+\htmlClass{new}{\text{steady } b,\ n = 0:\ e \to \tfrac{b}{k}} @@ shift-to-rest (24h1)
+  </pre>
+  <p data-pid="cdea8d">However fast the boat turns, the blend does not fall behind. Compare smoothing the compass alone, h′ = k(c − h). In a steady turn at rate Ω its error obeys e′ = −Ω − ke, so it settles Ω/k behind: 24elec3’s droop.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a turn at 3° a second, k = 0.1 a second">
+\text{compass smoothed alone: behind by } 30^\circ @@ Ω/k
+\text{blend: behind by } 0 @@ the rate sensor carries the turn
+b = 0.05^\circ/\text{s}:\ \text{off by } 0.5^\circ @@ b/k, the price of the rate sensor
+\htmlClass{new}{\text{a } 10^\circ \text{ swing lasting } 1 \text{ s}:\ \text{at most } 1^\circ} @@ k times 10° times 1 s
+  </pre>
+  <p data-pid="959a82">From here on, the <i>blend time</i> is 1/k. Changes slower than the blend time come through from the compass, quicker ones from the rate sensor, and the two shares always add to one, which is why nothing lags. A larger k shrinks the bias’s offset but lets more of the compass’s swing through. Taken in steps of Δt, the statement is 17aero73’s rule, with a share kΔt pulled each step.</p>
+  <p data-pid="85492d">Two-sensor blend technique: <b>carry the estimate by the quick sensor’s rate and pull it toward the slow sensor at k times the gap, h′ = ω + k(c − h); its error then obeys e′ = −ke + b + kn, so the truth’s own changes never lag, an old error dies as e^(−kt), a steady rate bias b leaves an offset b/k, and jitter on the slow sensor moves the estimate by at most k times its size times how long it lasts.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·nav2.1.1</span><span class="ph understand">understand</span>Why does a blend of a rate sensor and a slow sensor not fall behind a steady turn, when smoothing the slow sensor alone does?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24nav22">
+  <h2 class="sthead"><span class="stno">24nav22</span>One Share for Place, One for Speed</h2>
+  <p data-pid="e04ea9">Jean’s chart plotter gets a position fix z from satellites every second, each a few metres off at random, and shows a smooth track and a speed over the ground. It keeps two guesses, the place x and the speed v, and at each fix it does four things. From here on, the <i>miss</i> is the fix less the predicted place, and the <i>two-share tracker</i> is this rule.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one step of the tracker">
+\hat x = x + vT @@ predict: carry the place by the speed
+r = z - \hat x @@ the miss
+x \leftarrow \hat x + \alpha\,r @@ move the place a share α of the miss
+v \leftarrow v + \tfrac{\beta}{T}\,r @@ move the speed a share β of it, over T
+\htmlClass{new}{x = 100,\ v = 3,\ z = 106:\ x \to 104.8,\ v \to 3.3} @@ α = 0.6, β = 0.1, T = 1 s
+  </pre>
+  <p data-pid="0432fb">21space54 moved a bias guess by a share of the miss; here the speed guess is moved the same way. Does an old error die away? Take a boat at a steady speed and fixes with no jitter, and let p be the error of each prediction. The miss is then −p, and two steps of the rule tie three errors in a row.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the errors from step to step">
+p_{n+1} = (1 - \alpha)p_n + T e_v - \beta p_n @@ e_v the speed’s error before the step
+T e_v = p_n - (1 - \alpha)p_{n-1} @@ from the step before
+p_{n+1} = (2 - \alpha - \beta)p_n - (1 - \alpha)p_{n-1} @@ 
+p_n = \rho^n:\ \ \rho^2 - (2 - \alpha - \beta)\rho + (1 - \alpha) = 0 @@ a trial, as in 24h3
+\htmlClass{new}{\alpha = 0.6,\ \beta = 0.1:\ \rho = 0.8,\ 0.5} @@ the error shrinks by 0.8 a step
+  </pre>
+  <p data-pid="87afd4">With both roots less than 1 in size, every error dies away, here to about a tenth in ten steps. That holds exactly when α and β are above 0 and 2α + β is below 4. Shares past that bound overshoot further each step: with α = 0.6 and β = 3 a root is near −1.29, and the error grows, flipping sign every step. When the trial equation has no real root the errors swing as they die, and that case is held in trust until rung 26, as in 24h3.</p>
+  <p data-pid="5ad7aa">Two-share technique: <b>keep a place and a speed; at each fix predict the place by the speed, take the miss, and move the place by a share α of it and the speed by a share β of it over the step; the prediction’s error then obeys p_(n+1) = (2 − α − β)p_n − (1 − α)p_(n−1), and it dies away when both roots of ρ² − (2 − α − β)ρ + (1 − α) = 0 are less than 1 in size, which needs α and β above 0 and 2α + β below 4.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·nav2.2.1</span><span class="ph understand">understand</span>How does a tracker with one share for place and one for speed correct each fix, and what decides whether its errors die away?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24nav23">
+  <h2 class="sthead"><span class="stno">24nav23</span>Small Shares Smooth, Large Shares Keep Up</h2>
+  <p data-pid="9fd870">Jean’s boat speeds up leaving harbour at a steady a. The tracker’s speed guess can grow only by β times the miss over T. To keep pace with the boat it must grow by aT every step, so in steady following the miss settles where the two are equal.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the lag while speeding up">
+\tfrac{\beta}{T}\,r = aT @@ the speed guess keeps pace
+r = \tfrac{aT^2}{\beta} @@ the steady miss
+a = 0.1 \text{ m/s}^2,\ T = 1 \text{ s},\ \beta = 0.1:\ r = 1 \text{ m} @@ 
+\htmlClass{new}{\beta = 0.02:\ r = 5 \text{ m}} @@ smoother, and further behind
+  </pre>
+  <p data-pid="c49d1b">At a steady speed there is no lag at all, since the speed guess settles on the speed and the miss on 0. Smaller shares let each jumpy fix move the guesses less, so the shown track and speed are steadier, but the tracker answers a real change more slowly and lags further behind it. Larger shares keep up and pass more jitter. Which pair is best for a given jitter and a given way of speeding up is carried by 31·nav’s blend, which works the shares out from how widely each reading scatters.</p>
+  <p data-pid="eb6557">Lag-and-smooth technique: <b>a two-share tracker follows a steady speed with no lag, but under a steady change of speed a its miss settles at aT²/β, since the speed guess must grow by aT a step through β times the miss over T; smaller shares smooth the jitter more and lag more, and larger ones keep up and pass more jitter.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·nav2.3.1</span><span class="ph understand">understand</span>Why does a two-share tracker fall behind a steadily speeding boat but not a steadily moving one, and what does shrinking the shares trade?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24nav24">
+  <h2 class="sthead"><span class="stno">24nav24</span>A Vane That Steers the Boat</h2>
+  <p data-pid="339961">Claire sails a small yacht across an ocean alone. At the stern a flat board on a pivot is set edge-on to the felt wind (21marine4) when the boat is on the course she wants. When the boat wanders off by an angle ψ, the felt wind meets the board on one side, it tips, and a linkage turns the rudder to bring the boat back. No power is used but the wind’s. From here on, a <i>vane gear</i> is such a gear.</p>
+  <p data-pid="219b52">Take the felt wind’s angle to the boat as changing by about ψ, the rudder as turning G times that, and the boat as turning at K times the rudder angle.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the vane’s loop">
+\psi^{\prime} = -KG\,\psi @@ the rudder turned against the wander
+\psi = \psi_0\,e^{-KGt} @@ growth at its own rate (24a3)
+\psi^{\prime} = w - KG\,\psi @@ sails pushing the bow round, w steady
+\htmlClass{new}{\psi \to \tfrac{w}{KG}} @@ a droop (24elec3)
+  </pre>
+  <p data-pid="789981">So while the sails push the boat round it holds a little off the set course, and Claire trims the sails until the boat nearly balances and the vane has little to do. The vane holds an angle to the felt wind, not a compass course: when the wind swings, the boat swings with it. A gust swings the felt wind aft (21marine4), and the vane turns the boat toward the wind, which also eases the gust’s push. A vane alone pushes weakly, so most gears let it turn a blade hanging in the water, which the flow past swings hard to one side and which pulls the tiller by lines: the water does the work. Downwind the felt wind is light and the vane weak. With too high a gain, or a vane and boat that answer late, the boat swings past the course and weaves; how much to damp such a swing is rung 26’s, as in 21space55.</p>
+  <p data-pid="d62599">Vane-steering technique: <b>a vane set edge-on to the felt wind turns the rudder against any wander, so the heading error obeys ψ′ = −KGψ and dies as e^(−KGt); a steady turning push from the sails leaves a droop w/KG, removed by trimming the sails to balance; the boat holds an angle to the felt wind, not a compass course, and too high a gain or a late answer makes it weave.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·nav2.4.1</span><span class="ph understand">understand</span>Why does a wind vane steer a boat back without power, and what does it hold steady: a compass course or something else?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24nav25">
+  <h2 class="sthead"><span class="stno">24nav25</span>Moves to Watch Out For</h2>
+  <p data-pid="b0cf2a">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{smooth the compass harder to steady the heading}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; smoothing alone lags a steady turn by Ω/k; blend in the rate sensor (24nav21)
+\text{the compass cancels the rate bias completely}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a steady bias b leaves an offset b/k, smaller as k grows (24nav21)
+\text{raise both shares to settle faster}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; past 2α + β = 4 each step overshoots further than the last (24nav22)
+\text{take the miss before predicting}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; predict the place by the speed first, then take the miss against the prediction (24nav22)
+\text{a steady speed leaves a steady lag}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only a change of speed does: aT²/β (24nav23)
+\text{the vane holds a compass course}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it holds an angle to the felt wind; a wind shift turns the boat (24nav24)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·nav2.5.1</span><span class="ph understand">understand</span>Which move above takes the miss before the prediction is made, and why must the prediction come first?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">24·nav2.6.1</span><span class="tagq">do</span>Choose a blend time, a rate bias and a swing on the slow sensor, find the offset and the most the swing can move the estimate, and find the blend time that makes the two equal.</div>
+  <div class="chq"><span class="chid">24·nav2.6.2</span><span class="tagq">make</span>Make up a pair of shares for a two-share tracker, find the roots of its trial equation, and run a few steps by hand to check that the errors shrink as fast as the larger root says.</div>
+  <div class="chq"><span class="chid">24·nav2.6.3</span><span class="tagq">converse</span>A tracker whose errors die away has shares inside the settling bound. Decide whether shares inside the bound always give a tracker that is good to use, and give a reason.</div>
+  <div class="chq"><span class="chid">24·nav2.6.4</span><span class="tagq">edge</span>Say what the two-sensor blend becomes as its pull rate heads to zero, and as it grows without end.</div>
+  <div class="chq"><span class="chid">24·nav2.6.5</span><span class="tagq">open</span>A vane holds the felt-wind angle. Say how you would make a gear hold a compass course with no power, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r24mech.html">← 24·mech · how thick must a pressure vessel be?</a><a href="r24nav3.html">24·nav3 · what makes ships, air and water bob at their own pace? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="8f5be5">The two-sensor blend is a <b>complementary filter</b>, the blend time its <b>time constant</b>, and the frequency where the two shares cross the <b>crossover frequency</b>; the rate sensor is a <b>gyroscope</b>, and joining readings of different sensors is <b>sensor fusion</b>. The two-share tracker is the <b>alpha-beta filter</b> (also the g-h filter), the miss its <b>residual</b>, and the steady miss under steady speeding up its <b>lag error</b>; with shares worked out from the scatter it becomes a <b>Kalman filter</b>. The vane gear is <b>wind-vane self-steering</b> or a <b>self-steering gear</b>, the blade in the water a <b>servo-pendulum</b>, the felt wind the <b>apparent wind</b>, the droop the <b>steady-state error</b>, and weaving a <b>yaw oscillation</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="3f5118">Blends of a gyroscope with a slower, steadier reference were used in aircraft instruments in the twentieth century. Jerry Sklansky set out the alpha-beta tracker for radar in 1957, and Rudolf Kálmán published the filter with worked-out shares in 1960. Vane gears were first used on model yachts. Herbert Hasler built a servo-pendulum gear for his yacht in the late 1950s and used it in the first single-handed race across the Atlantic in 1960.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

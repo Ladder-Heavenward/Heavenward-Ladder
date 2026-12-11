@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30·logi5 · How Do Queues in a Network Pass Customers On?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r30logi4.html">← 30·logi4 does a steadier clerk shorten the line?</a><a href="r30logi6.html">next: 30·logi6 when should a part be replaced before it breaks? →</a></p>
+  <div class="tags"><span class="tag vcls">queues</span><span class="tag logi">30·logi5 · logistics</span></div>
+  <h1>How Do Queues in a Network Pass Customers On?</h1>
+  <p data-pid="5a4890">How do queues in a network pass customers on? A bike leaves the front desk for the bench, the bench for the test stand, and a failed test sends it back to the bench. A cart in a workshop goes round and round the same three stations. A call that finds the direct lines busy climbs to a bigger exchange. 30o4 settled a line at one window. This page balances the flows to find what each station of a network receives, treats each as its own window, works a loop with a fixed number of jobs up one job at a time, replaces a group of stations by one stand-in, sizes direct telephone lines against the route their overflow takes, settles the blocking of shared links by repeating, lets the level chances of a line with phases fall by a grid, and serves backlogs by a score that keeps them all from growing.</p>
+  <p class="gesture" data-pid="3babab">First balance the flows: what goes into a station comes out, so its arrival rate is the outside arrivals plus the shares other stations send it. Then treat each station as its own window of 30o4. Where that is not enough, shrink the problem: add one job at a time, swap a group for one server whose rate depends on how many are inside, or guess, compute and feed the answer back until it settles.</p>
+</header>
+
+<section class="class step" data-step="30logi51">
+  <h2 class="sthead"><span class="stno">30logi51</span>Through-Rates From a Flow Balance</h2>
+  <p data-pid="24733d">Jean’s bike shop has three stations, one worker at each: a front desk, a repair bench and a test stand. Bikes arrive at the desk as a rare-arrival stream (30o1) of 4 an hour, go on to the bench, then to the test. One in five fails the test and goes back to the bench. Each worker’s service time is exponential: 8 an hour at the desk, 6 at the bench, 10 at the test. How many bikes are in the shop, on average?</p>
+  <p data-pid="973d49">From here on, a station’s <i>through-rate</i> is the average number of jobs reaching it per hour, returns included. In the steady state what goes into a station comes out, so each through-rate is the outside arrivals plus the shares the other stations send on: one equation per station, a system to solve by 27l.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the flow balance of the bike shop">
+\lambda_1 = 4 @@ outside arrivals, all at the desk
+\lambda_2 = \lambda_1 + \tfrac15 \lambda_3 @@ from the desk, and the failures
+\lambda_3 = \lambda_2 @@ everything leaving the bench
+\htmlClass{new}{\lambda_2 = 4 + \tfrac15 \lambda_2,\ \ \lambda_2 = \lambda_3 = 5} @@ not 4: the returns add load
+  </pre>
+  <p data-pid="5e806a">Now each station is read as its own window of 30o4, fed at its through-rate. That the returns leave each station’s counts as if it were fed by a rare-arrival stream, independent of the others, is held in trust: its proof is not on the Ladder. In 30o4 the average count ρ/(1 − ρ) equals the arrival rate times the average time 1/(μ − λ); that count equals rate times time for every steady system is held in trust as well.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the shop as three windows">
+\text{desk: } \rho = \tfrac48,\ \ \tfrac{\rho}{1 - \rho} = 1 @@ the steady-line technique (30o4)
+\text{bench: } \rho = \tfrac56,\ \ \tfrac{\rho}{1 - \rho} = 5 @@ without returns: 2
+\text{test: } \rho = \tfrac{5}{10},\ \ \tfrac{\rho}{1 - \rho} = 1 @@ 
+\htmlClass{new}{7 \text{ bikes},\ \ \tfrac74 \text{ h} = 105 \text{ min}} @@ count over the outside rate
+  </pre>
+  <p data-pid="6cb814">Flow-balance technique: <b>in an open network of stations, each with one server working at an exponential rate, solve the system “through-rate equals outside arrivals plus the shares sent on” for every station; if every through-rate is below its station’s service rate, each station holds on average ρ/(1 − ρ), with ρ its through-rate over its service rate, the stations’ counts are independent, and the average time in the network is the total count over the outside arrival rate.</b> A plain line of stations with no returns is the simplest case: every through-rate is the arrival rate.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·logi5.1.1</span><span class="ph understand">understand</span>How are the through-rates of the stations in a network found, and how does each station then give its own average count?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30logi52">
+  <h2 class="sthead"><span class="stno">30logi52</span>A Fixed Number of Jobs Going Round</h2>
+  <p data-pid="a91cb9">Joy’s workshop has three carts that go round three stations: cutting at 6 loads an hour, painting at 4, drying at 3, each with exponential times. After drying a cart is unloaded, filled again and sent back to cutting. Nothing arrives from outside, and the number of carts never changes. How many loads an hour does the workshop finish?</p>
+  <p data-pid="75f1e3">From here on, a <i>closed loop</i> of stations is one with a fixed number of jobs and no outside arrivals. A job arriving at a station finds there, on average, what the loop with one job fewer holds in its steady state; that is held in trust. So its time there is its own service plus one service for each job it finds, and count equals rate times time (footing 1) gives the rest.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the loop worked up one cart at a time">
+W_i(n) = \tfrac{1 + L_i(n - 1)}{\mu_i} @@ time at station i
+X(n) = \tfrac{n}{W_1(n) + W_2(n) + W_3(n)} @@ carts over the round trip
+n = 1:\ \ 10 + 15 + 20 \text{ min},\ \ X = 1.33 \text{ an hour} @@ L_i = X W_i: 0.22, 0.33, 0.44
+n = 2:\ \ 12.2 + 20.0 + 28.9 \text{ min},\ \ X = 1.96 @@ 
+\htmlClass{new}{n = 3:\ \ 14.0 + 24.8 + 38.9 \text{ min},\ \ X = 2.32} @@ never past 3, drying’s rate
+  </pre>
+  <p data-pid="6b868d">The same answer comes another way. The chance of a split of the n carts over the stations is proportional to the product of (1/μ_i) to the power of the carts at i; that is held in trust. The sum of these products over every split, G(n), is built by a table that adds one station at a time, g(n, m) = g(n, m − 1) + g(n − 1, m)/μ_m, and the loop’s rate is G(n − 1)/G(n).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the table, adding one station at a time">
+\tfrac{1}{\mu}:\ \ \tfrac16,\ \tfrac14,\ \tfrac13 @@ 
+G(2) = \tfrac{55}{144},\ \ G(3) = \tfrac{95}{576} @@ the last column of the table
+\htmlClass{new}{X(3) = \tfrac{55/144}{95/576} \approx 2.32} @@ as the step-up found
+  </pre>
+  <p data-pid="480971">Step-up technique: <b>in a closed loop of stations, each with one exponential server, start from no jobs and add one at a time: with n jobs, the time at station i is (1 + its count with n − 1 jobs)/μ_i, the loop’s rate is n over the sum of each station’s time times its visits per round trip, and each station’s count is that rate times its visits times its time; the normalising table gives the same rates.</b> The rate climbs toward the slowest station’s and never passes it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·logi5.2.1</span><span class="ph understand">understand</span>How does a closed loop’s rate for some number of jobs come from its counts with one job fewer, and why can it never pass its slowest station?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30logi53">
+  <h2 class="sthead"><span class="stno">30logi53</span>One Stand-In for a Group of Stations</h2>
+  <p data-pid="9f8c1e">Joy wants to try a faster cutter, with two, three or four carts, without working the whole loop each time. So she replaces painting and drying together by one server.</p>
+  <p data-pid="63283d">From here on, a <i>stand-in server</i> for a group of stations is one server whose rate with k jobs inside is the rate at which the group alone, closed on itself with k jobs, turns them out. That rate comes from footing 2 run on the group by itself.</p>
+  <pre class="lines" data-k="ember" data-label="this page: painting and drying, closed on themselves">
+X(1) = \tfrac{12}{7} \approx 1.71 @@ one cart: 15 + 20 minutes
+X(2) = \tfrac{84}{37} \approx 2.27 @@ 
+\htmlClass{new}{X(3) = \tfrac{444}{175} \approx 2.54} @@ the stand-in’s three rates
+  </pre>
+  <p data-pid="68b16c">Now the loop is cutting and the stand-in, a chain on k = 0, 1, 2, 3 carts at the stand-in. It steps up at 6 an hour while cutting has a cart, and down at X(k). The cut line of 30o4 gives each chance from the one before.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the two-server loop">
+6\,p_{k - 1} = X(k)\,p_k @@ the cut line (30o4)
+p_0 : p_1 : p_2 : p_3 = 1 : 3.5 : 9.25 : 21.9 @@ 
+p = 0.028,\ 0.098,\ 0.260,\ 0.614 @@ scaled to add to 1
+\htmlClass{new}{\textstyle\sum p_k X(k) \approx 2.32} @@ footing 2’s rate
+  </pre>
+  <p data-pid="754900">Stand-in technique: <b>replace a group of stations by one server whose rate with k jobs inside is the group’s own rate with k jobs when closed on itself; the network with the stand-in gives exactly the same rates and counts outside the group when the network has the product form of footings 1 and 2, and an estimate otherwise.</b> A change outside the group then needs only the small chain worked again.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·logi5.3.1</span><span class="ph understand">understand</span>What is a stand-in server for a group of stations, how is its rate found, and when does it give the same answer as the whole network?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30logi54">
+  <h2 class="sthead"><span class="stno">30logi54</span>Calls That Spill Over to a Final Route</h2>
+  <p data-pid="7235f8">Terry plans the direct lines between two towns’ exchanges. Calls between them come as a rare-arrival stream, and each holds a line for an exponential time. From here on, the <i>offered load</i> a is the call rate times the average call length; here a = 5. A call that finds every direct line busy is not lost: it climbs to a bigger exchange and takes the <i>final route</i> through it, which costs more for the same call.</p>
+  <p data-pid="d6efa9">First, the share of calls that find all c lines busy. The number busy is a chain on 0 to c: up at the call rate λ, down at kμ when k are busy. The cut line of 30o4, λ p<sub>k−1</sub> = kμ p<sub>k</sub>, gives p<sub>k</sub> in proportion to a<sup>k</sup>/k!. Calls see the steady chances, as held in trust in 30o4, so the share that spills is p<sub>c</sub>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the share that spills">
+p_k = p_0\,\tfrac{a^k}{k!},\ \ k = 0, \dots, c @@ the cut line
+B(c) = \tfrac{a^c / c!}{\sum_{k \le c} a^k / k!} @@ the share of calls spilled
+\htmlClass{new}{B(c) = \tfrac{a\,B(c - 1)}{c + a\,B(c - 1)},\ \ B(0) = 1} @@ one line more at a time
+  </pre>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>lines c</th><th>spilled share</th><th>load spilled</th><th>carried by the cth line</th></tr>
+    <tr><th>4</th><td>0.398</td><td>1.99</td><td>0.66</td></tr>
+    <tr><th>5</th><td>0.285</td><td>1.42</td><td>0.57</td></tr>
+    <tr><th>6</th><td>0.192</td><td>0.96</td><td>0.47</td></tr>
+    <tr><th>7</th><td>0.121</td><td>0.60</td><td>0.36</td></tr>
+    <tr><th>8</th><td>0.070</td><td>0.35</td><td>0.25</td></tr>
+  </table></div>
+  <p data-pid="d159b0">A direct line costs 900 a year; carrying one unit of load all year on the final route costs 2000. The cth line is worth it while the load it takes off the final route, a(B(c − 1) − B(c)), is above 900/2000 = 0.45. The sixth carries 0.47 and the seventh 0.36, so Terry fits six and sends a load of 0.96 to the final route. Spilled calls come in bursts, when the direct lines are full, so the final route needs more lines than the formula gives for a fresh stream of the same load.</p>
+  <p data-pid="30a97a">Spill-over technique: <b>offer calls first to a direct group of c lines, which spills the share B(c) = aB(c − 1)/(c + aB(c − 1)) of them; let the spill climb from exchange to exchange, each offering it a direct group, up to a final route sized for little loss; and fit direct lines while the load one more line takes off the routes above is worth more than the line costs.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·logi5.4.1</span><span class="ph understand">understand</span>How is the share of calls that find every direct line busy found, and when is one more direct line worth fitting?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30logi55">
+  <h2 class="sthead"><span class="stno">30logi55</span>Blocking on Shared Links, Settled by Repeating</h2>
+  <p data-pid="f342e9">Three towns lie in a row, A, B and C, with 4 lines from A to B and 4 from B to C. Calls from A to B offer a load of 2, from B to C a load of 2, and from A to C, which need a line on both links, 1.5. A call from A to C is blocked if either link is full. Each link’s blocking depends on the load it sees, and that depends on the other link’s blocking.</p>
+  <p data-pid="25b1b1">From here on, a link’s <i>thinned load</i> is its own calls plus each crossing route’s load times the chance that the route’s other links are free. Read each link as blocking on its own, put its thinned load into footing 4’s formula, and feed the blockings back in: a function fed its own answers, as in 22h3.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the blockings, repeated">
+\text{start: } E = 0,\ \ 2 + 1.5 = 3.5 \to E = 0.260 @@ B(4, 3.5)
+2 + 1.5 \times 0.740 = 3.11 \to E = 0.218 @@ 
+2 + 1.5 \times 0.782 = 3.17 \to E = 0.225 @@ 
+\htmlClass{new}{3.16 \to E = 0.224} @@ settled
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: each route’s blocking">
+\text{A to B, B to C: } 0.224 @@ one link
+\htmlClass{new}{\text{A to C: } 1 - (1 - 0.224)^2 \approx 0.40} @@ free on both links
+  </pre>
+  <p data-pid="e95f7c">Thinned-load technique: <b>for a network of links each with a set number of lines, start from a guess at every link’s blocking, thin each route’s load by the chance that its other links are free, put each link’s thinned total through the loss formula, and repeat until the blockings settle; a route’s blocking is then one less the product of its links’ free chances.</b> Reading the links as blocking apart from each other is an estimate: good for large networks with many routes, rougher for small ones like this, and on some networks the repeating can settle at more than one point.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·logi5.5.1</span><span class="ph understand">understand</span>How is a link’s thinned load found, and why must the blockings of a network be found by repeating until they settle?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30logi56">
+  <h2 class="sthead"><span class="stno">30logi56</span>Phases, and Level Chances That Fall by a Grid</h2>
+  <p data-pid="d3c0ab">Claire’s packing station takes orders as a rare-arrival stream of 1 a minute. Its conveyor runs fast, packing 2 a minute, or slow, packing 0.5, and switches each way at a rate of 0.5 a minute, whatever the line. On average it packs 1.25 a minute. Is the line the same as at a steady window of 1.25?</p>
+  <p data-pid="17ec29">From here on, the <i>level</i> is the number in the system and the <i>phase</i> is the conveyor’s speed; level n’s chances are a column p<sub>n</sub> with one entry per phase. With one phase, 30o4 found p<sub>n</sub> = ρ<sup>n</sup>p<sub>0</sub>, and ρ is the smaller root of the balance at each level written for a factor R.</p>
+<div class="eqline c6" data-tex="\lambda - (\lambda + \mu)R + \mu R^2 = 0:\ \ R = \rho \text{ or } 1"></div>
+  <p data-pid="acd5fa">With two phases, try p<sub>n</sub> = R p<sub>n−1</sub> with R a 2 × 2 grid. Write Λ for λ times I, M for the grid with the two packing rates down its middle, and Q for the switching grid, its columns adding to 0. The balance at each level becomes a grid equation, solved by repeating R ← (Λ + M − Q)<sup>−1</sup>(Λ + MR<sup>2</sup>) from R = 0, undoing the grid by 27l3.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the conveyor’s grid">
+\Lambda + (Q - \Lambda - M)R + MR^2 = 0 @@ the balance at each level
+R \approx \begin{pmatrix} 0.459 & 0.319 \\ 0.163 & 0.724 \end{pmatrix} @@ repeated until it stops changing
+\text{stretches } 0.33,\ 0.855 @@ long lines fall by 0.855 a step (27n2)
+\htmlClass{new}{\text{average } 5.7,\ \text{against } 4 \text{ at a steady } 1.25} @@ the slow spells build lines
+  </pre>
+  <p data-pid="a47176">Level-grid technique: <b>for a line whose arrival or service rates depend on a phase that switches at random, the chances of level n are R<sup>n</sup>p<sub>0</sub>, where R is the least solution of the balance at each level, found by repeating from R = 0; the level-0 balance and the chances adding to 1 fix p<sub>0</sub>, and R’s largest stretch, which must be below 1 for a steady line, is the factor by which long lines become rarer.</b> Here the station is empty 17% of the time.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·logi5.6.1</span><span class="ph understand">understand</span>How do the chances of each level come from one grid, how is that grid found, and what does its largest stretch say?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30logi57">
+  <h2 class="sthead"><span class="stno">30logi57</span>Serve the Weighted Backlog, and Price the Rest</h2>
+  <p data-pid="fc971f">Mike’s packing bench works one of two order queues each hour: small orders, cleared at 3 an hour, or bulky ones, cleared at 2. Orders arrive at random, on average fewer than the bench can clear. He does not know the arrival rates. Which queue should he work each hour so that neither backlog grows without bound?</p>
+  <p data-pid="d41333">From here on, the <i>backlog score</i> is half the sum of the squares of the backlogs. A queue with backlog Q, cleared by b and fed a in an hour, has next backlog at most Q − b, floored at 0, plus a. Squaring bounds each score’s rise; the arrivals are not his to choose, so he chooses to make the sum of backlog times clearing rate largest.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the score’s rise, bounded">
+Q'^2 \le Q^2 + a^2 + b^2 + 2Q(a - b) @@ square the next backlog
+\text{rise} \le C + \textstyle\sum Q_i a_i - \sum Q_i b_i @@ C bounds the squares
+Q = (4, 7):\ \ 4 \times 3 = 12,\ \ 7 \times 2 = 14 @@ 
+\htmlClass{new}{\text{work the bulky queue}} @@ the larger backlog times rate
+  </pre>
+  <p data-pid="1c8ac5">A helper can be called at 30 an hour to double the clearing. Mike makes the rise plus V times the cost least: he calls the helper when the extra backlog times rate it brings, here 14, is above 30V. With V = 0.5 that is 15, so not this hour. A larger V spends less on average and lets the backlogs run longer; that the cost then comes within a fixed amount over V of the best, while the backlogs grow in proportion to V, is held in trust.</p>
+  <p data-pid="86bdd2">Parcels for town D pass through depots A, B and C, with links A to B, A to C, B to D and C to D. Each hour each link moves parcels for D only from the depot with the larger backlog for D to the smaller, and a depot that can load one link picks the largest difference: with backlogs 9 at A, 6 at B and 2 at C, A loads for C, a difference of 7 against 3. D’s own backlog counts as 0.</p>
+  <p data-pid="d5b5f0">Score technique: <b>each slot, choose the action that makes the bound on the rise of half the sum of squared backlogs, plus V times the slot’s cost, least; for queues sharing one server this serves the queue of largest backlog times clearing rate, and in a network it moves each link’s traffic toward the neighbour with the largest backlog difference times capacity, keeping every backlog from growing without bound whenever any rule could, without knowing the arrival rates.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·logi5.7.1</span><span class="ph understand">understand</span>Why does choosing the largest backlog times clearing rate keep every backlog from growing without bound, and what does the weight on cost trade?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30logi58">
+  <h2 class="sthead"><span class="stno">30logi58</span>Moves to Watch Out For</h2>
+  <p data-pid="333492">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{each station gets only the outside arrivals}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; returns add to the through-rate: the bench gets 5 an hour, not 4 (30logi51)
+\text{double the carts, double the output}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the loop’s rate climbs toward its slowest station’s: 1.33, 1.96, 2.32 (30logi52)
+\text{the stand-in works at its one-job rate}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; its rate changes with the number inside it (30logi53)
+\text{size the direct lines for little loss on their own}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the spill takes the final route; fit lines while one more saves more than it costs (30logi54)
+\text{route blocking} = \text{sum of its links’ blockings}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; one less the product of the links’ free chances (30logi55)
+\text{fast-and-slow conveyor} = \text{steady at its average}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the slow spells build lines: 5.7 against 4 (30logi56)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·logi5.8.1</span><span class="ph understand">understand</span>Which move above expects a closed loop’s rate to grow in step with the jobs inside it, and what limits it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">30·logi5.9.1</span><span class="tagq">do</span>Choose an open network of three stations with returns, solve its flow balance, and find each station’s average count and the average time in the network.</div>
+  <div class="chq"><span class="chid">30·logi5.9.2</span><span class="tagq">make</span>Make up a closed loop of two stations and find its rate for one, two and three jobs both by the step-up technique and by the normalising table, and check that they agree.</div>
+  <div class="chq"><span class="chid">30·logi5.9.3</span><span class="tagq">converse</span>The stand-in gives the right rate for the network outside the group when the network has the product form. Decide whether a stand-in that gives the right rate for every number of jobs must also give the right chances for each station inside the group, and give a reason or an example.</div>
+  <div class="chq"><span class="chid">30·logi5.9.4</span><span class="tagq">edge</span>Say what the flow balance gives when some station’s through-rate reaches its service rate, what happens to the line there, and what the stations after it then receive.</div>
+  <div class="chq"><span class="chid">30·logi5.9.5</span><span class="tagq">open</span>The thinned-load repetition can settle at more than one point on some networks. Say what you would compute or measure to decide which point a real network sits near.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r30logi4.html">← 30·logi4 · does a steadier clerk shorten the line?</a><a href="r30logi6.html">30·logi6 · when should a part be replaced before it breaks? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="918175">A network of exponential stations with outside arrivals is an open <b>Jackson network</b>; the flow balance is its <b>traffic equations</b>, the through-rate the <b>effective arrival rate</b>, and the product of each station’s chances its <b>product-form solution</b>; a plain line of stations is a <b>tandem queue</b>, and that a steady window passes on a rare-arrival stream is <b>Burke’s output result</b>. Count equals rate times time is <b>Little’s law</b>. A closed loop is a <b>closed queueing network</b> or <b>Gordon and Newell network</b>; the step-up technique is <b>mean value analysis</b> (MVA), the fact that an arriving job sees the loop with one job fewer the <b>arrival result</b> (MVA’s arrival property), visits per round trip <b>visit ratios</b>, G(n) the <b>normalising constant</b>, and the table <b>Buzen’s algorithm</b> or the <b>convolution algorithm</b>. The stand-in is a <b>flow-equivalent server</b>, found by <b>short-circuiting</b> the rest of the network; the method is the queueing form of <b>Norton’s equivalent</b>. Offered load is measured in <b>erlangs</b>; the spilled share is the <b>Erlang B formula</b> or <b>Erlang’s loss formula</b>, and its one-line-more form the <b>Erlang B recursion</b>. A direct group is a <b>high-usage trunk group</b>, the spill <b>overflow traffic</b>, its burstiness <b>peakedness</b>, and the way of sizing for it the <b>equivalent random method</b>; the climb from exchange to exchange is <b>alternate routing</b> in a <b>hierarchical routing plan</b> with a <b>final route</b>. The North American plan grew from the <b>General Toll Switching Plan</b> and <b>Operator Toll Dialing</b>; the London <b>Director telephone system</b> translated dialled codes into routes; <b>distributed switching</b> puts small switches near the callers, a <b>concentrator</b> shares a few lines among many callers, and an <b>international gateway exchange</b> joins national networks. A network of links with set numbers of lines is a <b>loss network</b>, and the thinned-load technique the <b>reduced-load approximation</b> or <b>Erlang fixed point</b>. A line with phases is a <b>quasi-birth-death process</b>, here with <b>Markov-modulated service</b>; the level-grid technique is the <b>matrix-geometric method</b>, R the <b>rate matrix</b>, and its largest stretch the <b>spectral radius</b>. The backlog score is a quadratic <b>Lyapunov function</b>, its rise the <b>Lyapunov drift</b>, the score technique <b>drift-plus-penalty</b> or <b>Lyapunov optimization</b>; serving the largest backlog times rate is <b>max-weight scheduling</b>, and the network rule <b>backpressure routing</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="834026">Agner Krarup Erlang gave the loss formula in 1917. Paul Burke showed that a steady window passes on a rare-arrival stream in 1956, and James R. Jackson gave the product form for open networks in 1957 and 1963. William Gordon and Gordon Newell did the same for closed networks in 1967, Jeffrey Buzen gave the table in 1973, and Martin Reiser and Stephen Lavenberg gave mean value analysis in 1980. K. Mani Chandy, Ulrich Herzog and Lin Woo gave the flow-equivalent server in 1975. The Bell System adopted the General Toll Switching Plan in 1929, and Roger Wilkinson gave the equivalent random method for overflow in 1956. Frank Kelly studied the reduced-load approximation for large loss networks from the 1980s. Marcel Neuts set out the matrix-geometric method in a book of 1981. Aleksandr Lyapunov gave his test of stability in 1892; Leandros Tassiulas and Anthony Ephremides gave max-weight and backpressure scheduling in 1992, and Michael Neely developed drift-plus-penalty in the 2000s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

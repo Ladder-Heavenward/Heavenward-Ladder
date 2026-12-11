@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>26·math3 · What Else Can a Complex Slope Do?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r26math2.html">← 26·math2 how does a squeeze act like a turn?</a><a href="r26math4.html">next: 26·math4 which functions repeat in two directions? →</a></p>
+  <div class="tags"><span class="tag vcls">analysis and calculus</span><span class="tag math">26·math3 · mathematics</span></div>
+  <h1>What Else Can a Complex Slope Do?</h1>
+  <p data-pid="e7b856">What else can a complex slope do? Rung 26 asked one number to serve every direction at once (26d1), and found that a function that gives it is fixed by its rim (26g1), is a power sum, and keeps angles (26i1). This page draws seven more consequences. It treats z and its flip as two separate letters, rebuilds a function from its floor part alone, tests for a complex slope by triangle totals, meets a trouble worse than a pole, bounds a function between two circles and between two lines, folds the half plane onto a polygon, and turns a picture that holds itself into a seamless spiral.</p>
+  <p class="gesture" data-pid="bd0056">A complex slope is a strong demand, so it pays twice: it can be tested cheaply, and once it holds, much follows for free. Read the floor and upright rates together, look for the one-valued size of a many-valued function, and carry a hard region onto an easy one by angle-keeping steps.</p>
+</header>
+
+<section class="class step" data-step="26math31">
+  <h2 class="sthead"><span class="stno">26math31</span>Treating z and Its Flip as Two Letters</h2>
+  <p data-pid="4b7d1f">Evita wants a meeting point z for two friends at w and v that makes |z − w|² + |z − v|² least. The quantity is real, so it has no complex slope; but along the floor and along the upright it has ordinary slopes, each a slope of a function of one real t (13a).</p>
+  <p data-pid="88dd53">From here on, the <i>floor rate</i> f_x of f at z is the slope of t ↦ f(z + t) at 0, and the <i>upright rate</i> f_y is the slope of t ↦ f(z + it). Set ∂f/∂z = ½(f_x − i f_y) and ∂f/∂z̄ = ½(f_x + i f_y).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the rates of z, its flip, and zz̄">
+f = z:\ f_x = 1,\ f_y = i @@ ∂z/∂z = 1, ∂z/∂z̄ = 0
+f = \bar z:\ f_x = 1,\ f_y = -i @@ ∂z̄/∂z = 0, ∂z̄/∂z̄ = 1
+f = z\bar z = x^2 + y^2:\ \tfrac12(2x + 2iy) = z @@ ∂/∂z̄, with x, y the floor and upright parts
+\htmlClass{new}{\tfrac{\partial}{\partial \bar z}(z\bar z) = z} @@ as if z were a constant
+  </pre>
+  <p data-pid="d39235">Two-letter technique: <b>the rates ∂/∂z and ∂/∂z̄ obey the sum and product techniques, with z and z̄ treated as two separate letters; if f has a complex slope, then ∂f/∂z̄ = 0 and ∂f/∂z = f′; and at a lowest point of a real function with floor and upright rates, ∂f/∂z̄ = 0.</b> The middle clause is 26d3’s two-ways technique, f_y = i f_x; the last holds because both rates are 0 there (14a).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s meeting point">
+f = (z - w)(\bar z - \bar w) + (z - v)(\bar z - \bar v) @@ size squared is z times its flip (25a3)
+\tfrac{\partial f}{\partial \bar z} = (z - w) + (z - v) @@ z treated as a constant
+\htmlClass{new}{z = \tfrac{w + v}{2}} @@ the midpoint
+  </pre>
+  <p data-pid="e7c41d">Rung 28 carries the rest: rates in every direction, the chain technique for them, and the fact that ∂f/∂z̄ = 0 with continuous rates is enough for a complex slope.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·math3.1.1</span><span class="ph understand">understand</span>What are the two rates that treat z and its flip as separate letters, and what does a complex slope make one of them?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26math32">
+  <h2 class="sthead"><span class="stno">26math32</span>A Function From Its Floor Part</h2>
+  <p data-pid="cf72bb">Sarah is told that u = x² − y² + x is the floor part of some f with a complex slope, and wants f. She has only u.</p>
+  <p data-pid="b6a5d2">By 26d3, f′ = f_x = u_x + i v_x, where v is the upright part, and f_y = i f_x gives v_x = −u_y. So f′ = u_x − i u_y. On the floor, y = 0 and x = z. Put those in, and the result g(z) agrees with f′ along a stretch of the floor; zeros of f′ − g there do not stand alone, so f′ − g is 0 near the floor (26j1) and everywhere (26j2).</p>
+  <p data-pid="910005">Floor-part technique: <b>if u, built from power sums in x and y, is the floor part of f with a complex slope, then f′(z) = u_x(z, 0) − i u_y(z, 0): find the two rates of u, put x = z and y = 0, and undo; f is then fixed up to adding ic with c real.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s function">
+u_x = 2x + 1,\ \ u_y = -2y @@ 
+f^{\prime}(z) = 2z + 1 - i \cdot 0 @@ x = z, y = 0
+f = z^2 + z + ic @@ undo (26e2)
+\htmlClass{new}{\text{floor part of } z^2 + z = x^2 - y^2 + x} @@ check
+  </pre>
+  <p data-pid="f5c720">For u = e^x cos y the recipe gives f′ = e^z, so f = e^z. Not every u is a floor part: when it is not, the recipe still returns some g, and the check at the end fails. Rung 33 says which u pass.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·math3.2.1</span><span class="ph understand">understand</span>How is a function with a complex slope rebuilt from its floor part, and why may x be set to z and y to zero?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26math33">
+  <h2 class="sthead"><span class="stno">26math33</span>Zero Round Every Triangle Means a Slope</h2>
+  <p data-pid="605984">Randy adds up 1/(z − k)² over every whole number k. Each term has a complex slope away from k, and on any closed disc that avoids the whole numbers the terms are at most a constant times 1/k², so the sum settles everywhere at once there (23d4). Does the sum have a complex slope? Rung 23’s term-by-term slopes were proved only on the line.</p>
+  <p data-pid="3d633d">Triangle-test technique: <b>if f is continuous on an open disc and its total round every triangle in the disc is 0, then f has a complex slope on the disc.</b> It is the converse of 26f1’s triangle total.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why the test works">
+F(z) = \textstyle\int_{[w,\,z]} f @@ along the segment from the centre w
+F(z + h) - F(z) = \textstyle\int_{[z,\,z+h]} f @@ the triangle w, z, z + h totals 0
+\Big|\tfrac{F(z+h) - F(z)}{h} - f(z)\Big| \le \max_{[z,\,z+h]}|f - f(z)| @@ the path fence (26e1)
+F^{\prime} = f,\ F = \textstyle\sum u_k(z - w)^k @@ f continuous; rebuilt in the plane (26g2)
+\htmlClass{new}{f = F^{\prime} \text{ has a complex slope}} @@ a power sum’s slope is a power sum (23e)
+  </pre>
+  <p data-pid="8d1ffd">Randy’s partial sums each total 0 round every triangle (26f1). The sum settles at once on the triangle, so the totals pass to the limit by the path fence. So the whole sum has a complex slope wherever it settles. The same test shows that every limit settling at once of functions with complex slopes has one.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·math3.3.1</span><span class="ph understand">understand</span>What does the triangle test say, and how does it show that a limit of functions with complex slopes has one too?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26math34">
+  <h2 class="sthead"><span class="stno">26math34</span>A Trouble Worse Than a Pole</h2>
+  <p data-pid="98c6dd">Jean follows e^(1/z) near 0. Along the positive floor it passes every bound; along the negative floor it heads to 0; along the upright it stays on the circle of size 1. Near a pole, the size passes every bound from every direction, so this is not a pole.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three roads into 0">
+z = t > 0:\ e^{1/t} \to \infty @@ 
+z = -t:\ e^{-1/t} \to 0 @@ 
+z = it:\ |e^{-i/t}| = 1 @@ growth and turn (26b2)
+\htmlClass{new}{e^{1/z} = \textstyle\sum_k \tfrac{1}{k!\,z^k}} @@ endlessly many negative powers
+  </pre>
+  <p data-pid="425134">From here on, an <i>essential trouble</i> of f at c is a point near which f has a complex slope, which is not a pole, and where no value at c would give f a slope. Every-value technique: <b>e^(1/z) takes every value except 0, endlessly often, in every disc round 0; more generally, near an essential trouble a function takes every complex value, with at most one exception, endlessly often (held in trust).</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: every value but one">
+w \ne 0:\ \tfrac1z = \operatorname{Log} w + 2\pi i k @@ every logarithm of w (26c1)
+z_k = \tfrac{1}{\operatorname{Log} w + 2\pi i k} \to 0 @@ the bottom’s size grows with k
+e^{1/z_k} = w @@ 
+\htmlClass{new}{e^{1/z} \ne 0} @@ e^z is never 0 (26b2)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·math3.4.1</span><span class="ph understand">understand</span>How does an essential trouble differ from a pole, and which values does a function take near one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26math35">
+  <h2 class="sthead"><span class="stno">26math35</span>Bounds Between Two Circles and Two Lines</h2>
+  <p data-pid="e1ea8f">Mike knows that f has a complex slope on the ring 1 ≤ |z| ≤ 4, with size at most 1 on the inner circle and at most 16 on the outer. What bound holds on |z| = 2? 26g3’s largest size gives 16. But ln 2 is halfway between ln 1 and ln 4, and halfway between ln 1 and ln 16 is ln 4: the bound is 4, and z² meets it.</p>
+  <p data-pid="14d905">Three-circle technique: <b>if f has a complex slope on a ring r₁ ≤ |z| ≤ r₂, and M(r) is its largest size on |z| = r, then ln M(r), as a function of ln r, lies under the straight line joining its values at ln r₁ and ln r₂: it bends upward (14g).</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: why">
+\text{choose } \alpha:\ r_1^\alpha M_1 = r_2^\alpha M_2 @@ 
+|z^\alpha f(z)| = r^\alpha |f(z)| @@ one-valued, though z^α is not (26c3)
+\text{no peak inside the ring} @@ near each point, a branch has a slope (26g3)
+r^\alpha M(r) \le r_1^\alpha M_1 @@ the peak is on a rim
+\htmlClass{new}{\ln M(r) \le \text{the line}} @@ take logs; put in α
+  </pre>
+  <p data-pid="8dc4e7">Log carries the ring onto the band ln r₁ ≤ x ≤ ln r₂, circles onto upright lines (26c2). Three-line technique: <b>if f has a complex slope on the band a ≤ x ≤ b, is bounded there, and has size at most M_a on the left edge and M_b on the right, then on the upright line at x its size is at most M_a^((b − x)/(b − a)) M_b^((x − a)/(b − a)).</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: the band">
+|M^{z}| = M^{x} @@ M^z = e^(z ln M) (26b2)
+g = f\,M_a^{(z - b)/(b - a)}M_b^{(a - z)/(b - a)}:\ |g| \le 1 \text{ on both edges} @@ 
+|e^{\varepsilon z^2}| = e^{\varepsilon(x^2 - y^2)} \to 0 @@ far up and down: the peak is in a box
+|g\,e^{\varepsilon z^2}| \le e^{\varepsilon c},\ c = \max(a^2, b^2) @@ its peak is on the box’s rim
+\htmlClass{new}{|g| \le 1 \text{ on the band}} @@ let ε shrink; then undo the two powers
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·math3.5.1</span><span class="ph understand">understand</span>What do the three-circle and three-line techniques say about the largest size, and why is it the logarithm of the size that lies under a line?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26math36">
+  <h2 class="sthead"><span class="stno">26math36</span>The Half Plane Folded Onto a Polygon</h2>
+  <p data-pid="abf25b">Claire needs an angle-keeping map from the upper half plane onto a long open slot: the half band −π/2 < x < π/2, y > 0. 26i3’s maps make no corners. She tries f with f′(z) = (1 − z)^(−½)(1 + z)^(−½), f(0) = 0, and follows the floor.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the floor, carried">
+-1 < x < 1:\ f^{\prime} > 0 @@ the edge runs along the floor, from −π/2 to π/2 (21m)
+x > 1:\ f^{\prime} = \tfrac{i}{\sqrt{x^2 - 1}} @@ the edge runs straight up
+x < -1:\ f^{\prime} = \tfrac{-i}{\sqrt{x^2 - 1}} @@ it comes straight down to −π/2
+\htmlClass{new}{\text{a quarter turn at } {\pm}1} @@ the slot, with its far corner at infinity
+  </pre>
+  <p data-pid="441c82">Polygon-map technique: <b>to carry the upper half plane onto a polygon whose corners turn by α₁π, …, αₙπ, take f′(z) = A(z − x₁)^(−α₁)⋯(z − xₙ)^(−αₙ) with points x₁ < ⋯ < xₙ on the floor, and undo; between the points f′ keeps one turn, so the edge runs straight, and passing x_k the turn of f′ grows by α_kπ, so the edge turns a corner there.</b> The αs add to 2, a whole turn; a corner at infinity takes whatever the finite ones leave.</p>
+  <p data-pid="94b7c6">Passing x_k left to right, the turn of x − x_k falls from π to 0 (26c2), so the turn of its power −α_k rises by α_kπ. f′ is never 0 inside, so f keeps angles there (26i1). That f is one-to-one onto the polygon, and that a choice of points gives every polygon, is held in trust; the points are found by numerical integration (23l).</p>
+  <pre class="lines" data-k="ember" data-label="this page: a triangle">
+f^{\prime}(z) = z^{-2/3}(z - 1)^{-2/3} @@ corners at 0 and 1
+\tfrac23 + \tfrac23 + \tfrac23 = 2 @@ the third corner at infinity
+\htmlClass{new}{\text{three turns of } \tfrac{2\pi}{3}:\ \text{an equal-sided triangle}} @@ 
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·math3.6.1</span><span class="ph understand">understand</span>How does the polygon-map technique make the edge of the half plane turn a corner, and what must the turning shares add to?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26math37">
+  <h2 class="sthead"><span class="stno">26math37</span>A Picture That Holds Itself, Turned Into a Spiral</h2>
+  <p data-pid="917443">Joy photographs Evita holding that same photograph, so the picture holds a copy of itself shrunk by a factor s, centred on one point; zoom in by s there and the same picture comes back, without end. Joy wants the copies to flow into one another as a seamless spiral.</p>
+  <p data-pid="2053ec">Take logs, with the centre at 0 and z = e^t. Zooming by s slides t by ln s; going once round slides t by 2πi (26c1). So in t the picture repeats in two directions, a grid of copies.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the picture in logs">
+z \mapsto sz \ \text{ becomes } \ t \mapsto t + \ln s @@ the plane-adding technique (26b1)
+\text{once round:}\ t \mapsto t + 2\pi i @@ 
+\beta = 1 + \tfrac{\ln s}{2\pi i},\ \ \beta \cdot 2\pi i = 2\pi i + \ln s @@ 
+\htmlClass{new}{\beta(\operatorname{Log} w + 2\pi i) = \beta\operatorname{Log} w + 2\pi i + \ln s} @@ once round w: a zoom by s and a whole turn
+  </pre>
+  <p data-pid="0efe5c">Spiral technique: <b>for a picture that holds itself shrunk by s, set β = 1 + ln s/(2πi), and colour each point w with the picture at e^(β Log w); going once round w then zooms by s and turns once, which the picture cannot see, so the result has no seam, and it is a spiral.</b> The map is three angle-keeping steps, the log, a turn and stretch by β, and the growth function, so small details are bent but not distorted, everywhere except the centre (26i1).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·math3.7.1</span><span class="ph understand">understand</span>How does the spiral technique turn a picture that holds itself into one without a seam, and what is the factor that the log is multiplied by?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26math38">
+  <h2 class="sthead"><span class="stno">26math38</span>Moves to Watch Out For</h2>
+  <p data-pid="a9f98e">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\tfrac{\partial}{\partial \bar z}\,|z|^2 = 0\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; treat z as a separate letter: the rate is z (26math31)
+\text{put } y = 0 \text{ in } u \text{ and call it } f\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; put y = 0 in the rates u_x − i u_y, then undo (26math32)
+e^{1/z} \text{ has a pole at } 0\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it has endlessly many negative powers, and heads to 0 along the negative floor: an essential trouble (26math34)
+M(2) \le \tfrac{M(1) + M(4)}{2}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it is ln M that lies under the line, against ln r (26math35)
+\alpha_1 + \cdots + \alpha_n = 1\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a closed polygon’s corners turn by a whole turn, so the αs add to 2, a corner at infinity taking the rest (26math36)
+\text{multiply } \operatorname{Log} w \text{ by } \ln s\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; by β = 1 + ln s/(2πi), so that once round matches one zoom and one turn (26math37)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·math3.8.1</span><span class="ph understand">understand</span>Which move above confuses a bound on the largest size with a bound on its logarithm, and what does the right bound say?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">26·math3.9.1</span><span class="tagq">do</span>Find the function with a complex slope whose floor part is the growth function of x times the sine of y, by the floor-part recipe, and check its floor part at the end.</div>
+  <div class="chq"><span class="chid">26·math3.9.2</span><span class="tagq">make</span>Make a picture that holds itself on squared paper, carry three of its points through the spiral recipe, and say where they land.</div>
+  <div class="chq"><span class="chid">26·math3.9.3</span><span class="tagq">converse</span>A complex slope gives zero totals round every triangle, and zero totals give a complex slope. Say which direction needs the function to be continuous, and find what goes wrong without it.</div>
+  <div class="chq"><span class="chid">26·math3.9.4</span><span class="tagq">edge</span>Decide whether a function near a pole takes every value, and compare its behaviour with the behaviour near an essential trouble.</div>
+  <div class="chq"><span class="chid">26·math3.9.5</span><span class="tagq">open</span>Every function with a complex slope on the disc of size one, with slope one at the centre, carries some disc one-to-one onto a disc of a least guaranteed radius, and nobody knows that least radius exactly. Try maps of your own and see how small you can make the best such disc.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r26math2.html">← 26·math2 · how does a squeeze act like a turn?</a><a href="r26math4.html">26·math4 · which functions repeat in two directions? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="e6121c">The floor and upright rates are <b>partial derivatives</b>, and ∂/∂z, ∂/∂z̄ are the <b>Wirtinger derivatives</b>, also called <b>CR calculus</b> where engineers minimise real functions of complex unknowns. The floor-part technique is the <b>Milne-Thomson method</b>. The triangle test is <b>Morera’s</b> result. An essential trouble is an <b>essential singularity</b>; that a function near one comes as close as you like to every value is the <b>Casorati-Weierstrass</b> result, and that it takes every value but at most one is <b>Picard’s great</b> result. The three-circle and three-line techniques are <b>Hadamard’s three-circle</b> and <b>three-lines</b> results, cousins of the <b>Phragmén-Lindelöf principle</b>. The polygon map is the <b>Schwarz-Christoffel mapping</b>. A picture that holds itself shows the <b>Droste effect</b>, and its spiral form is the one found in <b>Escher’s Print Gallery</b>. The least radius in the open question is <b>Bloch’s constant</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="42c1a4">Wilhelm Wirtinger set out the two rates in 1927; Henri Poincaré had used them in 1899. Louis Melville Milne-Thomson published his method in 1937. Giacinto Morera gave the triangle test in 1886. Felice Casorati, Yulian Sokhotski and Karl Weierstrass found the closeness result between 1868 and 1876, and Émile Picard proved the every-value result in 1879. Jacques Hadamard stated the three-circle result in 1896; the three-lines form came with the work of Edvard Phragmén and Ernst Lindelöf in 1908. Elwin Christoffel found the polygon map in 1867 and Hermann Schwarz in 1869. The Droste cocoa tin carried its self-holding picture from 1904; M. C. Escher drew Print Gallery in 1956, and Bart de Smit and Hendrik Lenstra worked out its spiral in 2003. André Bloch posed his constant in 1925.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

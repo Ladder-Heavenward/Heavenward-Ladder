@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>28·nav5 · What Happens Near the Balance Points of Two Bodies?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r28nav4.html">← 28·nav4 how is an orbit found from a few sightings?</a><a href="r28nav6.html">next: 28·nav6 how do you chase something that moves? →</a></p>
+  <div class="tags"><span class="tag vcls">orbits and space traffic</span><span class="tag nav">28·nav5 · navigation</span></div>
+  <h1>What Happens Near the Balance Points of Two Bodies?</h1>
+  <p data-pid="98e118">What happens near the balance points of two bodies? 24space4 found five places where a craft keeps its place in the frame turning with the Sun and the Earth, 24space5 found that the ones beside the Earth let errors grow, and 27phys62 and 27phys63 found where a moon is torn apart and how large a room a small body holds. This page draws all the balance points from one function of two inputs, finds the one number a coasting body keeps in the turning frame, uses it to recognise a comet after a planet has moved it, to slip a craft through a neck between two bodies for little propellant, to hold orbits that need both bodies, and to explain two moons that swap lanes. It uses rung 28’s uphill vector (28g1), the hug of degree 2 (28n1, 28n2) and the chain along several roads (28c3).</p>
+  <p class="gesture" data-pid="50bb8c">Stand in the frame turning with the two bodies. Write every push on a resting body as the uphill vector of one map, then follow a moving body: the sideways push does no work, so one blend of its speed and its place is kept. Where that blend allows the body to be, it can go; where it does not, it never will, however long it coasts.</p>
+</header>
+
+<section class="class step" data-step="28nav51">
+  <h2 class="sthead"><span class="stno">28nav51</span>One Map for the Turning Frame</h2>
+  <p data-pid="01b614">Sarah plans a relay craft for the far side of the Moon. In the frame turning with the Earth and the Moon once a month at rate n, a craft at rest feels three things: the Earth’s pull, the Moon’s pull and the outward push n²ρ, where ρ is its distance from the turning axis through the balance point of the two (27phys63). Each of the three is the uphill vector (28g1) of one simple function, so their sum is the uphill vector of the sum.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one function for all three pushes">
+\nabla \tfrac{GM}{r_1} \text{ points at the Earth} @@ size GM/r₁²
+\nabla \tfrac12 n^2\rho^2 = n^2\rho \text{ outward} @@ 
+W = \tfrac12 n^2\rho^2 + \tfrac{GM}{r_1} + \tfrac{Gm}{r_2} @@ per kilogram
+\htmlClass{new}{\text{push on a resting craft} = \nabla W} @@ 
+  </pre>
+  <p data-pid="53bf3c">From here on, the <i>frame map</i> is W. The balance points of 24space4 are the places where its uphill vector is zero: flat points of one function of two inputs, which 28n2 sorts by the hug of degree 2. In units where the gap a, the rate n and G(M + m) are 1, with μ the small body’s share of the mass, the three points on the line are saddles and the two triangle points are bottoms.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the Earth and the Moon, μ = 0.01215">
+L_1:\ W_{xx} = 11.3,\ W_{yy} = -4.15 @@ saddle, 58 000 km from the Moon
+L_2:\ W_{xx} = 7.38,\ W_{yy} = -2.19 @@ saddle, 64 500 km beyond it
+L_4, L_5:\ \det > 0,\ \text{middle sum} > 0 @@ bottoms
+\htmlClass{new}{a\big(\tfrac{m}{3M}\big)^{1/3} \approx 61\,500 \text{ km}} @@ the room (27phys63) lies between
+  </pre>
+  <p data-pid="e1cdb3">The push is uphill, so a resting craft slides away from a bottom of W in every direction, and off a saddle along one line. The flat points alone hold nothing; what holds a craft near a triangle point is the sideways push on a moving body, as 24space4’s mass ratio of about 25 said. The curve of W through L1 is a figure of eight with one loop round each body, and the small body’s loop has about the size of its room. A star that swells past its loop spills gas through L1 onto its partner. Frame-map technique: <b>in the frame turning with two bodies, the pulls and the outward push on a resting body are the uphill vector of W = ½n²ρ² + GM/r₁ + Gm/r₂; the balance points are its flat points, three saddles on the line and two bottoms at the triangle points; and the curve of W through the inner saddle closes a loop round each body, the region that body holds as its own.</b> The break-up distance of 27phys62 is a different matter: the stretch across one body.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·nav5.1.1</span><span class="ph understand">understand</span>Why are the balance points of two bodies the flat points of one function, and why does a flat point not by itself hold a resting body?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28nav52">
+  <h2 class="sthead"><span class="stno">28nav52</span>The One Number the Turning Frame Keeps</h2>
+  <p data-pid="ec7af3">Sarah’s craft coasts with its engine off, and in the turning frame it moves. The frame adds the sideways push −2n × v of 27phys6 to the uphill vector of the frame map. Take the dot product with the velocity and follow the path.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what the sideways push leaves alone">
+v' = \nabla W - 2n \times v @@ in the turning frame
+v \cdot (n \times v) = 0 @@ the sideways push does no work
+\tfrac{d}{dt}\tfrac12 v^2 = v \cdot \nabla W = \tfrac{d}{dt} W @@ several roads (28c3)
+\htmlClass{new}{J = 2W - v^2 \text{ stays fixed}} @@ 
+  </pre>
+  <p data-pid="2e9990">From here on, the <i>frame number</i> of a coasting body is J = 2W − v², with v its speed in the turning frame. It is not the energy: while the two bodies turn, neither the energy nor the spin about the balance point is kept, but this one blend is. Since v² is never below zero, a body with frame number J can be only where 2W is at least J. The curves 2W = J, where its speed in the frame would be zero, wall it in.</p>
+  <pre class="lines" data-k="ember" data-label="this page: gate values for the Earth and the Moon">
+J_{L1} = 3.188,\ \ J_{L2} = 3.172 @@ units of a and n
+J_{L3} = 3.012,\ \ J_{L4} = J_{L5} = 2.988 @@ 
+J > 3.188:\ \text{sealed near one body} @@ 
+\htmlClass{new}{J \text{ falls: necks open at } L_1, L_2, L_3} @@ then the walls are gone
+  </pre>
+  <p data-pid="17b7aa">A craft near the Earth with J above the first gate value can never reach the Moon, however long it coasts. Give it speed and J falls, and the necks open in turn: first at L1 between the Earth’s side and the Moon’s, then at L2 to the outside, then at L3, and below the triangle points’ value no wall is left. The test needs one reading of place and speed, and no path worked out. Frame-number technique: <b>in the frame turning with two bodies on circles, a coasting third body of small mass keeps J = 2W − v², because the sideways push does no work; it can go only where 2W ≥ J, so the curves 2W = J wall it in, and the necks at the balance points open one after another as J falls below each point’s value.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·nav5.2.1</span><span class="ph understand">understand</span>Why does a coasting body in the turning frame keep its frame number though neither its energy nor its spin is kept, and how does that number wall it in?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28nav53">
+  <h2 class="sthead"><span class="stno">28nav53</span>A Comet’s Mark That Survives a Pass</h2>
+  <p data-pid="6f4447">Claire’s survey finds a comet whose orbit about the Sun has long radius 4.20 AU, stretch 0.35 and tilt 12°. An old record lists a comet lost after a close pass by Jupiter, at 3.50 AU, 0.50 and 10°. Is it the same body? A pass by Jupiter changes all three numbers, but not the frame number in the Sun and Jupiter’s turning frame. Far from Jupiter, that number can be written with the comet’s orbit alone.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the frame number from the orbit">
+v = V - n \times r @@ V: velocity in the Sun’s frame
+v^2 = V^2 - 2nh\cos i + n^2\rho^2 @@ h: spin per kg, |r × V|
+J \approx \tfrac{2GM}{r} - V^2 + 2nh\cos i @@ Jupiter’s own term dropped
+V^2 = GM\big(\tfrac2r - \tfrac1a\big),\ \ h^2 = GMa(1 - e^2) @@ 21nav187; 27phys7’s ℓ
+\htmlClass{new}{T = \tfrac{a_J}{a} + 2\sqrt{\tfrac{a(1 - e^2)}{a_J}}\,\cos i} @@ J over GM/a_J; r drops out
+  </pre>
+  <p data-pid="205255">From here on, a body’s <i>pass mark</i> with a planet is T. Equal marks allow two records to be one body; unequal marks rule it out. The mark also bounds what a pass can do. Where the comet meets the planet, its speed relative to the planet comes from T alone, and a pass only turns that speed (27phys71); so a pass moves the orbit only among long radii, stretches and tilts that share its mark.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the two records, a_J = 5.20 AU">
+3.50,\ 0.50,\ 10^\circ:\ T = 1.486 + 1.399 = 2.885 @@ 
+4.20,\ 0.35,\ 12^\circ:\ T = 1.238 + 1.647 = 2.885 @@ same mark
+r = a_J:\ |V - v_J|^2 = \tfrac{GM}{a_J}(3 - T) @@ v_J² = GM/a_J
+\htmlClass{new}{\sqrt{0.115} \times 13.1 \approx 4.4 \text{ km/s}} @@ the meeting speed
+  </pre>
+  <p data-pid="6d01af">A mark above 3 would make the meeting speed the root of a number below zero: such a body cannot meet the planet in this flat, circular picture. Most bodies of the belt between Mars and Jupiter have marks with Jupiter above 3, short-period comets between 2 and 3, and long-period comets below 2. Pass-mark technique: <b>far from a planet on a circle of radius a_P, a body’s frame number over GM/a_P is T = a_P/a + 2√(a(1 − e²)/a_P) cos i, kept through a pass; equal marks allow two records to be one body and unequal ones forbid it, and at the planet’s distance the meeting speed is v_P√(3 − T), which a pass only turns, so a pass trades long radius, stretch and tilt only along a set of fixed mark.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·nav5.3.1</span><span class="ph understand">understand</span>What blend of an orbit’s size, stretch and tilt survives a close pass by a planet, and what does it fix about the meeting?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28nav54">
+  <h2 class="sthead"><span class="stno">28nav54</span>Through a Neck, Slowly</h2>
+  <p data-pid="5d827d">Jean’s small craft must reach orbit about the Moon with little propellant. A direct trip takes about three days and reaches the Moon fast, so a large braking burn is needed there. Footing 2 offers another way: give the craft a frame number just below a gate value, so that the neck opens only a little, and let it creep through. Near L1 the frame map is a saddle, so the hug of degree 2 (28n1) gives the neck’s width, with x along the line and y across it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the neck at the Earth and Moon’s L1">
+2W \approx J_{L1} + 11.3\,x^2 - 4.15\,y^2 @@ hug at L₁ (28n1)
+x = 0:\ 4.15\,y^2 \le J_{L1} - J @@ where 2W ≥ J
+J_{L1} - J = 0.001:\ |y| \le 0.0155 @@ 
+\htmlClass{new}{\text{a neck about } 12\,000 \text{ km wide}} @@ × 384 400 km, both sides
+  </pre>
+  <p data-pid="38bf2f">Through the neck run the growing and shrinking paths of 24space5, the only ways from one side to the other near the point. A craft set on the shrinking path toward the point, then on the growing path away, coasts through with almost no burn. The cost is time: months instead of days. Paths that run out to the Sun and Earth’s necks, 1.5 million km away, and fall back reach the Moon slowly, from the side that suits capture. Arriving through the Moon’s outer neck with J just below the L2 value, the craft loops the Moon a few times with no braking at all, a <i>free catch</i> from here on, which lasts until it finds a neck again. A small slowing then seals it in, since J = 2W − v² grows as v falls.</p>
+  <pre class="lines" data-k="ember" data-label="this page: sealing a free catch">
+J = 3.170 \to J_{L1} = 3.188 @@ above both gate values
+v = 0.5:\ v^2 = 0.25 \to 0.2317 @@ slow at one pass
+\Delta v = 0.0186 \times 1.02 \text{ km/s} @@ speed unit na
+\htmlClass{new}{\approx 19 \text{ m/s seals it in}} @@ a wide orbit, lowered later
+  </pre>
+  <p data-pid="448803">Slow-path technique: <b>set a craft’s frame number just below a gate value so that the neck at that balance point opens a little, its width growing as the root of the gate value less J by the saddle’s hug; ride the shrinking and growing paths through the neck, trading months for propellant; arrive at a moon through its outer neck so that it is caught for a while with no burn, then seal it in by a small slowing that lifts J above both gate values.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·nav5.4.1</span><span class="ph understand">understand</span>How does the frame number decide how wide a neck at a balance point opens, and why does a slow arrival through a neck let a craft be caught without braking?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28nav55">
+  <h2 class="sthead"><span class="stno">28nav55</span>Orbits That Need Both Bodies</h2>
+  <p data-pid="60fb87">Terry’s crew capsule is to wait near the Moon for some weeks on an orbit that needs almost no burns, and his station planners want an orbit that always sees the Earth and comes close to the Moon’s pole. Neither is a plain ellipse round the Moon: both lie where the Earth’s pull matters as much as the Moon’s. 27phys63 found that a moon going round the same way as the frame holds only within about half the room. The sideways push −2n × v is why.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the sideways push on a craft circling the Moon">
+n = n\hat z,\ \text{craft at } x\hat x \text{ from the Moon} @@ 
+v = \pm v\,\hat y:\ -2n \times v = \pm 2nv\,\hat x @@ same way, or backwards
+\htmlClass{new}{\text{same way: outward; backwards: inward}} @@ 
+\text{backward orbit} \approx 70\,000 \text{ km out} @@ past the room of about 61 500 km
+  </pre>
+  <p data-pid="be2fcd">Going round backwards, the sideways push helps hold the craft, so backward orbits hold far out, even beyond the room, where the Moon’s pull alone could not. From here on, a <i>far backward orbit</i> is one of these large, slow loops. Pulling the other way, the ring loops of 24space6 round L1 or L2 form a family whose loops grow and tilt until they pass low over one pole of the Moon and swing far out over the other: a <i>stretched ring loop</i>, of about a week, that always sees the Earth.</p>
+  <p data-pid="27d0dd">Round a small rocky body the third body is the Sun’s light, a steady push away from the Sun (14nav21). An orbit whose plane faces the Sun, riding over the line between day and night, is barely bent by it, while one turned sideways to the light is stretched until it falls. Held-orbit technique: <b>where a second body’s pull or a steady push matters, choose orbits that the frame’s pushes help: backward orbits round a small body, which the sideways push holds even beyond its room; members of the ring-loop family stretched to pass low over a pole; and, round a small body in sunlight, an orbit whose plane faces the Sun along the line between day and night.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·nav5.5.1</span><span class="ph understand">understand</span>Why can an orbit going backwards round a small body hold farther out than one going the same way, and why does an orbit round a small body in sunlight face the Sun?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28nav56">
+  <h2 class="sthead"><span class="stno">28nav56</span>Two Moons That Swap Lanes</h2>
+  <p data-pid="72c380">Two small moons of Saturn share almost one orbit: one circles about 50 km inside the other, 151 400 km out, once in 0.695 days. The inner one gains slowly. Every four years or so it creeps up behind the outer one, and then, without ever passing it, the two swap lanes: the inner one rises to the outer lane and drops back, the outer one sinks and draws ahead.</p>
+  <p data-pid="f4a6d5">Why: a push along the path raises an orbit at da/dt = 2F/(mn) (27phys64), and a higher orbit turns slower, by the first term (23a2) of the period law n²a³ = GM. As the inner moon nears from behind, the outer moon’s pull drags it forward, so it rises, slows and falls behind. The outer moon is dragged back, sinks, speeds up and draws ahead.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the time between swaps">
+n^2a^3 = GM:\ \tfrac{\Delta n}{n} = -\tfrac32\,\tfrac{\Delta a}{a} @@ first term (23a2)
+\tfrac32 \times \tfrac{50}{151\,400} = 4.95 \times 10^{-4} @@ laps gained per lap
+\tfrac{0.695}{4.95 \times 10^{-4}} \approx 1400 \text{ days} @@ one lap gained
+\htmlClass{new}{\approx 3.8 \text{ years between swaps}} @@ seen: about four
+  </pre>
+  <p data-pid="6066fb">The pushes are equal and opposite, so m₁Δa₁ = −m₂Δa₂ and the lighter moon moves farther. The lanes swap by 100 km in all; the heavier moon, about 3.6 times the other’s mass, moves about 20 km and the lighter about 80. Seen in the turning frame, each draws a horseshoe that opens at the other. A body whose path wanders less stays round one triangle point and draws a tadpole instead. Lane-swap technique: <b>two bodies on nearly the same circle gain on each other at (3/2)nΔa/a, so they meet once in 2π/((3/2)nΔa/a); at each meeting the trailing inner one is pulled forward, rises and falls back, while the leading outer one is pulled back, sinks and draws ahead, so they swap lanes without passing, each moving in inverse share to its mass, and each draws a horseshoe in the turning frame.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·nav5.6.1</span><span class="ph understand">understand</span>Why does a body pulled forward along its orbit end up falling behind, and how is the time between lane swaps estimated?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28nav57">
+  <h2 class="sthead"><span class="stno">28nav57</span>Moves to Watch Out For</h2>
+  <p data-pid="edba2a">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a flat point of } W \text{ holds a resting craft}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the push is uphill, so a resting craft slides off; only the sideways push holds the triangle points (28nav51)
+J \text{ is the energy, so a pass changes it}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; J blends speed and place, and the blend is kept while the energy is not (28nav52)
+\text{new } a,\ e,\ i\text{, so a new comet}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a pass changes all three but keeps the pass mark (28nav53)
+\text{faster is cheaper: burn hard and arrive soon}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a low frame number opens every neck but needs a large braking burn; a slow path trades months for propellant (28nav54)
+\text{far orbits round a moon cannot hold}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; backward orbits are held by the sideways push even beyond the room (28nav55)
+\text{pulled forward, so it gains}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; it rises, slows and falls behind (28nav56)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·nav5.7.1</span><span class="ph understand">understand</span>Which move above treats a forward pull as a gain, and what does a pull along the path really do to the period?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">28·nav5.8.1</span><span class="tagq">do</span>Choose a planet on a circle and the orbit of a small body that crosses it; find the body’s pass mark, and its meeting speed relative to the planet.</div>
+  <div class="chq"><span class="chid">28·nav5.8.2</span><span class="tagq">make</span>Make up two bodies and a mass share for the smaller one, find the frame number at each balance point, and sketch where a body whose frame number lies between two gate values may go.</div>
+  <div class="chq"><span class="chid">28·nav5.8.3</span><span class="tagq">converse</span>A body sealed in by its frame number cannot leave. Decide whether a body that has not left after a long time must have a frame number above the gate values, and give a reason.</div>
+  <div class="chq"><span class="chid">28·nav5.8.4</span><span class="tagq">edge</span>Say what happens to the necks, the gate values and the pass mark as the smaller body’s share of the mass shrinks toward zero.</div>
+  <div class="chq"><span class="chid">28·nav5.8.5</span><span class="tagq">open</span>Three bodies have no general formula for their motion, and which paths near the necks wander for ever is not fully mapped. Choose a frame number just below a gate value and say how you would find which starting places pass the neck within a year.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r28nav4.html">← 28·nav4 · how is an orbit found from a few sightings?</a><a href="r28nav6.html">28·nav6 · how do you chase something that moves? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="5af596">The balance points are the <b>Lagrange points</b> L1 to L5 of the <b>circular restricted three-body problem</b>; the frame map is the <b>effective potential</b> or <b>pseudo-potential</b>, often written Ω; the figure of eight through L1 bounds the two <b>Roche lobes</b>, and a star that fills its lobe and spills over is in <b>Roche lobe overflow</b>, as in a <b>semi-detached binary</b>. The room is the <b>Hill sphere</b> and the break-up distance the <b>Roche limit</b>. The frame number is the <b>Jacobi integral</b> or <b>Jacobi constant</b> C; the walls are <b>zero-velocity curves</b> (or surfaces) bounding <b>Hill’s regions</b>, and a body sealed in has <b>Hill stability</b>. The pass mark is <b>Tisserand’s parameter</b> or <b>Tisserand’s relation</b>, the meeting speed v∞ the <b>hyperbolic excess speed</b>, plots of fixed mark <b>Tisserand graphs</b>, and short-period comets with marks between 2 and 3 <b>Jupiter-family comets</b>. Slow paths through the necks are <b>low-energy transfers</b>, riding the <b>stable</b> and <b>unstable invariant manifolds</b> of <b>libration point orbits</b>, together the <b>Interplanetary Transport Network</b>; a path to the Moon by way of the Sun and Earth’s necks is a <b>ballistic lunar transfer</b> and the free catch is <b>ballistic capture</b>, near the <b>weak stability boundary</b>. A far backward orbit is a <b>distant retrograde orbit</b> (DRO), a stretched ring loop a <b>near-rectilinear halo orbit</b> (NRHO), and an orbit over the day-night line a <b>terminator orbit</b>. Lane-swapping moons are <b>co-orbital</b>, their paths <b>horseshoe orbits</b>, and the paths round one triangle point <b>tadpole orbits</b>; Saturn’s pair are <b>Janus</b> and <b>Epimetheus</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="145f0e">Leonhard Euler found the three points on the line in about 1767 and Joseph-Louis Lagrange the triangle points in 1772. Carl Gustav Jacobi found the kept number in 1836, and George William Hill drew the walls in 1878. Édouard Roche studied the shapes of bodies near a planet from 1848; the lobes carry his name. Félix Tisserand gave the pass mark in his treatise on the motions of the sky, from 1889. Henri Poincaré showed around 1890 that three bodies have no general formula. Edward Belbruno proposed free catches in 1987, and the small Japanese craft Hiten reached the Moon by a slow path in 1991. GRAIL took about three and a half months to reach the Moon in 2011, and CAPSTONE entered a stretched ring loop in 2022, the same year the uncrewed Artemis I capsule flew a far backward orbit. OSIRIS-REx flew orbits over the day-night line round the small body Bennu from the end of 2018. Saturn’s swapping pair were seen in 1966, and Stephen Larson and John Fountain showed in 1978 that two moons share the orbit; Voyager 1 confirmed it in 1980.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

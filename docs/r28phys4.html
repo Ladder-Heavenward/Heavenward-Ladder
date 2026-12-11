@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>28·phys4 · What Does a Moving Wire Make?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r28phys3.html">← 28·phys3 how do fields steer a charged beam?</a><a href="r28phys5.html">next: 28·phys5 how do coils measure and shape a field? →</a></p>
+  <div class="tags"><span class="tag vcls">electricity and magnetism</span><span class="tag phys">28·phys4 · physics</span></div>
+  <h1>What Does a Moving Wire Make?</h1>
+  <p data-pid="e25407">What does a moving wire make? 28phys27 found that a wire moved at speed v across a field B makes a voltage BLv, and that a current in it is pushed with BIL. This page follows that one push, q v × B, into places where no loop is plainly cut: a spinning disc whose magnet may or may not spin with it, a pipe of water read by its voltage, a wire hanging from a satellite, and a motor unrolled flat. It ends with two bench sums where a reversal shows a spin that was hidden: an iron rod that twists when its magnetism flips, and a ring of water that starts to flow when it is turned over.</p>
+  <p class="gesture" data-pid="70572c">Ask what each charge is doing. A charge carried at velocity v through a field feels q v × B (28phys21); add that push along the metal, and the total is the voltage. Only the metal’s motion through the field counts, not the magnet’s motion, so the push is the safe tool wherever the flux rule of 28phys25 is unclear. When a current flows, the same push acts back on the wire, and the power it takes is the voltage times the current.</p>
+</header>
+
+<section class="class step" data-step="28phys41">
+  <h2 class="sthead"><span class="stno">28phys41</span>A Spinning Disc and the Magnet That Spins With It</h2>
+  <p data-pid="307a21">Mike spins a copper disc of radius 0.1 m at 50 turns a second over a magnet that gives 0.5 T straight through it. One brush touches the axle, one the rim, and a meter between them reads a steady voltage. No loop of wire turns, and no flux through any loop changes, yet the voltage is there.</p>
+  <p data-pid="12176a">A charge in the disc at radius r is carried round at speed ωr, square to the field. By 28phys21 it feels q v × B, of size qωrB, pointing along the radius. So each metre of radius adds ωrB of voltage, and the voltage from axle to rim is that total along the radius (15).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s disc">
+v = \omega r,\ \ |v \times B| = \omega r B @@ along the radius (28phys21)
+V = \int_0^R \omega B\,r\,dr = \tfrac12 \omega B R^2 @@ the total along a radius
+\omega = 2\pi \times 50 \approx 314 @@ turns a second to a turning rate
+\htmlClass{new}{V = \tfrac12 \times 314 \times 0.5 \times 0.01 \approx 0.79\ \text{V}} @@ small volts, large currents
+  </pre>
+  <p data-pid="dbc208">Now Mike holds the disc still and spins the magnet: the meter reads nothing. He glues the magnet to the disc and spins both: the meter reads 0.79 V again. A round magnet turning about its own axis gives the same field at every point as one standing still, so the charges in a still disc feel no push. What counts is the speed of the charges through the field, measured in the frame where the brushes and meter stand.</p>
+  <p data-pid="b6580f">Disc technique: <b>to find the voltage made in moving metal, add the push v × B per unit charge along a path through the metal from one contact to the other; for a disc of radius R turning at ω square to a steady field B it is ½ωBR², it appears whenever the disc turns relative to the contacts, and turning a round magnet about its own axis changes nothing.</b> The disc gives under a volt but can pass thousands of amps, since its path is short and thick.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·phys4.1.1</span><span class="ph understand">understand</span>How is the voltage of a turning metal disc found when no loop of wire turns, and why does spinning a round magnet under a still disc make none?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28phys42">
+  <h2 class="sthead"><span class="stno">28phys42</span>A Pipe That Reads Its Own Flow</h2>
+  <p data-pid="c0b4b1">Joy runs a water works. A pipe 0.2 m across carries water through a field of 0.01 T set across it by coils outside. Two small metal buttons sit in the pipe wall, on the line square to both the field and the flow. Between them a meter reads 2 mV, and from that she reads the flow. Nothing sticks into the water.</p>
+  <p data-pid="fb7541">Water carries a few charges of each sign. Moving with the water at speed v, each is pushed along the line between the buttons by q v × B, the positive ones one way and the negative ones the other, until the charge they pile up on the walls holds the rest back. The water is then a moving wire of length d, the pipe’s width, and the buttons read Bdv as in 28phys27.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s pipe">
+V = B\,d\,\bar v @@ the moving-wire voltage
+\bar v = \tfrac{0.002}{0.01 \times 0.2} = 1\ \text{m/s} @@ the mean speed
+Q = \tfrac{\pi d^2}{4}\,\bar v = 0.0314 \times 1 @@ 
+\htmlClass{new}{Q \approx 0.031\ \text{m}^3\text{/s}} @@ about 31 litres a second
+  </pre>
+  <p data-pid="245a45">The water near the wall is slower than in the middle, as 28phys2 found for a narrow tube. Fast water near the centre and slow water near the wall each add their own part, and when the flow is the same all round the pipe’s axis and the field is even, the parts add up to exactly the mean speed (not yet revisited). So the meter reads the volume flow whatever the shape of the speed profile across the pipe.</p>
+  <p data-pid="f39ef8">Flow-voltage technique: <b>a conducting liquid moving at mean speed v̄ through a pipe of width d, across an even field B, makes a voltage B d v̄ between buttons on the wall square to both, so the flow is the voltage over Bd times the pipe’s area.</b> It needs a liquid that carries some charges, as water does and oil does not; it takes no pressure from the flow; and the coils’ field is switched back and forth so that small steady voltages at the buttons cancel out.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·phys4.2.1</span><span class="ph understand">understand</span>How does a pipe in a field read the speed of a liquid from a voltage, and why is it the mean speed that it reads?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28phys43">
+  <h2 class="sthead"><span class="stno">28phys43</span>A Wire Hung From a Satellite</h2>
+  <p data-pid="a89735">Terry’s satellite of 1000 kg circles at 7.7 km/s, 400 km up, and lets down a wire 5 km long, kept upright by the difference in pull between its two ends. The craft runs east; the earth’s field there runs roughly north and is about 30 microtesla. So the wire is a moving wire square to both, and its two ends differ in voltage.</p>
+  <p data-pid="811246">The thin hot gas of charges round the earth (24phys7) lets current enter at one end and leave at the other, so the circuit closes outside the wire. Say a current of 1 A flows. Then by 28phys27 the field pushes the wire with BIL, and the push points backward, against the motion.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s wire">
+V = vBL = 7700 \times 3 \times 10^{-5} \times 5000 @@ 
+= 1155\ \text{V} @@ the voltage along the wire
+F = BIL = 3 \times 10^{-5} \times 1 \times 5000 = 0.15\ \text{N} @@ backward
+Fv = 0.15 \times 7700 = 1155\ \text{W} = VI @@ the power balance
+\htmlClass{new}{r\,\text{ falls at }\ \tfrac{2Fr}{mv} \approx 0.26\ \text{m/s}} @@ about 23 km a day
+  </pre>
+  <p data-pid="3529b7">The last row comes from the energy of a circle orbit, −k/(2r) with k = GMm (27phys52). The drag takes Fv each second from it, and v² = GM/r, so dr/dt = −2Fr/(mv). The power is not free: every watt drawn from the wire is a watt taken from the orbit, which is why such a wire can bring a spent craft down without fuel. Drive the current the other way with solar panels, and the same push points forward and raises the orbit.</p>
+  <p data-pid="4f411e">Tether technique: <b>a conducting wire of length L carried at speed v across a field B makes a voltage vBL; when the surrounding charged gas closes the circuit with current I, the field pushes the wire with BIL against the motion, drawing power Fv = VI from the orbit, which lowers it at dr/dt = −2Fr/(mv); a current driven against the voltage pushes forward instead.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·phys4.3.1</span><span class="ph understand">understand</span>Where does the power drawn from a wire hung from an orbiting craft come from, and how fast does drawing it lower the orbit?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28phys44">
+  <h2 class="sthead"><span class="stno">28phys44</span>A Motor Laid Flat: Push From Slip, and Loss at the Ends</h2>
+  <p data-pid="e3e82e">Claire’s roller coaster launches its cars with a flat motor along the track: a row of coils under the train makes a walking field, and a fin of aluminium under the car is dragged after it. 21rail23 found that the pattern runs at 2τf, with τ the pole step, and that the plate is pushed only while it slips behind. 26elec32 split a round motor’s gap power into a share that heats the rotor and a share that turns it. The flat motor obeys the same split.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s launch">
+v_s = 2\tau f = 2 \times 0.2 \times 60 = 24\ \text{m/s} @@ the pattern (21rail23)
+F = \tfrac{P_{\text{gap}}}{v_s} = \tfrac{300\,000}{24} = 12.5\ \text{kN} @@ gap power over pattern speed
+v = 18\ \text{m/s}:\ \ s = \tfrac{24 - 18}{24} = 0.25 @@ the slip
+\text{fin heat} = s\,P_{\text{gap}} = 75\ \text{kW} @@ s of it heats the fin (26elec32)
+\htmlClass{new}{Fv = 12.5\ \text{kN} \times 18 = 225\ \text{kW}} @@ the rest drives the car
+  </pre>
+  <p data-pid="6cf99f">Thrust is gap power over the pattern’s speed, as turning effect was gap power over the field’s turning speed. So the fin can never turn more than 1 − s of the gap power into motion. A round motor has no ends; a flat one does. At the front the fin arrives with no current in it, and currents take time to build up in it, so the first poles push weakly. At the back, currents are left in the fin as it leaves, and they drag. Both losses grow with speed and shrink with a longer row of coils.</p>
+  <p data-pid="6ce5af">Flat-motor technique: <b>a flat motor’s thrust is the power crossing the gap over the pattern’s speed 2τf; a share equal to the slip heats the plate and the rest, Fv, moves it, so the plate’s efficiency is at most 1 − s; the open ends, where currents must build up and are left behind, cost more as the speed rises and less as the row of coils is made longer.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·phys4.4.1</span><span class="ph understand">understand</span>How is the thrust of a flat motor found from the power crossing its gap, and why do its open ends cost it more at high speed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28phys45">
+  <h2 class="sthead"><span class="stno">28phys45</span>An Iron Rod That Twists When Its Magnetism Flips</h2>
+  <p data-pid="7e4475">Jean hangs a thin iron rod, 1 mm in radius and 50 mm long, on a fine fibre inside a coil. She reverses the coil’s current, the rod’s magnetism flips end for end, and the rod gives a tiny twist about its length. Nothing pushed it round. A spin must have been hidden inside the iron and flipped with the magnetism; the rod turns the other way so that the total spin is kept (27phys2).</p>
+  <p data-pid="c8ecc3">From here on, a loop’s <i>magnetic strength</i> is its current times its area. A charge q going round a circle of radius r at turning rate ω is a current qω/(2π) round area πr², and it carries spin mωr². The ratio of the two does not depend on the size or speed of the circle.</p>
+  <pre class="lines" data-k="ember" data-label="this page: magnetism per spin">
+\mu = \tfrac{q\omega}{2\pi} \cdot \pi r^2 = \tfrac12 q\omega r^2 @@ magnetic strength
+L = m\omega r^2 @@ spin
+\tfrac{\mu}{L} = \tfrac{q}{2m} @@ electrons circling: e over twice the mass
+\Delta\mu = 2 \times 1.7 \times 10^6 \times 1.57 \times 10^{-7} \approx 0.53 @@ rod flipped, A m²
+\text{circling: } \Delta L = \tfrac{2m_e}{e}\Delta\mu \approx 6.1 \times 10^{-12} @@ kg m²/s
+\htmlClass{new}{\text{measured: about half, } \tfrac{m_e}{e}\Delta\mu} @@ twice the magnetism per spin
+  </pre>
+  <p data-pid="be6445">The fourth row uses iron’s magnetic strength per cubic metre when full, about 1.7 million A/m, times the rod’s volume. The rod’s spin of 3 × 10⁻¹² kg m²/s, shared over its rotational inertia of about 6 × 10⁻¹⁰ kg m², is a turning rate of about 0.005 a second: a twist seen only by a mirror on the fibre and by flipping in step with the fibre’s own swing (24h). The measured ratio is e/m, twice the circling value. Iron’s magnetism comes mostly from the electron’s own spin, not from its circling, and why that spin carries twice the magnetism is carried by a later rung.</p>
+  <p data-pid="918315">Flip-twist technique: <b>reverse a body’s magnetism and it turns, because the electrons’ spin flips with their magnetism and the total spin is kept; the twist measures the magnetism per spin, which for charges circling is q/(2m) and for iron is found to be about e/m, twice that.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·phys4.5.1</span><span class="ph understand">understand</span>Why does a hung iron rod turn when its magnetism is reversed, and what does the size of the turn reveal about where its magnetism comes from?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28phys46">
+  <h2 class="sthead"><span class="stno">28phys46</span>A Ring of Water Turned Over</h2>
+  <p data-pid="3fbb5c">Evita fills a ring of glass tube 0.5 m in radius with water, lays it flat on a table at latitude 45°, and waits for the water to settle. Then she turns the ring over, half a turn about a level line, in a second. Through a microscope, specks in the water now drift slowly round the tube. The ground turns with the earth, and the water has carried that turning into the flip.</p>
+  <p data-pid="3dc13c">Seen from the stars, the table turns about the upright at Ω sin(latitude), 28phys’s whole flow turning like a wheel, so the water at rest in the flat ring has circulation 2πr²Ω sin(latitude) round it. The flip is quick, so friction has no time to act, and 28phys3 keeps the circulation round the tube. But the flipped ring now turns the other way round, measured the same way in space. The water must move relative to the tube to make up the difference.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s ring">
+\Gamma_{\text{before}} = 2\pi r^2\,\Omega\sin\phi @@ water at rest in the ring
+\Gamma_{\text{ring, after}} = -2\pi r^2\,\Omega\sin\phi @@ the ring flipped
+2\pi r\,u = \Gamma_{\text{before}} - \Gamma_{\text{ring, after}} @@ kept circulation (28phys3)
+u = 2\Omega r\sin\phi @@ 
+\htmlClass{new}{u = 2 \times 7.29 \times 10^{-5} \times 0.5 \times 0.707 \approx 0.05\ \text{mm/s}} @@ then friction slows it
+  </pre>
+  <p data-pid="fbf4ef">The same answer comes from 27phys6’s sideways push acting on the water while the ring turns over. Turned over at the pole, the drift is largest; at the equator, where the upright does not turn, there is none. So the ring measures the earth’s turning and the latitude with no star sighted.</p>
+  <p data-pid="d46ecc">Flipped-ring technique: <b>water at rest in a closed ring lying flat keeps its circulation when the ring is quickly turned over, so it flows relative to the ring at 2Ωr sin(latitude), twice the ground’s turning speed at the ring’s radius, until friction stops it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·phys4.6.1</span><span class="ph understand">understand</span>Why does water in a ring start to flow when the ring is quickly turned over, and what sets its speed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28phys47">
+  <h2 class="sthead"><span class="stno">28phys47</span>Moves to Watch Out For</h2>
+  <p data-pid="92718b">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{spin the magnet under a still disc: a voltage}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only the metal’s motion through the field counts; a round magnet’s field does not turn (28phys41)
+\text{the flow meter reads the centre speed}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; with a flow the same all round the axis it reads the mean speed (28phys42)
+\text{the tether’s power is free}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; each watt drawn is taken from the orbit, which sinks (28phys43)
+\text{the fin pushes hardest when it keeps pace}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; with no slip the fin sees no change and carries no current (28phys44)
+\Delta L = \tfrac{2m_e}{e}\,\Delta\mu \text{ for iron}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; measured, iron gives half that spin: its magnetism is the electron’s own (28phys45)
+\text{flipped ring: } u = \Omega r\sin\phi\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the ring’s own turning reverses, so the difference is twice (28phys46)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·phys4.7.1</span><span class="ph understand">understand</span>Which move above counts the motion of the magnet rather than the motion of the metal, and what push decides the voltage instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">28·phys4.8.1</span><span class="tagq">do</span>Find the voltage between the axle and the rim of a turning disc when the field through it is stronger near the axle than near the rim, and say what changes from the even-field answer.</div>
+  <div class="chq"><span class="chid">28·phys4.8.2</span><span class="tagq">make</span>Design a meter that reads the flow of a conducting liquid in an open channel by its voltage, and say what limits its accuracy.</div>
+  <div class="chq"><span class="chid">28·phys4.8.3</span><span class="tagq">converse</span>A moving wire across a field makes a voltage. Say whether a voltage between two points of a moving conductor proves that it is crossing a field, and what else could make one.</div>
+  <div class="chq"><span class="chid">28·phys4.8.4</span><span class="tagq">edge</span>Say what an orbiting wire makes when it runs along the earth’s field rather than across it, and where on an orbit round the poles that happens.</div>
+  <div class="chq"><span class="chid">28·phys4.8.5</span><span class="tagq">open</span>The disc and its magnet have been argued over since the disc was first spun. Say which questions about where the voltage is made you think a measurement can settle, and which are only questions of how the sums are written.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r28phys3.html">← 28·phys3 · how do fields steer a charged beam?</a><a href="r28phys5.html">28·phys5 · how do coils measure and shape a field? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="89c05d">The push q v × B is the <b>Lorentz force</b>, and a voltage made by moving metal the <b>motional EMF</b>. Mike’s disc is <b>Faraday’s disc</b>, a <b>homopolar generator</b> or <b>unipolar generator</b>, and the puzzle of the magnet that turns with it the <b>Faraday paradox</b>. Joy’s pipe is a <b>magnetic flow meter</b> or <b>electromagnetic flowmeter</b>, its buttons <b>electrodes</b>. Terry’s wire is an <b>electrodynamic tether</b>, one kind of <b>space tether</b>. Claire’s motor is a <b>linear induction motor</b>; its row of coils the <b>primary</b>, the fin the <b>secondary</b> or <b>reaction plate</b>, and the losses at its ends the <b>end effect</b>. Jean’s twist is the <b>Einstein-de Haas effect</b>; magnetic strength is the <b>magnetic moment</b>, magnetism per spin the <b>gyromagnetic ratio</b>, and the factor of two the electron’s <b>g-factor</b>, which comes from its <b>spin</b>. Evita’s ring is a <b>Compton generator</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="597289">Michael Faraday spun his copper disc between magnet poles in 1831, and turned magnet and disc together in 1832. Peter Barlow’s star-shaped wheel in mercury, a motor of the same kind, dates from 1822. Faraday tried to measure the flow of the Thames by its voltage across Waterloo Bridge in 1832; practical flow meters followed in the twentieth century. Tethers were tested in orbit on shuttle flights in 1992 and 1996 and on the small craft of 1993. Eric Laithwaite developed the flat motor from the 1940s onward, after earlier patents. Albert Einstein and Wander de Haas measured the twist in 1915; their first result gave the circling value, and later work by others found the factor of two. Arthur Compton turned his ring of water over in 1913 as a student.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

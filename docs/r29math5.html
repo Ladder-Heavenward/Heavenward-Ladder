@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>29·math5 · What Does Curvature Say About a Closed Curve?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r29math4.html">← 29·math4 what can cross-ratios measure?</a><a href="r29math6.html">next: 29·math6 what does the order of two motions change? →</a></p>
+  <div class="tags"><span class="tag vcls">geometry</span><span class="tag math">29·math5 · mathematics</span></div>
+  <h1>What Does Curvature Say About a Closed Curve?</h1>
+  <p data-pid="5d3c4e">What does curvature say about a closed curve? 29e1 and 29o1 measured the bend of a curve at one point. This page reads the bend along a whole curve. It finds the bend from three pegs, rebuilds a curve from its bend as it goes, and follows a curve a fixed distance away until it grows sharp points. Then it shows that an oval’s bend must rise and fall at least twice, that a closed loop in space turns at least a whole turn in total and a knotted one more than two, and that a loop which shrinks at the speed of its bend loses area at the same rate whatever its shape.</p>
+  <p class="gesture" data-pid="f947c6">Trace the curve at speed 1 and watch its heading. The bend is how fast the heading turns, its total round a loop is a whole turn, and nearly every result here is that total, put to work by one integral by parts. When a statement is about the whole curve, look for the total of something along it, and for what that total cannot help being.</p>
+</header>
+
+<section class="class step" data-step="29math51">
+  <h2 class="sthead"><span class="stno">29math51</span>The Bend From Three Pegs</h2>
+  <p data-pid="76715f">Randy pegs three points on the edge of a curving road, at (−60, 20), (0, 0) and (60, 20) in metres. The circle through them has its centre at (0, 100) and radius 100 m. He wants a rule that gives the bend from the three pegs alone, with no centre found.</p>
+  <p data-pid="c263ae">Let the triangle of the pegs have sides a, b, c, with a facing the corner A, and area K. By 21q1 the angle at the centre on the chord a is twice the angle A at the rim, and half that isosceles triangle gives a = 2R sin A (21b5). The area is ½bc sin A (27k3). Three-peg technique: <b>the circle through three points not in a line has bend 1/R = 4K/(abc), four times the area of their triangle over the product of its sides; and as three points of a smooth curve close up on one point, this tends to the curve’s bend there.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: why, and Randy’s pegs">
+a = 2R\sin A,\ \ K = \tfrac12 bc\sin A @@ rim-half-centre (21q1), cross (27k3)
+\tfrac{4K}{abc} = \tfrac{2\sin A}{a} = \tfrac1R @@ divide
+b = c = \sqrt{4000},\ \ a = 120,\ \ K = \tfrac12 \cdot 120 \cdot 20 = 1200 @@ the pegs
+\htmlClass{new}{\tfrac{4 \times 1200}{4000 \times 120} = 0.01 = \tfrac{1}{100}} @@ the radius is 100 m
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: three points closing up">
+y = \tfrac{x^2}{2R_0}:\ \ (-h, \tfrac{h^2}{2R_0}),\ (0, 0),\ (h, \tfrac{h^2}{2R_0}) @@ a curve with bend 1/R₀ at 0 (29o1)
+K = \tfrac{h^3}{2R_0},\ \ abc \approx h \cdot h \cdot 2h @@ small h
+\htmlClass{new}{\tfrac{4K}{abc} \to \tfrac{1}{R_0}} @@ the hugging circle
+  </pre>
+  <p data-pid="9ba580">The rule needs no coordinates and no slopes, only three distances and an area, so it gives a bend for a curve known only by pegs, or for a cloud of points with no formula at all.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·math5.1.1</span><span class="ph understand">understand</span>How is the bend of the circle through three points found from their distances, and what does it tend to as the points close up on a curve?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29math52">
+  <h2 class="sthead"><span class="stno">29math52</span>A Curve Rebuilt From Its Bend</h2>
+  <p data-pid="4d03c7">An easing curve’s bend grows in step with distance (21cvl9). Write it κ = s/A², with A² = RE for a curve of length E that ends on a circle of radius R. 21cvl9 kept only the first term of its offset, s³/(6RE). The whole curve can be rebuilt from the bend alone.</p>
+  <p data-pid="747572">At speed 1 a plane curve heads in the direction T = (cos φ, sin φ). From here on, φ is its <i>heading</i>, its <i>signed bend</i> is κ = dφ/ds, positive when it turns left, and N is T turned a quarter turn left, so T′ = κN and N′ = −κT. This is 29o1’s bend with the sign kept: (x′y″ − y′x″)/(x′² + y′²)^(3/2). Bend-rebuild technique: <b>a plane curve at speed 1 is fixed, up to a slide and a turn, by its signed bend as a function of distance: the heading is φ₀ plus the total of κ, and the point is the start plus the total of (cos φ, sin φ); round a closed loop the heading changes by a whole number of turns.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: the easing curve exactly">
+\varphi = \int_0^s \tfrac{t}{A^2}\,dt = \tfrac{s^2}{2A^2} @@ the heading (16)
+y = \int_0^s \sin\tfrac{t^2}{2A^2}\,dt,\ \ x = \int_0^s \cos\tfrac{t^2}{2A^2}\,dt @@ the point
+\sin\varphi = \varphi - \tfrac{\varphi^3}{6} + \cdots @@ power sums (23)
+y = \tfrac{s^3}{6A^2} - \tfrac{s^7}{336A^6} + \cdots @@ term by term
+\htmlClass{new}{x = s - \tfrac{s^5}{40A^4} + \cdots} @@ the first term is 21cvl9’s
+  </pre>
+  <p data-pid="e7fbfc">The constant φ₀ is a turn and the start is a slide, so two curves with the same bend at every distance are the same curve moved. A circle has κ = 1/R throughout and φ = s/R; a straight line has κ = 0. Round a closed loop the heading comes back to the same direction, so the total of κ is 2π times a whole number. For a loop that does not cross itself, traced with the inside on the left, the number is 1; for a loop with no dents this is plain, since the heading only grows and goes round once, and for every such loop it is held in trust here. From here on, the total of κ round a loop is its <i>total turning</i>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·math5.2.1</span><span class="ph understand">understand</span>How is a plane curve rebuilt from its signed bend as a function of distance, and what is left undecided?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29math53">
+  <h2 class="sthead"><span class="stno">29math53</span>A Curve a Fixed Distance Away</h2>
+  <p data-pid="e6afd1">Mike cuts a plywood shape with a router bit of radius d. The centre of the bit runs a fixed distance d from the edge, along the normal. On a bend of radius 50 cm the centre runs on radius 50 − d inside or 50 + d outside. But where the edge bends more sharply than radius d, the bit cannot follow, and the centre’s path grows a sharp point.</p>
+  <p data-pid="0c8631">From here on, the <i>offset</i> of a curve γ at distance d is γ + dN, with N the left normal of 29math52 and d negative for the right side. Offset technique: <b>the offset at distance d runs in the direction T where 1 − dκ > 0, at speed |1 − dκ| and with bend κ/(1 − dκ); where dκ = 1, at the centre of the hugging circle, it stops and turns back in a sharp point; and for a closed loop with no dents traced with the inside on the left, the inner offset by d, less than every radius, has length L − 2πd and the outer offset L + 2πd.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: why">
+(\gamma + dN)^{\prime} = T + dN^{\prime} = (1 - d\kappa)\,T @@ N′ = −κT (29math52)
+\text{bend} = \tfrac{\kappa}{1 - d\kappa} @@ the same heading, at speed 1 − dκ
+\text{circle: } \tfrac{1/R}{1 - d/R} = \tfrac{1}{R - d} @@ the radius falls by d
+\htmlClass{new}{\text{length} = \int (1 - d\kappa)\,ds = L - 2\pi d} @@ total turning 2π (29math52)
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: the bit on a parabola">
+y = \tfrac{x^2}{2}:\ \ \kappa = \tfrac{1}{(1 + x^2)^{3/2}} @@ 29o1; bend 1 at the bottom
+d < 1:\ \ 1 - d\kappa > 0 \text{ everywhere} @@ a smooth offset
+d > 1:\ \ d\kappa = 1 \text{ at } 1 + x^2 = d^{2/3} @@ two sharp points
+\htmlClass{new}{d = 2:\ x = \pm\sqrt{2^{2/3} - 1} \approx \pm 0.77} @@ between them the offset runs backwards
+  </pre>
+  <p data-pid="b5b459">Between the two sharp points the offset runs backwards and crosses itself, so the bit would gouge the edge there. The sharp points lie on the curve traced by the centres of the hugging circles.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·math5.3.1</span><span class="ph understand">understand</span>Where does an offset of a curve grow sharp points, and why does the inner offset of an oval lose exactly two pi times the distance in length?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29math54">
+  <h2 class="sthead"><span class="stno">29math54</span>Four Tops and Bottoms of the Bend</h2>
+  <p data-pid="0495ca">Joy traces the outline of an egg. Its bend is greatest at the pointed end and least along the sides, and greatest again, a little less, at the round end. She tries to draw an oval whose bend has just one top and one bottom, and cannot.</p>
+  <p data-pid="bd3bab">From here on, a <i>vertex</i> of a curve is a point where its bend has a top or a bottom. Tops and bottoms take turns round a loop, so there is an even number of them. Four-vertex technique: <b>every closed loop with no dents whose bend is not the same everywhere has at least four vertices; and along an arc with no vertex, where the bend only grows, the hugging circles nest inside one another and no two meet.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: why not just two">
+\kappa x^{\prime} = y^{\prime\prime},\ \ \kappa y^{\prime} = -x^{\prime\prime} @@ T′ = κN (29math52)
+\oint \kappa^{\prime}(ax + by - c)\,ds = -\oint \kappa\,(ax^{\prime} + by^{\prime})\,ds @@ parts (16e), round a loop
+= -\oint (ay^{\prime\prime} - bx^{\prime\prime})\,ds = -\big[ay^{\prime} - bx^{\prime}\big] = 0 @@ the loop comes back
+ax + by = c \text{ through the top and the bottom} @@ if only two vertices
+\htmlClass{new}{\kappa^{\prime}(ax + by - c) \text{ keeps one sign: not } 0} @@ the line meets the loop only there
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: nesting circles">
+c = \gamma + rN,\ \ r = \tfrac{1}{\kappa} @@ the hugging centre
+c^{\prime} = T - T + r^{\prime}N = r^{\prime}N @@ N′ = −κT
+|c(s_2) - c(s_1)| < \textstyle\int |r^{\prime}|\,ds = |r(s_2) - r(s_1)| @@ N turns, so the gap is shorter than the path
+\htmlClass{new}{\text{the centres are nearer than the radii differ}} @@ the smaller circle lies inside
+  </pre>
+  <p data-pid="01e041">An easing curve has no vertex along it, so its hugging circles nest. A cousin on the sphere, held in trust here: a loop that cuts a sphere into two equal areas, without crossing itself, has at least four points where it does not bend along the sphere at all, as the seam of a tennis ball shows.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·math5.4.1</span><span class="ph understand">understand</span>Why must the bend of an oval have at least four tops and bottoms, and what happens to the hugging circles along an arc with none?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29math55">
+  <h2 class="sthead"><span class="stno">29math55</span>A Closed Loop Turns at Least Once</h2>
+  <p data-pid="d0b36f">Sarah bends a wire into a closed loop in space, as crooked as she likes. Its total bend, the total of κ ≥ 0 along it (29e1), is never less than a whole turn, 2π. When she ties a knot in it before closing it, the total is always more than two whole turns.</p>
+  <p data-pid="dd22bf">From here on, a loop is <i>knotted</i> when it cannot be moved, without passing through itself, into a flat circle. For a direction e of length 1, the height e · γ has a top or a bottom where T is at right angles to e. Counting-tops technique: <b>the total bend of a closed loop in space is 2π times the average, over all directions e, of the number of tops of the height e · γ; every height has a top, so the total is at least 2π; and every height of a knotted loop has at least two tops, so its total is at least 4π.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: why">
+|T^{\prime}| = \kappa:\ \ T \text{ moves } \kappa\,ds @@ on the sphere of directions, along a short piece of the loop
+e \perp T \text{ there: two slices of angle } \kappa\,ds @@ great circles through the pole of the piece
+\text{area} = 2 \times 2\kappa\,ds = 4\kappa\,ds @@ lune-area (29b2), R = 1
+\int_{\text{sphere}} (\text{tops} + \text{bottoms})\,de = 4\oint \kappa\,ds @@ add the pieces
+\htmlClass{new}{\text{average tops} = \tfrac{1}{2}\cdot\tfrac{4\oint\kappa\,ds}{4\pi} = \tfrac{\oint\kappa\,ds}{2\pi}} @@ tops are half; the sphere’s area is 4π
+  </pre>
+  <p data-pid="6fcd3e">A flat circle has total bend 2π, and every height of it has exactly one top. Why a height with a single top leaves a loop unknotted: then every level plane between its lowest and highest points meets the loop twice, and the straight pieces joining those pairs fill a disc whose edge is the loop, along which it can be shrunk flat. That the loop of least total bend is a flat loop with no dents, and that a knotted loop has strictly more than 4π, are held in trust here.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·math5.5.1</span><span class="ph understand">understand</span>How does counting the tops of the heights of a loop give its total bend, and why must a knotted loop bend more than an unknotted one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29math56">
+  <h2 class="sthead"><span class="stno">29math56</span>A Loop That Shrinks by Its Bend</h2>
+  <p data-pid="4ccb66">Sarah lays a loop of string on a table and imagines each bit of it creeping inward at a speed equal to its bend: tight curls fast, gentle curves slowly, straight bits not at all. A circle of radius r shrinks at speed 1/r, and its area falls at 2π per unit of time. Every other loop does exactly the same.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a circle shrinking">
+r^{\prime} = -\tfrac{1}{r} \Rightarrow (r^2)^{\prime} = -2 @@ speed equal to the bend
+r^2 = r_0^2 - 2t,\ \ \pi r^2 = \pi r_0^2 - 2\pi t @@ area falls at 2π
+\htmlClass{new}{\text{gone at } t = \tfrac{r_0^2}{2}} @@ the area over 2π
+  </pre>
+  <p data-pid="7fd820">Shrinking technique: <b>when every point of a loop that does not cross itself moves along its inward normal at a speed equal to its bend, the enclosed area falls at exactly 2π per unit of time and the length falls at the total of κ²; so the loop lasts exactly its starting area over 2π.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: why">
+\text{each piece } ds \text{ moves in by } \kappa\,dt @@ speed equal to the bend
+dA = -\oint \kappa\,ds\,dt = -2\pi\,dt @@ swept area; total turning (29math52)
+\text{new length element} = (1 - \kappa\cdot\kappa\,dt)\,ds @@ offset by d = κ dt (29math53)
+\htmlClass{new}{dL = -\oint \kappa^2\,ds\,dt} @@ the length always falls
+  </pre>
+  <p data-pid="929ae1">Where the bend is negative the loop moves outward, filling dents. That every such loop turns into one with no dents and shrinks to a point while growing ever rounder is held in trust here. A surface treated the same way moves at the sum of its two main bends (29e3): a sphere of radius r has r′ = −2/r. That the motion is a heat equation for the curve, smoothing its bend the way heat smooths a temperature, belongs to a later rung.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·math5.6.1</span><span class="ph understand">understand</span>Why does a loop that shrinks at the speed of its bend lose area at the same rate whatever its shape, and how long does it last?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29math57">
+  <h2 class="sthead"><span class="stno">29math57</span>Moves to Watch Out For</h2>
+  <p data-pid="993c38">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{bend from three pegs} = \tfrac{2K}{abc}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it is four times the area over the product of the sides (29math51)
+\text{the bend at every distance fixes where the curve lies}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only up to a slide and a turn: the start and the first heading are free (29math52)
+\text{an offset of a smooth curve is smooth}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it grows sharp points where the distance equals the radius of the hugging circle (29math53)
+\text{an oval’s bend can have one top and one bottom}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a line through them gives a total that must be 0 and is not (29math54)
+\text{a crooked closed loop can turn less than once in total}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; every height has a top, so the total bend is at least 2π (29math55)
+\text{a long wiggly loop loses area faster as it shrinks}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the area always falls at 2π, the total turning (29math56)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·math5.7.1</span><span class="ph understand">understand</span>Which move above forgets that the total turning of a loop is fixed, and how does that fixed total decide the rate at which the area falls?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">29·math5.8.1</span><span class="tagq">do</span>Find the vertices of an ellipse from its bend, and check that there are exactly four.</div>
+  <div class="chq"><span class="chid">29·math5.8.2</span><span class="tagq">make</span>Make a curve whose bend falls in step with distance, rebuild it from its bend, and say what it winds into.</div>
+  <div class="chq"><span class="chid">29·math5.8.3</span><span class="tagq">converse</span>Every oval has at least four vertices. Is every bend function round a loop with two tops and two bottoms the bend of some loop that does not cross itself? Say what you would try.</div>
+  <div class="chq"><span class="chid">29·math5.8.4</span><span class="tagq">edge</span>Follow the offsets of an oval as the distance grows past its largest radius of bend, and say what the offset looks like when the distance reaches it.</div>
+  <div class="chq"><span class="chid">29·math5.8.5</span><span class="tagq">open</span>For each kind of knot, nobody knows in general how short a rope of a given thickness can be tied in it. Choose a knot, find a short tying, and say what you would have to show to be sure no shorter one exists.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r29math4.html">← 29·math4 · what can cross-ratios measure?</a><a href="r29math6.html">29·math6 · what does the order of two motions change? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="9ce9f5">The bend from three points is <b>Menger curvature</b>, and R = abc/(4K) is the <b>circumradius</b> formula. A curve given by its bend against distance has a <b>Cesàro equation</b>, and given by its heading against distance a <b>Whewell equation</b>; together they are <b>intrinsic equations</b>, and the bend-rebuild technique is the <b>fundamental result for plane curves</b>. The easing curve is the <b>clothoid</b>, <b>Euler spiral</b> or <b>Cornu spiral</b>, its two totals the <b>Fresnel integrals</b>. Total turning is the <b>turning number</b>, and that it is 1 for a simple loop is Hopf’s <b>Umlaufsatz</b>. An offset is a <b>parallel curve</b>, the curve of hugging centres the <b>evolute</b>, and the lengths L ∓ 2πd a case of <b>Steiner’s formula</b>. The four-vertex technique is the <b>four-vertex result</b>, nesting hugging circles the <b>Tait-Kneser result</b>, and the sphere’s cousin the <b>tennis ball result</b>. The counting-tops technique gives <b>Fenchel’s result</b> for 2π and the <b>Fáry-Milnor result</b> for 4π, with Milnor’s <b>total curvature</b> as an average of tops. The shrinking loop is <b>curve-shortening flow</b>, its surface form <b>mean curvature flow</b>, and the rounding of every simple loop the <b>Gage-Hamilton-Grayson result</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="010a9a">Leonhard Euler studied the easing curve in 1744, Augustin Fresnel met its totals in light in the 1810s, and Arthur Talbot laid it out for railways in 1890. William Whewell wrote curves by heading in 1849 and Ernesto Cesàro by bend in 1896. Karl Menger gave his three-point bend in 1930. Jakob Steiner gave the offset lengths in 1840. Syamadas Mukhopadhyaya proved the four-vertex result for ovals in 1909, and Adolf Kneser for every simple loop in 1912; Peter Guthrie Tait found the nesting circles in 1896, and Kneser again in 1912. Vladimir Arnold publicised the tennis ball result in the 1990s, after Beniamino Segre. Werner Fenchel proved the 2π bound in 1929; István Fáry in 1949 and John Milnor in 1950 proved the 4π bound for knots. William Mullins wrote the shrinking motion for boundaries in metals in 1956; Michael Gage and Richard Hamilton proved in 1986 that ovals shrink to round points, and Matthew Grayson in 1987 that every simple loop first loses its dents.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

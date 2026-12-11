@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>27·phys3 · How Do Matrices Carry Light Through a Lens System?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r27nav2.html">← 27·nav2 what can a satellite picture measure?</a><a href="r27phys4.html">next: 27·phys4 what happens when two swings are tied together? →</a></p>
+  <div class="tags"><span class="tag vcls">light and optics</span><span class="tag phys">27·phys3 · physics</span></div>
+  <h1>How Do Matrices Carry Light Through a Lens System?</h1>
+  <p data-pid="a14445">How do matrices carry light through a lens system? 23phys6’s lens equation follows one thin lens, and 23phys35 followed two by using it twice. A camera lens has six or more pieces of glass, a telescope adds an eyepiece, and a borescope strings lenses down a tube. Near the axis a ray is just two numbers, its height and its slant, and every lens and every gap does something straight to them. So each is a small grid, and a whole system is their product (27d2). From that one grid this page reads where a thick system acts as a thin lens, where the light gets in and where the eye must sit, what helper lenses do, how three lenses cancel colour and curve together, and, last, the one surface that needs no nearness to the axis at all.</p>
+  <p class="gesture" data-pid="4eed44">Follow two numbers, not a picture. Write each piece as a grid, multiply in the order the light meets them, and read the answer off the four entries: the power from one, the focus from two, and from the determinant a quantity no lens can change. Where a design needs several things at once, write each as a straight condition and solve them together.</p>
+</header>
+
+<section class="class step" data-step="27phys31">
+  <h2 class="sthead"><span class="stno">27phys31</span>A Ray as Two Numbers, a Lens as a Grid</h2>
+  <p data-pid="50385a">Jean’s eyepiece is two equal thin lenses of focal length 30 mm, 20 mm apart. Follow a ray near the axis by its height y and its slant u, in radians. Across a gap d the slant stays and the height grows by du. At a thin lens of power P = 1/f the height stays and the slant drops by Py, since a ray at height y parallel to the axis must head for the focus (23phys6).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the two grids">
+\text{gap: } \begin{pmatrix} 1 & d \\ 0 & 1 \end{pmatrix},\ \ \text{lens: } \begin{pmatrix} 1 & 0 \\ -P & 1 \end{pmatrix} @@ acting on (y, u)
+M = L(P_2)\,T(d)\,L(P_1) @@ right to left, as met (27d2)
+M = \begin{pmatrix} 1 - dP_1 & d \\ -(P_1 + P_2 - dP_1P_2) & 1 - dP_2 \end{pmatrix} @@ 
+\htmlClass{new}{\text{eyepiece: } \begin{pmatrix} 1/3 & 20 \\ -2/45 & 1/3 \end{pmatrix}} @@ mm and dioptres per mm
+  </pre>
+  <p data-pid="61224c">The bottom left entry, with its sign changed, is the power: here 2/45 per mm, a focal length of 22.5 mm, and in general the two-lens rule of 23phys35 falls out. Every grid here has determinant 1, so the product does too (27e3). Inside glass, follow n times the slant instead; then a glass gap of thickness t is T(t/n), each face is a lens of power (n₂ − n₁)/R (23phys47), and the determinant is still 1.</p>
+  <p data-pid="3eec01">From here on, a <i>ray grid</i> is the 2 × 2 grid that carries (height, slant) from a system’s first face to its last. Ray-grid technique: <b>near the axis, a gap d is the grid with rows (1, d), (0, 1) and a thin lens of power P the grid with rows (1, 0), (−P, 1); a system’s ray grid is the product in the order the light meets them, written right to left; its power is minus its bottom left entry, and its determinant is 1 when it starts and ends in the same stuff.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·phys3.1.1</span><span class="ph understand">understand</span>Why is a whole lens system’s grid the product of its pieces’ grids, and why must they be multiplied in the order the light meets them?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27phys32">
+  <h2 class="sthead"><span class="stno">27phys32</span>Where a Thick System Acts as a Thin Lens</h2>
+  <p data-pid="b23b31">Mike wants to draw his camera’s lens as one thin lens, but it is 60 mm of glass. Send a ray in parallel at height y. The ray grid sends it out at height Ay and slant Cy, so it crosses the axis −A/C past the last face: the back focus. Extend the ray in and the ray out until they meet; they meet a focal length −1/C in front of the back focus, on a plane where the system seems to bend the ray all at once.</p>
+  <pre class="lines" data-k="ember" data-label="this page: from M with rows (A, B), (C, D)">
+\text{back focus: } -\tfrac{A}{C} \text{ past the last face} @@ 
+\text{rear bending plane: } \tfrac{1 - A}{C} \text{ from the last face} @@ 
+\text{front focus: } -\tfrac{D}{C} \text{ before the first face} @@ 
+\text{eyepiece: back focus } 7.5,\ \text{plane } 15 \text{ before lens } 2 @@ 
+\htmlClass{new}{23phys35\text{’s long lens: plane } 300 \text{ before its rear group}} @@ in front of the glass
+  </pre>
+  <p data-pid="489aa2">From here on, the <i>bending planes</i> are the front and rear planes from which a thick system acts as one thin lens of focal length −1/C, measured from each plane to its focus. On them a ray leaves at the height it arrived. The long lens’s rear bending plane lies 200 mm in front of all its glass, which is why it is longer than its barrel. A ray aimed at the front bending plane’s axis point leaves from the rear one’s at the same slant; those two are the <i>still-slant points</i>. They part from the bending planes only when the stuff behind differs from the stuff in front, as in an eye.</p>
+  <p data-pid="1a5c07">Bending-plane technique: <b>from a ray grid with rows (A, B), (C, D), the focal length is −1/C, the back focus lies −A/C past the last face and the front focus −D/C before the first; the rear bending plane lies a focal length before the back focus and the front one a focal length after the front focus, and with the same stuff on both sides the still-slant points sit on them; then the thick system is drawn as a thin lens split across the two planes.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·phys3.2.1</span><span class="ph understand">understand</span>How are a thick system’s focus and bending planes read off its ray grid, and what does a ray do between the two bending planes?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27phys33">
+  <h2 class="sthead"><span class="stno">27phys33</span>Where the Light Gets In, and Where the Eye Sits</h2>
+  <p data-pid="e091f5">Terry’s telescope has a 200 mm objective, 50 mm wide, and a 20 mm eyepiece 220 mm behind it. Its ray grid has C = 0: parallel light in, parallel light out. From here on, such a system is <i>focus-free</i>. Then the slant out is D times the slant in: D = 1 − 220/20 = −10, a power of 10, upside down.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the objective imaged by the eyepiece">
+\tfrac{1}{v} = \tfrac{1}{20} - \tfrac{1}{220} = \tfrac{10}{220} @@ 23phys6
+v = 22 \text{ mm behind the eyepiece} @@ where the eye sits
+\htmlClass{new}{\text{width } 50 \times \tfrac{22}{220} = 5 \text{ mm}} @@ 50 over the power (21nav201)
+  </pre>
+  <p data-pid="8e7ebd">The rim that limits the light is the <i>light rim</i>. Here it is the objective, so the light gets in through it, and leaves through its image behind the eyepiece. In general the opening the light seems to enter by is the light rim imaged through the lenses in front of it, and the opening it leaves by is the light rim imaged through the lenses behind. A camera turned for a panorama must turn about the entering opening, so near things stay put against far ones. Rays from the edge of the field that a rim other than the light rim cuts darken the corners.</p>
+  <p data-pid="2bd9e8">Why can the 50 mm beam shrink to 5 mm? Put two rays as the columns of a grid; the system multiplies it by M, and the determinant of the result is the old one times 1 (27e3). So height times slant of one ray, less the same crossed with the other, never changes: a beam narrowed tenfold spreads its slants tenfold. From here on, the <i>kept product</i> is y₁u₂ − y₂u₁. Opening technique: <b>the entering opening is the light rim imaged through the lenses before it, the leaving opening is the light rim imaged through those after, where the eye belongs; in a focus-free system C = 0 and the power is D; and the kept product of any two rays never changes, so narrowing a beam widens its slants by the same factor.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·phys3.3.1</span><span class="ph understand">understand</span>Why does the image of the limiting rim through the lenses behind it mark where the eye should sit, and why can no lens system narrow a beam without widening its slants?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27phys34">
+  <h2 class="sthead"><span class="stno">27phys34</span>A Weak Spreading Lens Before the Focus</h2>
+  <p data-pid="acda0f">Claire’s telescope has a focal length of 1000 mm. She slips a spreading lens of focal length −100 mm into the light cone 50 mm before the focus. The light was heading for a point 50 mm behind the new lens, so for it that point is an object at −50 mm (23phys6).</p>
+  <pre class="lines" data-k="ember" data-label="this page: spreading lens F = 100 mm, x = 50 mm before focus">
+\tfrac{1}{v} = -\tfrac{1}{100} + \tfrac{1}{50} = \tfrac{1}{100} @@ 
+v = 100 \text{ mm},\ \text{stretch } \tfrac{v}{x} = 2 @@ 
+\htmlClass{new}{\text{stretch} = \tfrac{F}{F - x}:\ 1000 \to 2000 \text{ mm}} @@ set by where it sits
+  </pre>
+  <p data-pid="6ae1eb">The image is now twice as large, as from a 2000 mm telescope, and the focus has moved 50 mm back. 23phys35’s converter did this inside a camera; the same lens slid farther from the focus stretches more. The opening is unchanged, so the light per area falls by the stretch squared.</p>
+  <p data-pid="5b8b55">From here on, a <i>stretching lens</i> is a weak spreading lens placed in the cone before the focus. Stretching-lens technique: <b>a spreading lens of focal length −F placed x before the focus, with x less than F, moves the focus to Fx/(F − x) behind itself and stretches the focal length by F/(F − x); the stretch grows as the lens moves away from the focus, and the light per area falls by its square.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·phys3.4.1</span><span class="ph understand">understand</span>Why does a spreading lens set in the cone before the focus lengthen the focal length, and why does its stretch depend on where it sits?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27phys35">
+  <h2 class="sthead"><span class="stno">27phys35</span>Three Lenses for Power, Colour and Flatness</h2>
+  <p data-pid="b3eb21">A glass bends blue more than red. From here on, a glass’s <i>colour figure</i> V is its bend number less 1 over the spread of its bend numbers from blue to red; 21phys33’s thin wedge turned light by its bend number less 1 and spread it by that difference, so a thin lens of power P spreads its power across colours by P/V. Sarah wants a 100 mm lens from crown glass, V = 60, and flint, V = 36.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two lenses in contact, power 10 dioptres">
+P_1 + P_2 = 10,\ \ \tfrac{P_1}{60} + \tfrac{P_2}{36} = 0 @@ power, no colour
+\htmlClass{new}{P_1 = 25,\ P_2 = -15 \text{ dioptres}} @@ by elimination (27l)
+  </pre>
+  <p data-pid="cee70f">The pair brings colours together, but its image lies on a curved shell, sharp in the middle and soft at the edges. The shell’s curve goes as the sum of each lens’s power over its bend number, whatever the gaps; this page takes that from later work on whole wavefronts. Three lenses with gaps can zero it too. A ray entering at height 1 meets the lenses at heights h₁, h₂, h₃ set by the gaps; each lens bends it by hP, and its colour spread reaches the focus scaled by h twice. Choose the heights, and the three conditions are straight in the three powers.</p>
+  <pre class="lines" data-k="ember" data-label="this page: heights 1, 0.7, 0.8; crown n 1.52, flint n 1.62">
+P_1 + 0.7P_2 + 0.8P_3 = 10 @@ power
+\tfrac{P_1}{60} + \tfrac{0.49P_2}{36} + \tfrac{0.64P_3}{60} = 0 @@ colour
+\tfrac{P_1}{1.52} + \tfrac{P_2}{1.62} + \tfrac{P_3}{1.52} = 0 @@ flatness
+\htmlClass{new}{35.2,\ -58.6,\ 19.8 \text{ dioptres}} @@ gaps 8.5 and 17.2 mm
+  </pre>
+  <p data-pid="f591a9">From here on, the <i>flatness sum</i> is the sum of each lens’s power over its bend number. Three-lens technique: <b>with the ray heights chosen, total power Σ hP, colour Σ h²P/V and the flatness sum Σ P/n are each straight in the powers, so three lenses meet all three conditions by elimination, and the gaps follow from the heights; two lenses in contact can cancel colour, P₁/V₁ + P₂/V₂ = 0, but not the flatness sum as well.</b> The shapes of the lenses, bent without changing their powers, are left to tame the remaining blurs.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·phys3.5.1</span><span class="ph understand">understand</span>Why are the conditions for power, colour and flatness straight in the lens powers once the ray heights are chosen, and why does it take three lenses to meet all three?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27phys36">
+  <h2 class="sthead"><span class="stno">27phys36</span>Lenses That Sit at an Image</h2>
+  <p data-pid="32ee0c">Randy looks inside an engine through a borescope, a long thin tube. Its front lens makes an image near the front; the image must be carried down the tube to the eyepiece. A lens 100 mm from an image, of focal length 50 mm, makes an equal upside-down copy 100 mm beyond it (23phys6). Two such stages put it the right way up. From here on, a <i>carrying lens</i> is one that copies an image farther along.</p>
+  <p data-pid="811942">Light from the edge of the field leaves each image slanting outward and would hit the tube wall. So a lens is placed right at each image. At an image every ray from one point has the same height, and a lens keeps heights and changes slants (footing 1), so the image keeps its size and place while the cone is bent inward to fill the next lens. Its power is chosen to image the lens before onto the lens after.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a lens at the image between two lenses">
+\text{before: } 200 \text{ mm},\ \text{after: } 20 \text{ mm} @@ 
+\tfrac{1}{f} = \tfrac{1}{200} + \tfrac{1}{20} = \tfrac{11}{200} @@ 
+\htmlClass{new}{f \approx 18.2 \text{ mm},\ \text{image unchanged}} @@ 
+  </pre>
+  <p data-pid="871883">A spreading lens just before the image works the same way to flatten it: the ray heights there are small, so it adds almost nothing to the power Σ hP, yet its full P/n goes into the flatness sum, cancelling what is left (footing 5). Lenses swapped on a microscope’s turret are built so each sits the same distance, 45 mm, from its seat to the thing in focus; from here on such lenses are <i>same-focus lenses</i>, and swapping them needs only a touch of the focus.</p>
+  <p data-pid="708d09">Image-lens technique: <b>a lens at an image keeps the image’s size and place, since every ray of a point has one height there, and only bends the cones, so it is chosen to image the lens before onto the lens after; a carrying lens copies an image farther on, by the lens equation; a spreading lens just before the image cancels the flatness sum while adding almost no power; and same-focus lenses share one seat-to-focus distance so they can be swapped.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·phys3.6.1</span><span class="ph understand">understand</span>Why does a lens placed exactly at an image change where the light goes without changing the image’s size?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27phys37">
+  <h2 class="sthead"><span class="stno">27phys37</span>The One Perfect Surface</h2>
+  <p data-pid="c21014">Every footing above leans on rays near the axis. Evita asks for a glass surface that sends every ray from a point A in air to a point B in glass of bend number 1.5, not just the near ones. By 20phys3 light takes the quickest path, and in glass it is 1.5 times slower, so the time of a path is d₁ + 1.5 d₂ over the speed in air. If every point of the surface gives the same total, every path takes the same time, and all of them reach B.</p>
+  <pre class="lines" data-k="ember" data-label="this page: A = (0, 0), B = (10, 0), surface crossing the axis at 4">
+d_1 + 1.5\,d_2 = 4 + 1.5 \times 6 = 13 @@ the constant
+(6.08, 2):\ d_1 = 6.40,\ d_2 = 4.40 @@ distance (18a2)
+\htmlClass{new}{6.40 + 1.5 \times 4.40 = 13.0} @@ on the surface
+  </pre>
+  <p data-pid="e8fac3">Check that the bend is right. Move a small step s along the curve. The distance from A grows by s times the sine of the angle the ray in makes with the curve’s square line, and the distance to B shrinks by s times the sine of the ray out’s angle. The total stays 13, so sin θ₁ = 1.5 sin θ₂: the kept sine of 23phys1, at every point.</p>
+<div class="eqline c6" data-tex="s\sin\theta_1 - 1.5\,s\sin\theta_2 = 0"></div>
+  <p data-pid="2ecbb4">Send A far away and the curve becomes an ellipse; 23phys46’s exact pair is the case where it is a sphere. From here on, a <i>same-time surface</i> is one on which d₁ + n d₂ is the same everywhere. Same-time technique: <b>the surface on which d₁ + n d₂ is constant sends every ray from one point through to the other, near the axis or not, since every path takes the same time, and moving along it keeps n sin θ the same on both sides; it is a sphere only in special cases, so lenses ground as spheres are near it only near the axis.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·phys3.7.1</span><span class="ph understand">understand</span>Why does a surface on which every path takes the same time send every ray from one point through to the other, and why does that agree with the kept sine?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27phys38">
+  <h2 class="sthead"><span class="stno">27phys38</span>Moves to Watch Out For</h2>
+  <p data-pid="fe5f06">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+M = L(P_1)\,T(d)\,L(P_2)\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; grids are multiplied in the order the light meets them, written right to left (27phys31)
+\text{focal length measured from the last glass}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it runs from the rear bending plane to the back focus (27phys32)
+\text{eye pressed to the eyepiece}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the eye belongs at the leaving opening, the light rim imaged behind (27phys33)
+\text{a narrower beam with the same slants}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the kept product never changes; narrowing widens the slants (27phys33)
+\text{stretching lens at a fixed factor wherever placed}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the stretch is F/(F − x), set by where it sits (27phys34)
+\text{a lens at the image to make it bigger}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it keeps the image’s size and only bends the cones (27phys36)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·phys3.8.1</span><span class="ph understand">understand</span>Which move above forgets that a lens placed at an image leaves every ray’s height unchanged, and what does such a lens do instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">27·phys3.9.1</span><span class="tagq">do</span>Choose two thin lenses and a gap, build the ray grid, and find the focal length, the back focus and the rear bending plane; check the determinant.</div>
+  <div class="chq"><span class="chid">27·phys3.9.2</span><span class="tagq">make</span>Make up a focus-free pair of lenses, find its power from the grid, and find the leaving opening and how far behind the last lens the eye should sit.</div>
+  <div class="chq"><span class="chid">27·phys3.9.3</span><span class="tagq">converse</span>A same-time surface sends every ray from one point to the other. Decide whether a surface that sends every ray from one point to another must be a same-time surface, and give a reason.</div>
+  <div class="chq"><span class="chid">27·phys3.9.4</span><span class="tagq">edge</span>Say what the stretching lens does as it is moved toward the point where its own focal length equals its distance from the focus.</div>
+  <div class="chq"><span class="chid">27·phys3.9.5</span><span class="tagq">open</span>Three lenses meet three conditions. Say which further blur you would try to cancel with a fourth lens, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r27nav2.html">← 27·nav2 · what can a satellite picture measure?</a><a href="r27phys4.html">27·phys4 · what happens when two swings are tied together? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="f127c4">The ray grid is the <b>ray transfer matrix</b> or <b>ABCD matrix</b>, and the near-axis rule <b>paraxial optics</b>; n times the slant is the <b>reduced angle</b>. The bending planes are the <b>principal planes</b>, the foci the <b>focal points</b>, the still-slant points the <b>nodal points</b>, all of them the <b>cardinal points</b>; −1/C is the <b>effective focal length</b> and −A/C the <b>back focal distance</b>. The light rim is the <b>aperture stop</b>, the entering and leaving openings the <b>entrance pupil</b> and <b>exit pupil</b>, the eye’s distance <b>eye relief</b>, darkened corners <b>vignetting</b>, a focus-free system <b>afocal</b>, and the kept product the <b>Lagrange invariant</b>. The turning point for a panorama is the <b>no-parallax point</b>, the entrance pupil, often miscalled the nodal point. The stretching lens is a <b>Barlow lens</b>; the lens at an image a <b>field lens</b>, the carrying lens a <b>relay lens</b>, the spreading lens near the image a <b>field flattener</b>, and same-focus lenses <b>parfocal</b>, with a <b>parfocal distance</b>. The colour figure is the <b>Abbe number</b>, the pair an <b>achromatic doublet</b>, the three-lens design a <b>triplet</b> or <b>Cooke triplet</b>, the curved shell <b>Petzval field curvature</b> and the flatness sum the <b>Petzval sum</b>. The same-time surface is a <b>Cartesian oval</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="1c7685">René Descartes described his ovals in 1637. Joseph-Louis Lagrange found the kept product in 1803, and Hermann von Helmholtz extended it later. Carl Friedrich Gauss set out the focal points and principal planes in 1841, and Johann Benedict Listing added the nodal points in 1845. Peter Barlow described his lens in 1833. Joseph Petzval designed a fast portrait lens in 1840 and stated the curvature condition soon after. Ernst Abbe set out entrance and exit pupils and the colour figure in the 1870s. Dennis Taylor designed the Cooke triplet in 1893. Writing ray optics as products of 2 × 2 matrices spread in the 1960s with work on lasers.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

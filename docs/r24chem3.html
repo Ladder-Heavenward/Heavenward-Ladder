@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>24·chem3 · Why Does a Flame Spread at the Speed It Does?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r24chem2.html">← 24·chem2 how far can a reactant get before it is used up?</a><a href="r24chem4.html">next: 24·chem4 how many stages does a separation need? →</a></p>
+  <div class="tags"><span class="tag vcls">energy and fire</span><span class="tag chem">24·chem3 · chemistry</span></div>
+  <h1>Why Does a Flame Spread at the Speed It Does?</h1>
+  <p data-pid="a77565">Why does a flame spread at the speed it does? Light a tube of gas mixed with air and the flame walks along it at walking pace, not at the speed of sound and not at a crawl. Heat spreads forward from the hot gas into the cold, warms it until it reacts, and the reaction makes the heat for the next layer. This page finds the flame’s speed from that balance, sees why a narrow gap or a wire gauze stops a flame, why a mixture too lean or too rich will not carry one, how long a burning droplet lasts, why a hot flame makes nitric oxide so steeply, and how a rocket engine drives the pumps that feed its flame. It reads each with 17chem71’s exponential law in temperature, 17eng22’s mixed limits, 24m’s resting places, 24f’s separated variables, 21b’s sines and 13’s slopes.</p>
+  <p class="gesture" data-pid="5567c4">A flame is a wave that carries its own fire. Heat must spread ahead through a layer before the reaction behind can use it, so the speed is the root of how fast heat spreads times how fast the gas reacts. The reaction rate climbs as an exponential of the temperature, so anything that steals a little heat, a cold wall, a lean mixture, slows the flame a great deal; past a point it cannot go on at all.</p>
+</header>
+
+<section class="class step" data-step="24chem31">
+  <h2 class="sthead"><span class="stno">24chem31</span>Heat Ahead, Reaction Behind</h2>
+  <p data-pid="4e8410">Evita turns up the air on a lab burner until a sharp blue cone stands on the tube. The gas leaves the tube at 1.5 m/s, faster than the flame can walk into it, so the flame stands slanted: across its face, the part of the gas speed that points straight into the flame equals the flame’s own speed. She measures the cone’s half-angle as 14°.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s cone">
+S = U \sin\theta @@ the part of the gas speed square to the face (21b)
+= 1.5 \times \sin 14^\circ \approx 1.5 \times 0.242 @@ 
+\htmlClass{new}{S \approx 0.36\ \text{m/s}} @@ methane in air
+  </pre>
+  <p data-pid="4f98fe">Why that speed? From here on, a gas’s <i>heat-spreading constant</i> α is how fast warmth spreads through it, in m²/s, the same kind of constant as a substance’s spreading constant. Heat spreading ahead of a flame moving at S warms a layer of thickness about α/S. The gas in that layer must react in the time the flame takes to cross it, its reaction time τ. So S equals the layer over τ.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the layer and the time">
+S \approx \tfrac{\alpha / S}{\tau} \Rightarrow S \approx \sqrt{\alpha / \tau} @@ 
+\alpha \approx 2.2 \times 10^{-5}:\ \tfrac{\alpha}{S} \approx 0.06\ \text{mm} @@ the warming layer, a rough scale
+\tau \approx \tfrac{\alpha}{S^2} \approx 1.7 \times 10^{-4}\ \text{s} @@ 
+\htmlClass{new}{100\text{ K hotter: rate} \times 1.38,\ S \times 1.18} @@ E/R = 15 000 K, 2100 to 2200 K
+  </pre>
+  <p data-pid="ae2f26">The reaction rate follows 17chem71’s exponential law at the hot end, so the flame speed is very sensitive to the flame’s temperature. From here on, the <i>steepness number</i> is the barrier energy over R, times the flame’s temperature rise, over its temperature squared: here about 6. Large steepness means the reaction happens in a thin sheet at the hot end. Turn the gas up too far and the flame near the rim cannot keep up: it lifts off the tube and blows out; turn it too low and it walks back down the tube.</p>
+  <p data-pid="d9b428">Flame-speed technique: <b>a flame spreads at about the root of the gas’s heat-spreading constant over its reaction time, warming a layer about α/S thick ahead of it; a standing flame slants until the gas speed square to its face equals S, so a cone gives S as the gas speed times the sine of its half-angle; the reaction rate, and so S, climbs steeply with the flame’s temperature.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·chem3.1.1</span><span class="ph understand">understand</span>Why is a flame’s speed set by the root of how fast heat spreads times how fast the gas reacts, and how does a standing cone measure it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24chem32">
+  <h2 class="sthead"><span class="stno">24chem32</span>Why a Gauze Stops a Flame</h2>
+  <p data-pid="a33139">Mike holds a square of fine wire gauze flat over a burner, turns on the gas and lights it above the gauze. The flame burns on top. Below, the gas passing up through the gauze does not catch. He lights it below instead and the flame stays below. The gauze lets gas through and stops fire.</p>
+  <p data-pid="747dba">A flame needs its warming layer, about α/S thick, to stay hot. In a gap narrower than a few such layers, the metal walls take the heat out of the layer faster than the reaction makes it; the temperature falls, the rate falls with it by 17chem71’s law, and the flame dies. From here on, the <i>stopping gap</i> is the widest gap a flame of a given mixture cannot pass.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the stopping gap against the warming layer">
+\text{methane in air: gap} \approx 2\ \text{mm} @@ measured
+\tfrac{\text{gap}}{\alpha / S} = \tfrac{0.002 \times 0.36}{2.2 \times 10^{-5}} \approx 33 @@ a few tens of layers
+\text{gauze holes} \approx 0.5\ \text{mm} @@ about 28 wires to the inch
+\htmlClass{new}{\text{a quarter of the gap: safe}} @@ for methane, while the gauze stays cool
+  </pre>
+  <p data-pid="e58966">A faster flame has a thinner layer and passes a narrower gap: hydrogen in air, several times faster than methane, gets through about 0.6 mm. A gauze fails when it glows red, so its wires no longer cool, or when gas is driven through it faster than the flame can be held. A test is cheap: hold meshes of finer and finer holes over a burner and note the coarsest that stops each gas. The same rule sizes the arrestors fitted to gas lines and tank vents.</p>
+  <p data-pid="2b46f1">Stopping-gap technique: <b>a flame cannot pass a gap narrower than its stopping gap, a few tens of warming layers α/S, because the walls take its heat faster than its reaction makes it; a mesh with holes well below the stopping gap stops it, so faster-burning gases need finer meshes, and any mesh fails once it is hot or the gas is pushed through it too fast.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·chem3.2.1</span><span class="ph understand">understand</span>Why does a gap narrower than a certain width stop a flame, and why does a faster-burning gas need a finer mesh?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24chem33">
+  <h2 class="sthead"><span class="stno">24chem33</span>Limits Outside Which No Flame Spreads</h2>
+  <p data-pid="716a9c">Sarah reads that methane burns in air only between 5 and 15 percent, and propane between 2.1 and 9.5. 17eng22 combined the lower limits of a mixed fuel and set a tank safe by adding a gas that does not burn. Here: why there are limits at all, and why they move with warmth.</p>
+  <p data-pid="ad7f3d">At the lower limit, the little fuel there is heats the gas only so far. Burning a mole of methane gives about 802 kJ, a mole of propane about 2044 kJ. Spread the heat over the whole mixture, which takes about 33 J per mole for each degree.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the flame temperature at the lower limit">
+\text{methane: } 0.05 \times 802\,000 \approx 40\,100\ \text{J per mole of mix} @@ 
+\Delta T \approx \tfrac{40\,100}{33} \approx 1200\ \text{K} @@ so about 1500 K
+\text{propane: } 0.021 \times 2\,044\,000 \approx 42\,900 \to \approx 1600\ \text{K} @@ 
+\htmlClass{new}{\text{limit} \times \text{heat of burning} \approx \text{fixed}} @@ about the same heat per mole of mix
+  </pre>
+  <p data-pid="df8044">Below about 1500 K the reaction is so slow, by 17chem71’s law, that the flame speed falls to a few centimetres a second and losses to the walls and to rising hot gas put it out. So a mixture warmed before it meets the flame needs less fuel to reach the same flame temperature: its lower limit falls. At the upper limit there is too little oxygen, and the same reasoning holds with oxygen as the scarce part; 17eng22’s mixing rule is used there too, with less trust.</p>
+  <pre class="lines" data-k="ember" data-label="this page: methane warmed by 200 K first">
+33 \times 200 \approx 6600\ \text{J per mole of mix} @@ heat already in
+\tfrac{6600}{802\,000} \approx 0.008 @@ fuel share no longer needed
+\htmlClass{new}{5\% \to \text{about } 4.2\%} @@ roughly 8% lower for each 100 K
+  </pre>
+  <p data-pid="4187ec">Limit technique: <b>a flame spreads only where the heat the scarce part can give raises the mixture to about 1500 K, so the lower limit times the fuel’s heat of burning is roughly the same for many fuels, and warming the mixture beforehand lowers the lower limit by the heat already in it over the heat of burning; beyond the limits the flame speed collapses and losses win.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·chem3.3.1</span><span class="ph understand">understand</span>Why does a lean limit correspond to roughly one flame temperature, and why does warming a mixture widen its limits?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24chem34">
+  <h2 class="sthead"><span class="stno">24chem34</span>How Long a Burning Droplet Lasts</h2>
+  <p data-pid="94ef78">An engine sprays its fuel as fine drops into hot air. Each drop is wrapped in its own flame: vapour leaves the drop, meets oxygen spreading in, and burns where the two meet. Unlike a mixture lit in a tube, nothing here is mixed before it burns.</p>
+  <p data-pid="8e386c">Heat comes in and vapour goes out by spreading through the gas round the sphere. From a sphere in still gas, spreading carries vapour away at a rate in proportion to its diameter, not to its surface; rung 33 shows why. The drop’s mass is in proportion to the cube of its diameter d.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a drop’s diameter in time">
+(d^3)^{\prime} = -c\,d @@ mass lost in proportion to d
+3d^2\,d^{\prime} = -c\,d \Rightarrow (d^2)^{\prime} = -\tfrac{2c}{3} @@ chain (13e)
+\htmlClass{new}{d^2 = d_0^2 - K t} @@ the square falls on a straight line
+  </pre>
+  <p data-pid="019027">From here on, K is the drop’s <i>burning constant</i>, about 0.8 mm² a second for an oil burning in air. A drop’s life is its starting diameter squared over K.</p>
+  <pre class="lines" data-k="ember" data-label="this page: drops in a spray">
+50\ \mu\text{m}:\ \tfrac{0.05^2}{0.8} \approx 0.0031\ \text{s} @@ about 3 ms
+100\ \mu\text{m}:\ \tfrac{0.1^2}{0.8} \approx 0.0125\ \text{s} @@ 
+\htmlClass{new}{\text{twice the size, four times the life}} @@ so sprays are made fine
+  </pre>
+  <p data-pid="ad39fe">Drop technique: <b>a drop burning or evaporating in gas loses mass in proportion to its diameter, so its diameter squared falls in a straight line with time, d² = d₀² − Kt, and its life is d₀²/K; halving the drop size quarters the time it needs to burn.</b> Plot the measured diameter squared against time; a straight line confirms it, and the slope is K.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·chem3.4.1</span><span class="ph understand">understand</span>Why does the square of a burning drop’s diameter fall in a straight line, and what does that mean for the size of drops in a spray?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24chem35">
+  <h2 class="sthead"><span class="stno">24chem35</span>Nitric Oxide Made by a Hot Flame</h2>
+  <p data-pid="3f1077">Air is mostly nitrogen, and nitrogen’s two atoms hold each other very hard. Yet a hot flame turns a little of it into nitric oxide, NO, which the air above a city does not want. Above about 1800 K the amount climbs very steeply. Two steps do most of the work.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two steps">
+\text{N}_2 + \text{O} \to \text{NO} + \text{N} @@ slow: a high barrier
+\text{N} + \text{O}_2 \to \text{NO} + \text{O} @@ fast
+\text{N made by the first, used at once by the second} @@ 
+  </pre>
+  <p data-pid="dbf004">The loose N atom is used as fast as it is made, so its amount sits at a resting place (24m1) where making equals using. Then each turn of the first step gives two NO. From here on, a part held at such a resting place is <i>held in balance</i>; full flame chemistry has hundreds of steps, and a few-step version is made by holding the fast, loose parts in balance the same way.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the rate of NO">
+k_1[\text{O}][\text{N}_2] = k_2[\text{N}][\text{O}_2] @@ N held in balance
+[\text{NO}]^{\prime} = k_1[\text{O}][\text{N}_2] + k_2[\text{N}][\text{O}_2] = 2k_1[\text{O}][\text{N}_2] @@ 
+k_1 \propto e^{-38\,370 / T}:\ 1800 \to 1900\ \text{K} \times 3.1 @@ 17chem71
+\htmlClass{new}{1800 \to 2000\ \text{K}:\ \times 8.4} @@ and more O atoms too
+  </pre>
+  <p data-pid="3b710e">So the cure is to cool the hottest parts of a flame: burn lean, mix in some cooled exhaust, or add the air in stages. Hot-NO technique: <b>when a fast loose part is made by a slow step and used by a fast one, hold it in balance, making equal to using, and the slow step alone sets the rate; for nitric oxide from air that rate is twice the first step’s, so it climbs with the first step’s large barrier, several times for each 100 K above about 1800 K, and is cut by cooling the hottest gas.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·chem3.5.1</span><span class="ph understand">understand</span>How does holding a fast, loose part in balance turn two steps into one rate, and why does that rate climb so steeply with temperature?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24chem36">
+  <h2 class="sthead"><span class="stno">24chem36</span>Driving the Pumps That Feed a Flame</h2>
+  <p data-pid="c30171">A launch rocket’s engine burns kerosene in liquid oxygen at high pressure. Its pumps must push 220 kg of oxygen and 80 kg of kerosene every second up by 15 MPa. A pump’s power is the pressure it adds times the volume it moves each second, since pressure times area times speed is force times speed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the pump power">
+\text{oxygen: } \tfrac{220}{1140} \times 15 \times 10^6 \approx 2.9\ \text{MW} @@ 
+\text{kerosene: } \tfrac{80}{810} \times 15 \times 10^6 \approx 1.5\ \text{MW} @@ 
+\htmlClass{new}{4.4 \div 0.7 \approx 6.2\ \text{MW}} @@ pumps that waste 30%
+  </pre>
+  <p data-pid="227d8b">Something must turn the pumps. From here on, an engine’s <i>feed plan</i> is how it gets that power. The simplest burns a little of the propellants, fuel-rich so the gas stays cool enough for a turbine, and throws that gas away. If each kilogram gives the turbine about 0.6 MJ:</p>
+  <pre class="lines" data-k="ember" data-label="this page: what the simplest plan throws away">
+\tfrac{6.2}{0.6} \approx 10\ \text{kg/s} @@ through the turbine
+\htmlClass{new}{\tfrac{10}{300} \approx 3.5\%} @@ burned for no thrust
+  </pre>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>feed plan</th><th>what turns the turbine</th><th>what it costs</th></tr>
+    <tr><th>burn a little, throw it away</th><td>a small separate burner</td><td>a few percent of the propellant wasted</td></tr>
+    <tr><th>burn first, then all to the chamber</th><td>all of one propellant, part burned, then sent on</td><td>no waste, but very high pump pressures</td></tr>
+    <tr><th>tap the chamber</th><td>hot gas bled from the main chamber</td><td>simple, hard to keep the turbine cool</td></tr>
+    <tr><th>electric pumps</th><td>batteries</td><td>about 1000 kg of cells for 6.2 MW over 150 s</td></tr>
+  </table></div>
+  <p data-pid="f63792">Feed-plan technique: <b>a pump’s power is the pressure it adds times the volume it moves each second, over its efficiency; the engine must find that power, by burning and throwing away a small share of propellant, by sending all of it through the turbine before the chamber, by bleeding the chamber, or from batteries, and each choice trades waste, pressure and weight.</b> How solid propellants burn under pressure is left out of this page.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·chem3.6.1</span><span class="ph understand">understand</span>How is the power a feed pump needs found, and what does each way of supplying it trade away?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24chem37">
+  <h2 class="sthead"><span class="stno">24chem37</span>Moves to Watch Out For</h2>
+  <p data-pid="fb374e">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+S = U \text{ for a standing cone}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only the part of the gas speed square to the face balances the flame: S = U sin θ (24chem31)
+\text{a little cooler, so a little slower}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the rate falls as an exponential of the temperature; small heat losses slow a flame a lot (24chem31)
+\text{any gauze stops any flame}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the holes must be well below that mixture’s stopping gap, and the gauze must stay cool (24chem32)
+\text{limits are fixed, whatever the warmth}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a warmed mixture needs less fuel to reach the limit temperature (24chem33)
+\text{life} \propto d^3 \text{ for a burning drop}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; mass leaves in proportion to d, so d² falls on a straight line and life goes as d² (24chem34)
+\text{NO rate set by the fast step}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the fast step only finishes what the slow one starts; the slow step sets the rate (24chem35)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·chem3.7.1</span><span class="ph understand">understand</span>Which move above treats a small loss of heat as if it slowed a flame only a little, and why is the real effect large?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">24·chem3.8.1</span><span class="tagq">do</span>Choose a gas speed and a cone half-angle for a standing flame, find the flame speed, and find the cone angle at which a faster-burning mixture would stand at the same gas speed.</div>
+  <div class="chq"><span class="chid">24·chem3.8.2</span><span class="tagq">make</span>Make up a reaction with a slow step that makes a loose part and a fast step that uses it, hold the loose part in balance, and find the overall rate.</div>
+  <div class="chq"><span class="chid">24·chem3.8.3</span><span class="tagq">converse</span>A flame cannot pass a gap narrower than its stopping gap. Decide whether every gap wider than the stopping gap must let the flame through, and give a reason.</div>
+  <div class="chq"><span class="chid">24·chem3.8.4</span><span class="tagq">edge</span>Say what happens to a flame’s speed and its warming layer as a mixture is made leaner toward its lower limit, and why it ends instead of slowing smoothly to zero.</div>
+  <div class="chq"><span class="chid">24·chem3.8.5</span><span class="tagq">open</span>A drop’s diameter squared falls on a straight line in still gas. Say what you would expect for a drop in a fast-moving gas or in a crowded spray, and what you would measure first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r24chem2.html">← 24·chem2 · how far can a reactant get before it is used up?</a><a href="r24chem4.html">24·chem4 · how many stages does a separation need? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="b581a9">The flame’s speed is the <b>laminar flame speed</b>, its warming layer the <b>flame thickness</b>, the mixed-before-burning flame a <b>premixed flame</b> and the slanted cone a <b>Bunsen flame</b>; a flame leaving the rim is <b>flame lift-off</b> or blow-off, and one walking down the tube <b>flashback</b>. The heat-spreading constant is the <b>thermal diffusivity</b>, and the steepness number the <b>Zeldovich number</b>; the flame’s temperature rise over the cold temperature is the <b>heat release parameter</b>. Heat spreading over substance spreading is the <b>Lewis number</b>, how a flame’s speed shifts when it is stretched the <b>Markstein number</b>, and the reaction time over the time of a swirl in moving gas the <b>Karlovitz number</b>. The stopping gap is the <b>quenching distance</b>, the gauze lamp the <b>Davy lamp</b>, fitted against <b>firedamp</b>, the methane of coal mines, and a gauze on a gas line a <b>flame arrestor</b>. The limits are the <b>flammability limits</b> (lower and upper flammable limits); the rule that the lower limit times the heat of burning is nearly fixed is the <b>Burgess-Wheeler law</b>, and the mixing rule <b>Le Chatelier’s mixing rule</b>; with <b>limiting oxygen concentration</b> and <b>flash point</b> from 17eng22. The straight fall of diameter squared is the <b>d-squared law</b> and K the <b>burning rate constant</b>. The two steps are the <b>Zeldovich mechanism</b> of <b>thermal NO</b>, holding a part in balance the <b>steady-state approximation</b>, and the few-step version for methane <b>Peters’ four-step chemistry</b>. The feed plans are the <b>gas-generator cycle</b>, the <b>staged combustion cycle</b>, the <b>combustion tap-off cycle</b> and the <b>electric-pump-fed engine</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="91848e">Humphry Davy built his gauze lamp in 1815 after studying why flames would not pass narrow tubes. Ernest Mallard and Henry Le Chatelier gave the heat-ahead account of flame speed in 1883, and Le Chatelier his mixing rule for limits in 1891. Yakov Zeldovich and David Frank-Kamenetskii set flame speed on a sound footing in 1938, and Zeldovich described thermal NO in 1946. Godsave and Spalding showed the d-squared law for burning drops in the early 1950s. Norbert Peters published reduced four-step methane chemistry in 1985. The staged combustion cycle was used in engines from the early 1960s, and the first electric-pump-fed engine to reach orbit flew in 2018.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

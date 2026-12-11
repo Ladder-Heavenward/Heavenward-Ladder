@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30·econ6 · Is One Gamble Better Than Another?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r30econ5.html">← 30·econ5 how should chances be weighed before you choose?</a><a href="r30econ7.html">next: 30·econ7 when should you stop looking and take the offer? →</a></p>
+  <div class="tags"><span class="tag vcls">decisions under uncertainty</span><span class="tag econ">30·econ6 · economics</span></div>
+  <h1>Is One Gamble Better Than Another?</h1>
+  <p data-pid="b9e866">Is one gamble better than another? 7logi22 ranked choices by their expected value, and 23econ33 by the expected log of the wealth they leave. Both rank by one number, and a chooser with another taste may rank the other way. This page compares two gambles by their whole running chance curves, so that one can be better for every chooser who likes more, or for every chooser who shuns risk; reads a person’s worth scale and chances from the bets they take, and lets that scale bend both ways; meets choices no worth scale can fit and weights that do not add; shows how a small refusal, made everywhere, forces absurd large ones; chooses in proportion to weights; follows a bird that must eat enough before dark; and scores a fund by shocks and by its gains over its losses.</p>
+  <p class="gesture" data-pid="20437d">Do not squash a gamble into its average too soon. Lay out its running chance curve, P(X ≤ x) at every x, and compare curves, or the areas under them. When one number is needed, say whose worth scale and whose weights made it, and test that rule against the choices people actually make.</p>
+</header>
+
+<section class="class step" data-step="30econ61">
+  <h2 class="sthead"><span class="stno">30econ61</span>A Curve That Is Never Higher</h2>
+  <p data-pid="f30c50">Evita can run her fruit stall on one of two plans. Plan A makes a profit of 1, 3 or 5 hundred with chances 0.2, 0.5 and 0.3; plan B the same profits with chances 0.4, 0.4 and 0.2. From here on, the <i>running chance curve</i> of a gamble X is F(x) = P(X ≤ x), the running total of 30m3 for any chance variable.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s two plans">
+F_A:\ 0.2,\ 0.7,\ 1 \ \text{ at } 1,\ 3,\ 5 @@ 
+F_B:\ 0.4,\ 0.8,\ 1 \ \text{ at } 1,\ 3,\ 5 @@ A’s curve is never higher
+E u(X) = u(1) + \Delta_1 P(X > 1) + \Delta_3 P(X > 3) @@ Δ: the rise of u to the next profit
+\htmlClass{new}{E u(A) \ge E u(B)\ \text{ for every rising } u} @@ 
+  </pre>
+  <p data-pid="2b2206">Whatever worth u Evita puts on profits, as long as more is never worth less, each rise Δ is at least 0, and A has the larger chance of passing each step. This is 24stat21’s average as a sum of chances of passing, weighted by the rises. Plan A’s average is 3.2 and B’s 2.6, but the ranking is stronger than that: no rising worth can prefer B.</p>
+<div class="eqline c6" data-tex="E u(X) = u(b) - \int_a^b u'(t)\,F(t)\,dt"></div>
+  <p data-pid="0258a6">Never-higher technique: <b>if one gamble’s running chance curve is nowhere above another’s, every chooser whose worth never falls as the payoff rises gets at least as much expected worth from it, since by parts the expected worth is the top worth less the area of the slope of worth times the curve; a higher average alone never gives this.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·econ6.1.1</span><span class="ph understand">understand</span>Why does a running chance curve that is nowhere above another rank the two gambles for every chooser who prefers more to less, and why does a higher average not do the same?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30econ62">
+  <h2 class="sthead"><span class="stno">30econ62</span>Less Area Under the Curve</h2>
+  <p data-pid="b7a04f">Sarah may take 3 hundred for sure, plan C, or a coin toss for 1 or 5 hundred, plan D. Both average 3. Their curves cross: D’s is higher below 3, C’s is higher between 3 and 5. Neither is never higher.</p>
+  <p data-pid="924e15">From here on, the <i>piled area</i> of a gamble at x is A(x), the area under its running chance curve from the lowest payoff up to x.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s piled areas">
+x = 3:\ A_C = 0,\ A_D = \tfrac12 \times 2 = 1 @@ 
+x = 5:\ A_C = 2,\ A_D = 2 @@ equal from here on
+E u = u(b) - u'(b)A(b) + \int_a^b u''(t)A(t)\,dt @@ parts again (16e7)
+\htmlClass{new}{u' \ge 0,\ u'' \le 0:\ \text{less } A \text{ gives more } E u} @@ 
+  </pre>
+  <p data-pid="849578">A worth that rises and bends down (14g1) prizes each extra hundred less than the one before, so it shuns a spread of payoffs. For every such worth, the gamble with the smaller piled area everywhere is at least as good: here the sure 3.</p>
+  <p data-pid="813860">Piled-area technique: <b>if one gamble’s piled area is nowhere above another’s, every chooser whose worth rises and bends down gets at least as much expected worth from it; with equal averages this says the second gamble is the first with spread added, and every risk-shunning chooser prefers the first.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·econ6.2.1</span><span class="ph understand">understand</span>When two running chance curves cross, how can the areas under them still rank the gambles, and for which choosers does that ranking hold?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30econ63">
+  <h2 class="sthead"><span class="stno">30econ63</span>A Worth Scale Read From Bets, Bending Both Ways</h2>
+  <p data-pid="ea3086">Claire is asked which she prefers: a sure sum, or 100 with chance p and 0 otherwise. Set her worth of 0 at 0 and of 100 at 1. If she cannot choose between 40 sure and an even chance of 100, her worth of 40 is ½. Asked to choose between 100 if it rains tomorrow and 100 if a coin of known bias lands heads, she cannot choose when the bias is 0.3: her own chance of rain is 0.3.</p>
+  <p data-pid="acc73b">Mike has 50. He may lose 40 with chance 0.1, and cover costs 5, more than the average loss of 4. A ticket costs 1 and pays 60 with chance 0.01, an average of 0.6. He buys both. A worth that bends down below where he stands and up above it fits.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>wealth</th><th>10</th><th>45</th><th>49</th><th>50</th><th>109</th></tr>
+    <tr><th>worth</th><td>0.30</td><td>0.86</td><td>0.892</td><td>0.90</td><td>1.80</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s two choices">
+\text{no cover: } 0.9(0.90) + 0.1(0.30) = 0.84 @@ below 0.86: buys cover
+\text{no ticket: } 0.90 @@ 
+\text{ticket: } 0.99(0.892) + 0.01(1.80) = 0.901 @@ 
+\htmlClass{new}{0.901 > 0.90:\ \text{buys the ticket}} @@ 
+  </pre>
+  <p data-pid="92b48f">Bet-reading technique: <b>choices among bets fix a worth scale, up to its zero and its unit, and a chance for each event, the person’s own; the person then chooses by the largest expected worth under those chances; and a worth that bends down over small losses and up toward a much higher level lets one person buy both cover and a long-shot ticket.</b> Past that higher level the curve bends down again.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·econ6.3.1</span><span class="ph understand">understand</span>How do choices among bets fix both a person’s worth scale and their own chances, and what shape of worth lets one person buy both cover and a long-shot ticket?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30econ64">
+  <h2 class="sthead"><span class="stno">30econ64</span>Choices No Worth Scale Can Fit</h2>
+  <p data-pid="eeff54">Randy is offered, in thousands, A: 1 for sure, or B: 5 with chance 0.10, 1 with 0.89, 0 with 0.01. He takes A. Next he is offered C: 1 with chance 0.11, else 0, or D: 5 with chance 0.10, else 0. He takes D. Many people choose as Randy does.</p>
+  <pre class="lines" data-k="ember" data-label="this page: no u fits both">
+A \succ B:\ 0.11\,u(1) > 0.10\,u(5) + 0.01\,u(0) @@ take away 0.89 u(1)
+D \succ C:\ 0.10\,u(5) + 0.01\,u(0) > 0.11\,u(1) @@ take away 0.89 u(0)
+\htmlClass{new}{\text{the two say opposite things}} @@ 
+  </pre>
+  <p data-pid="f9b758">Terry’s jar holds 90 beads: 30 red, and 60 black or yellow in a mix nobody knows. Most people would rather win on red than on black, and on black or yellow than on red or yellow. A chance of red above black, and of black and yellow above red and yellow, cannot both hold.</p>
+  <p data-pid="399012">Shared-part technique: <b>two pairs of gambles that differ only in a part shared within each pair must be ranked the same way by expected worth, since the shared part adds the same to both; when people rank them oppositely, no worth scale with chances that add can describe them, whether the chances are known, as in the first pair, or unknown, as in the jar.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·econ6.4.1</span><span class="ph understand">understand</span>Why must expected worth rank two gambles the same way when they differ only in a shared part, and what kinds of choice break that rule?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30econ65">
+  <h2 class="sthead"><span class="stno">30econ65</span>Weights That Do Not Add</h2>
+  <p data-pid="2a2749">Terry’s jar again. Give each set of colours the least chance it could have, whatever the mix: red ⅓, black 0, yellow 0, black or yellow ⅔, red or either other colour ⅓. These weights do not add. From here on, a <i>set weight</i> gives each set of outcomes a number from 0 to 1, never less for a larger set, 0 for none and 1 for all.</p>
+  <p data-pid="d94786">A bet paying 3 on red, 2 on yellow and 0 on black is scored level by level: everyone gets 0, the outcomes worth at least 2 add 2 more, and red alone adds 1 more. Each step up is multiplied by the weight of the set that reaches it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the bet scored level by level">
+0 \times 1 + (2 - 0)\,\nu(R \cup Y) + (3 - 2)\,\nu(R) @@ 
+= \tfrac23 + \tfrac13 = 1 @@ the worst mix’s average
+\text{bets on one set: } \nu(R) = \tfrac13 > \nu(B) = 0 @@ red over black
+\nu(B \cup Y) = \tfrac23 > \nu(R \cup Y) = \tfrac13 @@ the jar’s choices fit
+\htmlClass{new}{\text{min-max form: } \max_i \min(x_{(i)},\ \nu(A_i))} @@ scores from 0 to 1
+  </pre>
+  <p data-pid="6b2172">Level-by-level technique: <b>to average scores when the weights of sets need not add, sort the outcomes from best to worst, multiply each step down in score by the set weight of all outcomes at least that good, and add; with weights that add this is the plain average, and a cautious set weight explains the jar.</b> Using only order, the min-max form takes, at each level, the lesser of the score and the weight, and keeps the greatest; here it gives ⅓ with scores 1, ⅔ and 0.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·econ6.5.1</span><span class="ph understand">understand</span>How is an average taken level by level when the weights of sets do not add, and why does it agree with the plain average when they do?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30econ66">
+  <h2 class="sthead"><span class="stno">30econ66</span>Small Refusals, Absurd Refusals</h2>
+  <p data-pid="c535e8">Jean turns down a coin toss that loses 10 or wins 11, and would turn it down whatever her wealth. Suppose she values wealth by one worth that rises and bends down. Then the slope of her worth must fall by the factor 10/11 over every stretch of 21.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what the small refusal forces">
+11\,u'(w + 11) \le 10\,u'(w - 10) @@ win 11 worth no more than lose 10
+\text{any gain} \le 21u'(w)\big(1 + \tfrac{10}{11} + \cdots\big) = 231\,u'(w) @@ ratio sum (15i)
+\text{loss of } 210 \ge 21u'(w)\big(1 + \tfrac{11}{10} + \cdots + (\tfrac{11}{10})^{9}\big) @@ 
+= 335\,u'(w) @@ 
+\htmlClass{new}{\text{lose } 210 \text{ or win any sum: refused}} @@ 
+  </pre>
+  <p data-pid="937456">No one turns down an even chance of losing 210 or winning a fortune. So the one-worth account of small refusals is wrong: a curve gentle enough for large bets is nearly straight over small ones, and a straight worth takes every bet with a positive average.</p>
+  <p data-pid="537db7">Calibration technique: <b>if a person with one rising, bending-down worth of total wealth turns down a small bet with a slightly positive average at every wealth, the slope of worth shrinks by a fixed factor over every small stretch, so the worth of any gain is capped and modest losses must be refused against any gain at all; refusals of small bets are better read as a dislike of losses measured from where one stands.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·econ6.6.1</span><span class="ph understand">understand</span>Why does turning down a small favourable bet at every wealth force a single bending-down worth of wealth to refuse absurdly good large bets?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30econ67">
+  <h2 class="sthead"><span class="stno">30econ67</span>Choosing in Proportion to Weight</h2>
+  <p data-pid="71a5ec">Joy picks lunch at a café. Give soup weight 3, salad 2 and pie 1, and let her choose each with chance its weight over the sum of the weights on offer. From all three she picks soup with chance 3/6; when pie is off, with chance 3/5.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s lunch">
+P(\text{soup}) = \tfrac{3}{6},\ P(\text{salad}) = \tfrac{2}{6} @@ all three
+P(\text{soup}) = \tfrac35,\ P(\text{salad}) = \tfrac25 @@ pie off
+\htmlClass{new}{\text{ratio } \tfrac32 \text{ in both}} @@ the test
+  </pre>
+  <p data-pid="bbd948">The rule is tested by its ratios: for every two options, the ratio of their chances must be the same in every set that holds both. Counts of choices in pairs and in larger sets give the ratios, with 30q1’s widths. It fails for near copies. A car and a red bus, weights 1 each, are picked half and half; add a blue bus like the red one and the rule gives the car ⅓, though bus riders simply split and the car keeps its half.</p>
+  <p data-pid="fe192d">Weight-share technique: <b>give each option a weight above 0 and choose each with chance its weight over the sum of the weights on offer; then the ratio of any two options’ chances does not depend on what else is offered, which is the test of the rule, and options that are near copies break it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·econ6.7.1</span><span class="ph understand">understand</span>How does choosing with chance a weight over the sum of weights fix the ratio of two options’ chances, and what kind of options breaks that rule?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30econ68">
+  <h2 class="sthead"><span class="stno">30econ68</span>Steady or Chancy Before Dark</h2>
+  <p data-pid="711afc">A small bird must gather enough food before dark to last a cold night. One patch gives an evening’s total that is a bell with middle 12 and width 1; another gives a bell with the same middle and width 4. On a mild night it needs 10; on a hard night, 14.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the chance of enough, by 30m3">
+\text{need } 10:\ \Phi(2) = 0.98,\ \ \Phi(0.5) = 0.69 @@ steady wins
+\text{need } 14:\ \Phi(-2) = 0.02,\ \ \Phi(-0.5) = 0.31 @@ chancy wins
+\htmlClass{new}{P(\text{enough}) = \Phi\!\big(\tfrac{m - R}{s}\big)} @@ 
+  </pre>
+  <p data-pid="c4cd28">With middle m, width s and need R, the chance of enough is Φ((m − R)/s). If m is above R the fraction is positive and shrinks as s grows, so a wider spread hurts. If m is below R it is negative and moves toward 0 as s grows, so a wider spread helps. Birds in cages given the choice have been seen to switch this way.</p>
+  <p data-pid="71325f">Budget technique: <b>when what matters is the chance of reaching a need, choose the steady option if the average covers the need and the variable one if it does not; the chance of reaching it is Φ of the average less the need, over the width, and spread helps only when the average falls short.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·econ6.8.1</span><span class="ph understand">understand</span>When the aim is the chance of reaching a need, why does a wider spread hurt if the average covers the need and help if it does not?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30econ69">
+  <h2 class="sthead"><span class="stno">30econ69</span>Shocks Stated in Advance, and Gains Over Losses</h2>
+  <p data-pid="a9b0e0">Sarah’s fund holds 60 in shares and 40 in bonds. She is asked what it would be worth after two stated shocks: shares down 30% with bonds up 5%, and shares down 10% with bonds down 8%.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s fund under the shocks">
+60(0.70) + 40(1.05) = 84 @@ loss 16
+60(0.90) + 40(0.92) = 90.8 @@ loss 9.2
+\htmlClass{new}{\text{worst stated loss: } 16} @@ no chance attached
+  </pre>
+  <p data-pid="c1cd60">Her yearly return is −10%, 0%, 10% or 20%, with chances 0.2, 0.3, 0.3 and 0.2. Take a threshold, 0%. The gains above it, averaged, are 7; the shortfalls below it, averaged, are 2. These are the area above the running chance curve beyond the threshold and the area under it before.</p>
+  <pre class="lines" data-k="ember" data-label="this page: gains over losses">
+E(X - r)^+ = 0.3(10) + 0.2(20) = 7 @@ r = 0
+E(r - X)^+ = 0.2(10) = 2 @@ 
+\Omega(0) = \tfrac72 = 3.5,\ \ \Omega(5) = \tfrac{4.5}{4.5} = 1 @@ r = 5, the average
+  </pre>
+  <p data-pid="317ea9">Shock-and-ratio technique: <b>revalue every holding under each stated shock and add, reporting each loss and the worst, which says how bad and nothing of how likely; and score returns at a chosen threshold by the averaged gains above it over the averaged shortfalls below it, a ratio that uses the whole running curve and is exactly 1 at the average.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·econ6.9.1</span><span class="ph understand">understand</span>What does revaluing a fund under stated shocks tell you that a chance does not, and why does the ratio of averaged gains to averaged shortfalls equal one at the average?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30econ610">
+  <h2 class="sthead"><span class="stno">30econ610</span>Moves to Watch Out For</h2>
+  <p data-pid="900823">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{higher average, so better for every chooser}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only a curve that is nowhere higher ranks for every rising worth (30econ61)
+\text{the curves cross, so no ranking at all}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the piled areas may still rank them for every risk-shunning chooser (30econ62)
+\text{cover and a ticket: no worth can fit}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a worth that bends down below and up above where one stands fits both (30econ63)
+\text{unknown mix, so take each colour as } \tfrac13\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the jar’s choices fit no chances that add; a set weight fits them (30econ65)
+\text{add a near copy: the others keep their ratio}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the weight-share rule fails for near copies (30econ67)
+\text{short of the need, take the steady patch}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; spread helps only when the average falls short of the need (30econ68)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·econ6.10.1</span><span class="ph understand">understand</span>Which move above reads an unknown mix as known equal chances, and what kind of weight fits the choices people actually make?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">30·econ6.11.1</span><span class="tagq">do</span>Take two gambles with three payoffs each, draw their running chance curves, and decide whether either is nowhere higher; if not, compare their piled areas.</div>
+  <div class="chq"><span class="chid">30·econ6.11.2</span><span class="tagq">make</span>Make up a worth table that bends down below a starting wealth and up above it, and a cover price and a ticket price that a person with that table would both pay.</div>
+  <div class="chq"><span class="chid">30·econ6.11.3</span><span class="tagq">converse</span>A curve nowhere higher gives more expected worth for every rising worth. Decide whether the converse holds: if one gamble gives at least as much expected worth for every rising worth, must its curve be nowhere higher? Give a reason.</div>
+  <div class="chq"><span class="chid">30·econ6.11.4</span><span class="tagq">edge</span>Let the width of the chancy patch shrink toward zero while its middle stays the same. Say what happens to the chance of enough when the middle is above the need, when it is below, and when it equals the need.</div>
+  <div class="chq"><span class="chid">30·econ6.11.5</span><span class="tagq">open</span>No single rule yet fits every choice people make under risk and under unknown chances. Say what pairs of choices you would collect to decide between expected worth, level-by-level weights and a worth of gains and losses.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r30econ5.html">← 30·econ5 · how should chances be weighed before you choose?</a><a href="r30econ7.html">30·econ7 · when should you stop looking and take the offer? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="592706">A curve nowhere higher is <b>first-order stochastic dominance</b>, and less piled area <b>second-order stochastic dominance</b>; the running chance curve is the <b>cumulative distribution function</b>, and a gamble with spread added at the same average is a <b>mean-preserving spread</b>. Reading worth and chances from bets is <b>subjective expected utility</b>; the curve that bends both ways is the <b>Friedman-Savage utility function</b>. The two pairs of choices are the <b>Allais paradox</b> and the <b>Ellsberg paradox</b>, the shared part is the <b>independence axiom</b> or the <b>sure-thing principle</b>, and dislike of unknown chances is <b>ambiguity aversion</b>. A set weight is a <b>capacity</b> or <b>fuzzy measure</b>; the level-by-level average is the <b>Choquet integral</b> and the min-max form the <b>Sugeno integral</b>. The small-refusal argument is <b>Rabin’s calibration</b> result. The weight-share rule is <b>Luce’s choice axiom</b>, its ratio test <b>independence of irrelevant alternatives</b>, and the two buses the <b>red bus, blue bus</b> problem. The bird’s rule is the <b>energy-budget rule</b> of <b>risk-sensitive foraging</b>. Revaluing under stated shocks is a <b>stress test</b>, and gains over losses the <b>Omega ratio</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="41d579">Josef Hadar and William Russell, and Giora Hanoch and Haim Levy, set out stochastic dominance in 1969; Michael Rothschild and Joseph Stiglitz described spread added at the same average in 1970. Frank Ramsey read chances from bets in 1926, and Leonard Savage built subjective expected utility in 1954. Milton Friedman and Savage proposed the curve that bends both ways in 1948. Maurice Allais published his pairs in 1953 and Daniel Ellsberg his jar in 1961. Gustave Choquet studied capacities in 1953, Michio Sugeno his integral in 1974, and David Schmeidler used Choquet’s average for choice in 1989. Matthew Rabin published the calibration argument in 2000. R. Duncan Luce set out the weight-share rule in 1959, and Gérard Debreu raised the near-copy problem in 1960. Thomas Caraco and colleagues saw birds switch in 1980, and David Stephens stated the energy-budget rule in 1981. Con Keating and William Shadwick introduced the Omega ratio in 2002.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

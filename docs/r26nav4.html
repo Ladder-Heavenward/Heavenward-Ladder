@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>26·nav4 · How Do Phases and Beams Point and Measure?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r26nav3.html">← 26·nav3 how does a shift in pitch reveal motion?</a><a href="r26phys3.html">next: 26·phys3 why do some things start shaking on their own? →</a></p>
+  <div class="tags"><span class="tag vcls">radio and satellite navigation</span><span class="tag nav">26·nav4 · navigation</span></div>
+  <h1>How Do Phases and Beams Point and Measure?</h1>
+  <p data-pid="323d5f">How do phases and beams point and measure? An aircraft coming in to land in cloud follows a line in the air that no one has painted: the line where two radio lobes are heard equally loud. A dish follows a satellite by swinging its beam in a small circle and steering until the beacon stops pulsing. An airport radar shapes its beam so that an aircraft at one height echoes equally strongly near and far; a car’s radar chip makes a long row of aerials out of a few; and a survey meter counts whole waves by comparing two flickers. This page builds on 26elec91’s row of turning arrows, 26elec93’s halves compared, 26nav2’s echo that comes back turned and 26nav4’s turn known only up to whole circles, 17nav43’s echo falling as the fourth power of range, 14meas22’s flicker share and 26b1’s arrows that multiply.</p>
+  <p class="gesture" data-pid="a66ed9">Every technique here adds waves and reads what their phases do. Compare two overlapping lobes and the course is where neither wins; swing one beam round a mark and the pulsing’s size and timing say how far off and which way; ask what an echo needs at each angle and the beam’s shape follows; add the paths out and back and a few parts act as many; and compare two close flickers to count the whole waves that one flicker alone cannot.</p>
+</header>
+
+<section class="class step" data-step="26nav41">
+  <h2 class="sthead"><span class="stno">26nav41</span>Two Lobes and the Line Between Them</h2>
+  <p data-pid="912986">Sarah flies an approach in cloud. At the far end of the runway, 3300 m beyond the near end, an aerial sends one carrier in two overlapping lobes. Seen from the approach, the left lobe carries a tone of 90 Hz and the right one a tone of 150 Hz. Each tone rides on the carrier as a swell in its size. From here on, the <i>swell share</i> of a tone is how far it swells the carrier, as a share of the carrier’s own size.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two tones on one carrier">
+C\big(1 + m_{90}\cos\omega_{90}t + m_{150}\cos\omega_{150}t\big) @@ C: the carrier’s size
+\text{tuned circuits part the tones} @@ (26phys4)
+\htmlClass{new}{\text{gap} = m_{90} - m_{150}} @@ zero on the course
+  </pre>
+  <p data-pid="997045">Each swell share is a size over the carrier’s size, so the carrier’s strength cancels from it, as the unknown strength did in 26elec93. Near or far, strong or faint, the gap reads the same at the same angle. Near the course the gap grows in proportion to the angle off it. The aerial is set so that the gap reaches 0.155 when the aircraft is about 105 m to one side at the near end of the runway.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s reading, 8 km from the aerial">
+\alpha_{\text{full}} = \tfrac{105}{3300} \approx 0.0318 @@ radians, one side
+\text{gap } 0.040:\ \alpha = \tfrac{0.040}{0.155} \times 0.0318 @@ 
+\alpha \approx 0.0082 \approx 0.47^\circ @@ the 90 Hz louder: left
+\htmlClass{new}{8000 \times 0.0082 \approx 66 \text{ m left}} @@ small angle (21nav51)
+  </pre>
+  <p data-pid="81e58d">A second aerial beside the runway does the same upright, with 90 Hz above and 150 Hz below a slope of 3°, so the same needle work gives the glide down. Older aids used the ear. One beam sent dots and the other dashes, fitted into each other’s gaps, so that on the course they merged into one steady tone; a four-way beacon sent A on two sides and N on the other two. A newer kind sweeps one narrow beam to and fro at a known rate, and the time between the two passes it makes over the aircraft gives the angle.</p>
+<div class="eqline c6" data-tex="\theta = \tfrac{v}{2}\,(T_0 - t)"></div>
+  <p data-pid="7cb714">Equal-lobe technique: <b>send two overlapping lobes that carry different marks; the course is the line where the two are equally strong, and off it the gap between their swell shares, a ratio that the overall strength cancels from, grows in proportion to the angle near the course and says which side; a narrow beam swept to and fro at a known rate gives the angle instead from the time between its two passes.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·nav4.1.1</span><span class="ph understand">understand</span>Why does the gap between two lobes’ swell shares give the angle off the course whatever the signal’s strength, and what marks the course itself?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26nav42">
+  <h2 class="sthead"><span class="stno">26nav42</span>A Beam Swung Round the Mark</h2>
+  <p data-pid="242942">Terry’s dish follows a satellite’s steady beacon across the sky. Its feed is set a little off the dish’s axis, so the beam points a small angle s off the axis, the <i>squint</i>, and the feed spins, so the beam walks round a small cone about the axis at a rate ω. Near its middle the beam’s strength is well fitted by G₀e^(−αd²), where d is the angle from the beam’s middle.</p>
+  <p data-pid="cfbd28">Let the beacon sit an angle e off the axis, in the direction φ round it. Its angle d from the spinning beam follows from the cosine rule, and for a small e the strength rises and falls once a turn.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the pulsing from one turn">
+d^2 = e^2 + s^2 - 2es\cos(\omega t - \varphi) @@ the cosine rule
+G = G_0 e^{-\alpha(e^2 + s^2)}\, e^{2\alpha e s\cos(\omega t - \varphi)} @@ 
+\approx G_1\big(1 + 2\alpha e s\cos(\omega t - \varphi)\big) @@ e to a small power (23a3)
+\htmlClass{new}{\text{pulse share } 2\alpha e s,\ \text{turn } \varphi} @@ size says how far, turn says which way
+  </pre>
+  <p data-pid="14c1b0">Multiply the strength by e^(−iωt) and average over a turn: the steady part averages away and leaves an arrow αesG₁e^(−iφ) (26b1). The dish moves along that arrow until the pulsing stops. Terry’s beam falls to half strength 1° from its middle, so α = ln 2 per square degree, and the squint is 0.5°.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s dish">
+e = 0.1^\circ:\ 2 \times 0.693 \times 0.1 \times 0.5 \approx 0.069 @@ a 7% pulse
+\text{on the axis: } e^{-0.693 \times 0.25} \approx 0.84 @@ about 0.75 dB given up
+\htmlClass{new}{2\alpha s\, e^{-\alpha s^2} \text{ largest at } s = \tfrac{1}{\sqrt{2\alpha}}} @@ the squint that steers best
+  </pre>
+  <p data-pid="c77065">Instead of spinning, the beam can be stepped between four squinted places, up, down, left and right, and each pair compared; or the sent beam held steady and only the listening beam swung. Swinging needs a whole turn of a steady signal, so a beacon that fades during the turn reads as an error; the halves of 26elec93 read the angle from one pulse, at the cost of two listening channels.</p>
+  <p data-pid="79ed7d">Swung-beam technique: <b>swing a beam squinted off the axis round the axis; a source off the axis makes the received strength pulse once a turn, with a pulse share in proportion to the error and a timing that gives its direction, read as an arrow by multiplying by the turn and averaging; steer until the pulsing stops, choosing the squint to trade the steering signal against the strength given up on the axis.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·nav4.2.1</span><span class="ph understand">understand</span>How do the size and the timing of the pulsing from a swung beam give the error, and what does a larger squint gain and give up?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26nav43">
+  <h2 class="sthead"><span class="stno">26nav43</span>A Beam Shaped to Hold the Echo Level</h2>
+  <p data-pid="6aeaf1">Claire sets up an airport radar that watches aircraft out to the edge of its range. The same dish sends and listens, so the echo goes as the dish’s gain squared, and it falls as one over the fourth power of the range (17nav43). An aircraft at height h seen at an angle θ above level is at range h over sin θ.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what the echo needs">
+\text{echo} \propto \tfrac{G(\theta)^2}{R^4},\ \ R = \tfrac{h}{\sin\theta} @@ right triangle
+\text{echo} \propto \tfrac{G(\theta)^2 \sin^4\theta}{h^4} @@ 
+\htmlClass{new}{\text{level for all } \theta:\ G \propto \tfrac{1}{\sin^2\theta}} @@ one over the sine squared
+  </pre>
+  <p data-pid="8b2919">So the beam is not a pencil but a fan, strongest just above level and fading upward as one over the sine squared. An aircraft flying in at one height then echoes about equally strongly from far out to close in. Claire’s beam runs from 3° to 40° above level.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s fan">
+\tfrac{G(30^\circ)}{G(3^\circ)} = \big(\tfrac{\sin 3^\circ}{\sin 30^\circ}\big)^2 \approx 0.011 @@ 
+\htmlClass{new}{\text{about } 19.6 \text{ dB weaker at } 30^\circ} @@ (17nav41)
+  </pre>
+  <p data-pid="6864dd">The fan has a price. The power spread over it goes as the area under G, and one over sin²θ has the undoing −cot θ (21g3), so the tail from 3° to 40° holds G(3°)sin²3°(cot 3° − cot 40°), about 0.049 times G(3°). A plain beam 3° wide holds about 0.052 times G(3°). The tail takes about as much power as the main beam again, so the peak gain falls by about half. Aircraft do not all fly at one height and the earth curves away, so real fans are shaped near this rule, not exactly to it.</p>
+  <p data-pid="b54bfc">Shaped-fan technique: <b>to make a target at one height echo equally at every angle, set the echo’s gain squared over the fourth power of the range, with range the height over the sine of the angle, to a constant; the gain must then go as one over the sine squared of the angle, a fan strongest just above level, which spends about as much power on its tail again as on its main beam and so lowers the peak gain.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·nav4.3.1</span><span class="ph understand">understand</span>Why must a radar beam’s gain fall as one over the sine squared of the angle above level to keep the echo from a target at one height level, and what does that shape cost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26nav44">
+  <h2 class="sthead"><span class="stno">26nav44</span>Few Senders and Listeners Make a Long Row</h2>
+  <p data-pid="ffa001">Evita’s car radar chip has three senders and four listeners in a row, at 77 GHz with a wavelength of 3.9 mm. An echo from direction θ that leaves a sender at x and returns to a listener at y has its arrow turned by the path out, x sin θ, and by the path back, y sin θ, each in wavelengths times a full turn (26elec91). The turns add.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a pair acts as one element">
+\text{turn} = \tfrac{2\pi}{\lambda}(x + y)\sin\theta @@ out and back
+\htmlClass{new}{\text{one element of a one-way row at } x + y} @@ 
+  </pre>
+  <p data-pid="217f98">From here on, the element at x + y is the pair’s <i>stand-in element</i>. To use it, each listener must tell which sender an echo came from, so the senders take turns, or each sends its own code. Evita’s listeners stand at 0, d, 2d, 3d, with d half a wavelength, and her senders at 0, 4d, 8d.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s twelve stand-ins">
+\{0, 4d, 8d\} + \{0, d, 2d, 3d\} @@ every sum
+= \{0, d, 2d, \ldots, 11d\} @@ twelve, none repeated
+\text{first silence: } \pi\sin\theta = \tfrac{2\pi}{12} @@ (26elec91)
+\htmlClass{new}{\sin\theta = \tfrac16:\ \theta \approx 9.6^\circ} @@ four listeners alone: 30°
+  </pre>
+  <p data-pid="c3de6f">Seven parts act as a filled row of twelve, about 23 mm long. Had the senders stood d apart, many sums would repeat and the row would be short and lumpy at its ends. Spaced at the full width of the listening row, the senders lay copies of it end to end. The stand-in row’s pattern is the senders’ row pattern times the listeners’ row pattern.</p>
+  <p data-pid="b33eca">Stand-in-row technique: <b>with senders whose signals can be told apart and several listeners, each sender and listener pair turns an echo by the sum of its paths out and back, so it acts as one element of a one-way row at the sum of their places; place the listeners a half wavelength apart and the senders at the full width of the listening row, and M senders and N listeners make a filled row of M times N, with the narrower beam of that longer row.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·nav4.4.1</span><span class="ph understand">understand</span>Why does a sender and listener pair act as one element at the sum of their places, and how should senders be spaced so that the stand-ins fill a row without repeats?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26nav45">
+  <h2 class="sthead"><span class="stno">26nav45</span>Two Close Flickers Count the Whole Waves</h2>
+  <p data-pid="d65645">Mike scans a room with a laser scanner whose brightness flickers. 14meas22 read the lag of a returned flicker as a share of a cycle and settled the whole units with a slower flicker. Written as arrows, the returned flicker is turned by 4πd over the flicker’s length (26nav2), and the turn is known only up to whole turns (26nav4).</p>
+  <p data-pid="4d8d5c">Mike’s scanner flickers at 100 MHz, a unit length of 1.5 m, and at 90 MHz, a unit length of 1.667 m. Multiplying the first arrow by the flip of the second leaves the difference of their turns (26b1). That difference turns once for every c over twice the difference of the flickers: from here on, the <i>beat unit</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a long unit from two short ones">
+\varphi_1 - \varphi_2 = \tfrac{4\pi d}{c}(f_1 - f_2) @@ 
+\text{beat unit} = \tfrac{c}{2(f_1 - f_2)} @@ 
+\htmlClass{new}{\tfrac{3 \times 10^8}{2 \times 10^7} = 15 \text{ m}} @@ it wraps only every 15 m
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s wall">
+\text{shares read: } 0.370 \text{ and } 0.633 @@ at 100 and 90 MHz
+0.370 - 0.633 + 1 = 0.737:\ 0.737 \times 15 @@ the beat share
+\approx 11.06 \text{ m}:\ \tfrac{11.06}{1.5} \approx 7.37 @@ seven whole units
+\htmlClass{new}{7 \times 1.5 + 0.370 \times 1.5 = 11.055 \text{ m}} @@ fine share for the rest
+  </pre>
+  <p data-pid="4be328">The beat share inherits the errors of both shares, here about 0.002 each, so it is good to about 0.06 m, well inside half the fine unit, 0.75 m; the fine flicker then sets the precision, about 3 mm. Past 15 m the beat unit wraps in turn, and a third flicker or a rough timed range settles that. A phase scanner works at close range for this reason, where it can be faster and finer than the pulse timing of 14meas25.</p>
+  <p data-pid="7444d1">Beat-unit technique: <b>a returned flicker’s turn gives the distance only up to whole unit lengths; two close flickers, compared by multiplying one arrow by the flip of the other, give a turn that wraps only once every beat unit, c over twice the difference of their frequencies; read the coarse distance from the beat, take the whole number of fine units it fixes, and finish with the fine share, provided the beat’s error stays under half a fine unit.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·nav4.5.1</span><span class="ph understand">understand</span>How do two close flickers make a long unit that settles the whole count of a short one, and what limits how far the method can be trusted?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26nav46">
+  <h2 class="sthead"><span class="stno">26nav46</span>Moves to Watch Out For</h2>
+  <p data-pid="1fe3bd">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the course is where one lobe peaks}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the course is where the two lobes are equal; the gap between them gives the angle (26nav41)
+\text{a louder carrier, so nearer the course}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the swell shares are ratios; the carrier’s strength cancels from the gap (26nav41)
+\text{no pulsing, so the beacon is lost}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a beacon on the axis gives no pulse; the pulse share grows with the error (26nav42)
+\text{aim the peak at the far aircraft and all is covered}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; nearer, higher aircraft need a fan of gain falling as one over the sine squared (26nav43)
+\text{senders a half wavelength apart}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the sums repeat; space the senders at the listening row’s full width (26nav44)
+\text{a beat unit finer than the fine flicker}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the beat unit is long and coarse; it fixes the whole count, the fine share the precision (26nav45)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·nav4.6.1</span><span class="ph understand">understand</span>Which move above takes the course to be where one lobe is strongest instead of where the lobes are equal, and why does the gap between swell shares not depend on the signal’s strength?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">26·nav4.7.1</span><span class="tagq">do</span>Choose a squint and a beam that falls to half strength at a chosen angle, and find the squint that gives the largest pulse share for a small error and how much strength it gives up on the axis.</div>
+  <div class="chq"><span class="chid">26·nav4.7.2</span><span class="tagq">make</span>Make up a layout of senders and listeners in a row whose sums fill a row with no repeats and no gaps, using fewer parts than the usual layout for the same number of stand-ins, or show that none exists for the number you chose.</div>
+  <div class="chq"><span class="chid">26·nav4.7.3</span><span class="tagq">converse</span>Two lobes carrying different marks are equally strong on the course. Decide whether every line of equal strength between two lobes is a course an aircraft could fly, and give a reason.</div>
+  <div class="chq"><span class="chid">26·nav4.7.4</span><span class="tagq">edge</span>Say what a fan of gain shaped as one over the sine squared asks for close to level, and what a flicker comparison does when the two flickers are made equal.</div>
+  <div class="chq"><span class="chid">26·nav4.7.5</span><span class="tagq">open</span>A few senders and listeners can stand in for a long filled row. Say how far the idea can be pushed toward rows in two directions and what would limit it first, and what you would test.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r26nav3.html">← 26·nav3 · how does a shift in pitch reveal motion?</a><a href="r26phys3.html">26·phys3 · why do some things start shaking on their own? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="36ec6b">Landing by two lobes is the <b>instrument landing system</b> (ILS), with its <b>localizer</b> for left and right and its <b>glide slope</b> for up and down; the swell share is the <b>depth of modulation</b> and the gap the <b>difference in depth of modulation</b> (DDM); the tones are <b>90 Hz and 150 Hz</b> modulation. The dot and dash beam is the <b>Lorenz beam</b> and its steady line an <b>equisignal</b>; the four-way beacon is the <b>low-frequency radio range</b> or <b>four-course radio range</b>; a beacon whose pattern of dots and dashes turns so that the count gives a bearing is <b>Sonne</b>, later <b>Consol</b>; the swept-beam aid is the <b>microwave landing system</b> (MLS) with its <b>time-referenced scanning beam</b>. The swung beam is <b>conical scanning</b>, the stepped beam <b>lobe switching</b> or <b>sequential lobing</b>, and swinging only the listening beam <b>lobe on receive only</b>; on large tracking dishes it is <b>conscan</b>, and the halves of 26elec93 are <b>monopulse</b>. The fan is a <b>cosecant-squared antenna pattern</b>. The radar of few parts is <b>MIMO radar</b> (multiple input, multiple output), the stand-ins a <b>virtual array</b>, and the separable signals <b>time-division</b> or <b>code-division</b> multiplexing. Distance by flicker is <b>electronic distance measurement</b> (EDM) by <b>phase shift</b>, the beat unit a <b>synthetic wavelength</b>, the count of whole units the <b>ambiguity</b> resolved; scanners that work this way are <b>phase-based laser scanners</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="74a5b8">Four-course radio ranges were built across the United States from about 1929. The Lorenz company’s beam landing aid came into use in the early 1930s, and Ernst Kramar worked on both it and Sonne. The instrument landing system was set as a world standard by the International Civil Aviation Organization in 1949, and the microwave landing system was chosen in 1978, though few were built. Conical scanning came into use with radar in the early 1940s and is still used by dishes that follow spacecraft. Shaped fans were worked out in the 1940s. MIMO radar was proposed in the early 2000s, with Daniel Bliss and Keith Forsythe and with Eran Fishler and colleagues among the first. Erik Bergstrand’s Geodimeter measured distance by a light flicker from 1947, and Trevor Wadley’s Tellurometer by radio from 1957.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

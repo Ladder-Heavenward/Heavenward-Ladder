@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>29·math8 · What Is the Best Way to Pack Coins in a Tray?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r29math7.html">← 29·math7 what happens when you double a number system?</a><a href="r29math9.html">next: 29·math9 what shape does a soap film or balloon take? →</a></p>
+  <div class="tags"><span class="tag vcls">geometry</span><span class="tag math">29·math8 · mathematics</span></div>
+  <h1>What Is the Best Way to Pack Coins in a Tray?</h1>
+  <p data-pid="eb149f">What is the best way to pack coins in a tray? Joy has a square tray and wants the largest equal coins of which five fit. Questions like hers are easy to ask and hard to settle. This page tries small cases and proves bounds by cutting the tray into pieces, packs square tiles and coins round a coin, spreads points on a ball, places points so that no triangle is thin, sets like charges on a ball by hand and by descent, and finds the spun nose that a stream of grains pushes least.</p>
+  <p class="gesture" data-pid="f1b346">Every best-arrangement problem has two halves. A layout that works is a ceiling on how badly you can do; a count, a cut or a chain of averages is a floor on how well anyone can do. The problem is settled where the two meet, and open wherever they do not.</p>
+</header>
+
+<section class="class step" data-step="29math81">
+  <h2 class="sthead"><span class="stno">29math81</span>Coins in a Square Tray</h2>
+  <p data-pid="704684">Joy’s tray is 10 cm square, and she wants five equal coins as large as possible. Four in the corners and one in the middle, each corner coin touching the middle one, allows a radius of about 2.07 cm. Can any layout do better?</p>
+  <p data-pid="b36c8c">From here on, the <i>spread</i> of some points is the least distance between two of them. Shrink each coin to its centre: n coins of radius r fit in a tray of side s exactly when n centres fit in the square of side s − 2r with spread at least 2r. So the best coins come from the best spread of n points in a square.</p>
+  <pre class="lines" data-k="ember" data-label="this page: five coins">
+\text{corners and centre: spread } \tfrac{\sqrt2}{2} @@ unit square; half the diagonal
+\text{cut the square into four quarters} @@ each of side ½
+\text{five points, four quarters: two share one} @@ pigeonhole (8·cb5)
+\text{those two are at most } \tfrac{\sqrt2}{2} \text{ apart} @@ a quarter’s diagonal
+\htmlClass{new}{r = \frac{ds}{2(1 + d)} = 5(\sqrt2 - 1) \approx 2.07} @@ d(s − 2r) = 2r, with d = √2/2
+  </pre>
+  <p data-pid="473c51">Cut-and-count technique: <b>to prove that no layout of n points beats a trial spread, cut the region into n − 1 pieces so small that two points in one piece are no further apart than the trial spread; then some piece holds two points.</b> For five points the quarters do it, and the corners with the centre reach the bound, so they are best.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>points</th><th>best spread in a unit square</th><th>layout</th></tr>
+    <tr><th>2</th><td>√2 ≈ 1.414</td><td>opposite corners</td></tr>
+    <tr><th>3</th><td>√6 − √2 ≈ 1.035</td><td>a tilted triangle</td></tr>
+    <tr><th>4</th><td>1</td><td>the corners</td></tr>
+    <tr><th>5</th><td>√2/2 ≈ 0.707</td><td>corners and centre</td></tr>
+    <tr><th>6</th><td>√13/6 ≈ 0.601</td><td></td></tr>
+    <tr><th>7</th><td>4 − 2√3 ≈ 0.536</td><td></td></tr>
+    <tr><th>8</th><td>(√6 − √2)/2 ≈ 0.518</td><td></td></tr>
+    <tr><th>9</th><td>0.5</td><td>a grid of three by three</td></tr>
+  </table></div>
+  <p data-pid="d8e5b7">For most counts no cut is as neat as the quarters. Past a few dozen points, the best layouts are found by computer search and proved by computer, one count at a time.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·math8.1.1</span><span class="ph understand">understand</span>How does shrinking equal discs to their centres turn a packing into a spreading of points, and how does cutting the region prove a layout is best?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29math82">
+  <h2 class="sthead"><span class="stno">29math82</span>Squares in a Square</h2>
+  <p data-pid="90b6e2">Jean packs five square tiles, 1 unit on a side, into the smallest square box. Five tiles need area 5, so the box’s side is at least √5 ≈ 2.236. A box of side 2 holds only four, and a box of side 3 leaves room to spare.</p>
+  <p data-pid="6bb9d9">The best box known tilts the fifth tile. Put four tiles in the corners of a box of side 2 + 1/√2 ≈ 2.707 and turn the fifth by 45° in the middle: its corners just touch the inner corners of the others.</p>
+  <pre class="lines" data-k="ember" data-label="this page: five tiles">
+\text{area bound: side} \ge \sqrt5 \approx 2.236 @@ n tiles need area n
+\text{gap between corner tiles} = \tfrac{1}{\sqrt2} @@ side less 2
+\text{tilted tile reaches } \tfrac{\sqrt2}{2} \text{ from the centre} @@ half its diagonal
+\htmlClass{new}{\sqrt5 \le \text{best side} \le 2 + \tfrac{1}{\sqrt2}} @@ shown in 1979 to equal the top
+  </pre>
+  <p data-pid="99f809">Squeeze-between technique: <b>the best packing lies between a floor, from area or from a cutting count, and a ceiling, from any layout that works; the problem is settled when the two meet, and the best layout may tilt pieces even when the box and the pieces are square.</b></p>
+  <p data-pid="5144db">For a square number of tiles the plain grid is best. For ten tiles the best box is 3 + 1/√2, again with tilted tiles; for eleven, nobody yet knows the best box.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·math8.2.1</span><span class="ph understand">understand</span>How do an area bound and a trial layout squeeze the best packing between them, and why can tilting a piece help?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29math83">
+  <h2 class="sthead"><span class="stno">29math83</span>Coins Round a Coin, Points on a Ball</h2>
+  <p data-pid="6427d9">Sarah lays equal coins flat round one coin, each touching it. Six fit exactly and close a ring; seven never fit.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s ring">
+\text{centres at } 2r \text{ from the middle one} @@ touching
+\text{two neighbours at least } 2r \text{ apart} @@ no overlap
+\text{angle at the middle} \ge 60° @@ a triangle with sides 2r, 2r and at least 2r
+\htmlClass{new}{\text{at most } 360° \div 60° = 6} @@ six fit, as a ring
+  </pre>
+  <p data-pid="4f70f3">In space, balls touch a ball of the same size. Seen from its centre, each touching ball covers a cap reaching 30° from its own centre, since sin 30° = ½. The caps do not overlap, so their areas bound the count.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a ceiling in space">
+\text{cap area} = \int_0^{2\pi}\!\!\int_0^{\pi/6} \sin u\,du\,dv @@ ruler du² + sin²u dv² (29d2, 29e5)
+= 2\pi\,(1 - \cos 30°) \approx 0.842 @@ 
+4\pi \div 0.842 \approx 14.9 @@ the whole sphere
+\htmlClass{new}{\text{at most } 14;\ \text{twelve fit}} @@ the truth is twelve
+  </pre>
+  <p data-pid="c5ecfb">From here on, the <i>kissing count</i> is the most equal balls that can touch one, and the <i>sphere spread</i> problem asks for n points on a ball with the least angle between two as large as possible. Kissing technique: <b>the kissing count is the largest n whose best sphere spread is at least 60°; angle and cap-area counts bound it from above, and any layout bounds it from below.</b> In the plane the two meet at six. In space the cap count gives 14 and the truth is 12, and closing that gap took more than 250 years.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·math8.3.1</span><span class="ph understand">understand</span>How do angles and cap areas bound the number of equal balls that can touch one, and how is that count tied to spreading points on a ball?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29math84">
+  <h2 class="sthead"><span class="stno">29math84</span>No Thin Triangle</h2>
+  <p data-pid="87b3e9">Randy plants trees in a square field 1 unit on a side. He wants every three trees to make a large triangle, so that the smallest triangle among them is as big as it can be. Three trees in a line make a triangle of area 0, the worst case.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s trees">
+\text{four corners: every triangle has area } \tfrac12 @@ shoelace (18g5)
+\text{five trees: cut into two halves } 1 \times \tfrac12 @@ 
+\text{three share a half} @@ pigeonhole (8·cb5)
+\text{a triangle in a rectangle} \le \tfrac12 \text{ of it} = \tfrac14 @@ 
+\htmlClass{new}{\text{five trees: smallest triangle} \le \tfrac14} @@ the best is √3/9 ≈ 0.192
+  </pre>
+  <p data-pid="9e21c0">From here on, the <i>thin-triangle number</i> of some points is the least area among the triangles they make, and the problem asks for its largest value over all layouts of n points in the square. Strip technique: <b>cut the square into k strips of width 1/k; any 2k + 1 points put three in one strip, so some triangle has area at most 1/(2k). Good layouts give floors, and the truth lies between.</b></p>
+  <p data-pid="beb33d">For six points the best is 1/8, and for seven about 0.0839. As n grows, strips give a ceiling of about 1/n, but the truth is far smaller: it lies between about (log n)/n² and a little less than n to the power −8/7, and its exact rate of shrinking is not known.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·math8.4.1</span><span class="ph understand">understand</span>How does cutting the square into strips bound the smallest triangle among many points, and what is known about the truth as the number of points grows?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29math85">
+  <h2 class="sthead"><span class="stno">29math85</span>Like Charges on a Ball</h2>
+  <p data-pid="4bcc20">Terry puts n equal charges on a metal ball of radius 1. They push each other apart and settle where the energy, the total of 1/distance over all pairs, is least. Two settle at opposite ends, three as an equilateral triangle on a great circle, four at the corners of a regular tetrahedron.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a floor for the energy">
+\sum_{i \lt j}|p_i - p_j|^2 = n^2 - \Big|\sum p_i\Big|^2 \le n^2 @@ multiply out; each |pᵢ| = 1
+m = \tfrac{n(n-1)}{2} \text{ pairs at distances } r @@ 
+\sum \tfrac{1}{r} \ge \frac{m^2}{\sum r} \ge \frac{m^2}{\sqrt{m\sum r^2}} @@ u · v ≤ |u||v|, twice (27k1)
+\htmlClass{new}{E \ge m^{3/2}/n} @@ equal when all distances agree and Σpᵢ = 0
+  </pre>
+  <p data-pid="3cc6e0">The floor is reached exactly when every pair is the same distance apart and the points balance about the centre. That happens for the segment, the triangle and the tetrahedron, so those are best, with energies 0.5, √3 ≈ 1.732 and about 3.674. For five and six points no layout has all distances equal, and the best layouts, a double triangular pyramid at about 6.475 and an octahedron at about 9.985, sit above their floors of about 6.32 and 9.68.</p>
+  <p data-pid="6dc600">Floor-and-descent technique: <b>bound the energy from below by a chain of averages; where the floor is reached, the layout is best. Where it is not, find good layouts by descent: move each charge a small step along the part of its total push that lies along the ball, put it back on the ball, and repeat; at a best layout each charge’s push points straight out from the centre.</b> That last check is 28g2’s lines-up technique on the constraint |p| = 1, and the walk is 28q’s descent.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·math8.5.1</span><span class="ph understand">understand</span>How does a chain of averages give a floor for the energy of charges on a ball, and when does reaching the floor prove a layout best?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29math86">
+  <h2 class="sthead"><span class="stno">29math86</span>The Nose the Grains Push Least</h2>
+  <p data-pid="2f20ea">Mike turns a wooden plug that will face a blast of fine grit in a sand-blasting cabinet. Each grain flies straight along the axis and bounces off the surface. Which spun shape, of given height h and base radius R, takes the least push?</p>
+  <p data-pid="c3715b">A grain that hits where the surface’s normal makes the angle φ with the axis pushes along the axis in proportion to cos²φ: once for the part of its speed along the normal, and once more for the part of that push along the axis. Describe the plug by its depth y behind the front at radius r, with slope p = y′; then cos²φ = 1/(1 + p²), and the grains through the ring at radius r are a share 2πr dr.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the push to make least">
+\text{push} \propto \int_0^R \frac{r\,dr}{1 + y^{\prime 2}} @@ 
+\text{flat disc: } \tfrac12 R^2;\ \ \text{cone, } h = R:\ \tfrac14 R^2 @@ p = 0; p = 1
+L = \frac{r}{1 + p^2} \text{ does not hold } y @@ best-path equation (29g1)
+\frac{\partial L}{\partial p} = -\frac{2rp}{(1 + p^2)^2} \text{ is kept} @@ as in 29·then.4
+  </pre>
+  <p data-pid="129b72">Call the kept number −2C. Then r = C(1 + p²)²/p, which is never less than 4C and reaches it at p = 1. So the best plug has a flat front disc of radius 4C, and at its rim the side starts at slope 1, a corner of 135°; beyond the rim the side steepens.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the best plug">
+r = C\,\frac{(1 + p^2)^2}{p} \ge 4C @@ least at p = 1
+y = C\big(\tfrac34 p^4 + p^2 - \ln p - \tfrac74\big) @@ dy = p dr; y = 0 at p = 1
+h = R:\ C \approx 0.088R,\ \text{disc radius} \approx 0.35R @@ solve for C
+\htmlClass{new}{\text{push} \approx 0.187R^2} @@ against 0.25R² for the cone
+  </pre>
+  <p data-pid="e5588b">Least-push technique: <b>among spun shapes of given height and base, in a stream of grains that bounce, the push is least for a flat front disc that meets the side at slope 1, with the side r = C(1 + p²)²/p and C fixed by the height and the base.</b> The grain model fits thin, fast streams, not air at everyday speeds, and shapes that are not spun can do better still.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·math8.6.1</span><span class="ph understand">understand</span>Why does the best spun shape against a stream of bouncing grains have a flat front, and at what slope does its side start?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29math87">
+  <h2 class="sthead"><span class="stno">29math87</span>Moves to Watch Out For</h2>
+  <p data-pid="b020d8">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the area allows it, so the pieces fit}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; area gives only a floor; a layout or a cutting count must close the gap (29math82)
+\text{best square packings never tilt}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; five tiles pack best with the middle one tilted (29math82)
+\text{the cap count is } 14, \text{ so } 14 \text{ balls touch one}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the cap count is only a ceiling; the truth is twelve (29math83)
+\text{five trees: smallest triangle} = \tfrac14\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the strip cut gives a ceiling; the best is √3/9 (29math84)
+E = m^{3/2}/n \text{ for every best layout}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the floor is reached only when all distances can be equal, which stops at four points (29math85)
+\text{least push: a sharp point}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; against bouncing grains the best nose is flat in front (29math86)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·math8.7.1</span><span class="ph understand">understand</span>Which move above takes a ceiling for the truth, and what more would settle the question?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">29·math8.8.1</span><span class="tagq">do</span>Place six points in a square, measure their spread, and say how close your layout comes to the best in the table.</div>
+  <div class="chq"><span class="chid">29·math8.8.2</span><span class="tagq">make</span>Make a cutting count that gives a ceiling for the spread of a grid’s worth of points in a square, and compare it with the grid itself.</div>
+  <div class="chq"><span class="chid">29·math8.8.3</span><span class="tagq">converse</span>Reaching the floor of the chain of averages proves a charge layout best. Decide whether every best layout must reach some floor of that kind.</div>
+  <div class="chq"><span class="chid">29·math8.8.4</span><span class="tagq">edge</span>Let the height of the spun shape shrink toward nothing with the base fixed, and say what the least-push shape and its push become.</div>
+  <div class="chq"><span class="chid">29·math8.8.5</span><span class="tagq">open</span>Nobody knows how fast the best smallest triangle shrinks as the number of points grows. Say what a layout, or a cutting count, would have to show to settle it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r29math7.html">← 29·math7 · what happens when you double a number system?</a><a href="r29math9.html">29·math9 · what shape does a soap film or balloon take? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="8778b1">Spreading points in a square is the same problem as <b>circle packing in a square</b>, and the cut-and-count is the <b>pigeonhole principle</b>. Tiles in a box are <b>square packing in a square</b>. The kissing count is the <b>kissing number</b>, the sphere spread problem is the <b>Tammes problem</b>, and the cap count is a <b>spherical cap</b> bound. The thin-triangle number is the subject of the <b>Heilbronn triangle problem</b>. Charges on a ball are the <b>Thomson problem</b>, with the energy of <b>Coulomb’s law</b>; the chain of averages is the <b>Cauchy-Schwarz inequality</b> and the <b>harmonic mean</b> bound, and the five-point layout is the <b>triangular bipyramid</b>. The least-push shape is <b>Newton’s minimal resistance problem</b>, the grain model is <b>Newton’s impact model</b>, or <b>sine-squared law</b>, and the shape is <b>Newton’s body</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="a49314">Isaac Newton and David Gregory disagreed in 1694 over whether twelve or thirteen balls can touch one; Kurt Schütte and Bartel van der Waerden proved twelve in 1953. Oleg Musin settled four directions in 2003, and Andrew Odlyzko with Neil Sloane, and separately Vladimir Levenshtein, settled eight and twenty-four directions in 1979. Pieter Tammes posed the sphere spread in 1930, from the pores on pollen grains, and László Fejes Tóth solved several cases in 1943. Jonathan Schaer and Aram Meir settled small spreads in a square in the 1960s, and computer proofs reached thirty points by 2005, with Mihály Csaba Markót and Tibor Csendes. Paul Erdős and Ronald Graham studied tiles in a square in 1975; the five-tile box was proved best in 1979, and Walter Stromquist proved the ten-tile box in 2003. Hans Heilbronn posed the thin-triangle question; Klaus Roth gave the first ceiling in 1951, and János Komlós, János Pintz and Endre Szemerédi showed in 1982 that Heilbronn’s guess of 1/n² was wrong. J. J. Thomson posed the charge problem in 1904 for his model of the atom, and Richard Schwartz proved the five-charge layout best, with a computer, in 2013. Newton posed and solved the least-push problem in the Principia of 1687, and Giuseppe Buttazzo and Bernd Kawohl showed in 1993 that shapes that are not spun can do better.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

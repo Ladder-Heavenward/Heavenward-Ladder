@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30·eng3 · How Likely Is It to Fail When Needed?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r30eng2.html">← 30·eng2 how do you find the best shape?</a><a href="r30logi3.html">next: 30·logi3 how many stalls, lifts or spaces does a crowd need? →</a></p>
+  <div class="tags"><span class="tag vcls">safety and reliability</span><span class="tag eng">30·eng3 · engineering</span></div>
+  <h1>How Likely Is It to Fail When Needed?</h1>
+  <p data-pid="7e3b2c">How likely is it to fail when needed? A sling must hold the heaviest lift of its life, a valve that has sat open for years must close the one time the pressure climbs, and a grid must keep the lights on when a generator drops out. 7eng worked such chances from parts in a row and side by side, and 7logi3 priced a failure followed through its safeguards. Rung 30 adds bells, averages and steady hazards, and with them this page finds a failure chance from overlapping load and strength, sets the interval between tests, compares ways for sensors and computers to vote, scores the chance that a person slips, draws the yearly frequency of each size of consequence, counts the hours a grid falls short and the minutes its customers lose, and follows one lost line as its load spills onto the rest.</p>
+  <p class="gesture" data-pid="9e7386">Ask what has to go wrong together, and with what chance each part goes wrong. Spreads add when independent things are set against each other; a hidden fault grows with the time since the last test; a vote needs several to fail at once, unless one shared cause strikes them all. Then add over every way and every hour, and look hardest at the rare large cases, which often carry most of the average.</p>
+</header>
+
+<section class="class step" data-step="30eng31">
+  <h2 class="sthead"><span class="stno">30eng31</span>Load Against Strength</h2>
+  <p data-pid="01e341">Sarah’s workshop buys lifting slings. Their breaking strengths vary from sling to sling as a bell, average 20 kN, spread width 2 kN, by the maker’s tests. The heaviest pull a sling meets in its working life varies too, as a bell of average 12 kN and width 1.5 kN. A sling fails if that pull is more than its strength, and pull and strength are independent.</p>
+  <p data-pid="1dac6a">From here on, the <i>margin</i> is strength less load, M = S − L. Averages subtract (30g1) and independent spreads add (30g3); M is itself a bell, by multiplying average-functions (30j2) with the matching step that 30j3 holds in trust. The sling fails when M is below 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one sling’s margin">
+\mu_M = 20 - 12 = 8 \text{ kN} @@ averages subtract (30g1)
+\sigma_M = \sqrt{2^2 + 1.5^2} = 2.5 \text{ kN} @@ spreads add (30g3)
+\beta = \tfrac{8}{2.5} = 3.2 @@ widths from the average to 0
+\htmlClass{new}{P(M < 0) = \Phi(-3.2) \approx 0.0007} @@ the bell table (30m3)
+  </pre>
+  <p data-pid="56351f">Interference technique: <b>when strength S and load L are independent bells, the chance of failure is Φ(−β), where the safety index β = (μ_S − μ_L)/√(σ_S² + σ_L²) counts the spread widths of the margin between its average and 0.</b> From here on, β is the <i>safety index</i>.</p>
+<div class="eqline c6" data-tex="\beta = \dfrac{\mu_S - \mu_L}{\sqrt{\sigma_S^2 + \sigma_L^2}}"></div>
+  <p data-pid="ab6f69">The ratio of averages, 20 over 12, is the same for slings with widths 4 and 3; yet their β is 8/5 = 1.6, and one in 18 fails (Φ(−1.6) ≈ 0.055). Failure lives where the tails overlap, so tighter control of strength buys safety that a bigger ratio of averages does not show. The far tails of a bell are a guess; real tails are seldom measured that far out.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·eng3.1.1</span><span class="ph understand">understand</span>Why does the chance of failure depend on the spreads of load and strength and not only on their averages, and what does the safety index count?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30eng32">
+  <h2 class="sthead"><span class="stno">30eng32</span>Testing a Device That Waits</h2>
+  <p data-pid="c20f8b">Joy’s plant has a shutoff valve that closes when the pressure climbs too high. It sits open for years, and it can stick unseen at a steady hazard of 0.01 a year (24stat2). Only a test shows a stuck valve, and after a test it is as good as new. How often should it be tested?</p>
+  <pre class="lines" data-k="ember" data-label="this page: the valve, tested every T years">
+P(\text{stuck by } t) = 1 - e^{-\lambda t} \approx \lambda t @@ small λt (24stat2)
+\tfrac{1}{T}\textstyle\int_0^T \lambda t\,dt = \tfrac{\lambda T}{2} @@ its average over the interval
+T = 1:\ 0.005;\ \ T = 4:\ 0.02 @@ λ = 0.01 a year
+\htmlClass{new}{\text{halve } T,\ \text{halve the chance}} @@ 
+  </pre>
+  <p data-pid="dc470e">From here on, the <i>chance of failing on demand</i> is the share of time a waiting device would fail if called. Proof-test technique: <b>a device that fails unseen at a small steady rate λ, made as new by a test every T, fails on demand with chance about λT/2, averaged over time; a test that catches a share c of the faults every T₁, with a full test every T₂, gives cλT₁/2 + (1 − c)λT₂/2, so the faults the quick test misses set the floor.</b> Targets come in bands a tenth apart, the lowest from a tenth to a hundredth.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a quick part-close each month">
+0.7 \times 0.01 \times \tfrac{1}{12} \div 2 \approx 0.0003 @@ the share the quick test sees
+0.3 \times 0.01 \times 4 \div 2 = 0.006 @@ the rest, full test every 4 years
+\htmlClass{new}{0.0063 \text{ against } 0.02} @@ one band better, same full test
+  </pre>
+  <p data-pid="14cbe4">Machinery is scored by the average time to a dangerous failure, 1/λ, in bands of 3 to 10, 10 to 30 and 30 to 100 years. For a part that wears by use, it comes from B, the count of operations by which a tenth have failed dangerously: B over a tenth of the operations a year. A guard switch good for 2 000 000 operations, opened 200 000 times a year, scores 100 years.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·eng3.2.1</span><span class="ph understand">understand</span>Why is a device that fails unseen and is tested at regular intervals failed, on average, for about half the interval’s worth of its failure rate, and what sets the floor when a quick partial test is added?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30eng33">
+  <h2 class="sthead"><span class="stno">30eng33</span>Two Out of Three Sensors</h2>
+  <p data-pid="0eea8b">A research reactor’s protection system shuts it down if coolant pressure falls too low. Three pressure sensors watch the same pipe. Each can fail two ways: silent when it should call, with chance p when needed, or calling when nothing is wrong, with chance q. The sensors fail independently (30f2).</p>
+  <p data-pid="e68a1c">From here on, <i>k-of-n voting</i> trips when at least k of n sensors call. Two-of-three is the majority, written with and and or (7eng1): trip when A and B, or B and C, or A and C call.</p>
+<div class="eqline c6" data-tex="\text{trip} = AB \lor BC \lor AC"></div>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>voting</th><th>missed trip</th><th>false trip</th><th>at p = q = 0.01</th></tr>
+    <tr><th>one-of-one</th><td>p</td><td>q</td><td>0.01 and 0.01</td></tr>
+    <tr><th>one-of-two</th><td>p²</td><td>2q − q²</td><td>0.0001 and 0.0199</td></tr>
+    <tr><th>two-of-two</th><td>2p − p²</td><td>q²</td><td>0.0199 and 0.0001</td></tr>
+    <tr><th>two-of-three</th><td>3p² − 2p³</td><td>3q² − 2q³</td><td>0.0003 and 0.0003</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: two-of-three misses a trip">
+3\,p^2(1 - p) + p^3 @@ two silent, or all three (30i1)
+\htmlClass{new}{= 3p^2 - 2p^3} @@ the same count for false calls, with q
+  </pre>
+  <p data-pid="c44746">Voting technique: <b>k-of-n voting misses a trip when more than n − k sensors are silent, and trips falsely when k or more call falsely; one-of-two is safest against a missed trip and worst for false trips, two-of-two the reverse, and two-of-three keeps both near three times the square of one sensor’s chance, and still votes one-of-two while one sensor is out for a test.</b> A shared cause, such as one blocked pipe feeding all three, breaks the squares (7eng5).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·eng3.3.1</span><span class="ph understand">understand</span>How does the number of sensors that must agree trade the chance of a missed trip against the chance of a false one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30eng34">
+  <h2 class="sthead"><span class="stno">30eng34</span>Three Computers Between Stick and Wing</h2>
+  <p data-pid="99c92a">An airliner flown by wire has no cables from the pilot’s stick to the wings and tail. Sensors read the stick, computers work out the move, and actuators drive the surfaces. Three channels vote, and control is lost if two fail in the same hour. Each fails at a rate of 1 in 10 000 an hour; the target for loss of control is below 1 in 1 000 000 000 an hour.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three channels, one hour">
+3p^2 - 2p^3 \approx 3 \times (10^{-4})^2 = 3 \times 10^{-8} @@ two of three (30eng33)
+p = 10^{-5}:\ \ 3 \times 10^{-10} @@ better channels
+\beta = 0.01:\ \ \beta p = 10^{-7} @@ a hundredth of failures hit all three
+\htmlClass{new}{10^{-7} \gg 3 \times 10^{-10}} @@ the shared part is the whole story
+  </pre>
+  <p data-pid="557aa2">A fault in software copied into all three channels strikes them together. If a share β of each channel’s failures are shared, that part adds βp straight on, unsquared, as 7eng5’s shared cause did. So designers make the channels differ: different processors, programs written by separate teams.</p>
+  <p data-pid="436655">Redundant-channel technique: <b>with channels voting and failing independently with chance p, the system is lost only when enough fail together, a chance of order p to the power of the number that must fail; a shared share β of failures adds βp directly, so once the channels are good the shared part sets the total, and only channels that differ lower it.</b> Steering by wire in cars faces the same sums, and some keep a mechanical link as a last fallback.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·eng3.4.1</span><span class="ph understand">understand</span>Why does adding more identical channels stop helping once a shared cause is present, and what lowers the shared part?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30eng35">
+  <h2 class="sthead"><span class="stno">30eng35</span>The Chance a Person Slips</h2>
+  <p data-pid="385e1c">Mike restores a pump line after maintenance, reopening valves from a written procedure, with some checking. Tables of human error give a nominal chance for that type of task: 0.003. Today time is short, and Mike is new to this pump.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s chance of an error">
+\text{time short: worst} \times 11,\ \text{judged } 0.4 @@ 
+(11 - 1) \times 0.4 + 1 = 5 @@ the factor, scaled
+\text{new to the task: worst} \times 3,\ \text{judged } 0.5 \to 2 @@ 
+\htmlClass{new}{0.003 \times 5 \times 2 = 0.03} @@ one chance in 33
+  </pre>
+  <p data-pid="cd1e79">Human-error technique: <b>start from a nominal chance for the type of task, and multiply by a factor for each bad condition present, each scaled by the share of it judged to apply, (worst − 1) × share + 1; then chain the steps and checks in a tree (7logi32), allowing for checkers who lean on the person they check.</b> Jean checks after Mike and alone misses 1 slip in 10; independent, that gives 0.003. But she works beside him and trusts him.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a checker who leans on the doer">
+\text{independent}:\ 0.1 @@ 
+\text{moderate leaning}:\ \tfrac{1 + 6 \times 0.1}{7} \approx 0.23 @@ a standard rule of thumb
+\htmlClass{new}{0.03 \times 0.23 \approx 0.007} @@ not 0.003
+  </pre>
+  <p data-pid="b57a98">Another route scores how good the conditions are, from 0 to 1, and takes the log of the chance (17b) to fall in a straight line with the score, drawn through two tasks whose chances are known. Every such table is rough: two careful analysts may differ by a factor of ten, so the sums rank fixes better than they fix a chance.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·eng3.5.1</span><span class="ph understand">understand</span>How is a person’s chance of error for a task built from a nominal chance and the conditions present, and why does a checker who trusts the doer catch less than an independent one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30eng36">
+  <h2 class="sthead"><span class="stno">30eng36</span>Frequency Against Size of Consequence</h2>
+  <p data-pid="c4d133">Randy’s team rebuilds the summary curve of a reactor risk study. Two starting events each run through a safeguard tree (7logi32), and each end of a path has a yearly frequency and a size of consequence, counted here as homes that must be cleared for a time.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>path</th><th>per year</th><th>homes</th></tr>
+    <tr><th>loss of flow, cooling fails, shell holds</th><td>0.000099</td><td>10</td></tr>
+    <tr><th>pipe break, cooling fails, shell holds</th><td>0.000009</td><td>1000</td></tr>
+    <tr><th>loss of flow, cooling fails, shell fails</th><td>0.000001</td><td>10 000</td></tr>
+    <tr><th>pipe break, cooling fails, shell fails</th><td>0.000001</td><td>100 000</td></tr>
+  </table></div>
+  <p data-pid="eebbc7">From here on, the <i>exceedance frequency</i> F(N) is the yearly frequency of a consequence of N or more: the frequencies of every path at or above N, added, since the paths are separate.</p>
+  <pre class="lines" data-k="ember" data-label="this page: F(N), and the yearly average">
+F(10) = 0.00011,\ \ F(1000) = 0.000011 @@ 
+F(10^4) = 0.000002,\ \ F(10^5) = 0.000001 @@ 
+0.001 + 0.009 + 0.01 + 0.1 \approx 0.12 @@ frequency times homes, added (7logi33)
+\htmlClass{new}{\text{the rarest path: } 0.1 \text{ of the } 0.12} @@ 
+  </pre>
+  <p data-pid="1f77f7">Exceedance technique: <b>list every path with its yearly frequency and consequence, add the frequencies at or above each size to get F(N), and draw log F against log N; a line falling one step of F for each step of N means every step of size adds the same to the yearly average, and a limit line drawn on the same axes, often steeper to weigh large events more, shows where the plant lies against what is accepted.</b> The limit lines play the part of 7logi35’s upper and lower lines.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·eng3.6.1</span><span class="ph understand">understand</span>How is the exceedance curve built from the paths of a safeguard tree, and why can the rarest paths carry most of the yearly average?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30eng37">
+  <h2 class="sthead"><span class="stno">30eng37</span>Enough Generators for the Load</h2>
+  <p data-pid="8e1404">Terry’s island grid has five generating units of 100 MW. Each is out of service with chance 0.04, independently of the others. The count out follows 30i1’s coin count, and gives a table of the capacity available.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>units out</th><th>MW available</th><th>chance</th></tr>
+    <tr><th>0</th><td>500</td><td>0.8154</td></tr>
+    <tr><th>1</th><td>400</td><td>0.1699</td></tr>
+    <tr><th>2</th><td>300</td><td>0.0142</td></tr>
+    <tr><th>3</th><td>200</td><td>0.0006</td></tr>
+    <tr><th>4 or 5</th><td>100 or less</td><td>0.00001</td></tr>
+  </table></div>
+  <p data-pid="3b981e">The year’s load, as hours at each level: 380 MW for 300 hours, 280 MW for 2500 hours, 180 MW for the other 5960. From here on, the <i>hours short</i> are the average number of hours a year in which the capacity available is below the load.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s hours short">
+380:\ 0.0148 \times 300 \approx 4.4 @@ two or more out
+280:\ 0.0006 \times 2500 \approx 1.5 @@ three or more out
+180:\ 0.00001 \times 5960 \approx 0.07 @@ 
+\htmlClass{new}{\approx 6.0 \text{ hours a year}} @@ averages add (30g1)
+  </pre>
+  <p data-pid="089572">Shortfall technique: <b>build the table of capacity available and its chance from independent unit outages, then add over the hours of the year the chance that capacity falls below each hour’s load: the sum is the average hours short a year.</b> A 100 MW wind farm there 3 hours in 10 cuts Terry’s 6.0 to 4.3. Its <i>capacity credit</i> is the extra load it lets the grid carry at the old hours short. Spare capacity kept running is worth adding while each megawatt costs less than the energy it saves from going unserved, priced at what customers lose per unit.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·eng3.7.1</span><span class="ph understand">understand</span>How is the average number of hours a year that a grid falls short found from the units’ outage chances and the load, and what is a new unit’s capacity credit?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30eng38">
+  <h2 class="sthead"><span class="stno">30eng38</span>Minutes Lost per Customer</h2>
+  <p data-pid="90de92">Evita keeps the outage log of a feeder that serves 2000 customers. In one year it shows four events. From here on, an outage longer than five minutes is <i>sustained</i>; shorter ones are <i>brief</i>, and counted apart.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>event</th><th>customers off</th><th>minutes</th></tr>
+    <tr><th>A</th><td>400</td><td>90</td></tr>
+    <tr><th>B</th><td>1200</td><td>30</td></tr>
+    <tr><th>C</th><td>150</td><td>240</td></tr>
+    <tr><th>D</th><td>1000</td><td>2, brief</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: the feeder’s year">
+\tfrac{400 + 1200 + 150}{2000} = 0.875 @@ interruptions per customer
+\tfrac{400 \cdot 90 + 1200 \cdot 30 + 150 \cdot 240}{2000} = 54 @@ minutes per customer
+\tfrac{54}{0.875} \approx 62 @@ minutes per interruption
+\tfrac{1750}{1500} \approx 1.17 @@ per customer hit: 1500 different ones
+\htmlClass{new}{\tfrac{1000}{2000} = 0.5 \text{ brief per customer}} @@ 
+  </pre>
+  <p data-pid="a872bb">Supply-index technique: <b>from an outage log, divide the customers interrupted by all customers served for interruptions per customer, the customer minutes lost by all customers for minutes lost per customer, and the second by the first for the average length of an interruption; count brief outages apart, and divide by the customers actually hit to see how often the unlucky ones are cut off.</b></p>
+  <p data-pid="ecc840">Two feeders with the same minutes per customer can be quite different: one with many short outages, one with a single long one. Rules also say which days of severe weather are set aside, so two utilities’ figures compare only when they follow the same rule.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·eng3.8.1</span><span class="ph understand">understand</span>What do interruptions per customer, minutes lost per customer and minutes per interruption each measure, and why are brief outages counted apart?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30eng39">
+  <h2 class="sthead"><span class="stno">30eng39</span>One Line Lost, the Rest Overloaded</h2>
+  <p data-pid="2a9a03">Claire studies five lines in parallel from a power station to a city. Take them to share the flow equally. Their limits are 130, 120, 110, 100 and 90 MW, and a line over its limit trips out. A fault takes out the strongest line.</p>
+  <pre class="lines" data-k="ember" data-label="this page: at 400 MW">
+80 \text{ each};\ \text{lose the } 130 @@ 
+100 \text{ each}:\ \text{the } 90 \text{ trips} @@ 
+133 \text{ each}:\ 120,\ 110,\ 100 \text{ trip} @@ 
+\htmlClass{new}{\text{no line left}} @@ the city is dark
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: at 360 MW">
+72 \text{ each};\ \text{lose the } 130 @@ 
+\htmlClass{new}{90 \text{ each: none over; it holds}} @@ a tenth less load
+  </pre>
+  <p data-pid="67c641">Cascade technique: <b>remove the failed part, share its load among the survivors by the network’s rule, trip every part now over its limit, and repeat until none is over or none is left; a small rise in load can turn a loss that holds into a total collapse.</b> Planners check that the grid survives the loss of any single part. Real lines share by their electrical properties, as parallel paths share a current, not equally, and a lost line can push flow onto lines far away; the rule of repeating is the same.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·eng3.9.1</span><span class="ph understand">understand</span>How is a cascade followed step by step, and why can a small rise in load turn a single loss into a collapse?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30eng310">
+  <h2 class="sthead"><span class="stno">30eng310</span>Moves to Watch Out For</h2>
+  <p data-pid="f6d5d9">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{strength averages above load, so it will not fail}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; failure lives where the spreads overlap; find the safety index (30eng31)
+\text{test twice as often, a quarter of the chance}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the chance of failing on demand is λT/2: halved, not quartered (30eng32)
+\text{two-of-three is the safest against a missed trip}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; one-of-two is; two-of-three balances missed and false trips (30eng33)
+\text{three identical channels, so the chance cubes}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; two failing loses the vote, and a shared cause adds βp unsquared (30eng34)
+\text{every bad condition at its full factor}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; scale each by the share judged to apply: (worst − 1) × share + 1 (30eng35)
+\text{rare paths are rare, so drop them}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; frequency times consequence: the rarest path may carry most of the average (30eng36)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·eng3.10.1</span><span class="ph understand">understand</span>Which move above counts identical channels as if their failures could never be shared, and what does a shared share of failures add?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">30·eng3.11.1</span><span class="tagq">do</span>Choose bells for a part’s strength and its load, find the safety index and the chance of failure, then find how far the spread of strength must shrink to cut that chance tenfold.</div>
+  <div class="chq"><span class="chid">30·eng3.11.2</span><span class="tagq">make</span>Make a safeguard tree with two starting events of your own, list its paths with frequencies and consequences, and draw the exceedance curve on log axes.</div>
+  <div class="chq"><span class="chid">30·eng3.11.3</span><span class="tagq">converse</span>Voting more sensors together lowers the chance of a missed trip when they fail independently. Decide whether a lower chance of a missed trip, measured in service, shows that the sensors fail independently, and give a reason.</div>
+  <div class="chq"><span class="chid">30·eng3.11.4</span><span class="tagq">edge</span>Say what happens to the average chance of failing on demand when the failure rate is no longer small beside one over the test interval, and find the exact average over the interval.</div>
+  <div class="chq"><span class="chid">30·eng3.11.5</span><span class="tagq">open</span>Shared causes are hard to count because they are rare and differ from plant to plant. Say how you would estimate the shared share of failures for a new design with no service record, and what evidence would change your estimate.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r30eng2.html">← 30·eng2 · how do you find the best shape?</a><a href="r30logi3.html">30·logi3 · how many stalls, lifts or spaces does a crowd need? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="18e9d6">Setting a bell of load against a bell of strength is <b>stress-strength interference</b> or <b>load-resistance</b> analysis, the margin is the <b>safety margin</b>, and the safety index is the <b>reliability index</b> β; the ratio of averages is the <b>central safety factor</b>. The chance of failing on demand is the <b>average probability of failure on demand</b>, PFDavg, a test that renews the device a <b>proof test</b>, the quick part-close <b>partial stroke testing</b> with its <b>diagnostic coverage</b>, and the bands are <b>safety integrity levels</b>, SIL 1 to SIL 4. For machinery the average time to a dangerous failure is <b>MTTFd</b>, the count of operations is <b>B10d</b>, and the bands feed a <b>performance level</b>. k-of-n voting is <b>MooN</b> voting (1oo2, 2oo2, 2oo3), the false call a <b>spurious trip</b>, and the shutdown a <b>reactor trip</b> or <b>scram</b> by the <b>reactor protection system</b>. Control by wire is <b>fly-by-wire</b>, <b>steer-by-wire</b> and <b>drive-by-wire</b>, three channels <b>triplex redundancy</b>, the shared part <b>common-cause failure</b> modelled by the <b>beta-factor model</b>, and channels that differ <b>dissimilar redundancy</b>. The human-error technique is <b>HEART</b>, the human error assessment and reduction technique, with <b>generic task types</b>, <b>error-producing conditions</b> and the <b>assessed proportion of affect</b>; the tree with leaning checkers is <b>THERP</b> and its <b>dependence levels</b>; the straight line in a score is <b>SLIM</b>, the success likelihood index method. Other methods are the <b>human cognitive reliability</b> correlation and <b>ATHEANA</b>. The safeguard tree is an <b>event tree</b>, the exceedance curve an <b>F-N curve</b> or <b>complementary cumulative distribution</b>, and a limit line a <b>risk criterion line</b>. The outage table is the <b>capacity outage probability table</b>, each unit’s chance its <b>forced outage rate</b>, the hours short the <b>loss of load expectation</b> (LOLE), the capacity credit also the <b>effective load carrying capability</b>, spare capacity the <b>operating reserve</b> and its price the <b>value of lost load</b>. The supply indices are <b>SAIFI</b>, <b>SAIDI</b>, <b>CAIDI</b>, <b>CAIFI</b> and <b>MAIFI</b>, and the days set aside <b>major event days</b>. A spreading trip-out is a <b>cascading failure</b>, the planning check the <b>N-1 criterion</b>, and equal sharing the <b>fibre bundle model</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="6c913c">Alfred Freudenthal set structural safety on chances in 1947; Allin Cornell gave the reliability index in 1969, and Abraham Hasofer and Niels Lind a form that does not depend on how the margin is written in 1974. The standard IEC 61508, with its four safety integrity levels, came out from 1998, and ISO 13849-1 brought performance levels in 2006. Alan Swain and Henry Guttmann published THERP in 1983, Jeremy Williams set out HEART in 1985 and 1986, and David Embrey and colleagues gave SLIM in 1984. The study WASH-740 of 1957 estimated the worst case for a reactor; Norman Rasmussen’s WASH-1400 of 1975 first built a whole plant’s risk from event trees and fault trees, and NUREG-1150 of 1990 and the consequence studies of 2012 followed. F. R. Farmer drew the frequency against consequence line in 1967. Concorde flew with analogue control by wire in 1969, and the Airbus A320 entered service with digital control by wire in 1988. Loss of load chances were set out for power grids in the 1940s. The IEEE gave its guide to the supply indices in 1998 and 2001. Frederick Peirce studied bundles of threads sharing a load in 1926, and Henry Daniels in 1945. The great blackout of the north-eastern United States and Canada on 14 August 2003 began with lines tripping in Ohio and spread to some 50 million people.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

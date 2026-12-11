@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30·stat7 · What New Shapes Do Waits and Counts Take?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r30stat6.html">← 30·stat6 how far can an average stray?</a><a href="r30stat8.html">next: 30·stat8 how do you summarise data without trusting the bell? →</a></p>
+  <div class="tags"><span class="tag vcls">probability</span><span class="tag stat">30·stat7 · statistics</span></div>
+  <h1>What New Shapes Do Waits and Counts Take?</h1>
+  <p data-pid="4f8868">What new shapes do waits and counts take? Rung 30 met a handful of patterns: the flat draw, the rare count, the wait that forgets, the bell. Real quantities are often built from these. A spreadsheet adds twelve flat draws to fake a bell; a shop sees only the customers who bought something; a match is decided by the difference of two counts; a fuel bill is a product, an economy a ratio; a car wash is two waits in a row; a seabird’s search mixes short hops with rare long flights; a river’s worst days sit far out in a tail. This page builds each new pattern from the old ones, by adding (30e’s either order), cutting off and rescaling (30f’s given chance), subtracting (30i’s chance function), multiplying and dividing (16d’s substitution), chaining stages (27i’s straight-line solutions), and reading tails (30stat6’s bounds, 30n’s walks).</p>
+  <p class="gesture" data-pid="892191">Name how the quantity is built from simple ones: summed, cut off, subtracted, multiplied, divided, chained or picked from a mix. Each building step has a rule for the average and spread, and a rule for the whole density. Use the averages and spreads first, since they come cheaply from 30g; then build the density if the tail matters. Where the spread is endless, the old rules fail, and the largest pieces decide.</p>
+</header>
+
+<section class="class step" data-step="30stat71">
+  <h2 class="sthead"><span class="stno">30stat71</span>Adding Flat Draws</h2>
+  <p data-pid="dfcf23">Jean’s spreadsheet has a button for a flat draw between 0 and 1. An old trick fakes a bell: add twelve draws and take away 6. Why twelve, and how good is the fake? Start with two draws.</p>
+  <p data-pid="d05617">The chance that two draws add to at most s is the area of the unit square below the line x + y = s, by 30e’s slices. For s up to 1 that is a corner triangle, s²/2; its slope is the density (16b1). Past 1 the density falls again, so the sum of two draws has a tent.</p>
+  <pre class="lines" data-k="ember" data-label="the density of a sum, one draw at a time">
+P(U_1 + U_2 \le s) = \tfrac{s^2}{2},\ \ 0 \le s \le 1 @@ a triangle of the square (30e2)
+f_2(s) = s \text{ to } 1,\ \text{then } 2 - s @@ a tent
+f_{n+1}(s) = \int_{s-1}^{s} f_n(x)\,dx @@ either order (30e3), then the slope (16b3)
+\htmlClass{new}{f_3 = \tfrac{s^2}{2},\ \tfrac{-2s^2 + 6s - 3}{2},\ \tfrac{(3 - s)^2}{2}} @@ on [0, 1], [1, 2], [2, 3]
+  </pre>
+  <p data-pid="397e10">Each new draw smooths the pieces once more: n draws give n pieces of polynomials of degree n − 1, joined smoothly. A flat draw has average ½ and spread 1/12, so twelve draws have average 6 and spread exactly 1 (30g3). That is why twelve. The fake is good near the middle; it is useless far out, since the sum can never pass 6 widths, while the bell can. Rung 32 takes this sliding total further.</p>
+  <pre class="lines" data-k="ember" data-label="this page: twelve draws less six">
+\operatorname{Var}U = \tfrac13 - \tfrac14 = \tfrac1{12} @@ E U² less (E U)² (30g2)
+12 \times \tfrac{1}{12} = 1 @@ spreads add
+\htmlClass{new}{-6 \le \textstyle\sum U_i - 6 \le 6} @@ no tail past six widths
+  </pre>
+  <p data-pid="49c00c">Flat-sum technique: <b>the density of a sum of n independent flat draws on [0, 1] is built one draw at a time, f_{n+1}(s) being the total of f_n over [s − 1, s]; it is made of n polynomial pieces of degree n − 1, has average n/2 and spread n/12, and nears the bell in the middle while staying zero beyond 0 and n.</b> The average of the n draws has the same shape squeezed by n (30m3).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat7.1.1</span><span class="ph understand">understand</span>How is the density of a sum of flat draws built one draw at a time, and why is a sum of twelve a good bell near the middle but not in the tails?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat72">
+  <h2 class="sthead"><span class="stno">30stat72</span>Cut Off, or Folded</h2>
+  <p data-pid="7ecf07">Sarah’s shop till records how many jars of honey a customer buys, but only for customers who buy at least one. Over a month the recorded average is 1.5 jars. If purchases follow a rare count of rate λ (22j2), the till sees that count with its zero cut off.</p>
+  <p data-pid="da44b7">A cut-off pattern is the old one given that it was kept (30f2): the chances on the kept part, divided by the chance of the kept part, and zero elsewhere. Its average is the kept part’s average over the kept chance.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the count with its zero cut off">
+P(K = k \mid K \ge 1) = \tfrac{e^{-\lambda}\lambda^k/k!}{1 - e^{-\lambda}} @@ given chance (30f2)
+\operatorname{E}[K \mid K \ge 1] = \tfrac{\lambda}{1 - e^{-\lambda}} @@ the full average λ, over the kept chance
+\tfrac{\lambda}{1 - e^{-\lambda}} = 1.5:\ \lambda \approx 0.874 @@ solved by trial
+\htmlClass{new}{e^{-0.874} \approx 0.42 \text{ buy none}} @@ not seen by the till
+  </pre>
+  <p data-pid="eafd95">Sarah’s van is booked into a delivery slot, and the till log keeps only how many minutes it was off, early or late alike. If the signed miss is a bell of average 0 and width σ, the size of the miss folds the left half onto the right: density 2φ on the positive side. 30stat64 found the average of a bell cut at a line; the fold is the cut at 0, doubled.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the van’s miss, folded">
+\operatorname{E}|Z| = 2\int_0^\infty x\varphi(x)\,dx = 2\varphi(0) = \sqrt{2/\pi} @@ the antiderivative of xφ is −φ
+\operatorname{Var}|Z| = 1 - \tfrac{2}{\pi} @@ E Z² is still 1
+\htmlClass{new}{\sigma = \sqrt{\pi/2} \times \text{average miss} \approx 1.25 \times \text{average}} @@ σ from the sizes alone
+  </pre>
+  <p data-pid="7f20ba">Cut-off technique: <b>a pattern seen only on part of its range has the old chances there divided by the chance of that part; its average and spread are found the same way, so a seen average overstates or understates the full one by a known factor, and the full pattern can be recovered by solving for its knob; a signed bell seen only by size folds onto one side, with average σ√(2/π).</b> If the signed miss has an average other than 0, the folded density is f(x) + f(−x) for x ≥ 0.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat7.2.1</span><span class="ph understand">understand</span>How is a pattern rescaled when only part of its range can be seen, and how does a seen average lead back to the full pattern?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat73">
+  <h2 class="sthead"><span class="stno">30stat73</span>The Difference of Two Counts</h2>
+  <p data-pid="4a2094">Joy’s team scores goals as a rare count averaging 1.6 a match; Randy’s team, separately, 1.1. Who wins depends on the goal difference D, the first count less the second. Its average is 0.5 and its spread 2.7, since spreads add even for a difference (30g3). But the chance of a draw, or of a win by two, needs the whole pattern.</p>
+  <p data-pid="918f4b">The difference is k when the counts are j + k and j, for some j; add over j. 30i3’s chance function gives it in one line, with 1/s for the second count since it is taken away.</p>
+  <pre class="lines" data-k="ember" data-label="the pattern of a difference">
+P(D = k) = e^{-(\lambda + \mu)}\textstyle\sum_j \tfrac{\lambda^{j+k}\mu^{j}}{(j + k)!\,j!} @@ separate counts (30f2), added over j
+\operatorname{E}s^D = e^{\lambda(s - 1) + \mu(1/s - 1)} @@ sums multiply (30i3)
+\htmlClass{new}{\operatorname{E}D = \lambda - \mu,\ \ \operatorname{Var}D = \lambda + \mu} @@ 
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s team against Randy’s">
+P(D = 0) = e^{-2.7}(1 + 1.76 + 0.774 + 0.151 + \cdots) @@ λμ = 1.76
+\approx 0.0672 \times 3.704 \approx 0.249 @@ a draw
+\htmlClass{new}{P(D > 0) \approx 0.490,\ \ P(D < 0) \approx 0.262} @@ by the same sum over k
+  </pre>
+  <p data-pid="ac9c5c">Goal-difference technique: <b>the difference of two separate rare counts of rates λ and μ has average λ − μ and spread λ + μ, and chance of k found by adding the chances of the pairs j + k and j over every j; its chance function is the product of the first’s at s and the second’s at 1/s.</b> A team better on average still draws one match in four and loses one in four here, which is why a single match says little.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat7.3.1</span><span class="ph understand">understand</span>How is the chance of a given difference between two separate rare counts found, and why do their spreads add although one is taken away?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat74">
+  <h2 class="sthead"><span class="stno">30stat74</span>Products, Logs and One Over</h2>
+  <p data-pid="862182">Mike’s monthly fuel bill is litres used times price per litre, and the two vary separately. He uses on average 40 litres, width 4, at an average price of 2.00, width 0.20. The average of the bill is the product of the averages, since independent averages multiply (30g3). Its spread comes from the averages of the squares.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the spread of a product">
+\operatorname{Var}(LP) = \operatorname{E}L^2\,\operatorname{E}P^2 - (\operatorname{E}L\,\operatorname{E}P)^2 @@ 30g2, then 30g3
+= 1616 \times 4.04 - 80^2 \approx 128.6 @@ E L² = 40² + 4²
+\htmlClass{new}{\text{width} \approx 11.3:\ \text{shares } 0.1,\ 0.1 \to \sqrt{0.02} \approx 0.14} @@ shares add in squares, nearly
+  </pre>
+  <p data-pid="2e3f8c">Logs turn a product into a sum: ln of the bill is ln litres plus ln price. A quantity that is a product of many separate factors has a log that is a sum, so a log-bell, the pattern of 17stat21. The whole density of a product of two comes from 30e’s either order with one substitution.</p>
+  <p data-pid="a28ec8">Mike records economy two ways. On his two kinds of trip, equally common, the car burns 5 and 10 litres per 100 km, an average of 7.5. In km per litre the two are 20 and 10, an average of 15; but 100 over 7.5 is 13.3. The average of one over a reading is not one over its average. For a reading X with density f, Y = 1/X has its density by the substitution rule (16d).</p>
+  <pre class="lines" data-k="ember" data-label="this page: one over a reading">
+P(Y \le y) = P(X \ge 1/y) @@ for X > 0
+f_Y(y) = f\big(\tfrac1y\big)\tfrac{1}{y^2} @@ the moving end (16b3)
+\htmlClass{new}{\operatorname{E}\tfrac1X = 15 > \tfrac{1}{\operatorname{E}X} \approx 13.3} @@ km per litre, the two trips
+  </pre>
+  <p data-pid="786e91">Product technique: <b>for separate readings, the average of a product is the product of the averages and its spread is E X² E Y² less the squared product of averages, so shares of width add nearly in squares; a product of many factors has a log that is a sum; and one over a reading has density f(1/y)/y², with an average that is not one over the average.</b> For readings above 0, the average of one over always exceeds one over the average unless the reading never varies.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat7.4.1</span><span class="ph understand">understand</span>How are the average and spread of a product of separate readings found, and why is the average of one over a reading not one over its average?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat75">
+  <h2 class="sthead"><span class="stno">30stat75</span>A Ratio With No Average</h2>
+  <p data-pid="876019">Terry’s lamp sits one metre from a long straight wall and spins, flashing once at a moment that falls anywhere in its turn. Only flashes aimed at the wall land on it. The angle θ from the straight-ahead line is flat between −90° and 90°, and the spot lands at x = tan θ.</p>
+  <pre class="lines" data-k="ember" data-label="this page: where the spots land">
+P(X \le x) = P(\theta \le \arctan x) = \tfrac12 + \tfrac{\arctan x}{\pi} @@ the angle is flat
+f(x) = \tfrac{1}{\pi(1 + x^2)} @@ its slope
+\int_0^R \tfrac{x\,dx}{\pi(1 + x^2)} = \tfrac{\ln(1 + R^2)}{2\pi} @@ grows without end
+\htmlClass{new}{\text{no average, no spread}} @@ 
+  </pre>
+  <p data-pid="252cd4">The same pattern comes from dividing two separate bells, each of average 0. The pair of them is round about the origin, as 30j1 used, so the direction of the point is flat, and the ratio is the tangent of that direction. From here on, this is the <i>lamp pattern</i>. A ratio whose bottom can come near 0 has it in its tail.</p>
+  <p data-pid="75024f">With no average, 30h4 has nothing to settle at. The average of n spots has the same lamp pattern as one spot, however large n is; that is stated, not proved, here. Terry’s running average of spots jumps every time one flash lands far along the wall.</p>
+  <p data-pid="a7fe76">No-average technique: <b>the tangent of a flat angle, or the ratio of two separate bells of average 0, has density 1/(π(1 + x²)); its tail falls so slowly that it has no average and no spread, so the averages of many readings do not settle, and a ratio whose bottom can come near 0 should be summarised by its median and quartiles, not its average.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat7.5.1</span><span class="ph understand">understand</span>Why does the ratio of two separate bells centred at zero have no average, and what does that do to the average of many readings?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat76">
+  <h2 class="sthead"><span class="stno">30stat76</span>Waits in a Row</h2>
+  <p data-pid="1b47d8">Claire’s car wash has two stages in a row: washing, a forgetting wait (30m2) of average 4 minutes, then drying, of average 2. The whole wait has average 6 and spread 16 + 4 = 20, since separate spreads add (30g3). Its width, about 4.5, is less than its average: steadier than a single forgetting wait, whose width equals its average.</p>
+  <p data-pid="199512">For the density, follow the chances of being in each stage. A car leaves washing at rate λ = ¼ and drying at rate μ = ½. The chances obey a pair of rate statements with a small grid, as in 27i1, and the density of finishing is μ times the chance of still drying.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the chances, stage by stage">
+p_1^{\prime} = -\lambda p_1,\ \ p_2^{\prime} = \lambda p_1 - \mu p_2 @@ p(0) = (1, 0)
+p_1 = e^{-\lambda t},\ \ p_2 = \tfrac{\lambda}{\mu - \lambda}\big(e^{-\lambda t} - e^{-\mu t}\big) @@ the multiplying factor (24g1)
+f(t) = \mu p_2 = \tfrac12\big(e^{-t/4} - e^{-t/2}\big) @@ its total is ½(4 − 2) = 1
+\htmlClass{new}{f(4) \approx 0.116 \text{ a minute}} @@ 
+  </pre>
+  <p data-pid="984949">With k stages of the same rate, the width is the average over √k: more stages, steadier wait. With any small grid of stages and rates, the chances move by p′ = Ap, and the wait’s average, spread and density all come from A.</p>
+  <p data-pid="7f2252">Stages technique: <b>a wait made of forgetting stages in a row has average the sum of the stage averages and spread the sum of their squares, so it is steadier than one forgetting wait; its density is the exit rate times the chance of being in the last stage, found by solving the rate statements p′ = Ap of the stages.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat7.6.1</span><span class="ph understand">understand</span>How are the average, spread and density of a wait made of forgetting stages in a row found, and why is it steadier than a single forgetting wait?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat77">
+  <h2 class="sthead"><span class="stno">30stat77</span>One Stage, Picked at Random</h2>
+  <p data-pid="7c7aa8">Evita answers a help line. Four calls in five are quick, a forgetting wait of average 2 minutes; one in five is long, average 12. Each call is one stage, picked at random. The density is the mix of the two, weighted by their shares (30f3’s whole chance), and so are the average and the average square.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s calls">
+f(t) = 0.8 \cdot \tfrac12 e^{-t/2} + 0.2 \cdot \tfrac1{12}e^{-t/12} @@ whole chance (30f3)
+\operatorname{E}T = 0.8(2) + 0.2(12) = 4 @@ 
+\operatorname{E}T^2 = 0.8(2 \cdot 4) + 0.2(2 \cdot 144) = 64 @@ a forgetting wait has E T² = 2a²
+\htmlClass{new}{\text{spread } 48,\ \text{width} \approx 6.9 > 4} @@ wilder than one forgetting wait
+  </pre>
+  <p data-pid="903e3e">The mix puts far more chance in the tail. A call over 20 minutes has chance 0.8 e^{−10} + 0.2 e^{−5/3}, about 0.038, where a single forgetting wait of average 4 gives e^{−5}, about 0.007. So a measured width larger than the average points to a mix, and one smaller to stages in a row.</p>
+  <p data-pid="caf184">Mixed-stage technique: <b>a wait that is one of several forgetting stages, picked with set chances, has density, average and average square equal to the same mix of theirs; its width always exceeds its average unless the stages agree, and its tail is ruled by the slowest stage.</b> Stages in a row and stages picked at random combine into any small grid of stages with start chances, and 30o’s chains carry them.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat7.7.1</span><span class="ph understand">understand</span>What happens to the width and the tail of a wait when it is one of several forgetting stages picked at random, and how does the width tell a mix from stages in a row?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat78">
+  <h2 class="sthead"><span class="stno">30stat78</span>Steps With a Heavy Tail</h2>
+  <p data-pid="f65b51">A seabird searching the open sea makes many short hops and, now and then, a very long flight. Suppose the chance that a flight is longer than r is r^{−α} for r ≥ 1, the long tail of 17stat5, with α between 1 and 2. Then the flights have an average, but their spread is endless, and 30n1’s root-n rule does not hold.</p>
+  <p data-pid="10aae2">Look at the longest of n flights instead. It is at most r when every flight is, and 22j1’s limit turns that product into an exponential when r is set at the right scale.</p>
+  <pre class="lines" data-k="ember" data-label="the longest of n flights">
+P(\max \le r) = (1 - r^{-\alpha})^n @@ separate flights (30f2)
+r = c\,n^{1/\alpha}:\ \big(1 - \tfrac{c^{-\alpha}}{n}\big)^n \to e^{-c^{-\alpha}} @@ many small chances (22j1)
+\htmlClass{new}{\text{the longest flight grows like } n^{1/\alpha}} @@ 
+\alpha = 1.5,\ n = 10\,000:\ n^{2/3} \approx 464,\ \sqrt n = 100 @@ one flight outruns the root-n walk
+  </pre>
+  <p data-pid="5d0630">Jean simulates it in her spreadsheet. A flat draw u becomes a flight of length u^{−1/α}, since that is longer than r exactly when u < r^{−α}; the heading is another flat draw. The track is clusters of hops joined by rare long flights, and its distance from the start grows like n^{1/α}, ruled by those few flights. Whether real seabirds search this way is still argued.</p>
+  <p data-pid="29ad89">Heavy-step technique: <b>a walk whose step lengths have a tail r^{−α} with α below 2 has endless spread, so the root-n rule fails; the longest of n steps grows like n^{1/α}, faster than √n, and the walk’s spread from the start is ruled by its few longest steps; a flat draw u gives such a step as u^{−1/α}.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat7.8.1</span><span class="ph understand">understand</span>Why does the root-n rule fail for a walk with heavy-tailed steps, and how does the longest step set the walk’s spread instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat79">
+  <h2 class="sthead"><span class="stno">30stat79</span>Over a High Level</h2>
+  <p data-pid="b42b78">Randy keeps a river gauge. On 2% of days the flow passes 300 cubic metres a second; the floods that matter are rarer still. 20cvl5 defined the hundred-year flood as the flow passed with chance one in a hundred each year. A few years of records cannot show it directly. Keep only the excesses over the high level u, and fit their tail.</p>
+  <p data-pid="8e879c">For a wide family of patterns, excesses over a high enough level, rescaled, follow one family: the chance an excess passes y is (1 + ξy/σ)^{−1/ξ}. With ξ = 0 it is the forgetting wait’s e^{−y/σ} (30m2); with ξ above 0 a long tail, as in 17stat5. That a high enough level always gives this family is stated, not proved, here. From here on, it is the <i>excess tail</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: fitting the excesses by their average and spread">
+\operatorname{E} = \tfrac{\sigma}{1 - \xi},\ \ \operatorname{Var} = \tfrac{\sigma^2}{(1 - \xi)^2(1 - 2\xi)} @@ for ξ < ½
+\text{seen: average } 88.9,\ \text{width } 99.4 @@ 
+\xi = \tfrac12\big(1 - \tfrac{88.9^2}{99.4^2}\big) \approx 0.1,\ \ \sigma = 88.9(1 - \xi) = 80 @@ two statements, two knobs
+\text{average excess over } u + v:\ \tfrac{80 + 0.1v}{0.9} @@ a straight line in v: a check
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: the flow passed once in a hundred years">
+x_m = u + \tfrac{\sigma}{\xi}\big((m\zeta)^{\xi} - 1\big) @@ m days, ζ = 0.02 the share over u
+m\zeta = 36\,525 \times 0.02 = 730.5 @@ 
+\htmlClass{new}{300 + 800\,(730.5^{0.1} - 1) \approx 1047} @@ cubic metres a second
+\xi = 0:\ 300 + 80\ln 730.5 \approx 827 @@ a forgetting tail says far less
+  </pre>
+  <p data-pid="5e936d">Excess-tail technique: <b>keep only the excesses over a high level, fit them with the excess tail (1 + ξy/σ)^{−1/ξ}, check that the average excess grows in a straight line with the level, and read the level passed once in m days as u + (σ/ξ)((mζ)^ξ − 1), where ζ is the share of days over u; the answer leans hard on ξ, which a short record pins down poorly.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat7.9.1</span><span class="ph understand">understand</span>Why are the excesses over a high level fitted with one family of tails, and how is a rare level read from the fit and the share of days over the level?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat710">
+  <h2 class="sthead"><span class="stno">30stat710</span>Moves to Watch Out For</h2>
+  <p data-pid="d688b4">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\textstyle\sum_{12} U_i - 6 \text{ for a one-in-a-million tail}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the sum never passes six widths; it fakes only the middle (30stat71)
+\text{the till’s average } 1.5 = \lambda\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the zeros are cut off; solve λ/(1 − e^{−λ}) = 1.5 (30stat72)
+\operatorname{Var}(X - Y) = \lambda - \mu\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; spreads add for a difference: λ + μ (30stat73)
+\operatorname{E}\tfrac1X = \tfrac{1}{\operatorname{E}X}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; one over a reading has its own average, larger (30stat74)
+\text{average many ratios to settle them}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the lamp pattern has no average to settle at (30stat75)
+\xi = 0 \text{ for the hundred-year flow}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a forgetting tail can understate it badly; fit ξ (30stat79)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat7.10.1</span><span class="ph understand">understand</span>Which move above treats the average of one over a reading as one over the average, and what is true instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">30·stat7.11.1</span><span class="tagq">do</span>Build the density of a sum of four flat draws from the density of three, and compare it at its middle with the bell of the same average and spread.</div>
+  <div class="chq"><span class="chid">30·stat7.11.2</span><span class="tagq">make</span>Make up a wait that is a mix of forgetting stages and another made of stages in a row with the same average, and compare their widths and tails.</div>
+  <div class="chq"><span class="chid">30·stat7.11.3</span><span class="tagq">converse</span>The ratio of two separate bells centred at zero has the lamp pattern. Decide whether a ratio with the lamp pattern must come from two such bells, and give a case or a reason.</div>
+  <div class="chq"><span class="chid">30·stat7.11.4</span><span class="tagq">edge</span>Say what the excess tail becomes as its shape knob heads to zero from above, and what the level passed once in so many days becomes.</div>
+  <div class="chq"><span class="chid">30·stat7.11.5</span><span class="tagq">open</span>Whether animals search with heavy-tailed steps is still argued. Say what records you would need to tell such a search from a mix of two ordinary walks, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r30stat6.html">← 30·stat6 · how far can an average stray?</a><a href="r30stat8.html">30·stat8 · how do you summarise data without trusting the bell? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="0fe3dd">The sum of n flat draws has the <b>Irwin-Hall distribution</b>, their average the <b>Bates distribution</b>, and the sliding total a <b>convolution</b>. A pattern seen only on part of its range is a <b>truncated distribution</b>: the cut bell the <b>truncated normal distribution</b>, the count with its zero cut off the <b>zero-truncated Poisson distribution</b>, the size of a signed bell the <b>folded normal distribution</b>, and with average 0 the <b>half-normal distribution</b>. The difference of two rare counts has the <b>Skellam distribution</b>. Products and ratios are the <b>algebra of random variables</b>, with the <b>product distribution</b>, the <b>ratio distribution</b> and the <b>inverse distribution</b>; the lamp pattern is the <b>Cauchy distribution</b>, and the lamp is the <b>lighthouse problem</b>; that the average of one over exceeds one over the average is a case of <b>Jensen’s inequality</b>. Forgetting stages in a row give the <b>hypoexponential distribution</b>, with equal rates the <b>Erlang distribution</b>; one picked at random the <b>hyperexponential distribution</b>; mixes of Erlang stages the <b>hyper-Erlang distribution</b>; any small grid of stages a <b>phase-type distribution</b>, and its wider family the <b>matrix-exponential distribution</b>. The width over the average is the <b>coefficient of variation</b>. The heavy-step walk is a <b>Lévy flight</b>, its step pattern a <b>Pareto distribution</b>, and searching this way the <b>Lévy flight foraging hypothesis</b>. Keeping excesses is the <b>peaks over threshold</b> method, the excess tail the <b>generalized Pareto distribution</b>, ξ its <b>shape parameter</b>, the straight-line check the <b>mean excess plot</b>, the level passed once in m days the <b>return level</b>, and the result that the family always appears the <b>Pickands-Balkema-de Haan</b> result.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="7ab35b">Joseph Oscar Irwin and Philip Hall found the density of a sum of flat draws in 1927, and Grace Bates studied the average in 1955. John Gordon Skellam gave the difference of two rare counts in 1946. Agner Krarup Erlang used stages in telephone traffic from 1909, and Marcel Neuts set out phase-type patterns in 1975. Augustin-Louis Cauchy studied the lamp pattern in 1853. Paul Lévy studied stable patterns with heavy tails in the 1920s and 1930s, and Benoit Mandelbrot named Lévy flights in 1982. Gandhimohan Viswanathan and coworkers proposed in 1996 that wandering albatrosses search this way; Andrew Edwards and coworkers found in 2007 that the data did not support it. August Balkema and Laurens de Haan in 1974 and James Pickands in 1975 showed that excesses over a high level follow the excess tail.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

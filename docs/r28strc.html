@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>28·strc · How Do Rubbery Materials Stretch and Creep?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r28stat.html">← 28·stat how can a few runs test many knobs?</a><a href="r28concl.html">next: 28·∎ the derivative is a flat map in every direction →</a></p>
+  <div class="tags"><span class="tag vcls">materials, fatigue and fracture</span><span class="tag strc">28·strc · structural engineering</span></div>
+  <h1>How Do Rubbery Materials Stretch and Creep?</h1>
+  <p data-pid="418713">How do rubbery materials stretch and creep? A milk jug and a squeeze bottle are made of the same chains and differ in stiffness by several times. A plastic line holding a weight stretches at once, keeps stretching for hours, and then stops. A gasket clamped by bolts slowly lets the bolts go slack. A balloon is hardest to blow up in the first breath and then gets easier. This page reads the stiffness of polyethylene from how its chains branch, using 12chem4’s lever on the density; joins 24phys62’s spring and damper into a model that both creeps and stops; follows the clamp force of a bolted joint as its gasket relaxes; and writes a rubber’s stretch energy as a function of its three stretches, whose partial slopes (28a) give its pull and the pressure in a balloon.</p>
+  <p class="gesture" data-pid="9f85cc">Ask how tightly the chains pack, and read the packed share from the density by a lever. Build the material from springs and dampers and solve the rate statement for a held stretch and a held pull. Put the clamped part in a row with the bolt and ask what the bolt’s own spring does. For rubber, write the stored energy in the three stretches, keep the volume fixed, and take slopes.</p>
+</header>
+
+<section class="class step" data-step="28strc1">
+  <h2 class="sthead"><span class="stno">28strc1</span>Branches Set How Tightly Chains Pack</h2>
+  <p data-pid="3fea2c">Claire compares a milk jug, stiff and cloudy, with a soft squeeze bottle and a thin, tough carrier bag. All three are poly(ethene), the long chains of 22chem21. In the jug the chains are nearly straight, so stretches of them fold back and forth into neat stacks. In the squeeze bottle the chains carry long side branches, which cannot fold into a stack, so more of the plastic is a jumble. The bag’s chains carry many short, evenly spaced branches: less packing than the jug, but long chains that tie the stacks together.</p>
+  <p data-pid="67e4b8">From here on, the <i>packed share</i> of a sample is the share of its mass in neat stacks. Stacks are denser than the jumble, about 1.00 g/cm³ against about 0.855. Volumes add, so the volume of a gram is a lever between the two (12chem4).</p>
+  <pre class="lines" data-k="ember" data-label="this page: packed share from density">
+\tfrac1\rho = \tfrac{w}{\rho_s} + \tfrac{1 - w}{\rho_j} @@ volumes of a gram add
+w = \tfrac{\rho_s(\rho - \rho_j)}{\rho\,(\rho_s - \rho_j)} @@ solve for w
+\text{jug, } 0.96:\ w = \tfrac{1.00 \times 0.105}{0.96 \times 0.145} \approx 0.75 @@ 
+\htmlClass{new}{\text{squeeze bottle, } 0.92:\ w \approx 0.49} @@ 
+  </pre>
+  <p data-pid="598bb2">The stacks are stiff and the jumble is rubbery at room temperature, so the higher the packed share, the stiffer and less clear the plastic. The jug is several times stiffer than the bottle. Short, even branches give a packed share between the two and long chains running through many stacks, which is why the bag resists tearing.</p>
+  <p data-pid="6ac005">Branch technique: <b>straight chains fold into dense stacks and branched chains do not, so branching lowers the density, the packed share and the stiffness; the packed share is read from the density by a lever on the volume of a gram, w = ρ_s(ρ − ρ_j)/(ρ(ρ_s − ρ_j)), between the stack and jumble densities.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·strc.1.1</span><span class="ph understand">understand</span>Why does branching of the chains lower a plastic’s density and stiffness, and how is the share of it in neat stacks read from its density?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28strc2">
+  <h2 class="sthead"><span class="stno">28strc2</span>A Spring Beside a Spring and a Damper</h2>
+  <p data-pid="b17c7b">Jean hangs a picture on a plastic line. It stretches at once, keeps stretching for an hour or two, and then stops. Neither of 24phys62’s pairs does that. A spring and damper in a row stretch at once but flow for ever; side by side they stop, but cannot stretch at once. So put a spring E∞ side by side with a spring E₁ and damper η in a row.</p>
+  <p data-pid="a348b6">Hold the stretch: the row lets its pull go, as in 24phys62, and the lone spring keeps its share for ever. Hang a fixed pull: write the row’s pull as the total less the lone spring’s, and 24h1’s shift-to-rest technique gives the creep.</p>
+  <pre class="lines" data-k="ember" data-label="this page: held stretch, then held pull">
+\varepsilon \text{ held}:\ \sigma = \varepsilon_0\big(E_\infty + E_1 e^{-t/\tau}\big),\ \tau = \tfrac{\eta}{E_1} @@ relaxes to a floor
+\sigma \text{ held}:\ \varepsilon' = \tfrac{(\sigma_0 - E_\infty\varepsilon)'}{E_1} + \tfrac{\sigma_0 - E_\infty\varepsilon}{\eta} @@ the row
+\varepsilon' = -\tfrac{1}{\tau_c}\big(\varepsilon - \tfrac{\sigma_0}{E_\infty}\big),\ \tau_c = \tau\,\tfrac{E_\infty + E_1}{E_\infty} @@ collect ε′
+\htmlClass{new}{\varepsilon: \tfrac{\sigma_0}{E_\infty + E_1} \to \tfrac{\sigma_0}{E_\infty}} @@ at once, then creeps (24h1)
+  </pre>
+  <p data-pid="f283f7">For Jean’s line, made-up but near real, E∞ = 1.0 and E₁ = 0.5 thousand megapascals, τ = 1 hour. The line stretches at once to σ₀/1.5, creeps to σ₀/1.0, half as much again, and does it over τ_c = 1.5 hours. Creep is slower than relaxation in the same material, always by the factor (E∞ + E₁)/E∞.</p>
+  <p data-pid="cd66dd">Three-part technique: <b>a spring side by side with a spring and damper in a row relaxes under a held stretch from (E∞ + E₁)ε₀ to E∞ε₀ with time η/E₁, and creeps under a held pull from σ₀/(E∞ + E₁) to σ₀/E∞ with the longer time (η/E₁)(E∞ + E₁)/E∞; so it stretches at once, creeps and stops, and relaxes to a floor instead of to 0.</b> Real plastics need several such rows, with a spread of times; their sum is fitted to a measured curve.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·strc.2.1</span><span class="ph understand">understand</span>What does a spring placed beside a spring-and-damper row do under a held stretch and under a held pull, and why is its creep slower than its relaxation?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28strc3">
+  <h2 class="sthead"><span class="stno">28strc3</span>A Clamp That Lets Go</h2>
+  <p data-pid="59caae">Mike bolts a rubber-gasketed lid onto a water tank. Tightening stretches the bolts and squeezes the gasket; the bolts’ pull is the clamp. A week later the lid drips. The bolts have not moved, so the total length is held: as the gasket relaxes, the bolt shortens back and the clamp falls.</p>
+  <p data-pid="f90ace">Put the bolt, a spring of stiffness k_b, in a row with the gasket, first as a spring k_g and damper c in a row. One force F runs through all three. The total length is fixed, so the rates of the three lengths add to 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the clamp force over time">
+\tfrac{F'}{k_b} + \tfrac{F'}{k_g} + \tfrac{F}{c} = 0 @@ rates of the three lengths
+F = F_0\,e^{-t/\tau},\ \ \tau = c\big(\tfrac{1}{k_b} + \tfrac{1}{k_g}\big) @@ shift to rest (24h1)
+\text{gasket of footing 2}:\ \tfrac{F_\infty}{F_0} = \tfrac{1/k_b + 1/k_0}{1/k_b + 1/k_\infty} @@ squeeze shared at once and at last
+k_b = k_0 = 4,\ k_\infty = 1:\ 0.4 @@ kN per mm
+\htmlClass{new}{k_b = 1:\ \tfrac{1.25}{2} \approx 0.63} @@ a springier bolt keeps more
+  </pre>
+  <p data-pid="d96e3e">Here k₀ is the gasket’s stiffness at once and k∞ at last. A springy bolt, long and thin, or a bolt with a spring washer, stores the squeeze in itself, so the gasket’s relaxing costs it a smaller share of its stretch. Fitters retighten such joints after the first hours, when most of the relaxing has happened; it does not repeat as fast.</p>
+  <p data-pid="f554b5">Clamp technique: <b>a bolt and a relaxing part in a row share one force at a fixed total length, so the clamp force falls as the part relaxes, with time c(1/k_b + 1/k_g) for a part that flows and to a floor F₀(1/k_b + 1/k₀)/(1/k_b + 1/k∞) for one that stops; a springier bolt keeps more of its force, and retightening after the early relaxing restores it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·strc.3.1</span><span class="ph understand">understand</span>Why does a clamped joint lose force when nothing moves, and how does the springiness of the bolt change how much is lost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28strc4">
+  <h2 class="sthead"><span class="stno">28strc4</span>Stretch Energy From Three Stretches</h2>
+  <p data-pid="f7c98c">Randy pulls a rubber band to twice its length. From here on, a <i>stretch</i> λ is a new length over the old, one along each of three directions at right angles. Rubber keeps its volume, so λ₁λ₂λ₃ = 1: pulled to λ, the band thins to 1/√λ both ways.</p>
+  <p data-pid="0d71e9">Each strand between joins resists being pulled wider than its coil, by an energy that grows as the square of its end-to-end distance (21chem82). If the strands’ ends move with the rubber, their squares add up over the three directions, giving an energy per volume W in the three stretches. G is the rubber’s shear stiffness, n kT for n strands per cubic metre at temperature T.</p>
+  <pre class="lines" data-k="ember" data-label="this page: energy and pull">
+W = \tfrac{G}{2}\big(\lambda_1^2 + \lambda_2^2 + \lambda_3^2 - 3\big) @@ strands add
+\text{pull test}:\ W = \tfrac{G}{2}\big(\lambda^2 + \tfrac{2}{\lambda} - 3\big) @@ λ, 1/√λ, 1/√λ
+f = \tfrac{dW}{d\lambda} = G\big(\lambda - \tfrac{1}{\lambda^2}\big) @@ pull per first area
+\lambda = 1 + e:\ f \approx 3Ge @@ small: E = 3G
+\htmlClass{new}{G = 0.4 \text{ MPa},\ \lambda = 2:\ f = 0.7 \text{ MPa}} @@ the band
+  </pre>
+  <p data-pid="2b2671">In general the pull per area in each direction is λᵢ times the partial slope of W along λᵢ, less one shared pressure that keeps the volume: the price of the constraint (28g2). G = n kT says the stiffness comes from the strands’ many ways to coil, not from bonds stretching, so a rubber band held stretched pulls harder when warmed. Real rubber falls below the simple form at moderate stretch and climbs steeply as strands near full length. Adding a term in 1/λ₁² + 1/λ₂² + 1/λ₃² fixes the first: in a pull test, f/(2(λ − 1/λ²)) = C₁ + C₂/λ, a straight line in 1/λ, fitted as in 13stat2.</p>
+  <p data-pid="5d488a">Stretch-energy technique: <b>write a rubber’s stored energy per volume as a function of its three stretches, with their product held at 1; the pull per area in each direction is that stretch times the partial slope of the energy along it, less a shared pressure; for strands that add, W = (G/2)(λ₁² + λ₂² + λ₃² − 3), with G = n kT, giving f = G(λ − 1/λ²) in a pull test and a small-stretch stiffness of 3G.</b> Fitting a measured pull test picks the form of the energy and its constants.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·strc.4.1</span><span class="ph understand">understand</span>How do the partial slopes of a rubber’s stored energy along its three stretches give its pull, and why does its stiffness grow with temperature?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28strc5">
+  <h2 class="sthead"><span class="stno">28strc5</span>Why a Balloon Is Hardest at First</h2>
+  <p data-pid="72d781">Joy blows up a round balloon. The first breath is the hardest; after that it grows easily, until near the end it stiffens again. The skin stretches by λ both ways round, so it thins to 1/λ² of its thickness. The air’s pressure times the volume it adds pays for the energy stored in the skin.</p>
+  <pre class="lines" data-k="ember" data-label="this page: pressure against size">
+W = \tfrac{G}{2}\big(2\lambda^2 + \lambda^{-4} - 3\big) @@ λ, λ, 1/λ²
+p \cdot 4\pi r_0^3\lambda^2\,d\lambda = 4\pi r_0^2 t_0\,W'(\lambda)\,d\lambda @@ work in, energy stored
+p = \tfrac{2 G t_0}{r_0}\big(\lambda^{-1} - \lambda^{-7}\big) @@ radius r₀, skin t₀
+\text{slope 0}:\ \lambda^6 = 7,\ \lambda \approx 1.38 @@ the peak (14a1)
+\htmlClass{new}{G = 0.4,\ t_0 = 0.2,\ r_0 = 20:\ p \approx 5 \text{ kPa}} @@ MPa, mm, mm
+  </pre>
+  <p data-pid="cad727">The pressure climbs to its peak while the balloon is still small, at about 1.38 times its first radius, then falls: the skin thins faster than its pull grows. Past the peak, one pressure fits two sizes. Join a small and a large balloon by a tube and the small one empties into the large, against what one might guess. A long balloon blows out first in one bulge, which then runs along it. The late stiffening comes from strands nearing full length, which the simple energy leaves out.</p>
+  <p data-pid="2b9743">Peak-pressure technique: <b>for a round skin of rubber with energy (G/2)(λ₁² + λ₂² + λ₃² − 3), the pressure that holds it at stretch λ is (2Gt₀/r₀)(1/λ − 1/λ⁷), set by pressure times added volume equalling added energy; it peaks at λ = 7^(1/6), about 1.38, and falls after, so past the peak the inflation runs away, two joined balloons do not share air evenly, and a long balloon bulges in one place.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·strc.5.1</span><span class="ph understand">understand</span>Why does the pressure needed to blow up a thin rubber shell rise to a peak while it is small and then fall, and what follows when two such shells are joined?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28strc6">
+  <h2 class="sthead"><span class="stno">28strc6</span>Moves to Watch Out For</h2>
+  <p data-pid="ff8622">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{denser, so more branched}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; branches stop packing: denser means fewer branches (28strc1)
+w = \tfrac{\rho - \rho_j}{\rho_s - \rho_j}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; volumes add, not densities: the lever is on the volume of a gram (28strc1)
+\text{creep time} = \text{relaxation time}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; creep is slower, by (E∞ + E₁)/E∞ (28strc2)
+\text{stiffer bolt, so tighter for longer}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a springier bolt loses a smaller share of its force (28strc3)
+\text{rubber thins only along the pull}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; its volume is kept: λ₁λ₂λ₃ = 1 (28strc4)
+\text{bigger balloon, higher pressure}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; past λ of about 1.38 the pressure falls (28strc5)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·strc.6.1</span><span class="ph understand">understand</span>Which move above expects the pressure in an inflating rubber shell to keep rising, and where does it turn?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">28·strc.7.1</span><span class="tagq">do</span>Find the densities of two plastic containers of the same kind of chain, from their mass and the water they push aside, and work out the packed share of each.</div>
+  <div class="chq"><span class="chid">28·strc.7.2</span><span class="tagq">make</span>Make a spring-and-damper model with two rows beside a lone spring, and find how it relaxes under a held stretch.</div>
+  <div class="chq"><span class="chid">28·strc.7.3</span><span class="tagq">converse</span>A material that creeps and stops relaxes to a floor. Decide whether every material that relaxes to a floor must creep and stop, and give a reason from the models.</div>
+  <div class="chq"><span class="chid">28·strc.7.4</span><span class="tagq">edge</span>Say what the clamp force does as the bolt becomes far stiffer than the gasket, and as it becomes far springier.</div>
+  <div class="chq"><span class="chid">28·strc.7.5</span><span class="tagq">open</span>The simple stretch energy misses the late stiffening of rubber. Say what term you would add to capture it, and what pull test you would run to fit it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r28stat.html">← 28·stat · how can a few runs test many knobs?</a><a href="r28concl.html">28·∎ · the derivative is a flat map in every direction →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="ef7253">The jug is <b>high-density polyethylene</b> (HDPE), the squeeze bottle <b>low-density polyethylene</b> (LDPE) and the bag <b>linear low-density polyethylene</b> (LLDPE), whose short branches come from a <b>comonomer</b>; the stacks are <b>crystallites</b> of folded chains, or <b>lamellae</b>, the jumble the <b>amorphous</b> phase, and the packed share the <b>degree of crystallinity</b>, here found by the <b>density method</b>; chains running through several stacks are <b>tie molecules</b>. Spring-and-damper models are <b>viscoelastic</b> models; the row is the <b>Maxwell model</b>, side by side the <b>Kelvin-Voigt model</b>, and the three-part model the <b>standard linear solid</b> or <b>Zener model</b>; several rows make a <b>Prony series</b> or <b>generalized Maxwell model</b>. A held stretch letting go is <b>stress relaxation</b>, a held pull stretching <b>creep</b>, and the lost clamp force <b>preload loss</b> or <b>gasket creep relaxation</b>; the spring washer is a <b>Belleville washer</b>, and the bolt’s springiness its <b>joint stiffness</b>. Rubber’s energy as a function of the stretches makes it a <b>hyperelastic material</b>; the stretches are <b>principal stretches</b>, and the simple form the <b>neo-Hookean</b> model; adding the 1/λ² term gives the <b>Mooney-Rivlin</b> model and its straight line the <b>Mooney plot</b>; other forms are <b>Ogden</b>, <b>Gent</b>, which stiffens at a limiting stretch, and <b>Yeoh</b>. G = n kT is the result of <b>rubber elasticity</b>, or <b>entropic elasticity</b>, and a held band pulling harder when warmed the <b>Gough-Joule effect</b>. The balloon’s peak is a <b>limit point</b> in inflation, and two joined balloons the <b>two-balloon experiment</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="ace5d4">Eric Fawcett and Reginald Gibson made the branched kind at ICI in 1933; the straight kind came from catalysts of Karl Ziegler and of J. Paul Hogan and Robert Banks at Phillips in the early 1950s, and the short-branched kind came into wide use in the late 1970s. James Clerk Maxwell wrote the row model in 1867; Lord Kelvin and Woldemar Voigt studied the side-by-side model later in the century; Clarence Zener set out the three-part model in 1948. John Gough noticed a stretched band warming and pulling harder when heated in 1805, and James Joule measured it in 1859. Melvin Mooney gave his form in 1940, Ronald Rivlin developed it in 1948, Leslie Treloar fitted the simple form to rubber in the 1940s, Raymond Ogden gave his in 1972, O. H. Yeoh his in 1993 and Alan Gent his in 1996.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

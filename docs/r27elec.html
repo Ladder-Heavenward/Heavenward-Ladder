@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>27·elec · How Do Three Wires Share One Load?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r27econ2.html">← 27·econ2 can a grid of numbers say what everything is really worth?</a><a href="r27eng.html">next: 27·eng how do you weigh criteria by comparing pairs? →</a></p>
+  <div class="tags"><span class="tag vcls">power and grids</span><span class="tag elec">27·elec · electrical engineering</span></div>
+  <h1>How Do Three Wires Share One Load?</h1>
+  <p data-pid="91c4d3">How do three wires share one load? 26elec5 sent power on three wires whose swings run a third of a turn apart and add to nothing. A real grid has many generators, transformers at every change of voltage, long lines and the odd fault, and an engineer must find currents in all of it at once. This page scales every quantity so that transformers drop out; draws the whole three-wire network as one line and works a fault on it; follows the arrows through transformers joined in triangle and star; turns three phases into two; swaps the wires along a route so that their pulls cancel; and splits any unbalanced set of three into three balanced ones, which is how faults on one wire are found. Every step leans on 26elec1’s arrows, 26elec2’s complex resistance and 26elec5’s w = e^(2πi/3).</p>
+  <p class="gesture" data-pid="d2b384">Make the three wires one: while the load is balanced, one wire and its share of the middle stand for all three, and every voltage is a share of its own normal value. When the load is not balanced, change basis to three sets that are, solve each as one line, and add them back.</p>
+</header>
+
+<section class="class step" data-step="27elec1">
+  <h2 class="sthead"><span class="stno">27elec1</span>Every Quantity as a Share of Its Normal Value</h2>
+  <p data-pid="52182e">Sarah checks a small grid: a generator at 11 kV feeds a transformer that steps up to 132 kV, then a line of 17.4 ohms. A transformer’s voltages stand in the ratio of its turns and its currents in the reverse, so power passes through (26elec4); why is carried by rung 28. So a resistance seen through it scales by the square of the ratio, and every ohm must be carried across before it can be added.</p>
+  <p data-pid="eb8e3e">Instead she picks one base power for the whole grid, 100 MVA, and on each side a base voltage in the transformer’s ratio. Each side’s base resistance is its base voltage squared over the base power, which also scales by the ratio squared. From here on, a quantity’s <i>share value</i> is the quantity divided by its base.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s line, as a share">
+Z_b = \tfrac{V_b^2}{S_b} = \tfrac{132^2}{100} = 174.24\ \Omega @@ 132 kV side
+\tfrac{17.4}{174.24} \approx 0.1 @@ the line
+I_b = \tfrac{S_b}{\sqrt3\,V_b} \approx 437 \text{ A} @@ between wires: √3 (26elec37)
+\htmlClass{new}{\text{the same share on either side}} @@ the transformer drops out
+  </pre>
+  <p data-pid="9e5337">Makers give each machine’s resistance as a share on its own rating, 0.1 for the transformer, 0.2 for the generator. To move a share to the grid’s base, multiply by the new base power over the old and by the old base voltage over the new, squared. Shares of machines of one kind fall in a narrow band, so a share far outside it flags a mistake.</p>
+<div class="eqline c6" data-tex="z_{\text{new}} = z_{\text{old}}\,\tfrac{S_{\text{new}}}{S_{\text{old}}}\,\Big(\tfrac{V_{\text{old}}}{V_{\text{new}}}\Big)^2"></div>
+  <p data-pid="9dcb43">Share technique: <b>choose one base power for a whole network and base voltages that step with each transformer’s ratio; divide every voltage, current and resistance by its base, with base resistance V_b²/S_b and base current S_b/(√3 V_b) for three wires; then the transformers vanish from the sums, ratings convert by the ratio of powers and the square of the ratio of voltages, and answers are multiplied back by the bases.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·elec.1.1</span><span class="ph understand">understand</span>Why does a resistance written as a share of its base have the same value on both sides of a transformer, and how is a share moved to a new base?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27elec2">
+  <h2 class="sthead"><span class="stno">27elec2</span>Three Wires Drawn as One Line</h2>
+  <p data-pid="455b58">Joy draws a small town’s supply: two generators, each with its own transformer, joined at one bar of copper; one line from there to a second bar, where she wants to know the current if the three wires were shorted together. Drawing three wires everywhere would bury the picture. A balanced set of three is fixed by one wire’s arrow, the others being a third and two thirds of a turn behind (26elec5), so one line stands for three.</p>
+  <p data-pid="01e48e">From here on, a <i>one-line drawing</i> shows each generator as a circle, each transformer as two touching circles, each bar of copper as a thick stroke, each switch as a small square, and every part labelled with its rating and its share resistance. For a fault, every generator becomes a push of 1 behind its resistance, and the network is read as resistances in line and side by side (26elec2).</p>
+  <pre class="lines" data-k="ember" data-label="this page: a short at the far bar">
+(0.2 + 0.1) \parallel (0.25 + 0.1) \approx 0.162 @@ two generator paths, side by side
+z = 0.162 + 0.1 = 0.262 @@ then the line
+i = \tfrac{1}{0.262} \approx 3.82 @@ shares; all coils, so the i of iX rides along
+\htmlClass{new}{3.82 \times 437 \approx 1670 \text{ A},\ \ 382 \text{ MVA}} @@ back through the bases
+  </pre>
+  <p data-pid="b88995">The fault current fixes what the switches at that bar must be able to break, and the share times the base power, the bar’s fault level, is how engineers compare bars. A larger generator added anywhere lowers z and raises every fault level.</p>
+  <p data-pid="586b69">One-line technique: <b>while the three wires are balanced, draw the network as one line with a standard sign for each part and its share resistance beside it; for a fault where all three wires meet, replace each generator by a push of 1 behind its resistance, add resistances in line and side by side to the fault, and the current there is 1 over the total, in shares, multiplied back by the base current.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·elec.2.1</span><span class="ph understand">understand</span>Why can a balanced three-wire network be drawn and solved as one line, and how is the current of a short where all three wires meet found on that drawing?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27elec3">
+  <h2 class="sthead"><span class="stno">27elec3</span>Triangle on One Side, Star on the Other</h2>
+  <p data-pid="90da2d">Terry’s street transformer takes 11 kV and gives 400 V. Its high side is joined in a triangle, each coil across two wires; its low side in a star, each coil from one wire to a shared middle, which feeds homes at 230 V. Each low coil sits on one core with one high coil, so its arrow follows that coil’s arrow, which is the difference of two wires’ arrows.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the arrow across one high coil">
+V_a - V_b = V_a\,(1 - w^2) @@ b is a third of a turn behind
+1 - w^2 = \tfrac32 + \tfrac{\sqrt3}{2}i @@ w² = −½ − (√3/2)i
+= \sqrt3\,e^{i\pi/6} @@ 
+\htmlClass{new}{\text{low side: } \sqrt3\,N \text{ times, } 30^\circ \text{ ahead}} @@ N the ratio of the coils
+  </pre>
+  <p data-pid="0811ae">So Terry’s coils are wound 11 000 to 230, a ratio of about 47.8, while the wire voltages go 11 000 to 400, about 27.5, which is 47.8 over √3. Two such transformers can share a load only if their 30° shifts agree. The triangle also gives the shared middle a firm footing on the low side.</p>
+  <p data-pid="457f79">Randy’s workshop has an older supply: a low-side triangle of 240 V coils, one of them tapped at its middle to make 120 V either side for lights. The other corner, measured to that tap, is the height of a triangle of side 240.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the high leg">
+\text{tap at } \tfrac{A + B}{2} @@ 
+|C - \tfrac{A + B}{2}| = 240 \cdot \tfrac{\sqrt3}{2} @@ 
+\htmlClass{new}{\approx 208 \text{ V}} @@ never for 120 V loads
+  </pre>
+  <p data-pid="7533b4">Triangle-star technique: <b>a star coil on the same core as a triangle coil follows the difference of two wires’ arrows, √3 times one wire’s and a twelfth of a turn ahead, so a triangle-to-star transformer has a wire ratio of √3 over its coil ratio and shifts by 30°; a triangle tapped at the middle of one side gives two equal halves there and, from the far corner to the tap, √3/2 of the side.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·elec.3.1</span><span class="ph understand">understand</span>Why does a transformer joined in triangle on one side and star on the other shift the arrows by a twelfth of a turn and change the ratio by the square root of three?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27elec4">
+  <h2 class="sthead"><span class="stno">27elec4</span>Three Phases Made Into Two</h2>
+  <p data-pid="748c89">Jean has an old machine built for two phases a quarter of a turn apart, and only a three-wire supply. She uses two transformers. The main one sits across wires B and C and is tapped at its middle. The second, from here on the <i>upright</i> one, runs from that tap to wire A, and has √3/2 of the main one’s turns, about 86.6%.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the triangle of arrows">
+A = 1,\ B = w^2,\ C = w @@ one wire’s arrow as the unit
+\tfrac{B + C}{2} = -\tfrac12 @@ the tap
+A - \tfrac{B + C}{2} = \tfrac32,\ \ B - C = -\sqrt3\,i @@ 
+\htmlClass{new}{\tfrac{3/2}{\sqrt3} = \tfrac{\sqrt3}{2}:\ \text{a quarter turn apart}} @@ one real, one upright
+  </pre>
+  <p data-pid="faf9ec">The two arrows are at right angles, and the upright one is √3/2 the size of the other, so the reduced turns make the two outputs equal: two phases a quarter turn apart. Run backwards, the same pair turns two phases into three. A balanced two-phase load then draws balanced currents from all three wires.</p>
+  <p data-pid="a50022">Upright-tap technique: <b>join a main transformer across two wires with a tap at its middle, and a second from that tap to the third wire with √3/2 of the main one’s turns; the arrow from the tap to the third wire is at right angles to the arrow across the other two and √3/2 its size, so the two outputs are equal and a quarter turn apart.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·elec.4.1</span><span class="ph understand">understand</span>Why is the arrow from the middle of two wires to the third wire at right angles to the arrow between those two, and why does that fix the second transformer’s turns?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27elec5">
+  <h2 class="sthead"><span class="stno">27elec5</span>Swapping Wires Along the Route</h2>
+  <p data-pid="2437ed">Claire’s telephone wire runs beside a power line for many kilometres. The three power wires hang in a row, so they sit at three different distances from her wire. A current pushes a voltage into a nearby wire in proportion to itself and to a closeness number for that pair; why is carried by rung 28. Say the closeness numbers are 3, 2 and 1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what Claire’s wire picks up">
+3\,I + 2\,w^2 I + 1\,w I @@ unequal closeness
+= \big(\tfrac32 - \tfrac{\sqrt3}{2} i\big) I @@ 
+\text{size } \sqrt3\,|I| @@ not zero
+\htmlClass{new}{\text{equal closeness: } c(1 + w + w^2) I = 0} @@ 26elec5
+  </pre>
+  <p data-pid="378205">So at towers a third and two thirds of the way along, the power wires swap places in a ring. Each wire then spends a third of the route in each place, and every wire’s total closeness is the average, the same for all three. The swaps also make the three wires’ own resistances equal, so the line stays balanced.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three stretches, places swapped">
+\text{stretch 1: } (3, 2, 1),\ \text{2: } (1, 3, 2),\ \text{3: } (2, 1, 3) @@ 
+\text{each wire: } \tfrac{3 + 2 + 1}{3} = 2 @@ 
+\htmlClass{new}{2\,(1 + w + w^2)\,I = 0} @@ the pull cancels
+  </pre>
+  <p data-pid="6625e0">A telephone cable does the same with four wires laid at the corners of a square and twisted together, each opposite pair one circuit: every wire of one pair is equally close to both wires of the other, so neither pair hears the other. Swap technique: <b>a pull from three balanced currents cancels only when each is equally close to the wire it pulls on; swapping the wires’ places in a ring at a third and two thirds of the route makes every closeness the average, so the pulls add to zero by 1 + w + w² = 0, and the line’s own phases come out balanced too.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·elec.5.1</span><span class="ph understand">understand</span>Why does swapping the places of three wires at a third and two thirds of a route make their pull on a nearby wire cancel?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27elec6">
+  <h2 class="sthead"><span class="stno">27elec6</span>Any Three Arrows as Three Balanced Sets</h2>
+  <p data-pid="74d3b2">Mike studies a fault where one wire touches the ground and the other two carry nothing. That set of three is not balanced, so a one-line drawing cannot hold it. But any three arrows can be written as the sum of three balanced sets: one turning in the normal order, one in the reverse order, and one in which all three are the same.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the three sets">
+\text{normal: } (V_1,\ w^2V_1,\ wV_1) @@ 
+\text{reverse: } (V_2,\ wV_2,\ w^2V_2) @@ 
+\text{same: } (V_0,\ V_0,\ V_0) @@ 
+\htmlClass{new}{V_1 = \tfrac13(V_a + wV_b + w^2V_c)} @@ the others the same way, by 1 + w + w² = 0
+  </pre>
+  <p data-pid="bea267">That is a change of basis (27d4) by a 3 by 3 grid whose rows are (1, 1, 1), (1, w, w²) and (1, w², w); multiplied by the same grid with w and w² swapped it gives 3I, so it is undone at once (27d3). From here on, these are the <i>normal</i>, <i>reverse</i> and <i>same</i> sets. 26elec38’s current arrow is twice the normal part. Each set is balanced, so each has its own one-line drawing and resistance: z₁, z₂ and z₀. The same set needs a path back through the ground, which a star with its middle grounded gives and a triangle blocks.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one wire to ground">
+I_b = I_c = 0 \Rightarrow I_0 = I_1 = I_2 = \tfrac{I_a}{3} @@ undo the grid
+V_a = 0 \Rightarrow 1 = (z_1 + z_2 + z_0)\,I_1 @@ the three drawings in line
+z_1 = z_2 = 0.2,\ z_0 = 0.1:\ I_a = \tfrac{3}{0.5} = 6 @@ shares
+\htmlClass{new}{\text{all three wires: } \tfrac{1}{0.2} = 5} @@ one wire can be worse
+  </pre>
+  <p data-pid="b640b0">Three-set technique: <b>any three arrows are the sum of a normal set, a reverse set and a same set, found by the grid with rows (1, 1, 1), (1, w, w²), (1, w², w) over 3 and undone by swapping w and w²; each set is balanced and has its own one-line drawing, and a fault fixes how the drawings join: for one wire to ground they stand in line, and the wire’s current is 3 over z₁ + z₂ + z₀.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·elec.6.1</span><span class="ph understand">understand</span>How are three unbalanced arrows split into three balanced sets, and how does a fault from one wire to ground join the sets’ drawings?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27elec7">
+  <h2 class="sthead"><span class="stno">27elec7</span>Moves to Watch Out For</h2>
+  <p data-pid="b7965a">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{add ohms from both sides of a transformer}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; carry them across by the ratio squared, or use shares (27elec1)
+I_b = \tfrac{S_b}{V_b} \text{ for three wires}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; between wires the voltage is √3 times: S_b over √3 V_b (27elec1)
+\text{one-line drawing for a short on one wire}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; one line holds only a balanced set; split into three sets first (27elec6)
+\text{triangle to star: ratio } N,\ \text{no shift}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the wire ratio is √3 times and the arrows turn by 30° (27elec3)
+\text{upright transformer with full turns}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the tap to the third wire is √3/2 of the side: 86.6% (27elec4)
+\text{a short on all wires is always the worst}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; with a small same-set resistance one wire to ground draws more (27elec6)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·elec.7.1</span><span class="ph understand">understand</span>Which move above draws an unbalanced fault on a one-line drawing, and what must be done first?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">27·elec.8.1</span><span class="tagq">do</span>Make up a generator, a transformer and a line with ratings and resistances, convert them all to one base, and find the current of a short on all three wires at the line’s far end in amperes.</div>
+  <div class="chq"><span class="chid">27·elec.8.2</span><span class="tagq">make</span>Make up three unbalanced arrows, split them into normal, reverse and same sets, and add the sets back to check.</div>
+  <div class="chq"><span class="chid">27·elec.8.3</span><span class="tagq">converse</span>Balanced arrows have no reverse or same part. Decide whether three arrows with no reverse and no same part must be balanced, and give a reason.</div>
+  <div class="chq"><span class="chid">27·elec.8.4</span><span class="tagq">edge</span>Say what the current of a fault from one wire to ground becomes when the ground path is cut entirely, and when its resistance is zero.</div>
+  <div class="chq"><span class="chid">27·elec.8.5</span><span class="tagq">open</span>Swapping wires balances a line exactly only in the ideal. Say what still unbalances a real line, and how you would measure how much.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r27econ2.html">← 27·econ2 · can a grid of numbers say what everything is really worth?</a><a href="r27eng.html">27·eng · how do you weigh criteria by comparing pairs? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="ad201b">Share values are the <b>per-unit system</b>, with <b>base power</b> (base MVA), <b>base voltage</b>, <b>base impedance</b> and <b>base current</b>; moving a share is a <b>change of base</b>. The one-line drawing is a <b>single-line diagram</b> (one-line diagram), its copper bars <b>busbars</b>, and the share times the base power at a bar its <b>fault level</b> or <b>short-circuit MVA</b>; a short on all three wires is a <b>three-phase fault</b> or <b>symmetrical fault</b>. Triangle and star are <b>delta</b> and <b>wye</b>; the transformer is a <b>delta-wye transformer</b>, its 30° shift the <b>phase displacement</b> named by a clock number in the <b>vector group</b> (such as Dyn11). The tapped triangle is a <b>high-leg delta</b>, its odd corner the <b>high leg</b> or <b>wild leg</b>. The pair that turns three phases into two is the <b>Scott-T transformer</b>, the upright one the <b>teaser</b>; such supplies are <b>polyphase systems</b>. Swapping wires is <b>transposition</b> at <b>transposition towers</b>, and the four-wire cable a <b>star quad cable</b>; the pull is <b>mutual inductance</b>. The three sets are <b>symmetrical components</b>: <b>positive sequence</b>, <b>negative sequence</b> and <b>zero sequence</b>, each with its <b>sequence network</b> and <b>sequence impedance</b>; the grid is the <b>Fortescue transformation</b>, and one wire to ground is a <b>single line-to-ground fault</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="b94f46">Charles LeGeyt Fortescue presented symmetrical components in 1918. Charles F. Scott described his two-to-three-phase connection around 1894. Per-unit working spread among power engineers in the early twentieth century, and Edith Clarke’s books of the 1940s set out circuit analysis of power systems in this form. Transposing wires was in use on long lines and beside telephone circuits by about 1900.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30·bio4 · How Far Back Is the Common Ancestor?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r30bio3.html">← 30·bio3 is it signal or noise?</a><a href="r30bio5.html">next: 30·bio5 how do you map a gene from families? →</a></p>
+  <div class="tags"><span class="tag vcls">evolution</span><span class="tag bio">30·bio4 · biology</span></div>
+  <h1>How Far Back Is the Common Ancestor?</h1>
+  <p data-pid="3b212c">How far back is the common ancestor? Read one stretch of DNA in a handful of field mice from one meadow and the copies differ here and there. Every copy came from a parent copy, and that from one before it. Follow the copies back and, one by one, they meet, until one copy is left that all of them came from. 30·bio ran drift forward, generation by generation (30·bio.4). This page runs it backward, with rung thirty’s waits that forget (30o1) and the first of two waits (30o2). It finds how long the copies take to meet, draws such a history by computer, reads two counts of the same quantity off a sample and the gap between them, sets changes that alter a protein against changes that do not, counts how many kinds a sample holds, finds the exact chance that one new copy takes over, and dates a group, a pair of cousins and a single variant from repeat lengths, shared stretches and shares.</p>
+  <p class="gesture" data-pid="8bf243">Trace the copies back, not forward. With k lines there are k(k − 1)/2 pairs, each meeting at a tiny steady rate, so the wait to the next meeting is a wait that forgets, short when lines are many and long when few. Whatever happens along the lines, a change of a letter, a change of length, a swap of strands, happens at a steady rate along their total length, and the first of several steady waits is read by 30o2.</p>
+</header>
+
+<section class="class step" data-step="30bio41">
+  <h2 class="sthead"><span class="stno">30bio41</span>Tracing Copies Back Until They Meet</h2>
+  <p data-pid="f39efc">Claire catches five field mice in one meadow and reads the same stretch of one gene, on one strand, in each. Follow the five copies back in time. Sooner or later two of them turn out to be copies of one parent copy, and five lines become four. Then three, then two, then one: the copy all five came from.</p>
+  <p data-pid="d59a25">Take the meadow as 30·bio’s drift population (30·bio.4): N mice, so 2N copies, each copy drawn at random from the copies of the generation before. Two lines pick the same parent copy with chance 1/(2N). With k lines there are k(k − 1)/2 pairs (4k12), and when 2N is large, two meetings in one generation are rare enough to leave out.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the wait for the next meeting">
+P(\text{a pair meets}) = \tfrac{1}{2N} @@ each line picks a parent copy
+P(\text{some pair of } k) \approx \tfrac{k(k - 1)}{4N} @@ k(k − 1)/2 pairs (4k12)
+\text{wait} \approx \text{forgetting, average } \tfrac{4N}{k(k - 1)} @@ a tiny chance, many times (22j1, 30o1)
+\tfrac{4N}{k(k - 1)} = 4N\big(\tfrac{1}{k - 1} - \tfrac1k\big) @@ split the fraction
+\htmlClass{new}{\text{depth} = 4N\big(1 - \tfrac1n\big)} @@ add from k = n down to 2: the middle terms cancel (4k7)
+  </pre>
+  <p data-pid="26edf3">From here on, the <i>back-tree</i> of a sample is the tree its copies’ lines make as they meet, traced back in time; its <i>depth</i> is the time back to the copy they all came from, and its <i>total length</i> is the time added along all its lines. Back-tree technique: <b>in a population of N with drift alone, k lines traced back meet after a wait close to a forgetting wait with average 4N/(k(k − 1)) generations; so the back-tree of n copies has average depth 4N(1 − 1/n) and average total length 4N(1 + 1/2 + ⋯ + 1/(n − 1)).</b> While there are k lines, the total length grows k times as fast as the depth.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s meadow, made up">
+N = 10\,000,\ \ n = 5 @@ 
+\text{depth} = 40\,000 \times \tfrac45 = 32\,000 @@ generations
+\text{last two lines} = \tfrac{4N}{2} = 20\,000 @@ more than half the depth
+\htmlClass{new}{\text{length} = 40\,000\,\big(1 + \tfrac12 + \tfrac13 + \tfrac14\big) \approx 83\,000} @@ 
+  </pre>
+  <p data-pid="e9c02a">Most of the depth is the long wait for the last two lines. A sample of five has average depth four fifths of 4N, and a sample of a thousand only a little more. The total length keeps growing as more copies are read, but slowly: 1 + 1/2 + ⋯ + 1/(n − 1) lies within 1 of ln n, by 17a’s area under 1/x. If each copy has chance μ a generation of a new change somewhere in the stretch, the changes fall along the total length at that rate, so a sample shows on average μ times the total length of changed sites. From here on, θ = 4Nμ; the average count of differences between two copies is μ times 4N, which is θ.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·bio4.1.1</span><span class="ph understand">understand</span>Why does the wait for the next meeting shorten as more lines are traced back, and why does reading more copies barely deepen the back-tree?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30bio42">
+  <h2 class="sthead"><span class="stno">30bio42</span>Drawing the Next Event</h2>
+  <p data-pid="171e00">Jean watches one gene in one cell making copies of its message, now and then, at a steady rate of 2 a minute, while each message already made breaks down at a rate of 0.5 a minute. With so few messages the count jumps by ones, and no smooth rate statement follows it. She wants sample paths of the count itself.</p>
+  <p data-pid="836d6d">With n messages there are two kinds of event, a making at rate 2 and a breaking at rate 0.5n, each a forgetting wait. By 30o2, the first of two independent forgetting waits is a forgetting wait at the total rate, and each is first with chance its share of that total; with more kinds, induction (4c) gives the same for any number. A forgetting wait at rate R is drawn from a computer’s even draw u on (0, 1) (30v4) as −ln u / R, since that exceeds t exactly when u is below e^(−Rt).</p>
+  <pre class="lines" data-k="ember" data-label="this page: one step by hand, made up">
+n = 4:\ \ R = 2 + 0.5 \times 4 = 4 @@ total rate
+P\big(-\tfrac{\ln u}{R} \gt t\big) = P(u \lt e^{-Rt}) = e^{-Rt} @@ the draw is a forgetting wait (30o1)
+u_1 = 0.5:\ \ \text{wait} = \tfrac{\ln 2}{4} \approx 0.17 @@ minutes
+\text{making } \tfrac24,\ \ \text{breaking } \tfrac24 @@ shares of R (30o2)
+\htmlClass{new}{u_2 = 0.3 \lt \tfrac12:\ \text{a making},\ n = 5} @@ then redo the rates
+  </pre>
+  <p data-pid="5aa7de">Next-event technique: <b>when several kinds of event each happen at a steady rate set by the present state, draw the wait to the next event as −ln u / R, with R the total of the rates and u an even draw on (0, 1); pick which event by a second draw against the shares of R; change the state, recompute the rates, and repeat. Each run is one exact sample path of the chance process.</b></p>
+  <p data-pid="63496f">Jean’s count drifts up when making beats breaking and down when it loses, and hovers around 4, where 2 = 0.5n. The back-tree is drawn the same way. Measure time in units of 2N generations: with k lines, meetings come at rate k(k − 1)/2 and changes at rate kθ/2. Draw the wait, pick a meeting or a change by its share, and repeat until one line is left; the changes along the way are the sample’s changed sites.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·bio4.2.1</span><span class="ph understand">understand</span>How is the wait to the next event drawn, and how is the kind of event chosen, when several kinds happen at steady rates?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30bio43">
+  <h2 class="sthead"><span class="stno">30bio43</span>Two Counts of One Quantity</h2>
+  <p data-pid="ae7a65">Sarah reads one stretch of DNA in six pond snails. Lined up, the six copies differ at 11 sites. She also compares every pair of copies, 15 pairs, and finds on average 2.4 differences a pair. Both counts should tell her θ. Do they agree?</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s snails, made up">
+1 + \tfrac12 + \tfrac13 + \tfrac14 + \tfrac15 \approx 2.28 @@ for n = 6 copies
+\text{from the sites: } \tfrac{11}{2.28} \approx 4.8 @@ changed sites over the sum (30bio41)
+\text{from the pairs: } 2.4 @@ average pair difference (30bio41)
+\htmlClass{new}{2.4 - 4.8 \lt 0} @@ fewer pair differences than the sites predict
+  </pre>
+  <p data-pid="6e33c2">Both counts have average θ under drift alone in a population of steady size (30bio41), so they should differ only by chance. They weigh sites differently. A site where the changed letter sits in j of n copies counts once among the changed sites, but adds to the pair differences only in the j(n − j) pairs that split there, out of n(n − 1)/2.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what one site adds to the pair count">
+\tfrac{j(n - j)}{n(n - 1)/2} @@ a site in j of n copies
+j = 1:\ \ \tfrac{n - 1}{n(n - 1)/2} = \tfrac2n @@ a letter seen once adds little
+\htmlClass{new}{j = \tfrac n2:\ \ \tfrac{n^2/4}{n(n - 1)/2} \approx \tfrac12} @@ a letter at a middle share adds most
+  </pre>
+  <p data-pid="3187a8">Two-count technique: <b>under drift alone in a population of steady size, the count of changed sites over 1 + 1/2 + ⋯ + 1/(n − 1) and the average count of differences between pairs both have average θ; too many changed letters seen in few copies pull the pair count below the site count, and too many at middle shares push it above.</b> The gap is scaled by its spread width under drift, a long formula from the back-tree, and read like 30s1’s bell test.</p>
+  <p data-pid="a59f5f">Too many rare letters come from a population that grew fast, whose back-tree has long outer lines, or from a favoured variant that swept the stretch to one copy not long ago, after which new rare changes build up. Too many middle shares come from two forms held by balanced selection (30·bio.3), or from a sample drawn from two groups that rarely meet. The gap reads the shares, not the cause, and growth and a sweep look alike in one stretch; a sweep shows in one stretch, growth in every stretch at once.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·bio4.3.1</span><span class="ph understand">understand</span>Why do the count of changed sites and the average count of pair differences agree under drift alone, and what does a gap between them say about the shares of the changed letters?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30bio44">
+  <h2 class="sthead"><span class="stno">30bio44</span>Silent Changes Against Changes That Matter</h2>
+  <p data-pid="06660f">Terry reads one gene in twelve fruit flies of one kind and in one fly of a sister kind. Rung 4’s code reads three letters at a time, and several codons stand for one amino acid (4bio1), so some changes of a letter leave the protein as it was. From here on, a <i>silent change</i> leaves the amino acid as it was, and an <i>amino change</i> alters it.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>change</th><th>silent</th><th>amino</th><th>amino share</th></tr>
+    <tr><th>varying within the kind</th><td>40</td><td>4</td><td>0.09</td></tr>
+    <tr><th>fixed between the kinds</th><td>16</td><td>10</td><td>0.38</td></tr>
+    <tr><th>all</th><td>56</td><td>14</td><td>0.20</td></tr>
+  </table></div>
+  <p data-pid="7d0af3">If every change made no difference to fitness, each would pass from varying to fixed with chance equal to its share (30·bio.4), whatever its kind, so the two rows would split alike. Terry’s fixed row holds far more amino changes. 30s4’s table test asks whether the rows differ by more than chance.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the table test, made up">
+\text{expected: } \tfrac{44 \times 56}{70} = 35.2,\ \ 8.8 @@ varying row
+\text{expected: } 20.8,\ \ 5.2 @@ fixed row
+\chi^2 = 4.8^2\big(\tfrac{1}{35.2} + \tfrac{1}{8.8} + \tfrac{1}{20.8} + \tfrac{1}{5.2}\big) @@ every miss is 4.8
+\htmlClass{new}{\chi^2 \approx 8.8 \gt 3.84 = 1.96^2} @@ one degree (30s4)
+  </pre>
+  <p data-pid="0827e6">Silent-yardstick technique: <b>silent changes stand as the yardstick for changes that make no difference; set amino changes against them, per site of each kind between two kinds of living thing (a ratio below 1 says most amino changes were weeded out, near 1 says drift, above 1 says amino changes were favoured), or in a table of changes varying within a kind against changes fixed between kinds, which under drift alone split alike.</b> For the ratio, count how many single-letter changes of the gene would be silent and how many amino: if 210 sites are silent and 690 amino, and two kinds differ by 21 silent and 14 amino changes, the ratio is (14/690)/(21/210), about 0.2. Silent changes are not always free of selection, since a cell may read some codons faster than others, so the yardstick is close, not exact.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·bio4.4.1</span><span class="ph understand">understand</span>Why do silent changes serve as the yardstick for changes that alter an amino acid, and what does each of the two comparisons read?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30bio45">
+  <h2 class="sthead"><span class="stno">30bio45</span>Matching Copies and New Kinds</h2>
+  <p data-pid="10439d">Mike types a marker with many forms in fifty voles, a hundred copies. Changes at this marker almost never repeat, so each change makes a form not seen before. He wants two readings: the chance that two copies drawn at random are the same form, and how many forms a sample of a given size should hold.</p>
+  <p data-pid="38b8b5">Trace two copies back, in units of 2N generations. Their lines meet at rate 1, and each line changes at rate θ/2, so changes come at rate θ along the pair. The two copies are the same form exactly when the lines meet before any change. By 30o2, that is the first of two waits.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two copies, then a sample">
+P(\text{meet first}) = \tfrac{1}{1 + \theta} @@ rates 1 and θ (30o2)
+k + 1 \text{ lines: meet at } \tfrac{k(k + 1)}{2},\ \text{change at } \tfrac{(k + 1)\theta}{2} @@ 
+P(\text{change first}) = \tfrac{\theta}{\theta + k} @@ the line hit is a new form
+\operatorname{E}K = \tfrac\theta\theta + \tfrac{\theta}{\theta + 1} + \cdots + \tfrac{\theta}{\theta + n - 1} @@ one term for each line, added (30g1)
+\htmlClass{new}{\theta = 3,\ n = 100:\ \operatorname{E}K \approx 11.1} @@ Mike finds 11: θ near 3
+  </pre>
+  <p data-pid="c84266">Match technique: <b>when every change makes a form not seen before, two copies drawn at random are the same form with chance 1/(1 + θ) at rest, since their lines must meet before either changes; and tracing a sample back, a line is lost to a change, a form seen in no other copy, with chance θ/(θ + k) while k + 1 lines are left, so the count of forms in n copies averages θ/θ + θ/(θ + 1) + ⋯ + θ/(θ + n − 1).</b></p>
+  <p data-pid="e49904">The count of forms grows like θ ln n, slowly. Once it is known, how the copies are shared among the forms says nothing more about θ: the count is a full summary (30t3), and the full chance of each pattern of counts has a formula named in the cellar. The share of mixed kinds at rest is 1 − 1/(1 + θ) = θ/(1 + θ), which rises toward 1 as θ grows but never reaches it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·bio4.5.1</span><span class="ph understand">understand</span>Why must two copies’ lines meet before either changes for the copies to be the same form, and how does the count of forms in a sample grow with its size?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30bio46">
+  <h2 class="sthead"><span class="stno">30bio46</span>One Birth, One Death</h2>
+  <p data-pid="a998fb">Evita watches ten dandelions in a crack of an old wall, all the room there is. Each season one plant, picked at random, dies, and a seed from one plant fills the gap, picked in proportion to how many seeds it sets. One plant carries a form that sets seed 1.1 times as well as the rest. Will its kind fill the crack?</p>
+  <p data-pid="77b108">Let i plants be the new kind. The count goes up one when a plant of the old kind dies and a new-kind plant fills the gap, and down one the other way round. The chances of those two moves stand in the ratio of seed setting, r to 1, whatever i is. Steps where nothing changes do not alter where the count ends. So the count is a walk up and down with fixed odds r to 1, stopped at 0 or 10.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the chance of taking over">
+h_i = \tfrac{r\,h_{i + 1} + h_{i - 1}}{r + 1} @@ one step from i (30f3)
+h_{i + 1} - h_i = \tfrac1r\,(h_i - h_{i - 1}) @@ collect the terms
+h_i = h_1\big(1 + \tfrac1r + \cdots + \tfrac{1}{r^{i - 1}}\big) @@ the differences shrink by 1/r
+\htmlClass{new}{h_i = \tfrac{1 - r^{-i}}{1 - r^{-N}}} @@ add a run of steps that multiply (9h4), with h_N = 1
+r = 1.1,\ N = 10,\ i = 1:\ \ \tfrac{0.091}{0.614} \approx 0.15 @@ against 0.1 with no edge
+  </pre>
+  <p data-pid="f647e6">One-swap technique: <b>when each step one member dies at random and one, picked in proportion to its fitness, fills the gap, the count of a kind with fitness r against 1 walks up and down with odds r to 1, so from i of N it takes over with chance (1 − r^(−i))/(1 − r^(−N)).</b> With r = 1 the chance is i/N, which is 30k4’s ruin-chance technique. For one new copy in a large population it is close to 1 − 1/r, about s when r = 1 + s and s is small: most favoured copies are lost while they are few.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·bio4.6.1</span><span class="ph understand">understand</span>Why does the count of one kind walk with fixed odds of up against down when each step has one birth and one death, and what is the chance that a single favoured copy takes over?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30bio47">
+  <h2 class="sthead"><span class="stno">30bio47</span>Repeat Lengths That Walk</h2>
+  <p data-pid="6760d7">Randy reads a marker in island foxes where two letters repeat over and over, CACACA…, a different number of times in different copies. When such a stretch is copied, it now and then slips and gains or loses one repeat. He finds the lengths in the island group spread with a spread of 0.6 repeats squared, and the group is thought to come from one founding copy.</p>
+  <p data-pid="48ea56">Follow one copy down from the founder. Each generation its length moves up one, down one, or, far more often, stays, with total chance μ of a move. That is 30n1’s walk: each step has average 0 and spread μ, the steps are independent, and spreads of independent steps add (30g3).</p>
+  <pre class="lines" data-k="ember" data-label="this page: one copy’s walk">
+\operatorname{E}X = 0,\ \ \operatorname{E}X^2 = \tfrac\mu2 + \tfrac\mu2 = \mu @@ one step: up, down or stay
+\operatorname{Var}(X_1 + \cdots + X_t) = \mu t @@ the root-n technique (30n1)
+\mu = 0.001:\ \ t \approx \tfrac{0.6}{0.001} = 600 @@ Randy’s group, made up
+\htmlClass{new}{\operatorname{E}(x_i - x_j)^2 = \mu \times 4N = \theta} @@ two copies at rest: length 4N (30bio41)
+  </pre>
+  <p data-pid="005619">Walking-repeat technique: <b>when a repeat marker gains or loses one unit at a time, with total chance μ a generation, a copy’s length after t generations has wandered from its start with average 0 and spread μt; so the spread of lengths in a group grown from one founding copy grows in step with the time since the founder, and in a population at rest two copies differ by an average square of θ.</b></p>
+  <p data-pid="2105b3">Randy’s 600 counts the founder’s copies as walking apart from the start. If the group stayed small, many copies share later ancestors and the spread is less, so 600 is a floor. Long repeats also slip more often than short ones, and a stretch cannot shrink below one repeat, so the walk holds only over a middle range of lengths.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·bio4.7.1</span><span class="ph understand">understand</span>Why does the spread of repeat lengths in a group grow in step with the time since its founding copy, and not with the square of that time?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30bio48">
+  <h2 class="sthead"><span class="stno">30bio48</span>Shared Stretches Shorten With Each Generation</h2>
+  <p data-pid="5a3146">Joy has two of her dogs, Gomez and Finn, read along one strand. Wherever they share an ancestor’s copy handed down whole, their letters match over a long run. She finds three such runs, 30, 18 and 24 units long on 30·bio’s map (30·bio.6). How far back is the ancestor they share?</p>
+  <p data-pid="561b68">If the shared ancestor lived g generations back, the path from one dog up to the ancestor and down to the other is 2g handings-on (5bio41). At each, swaps fall along the strand as a rare count, one per hundred units on average (30·bio.6). Along the whole path, swaps fall as a rare count of 2g per hundred units, and a stretch survives whole between one swap and the next: a forgetting wait along the map in place of time (30o1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s dogs, made up">
+\text{rate} = 2g \text{ per } 100 \text{ units} @@ 2g handings-on
+\text{average stretch} = \tfrac{100}{2g} = \tfrac{50}{g} @@ average of a forgetting wait (30o1)
+\bar x = \tfrac{30 + 18 + 24}{3} = 24 @@ 
+\htmlClass{new}{g \approx \tfrac{50}{24} \approx 2} @@ the best guess of a rate is one over the average (30r2)
+  </pre>
+  <p data-pid="385251">Shared-stretch technique: <b>two copies whose shared ancestor lived g generations back are joined by 2g handings-on, whose swaps fall along the map as a rare count of 2g per hundred units; so a stretch handed down whole has a length that is a forgetting wait of that rate, average 100/(2g) units, and long shared stretches mean a recent ancestor, many short ones an old one.</b> Two at g = 2 share grandparents: first cousins.</p>
+  <p data-pid="8e17be">The same reading works inside one animal. Where its two strands match over a long run, its parents shared a recent ancestor; many short matching runs and few long ones mean an old population that was small for a long time, so that everyone shares many distant ancestors. Very short shared stretches are hard to tell from matches by chance, so counts of runs below a few units are left out.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·bio4.8.1</span><span class="ph understand">understand</span>Why does the average length of a stretch handed down whole shrink as the shared ancestor lies further back, and what do long and short matching runs inside one animal each say?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30bio49">
+  <h2 class="sthead"><span class="stno">30bio49</span>How Old Is a Variant?</h2>
+  <p data-pid="275e70">Terry finds a variant in 20% of the copies of one gene in a deer population of about 5000. With no sign that it helps or harms, how long ago did the change that made it happen?</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s deer, made up">
+\text{age} \approx \tfrac{-2p\ln p}{1 - p} \times 2N @@ generations
+p = 0.2:\ \ \tfrac{-0.4 \times (-1.61)}{0.8} \approx 0.80 @@ 
+\htmlClass{new}{\text{age} \approx 0.80 \times 10\,000 = 8000} @@ generations, on average
+  </pre>
+  <p data-pid="4c1dab">Age-from-share technique: <b>under drift alone, a variant now at share p arose on average about −2p ln p/(1 − p) times 2N generations ago; rare variants are young, and a variant in nearly every copy is about 4N generations old, the depth of the whole back-tree.</b> The proof follows the drifting share as a spreading, with rates in a share and a time at once, and is carried by rung 33; this page checks the ends.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the two ends">
+p \to 0:\ \ -2p\ln p \to 0 @@ ln is slower than any power (17d3)
+p \to 1:\ \ \ln p \approx -(1 - p) @@ the slope of ln at 1 (17b1)
+\htmlClass{new}{\tfrac{-2p\ln p}{1 - p} \to 2:\ \ 2 \times 2N = 4N} @@ the depth of a large back-tree (30bio41)
+  </pre>
+  <p data-pid="8b281d">The spread around the average age is wide, so one variant’s age is a rough reading. A favoured variant rose faster than drift could carry it, so it is younger than its share says. The shared-stretch technique (30bio48) catches it: copies of a young variant still share a long stretch around it, handed down whole from the one copy it began in.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·bio4.9.1</span><span class="ph understand">understand</span>How does a variant’s share give its average age under drift alone, and why is a favoured variant younger than its share suggests?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30bio410">
+  <h2 class="sthead"><span class="stno">30bio410</span>Moves to Watch Out For</h2>
+  <p data-pid="dd349f">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the wait to the next meeting is } 2N \text{ for any } k\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; k lines hold k(k − 1)/2 pairs, so the wait shrinks as lines are added (30bio41)
+\text{twice the copies, twice the depth}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the depth stays below 4N, and the last two lines take half of it (30bio41)
+\theta \approx \text{the count of changed sites}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; divide by 1 + 1/2 + ⋯ + 1/(n − 1) first (30bio43)
+\text{too many rare letters, so selection}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; fast growth gives the same gap; the gap reads shares, not causes (30bio43)
+\text{spread of repeat lengths} \propto t^2\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; spreads of independent steps add, so the spread grows as t (30bio47)
+\text{draw a wait for each kind, then take the least}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but one draw at the total rate and one pick by shares is enough (30bio42)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·bio4.10.1</span><span class="ph understand">understand</span>Which move above reads a gap between two counts of the same quantity as proof of one cause, and what else gives the same gap?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">30·bio4.11.1</span><span class="tagq">do</span>Draw a back-tree of a few copies by hand with the next-event technique, using coin tosses or a table of random digits for the draws, and add up its depth and its total length.</div>
+  <div class="chq"><span class="chid">30·bio4.11.2</span><span class="tagq">make</span>Make a small set of aligned copies in which the site count and the pair count disagree, and say what history of the population would give it.</div>
+  <div class="chq"><span class="chid">30·bio4.11.3</span><span class="tagq">converse</span>Drift alone gives the two counts the same average. If the two counts agree in a sample, has drift alone acted? Find a mix of forces that also brings them into agreement.</div>
+  <div class="chq"><span class="chid">30·bio4.11.4</span><span class="tagq">edge</span>Find what the one-swap technique gives as the fitness ratio heads to one, and check it against the ruin-chance technique of rung thirty.</div>
+  <div class="chq"><span class="chid">30·bio4.11.5</span><span class="tagq">open</span>How much of the difference between the genes of related kinds was carried by drift and how much by selection is still argued. Say what counts from many genes would move the argument, and why no one gene can settle it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r30bio3.html">← 30·bio3 · is it signal or noise?</a><a href="r30bio5.html">30·bio5 · how do you map a gene from families? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="a0acac">The back-tree is the <b>genealogy</b> or <b>coalescent tree</b>, and the back-tree technique is <b>Kingman’s coalescent</b>; its depth is the <b>time to the most recent common ancestor</b> (TMRCA), and θ = 4Nμ is the <b>population mutation rate</b>. (The “coalescence” of 29·now is of black holes, not this.) The next-event technique is the <b>Gillespie algorithm</b>, or <b>stochastic simulation algorithm</b>, and −ln u / R is <b>inverse transform sampling</b>. The site count over the sum is <b>Watterson’s estimator</b> θ<sub>W</sub>, the pair count is <b>nucleotide diversity</b> π, the scaled gap is <b>Tajima’s D</b>, and the shares of changed letters across sites make the <b>site frequency spectrum</b>; a favoured variant that carries its stretch with it is a <b>selective sweep</b>. Silent and amino changes are <b>synonymous</b> and <b>nonsynonymous</b> (replacement) substitutions; the table is the <b>McDonald-Kreitman test</b>, and the per-site ratio is <b>dN/dS</b> (also Ka/Ks or ω); a ratio below 1 is <b>purifying selection</b>, above 1 <b>positive selection</b>, and uneven use of codons is <b>codon usage bias</b>. Changes that never repeat make the <b>infinite-alleles model</b>; 1/(1 + θ) is the expected <b>homozygosity</b>, the chance of each pattern of counts is the <b>Ewens sampling formula</b>, and the new-form chance θ/(θ + k) is <b>Hoppe’s urn</b>. One birth and one death a step is the <b>Moran process</b>, and its take-over chance the <b>fixation probability</b>. A repeat marker is a <b>microsatellite</b> or short tandem repeat, its slip is <b>replication slippage</b>, and the walk is the <b>stepwise mutation model</b>. A shared stretch is a segment <b>identical by descent</b> (IBD), a matching run inside one animal is a <b>run of homozygosity</b> (ROH), and the swaps that end it are <b>junctions</b>. The age-from-share technique gives the expected <b>allele age</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="7fffd7">John Kingman set out the coalescent in 1982; Richard Hudson and Fumio Tajima reached it from the side of data in 1983. Daniel Gillespie gave the next-event technique for reactions in 1976 and 1977. G. A. Watterson gave the site count in 1975, Masatoshi Nei and Wen-Hsiung Li the pair count in 1979, and Tajima his D in 1989. John McDonald and Martin Kreitman drew their table in 1991, for the alcohol-breaking gene of fruit flies. Motoo Kimura and James Crow set out the infinite-alleles model in 1964; Warren Ewens gave the formula in 1972, and Fred Hoppe the urn in 1984. Patrick Moran gave the one-birth-one-death model in 1958. Tomoko Ohta and Kimura gave the stepwise model in 1973, and in the same year Kimura and Ohta gave the age of a neutral allele. Ronald Fisher studied the junctions that end shared stretches in 1949 and 1954.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

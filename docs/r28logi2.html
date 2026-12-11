@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>28·logi2 · How Does a Search Close In on the Best Point?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r28econ5.html">← 28·econ5 should you spend now or later?</a><a href="r28math.html">next: 28·math how can straight lines and circles sweep a surface? →</a></p>
+  <div class="tags"><span class="tag vcls">planning and project management</span><span class="tag logi">28·logi2 · logistics</span></div>
+  <h1>How Does a Search Close In on the Best Point?</h1>
+  <p data-pid="55b1d2">How does a search close in on the best point? A sorting line, a warehouse plan, a pair of mixing dials: each has a best setting, and each trial to find it costs a shift, a run or a day. A search that starts again from nothing each round wastes almost all of that. This page closes in four ways that keep what the last round learned: it shrinks a bracket or throws away a fixed share of the work each round, walks through the middle of the allowed region instead of along its walls, corrects a grid of slopes by one cheap fix instead of measuring it again, and improves a whole plan of moves by sweeping back from the end and running forward again.</p>
+  <p class="gesture" data-pid="885f3e">Keep what the last round learned. A share thrown away each round turns the total work into a geometric sum (15i3); a point kept off the walls by logs slides to the best corner as the push of the logs fades; a slope grid fixed along the one direction just stepped still points the next step well.</p>
+</header>
+
+<section class="class step" data-step="28logi21">
+  <h2 class="sthead"><span class="stno">28logi21</span>A Fixed Share Each Round</h2>
+  <p data-pid="005230">Sarah runs a parcel sorting line. Its belt runs at some speed between 1 and 3 metres a second. Too slow and parcels queue; too fast and they jam. The cost of a shift falls, then rises, as the speed goes up, and each trial speed costs a whole shift.</p>
+  <p data-pid="07106c">28comp1’s golden tries close a dip bracket by the factor 0.618 a try, because one of the two inner tries is used again in the next round. What is new here is how to plan the count. Shrinking a bracket of width W to width w by a factor r each try takes n tries, where rⁿ⁻¹ is at most w/W; logs (17c) turn that into a count.</p>
+  <pre class="lines" data-k="ember" data-label="this page: tries for Sarah’s belt">
+W = 2,\ \ w = 0.02,\ \ r \approx 0.618 @@ a hundredfold
+(n - 1)\ln\tfrac{1}{r} \ge \ln\tfrac{W}{w} @@ log of a power (17c3)
+n - 1 \ge \tfrac{\ln 100}{\ln 1.618} \approx 9.6 @@ 
+\htmlClass{new}{n = 11 \text{ shifts}} @@ as 28comp1 counted
+  </pre>
+  <p data-pid="c6c058">When the number of tries is fixed ahead, a little better than golden tries is possible. Place the two first tries at the shares of the bracket given by neighbours in 4k20’s list 1, 1, 2, 3, 5, 8, 13, so that after each drop the kept try sits at the next pair of neighbours’ shares. With n tries the bracket shrinks to 1 over the list’s term in place n + 1; golden tries shrink it to 0.618ⁿ⁻¹.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>tries</th><th>list shares</th><th>golden shares</th></tr>
+    <tr><th>3</th><td>1/3 ≈ 0.333</td><td>0.382</td></tr>
+    <tr><th>4</th><td>1/5 = 0.2</td><td>0.236</td></tr>
+    <tr><th>6</th><td>1/13 ≈ 0.077</td><td>0.090</td></tr>
+  </table></div>
+  <p data-pid="7b24a4">Fixed-share technique: <b>a search that keeps a fixed share r of its bracket each try, by using one old try again, shrinks a bracket of width W below w in the least n with rⁿ⁻¹ at most w/W; when the count of tries is fixed ahead, shares from neighbours in the list where each term is the two before added do a little better, and golden shares are what those shares approach as the count grows.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·logi2.1.1</span><span class="ph understand">understand</span>How many tries does a search need that keeps a fixed share of its bracket each try, and what changes when the number of tries is fixed ahead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28logi22">
+  <h2 class="sthead"><span class="stno">28logi22</span>Throw Away a Share, Pay a Geometric Sum</h2>
+  <p data-pid="b4c7f2">Randy’s depot weighed every parcel today, a thousand of them, and he wants the middle weight. Sorting them all costs about n log₂ n comparisons (22comp7). He needs only one weight, the one with half the parcels on each side.</p>
+  <p data-pid="19ca44">He splits the parcels into groups of five, finds the middle of each group, and then the middle m of those middles, by the same method run on the smaller list. Half the groups have a middle at most m, and each of those has three parcels at most m. So about three tenths of all the parcels are at most m, and likewise three tenths at least m. Comparing every parcel with m, he keeps only the side that holds the middle weight, at most seven tenths of the parcels, and repeats.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the work, round by round">
+T(n) \le cn + T(\tfrac{n}{5}) + T(\tfrac{7n}{10}) @@ split, middle of middles, the kept side
+\tfrac{n}{5} + \tfrac{7n}{10} = \tfrac{9n}{10} @@ the work shrinks by a fixed share
+cn\,(1 + 0.9 + 0.9^2 + \cdots) @@ add the rounds
+\htmlClass{new}{T(n) \le \tfrac{cn}{1 - 0.9} = 10cn} @@ endless ratio sum (15i3)
+  </pre>
+  <p data-pid="97f603">From here on, <i>prune and search</i> means: spend work in proportion to what is left to find something that lets a fixed share of the rest be thrown away for certain, then repeat on what is left. Prune-share technique: <b>if each round costs at most c times the size left and throws away at least a share q of it, the total work is at most cn/q, a whole multiple of the first round’s work, by the endless ratio sum.</b> Induction (4c) on n proves the bound T(n) ≤ 10cn above without the sum.</p>
+  <p data-pid="c7b7f2">The same move solves 18logi’s best plan with two dials and many limit lines in work that grows like the number of lines. Pair the lines, find where each pair crosses, take the middle crossing by Randy’s method, and decide on which side of it the best plan lies; one line of each pair on the wrong side can never be tight, so about a quarter of the lines are thrown away each round, and the total is at most four times the first round.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·logi2.2.1</span><span class="ph understand">understand</span>Why does throwing away a fixed share of the input each round make the total work a whole multiple of one round, and what must each round find to make the throw safe?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28logi23">
+  <h2 class="sthead"><span class="stno">28logi23</span>Through the Middle, Not Along the Walls</h2>
+  <p data-pid="700f6a">Terry’s bakery runs its big oven for a share x of the night, from none of it to all of it. Each hour earns the same, so the best plan is the whole night, x = 1, a corner. 18logi walks from corner to corner along the walls of the allowed region. With thousands of limits there are more corners than anyone can visit.</p>
+  <p data-pid="0c15ae">Instead, add to the earnings a small weight μ times the log of the room left in each limit. The log heads down without bound as the room heads to 0 (17a1, 22k1), so the best point of the new function stays strictly inside. As μ shrinks, that point slides toward the best corner.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the oven, most of x + μ ln x + μ ln(1 − x)">
+1 + \tfrac{\mu}{x} - \tfrac{\mu}{1 - x} = 0 @@ slope of log (17b1)
+x^2 + (2\mu - 1)x - \mu = 0 @@ times x(1 − x)
+\mu = 1:\ x \approx 0.618;\ \ \mu = 0.1:\ x \approx 0.910 @@ 
+\htmlClass{new}{\mu = 0.01:\ x \approx 0.990} @@ the gap is about μ
+  </pre>
+  <p data-pid="0a0f70">From here on, the <i>middle path</i> is the curve of these best points as μ runs down to 0. For a plan with limits a·x ≤ b, the gap between the middle path and the true best is at most the number of limits times μ, with no need to know the best. The proof is 28h2’s prices: at the point on the path, each limit’s price is μ over its room.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why the gap is at most mμ">
+c = \textstyle\sum_i \lambda_i a_i,\ \ \lambda_i = \tfrac{\mu}{b_i - a_i\cdot x} @@ slope zero on the path
+c\cdot y = \textstyle\sum_i \lambda_i\, a_i\cdot y \le \sum_i \lambda_i b_i @@ any allowed y; each λᵢ > 0
+c\cdot x = \textstyle\sum_i \lambda_i b_i - m\mu @@ aᵢ·x = bᵢ − μ/λᵢ
+\htmlClass{new}{c\cdot y - c\cdot x \le m\mu} @@ a floor without the best
+  </pre>
+  <p data-pid="96f16b">Middle-path technique: <b>to find the best plan under many straight limits, add μ times the sum of the logs of each limit’s room to what is to be made best, find that function’s best point, which lies strictly inside, by a few tangent steps (13m) from the last one, then shrink μ by a fixed share and repeat; the gap to the true best is at most the number of limits times μ.</b> Since μ shrinks by a fixed share, the rounds needed grow only like the log of the accuracy wanted.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·logi2.3.1</span><span class="ph understand">understand</span>Why does the log of each limit’s room keep the search inside the allowed region, and how does the walker know how far it still is from the best plan?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28logi24">
+  <h2 class="sthead"><span class="stno">28logi24</span>Fixing the Slope Grid, Not Measuring It Again</h2>
+  <p data-pid="6d7dbe">Evita sets two dials on a mixing line so that two readings hit their targets. Each run of the line gives both readings, and nobody knows the slopes. Take as a premise that the misses obey the two equations in the rows below. The tangent program in two unknowns (28comp3) needs the whole slope grid at every step, two extra runs a step here, and with a hundred dials a hundred extra runs.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the misses">
+F(x, y) = (x + y - 3,\ \ x^2 + y^2 - 9) @@ zero at (0, 3)
+B_0 = \begin{pmatrix} 1 & 1 \\ 2 & 10 \end{pmatrix} @@ measured once, at (1, 5)
+s = -B_0^{-1}F(1, 5) = (-1.625,\ -1.375) @@ one tangent step
+(-0.625,\ 3.625):\ \ F = (0,\ 4.53) @@ one new run
+  </pre>
+  <p data-pid="a5290e">The new run gives the change y in the misses for the step s just taken. A good grid B should send s to y, as the chord’s slope does in one input (13a). Fix B by the least change that does that: add a grid that is a column times a row, the row along s, so B is unchanged on every direction at right angles to s.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one fix">
+B_1 = B_0 + \tfrac{(y - B_0 s)\,s^{\mathsf T}}{s\cdot s} @@ a column times a row (27d2)
+B_1 s = B_0 s + (y - B_0 s) = y @@ it sends s to y
+s\cdot u = 0 \Rightarrow B_1 u = B_0 u @@ unchanged across s
+\htmlClass{new}{B_1 = \begin{pmatrix} 1 & 1 \\ 0.375 & 8.625 \end{pmatrix}} @@ no new slopes measured
+  </pre>
+  <p data-pid="4b16b3">Fixed-grid technique: <b>to solve several equations whose slopes are dear, measure or guess a slope grid once, step as the tangent program does, and after each step correct the grid by the column times row that makes it send the step to the change in the misses, leaving it unchanged at right angles to the step; each step costs one new run.</b> On Evita’s line the misses fall from 17 to about 0.00001 in five new runs; the full tangent program gets there in four steps, but each step also measures the grid. Close to the answer it gains more than any fixed share per step, though not 13m’s doubling of correct places.</p>
+  <p data-pid="e103ad">For finding the bottom of a bowl the grid is the second-slope grid, which is the same across its middle as its own mirror. The fix then keeps that mirror shape: add a column times the same column, chosen so the grid sends the step to the change in the uphill vector.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·logi2.4.1</span><span class="ph understand">understand</span>What does a cheap fix of the slope grid keep, what does it change, and why does it cost only one new run a step?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28logi25">
+  <h2 class="sthead"><span class="stno">28logi25</span>Sweep Back, Run Forward</h2>
+  <p data-pid="31bbf4">Mike gives a trolley on a straight rail two shoves. Each shove adds its size to the trolley’s place; each costs its square in effort; and the trolley should stop near the 1 metre mark, with a cost of the square of the miss. Working back from the end, as 27logi5 worked back week by week, finds the best shoves.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two shoves, from place 0">
+V_2(x) = (x - 1)^2 @@ the cost at the end
+u^2 + (x + u - 1)^2:\ u = \tfrac{1 - x}{2},\ V_1 = \tfrac{(x - 1)^2}{2} @@ best last shove
+u^2 + \tfrac{(x + u - 1)^2}{2}:\ u = \tfrac{1 - x}{3} @@ best first shove
+\htmlClass{new}{u_0 = u_1 = \tfrac13,\ \text{stop at } \tfrac23} @@ run forward
+  </pre>
+  <p data-pid="f54e5a">Mike’s costs are of degree 2 and the shoves add, so each cost-to-come-later is of degree 2 too, and one sweep back is exact. A real cart has friction and a motor that tires, so its rule for the next place is curved. Near the current plan of shoves, hug each step’s cost and the cost-to-come-later by polynomials of degree 2 (28n1), and do Mike’s sweep on the hugs.</p>
+  <p data-pid="21cb71">From here on, a <i>sweep and re-run</i> is one round: sweep back from the end, at each step minimising the hug of the step’s cost plus the hug of what comes later over the change in the shove, which gives a change in the shove for each change in the place; then run the true model forward from the start with the new shoves. Sweep-and-re-run technique: <b>to improve a plan of moves for a curved model, hug the cost-to-come-later by a polynomial of degree 2 in the change of state at each step, sweeping back from the end, choose at each step the change of move that minimises the hug, and run the true model forward; repeat until the plan stops changing.</b></p>
+<div class="eqline c6" data-tex="\delta u = -Q_{uu}^{-1}\,(Q_u + Q_{ux}\,\delta x)"></div>
+  <p data-pid="d621cc">In the row above, Q is the hug of a step’s cost plus what comes later, read in the change of move u and of state x, and Q_uu must be undoable and a bowl (28h1); where it is not, the move is shortened, as 28q2 shortens a downhill step. Near the best plan the rounds double the correct places, like the tangent step.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·logi2.5.1</span><span class="ph understand">understand</span>What is hugged in the backward sweep, and why is the plan run forward on the true model after each sweep?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28logi26">
+  <h2 class="sthead"><span class="stno">28logi26</span>Moves to Watch Out For</h2>
+  <p data-pid="aab845">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{tries at the thirds, one new try a round}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; only a share that lets an old try be used again saves a try each round (28logi21)
+\text{throw away a few items a round: still linear}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only a fixed share thrown away makes the work a geometric sum (28logi22)
+\mu = 0 \text{ from the start}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; without the logs the walk meets the walls; shrink μ round by round from the last point (28logi23)
+\text{the middle path’s point is the best corner}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it lies inside, within the number of limits times μ of the best (28logi23)
+\text{measure the whole slope grid every step}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but one fix a step along the step taken saves all but one run (28logi24)
+\text{one sweep back fixes a curved model}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the hugs hold only near the current plan; run forward and sweep again (28logi25)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·logi2.6.1</span><span class="ph understand">understand</span>Which move above walks the walls of the allowed region, and what keeps a search off them until the end?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">28·logi2.7.1</span><span class="tagq">do</span>Find the middle path for making a straight earnings function of several dials largest under straight limits of your choice, at several sizes of the log weight, and check the gap bound at each.</div>
+  <div class="chq"><span class="chid">28·logi2.7.2</span><span class="tagq">make</span>Make a prune and search method of your own for a problem where a round can throw away a fixed share, and bound its total work by a geometric sum.</div>
+  <div class="chq"><span class="chid">28·logi2.7.3</span><span class="tagq">converse</span>A fixed share thrown away each round gives a total that is a whole multiple of one round. Say whether a total that is a whole multiple of one round shows that a fixed share was thrown away each round.</div>
+  <div class="chq"><span class="chid">28·logi2.7.4</span><span class="tagq">edge</span>Try smaller groups in the middle of middles method, and find the smallest group size for which the two shares still add to less than the whole.</div>
+  <div class="chq"><span class="chid">28·logi2.7.5</span><span class="tagq">open</span>Nobody knows a method that walks from corner to corner of an allowed region, always along an edge, and is sure to reach the best corner in a number of steps that grows like a power of the size of the problem. Say what such a method would need, and why the middle path does not answer the question.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r28econ5.html">← 28·econ5 · should you spend now or later?</a><a href="r28math.html">28·math · how can straight lines and circles sweep a surface? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="8ff7e5">Golden tries are <b>golden-section search</b>, and shares from neighbours in the list are <b>Fibonacci search</b>. Prune and search is the method’s accepted name; Randy’s middle of middles is the <b>median of medians</b>, a <b>selection algorithm</b> that runs in <b>linear time</b>, and the two-dial plan solved by pairing lines is <b>Megiddo’s algorithm</b> for linear programming in fixed dimension. Walking the middle is an <b>interior-point method</b>; the log term is a <b>logarithmic barrier</b>, μ the <b>barrier parameter</b>, and the middle path the <b>central path</b>; the gap mμ is the <b>duality gap</b> on it. Fixing the slope grid is <b>Broyden’s method</b>, a <b>quasi-Newton method</b>; the grid is an approximate <b>Jacobian</b>, the column times a row a <b>rank-one update</b>, and the demand that it send the step to the change the <b>secant condition</b>. The mirror-keeping fix is the <b>symmetric rank-one</b> (SR1) update. Sweep and re-run is <b>differential dynamic programming</b>; Mike’s exact case is the <b>linear-quadratic regulator</b>, and Q is the <b>action-value</b> or Q-function of the step.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="0aa14b">Jack Kiefer gave Fibonacci search and golden-section search in 1953. Manuel Blum, Robert Floyd, Vaughan Pratt, Ronald Rivest and Robert Tarjan published the median of medians in 1973. Nimrod Megiddo solved linear programs with a fixed number of dials in linear time in 1983 and 1984, and Martin Dyer did so independently. Ragnar Frisch proposed the log barrier in 1955, Anthony Fiacco and Garth McCormick developed barrier methods in 1968, and Narendra Karmarkar’s method of 1984 started the modern interior-point methods. Charles Broyden published his method in 1965; the symmetric rank-one update goes back to William Davidon in 1959. David Mayne introduced differential dynamic programming in 1966, and he and David Jacobson wrote the book on it in 1970.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

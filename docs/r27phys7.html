@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>27·phys7 · How Does a Pass-By Change a Path?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r27phys6.html">← 27·phys6 what do things feel on a turning platform?</a><a href="r27phys8.html">next: 27·phys8 how does rock decide which way to break? →</a></p>
+  <div class="tags"><span class="tag vcls">mechanics</span><span class="tag phys">27·phys7 · physics</span></div>
+  <h1>How Does a Pass-By Change a Path?</h1>
+  <p data-pid="a0f6a7">How does a pass-by change a path? A small rock drifting past a planet is bent toward it, and if it comes slowly it is swept up from far wider than the planet’s disc. A fast helium core bounced straight back by an atom comes back with an energy that names the atom. The same core, crossing a solid, is kicked a little by every electron it passes, slows, and stops at one depth. A hot gas of bare charges bends its electrons a little at every pass, and a heavy star moving through a crowd of light ones is dragged back by the crowd it bends. This page reads each with 27phys2’s kept spin, 16phys5’s escape speed, 14phys5’s bounce, 16phys6’s law of charges, 10meas5’s squares that add and 24h’s statements of rates.</p>
+  <p class="gesture" data-pid="de7a78">Follow one pass exactly, using what is kept: energy and spin for a close pass, energy and momentum for a bounce. Then, for a far pass, work out the small sideways kick along the straight path it nearly keeps, and add up the kicks of every pass, ring of aims by ring of aims. The sum over aims always comes out as a log of the widest aim over the narrowest, so find what sets each end, and read the slowing, the spreading and the drag from the sum.</p>
+</header>
+
+<section class="class step" data-step="27phys71">
+  <h2 class="sthead"><span class="stno">27phys71</span>How Close a Pass Comes, and What It Catches</h2>
+  <p data-pid="d0b368">Joy follows a small rock drifting toward a planet of radius R from far away. There it moves at v_∞ along a straight line that would miss the planet’s centre by b. From here on, the <i>aim</i> b of a pass is how far its straight line of approach would miss the centre. The planet pulls it in, so it comes closer than b. Two things are kept: its energy (16phys5) and its spin about the centre (27phys2). At its closest point it moves square to the line from the centre, so its spin per kilogram there is its distance times its speed.</p>
+  <pre class="lines" data-k="ember" data-label="a pass that just grazes the surface">
+b\,v_\infty = R\,v_R @@ spin kept (27phys2)
+\tfrac12 v_\infty^2 = \tfrac12 v_R^2 - \tfrac{GM}{R} @@ energy kept (16phys5)
+v_R^2 = v_\infty^2 + v_e^2,\ \ v_e^2 = \tfrac{2GM}{R} @@ escape speed (16phys5)
+\htmlClass{new}{b^2 = R^2\big(1 + v_e^2/v_\infty^2\big)} @@ every smaller aim is caught
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: rocks meeting the Earth, escape speed 11.2 km/s">
+v_\infty = 20:\ 1 + (11.2/20)^2 \approx 1.31 @@ area caught over the disc
+v_\infty = 2:\ 1 + (11.2/2)^2 \approx 32 @@ 
+\htmlClass{new}{\text{slow rocks: gathered from 32 discs}} @@ 
+  </pre>
+  <p data-pid="0845bd">A slow swarm is gathered from an area many times the planet’s own, which is why a growing planet grows fastest when the rocks round it move slowly. A rock that misses still bends: its path is a hyperbola (27phys7), and the directions of its two straight ends differ by χ, with the rule below. A wider aim or a faster pass bends less; a far pass bends by about 2GM/(b v_∞²).</p>
+<div class="eqline c6" data-tex="\tan\tfrac{\chi}{2} = \tfrac{GM}{b\,v_\infty^2}"></div>
+  <p data-pid="827eee">Focusing technique: <b>a body passing a mass M from far away at speed v_∞ with aim b keeps its energy and its spin about the mass, and at its closest point these fix how near it comes; so a ball of radius R and escape speed v_e catches every body aimed within R√(1 + v_e²/v_∞²), and a body that misses is turned through χ with tan(χ/2) = GM/(b v_∞²).</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·phys7.1.1</span><span class="ph understand">understand</span>Why does a mass catch passing bodies from a wider area than its own disc, and why does the gain grow as they come in more slowly?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27phys72">
+  <h2 class="sthead"><span class="stno">27phys72</span>Mass From the Energy of a Bounce</h2>
+  <p data-pid="bdccc2">Claire’s lab sends helium cores, all at the same energy E₀, at a thin film on a block of carbon. A detector placed straight back measures the energy of each core that bounces. A core that comes straight back has met one atom head on, and the charges push hard enough that no energy of motion is lost: both energy and momentum are kept (14phys5). The atom, mass M, was at rest; the core has mass m.</p>
+  <pre class="lines" data-k="ember" data-label="head on, the atom at rest">
+u = \tfrac{(m - M)\,v}{m + M} @@ 14phys5 with the second at rest
+\htmlClass{new}{K = \tfrac{u^2}{v^2} = \Big(\tfrac{M - m}{M + m}\Big)^2} @@ the share of energy kept
+\text{silicon: } (24/32)^2 \approx 0.56 @@ helium is 4, silicon 28
+\text{gold: } (193/201)^2 \approx 0.92 @@ gold is 197
+  </pre>
+  <p data-pid="2a0628">So the energy a core keeps names the atom it met. Turned round, the share gives the mass.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a core comes back with three quarters of its energy">
+\sqrt K = \tfrac{M - m}{M + m} @@ 
+\htmlClass{new}{M = m\,\tfrac{1 + \sqrt K}{1 - \sqrt K}} @@ 
+K = 0.75:\ M = 4 \times \tfrac{1.866}{0.134} \approx 56 @@ iron
+  </pre>
+  <p data-pid="0ecd83">Heavy atoms keep nearly all, so two heavy atoms give shares that crowd near 1: gold and platinum differ by less than a thousandth. Light atoms are told apart easily. Real detectors sit a little short of straight back; at an angle θ the same two kept quantities, with momentum added as arrows (21phys), give K = ((√(M² − m² sin²θ) + m cos θ)/(M + m))², which is the head-on share at θ = 180°.</p>
+  <p data-pid="413b5f">Bounce-mass technique: <b>a light core of mass m bounced straight back by an atom of mass M at rest keeps the share K = ((M − m)/(M + m))² of its energy, because energy and momentum are both kept; so the energy of a bounced core names the atom, M = m(1 + √K)/(1 − √K), and light atoms are told apart better than heavy ones, whose shares crowd near 1.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·phys7.2.1</span><span class="ph understand">understand</span>Why does the energy kept by a core bounced straight back name the atom that bounced it, and why are heavy atoms harder to tell apart than light ones?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27phys73">
+  <h2 class="sthead"><span class="stno">27phys73</span>Many Small Kicks: the Stopping Sum</h2>
+  <p data-pid="e734f5">Sarah’s cloud chamber (17meas136) shows helium cores as straight trails that all end at about one length. A core seldom meets a nucleus; it loses its energy to the many electrons it passes, a little to each. Take one electron at aim b from the core’s straight path, the core moving at v with charge Q. Along the path, the pulls before and after the closest point cancel; across it, they add.</p>
+  <pre class="lines" data-k="ember" data-label="one electron, one kick (16phys6, integrals of 16)">
+F_\perp = \tfrac{kQe\,b}{(b^2 + x^2)^{3/2}},\ \ x = vt @@ the part across the path
+\Delta p = \tfrac{kQe}{v}\textstyle\int_{-\infty}^{\infty} \tfrac{b\,dx}{(b^2 + x^2)^{3/2}} @@ dt = dx/v
+\htmlClass{new}{\Delta p = \tfrac{2kQe}{b\,v}} @@ x = b tan u makes the integral 2/b
+\Delta E = \tfrac{\Delta p^2}{2m_e} = \tfrac{2k^2Q^2e^2}{m_e b^2 v^2} @@ energy given to the electron
+  </pre>
+  <p data-pid="0b38ab">With n electrons per volume, a slab of thickness dx holds n·2πb db·dx of them at aims between b and b + db. Add the kicks ring by ring.</p>
+  <pre class="lines" data-k="ember" data-label="the stopping sum">
+S = -\tfrac{dE}{dx} = \textstyle\int n\,2\pi b\,\tfrac{2k^2Q^2e^2}{m_e b^2 v^2}\,db @@ 
+= \tfrac{4\pi n k^2 Q^2 e^2}{m_e v^2}\textstyle\int_{b_1}^{b_2} \tfrac{db}{b} @@ 
+\htmlClass{new}{S = \tfrac{4\pi n k^2 Q^2 e^2}{m_e v^2}\,\ln\tfrac{b_2}{b_1}} @@ a log of the widest aim over the narrowest
+  </pre>
+  <p data-pid="34ea6c">The sum of db/b would be endless at both ends, so the ends are set by what the sum left out. Far out, the pass is slow beside the electron’s own swing in its atom, and the electron is moved and set back with no gain. Close in, the kick cannot be more than a head-on hit gives: a heavy core gives a free electron at most 2m_e v² (14phys5). The log of their ratio changes slowly, so S goes nearly as Q²/v². From here on, the <i>stopping</i> S of a material is the energy a charged particle loses per length in it. The exact ends come from the quantum picture of the atom, which later rungs carry; the shape is already here.</p>
+  <p data-pid="ceb72c">Stopping technique: <b>a charge Q passing an electron at aim b and speed v gives it a sideways kick 2kQe/(bv); adding the energy of all such kicks over aims from b₁ to b₂ gives a loss per length S = 4πnk²Q²e² ln(b₂/b₁)/(m_e v²), so a slower or more highly charged particle loses energy faster, and the slowly changing log carries the details of the two ends.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·phys7.3.1</span><span class="ph understand">understand</span>Why does a charged particle lose energy faster as it slows, and why must the sum over aims be cut off at both ends?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27phys74">
+  <h2 class="sthead"><span class="stno">27phys74</span>Range, and the Peak at the End</h2>
+  <p data-pid="3e5f80">Randy sends a beam of boron ions into a silicon wafer to plant them in a layer below its surface. Hold the log fixed. An ion of mass M has v² = 2E/M, so its stopping is S = C/E for one number C. That is a statement of a rate (24f) for the energy along the path.</p>
+  <pre class="lines" data-k="ember" data-label="energy along the path">
+\tfrac{dE}{dx} = -\tfrac{C}{E} @@ 
+E\,dE = -C\,dx @@ the variables side by side (24f)
+E^2 = E_0^2 - 2Cx @@ 
+\htmlClass{new}{\text{range } R = \tfrac{E_0^2}{2C}} @@ where E reaches 0
+  </pre>
+  <p data-pid="c78be0">Every ion of one energy stops near one depth, unlike light, which is thinned by the same share in each slab (18phys22). The range grows as the square of the starting energy in this picture; the slow growth of the log, and the electrons a slow core picks up near the end, make the measured growth a little slower. Where is the energy left?</p>
+  <pre class="lines" data-k="ember" data-label="the loss along the path">
+S(x) = \tfrac{C}{E} = \tfrac{C}{\sqrt{2C(R - x)}} @@ climbs as the end nears
+x = 0.9R:\ E = E_0\sqrt{0.1} \approx 0.32\,E_0 @@ a third left for the last tenth
+\htmlClass{new}{x = 0.99R:\ E = 0.1\,E_0} @@ a tenth left for the last hundredth
+  </pre>
+  <p data-pid="debfe2">The loss climbs to a sharp peak just before the end. It stays finite because near the end the particle carries electrons along, which lowers its charge, and because the many kicks scatter the ranges a little, which smears the peak of a whole beam. That is why the planted ions sit in a layer at one depth, and why the drops of a cloud-chamber trail are thickest at its end.</p>
+  <p data-pid="229f88">Range technique: <b>with the log held fixed, S = C/E, so E² falls in a straight line with distance and the range is E₀²/(2C); the loss per length climbs as one over the square root of the distance left, so a charged particle leaves most of its energy close to the end of its path, in a sharp peak smeared by the scatter of ranges.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·phys7.4.1</span><span class="ph understand">understand</span>Why do charged particles of one energy all stop near one depth, and why is most of their energy left near the end of the path?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27phys75">
+  <h2 class="sthead"><span class="stno">27phys75</span>Depth From the Energy Lost on the Way</h2>
+  <p data-pid="439795">Back to Claire’s film, which is gold. Cores bounced by gold atoms at the film’s top face come back with K E₀. Those bounced by gold deeper down lose energy twice: on the way in, by S_in per length, and on the way out, at their lower energy, by S_out per length.</p>
+  <pre class="lines" data-k="ember" data-label="a bounce at depth x, straight in and straight back">
+E = K\,(E_0 - S_{\text{in}}\,x) - S_{\text{out}}\,x @@ 
+K E_0 - E = (K S_{\text{in}} + S_{\text{out}})\,x @@ 
+\htmlClass{new}{x = \tfrac{\Delta E}{[S]},\ \ [S] = K S_{\text{in}} + S_{\text{out}}} @@ 
+  </pre>
+  <p data-pid="978a8b">So the gold shows not as one energy but as a band: its top edge, at K E₀, comes from the top face, and its bottom edge from the bottom face. With [S] read from tables, the band’s width gives the thickness.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the gold band">
+\Delta E = 25 \text{ keV},\ \ [S] \approx 0.25 \text{ keV per nm} @@ say
+\htmlClass{new}{x \approx 100 \text{ nm}} @@ 
+  </pre>
+  <p data-pid="cdf3af">Carbon atoms in the block below begin at their own share, lowered by the loss through the gold, so one record of bounced energies holds what each layer is, from its edge, and how thick it is, from its width.</p>
+  <p data-pid="a2b19a">Depth technique: <b>a core bounced at depth x returns with its energy lowered from K E₀ by [S]x, where [S] = K S_in + S_out adds the loss on the way in, scaled by the bounce, to the loss on the way out; so each element shows as a band whose top edge names it and whose width gives the layer’s thickness.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·phys7.5.1</span><span class="ph understand">understand</span>How does one record of bounced energies give both what a layer is made of and how thick it is?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27phys76">
+  <h2 class="sthead"><span class="stno">27phys76</span>Many Small Bends in a Hot Gas of Charges</h2>
+  <p data-pid="73591a">Terry’s lab holds a gas so hot that electrons and nuclei move apart. From here on, such a gas is a <i>charge gas</i>. An electron crossing it passes many charges, and each bends it a little: footing 1’s far-pass bend with the law of charges (16phys6) in place of gravity. The bends point every way across the path, so they do not add straight: like unrelated spreads, their squares add (10meas5).</p>
+  <pre class="lines" data-k="ember" data-label="squares of the bends, added per length">
+\theta_b \approx \tfrac{2kZe^2}{m v^2 b} @@ bend of one far pass (27phys71)
+\tfrac{d}{dx}\textstyle\sum\theta^2 = \int n\,2\pi b\,\theta_b^2\,db @@ 
+\htmlClass{new}{= 8\pi n\big(\tfrac{kZe^2}{m v^2}\big)^2\ln\Lambda} @@ Λ: widest aim over narrowest
+  </pre>
+  <p data-pid="22e9ba">The far end: beyond the cloud’s reach (21chem711) the other charges cancel each other’s pull. The near end: the aim that would bend the electron through a right angle. ln Λ lies between about ten and twenty for most charge gases in labs and in space. When the squares of the bends add to about 1, the electron has lost its first direction.</p>
+  <pre class="lines" data-k="ember" data-label="the time to be turned aside">
+L = \tfrac{m^2 v^4}{8\pi n k^2 Z^2 e^4 \ln\Lambda} @@ squares reach 1
+\htmlClass{new}{\tau = \tfrac{L}{v} \propto \tfrac{v^3}{n\ln\Lambda}} @@ 
+  </pre>
+  <p data-pid="2f33f8">From here on, the <i>turning time</i> τ is that time. Fast electrons are hardly bent: τ grows as the cube of the speed. A quick electron crosses a charge gas almost untouched while a slow one is turned aside many times.</p>
+  <p data-pid="c67070">Many-bends technique: <b>small bends in random directions add by their squares; adding the squares of the far-pass bends over every aim gives 8πn(kZe²/(mv²))² ln Λ per length, so a charged particle loses its direction after a turning time τ that grows as the cube of its speed, over the count of charges and the log of the widest aim over the narrowest.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·phys7.6.1</span><span class="ph understand">understand</span>Why do many small bends in random directions add by their squares, and why does the time to turn a charged particle aside grow so steeply with its speed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27phys77">
+  <h2 class="sthead"><span class="stno">27phys77</span>Resistance, and Electrons That Run Away</h2>
+  <p data-pid="e5b993">Terry drives a current round a ring of charge gas. An electric field E pushes each electron with eE; the bends take its forward motion away once per turning time, a drag of about m v/τ. Where push meets drag the electrons drift at a steady speed, and the current follows.</p>
+  <pre class="lines" data-k="ember" data-label="resistance of a charge gas">
+eE = \tfrac{m v_d}{\tau} @@ push against drag
+j = n e v_d = \tfrac{n e^2 \tau}{m}\,E @@ 
+\text{resistivity} = \tfrac{m}{n e^2 \tau},\ \ \tau \propto \tfrac{T^{3/2}}{n\ln\Lambda} @@ typical speed grows as √T (17phys7)
+\htmlClass{new}{\text{resistivity} \propto \tfrac{\ln\Lambda}{T^{3/2}}} @@ the count n cancels
+  </pre>
+  <p data-pid="48ea78">A hotter charge gas resists less, the other way from a metal, and the count of charges hardly matters. So a current heats the gas less and less as it warms. Now take one electron faster than the rest: its drag falls as its speed grows, while the field’s push stays the same.</p>
+  <pre class="lines" data-k="ember" data-label="the speed past which drag loses">
+\text{drag} \approx \tfrac{m v}{\tau} = \tfrac{8\pi n k^2 e^4 \ln\Lambda}{m v^2} @@ Z = 1
+eE = \text{drag}:\ v_c^2 = \tfrac{8\pi n k^2 e^3\ln\Lambda}{m E} @@ 
+\htmlClass{new}{v > v_c:\ \text{pushed faster, dragged less}} @@ it runs away
+  </pre>
+  <p data-pid="e61e13">An electron above v_c speeds up, its drag falls further, and it runs away, gaining energy until something else stops it. A stronger field lowers v_c, so more of the electrons run away; when v_c falls to the typical speed, most of them do.</p>
+  <p data-pid="b7ee16">Runaway technique: <b>the drag of a charge gas on an electron is about m v/τ, which with τ growing as v³ falls as 1/v²; at typical speeds this gives a resistivity that falls as the temperature to the power 3/2 whatever the count of charges, and an electron faster than v_c, where the field’s push eE equals the drag, is pushed faster and dragged less, and runs away.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·phys7.7.1</span><span class="ph understand">understand</span>Why does a hot gas of charges resist a current less as it warms, and why can a steady field make its fastest electrons speed up without limit?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27phys78">
+  <h2 class="sthead"><span class="stno">27phys78</span>A Heavy Body Dragged by the Crowd It Bends</h2>
+  <p data-pid="877a12">Mike’s computer model follows a star ten times the sun’s mass moving at V through a cluster of sun-like stars. Seen from the heavy star, each light star passing at aim b is bent by θ ≈ 2GM/(bV²) (27phys71). Bent, it has lost speed along the path: V(1 − cos θ) ≈ Vθ²/2. That momentum along the path passes to the heavy star, against its motion; the sideways parts cancel round the path.</p>
+  <pre class="lines" data-k="ember" data-label="drag from the sum over aims">
+\text{per light star: } \tfrac{m V\theta^2}{2} = \tfrac{2G^2M^2m}{b^2V^3} @@ 
+\text{per second, aims } b \text{ to } b + db:\ n\,2\pi b\,V\,db @@ 
+\htmlClass{new}{F = \tfrac{4\pi G^2M^2\rho\,\ln\Lambda}{V^2}} @@ ρ = nm, the crowd’s mass per volume
+  </pre>
+  <p data-pid="9f1161">The drag grows as M²: the heavy star’s pull gathers the crowd into a trail behind it, and the trail pulls it back. Gravity is all pull, so no cloud cancels it, and the far end of the log is the cluster’s size. The rule holds while the heavy body moves faster than the crowd; slower than most of it, the drag grows in proportion to its speed instead.</p>
+  <pre class="lines" data-k="ember" data-label="time to lose its speed">
+t \approx \tfrac{V}{F/M} = \tfrac{V^3}{4\pi G^2 M\rho\ln\Lambda} @@ 
+\text{a light star, by the same sum: } M \to m @@ 
+\htmlClass{new}{\tfrac{t_{\text{heavy}}}{t_{\text{light}}} \approx \tfrac{m}{M} = \tfrac{1}{10}} @@ ten times the mass, a tenth of the time
+  </pre>
+  <p data-pid="0eb609">Heavy stars lose their speed, fall inward, and gather at the cluster’s centre while the light ones are still shuffling their energies among themselves: the cluster sorts itself by mass. It is the charge gas’s sum again, with gravity in place of the law of charges.</p>
+  <p data-pid="bbb03b">Drag-trail technique: <b>a heavy body of mass M moving at V through a crowd of light bodies of mass density ρ bends each one past it, and the momentum they lose along the path passes back to it as a drag 4πG²M²ρ ln Λ/V², while it moves faster than the crowd; its slowing grows in proportion to M, so heavy bodies sink to the middle of a cluster in about m/M of the time the light ones take to share their energy.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·phys7.8.1</span><span class="ph understand">understand</span>Why does a heavy body moving through a crowd of light ones feel a drag that grows with the square of its own mass, and what does that do to a cluster over time?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27phys79">
+  <h2 class="sthead"><span class="stno">27phys79</span>Moves to Watch Out For</h2>
+  <p data-pid="0309c6">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{area caught} = \pi R^2 \text{ at any speed}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; slow bodies are bent in: the area grows by 1 + v_e²/v_∞² (27phys71)
+\text{heavier atom, smaller share kept}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a heavier atom recoils less, so the core keeps more: K climbs toward 1 (27phys72)
+\text{the loss per length eases as it slows}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; S goes as 1/v²: it climbs to a peak near the end (27phys73)
+\text{range doubles with the energy}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; E² falls in a straight line with distance: the range grows as E₀² (27phys74)
+\text{many bends add straight}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; their directions are random, so their squares add (27phys76)
+\text{hotter charge gas, more resistance}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the turning time grows as T to the 3/2, so resistance falls (27phys77)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·phys7.9.1</span><span class="ph understand">understand</span>Which move above adds random bends as if they all lay one way, and how do they add instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">27·phys7.10.1</span><span class="tagq">do</span>Choose a planet’s escape speed and a swarm’s approach speed, find how much wider than the planet’s disc its catching area is, and find the approach speed at which that area is twice the disc.</div>
+  <div class="chq"><span class="chid">27·phys7.10.2</span><span class="tagq">make</span>Make up a sample of two layers of different elements, a core and a starting energy, and sketch the record of bounced energies it would give, with each band’s edge and width.</div>
+  <div class="chq"><span class="chid">27·phys7.10.3</span><span class="tagq">converse</span>A charged particle’s loss per length climbs as it slows. Decide whether a loss that climbs along a path proves the particle is charged, and give a reason.</div>
+  <div class="chq"><span class="chid">27·phys7.10.4</span><span class="tagq">edge</span>Say what happens to the sum over aims if no far limit existed, and what sets that limit in a charge gas and in a cluster of stars.</div>
+  <div class="chq"><span class="chid">27·phys7.10.5</span><span class="tagq">open</span>The drag on a heavy body was found for a crowd slower than it. Say how you would find the drag when the body moves slower than most of the crowd, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r27phys6.html">← 27·phys6 · what do things feel on a turning platform?</a><a href="r27phys8.html">27·phys8 · how does rock decide which way to break? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="bc91b0">The aim is the <b>impact parameter</b>, and the area within which bodies are caught the <b>capture cross-section</b>; its growth is <b>gravitational focusing</b>, and 1 + v_e²/v_∞² the <b>gravitational focusing factor</b>. The bend of a pass under an inverse-square force is <b>Rutherford scattering</b>, given by the <b>Rutherford formula</b>. Measuring bounced cores is <b>Rutherford backscattering spectrometry</b> (RBS); K is the <b>kinematic factor</b> and [S] the <b>energy loss factor</b> or <b>stopping cross-section factor</b>. The stopping is <b>stopping power</b> (linear stopping power); the stopping sum is <b>Bohr’s classical stopping formula</b>, and its quantum form the <b>Bethe formula</b> (Bethe and Bloch). The range is the particle’s <b>range</b>, the peak the <b>Bragg peak</b>, its smearing <b>range straggling</b>, and planting ions in a wafer <b>ion implantation</b>. A charge gas is a <b>plasma</b>; the cloud’s reach is the <b>Debye length</b>, and ln Λ the <b>Coulomb logarithm</b>. The many small bends are <b>Coulomb collisions</b>, the turning time the <b>collision time</b>, and the resistivity <b>Spitzer resistivity</b>. Electrons that run away are <b>runaway electrons</b>, and the field at which typical electrons run away the <b>Dreicer field</b>. The drag on a heavy body is <b>dynamical friction</b>, given by <b>Chandrasekhar’s formula</b>; the trail behind it is a <b>wake</b>, the sorting of a cluster <b>mass segregation</b>, and the time the light stars take to share their energy the <b>relaxation time</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="7ebc06">Hans Geiger and Ernest Marsden bounced helium cores off gold foil from 1909, and Ernest Rutherford explained the bends in 1911. William Henry Bragg and Richard Kleeman measured the ranges of helium cores and the peak at the end of their paths in 1904 and 1905. Niels Bohr gave the classical stopping sum in 1913, and Hans Bethe its quantum form in 1930. Viktor Safronov worked out gravitational focusing for growing planets in his book of 1969. Lev Landau wrote the collisions of a plasma with the Coulomb logarithm in 1936; Lyman Spitzer and Richard Härm worked out the resistivity of a plasma in 1953, and Harry Dreicer the runaway field in 1959. Subrahmanyan Chandrasekhar derived dynamical friction in 1943. Backscattering of ions was turned into a way of measuring layers in the late 1950s and the 1960s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

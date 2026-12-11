@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>26·elec3 · How Does a Spinning Field Turn a Motor?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r26elec2.html">← 26·elec2 how do many wires aim one beam?</a><a href="r26elec4.html">next: 26·elec4 why does a capacitor pass what a coil blocks? →</a></p>
+  <div class="tags"><span class="tag vcls">motors and generators</span><span class="tag elec">26·elec3 · electrical engineering</span></div>
+  <h1>How Does a Spinning Field Turn a Motor?</h1>
+  <p data-pid="a3e710">How does a spinning field turn a motor? 26elec5 found that three swings a third of a turn apart, fed to three coils round a ring, make a pull that turns steadily, and a motor follows it. Nothing in such a motor touches the turning part to feed it, and the coils never move. This page adds the coils’ fields as arrows and finds one arrow turning; lets a rotor chase it and lag behind by a slip, which sets its current and its turning effect; reads the motor’s parts from two tests and draws its current as a circle; runs a rotor exactly in step and uses it to hold a grid’s voltage; steps, starts and slows motors; turns three currents into two steady numbers; makes any three-phase voltage from six switch settings; and shows why a bicycle’s dynamo needs no regulator. Every step leans on 26elec1’s arrows, 26elec2’s complex resistance and 26elec5’s w.</p>
+  <p class="gesture" data-pid="3091da">Write each coil’s field, or each phase’s current, as a number times the direction of its coil, and add them as complex numbers: three swings a third of a turn apart become one arrow turning at the supply’s pace. Then ask how fast the rotor turns against that arrow. The gap sets the voltage made in the rotor, the rotor’s complex resistance sets the current, and the current’s in-step part sets the turning effect.</p>
+</header>
+
+<section class="class step" data-step="26elec31">
+  <h2 class="sthead"><span class="stno">26elec31</span>A Field That Turns From Coils That Stand Still</h2>
+  <p data-pid="22a591">Evita sets a copper egg on a plate above three coils placed round a ring a third of a turn apart, and feeds them the three phases of 26elec5. The egg begins to spin, then rises onto its end. Each coil makes a field along its own direction, swinging with its own phase. Write the direction of coil k as w^k, with w = e^(2πi/3), and add.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three swinging fields added">
+B = \textstyle\sum_{k=0}^{2} B_0\cos\big(\omega t - \tfrac{2\pi k}{3}\big)\,w^k @@ 
+= \tfrac{B_0}{2}\textstyle\sum_k \big(e^{i\omega t} + e^{-i\omega t}w^{2k}\big) @@ cos as two arrows (26k3)
+\textstyle\sum_k w^{2k} = 1 + w^2 + w = 0 @@ 26elec5’s sum
+\htmlClass{new}{B = \tfrac32 B_0\,e^{i\omega t}} @@ one arrow, fixed size, turning
+  </pre>
+  <p data-pid="b0027a">Two coils at right angles, fed cos ωt and sin ωt, do the same: B₀(cos ωt + i sin ωt) = B₀e^(iωt). The turning field drags currents round in the copper, and they drag the egg after it; why a moving field makes currents in a conductor is carried by rung 28. The egg stands up because a spinning body rises toward its widest turn, as rung 27’s spin explains.</p>
+  <p data-pid="a57276">From here on, the <i>turning field</i> is that one arrow. Turning-field technique: <b>coils set at equal angles round a ring and fed equal swings lagging by the same angles add to a field of fixed size, 3/2 of one coil’s peak for three coils a third of a turn apart, that turns once each cycle of the supply; two coils at right angles fed a quarter turn apart do the same with the size of one.</b> A winding with more pairs of poles round the ring turns its field by one pair each cycle, so p pairs turn it at the supply’s pace over p.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·elec3.1.1</span><span class="ph understand">understand</span>Why do equal swings fed to coils set at equal angles add to a field of fixed size that turns, and how fast does it turn?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26elec32">
+  <h2 class="sthead"><span class="stno">26elec32</span>The Rotor Chases the Field and Never Catches It</h2>
+  <p data-pid="f567ab">Sarah’s workshop motor has four poles on 50 Hz, so its field turns 25 times a second, 1500 a minute. Under load its shaft turns 1440 a minute. The rotor’s copper bars feel the field passing them only at the gap. From here on, the <i>slip</i> s is that gap as a share of the field’s speed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s slip">
+s = \tfrac{1500 - 1440}{1500} = 0.04 @@ 
+\text{bars see the field at } s f = 2 \text{ Hz} @@ 
+\htmlClass{new}{s = 0:\ \text{no gap, no current, no pull}} @@ so it never quite catches up
+  </pre>
+  <p data-pid="a96bab">A conductor moving through a field makes a push in proportion to its speed through it (14elec1), so the push in the bars is sE, where E is the push with the rotor held still. Their coil’s complex resistance at the slip pace is isX, shrunk by s (26elec2). Divide top and bottom by s.</p>
+  <pre class="lines" data-k="ember" data-label="this page: rotor current and turning effect, one phase">
+I_2 = \tfrac{sE}{R_2 + isX} = \tfrac{E}{R_2/s + iX} @@ 
+E = 230,\ R_2 = 1,\ X = 4:\ |I_2| = \tfrac{230}{|25 + 4i|} \approx 9.1 \text{ A} @@ 
+\text{across the gap: } |I_2|^2\tfrac{R_2}{s} \approx 2060 \text{ W} @@ s of it heats the bars
+\htmlClass{new}{T = \tfrac{3 \times 2060}{2\pi \times 25} \approx 39 \text{ N m}} @@ three phases, over the field’s speed
+  </pre>
+  <p data-pid="ab93b3">For small s the current, and the turning effect with it, grow in proportion to s, a steep straight line like 14elec2’s. The turning effect is largest when R₂/s = X, here at s = 0.25, and falls beyond. Slip technique: <b>a rotor turning at a slip s behind the field has a push sE and a current E/(R₂/s + iX); the power crossing the gap is |I₂|² R₂/s per phase, of which the share s heats the bars and 1 − s turns the shaft, and the turning effect, gap power over the field’s turning speed, grows in proportion to s at first and peaks where R₂/s = X.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·elec3.2.1</span><span class="ph understand">understand</span>Why must a rotor turn slower than the field to be pulled round, and how does the slip set its current and its turning effect?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26elec33">
+  <h2 class="sthead"><span class="stno">26elec33</span>Two Tests Read the Motor’s Parts</h2>
+  <p data-pid="e84038">Randy wants Sarah’s motor’s R₂ and X without taking it apart. First he holds the rotor still, so s = 1, and turns the supply up only until the full current flows. The current is then set almost wholly by the coil resistances, R₁ of the fixed winding and R₂ of the rotor, and by X.</p>
+  <pre class="lines" data-k="ember" data-label="this page: rotor held still, one phase">
+V = 50,\ I = 10,\ P = 300 @@ meters read
+R_1 + R_2 = \tfrac{P}{I^2} = 3,\quad |Z| = \tfrac{V}{I} = 5 @@ 
+X = \sqrt{5^2 - 3^2} = 4 @@ the size of a complex number (25c)
+\htmlClass{new}{R_1 = 2 \text{ by a steady meter, so } R_2 = 1} @@ 
+  </pre>
+  <p data-pid="9374b2">Then he lets the motor run free at full voltage. The slip is near 0, so the rotor carries almost nothing, and the current is the part that sets up the field, plus the iron’s heating and the bearings’ drag.</p>
+  <pre class="lines" data-k="ember" data-label="this page: running free, one phase">
+V = 230,\ I = 4,\ P = 120 @@ 
+\cos\varphi = \tfrac{120}{230 \times 4} \approx 0.13 @@ nearly all coil (26elec3)
+\htmlClass{new}{X_m \approx \tfrac{230}{4 \times 0.99} \approx 58\ \Omega} @@ the field-making coil
+  </pre>
+  <p data-pid="57814f">With R₁, R₂, X and X_m, footing 2 predicts the turning effect at every slip. Two-test technique: <b>with the rotor held still the current is set by the coil resistances and X, so P/I² gives their sum, V/I the size of the whole, and the rest is X, with R₁ from a steady meter; running free, the current is the field-making part, its power the iron and drag losses, and V over its out-of-step part gives the field-making coil.</b> The same two tests on a transformer, open and shorted, wait for rung 28’s transformer.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·elec3.3.1</span><span class="ph understand">understand</span>What does each of the two tests isolate, and how do the meter readings give the resistances and the coil?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26elec34">
+  <h2 class="sthead"><span class="stno">26elec34</span>The Current Moves on a Circle</h2>
+  <p data-pid="117910">Leave out R₁ for the drawing. As the slip runs from 0 up to 1, the rotor’s complex resistance R₂/s + iX slides along the line whose up part is X. The current is V times 1 over it, and 25f’s inside-out map sends a line that misses 0 to a circle through 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the line goes to a circle">
+\tfrac{1}{a + iX} = \tfrac{a - iX}{a^2 + X^2} @@ a = R₂/s
+\Big|\tfrac{1}{a + iX} + \tfrac{i}{2X}\Big| = \tfrac{1}{2X} @@ for every a
+\text{diameter } \tfrac{V}{X} = \tfrac{230}{4} = 57.5 \text{ A} @@ through 0, below the floor
+\htmlClass{new}{\text{rightmost at } a = X:\ s = 0.25} @@ most turning effect, as in footing 2
+  </pre>
+  <p data-pid="a5dd58">All of the rotor’s power is spent in R₂/s, so the gap power is V times the in-step part of the rotor current: the turning effect is read as the circle’s distance across from the up axis. Add the free-running 4 A, nearly straight down, and the whole circle slides down by it. The best cos φ is where a line from 0 just touches the circle.</p>
+  <pre class="lines" data-k="ember" data-label="this page: reading the circle">
+\text{centre } 4 + 28.75 = 32.75 \text{ A down} @@ radius 28.75
+\text{best } \cos\varphi = \tfrac{28.75}{32.75} \approx 0.88 @@ the touching line
+\htmlClass{new}{T_{\max} = \tfrac{3 \times 230 \times 28.75}{2\pi \times 25} \approx 126 \text{ N m}} @@ about three times the running 39
+  </pre>
+  <p data-pid="3ac859">Circle technique: <b>as the slip changes, the rotor’s complex resistance R₂/s + iX moves on a straight line, so its current V/(R₂/s + iX) moves on a circle through 0 of diameter V/X; shifted by the free-running current, the circle shows the turning effect as the in-step distance, the most at its rightmost point where R₂/s = X, and the best cos φ as the radius over the distance from 0 to the centre.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·elec3.4.1</span><span class="ph understand">understand</span>Why does the current of a motor move on a circle as its slip changes, and how are the most turning effect and the best power factor read off it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26elec35">
+  <h2 class="sthead"><span class="stno">26elec35</span>A Rotor in Step Holds Up the Voltage</h2>
+  <p data-pid="0e001c">Joy’s water works runs its pumps on a motor whose rotor is fed a steady current. Its rotor field turns exactly with the turning field, no slip, and makes a push E turning in step. With X the fixed winding’s coil, the supply V meets E across X.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one phase, the same 20 A of work">
+V = E + iXI,\quad V = 230,\ X = 10 @@ 
+I = 20:\ E = 230 - 200i,\ |E| \approx 305 @@ in step
+I = 20 + 15i:\ |E| = |380 - 200i| \approx 429 @@ leading: strong field
+\htmlClass{new}{I = 20 - 15i:\ |E| = |80 - 200i| \approx 215} @@ lagging: weak field
+  </pre>
+  <p data-pid="37169a">For the same load the in-step part of the current stays 20 A, and the rotor current only turns the line current ahead or behind. Its size, 25, 20, 25, drawn against the rotor current, is a V. A strong field makes the motor’s current lead, so it supplies the sloshing power that 26elec9’s capacitor did. Run with no load at all, the machine does nothing but that.</p>
+  <p data-pid="0bbed1">Why a grid wants it: a town fed through a line coil X_L sags when it draws sloshing power Q, and supplying Q on the spot holds the voltage (26elec8’s line, 26elec9’s sloshing).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the sloshing power to lift a sag">
+V_s \approx V + \tfrac{X_L\,Q}{V} @@ the out-of-step current across the line coil
+V = 6350,\ X_L = 8,\ \text{sag } 190 \text{ V} @@ one phase
+\htmlClass{new}{Q = \tfrac{6350 \times 190}{8} \approx 151 \text{ kvar}} @@ per phase, to lift it back
+  </pre>
+  <p data-pid="8099eb">Banks of capacitors switched in steps by electronic switches, with a coil whose share of each cycle is trimmed between steps, do the same job with nothing spinning. In-step technique: <b>a rotor fed a steady current turns in step and makes a push E with V = E + iXI; for a fixed load, raising its field turns the current ahead and lowering it turns it behind, the current’s size tracing a V with its least in step; a strong field supplies sloshing power, and a sag of ΔV through a line coil X_L is lifted by supplying about V ΔV / X_L of it on the spot.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·elec3.5.1</span><span class="ph understand">understand</span>How does the field of a rotor turning in step decide whether its current leads or lags, and why does supplying sloshing power on the spot hold up a voltage?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26elec36">
+  <h2 class="sthead"><span class="stno">26elec36</span>Stepping by Coils in Order</h2>
+  <p data-pid="dd9a8f">Terry’s 3D printer moves its print head with a motor that turns in fixed steps. It has two coils at right angles, A and B. Feed A, then B, then A reversed, then B reversed, and the field points along 1, i, −1, −i: a turning field moved a quarter turn at a time, not smoothly. A toothed iron rotor lines up with it at each step.</p>
+  <pre class="lines" data-k="ember" data-label="this page: steps and half steps">
+A,\ B,\ -A,\ -B:\ \ 1,\ i,\ -1,\ -i @@ a quarter turn of field each
+A{+}B:\ 1 + i = \sqrt2\,e^{i\pi/4} @@ between, a half step
+50 \text{ teeth: one tooth per four steps} @@ 
+\htmlClass{new}{\tfrac{360^\circ}{50 \times 4} = 1.8^\circ \text{ a step}} @@ 200 steps a turn
+  </pre>
+  <p data-pid="1e34a1">Each quarter turn of field moves the rotor only a quarter of a tooth, so a fine step comes from many teeth. Feeding both coils between steps gives half steps, with a field √2 stronger; feeding them unequal shares, cos and sin of the angle wanted, gives smaller steps still. The motor follows the count of steps with no sensor, so long as the load never asks for more turning effect than it has, or it slips a step and the count is wrong.</p>
+  <p data-pid="487ddd">Stepping technique: <b>two coils at right angles fed in the order A, B, −A, −B move the field a quarter turn at each step, and a rotor with n teeth moves one tooth for each four steps, 360°/(4n) a step; both coils together give half steps, and shares cos and sin give finer ones; the position is the count of steps for as long as no step is missed.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·elec3.6.1</span><span class="ph understand">understand</span>How does feeding two coils in order move a toothed rotor in fixed steps, and what sets the size of a step?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26elec37">
+  <h2 class="sthead"><span class="stno">26elec37</span>Starting Gently, and Running Slow</h2>
+  <p data-pid="98e576">Mike’s saw motor draws a surge when it starts, with s = 1 and only the coils to hold the current back. A switch first joins its three coils in a star, each across one phase, and after a few seconds in a triangle, each across two. Across two phases a coil gets the difference of two arrows a third of a turn apart.</p>
+  <pre class="lines" data-k="ember" data-label="this page: star, then triangle">
+|1 - w| = \big|\tfrac32 - \tfrac{\sqrt3}{2}i\big| = \sqrt3 @@ between two phases
+\text{star: coil } \tfrac{V}{\sqrt3},\ \text{line } \tfrac{V}{\sqrt3\,Z} @@ 
+\text{triangle: coil } V,\ \text{line } \sqrt3 \cdot \tfrac{V}{Z} @@ two coil currents meet
+\htmlClass{new}{\text{star over triangle} = \tfrac13} @@ line current and turning effect
+  </pre>
+  <p data-pid="f9313d">The turning effect goes as the square of the coil’s voltage, so it also falls to a third: the saw must start unloaded. To run slower, feed a lower pace: the field turns at the pace over the pairs of poles, and the shaft a slip behind. But the field-making current is V over the field coil’s ωL_m (26elec2), so lowering the pace alone would swell it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: half speed">
+50 \text{ Hz, } 400 \text{ V} \to 25 \text{ Hz, } 200 \text{ V} @@ volts over pace held
+\htmlClass{new}{\text{field speed } 1500 \to 750 \text{ a minute}} @@ four poles
+  </pre>
+  <p data-pid="16b173">Gentle-start technique: <b>switching three coils from star to triangle puts √3 times the voltage across each and draws three times the line current, so starting in star cuts both the starting current and the turning effect to a third; a motor is slowed by lowering the pace of its supply, with the voltage lowered in proportion so that the field stays the same.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·elec3.7.1</span><span class="ph understand">understand</span>Why does starting in star cut the line current to a third, and why must the voltage fall with the pace when a motor is slowed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26elec38">
+  <h2 class="sthead"><span class="stno">26elec38</span>Two Steady Numbers in a Turning Frame</h2>
+  <p data-pid="ed03d1">Claire’s electric scooter controller reads the three motor currents at one instant: 10, −2 and −8 amps, adding to 0. It folds them into one complex number by giving each the direction of its coil, as footing 1 did for fields. From here on, that number is the <i>current arrow</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three currents into one arrow">
+i = \tfrac23\big(i_a + w\,i_b + w^2 i_c\big) @@ 
+= \tfrac23\big(10 + (1 - \sqrt3 i) + (4 + 4\sqrt3 i)\big) @@ w = −½ + (√3/2)i
+= 10 + 2\sqrt3\,i \approx 10 + 3.46i @@ 
+\htmlClass{new}{\times e^{-i\pi/6}:\ \approx 10.39 - 2.00i} @@ seen from the rotor at 30°
+  </pre>
+  <p data-pid="3b50fa">Balanced currents I cos(ωt − 2πk/3) give the current arrow I e^(iωt), by footing 1’s sum, always turning. Multiply by e^(−iθ), where θ is the rotor’s field angle, and the turning stops: what is left is two steady numbers. The floor part lies along the rotor’s field and sets the field’s strength; the upright part lies across it and sets the turning effect.</p>
+  <p data-pid="afb7f9">So the controller holds two steady numbers with two of 24elec4’s remembering controllers, then multiplies back by e^(iθ) and unfolds to three phases. Turning-frame technique: <b>three currents adding to 0 fold into one current arrow ⅔(i_a + w i_b + w² i_c), which for balanced swings is I e^(iωt); multiplying by e^(−iθ), with θ the rotor field’s angle, turns it into two steady numbers, one along the field setting its strength and one across it setting the turning effect, which a controller can hold like any steady quantity.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·elec3.8.1</span><span class="ph understand">understand</span>Why does multiplying the current arrow by the turn opposite to the rotor field’s angle leave two steady numbers, and what does each one control?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26elec39">
+  <h2 class="sthead"><span class="stno">26elec39</span>Six Switch Settings Make Any Voltage</h2>
+  <p data-pid="a29169">The scooter’s controller has a 600 V store and three switch legs, each joining one motor wire to the top or the bottom of the store. That is eight settings; two put every wire at the same level and give nothing. The other six, folded as in footing 8, give six arrows of size ⅔ × 600 = 400 at every sixth of a turn.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two neighbouring settings">
+(\text{top, bottom, bottom}):\ \tfrac23 \cdot 600 = 400 @@ at 0°
+(\text{top, top, bottom}):\ 400(1 + w) = 400\,e^{i\pi/3} @@ at 60°
+\text{wanted: } 300\,e^{i\,20^\circ} = 400\big(t_1 + t_2 e^{i\pi/3}\big) @@ shares of the time
+\htmlClass{new}{t_1 = 0.866\sin 40^\circ \approx 0.557,\ t_2 = 0.866\sin 20^\circ \approx 0.296} @@ the rest, 0.147, at nothing
+  </pre>
+  <p data-pid="6e7997">Many thousand times a second the controller spends the share t₁ at one setting, t₂ at the next and the rest at a setting that gives nothing, so the average is the arrow wanted. Matching up parts and floor parts gives the general shares, and the largest arrow that can be made at every angle is the circle inside the hexagon of six arrows, of radius 600/√3 ≈ 346.</p>
+<div class="eqline c6" data-tex="t_1 = \tfrac{\sqrt3\,|v|}{V_{dc}}\sin(60^\circ - \alpha),\quad t_2 = \tfrac{\sqrt3\,|v|}{V_{dc}}\sin\alpha"></div>
+  <p data-pid="565044">Six-setting technique: <b>three switch legs on a store V_dc give six arrows of size ⅔V_dc at every sixth of a turn and two of none; any arrow between two neighbours is made as an average by spending shares t₁ and t₂ of each short period at them and the rest at none, with t₁ = (√3|v|/V_dc) sin(60° − α) and t₂ = (√3|v|/V_dc) sin α, and every angle is reachable up to |v| = V_dc/√3.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·elec3.9.1</span><span class="ph understand">understand</span>How is an arrow between two of the six settings made as an average over a short period, and what limits the largest arrow that can be made at every angle?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26elec310">
+  <h2 class="sthead"><span class="stno">26elec310</span>A Dynamo That Limits Its Own Current</h2>
+  <p data-pid="cd1e02">Jean’s bicycle lamp runs from a dynamo in the front hub: a magnet turning inside a coil. Its push grows in proportion to the pace, E = kω (14elec1). But the coil’s complex resistance grows with the pace too, iωL (26elec2).</p>
+  <pre class="lines" data-k="ember" data-label="this page: k = 0.1, L = 0.2 H, R = 12 Ω">
+|I| = \tfrac{k\omega}{\sqrt{R^2 + \omega^2L^2}} \to \tfrac{k}{L} = 0.5 \text{ A} @@ as ω grows
+\omega = 60:\ \tfrac{6}{\sqrt{144 + 144}} \approx 0.35 \text{ A} @@ walking pace
+\omega = 200:\ \tfrac{20}{\sqrt{144 + 1600}} \approx 0.48 \text{ A} @@ 
+\htmlClass{new}{\omega = 600:\ \approx 0.50 \text{ A}} @@ the lamp is safe at any speed
+  </pre>
+  <p data-pid="3382f9">So the coil is the regulator: once ωL is well above R, the current stops growing, and the lamp is sized for k/L. A dynamo pressed on the tyre’s side works the same way. Old car dynamos fed their own field (14elec6) from an extra brush set between the main two; as the output current rose, its own field twisted the main field and lowered the voltage reaching that brush, which weakened the field, so the charge rose with speed and then fell back. Sliding the extra brush round set the charge rate.</p>
+  <p data-pid="72ac78">Self-limiting technique: <b>a magnet dynamo’s push and its coil’s complex resistance both grow in proportion to the pace, so its current kω/√(R² + ω²L²) rises at first and then levels off at k/L once ωL is well above R; the coil itself regulates the current, and a dynamo feeding its own field from an extra brush is limited by how its output twists that field.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·elec3.10.1</span><span class="ph understand">understand</span>Why does a magnet dynamo’s current level off as it turns faster, and what sets the level?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26elec311">
+  <h2 class="sthead"><span class="stno">26elec311</span>Moves to Watch Out For</h2>
+  <p data-pid="646b48">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{three coils, each } B_0: \text{ turning field } 3B_0\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; each coil’s swing splits into two arrows and one of each pair cancels: 3/2 B₀ (26elec31)
+\text{rotor at full field speed, full pull}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; with no slip the bars feel nothing, carry nothing and are not pulled (26elec32)
+|Z| = R_1 + R_2 + X \text{ from the held test}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; resistance and coil point different ways: X is the root of |Z|² less R² (26elec33)
+\text{lower pace, same voltage, to slow it}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the field-making current swells as the pace falls: lower the voltage with it (26elec37)
+\text{star start, full turning effect}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the turning effect falls to a third with the current: start unloaded (26elec37)
+\text{hold the three currents directly as swings}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; fold them into one arrow and turn it by e^(−iθ) first, then hold two steady numbers (26elec38)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·elec3.11.1</span><span class="ph understand">understand</span>Which move above expects a rotor to be pulled while turning exactly with the field, and why does it feel nothing there?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">26·elec3.12.1</span><span class="tagq">do</span>Choose a rotor resistance, a coil and a push, and find the slip at which the turning effect is largest and the turning effect at that slip.</div>
+  <div class="chq"><span class="chid">26·elec3.12.2</span><span class="tagq">make</span>Make up a store voltage and an arrow wanted at an angle of your choosing, and find the shares of time at the two neighbouring settings and at none.</div>
+  <div class="chq"><span class="chid">26·elec3.12.3</span><span class="tagq">converse</span>Equal swings fed to coils at equal angles make a field that turns at fixed size. Decide whether every field that turns at fixed size must come from equal swings, and give a reason.</div>
+  <div class="chq"><span class="chid">26·elec3.12.4</span><span class="tagq">edge</span>Say what the circle of a motor’s current does as the rotor’s coil grows very small, and what that would mean for its starting current.</div>
+  <div class="chq"><span class="chid">26·elec3.12.5</span><span class="tagq">open</span>A rotor in step can hold up a grid’s voltage, and so can banks of switched capacitors. Say what each does better, and what you would measure on a grid to choose between them.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r26elec2.html">← 26·elec2 · how do many wires aim one beam?</a><a href="r26elec4.html">26·elec4 · why does a capacitor pass what a coil blocks? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="a6b6da">The turning field is a <b>rotating magnetic field</b>, and the copper egg on three coils is <b>Tesla’s Egg of Columbus</b>; turning a field with coils is the <b>polyphase</b> principle. The motor whose rotor chases the field is the <b>induction motor</b>, its rotor of bars a <b>squirrel cage</b>, the gap <b>slip</b>, and its model the <b>equivalent circuit</b>, with the turning effect <b>torque</b>, the largest the <b>breakdown torque</b>, and the field-making coil the <b>magnetising reactance</b>. The rotor-held test is the <b>blocked-rotor test</b> and the free-running one the <b>no-load test</b>; on a transformer they are the <b>short-circuit</b> and <b>open-circuit tests</b>. The circle of the current is the <b>circle diagram</b>. A rotor fed a steady current turning in step is a <b>synchronous motor</b>, the push E its <b>excitation</b>, strong or weak field <b>over-excited</b> or <b>under-excited</b>, and the size of current against field its <b>V-curve</b>; run unloaded to supply sloshing power it is a <b>synchronous condenser</b>, sloshing power is <b>reactive power</b> in <b>vars</b>, and the switched banks are a <b>static VAR compensator</b> with <b>thyristor-switched capacitors</b> and a <b>thyristor-controlled reactor</b>. The motor that moves in fixed steps is a <b>stepper motor</b>, with <b>full-step</b>, <b>half-step</b> and <b>microstepping</b> drive; the star then triangle switch is the <b>star-delta starter</b> (wye-delta), and slowing by pace and voltage together is <b>V/f control</b> by a <b>variable-frequency drive</b>. Folding three currents into one arrow is the <b>Clarke transform</b> (the arrow a <b>space vector</b>), turning it by e^(−iθ) the <b>Park transform</b> or <b>direct-quadrature transformation</b>, the two steady numbers the <b>d</b> and <b>q</b> currents, and the whole scheme <b>field-oriented control</b>. Six settings averaged is <b>space vector modulation</b> by an <b>inverter</b>. The hub dynamo is a <b>hub dynamo</b>, the tyre one a <b>bottle dynamo</b>, the extra brush a <b>third brush</b> on a <b>third-brush dynamo</b>, and the field twisting <b>armature reaction</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="65c9bd">Galileo Ferraris and Nikola Tesla each worked out the turning field from still coils around 1885 to 1888, and Tesla showed the copper egg at the Chicago fair in 1893. The circle diagram was drawn by Alfred Heyland in 1894 and by André Blondel. Robert Park published his transform in 1929 and Edith Clarke hers in the 1940s; Felix Blaschke worked out field-oriented control around 1971, and space vector modulation was set out in the 1980s. Synchronous condensers were in use on grids by the 1910s. Hub dynamos were sold for bicycles in the 1930s, and third-brush dynamos were standard on cars in the 1920s and 1930s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

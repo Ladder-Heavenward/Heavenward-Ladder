@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30·phys7 · How Many Ways Can the Particles Be Arranged?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r30phys6.html">← 30·phys6 how far does a molecule get before it hits another?</a><a href="r30phys8.html">next: 30·phys8 how far does smoke rise and spread? →</a></p>
+  <div class="tags"><span class="tag vcls">heat and thermodynamics</span><span class="tag phys">30·phys7 · physics</span></div>
+  <h1>How Many Ways Can the Particles Be Arranged?</h1>
+  <p data-pid="ad7614">How many ways can the particles be arranged? Ice cooled almost to absolute zero still has some entropy, because its hydrogens can sit in very many ways that all cost the same. A ratchet small enough to be knocked by single molecules will not turn one way at one warmth, and one molecule in a box gives back exactly the heat that wiping a bit costs. Counting the ways two molecules sit near each other gives the first correction to the gas law; counting how far atoms jiggle in a crystal says roughly when it melts and how much it swells; and counting which electron states are full says why a metal’s electrons hold so little heat. This page reads each with 22comp1’s entropy as the log of the ways, 30phys1’s share e^(−E/kT), 30phys3’s chemical potential, 30phys4’s half kT for every square, 16e1’s parts and 23h1’s matching polynomials.</p>
+  <p class="gesture" data-pid="09a8b4">Count the ways, take the log, multiply by k. When the ways carry different energies, weight each by e^(−E/kT) and add. Then ask which few ways actually change as the warmth changes: the hydrogens that obey a rule, the pair that is close, the jiggle that grows, the electrons near the top of the filled states. They carry the answer.</p>
+</header>
+
+<section class="class step" data-step="30phys71">
+  <h2 class="sthead"><span class="stno">30phys71</span>Ice Keeps Some Ways at the Coldest</h2>
+  <p data-pid="a1e886">Jean reads a table of entropies measured by heating samples up from near absolute zero, and finds that ice keeps about 3.4 J/(mol K) more than the gas it makes predicts. In ice each oxygen sits between four others, with one hydrogen on each line between two oxygens. Each hydrogen sits near one end of its line. The rule is that every oxygen has exactly two hydrogens near it and two far: it stays a water molecule.</p>
+  <p data-pid="9ea0e7">Count the ways, as 22comp1 does. N molecules hold 2N hydrogens, and each could sit at either end of its line, so with no rule there are 2 to the 2N ways. At one oxygen, its four lines can be set in 16 ways, and only 6 of them put exactly two hydrogens near. Treat each oxygen’s check as passing on its own, a share 6/16 each.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the ways in ice">
+W \approx 2^{2N} \times \big(\tfrac{6}{16}\big)^N @@ every end, then each rule
+= \big(4 \times \tfrac{6}{16}\big)^N = \big(\tfrac{3}{2}\big)^N @@ 
+S = k \ln W = N k \ln \tfrac{3}{2} @@ 22comp1
+\htmlClass{new}{\text{a mole: } R \ln 1.5 \approx 3.37 \text{ J/(mol K)}} @@ measured: about 3.4
+  </pre>
+  <p data-pid="9b8720">The ways all cost nearly the same energy, so 30phys1’s share gives them equal weight, and as ice is cooled they freeze in rather than settle into one. From here on, <i>leftover entropy</i> is entropy a body keeps at absolute zero because many arrangements of equal energy were frozen in.</p>
+  <p data-pid="628bc3">Leftover-entropy technique: <b>when the parts of a solid can sit in many arrangements of equal energy that freeze in on cooling, count the arrangements W that obey the local rules, by counting all choices and multiplying by the share of each rule that passes, and the entropy kept at absolute zero is k ln W.</b> Treating the rules as passing independently is an estimate; for ice it is good to better than one part in a hundred.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·phys7.1.1</span><span class="ph understand">understand</span>Why does a solid with many arrangements of equal energy keep entropy at absolute zero, and how is the count of arrangements estimated from local rules?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30phys72">
+  <h2 class="sthead"><span class="stno">30phys72</span>A Ratchet at One Warmth</h2>
+  <p data-pid="9568dc">Mike sketches a machine. Tiny vanes sit in a gas and are knocked to and fro by its molecules. Their axle carries a toothed wheel with a pawl, a catch on a spring, so the wheel can turn forward but not back. Surely the knocks will turn it forward, and it could lift a small load for nothing.</p>
+  <p data-pid="915daf">To turn forward one tooth, the vanes must gather the energy ε that lifts the pawl over a tooth. But the pawl sits in the same gas at the same warmth, and is knocked too. Now and then its own jiggle lifts it by ε, the wheel slips back a tooth, and the spring snaps it down. By 30phys1 both happen with weight e^(−ε/kT).</p>
+  <pre class="lines" data-k="ember" data-label="this page: forward against back">
+\text{forward} \propto e^{-(\varepsilon + L)/kT} @@ vanes gather ε, and L to lift the load
+\text{back} \propto e^{-\varepsilon/kT} @@ the pawl lifts itself
+\htmlClass{new}{\tfrac{\text{forward}}{\text{back}} = e^{-L/kT} \le 1} @@ never forward on balance
+  </pre>
+  <p data-pid="324e14">With no load the two balance, and the wheel only wanders. With a load it runs backwards and lowers the load. If the vanes sit in a gas at T₁ warmer than the pawl’s T₂, forward wins while (ε + L)/T₁ is below ε/T₂: it is then a heat engine, and at balance it turns heat into lifting at the share L/(ε + L) = 1 − T₂/T₁, the best any engine allows.</p>
+  <p data-pid="a6dd80">Ratchet technique: <b>a one-way catch made of parts at the same warmth as what drives it is knocked open by its own jiggle exactly as often as the drive pushes it forward, since both need the same energy and so carry the same share e^(−ε/kT); so it does no work on balance, and runs only from a difference of warmth, at no better than the share 1 − T_cold/T_warm.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·phys7.2.1</span><span class="ph understand">understand</span>Why does a one-way catch at the same warmth as its drive not turn on balance, and what does it need to do work?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30phys73">
+  <h2 class="sthead"><span class="stno">30phys73</span>One Molecule, One Bit</h2>
+  <p data-pid="fa030f">Evita pictures a box holding one molecule, at warmth T from its walls. She slides a thin wall into the middle and looks to see which half the molecule is in. Then she fits a piston on that side, and lets the molecule push it out to the far end, taking heat from the walls as it goes.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one molecule pushes">
+p = \tfrac{kT}{V} @@ the gas law for one molecule
+\text{work} = \int_{V/2}^{V} \tfrac{kT}{V}\,dV @@ 
+\htmlClass{new}{= kT \ln 2} @@ 22comp3 with one molecule, run outward
+  </pre>
+  <p data-pid="7db049">At 300 K that is about 2.9 × 10⁻²¹ J for every cycle, taken from the walls at one warmth. The catch is the look. Her memory now holds one bit, left or right. To run again it must be wiped, and 22comp4 says wiping a bit sends at least kT ln 2 of heat into the room. The engine breaks even at best.</p>
+  <p data-pid="75a25b">From here on, a <i>one-molecule engine</i> is this box, wall, look and piston.</p>
+  <p data-pid="ec8e43">One-bit technique: <b>knowing which of two equal halves a molecule is in lets a piston take kT ln 2 of work from heat at one warmth, the log of the ways lost times kT; but the knowing is a bit held in memory, and wiping it costs at least kT ln 2, so a measuring helper gains nothing over a whole cycle.</b> A one-way catch (footing 2) is a helper that measures blindly; this is one that looks.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·phys7.3.1</span><span class="ph understand">understand</span>Where does the work of a one-molecule engine come from, and why does the bit of knowledge it needs cancel the gain?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30phys74">
+  <h2 class="sthead"><span class="stno">30phys74</span>The First Correction to the Gas Law</h2>
+  <p data-pid="9e267e">Claire measures carbon dioxide at a fixed warmth and finds pV/nRT a little below 1, falling as the gas is squeezed. 15chem3 corrected the law with two constants, a for the pull and b for the room the molecules take. Counting where a pair of molecules sits finds both from the pull between two molecules, u(r), at distance r.</p>
+  <p data-pid="4c3640">In a thin gas a molecule meets one partner at a time. By 30phys1 a partner at distance r has weight e^(−u/kT) instead of 1. From here on, the <i>pair excess</i> is f(r) = e^(−u(r)/kT) − 1: how much more likely a partner sits there than in a gas with no pull. Summing over the N²/2 pairs, ln Z gains (N²/2V) times the excess added over all space. The pressure is kT times the slope of ln Z along the volume, the volume’s twin of 30phys2’s slope along β.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the correction from one pair">
+\tfrac{pV}{nRT} = 1 + \tfrac{B(T)}{V_m} @@ V_m the volume of a mole
+B = -2\pi N_A \int_0^\infty f(r)\, r^2\, dr @@ the excess over shells
+\text{hard core, } r < d:\ f = -1 @@ gives b
+\text{weak pull, } r > d:\ f \approx -\tfrac{u}{kT} @@ gives a over RT
+\htmlClass{new}{B \approx b - \tfrac{a}{RT}} @@ 15chem3’s two constants
+  </pre>
+  <p data-pid="95b293">The core gives b = (2/3)πN_A d³, four times the molecules’ own volume. The pull gives a = −2πN_A² times the integral of u r² beyond d. Cold, the pull wins and B is below 0; hot, the core wins. From here on, the <i>even temperature</i> is where B = 0 and the gas follows the plain law most closely: a/Rb. With 15chem3’s values for carbon dioxide this is about 1030 K; the measured value is near 710 K, since the simple pull overstates.</p>
+  <p data-pid="f4d1be">Pair-correction technique: <b>in a thin gas the first correction to pV/nRT is B/V_m, where B is minus 2πN_A times the added pair excess e^(−u/kT) − 1 over shells r² dr; a hard core gives a positive part, the room taken, and a weak pull a negative part a/RT, so B = b − a/RT, and the gas is nearest ideal at the warmth a/Rb where B is 0.</b> Three molecules close at once give the next term, in the same way.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·phys7.4.1</span><span class="ph understand">understand</span>How does the pull between two molecules give the first correction to the gas law, and why does the correction change sign with warmth?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30phys75">
+  <h2 class="sthead"><span class="stno">30phys75</span>Melting When the Jiggle Reaches a Tenth</h2>
+  <p data-pid="1dfddd">Randy asks why copper melts near 1358 K. Each atom sits in a cage of neighbours, held as if by springs. Its shake in the cage has a frequency of about 5 × 10¹² cycles a second, so the spring stiffness is the mass times the turn rate squared. Well above the shake’s lump temperature, 30phys4 gives each direction ½kT.</p>
+  <pre class="lines" data-k="ember" data-label="this page: copper’s jiggle at its melting point">
+\kappa = m(2\pi f)^2 @@ stiffness from the shake
+= 1.05 \times 10^{-25} \times (3.1 \times 10^{13})^2 @@ 
+\approx 100 \text{ N/m} @@ 
+\tfrac{1}{2}\kappa \overline{x^2} = \tfrac{1}{2}kT \text{ each way} @@ 30phys4
+\overline{r^2} = \tfrac{3kT}{\kappa} \approx 5.6 \times 10^{-22} \text{ m}^2 @@ T = 1358 K
+\htmlClass{new}{\sqrt{\overline{r^2}} \approx 0.024 \text{ nm} \approx 0.09\,a} @@ a = 0.256 nm, the spacing
+  </pre>
+  <p data-pid="a1d215">Many solids melt when the jiggle reaches about a tenth of the spacing, a share between about 0.05 and 0.15. Run backwards, the rule predicts a melting point from a stiffness and a spacing, good to a factor that is often within half. The jiggle can be watched: the sharp spots of X-rays scattered by a crystal dim as it warms, each keeping a share e^(−q²x²) for a size q set by the spot, so their fading reads the mean square jiggle.</p>
+  <p data-pid="51ba5a">From here on, the <i>jiggle share</i> is the root mean square jiggle over the spacing.</p>
+  <p data-pid="f9d556">Melting-rule technique: <b>an atom held with stiffness κ jiggles with mean square 3kT/κ when warm, by half kT a square; a solid melts roughly when the jiggle share reaches about a tenth, so its melting point is about (0.1 a)²κ/3k, and the jiggle itself is read from how scattered X-ray spots fade with warmth.</b> The rule is a rough guide, not a cause: melting is decided by which phase has the lower ΔG (28chem2).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·phys7.5.1</span><span class="ph understand">understand</span>Why does a solid’s jiggle grow with warmth, and how does a rough melting point follow from its stiffness and spacing?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30phys76">
+  <h2 class="sthead"><span class="stno">30phys76</span>Expansion Follows the Heat Capacity</h2>
+  <p data-pid="d4a666">Sarah measures copper. Each degree it swells by a share α of about 5 × 10⁻⁵ in volume, its stiffness against squeezing K is about 140 GPa, a mole fills 7.1 cm³, and its heat capacity C is about 24 J/(mol K). 24phys82 met a ratio γ of heat push to heat energy. Here it ties swelling to heat capacity.</p>
+  <pre class="lines" data-k="ember" data-label="this page: copper’s ratio">
+\gamma = \tfrac{\alpha K V_m}{C} @@ 
+= \tfrac{5 \times 10^{-5} \times 1.4 \times 10^{11} \times 7.1 \times 10^{-6}}{24} @@ 
+\htmlClass{new}{\gamma \approx 2.0} @@ measured near 2
+  </pre>
+  <p data-pid="a95eea">Why one ratio? Squeezing a crystal stiffens its springs, so every shake runs faster. From here on, the <i>squeeze ratio</i> γ is minus the slope of ln f along ln V: squeeze copper by one part in a hundred and its shakes run faster by about two. Treat the crystal as springs at each volume, with frequencies that move with the volume. Its heat energy then pushes out with pressure γ times the heat energy in each cubic metre, and that push, against the stiffness, is the swelling.</p>
+<div class="eqline c6" data-tex="\alpha = \tfrac{\gamma\, C}{K\, V_m}"></div>
+  <p data-pid="4f3fa2">Swelling technique: <b>if every shake of a crystal changes frequency with volume by the same squeeze ratio γ = −d ln f / d ln V, then the swelling per degree is γC/KV_m, so it follows the heat capacity: large and steady when warm, and fading toward 0 with it as the crystal is cooled.</b> When the shakes move by different ratios, γ is their average weighted by each shake’s share of C.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·phys7.6.1</span><span class="ph understand">understand</span>Why does a crystal’s swelling with warmth follow its heat capacity, and what single ratio ties the two?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30phys77">
+  <h2 class="sthead"><span class="stno">30phys77</span>Electrons Against a Sharp Step</h2>
+  <p data-pid="20e2b4">Terry learns that a metal holds about one free electron per atom, yet copper’s heat capacity is close to 3R, the atoms’ share alone. 30phys4 would give the electrons ³⁄₂k each. The answer is that a state holds at most one electron. By 30phys3, empty has weight 1 and full has weight e^(−(E − μ)/kT), so the chance it is full is the full weight over the sum.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the chance a state is full">
+f(E) = \tfrac{1}{e^{(E-\mu)/kT} + 1} @@ 
+E \ll \mu:\ f \approx 1;\ \ E \gg \mu:\ f \approx 0 @@ a step at μ
+\htmlClass{new}{-f\,{}^\prime \text{: a bump of total 1, width a few } kT} @@ even about μ
+  </pre>
+  <p data-pid="9dc947">Now add any H(E) against the step. Let K be H’s area function from 0. Parts (16e1) turn the sum into K against the bump −f′. Write K near μ by its matching polynomial (23h1). The bump is even, so the odd term drops. Its square term needs the bump’s mean of (E − μ)², which is (π²/3)(kT)², from 22f’s sum of one over the squares with alternate signs.</p>
+  <pre class="lines" data-k="ember" data-label="this page: expanding against the step">
+\int_0^\infty H f\, dE = \int K\,(-f\,{}^\prime)\, dE @@ parts
+K \approx K(\mu) + K^\prime(\mu)x + \tfrac{1}{2}K^{\prime\prime}(\mu)x^2 @@ x = E − μ
+\htmlClass{new}{\approx \int_0^\mu H\, dE + \tfrac{\pi^2}{6}(kT)^2 H^\prime(\mu)} @@ 
+  </pre>
+  <p data-pid="d6de52">Take g(E) the states per unit of energy. Holding the number of electrons fixed shifts μ a little, which cancels part of the energy’s change, and leaves a heat capacity in proportion to T. For a metal’s electrons g(μ) = 3N/2μ; that count of states is carried by rung 38. With μ about 7 eV for copper and kT about 0.026 eV at room warmth, the electrons hold about 0.018 Nk, under one eightieth of ³⁄₂Nk: only those within a few kT of the step can take heat.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the electrons’ heat capacity">
+C = \tfrac{\pi^2}{3}\, g(\mu)\, k^2 T @@ 
+= \tfrac{\pi^2}{2}\, N k \tfrac{kT}{\mu} @@ g(μ) = 3N/2μ
+\htmlClass{new}{\tfrac{\pi^2}{2} \times \tfrac{0.026}{7} \approx 0.018} @@ per electron, in k
+  </pre>
+  <p data-pid="e6faa3">Step-expansion technique: <b>states that hold at most one particle are full with chance 1/(e^((E − μ)/kT) + 1), a step blurred over a few kT; any sum of H(E) against it is the sum up to μ plus (π²/6)(kT)²H′(μ) and smaller terms in higher powers of kT, so only the states near the step respond to warmth, and electrons in a metal hold heat in proportion to T, far less than a plain gas would.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·phys7.7.1</span><span class="ph understand">understand</span>Why do only the states near the step respond to warmth, and why does that make a metal’s electrons hold heat in proportion to the temperature?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30phys78">
+  <h2 class="sthead"><span class="stno">30phys78</span>Moves to Watch Out For</h2>
+  <p data-pid="2327b0">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+S_{\text{ice}} = k \ln 2^{2N}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; that counts every end for every hydrogen; each oxygen must keep two near, a share 6/16 (30phys71)
+\text{the catch lets knocks through one way, so it turns}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; at one warmth the catch is knocked open as often as the vanes push (30phys72)
+\text{look at the molecule, take } kT \ln 2 \text{ free}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the work is real, but wiping the bit costs at least as much (30phys73)
+B = b \text{ at every warmth}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the pull adds −a/RT, which wins when cold (30phys74)
+\text{melts when the jiggle reaches the spacing}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; about a tenth of the spacing is enough (30phys75)
+\text{every electron holds } \tfrac{3}{2}k\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a state holds one; only those within a few kT of the step take heat (30phys77)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·phys7.8.1</span><span class="ph understand">understand</span>Which move above forgets that the catch of a one-way machine is jiggled by the same warmth that drives it, and what follows for the work it can do?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">30·phys7.9.1</span><span class="tagq">do</span>Choose a solid whose parts can each point one of a few ways, with a local rule on neighbours, and estimate its leftover entropy by counting all choices and multiplying by the share of each rule that passes.</div>
+  <div class="chq"><span class="chid">30·phys7.9.2</span><span class="tagq">make</span>Make up a pull between two molecules with a hard core and a weak well, find the first correction to the gas law, and find the warmth at which the gas is nearest ideal.</div>
+  <div class="chq"><span class="chid">30·phys7.9.3</span><span class="tagq">converse</span>A gas whose pull between molecules is zero has no first correction. Decide whether a gas with no first correction at some warmth must have no pull, and give a reason.</div>
+  <div class="chq"><span class="chid">30·phys7.9.4</span><span class="tagq">edge</span>Say what happens to the step expansion when the warmth is no longer small beside the step’s position, and what the electrons’ heat capacity heads to.</div>
+  <div class="chq"><span class="chid">30·phys7.9.5</span><span class="tagq">open</span>Counting arrangements under local rules by treating each rule as passing on its own is an estimate. Say how you would test how far off it is for a rule of your own, and what you would count first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r30phys6.html">← 30·phys6 · how far does a molecule get before it hits another?</a><a href="r30phys8.html">30·phys8 · how far does smoke rise and spread? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="9b6783">Leftover entropy is <b>residual entropy</b>; the two-near, two-far rule for ice is the <b>ice rules</b> or <b>Bernal-Fowler rules</b>, and the count (3/2)^N is <b>Pauling’s estimate</b>. The vanes, wheel and pawl are the <b>Brownian ratchet</b> or <b>Feynman-Smoluchowski ratchet</b>. The one-molecule engine is the <b>Szilard engine</b>, the measuring helper <b>Maxwell’s demon</b>, and the cost of wiping <b>Landauer’s principle</b>. The correction series is the <b>virial expansion</b>, B the <b>second virial coefficient</b>, the pair excess the <b>Mayer f-function</b>, the counting by clusters of molecules the <b>cluster expansion</b>, and the even temperature the <b>Boyle temperature</b>. The melting rule is the <b>Lindemann criterion</b> and the jiggle share the <b>Lindemann index</b>; the fading of scattered spots is the <b>Debye-Waller factor</b>; a solid of springs at one frequency is an <b>Einstein solid</b>. The squeeze ratio is the <b>Grüneisen parameter</b>, and springs whose frequencies move with volume the <b>quasi-harmonic approximation</b>; the swelling share is the <b>volumetric thermal expansion coefficient</b> and K the <b>bulk modulus</b>. The chance a state is full is the <b>Fermi-Dirac distribution</b>, μ there the <b>Fermi level</b>, the expansion the <b>Sommerfeld expansion</b>, g the <b>density of states</b>, and the heat capacity linear in T the <b>electronic heat capacity</b>, its slope the <b>Sommerfeld coefficient</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="f2ce22">John Desmond Bernal and Ralph Fowler gave the ice rules in 1933, and Linus Pauling counted the leftover entropy in 1935, matching the measurement William Giauque and J. W. Stout published in 1936. Marian Smoluchowski showed in 1912 why a ratchet at one warmth does no work, and Richard Feynman made the vanes and pawl famous in his lectures of 1962. Leó Szilard described the one-molecule engine in 1929; Rolf Landauer gave the cost of wiping in 1961, and Charles Bennett used it in 1982 to settle the helper’s balance. Heike Kamerlingh Onnes wrote the virial series for gases in 1901, and Joseph Mayer developed the cluster expansion in 1937. Frederick Lindemann proposed the melting rule in 1910. Peter Debye in 1913 and Ivar Waller in 1923 worked out the fading of scattered spots. Eduard Grüneisen introduced his ratio around 1908 to 1912. Enrico Fermi and Paul Dirac found the full-or-empty chance in 1926, and Arnold Sommerfeld used the expansion for electrons in metals in 1927 to 1928.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

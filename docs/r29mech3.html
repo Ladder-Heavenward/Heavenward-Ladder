@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>29·mech3 · How Does a Power Station Squeeze Out More Work?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r29math9.html">← 29·math9 what shape does a soap film or balloon take?</a><a href="r29mech4.html">next: 29·mech4 how is a wing shaped for speed? →</a></p>
+  <div class="tags"><span class="tag vcls">heat machines</span><span class="tag mech">29·mech3 · mechanical engineering</span></div>
+  <h1>How Does a Power Station Squeeze Out More Work?</h1>
+  <p data-pid="0d88bf">How does a power station squeeze out more work? 29mech2 stacked engines to close in on the hot-and-cold ceiling. This page looks inside one steam plant with the tools its engineers use every day. It reads water and steam from a table and draws the cycle on charts where area is heat, counts how much of each flow of heat could still have become work and finds where the plant destroys it, finds how water circulates through a boiler by its own weight, shares one fuel bill fairly between electricity and heat, and turns the same heat balance on an engine that cools its intake air with its fuel. It uses 28then’s entropy and best engine, 29mech2’s loops, 17mech32’s pipe friction, 17mech48’s heating by the air’s own speed and 17phys22’s rocket equation.</p>
+  <p class="gesture" data-pid="77464a">Book every flow twice: once as energy and once as the work it could still give with the surroundings as the cold room. Energy is never lost, but work worth is, and it is lost in proportion to the entropy made. So look for the places where heat falls across a large gap in temperature, or a fluid rubs and mixes; those are where a plant gives up work, and where it pays to be clever.</p>
+</header>
+
+<section class="class step" data-step="29mech31">
+  <h2 class="sthead"><span class="stno">29mech31</span>Reading Water From a Table</h2>
+  <p data-pid="1399e0">Mike runs a steam plant. Steam leaves the boiler at 100 bar and 500 °C, expands through the turbine, and is turned back to water in a condenser at 0.1 bar, where it boils at 45.8 °C. Water is no ideal gas, so its properties are measured once and printed in tables: for each pressure and temperature, the heat held per kilogram h (11chem6, 17phys127) and the entropy per kilogram s (28then1). Between rows, read along a straight line.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>state</th><th>h (kJ/kg)</th><th>s (kJ/kg K)</th></tr>
+    <tr><th>100 bar, 450 °C</th><td>3242.4</td><td>6.4219</td></tr>
+    <tr><th>100 bar, 500 °C</th><td>3375.1</td><td>6.5995</td></tr>
+    <tr><th>0.1 bar, water</th><td>191.8</td><td>0.6492</td></tr>
+    <tr><th>0.1 bar, boiling adds</th><td>2392.1</td><td>7.4996</td></tr>
+    <tr><th>0.1 bar, vapour</th><td>2583.9</td><td>8.1488</td></tr>
+  </table></div>
+  <p data-pid="a11274">From here on, the <i>dryness</i> x of wet steam is the share of its mass that is vapour; its h and s lie the share x of the way from the water row to the vapour row. A good turbine expands so fast and smoothly that it makes almost no entropy: s stays fixed, which fixes x at the exit.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s cycle, per kilogram">
+x = \tfrac{6.5995 - 0.6492}{7.4996} = 0.793 @@ s kept through the turbine
+h_2 = 191.8 + 0.793 \times 2392.1 \approx 2089.8 @@ 
+\text{turbine } 3375.1 - 2089.8 = 1285.3 @@ kJ out
+\text{pump } v\,\Delta p \approx 0.00101 \times 9990 \approx 10.1 @@ kJ in
+\text{heat in } 3375.1 - 201.9 = 3173.2 @@ boiler
+\htmlClass{new}{\eta = \tfrac{1285.3 - 10.1}{3173.2} \approx 0.40} @@ 
+  </pre>
+  <p data-pid="f43226">Drawn with temperature up and entropy along, a slow path’s heat is the area under it, since δQ = T ds (28then1), and the cycle’s work is the area inside its loop, as on 29mech2’s chart; boiling at one pressure is a flat line. Drawn with h up and s along, the turbine is a straight drop, read off with a ruler. Mike’s exit is a fifth water, which wears the last blades; a real turbine, doing 85% of the ideal drop, leaves x ≈ 0.874, and reheating (29mech25) dries it further. Table technique: <b>read a fluid’s h and s per kilogram from its table, along a straight line between rows; wet steam lies the dryness x of the way from water to vapour; an ideal turbine keeps s, which fixes the exit’s x and h, and every heat and work of the cycle is a difference of h; on a chart of temperature against entropy, heat is the area under a slow path, and on a chart of h against s, a turbine is a drop.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·mech3.1.1</span><span class="ph understand">understand</span>How is the dryness of steam at a turbine’s exit found from a table, and what do the two kinds of property chart show at a glance?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29mech32">
+  <h2 class="sthead"><span class="stno">29mech32</span>Where the Work Is Lost</h2>
+  <p data-pid="6124b1">Mike’s plant throws 60% of its heat into the river at the condenser. Is the condenser where the work goes? No. Heat Q at a temperature T could give at most Q(1 − T₀/T) of work with the surroundings at T₀ as the cold room (28then3). From here on, that most is the <i>work worth</i>. A flowing stream brought to the surroundings’ state gives up h − h₀ of energy but must leave entropy s − s₀ behind as heat at T₀, so its work worth is (h − h₀) − T₀(s − s₀).</p>
+  <p data-pid="f76b24">Work worth is not kept. Wherever entropy is made, by heat falling across a gap, by rubbing or by mixing, the work worth lost is T₀ times the entropy made. Take the burning gas at 1800 K, the surroundings at 300 K, and Mike’s numbers per kilogram of steam, whose entropy rises by 5.950 in the boiler.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the work worth booked">
+\text{from the gas: } 3173.2\,(1 - \tfrac{300}{1800}) \approx 2644 @@ kJ of work worth in
+\text{steam gains } 3173.2 - 300 \times 5.950 \approx 1388 @@ 
+\text{boiler loses } 2644 - 1388 = 1256 @@ heat falls 1800 K to about 533 K
+\text{condenser loses } 1897.9 - 300 \times 5.950 \approx 113 @@ heat at 319 K, near 300 K
+\htmlClass{new}{2644 = 1275 + 1256 + 113} @@ work, boiler, condenser
+  </pre>
+  <p data-pid="065e1c">The condenser throws out most of the energy but only 4% of the work worth: heat at 46 °C is worth little. The boiler throws out almost none of the energy and nearly half the work worth, because heat falls from a flame to water boiling hundreds of degrees cooler. That is why plants raise steam pressure and temperature, reheat, and put a gas turbine above the boiler (29mech2). A turbine doing 85% of its ideal drop makes 0.604 of entropy per kilogram and destroys 300 × 0.604 ≈ 181 kJ.</p>
+  <p data-pid="50b863">Work-worth technique: <b>book each flow by its work worth with the surroundings at T₀ as the cold room, Q(1 − T₀/T) for heat at T and (h − h₀) − T₀(s − s₀) for a stream; work worth is lost wherever entropy is made, by T₀ times the entropy made, so a plant’s losses of work sit where heat falls across large gaps in temperature or a fluid rubs, which is often not where most energy leaves.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·mech3.2.1</span><span class="ph understand">understand</span>Why can a part that throws away most of a plant’s energy lose little of its work, and how is the work lost in a part found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29mech33">
+  <h2 class="sthead"><span class="stno">29mech33</span>Water That Circulates by Itself</h2>
+  <p data-pid="f47ea7">In Mike’s boiler, water falls from a drum at the top through unheated pipes outside the furnace, the downcomers, and rises through heated tubes lining the furnace walls, the risers, where some of it boils. The risers hold a mix of water and bubbles, lighter than the solid water in the downcomers, so the two columns weigh differently: the difference in ρgh (8cvl1) drives the flow round with no pump.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the driving push at 100 bar">
+\rho_{\text{water}} = 688.7,\ \ \rho_{\text{steam}} = 55.5 @@ kg per m³, from the table
+\text{mean dryness } 0.1: @@ volumes add
+\tfrac{1}{\rho} = 0.9 \times 0.001452 + 0.1 \times 0.01803 @@ 
+\rho_{\text{riser}} \approx 321.6 @@ 
+\htmlClass{new}{\Delta p = (688.7 - 321.6) \times 9.81 \times 30 \approx 1.08 \text{ bar}} @@ 30 m high
+  </pre>
+  <p data-pid="f3784a">That push is spent on friction round the loop (17mech32). If the loop loses 40 speed heights of the water entering the risers, the water enters at about 2.8 m/s. From here on, the <i>circulation ratio</i> is the kilograms of water that go round for each kilogram of steam made: with exit dryness 0.2 it is 5. A guessed ratio sets the riser’s weight, and the flow it gives corrects the guess (17mech33).</p>
+  <pre class="lines" data-k="ember" data-label="this page: one riser tube, 50 mm across">
+\Delta p = 40 \times \tfrac12 \times 688.7\,v^2 \Rightarrow v \approx 2.8 \text{ m/s} @@ friction balances the push
+\dot m \approx 688.7 \times 2.8 \times 0.00196 \approx 3.8 \text{ kg/s} @@ 
+\text{steam } 3.8 / 5 \approx 0.76 \text{ kg/s} @@ ratio 5
+\htmlClass{new}{0.76 \times 1317 \approx 1.0 \text{ MW per tube}} @@ heat to boil it
+  </pre>
+  <p data-pid="814952">More heat makes more bubbles, lightens the risers and drives more flow, so the loop steadies itself, and the plenty of water keeps the tube walls wet and clear of 17mech46’s burnout. As pressure rises, steam grows denser and water lighter, and the push fades: at 180 bar it is about a third of the push at 100 bar, and at 221 bar, where water and steam become one, it is gone. Circulation technique: <b>water circulates through a boiler by the difference in weight between the solid downcomer and the bubbly riser, Δp = (ρ_water − ρ_riser) g h, balanced against the loop’s friction; the circulation ratio is water round per steam made, one over the exit dryness; the push fades as pressure nears the point where water and steam become one, so high-pressure boilers drive the water with a pump, and above that point the water passes through once.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·mech3.3.1</span><span class="ph understand">understand</span>What drives water round a boiler with no pump, what limits the flow, and why does the method fail at high pressure?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29mech34">
+  <h2 class="sthead"><span class="stno">29mech34</span>Sharing the Fuel Between Power and Heat</h2>
+  <p data-pid="31e1ce">Jean runs a plant that sells both electricity and hot water for a town’s heating. For every 100 units of fuel’s heat it makes 30 units of electricity and 55 units of heat in water at 90 °C. Which product used how much of the fuel? Sharing by energy, 30 to 55, charges the heat for most of the fuel. But heat at 90 °C could give only a small part of itself as work.</p>
+  <p data-pid="250fb9">So weight each product by its work worth (footing 2). Electricity is all work; heat at T is weighted by its best-engine share 1 − T₀/T (28then3). From here on, that share is the heat’s <i>work weight</i>. Take the surroundings at 10 °C.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s fuel bill">
+1 - \tfrac{283.15}{363.15} \approx 0.220 @@ work weight of 90 °C heat
+30 + 55 \times 0.220 = 30 + 12.1 = 42.1 @@ weighted products
+\text{electricity } \tfrac{30}{42.1} \approx 71\%,\ \ \text{heat } 29\% @@ shares of the fuel
+\htmlClass{new}{\text{fuel per unit: power } 2.37,\ \text{heat } 0.52} @@ 71 over 30, 29 over 55
+  </pre>
+  <p data-pid="799b0b">Heat at 200 °C would weigh 0.40 and take 42% of the fuel. Water that goes out at one temperature and comes back cooler is weighted at its mean on a log scale between the two. A lone boiler would use about 1.1 units of fuel for each unit of heat, so the shared plant makes heat for half that.</p>
+  <p data-pid="570b2f">Work-weight technique: <b>share a plant’s fuel among its products in proportion to their work worth: electricity counts in full and heat at T counts times 1 − T₀/T; so low-temperature heat carries a small share of the fuel and electricity most of it, which matches what each could have been turned into.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·mech3.4.1</span><span class="ph understand">understand</span>Why does sharing fuel by energy overcharge low-temperature heat, and how does weighting by work worth fix it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29mech35">
+  <h2 class="sthead"><span class="stno">29mech35</span>Cooling the Air With the Fuel</h2>
+  <p data-pid="97eac5">An engine for a craft that climbs to orbit would like to breathe air for the first part of the climb, since a rocket must carry oxygen as well as fuel. But at five times the speed of sound the air rammed into the intake is hot (17mech48), far too hot for a compressor. A precooled engine runs the air through a heat exchanger cooled by its own liquid hydrogen, which must be warmed before it is burned anyway.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the heat balance at 1490 m/s">
+221 + \tfrac{1490^2}{2 \times 1005} \approx 1325 \text{ K} @@ rammed air (17mech48)
+1.005 \times (1325 - 150) \approx 1.18 \text{ MJ per kg of air} @@ cooled to 150 K
+\text{hydrogen, liquid to } 1000 \text{ K}:\ \approx 14 \text{ MJ per kg} @@ 
+\htmlClass{new}{\tfrac{14}{1.18} \approx 12 \text{ kg of air per kg of hydrogen}} @@ the cooling limit
+  </pre>
+  <p data-pid="82c050">Burning hydrogen fully needs about 34 kg of air per kilogram, so the cooling limit lets in only a third of that: the engine must run rich and burn or spill the spare hydrogen. Its measure is the speed it gets per kilogram of fuel carried: thrust over fuel flow, counting the air’s own speed coming in as a debit against what goes out. From here on, that is its <i>carried-fuel speed</i>, and it enters 17phys22’s rocket equation in place of the exhaust speed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: against a rocket">
+\tfrac{13 \times 2900 - 12 \times 1490}{1} \approx 19\,800 \text{ m/s} @@ exhaust 2900 m/s, per kg of fuel
+\text{hydrogen and oxygen rocket: } \approx 4400 \text{ m/s} @@ 
+e^{1490/19\,800} \approx 1.08 @@ mass ratio to that speed (17phys22)
+\text{against } e^{1490/4400} \approx 1.40 @@ for the rocket
+\htmlClass{new}{\text{far less carried for the first leg}} @@ drag and gravity aside
+  </pre>
+  <p data-pid="bd6b60">Precooling technique: <b>an air-breathing engine for very high speed cools its rammed air with its own cold fuel; the heat balance, air flow times its heat to shed against fuel flow times the heat the fuel can soak up, sets the most air per kilogram of fuel, and for hydrogen at five times the speed of sound that is about a third of what burning needs; the engine’s measure is thrust over carried fuel flow, which goes into the rocket equation and beats a rocket’s exhaust speed several times over.</b> A liquefying engine, which turns the air to liquid before pumping it, needs still more cold per kilogram of air.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·mech3.5.1</span><span class="ph understand">understand</span>What sets how much air a fuel-cooled engine may take in, and why does its speed per kilogram of carried fuel beat a rocket’s?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29mech36">
+  <h2 class="sthead"><span class="stno">29mech36</span>Moves to Watch Out For</h2>
+  <p data-pid="e0d7a7">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{most heat leaves at the condenser, so fix it}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it loses little work worth; the boiler’s gap in temperature loses most (29mech32)
+x = s_2 / s_{\text{vapour}}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the dryness is (s − s_water)/s_boiling, measured from the water row (29mech31)
+\text{share fuel by energy: heat pays } 65\%\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; legal, but it overcharges low-temperature heat; weight by 1 − T₀/T (29mech34)
+\text{natural circulation at any pressure}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the push fades as water and steam densities meet near 221 bar (29mech33)
+\text{burn all the cooling hydrogen with the air}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the cooling limit lets in only a third of the air burning needs (29mech35)
+\text{carried-fuel speed} = \text{exhaust speed}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the air is not carried; its incoming speed is a debit, and thrust is shared over fuel flow alone (29mech35)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·mech3.6.1</span><span class="ph understand">understand</span>Which move above confuses where a plant throws out the most energy with where it loses the most work, and how is the loss of work found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">29·mech3.7.1</span><span class="tagq">do</span>Choose a boiler pressure and temperature and a condenser pressure, read the table, find the dryness at the exit of an ideal turbine and the cycle’s efficiency, and say how a real turbine changes both.</div>
+  <div class="chq"><span class="chid">29·mech3.7.2</span><span class="tagq">make</span>Make up a plant that sells power and heat, share its fuel by energy and by work weight, and say which products each sharing favours.</div>
+  <div class="chq"><span class="chid">29·mech3.7.3</span><span class="tagq">converse</span>Wherever entropy is made, work worth is lost. Decide whether a part that loses no work worth must make no entropy, and give a reason.</div>
+  <div class="chq"><span class="chid">29·mech3.7.4</span><span class="tagq">edge</span>Say what happens to natural circulation, to the circulation ratio and to the work weight of the boiler’s heat as the drum pressure approaches the point where water and steam become one.</div>
+  <div class="chq"><span class="chid">29·mech3.7.5</span><span class="tagq">open</span>A precooled engine’s heat exchanger must move a great deal of heat through a small, light core in a fraction of a second without frosting up. Say what you would test first to find how far such an engine could be pushed.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r29math9.html">← 29·math9 · what shape does a soap film or balloon take?</a><a href="r29mech4.html">29·mech4 · how is a wing shaped for speed? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="56e403">The tables are <b>steam tables</b>, h the <b>specific enthalpy</b> and s the <b>specific entropy</b>; the dryness is the <b>dryness fraction</b> or <b>steam quality</b>; the charts are the <b>temperature-entropy diagram</b> and the <b>enthalpy-entropy</b> or <b>Mollier diagram</b>; the cycle is the <b>Rankine cycle</b>, the turbine’s share of the ideal drop its <b>isentropic efficiency</b>. Work worth is <b>exergy</b> or <b>availability</b>, the surroundings the <b>dead state</b>, the booking an <b>exergy analysis</b>, and the loss T₀ times entropy made the <b>Gouy-Stodola</b> rule for <b>exergy destruction</b>. The boiler is a <b>water-tube boiler</b> with a <b>steam drum</b>, <b>downcomers</b> and <b>risers</b>; flow by weight alone is <b>natural circulation</b> or a <b>thermosiphon</b>, pumped flow <b>forced circulation</b> as in the <b>La Mont boiler</b>, flow passing once a <b>once-through</b> boiler, and 221 bar the <b>critical point</b>; the ratio is the <b>circulation ratio</b>. Making power and heat together is <b>combined heat and power</b> or <b>cogeneration</b>, the sharing the <b>Carnot method</b>, the weight the <b>Carnot factor</b>, and the log-scale mean the <b>thermodynamic mean temperature</b>. The engine is a <b>precooled</b> air-breathing rocket engine such as <b>SABRE</b>; the liquefying kind is the <b>liquid air cycle engine</b>; the rammed heat is <b>stagnation temperature</b>; the carried-fuel speed is the <b>effective exhaust velocity</b>, over g the <b>specific impulse</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="97b969">Josiah Willard Gibbs described available energy in 1873; Louis Georges Gouy in 1889 and Aurel Stodola in 1898 gave the loss as T₀ times entropy made, and Zoran Rant coined the word exergy in 1956. Richard Mollier published his chart in 1904. William Rankine set out the steam cycle in 1859. George Babcock and Stephen Wilcox patented their water-tube boiler in 1867, and Walter Douglas La Mont devised pumped circulation in the 1920s. Sadi Carnot gave the best-engine share in 1824. The liquefying engine was studied in the United States around 1960, and Alan Bond began the precooled engine design that became SABRE in the 1980s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

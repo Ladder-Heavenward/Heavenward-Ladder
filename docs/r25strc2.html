@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>25·strc2 · How Do Vaults and Domes Stand Without Bending?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r25mech2.html">← 25·mech2 how do turbines get the most from a stream?</a><a href="r25concl.html">next: 25·∎ the rung’s conclusion →</a></p>
+  <div class="tags"><span class="tag vcls">plates and shells</span><span class="tag strc">25·strc2 · structural engineering</span></div>
+  <h1>How Do Vaults and Domes Stand Without Bending?</h1>
+  <p data-pid="795dc5">How do vaults and domes stand without bending? A brick wall over a doorway leans its weight round the opening. A cellar roof is half a cylinder of brick, and a great hall crosses two of them. Mud-brick rooms are roofed with no timber at all, stone huts close to a point by stepping each ring in, a snow house closes in a spiral, a curved dam holds back a lake with a wall far thinner than its depth, and a timber hall roof spans a wide room with no beam across it. 25strc found that an arch stands when its push line stays in its stone. This page carries that idea into the walls round an arch, into vaults and domes, into a dam bent like a ring and into a roof of timber, using 25strc6’s side push, 16mech1’s cut-in-half balance, 15cvl’s water push, rung 21’s sines and cosines and rung 16’s integrals.</p>
+  <p class="gesture" data-pid="0d62ef">Let the shape carry the load as a push inside its own thickness. Find what part of the load reaches each piece, then the path that keeps every piece squeezed, and where the push leaves the structure; wherever the shape would pull instead, add a ring, a tie or a buttress, or change the shape.</p>
+</header>
+
+<section class="class step" data-step="25strc21">
+  <h2 class="sthead"><span class="stno">25strc21</span>Arches That Carry Round and Under</h2>
+  <p data-pid="8118a9">Jean cuts a doorway one point two metres wide in a brick wall and sets a short steel beam over it. The beam does not carry the whole wall above. Bonded brick leans on itself and arches over the gap, so the beam carries only the brick in a triangle of sixty degree sides above it, as long as there is wall enough above and beside the triangle to arch over it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s doorway, wall 0.215 m thick">
+h = 1.2 \times \tfrac{\sqrt3}{2} \approx 1.04 \text{ m} @@ the triangle’s height
+\tfrac12 \times 1.2 \times 1.04 \approx 0.62 \text{ m}^2 @@ its face
+\htmlClass{new}{0.62 \times 0.215 \times 19 \approx 2.5 \text{ kN}} @@ brick at 19 kN per cubic metre
+  </pre>
+  <p data-pid="0dc429">Builders often make that arching certain by laying a real arch of brick over the beam, from here on a <i>relieving arch</i>: the wall above rests on the arch, the arch pushes down and out into the wall on each side (25strc6), and the beam carries only the brick within the arch. Turn an arch upside down under a row of piers and it does the reverse: the ground pushes up on it all along, and it carries that push to the piers as a squeeze, so each pier’s load is spread along the whole strip instead of pressing on one small pad.</p>
+  <p data-pid="4c693d">Two more arches carry pushes sideways. An arch built between two walls props them apart, and an arch flung across a gap from a wall to an outer pier carries the wall’s outward push across to the pier. Relieving technique: <b>a lintel in bonded masonry carries only the triangle of sixty degree sides above it, the rest arching round to the sides; a relieving arch over it makes this certain and sends its load down and out to the walls beside; an arch upside down beneath piers spreads their loads along the ground as a squeeze; and an arch between two walls, or flung from a wall to a pier, carries a sideways push across a gap.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">25·strc2.1.1</span><span class="ph understand">understand</span>Why does a beam over an opening in bonded masonry carry only part of the wall above it, and what must the wall beside the opening do?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="25strc22">
+  <h2 class="sthead"><span class="stno">25strc22</span>Vaults Made From Crossed Half-Cylinders</h2>
+  <p data-pid="f2ce46">Mike’s cellar has a roof that is half a cylinder of brick of radius r. Every slice across it is the same arch, so it pushes outward all along both side walls, and those walls must be thick and nearly unbroken. Its curved face, the length times πr, is the brick to lay.</p>
+  <p data-pid="46d15d">A hall bay square of side 2r crosses two such half-cylinders at right angles. Where they meet are two creases along the diagonals of the square, from here on the <i>crease curves</i>. In plan each is a diagonal, and above a point at distance s along it the vault stands √(r² − s²/2) high: a stretched half circle, an ellipse reaching r√2 across and r up. So a mason cuts their centring as ellipses, not circles.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the square bay, side 2r">
+y^2 + z^2 = r^2,\ x^2 + z^2 = r^2 \Rightarrow x = \pm y @@ creases over the diagonals
+\text{one web: } \int_{-\pi/2}^{\pi/2} r\,(r - r|\sin\varphi|)\,d\varphi @@ a strip of length r − |y|
+= r^2(\pi - 2) @@ per web
+\htmlClass{new}{4r^2(\pi - 2) \approx 4.57\,r^2} @@ against 6.28 r² for a barrel over the bay
+  </pre>
+  <p data-pid="f5137c">The four webs each push toward the creases, and the creases gather the push down to the four corners. So the walls between the corners can be opened for windows, and only the corner piers need weight or buttresses. Builders later laid the creases first as arches of cut stone, ribs, and filled the webs between them; extra ribs split the bay into more webs or made patterns.</p>
+  <p data-pid="d1020d">Crossed-vault technique: <b>a half-cylinder vault pushes outward evenly along both its walls and covers πr per length; two equal half-cylinders crossed over a square meet in crease curves that lie over the diagonals and are ellipses reaching r√2 across and r up; the crossed vault covers 4r²(π − 2) and gathers its push along the creases to the corners, freeing the walls between.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">25·strc2.2.1</span><span class="ph understand">understand</span>Where does a half-cylinder vault push on its walls, and how does crossing two of them move the push and change the shape of the meeting lines?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="25strc23">
+  <h2 class="sthead"><span class="stno">25strc23</span>Leaning Courses With No Centring</h2>
+  <p data-pid="e835eb">Evita roofs a mud-brick room with no timber. She builds a tall end wall first, then lays each ring of thin bricks leaning back against it, and each new ring leaning against the last. A ring of an upright arch could not stand until its key brick was in; a leaning ring rests partly on the ring behind while its mud sets.</p>
+  <p data-pid="d25b32">Take one brick on the leaning face, tilted back by an angle β from upright. Its weight W splits, by rung 21’s sines and cosines, into a part pressing it into the ring behind and a part trying to slide it down that face. The press gives friction, and the wet mud adds its grip, which grows with the brick’s face while its weight grows with its thickness.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one brick, tilted back thirty degrees">
+\text{press } W\sin\beta,\ \text{slide } W\cos\beta @@ 
+\mu W\sin\beta + \text{grip} \ge W\cos\beta @@ it holds
+\mu = 0.6:\ 0.30W \text{ against } 0.87W @@ friction alone fails
+\htmlClass{new}{\text{grip} \ge 0.57W} @@ thin light bricks make this small
+  </pre>
+  <p data-pid="fe91ae">So the bricks are thin and the lean is enough that a bed of sticky mud holds each brick until its ring closes. Once closed, each ring stands as an arch, and its section is made tall and pointed, close to 25strc3’s upside-down chain, so the push stays inside its thin brick. The end wall takes the lean of all the rings and must be thick.</p>
+  <p data-pid="399584">Leaning-course technique: <b>to roof a room with no centring, lay each ring of a vault leaning back against an end wall and against the ring before, so that part of each brick’s weight, W sin β, presses it into the ring behind; friction and the mortar’s grip need only hold the rest, W cos β, until the ring closes, which thin light bricks make easy; give the section the shape of an upside-down chain so each closed ring stands in pushing alone.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">25·strc2.3.1</span><span class="ph understand">understand</span>How does leaning each course of a vault back against the one before let it be built without a wooden frame, and what must hold until a ring closes?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="25strc24">
+  <h2 class="sthead"><span class="stno">25strc24</span>A Dome Squeezed Down, and Pulled Round</h2>
+  <p data-pid="fc5176">Claire checks a thin concrete dome, part of a ball of radius a, weighing q per square metre of its face. Cut it on paper along the ring at angle φ from the crown, as 16mech1 cut a pipe. The cap above must be held up by the pushes along the dome across that ring, from here on the <i>down push</i>, N_φ per metre of ring.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the cap above angle φ">
+\text{cap} = \int_0^{\varphi} 2\pi a\sin\psi \cdot a\,d\psi = 2\pi a^2(1 - \cos\varphi) @@ strips round the ball
+N_\varphi \sin\varphi \cdot 2\pi a\sin\varphi = q \cdot 2\pi a^2(1 - \cos\varphi) @@ up parts hold the cap
+\htmlClass{new}{N_\varphi = \tfrac{aq}{1 + \cos\varphi}} @@ squeeze along the dome
+  </pre>
+  <p data-pid="885080">Across the dome, 16mech3 found that a ball under a pressure p is pulled pa/2 each way, so the two pulls, each over the radius, add to p. The same cut made for unequal pulls gives the same rule: the two pulls over the radius add to the push square to the face. Here the push square to the face is the weight’s part q cos φ, inward. So the force round each ring, from here on the <i>ring force</i>, is what is left.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s dome, a = 10 m, q = 3 kN/m²">
+N_\theta = aq\left(\cos\varphi - \tfrac{1}{1 + \cos\varphi}\right) @@ squeeze if positive
+\varphi = 0:\ N_\varphi = N_\theta = 15 \text{ kN/m} @@ crown
+\cos^2\varphi + \cos\varphi - 1 = 0:\ \varphi \approx 51.8^\circ @@ ring force zero
+\htmlClass{new}{\varphi = 90^\circ:\ N_\theta = -30 \text{ kN/m}} @@ pulled round the base
+  </pre>
+  <p data-pid="901d64">Below about fifty two degrees from the crown the rings are pulled, so old masonry domes crack upward from the base along their meridians, and builders tie a chain or a ring beam round them, or stop the dome above that angle on a drum. Thin shells of two or three layers of flat tile stand only because this squeeze, with no bending, is enough. An elevated tank does the same sum both ways: a cone pushing out and a dome below pushing in meet at one ring beam, and sized so their across parts cancel, the ring carries no sideways push.</p>
+  <p data-pid="1b3402">Shell-cap technique: <b>in a thin dome the down push across a ring is found from the balance of the cap above alone, and the ring force from the weight’s part square to the face less the down push, each over the radius; in a part ball under its own weight the down push is aq/(1 + cos φ), always a squeeze, and the ring force aq(cos φ − 1/(1 + cos φ)) turns to a pull below about 51.8° from the crown, so the lower rings need a tie.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">25·strc2.4.1</span><span class="ph understand">understand</span>How is the push along a thin dome found from the cap above alone, and why are the lower rings of a half ball pulled?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="25strc25">
+  <h2 class="sthead"><span class="stno">25strc25</span>Rings Stepped In: Corbelled Domes and Snow Houses</h2>
+  <p data-pid="307582">Terry builds a round stone hut with no mortar and no frame. Each ring of flat stones is set a little inward of the ring below, its back end held down by rubble and earth packed behind, until the rings close at the top. With every ring stepped in by the same amount and every ring the same height, the inner face is a straight cone.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s hut, inside radius 1.8 m">
+\text{rise } 0.15,\ \text{step in } 0.06 \text{ m} @@ each ring
+1.8 \div 0.06 = 30 \text{ rings} @@ 
+\htmlClass{new}{30 \times 0.15 = 4.5 \text{ m high}} @@ a cone of slope 0.06 over 0.15
+  </pre>
+  <p data-pid="2d27f3">Each stone must not tip inward: by 12strc’s turning effects, the balance point of the stone, of all it carries out toward the room, and of the backing on its tail, must stay behind the edge of the stone below. A stepped wall of straight courses soon fails that test as the courses climb. A ring passes it far more easily, because once closed each stone is wedged between its neighbours, the ring is squeezed round, and it cannot fall inward even where one stone alone would tip.</p>
+  <p data-pid="9c867c">A snow house closes the same way but in one rising spiral of blocks, so each new block leans on the one laid before it while the ring is still open, as 25strc23’s courses leaned. Its section is made close to an upside-down hanging chain, steeper than a half ball at the base, which keeps the lower rings squeezed where footing 4 found a half ball pulled.</p>
+  <p data-pid="6f7880">Stepped-ring technique: <b>a dome of rings each stepped inward by a set amount stands while the balance point of each stone, what it carries and the backing on its tail stays behind the edge below; a closed ring is squeezed round and so stands where a straight stepped wall would tip; laid as a rising spiral, each block leans on the last while the ring is open, and a section near an upside-down chain keeps every ring squeezed.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">25·strc2.5.1</span><span class="ph understand">understand</span>Why does a closed ring of stepped stones stand where a straight wall stepped the same way would tip, and what does laying the blocks in a spiral add?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="25strc26">
+  <h2 class="sthead"><span class="stno">25strc26</span>A Curved Dam as Part of a Ring</h2>
+  <p data-pid="fdbca0">Sarah studies a dam that curves across a narrow rock gorge, bowed upstream. 15cvl found the water’s push at depth h is ρgh. Take one level of the dam as part of a ring of radius R squeezed from outside: cut on paper as 16mech1 cut a pipe, the ring carries pR as a squeeze per metre of height, and that squeeze is passed into the rock walls of the gorge.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s dam, R = 100 m, allowed squeeze 5 MPa">
+t = \tfrac{pR}{\sigma},\ p = \rho g h @@ the ring rule
+h = 60:\ p = 1000 \times 9.81 \times 60 \approx 589 \text{ kPa} @@ 
+\htmlClass{new}{t = \tfrac{589 \times 10^3 \times 100}{5 \times 10^6} \approx 11.8 \text{ m}} @@ half that at 30 m
+  </pre>
+  <p data-pid="784950">So the wall thickens in step with depth and stays thin: a gravity dam (15cvl) holds by weight and must be wider still at its base. For a gorge of fixed width c, a tighter curve means a smaller R but a longer arc. The concrete goes as t times the arc, R times its angle, and R is c over 2 sin(θ/2), so rung 13’s slope finds the angle that uses least.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the best angle of the arc">
+\text{volume} \propto \tfrac{pR}{\sigma} \cdot R\theta \propto \tfrac{\theta}{\sin^2(\theta/2)} @@ chord fixed
+\text{slope zero: } \tan\tfrac{\theta}{2} = \theta @@ 
+\htmlClass{new}{\theta \approx 2.33 \text{ rad} \approx 134^\circ} @@ 
+  </pre>
+  <p data-pid="d91b23">The ring rule is the first guess. The dam is also gripped by the rock along its base, so it bends there as an upright beam fixed at its foot. Designers share the water’s push at each point between the ring and the upright beam so that both would move the same amount there: near the base the upright beam takes most, near the top the ring takes nearly all. Ring-dam technique: <b>a dam curved across a narrow gorge carries the water’s push at each level as part of a ring, a squeeze pR passed into the rock sides, so its thickness is pR over the allowed squeeze and grows in step with depth; the least concrete comes with an arc of about 134°; and the push is shared at each point between ring and upright beam so both move alike, the beam taking most near the base.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">25·strc2.6.1</span><span class="ph understand">understand</span>Why can a dam curved across a gorge be far thinner than its depth suggests, and what must the rock at its sides do?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="25strc27">
+  <h2 class="sthead"><span class="stno">25strc27</span>A Timber Roof With No Beam Across</h2>
+  <p data-pid="e0f705">Randy repairs the timber roof of a hall twelve metres wide. A plain pair of rafters with no tie would push the wall heads outward, as 25strc6’s arch pushed its piers, and 18strc24’s truss took that push in its tie. This hall has no tie: short beams jut in from each wall head, each held from below by a curved brace down to a post fixed low against the inner face of the wall, and short posts rise from their ends to the rafters.</p>
+  <p data-pid="20c1ab">Take each frame as an arch hinged at its feet and its top, its feet where the low wall posts bear. The side push of an arch under an even load is qL² over 8 times its rise (25strc6). The wall posts reach four metres down a wall eight metres high, so the rise from the feet grows, and the push falls and acts lower.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one frame, 5 kN per metre of span, roof 6 m above the wall heads">
+\text{no tie, feet at the wall heads: } \tfrac{5 \times 12^2}{8 \times 6} = 15 \text{ kN} @@ 
+15 \times 8 = 120 \text{ kN m} @@ turning effect at the wall foot
+\text{feet 4 m down: } \tfrac{5 \times 12^2}{8 \times 10} = 9 \text{ kN} @@ 
+\htmlClass{new}{9 \times 4 = 36 \text{ kN m}} @@ under a third
+  </pre>
+  <p data-pid="fecbc4">At each foot the push meets the frame’s half load, 30 kN down. Added by rung 21’s sines and cosines, they make one push of √(30² + 9²) ≈ 31 kN leaning about seventeen degrees from upright, and the wall, with its own weight, must keep that push inside its middle third (25strc7). Hinged-frame technique: <b>trace a tieless timber roof as an arch whose feet are where its lowest posts bear; its side push is the load times the span squared over eight times the rise from those feet; brackets, braces and posts carried down the wall raise the rise and lower the feet, so the push is smaller and acts lower, and the wall must hold the leaning sum of push and load inside its middle third.</b> Treating the frame as hinged is a first estimate; its stiff joints carry some bending too.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">25·strc2.7.1</span><span class="ph understand">understand</span>How does carrying a roof’s frames down the inside of the walls cut the push on the wall heads, and what must the walls still hold?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="25strc28">
+  <h2 class="sthead"><span class="stno">25strc28</span>Moves to Watch Out For</h2>
+  <p data-pid="305330">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the lintel carries all the wall above}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; bonded masonry arches over; the lintel carries the sixty degree triangle (25strc21)
+\text{windows all along a half-cylinder vault}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; it pushes all along its walls; cross it and the push gathers at the corners (25strc22)
+\text{cut the crease centring as a half circle}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the crease over a diagonal is an ellipse, r√2 across and r up (25strc22)
+\text{a half-ball dome is squeezed everywhere}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; below about 51.8° from the crown its rings are pulled (25strc24)
+\text{a curved dam as thick at the top as the foot}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the ring rule thickens it in step with depth (25strc26)
+\text{no tie beam, so no push on the walls}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; an arch with no tie pushes its feet out; posts carried down lower and shrink it (25strc27)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">25·strc2.8.1</span><span class="ph understand">understand</span>Which move above assumes a dome shaped as half a ball is squeezed all the way to its base, and what happens to its lower rings?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">25·strc2.9.1</span><span class="tagq">do</span>Choose a half-cylinder vault and a square bay crossed by two such vaults, and find the face each covers and where each sends its push.</div>
+  <div class="chq"><span class="chid">25·strc2.9.2</span><span class="tagq">make</span>Make up a curved dam in a gorge, with a radius, a depth and an allowed squeeze, and find its thickness at three depths; then find how the concrete changes if the arc is made flatter.</div>
+  <div class="chq"><span class="chid">25·strc2.9.3</span><span class="tagq">converse</span>A shape near an upside-down hanging chain keeps a dome’s rings squeezed. Decide whether every dome whose rings are all squeezed must have that shape, and give a reason.</div>
+  <div class="chq"><span class="chid">25·strc2.9.4</span><span class="tagq">edge</span>Say what happens to the down push and the ring force of a part ball as the dome is cut off closer and closer to its crown, and what that means for a very shallow dome’s base.</div>
+  <div class="chq"><span class="chid">25·strc2.9.5</span><span class="tagq">open</span>Vaults of leaning courses and stepped rings were built long before their forces could be written down. Say what you would measure on a standing one to find how close its push line runs to its faces, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r25mech2.html">← 25·mech2 · how do turbines get the most from a stream?</a><a href="r25concl.html">25·∎ · the rung’s conclusion →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="a44195">The relieving arch is a <b>discharging arch</b> or <b>relieving arch</b>, the sixty degree triangle the <b>load triangle</b> of <b>arching action</b> over a <b>lintel</b>; an arch upside down under piers is an <b>inverted arch</b>, one propping two walls apart a <b>strainer arch</b>, and one carrying a push across to an outer pier a <b>flying arch</b> or <b>flying buttress</b>. The half-cylinder vault is a <b>barrel vault</b>; two crossed make a <b>groin vault</b>, the creases are the <b>groins</b>, and the same two cylinders kept the other way make a <b>cloister vault</b>; ribs along the groins make a <b>rib vault</b>, with six webs a <b>sexpartite vault</b>, with ribs on curved cones a <b>fan vault</b>, and short pattern ribs are <b>liernes</b>. The leaning courses make a <b>Nubian vault</b>; thin tile shells are <b>Catalan vaults</b> or <b>timbrel vaults</b>. The down push and ring force are the <b>meridional</b> and <b>hoop</b> forces of the <b>membrane theory of shells</b>, for a <b>thin-shell structure</b>; the elevated tank whose cone and dome balance on one ring beam follows the <b>Intze principle</b>. Stepped rings make a <b>corbelled dome</b>, as in the <b>trullo</b>, the <b>clochán</b> and the <b>beehive house</b>; the snow house is the <b>igloo</b>; a shell sprayed over an inflated form is a <b>monolithic dome</b>. The curved dam is an <b>arch dam</b>, or with some weight an <b>arch-gravity dam</b>, the ring rule the <b>thin cylinder</b> or <b>constant-radius</b> method, and the sharing between ring and beam the <b>trial load method</b>. The tieless timber roof is a <b>hammerbeam roof</b>, with <b>hammer beams</b>, <b>hammer posts</b>, <b>braces</b>, <b>wall posts</b> and often a <b>collar beam</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="370081">Barrel and groin vaults were built in Roman concrete and brick in the first centuries, and rib vaults spread through Europe from about 1100. Leaning-course mud-brick vaults were built in ancient Egypt and Nubia, the granaries of the Ramesseum near Thebes being an early surviving example. The hammerbeam roof of Westminster Hall in London was built for Richard II in the 1390s. Gabriel Lamé and Émile Clapeyron worked out the balance of thin shells in the 1820s, and the membrane forces of domes were set out in the nineteenth century. Otto Intze designed water towers by his principle from the 1880s. The ring rule for arch dams was used from the late nineteenth century, and the trial load method was developed by the United States Bureau of Reclamation in the 1920s and 1930s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

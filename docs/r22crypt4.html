@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>22·crypt4 · Can One Fingerprint Vouch for a Million Files?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r22crypt3.html">← 22·crypt3 can a small mixer be chained into a fingerprint?</a><a href="r22crypt5.html">next: 22·crypt5 can one secret grow a tree of keys? →</a></p>
+  <div class="tags"><span class="tag vcls">hashes and signatures</span><span class="tag crypt">22·crypt4 · cryptography</span></div>
+  <h1>Can One Fingerprint Vouch for a Million Files?</h1>
+  <p data-pid="f32298">Can one fingerprint vouch for a million files? 22·crypt made a fingerprint: a short code worked out from a whole file, so that nobody can find two files with one code. One fingerprint vouches for one file. But a backup holds a million photos, a public log holds every certificate a browser may meet, and a record office holds every document it has dated. Keeping a fingerprint for each and checking them all costs nearly as much as the files. What makes it hard is to let one short code vouch for all of them, and still check any one of them cheaply. This page builds a tree of fingerprints whose single top code vouches for every file, with only a logarithm’s worth (17g4) of codes to check any one; signs with fingerprints alone; dates records by chaining them; keeps a public log that can only grow; and ties names to keys with nobody in charge of the names.</p>
+  <p class="gesture" data-pid="eec6c2">Fingerprint the items, then fingerprint the fingerprints in pairs, up to one code at the top. Whoever holds the top checks any item by the codes beside its path. Chain codes in time, so a record cannot be moved earlier; and put a key’s fingerprint where it is needed, in a log, in a pin or in a name, so that the key checks itself.</p>
+</header>
+
+<section class="class step" data-step="22crypt41">
+  <h2 class="sthead"><span class="stno">22crypt41</span>A Tree of Fingerprints</h2>
+  <p data-pid="6421ad">Jean backs up about a million photos, 2²⁰ of them, to a server she rents. She does not trust the server to keep them unchanged, and she cannot keep a copy at home. 22crypt’s fingerprint F gives each photo a 256-bit code, but a million codes fill 32 megabytes, and she wants to keep one code. So she pairs them: the fingerprint of two neighbouring codes joined (22crypt6’s ‖) is one code for both. She pairs those, and again, until one code is left.</p>
+  <p data-pid="7a75c3">From here on, a <i>fingerprint tree</i> is the codes made this way: the items’ codes at the bottom, each code above made from the two below it, and one code, the <i>root</i>, at the top. The <i>path proof</i> of an item is the codes beside its path to the root: at each level, the code its own was joined with.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s tree">
+n = 2^{20} \text{ photos, } 2^{20} \text{ codes} @@ the bottom level
+2^{19},\ 2^{18},\ \ldots,\ 2,\ 1 @@ each level halves (22l)
+\log_2 2^{20} = 20 \text{ levels} @@ the log to base 2 (17g4)
+\htmlClass{new}{20 \times 32 \text{ bytes} = 640 \text{ bytes}} @@ one path proof
+  </pre>
+  <p data-pid="ece8e5">To check one photo, Jean fingerprints it, joins the result with the first code of the proof, on the side the proof says, fingerprints that, and so on up twenty levels. If she arrives at her root, the photo is the one she stored. A server that changed the photo must make some level come out the same from different inputs: a collision, about 2¹²⁸ tries for 256 bits (22crypt4). Each item is marked with a 0 before it is fingerprinted and each join with a 1, so a join can never pass for an item.</p>
+  <p data-pid="1d68d1">Tree technique: <b>fingerprint every item, then fingerprint neighbouring codes in pairs, level by level, up to one root; any one of n items is shown to belong by the log₂ n codes beside its path, and whoever holds only the root can check it, since a false proof needs a collision somewhere on the path.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·crypt4.1.1</span><span class="ph understand">understand</span>How does a fingerprint tree let someone who holds only the root check that one item belongs, and how many codes does the check take?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22crypt42">
+  <h2 class="sthead"><span class="stno">22crypt42</span>Signing With Fingerprints Alone</h2>
+  <p data-pid="967a00">Terry sends updates for a program to thousands of machines. Each machine must check that an update came from him, and a keyed fingerprint (22crypt6) will not do: every machine would hold the key and could forge. He needs a check that anyone can run and only he can pass. From here on, to <i>run F backwards</i> is to find some input with a given code; for one given 256-bit code that takes about 2²⁵⁶ tries (22crypt5).</p>
+  <p data-pid="5fcf5d">Terry draws 256 pairs of random 256-bit strings and keeps them secret. He publishes the fingerprint of each, 512 codes, as his checking key. To sign an update m he takes F(m), 256 bits, and for bit i reveals the first string of pair i if the bit is 0 and the second if it is 1. A machine fingerprints each revealed string and compares it with the published code.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one signature, its first bits">
+F(m) = 0\,1\,1\,0\,\ldots @@ 256 bits
+\text{reveal } s_{1,0},\ s_{2,1},\ s_{3,1},\ s_{4,0},\ \ldots @@ one string of each pair
+F(s_{1,0}) = c_{1,0}\ ? @@ against the published code
+\htmlClass{new}{\text{a forger must run } F \text{ backwards}} @@ for a string not yet revealed
+  </pre>
+  <p data-pid="ced00c">The key is good for one signature. A second update’s fingerprint differs from the first in about half its bits, and there both strings of a pair are out. A forger then needs a message whose fingerprint agrees with the signed ones only where they agree, about 128 places, so 2¹²⁸ tries; after four signatures about 32 places, quick work. So Terry makes 2¹⁰ one-time keys, builds a fingerprint tree (footing 1) over their checking keys, and publishes only the root. Each signature carries a one-time signature, that key’s checking key and its 10-code path proof, and no key is used twice.</p>
+  <p data-pid="f21c50">One-time signature technique: <b>publish the fingerprints of pairs of secret strings, and sign by revealing, for each bit of the message’s fingerprint, the string of its pair that the bit picks; checking takes only fingerprints and forging takes running F backwards, but each key signs once, since every further signature gives away more pairs; to sign many times, put many one-time checking keys under one fingerprint-tree root and send each signature with its path proof.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·crypt4.2.1</span><span class="ph understand">understand</span>Why can a key made from fingerprints of secret pairs sign only once, and how does a fingerprint tree let one published code check many signatures?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22crypt43">
+  <h2 class="sthead"><span class="stno">22crypt43</span>A Chain That Dates Every Record</h2>
+  <p data-pid="114561">Claire draws a design for a folding chair and wants to show, years later, that she had it by today, without showing it to anyone today. A record office keeps a chain. Each record it takes is the fingerprint of a document; it joins the record to the last link and fingerprints the pair to make the next link. Every week it prints the newest link, from here on the <i>head</i>, in a newspaper notice, where thousands of copies keep it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the office’s chain">
+L_k = F(L_{k-1} \,\|\, d_k) @@ d_k is the k-th record
+\text{Claire’s record: } d_{500} @@ she keeps the links after it
+\text{printed this week: } L_{1000} @@ the head
+\text{a } d \text{ slipped in at } 500 \text{ changes } L_{500} @@ 
+\htmlClass{new}{\text{and so } L_{501},\ \ldots,\ L_{1000}} @@ the printed head too
+  </pre>
+  <p data-pid="7b2df2">To show her record’s age, Claire recomputes the links from hers to the printed head. Anyone who wants a document dated earlier than it was must slip it into the chain, and then every later link changes, the printed head with it; to keep the head they need a collision. The office cannot back-date either, since the head is out of its hands.</p>
+  <p data-pid="ff5a78">A chain proof is as long as the chain after the record. So the office gathers each second’s records into a fingerprint tree (footing 1) and puts only its root into the chain: each record’s proof is its path proof and the links to the head. A chain dates a record no later than the head; it cannot show that the record was not written earlier. For that, write the last printed head into the document: then it is no older than that head.</p>
+  <p data-pid="734a6e">Chained-date technique: <b>fingerprint each record into a chain, each link the fingerprint of the link before joined with the new record, and publish the head where it cannot be withdrawn; a record is then shown to exist no later than the head, since moving it earlier means changing every later link and matching a published head, which is a collision; writing a published head into a document shows that it is no older than that head.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·crypt4.3.1</span><span class="ph understand">understand</span>Why can a record in a published chain of fingerprints not be moved earlier, and what can the chain not show about when the record was made?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22crypt44">
+  <h2 class="sthead"><span class="stno">22crypt44</span>A Public Log That Can Only Grow</h2>
+  <p data-pid="5ccfaa">When Evita’s shop opens a website, a browser must learn which key belongs to the shop’s name. An issuer the browser trusts signs a note saying so; from here on, a <i>certificate</i> is such a signed note (footing 2 signs). If an issuer is fooled, someone else can hold a certificate for the shop’s name, and Evita would never know. So every certificate goes into a public log, browsers refuse one the log cannot show, and Evita watches the log for her name.</p>
+  <p data-pid="45e381">The log is a fingerprint tree added to only at its right-hand end. Every so often it signs its root and its size. A path proof shows that a certificate is in it (footing 1). A second proof shows it did not rewrite the past: that the tree of size m, whose root a watcher kept, is the start of the tree of size n. The log sends the few codes that rebuild both roots.</p>
+  <pre class="lines" data-k="ember" data-label="this page: from six items to eight">
+A = \text{code over items } 1 \text{ to } 4 @@ 
+B = \text{over } 5, 6;\quad C = \text{over } 7, 8 @@ 
+\text{old root} = F(A \,\|\, B) @@ the watcher checks this
+\text{new root} = F(A \,\|\, F(B \,\|\, C)) @@ and this
+\htmlClass{new}{\text{proof: } A,\ B,\ C} @@ three codes rebuild both
+  </pre>
+  <p data-pid="54fb1c">In general the proof is the codes along the edge where the old tree ends, at most about twice log₂ n of them. A log that changed an old item would change the old root, and the proof would fail. One more check is needed: a log could show one tree to Evita and another to everyone else. So watchers and browsers swap the signed roots they have seen; two signed roots for one size that differ prove the log cheated.</p>
+  <p data-pid="7e17f2">Grow-only technique: <b>keep a public record as a fingerprint tree added to only at its end, and sign its root and size; a path proof shows an item is in it, a proof of at most about twice log₂ n codes shows that an older root’s tree is the start of the newer one, and comparing signed roots between watchers shows the log did not show different trees to different people.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·crypt4.4.1</span><span class="ph understand">understand</span>How does a watcher who kept an old root check that a public log has only added items since, and what else must watchers compare?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22crypt45">
+  <h2 class="sthead"><span class="stno">22crypt45</span>Proving a Name, and Pinning a Key</h2>
+  <p data-pid="654f6e">Before an issuer signs a certificate for a name, it must know that the asker controls the name. Randy asks for one for his club’s site. The issuer picks a fresh random token, 17crypt31’s fresh question, and tells Randy to put, at a fixed address on that site, the token joined with the fingerprint of Randy’s own key. The issuer fetches the address. Only whoever runs the site can put the answer there, and the token is new, so an old answer will not do.</p>
+  <pre class="lines" data-k="ember" data-label="this page: proving the name">
+\text{issuer: token } t \text{, at least 128 random bits} @@ fresh each time
+\text{site shows } t \,\|\, F(\text{Randy’s key}) @@ at a fixed address
+\htmlClass{new}{\text{issuer fetches it and compares}} @@ then signs
+  </pre>
+  <p data-pid="5a1312">A site can also guard against a fooled issuer by itself. With its pages it sends the fingerprints of the keys it will use and a time to keep them. From here on, that list is a <i>pin</i>. Randy’s browser remembers it, and for that long a key whose fingerprint is not on it is refused, whatever certificate comes with it. The first visit is unguarded, and a site that loses every pinned key locks out its own visitors until the time runs out; so a pin must name a spare key, kept apart.</p>
+  <p data-pid="3a1cb8">Pin-and-token technique: <b>prove control of a name by placing, where only the name’s holder can, a fresh token from the checker joined with the fingerprint of one’s own key; and let a site name the fingerprints of its keys for a stated time, so a visitor refuses any other key, at the cost of an unguarded first visit and a lockout if every named key is lost.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·crypt4.5.1</span><span class="ph understand">understand</span>How does a fresh token placed on a site prove control of its name, and what does pinning the fingerprints of a site’s keys gain and risk?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22crypt46">
+  <h2 class="sthead"><span class="stno">22crypt46</span>A Name That Carries Its Key</h2>
+  <p data-pid="126029">Mike shares files from a server in his workshop. Instead of a certificate, he puts the fingerprint of the server’s checking key into the name itself: the path his friends type ends in 32 letters and digits, a 160-bit fingerprint at 5 bits a sign (5crypt3). A friend’s computer asks the server for its checking key, fingerprints it and compares with the name; then it sends a fresh question, and the server signs the answer (footing 2).</p>
+  <pre class="lines" data-k="ember" data-label="this page: a name that checks its key">
+\text{name ends in } F(K) \text{, 160 bits} @@ 32 signs of 5 bits
+F(\text{key sent}) = \text{that ending}\ ? @@ then it is the named key
+\text{fresh question, signed with } K @@ the server holds the secret half
+\htmlClass{new}{\text{forging: a key matching one code}} @@ about 2¹⁶⁰ tries
+  </pre>
+  <p data-pid="a1a527">No issuer is needed, so none can be fooled. A forger must find a key whose fingerprint is one given code: a match to one target, about 2¹⁶⁰ tries, not the square root of 22crypt4, since the target is fixed. The price is the name: nobody can remember it, and a new key means a new name. Friends must get the name by a way they already trust, as in 17crypt37’s ring-back.</p>
+  <p data-pid="6b69cf">Self-naming technique: <b>put the fingerprint of a key into the name people use, so whoever has the name checks the key by fingerprinting it, with no issuer; a forger needs a key matching one given code, about 2ᵇ tries for b bits, and the cost is a name nobody can remember, which changes whenever the key does.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·crypt4.6.1</span><span class="ph understand">understand</span>How does a name that holds a key’s fingerprint let a visitor check the key with no issuer, and what does it cost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22crypt47">
+  <h2 class="sthead"><span class="stno">22crypt47</span>Easy to Remember, the Same for Everyone, Owned by Nobody</h2>
+  <p data-pid="c2ee29">Sarah’s phone shows “Joy” when Joy calls, because Sarah typed that name in. It means her Joy only in her phone. Set three kinds of name side by side. A site’s name is easy to remember and means the same to everyone, but a registry hands it out. Mike’s name of footing 6 means the same to everyone and needs no registry, but nobody can remember it. Sarah’s “Joy” is easy to remember and needs no registry, but it means one person to her and someone else to another phone.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>name</th><th>easy to remember</th><th>same for everyone</th><th>nobody in charge</th></tr>
+    <tr><th>a site’s name</th><td>yes</td><td>yes</td><td>no</td></tr>
+    <tr><th>a key fingerprint</th><td>no</td><td>yes</td><td>yes</td></tr>
+    <tr><th>a name in one phone</th><td>yes</td><td>no</td><td>yes</td></tr>
+  </table></div>
+  <p data-pid="7094c4">Each kind gives up one of the three. No scheme in wide use gives all three to everyone at once, unless everyone keeps one shared record and agrees on it, and whether that truly counts is argued. But one person can have all three. From here on, a <i>private name</i> is an entry in a table one person keeps, from an easy name of their own to a key fingerprint. Sarah’s “Joy” points at Joy’s key fingerprint, so a caller who picked a look-alike name shows up as a stranger.</p>
+  <p data-pid="bed51b">Pick-two technique: <b>judge a naming scheme by which of three it gives up: names easy to remember, one meaning for everyone, and nobody in charge of handing them out; a registered name gives up the third, a key fingerprint the first, a name kept by one person the second; and a private table from one’s own easy names to key fingerprints gives that one person all three.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·crypt4.7.1</span><span class="ph understand">understand</span>Which three things can a naming scheme offer, which does each kind of name give up, and how can one person have all three?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22crypt48">
+  <h2 class="sthead"><span class="stno">22crypt48</span>Moves to Watch Out For</h2>
+  <p data-pid="068413">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{to check one item, fetch every code}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the root and the log₂ n codes beside its path are enough (22crypt41)
+\text{a one-time key, used twice}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; each signature gives away more pairs; after a handful, forging is quick (22crypt42)
+\text{in the chain, so not written earlier}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a chain shows only no later than its head; a printed head inside shows no earlier (22crypt43)
+\text{a new signed root, so the log only grew}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; check the proof from the old root first, and compare roots with other watchers (22crypt44)
+\text{pin only the key in use}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; lose it and the site locks out its visitors until the pin runs out (22crypt45)
+\text{a 160-bit name falls after } 2^{80} \text{ tries}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; that is for any colliding pair; a key matching one given name takes about 2¹⁶⁰ (22crypt46)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·crypt4.8.1</span><span class="ph understand">understand</span>Which move above reads more into a dated fingerprint than it shows, and what would show the rest?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">22·crypt4.9.1</span><span class="tagq">do</span>Build a fingerprint tree over a handful of items with a toy fingerprint, write the path proof of one item, and check it by hand up to the root.</div>
+  <div class="chq"><span class="chid">22·crypt4.9.2</span><span class="tagq">make</span>Make up a one-time signing key small enough to work by hand, with fingerprints of a few bits, sign two short messages with it, and find a third message a forger could now sign.</div>
+  <div class="chq"><span class="chid">22·crypt4.9.3</span><span class="tagq">converse</span>A good path proof shows that an item is in a tree. Decide whether a tree whose root you hold can also prove that an item is absent, and what would have to be true of the order of its items.</div>
+  <div class="chq"><span class="chid">22·crypt4.9.4</span><span class="tagq">edge</span>Say what a fingerprint tree does when the number of items is not a power of two, and how the path proof of the last item changes.</div>
+  <div class="chq"><span class="chid">22·crypt4.9.5</span><span class="tagq">open</span>No naming scheme in wide use gives everyone names that are easy to remember, the same for all, and handed out by nobody. Say what a shared record would need to give all three, and what you would test to decide whether it really does.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r22crypt3.html">← 22·crypt3 · can a small mixer be chained into a fingerprint?</a><a href="r22crypt5.html">22·crypt5 · can one secret grow a tree of keys? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="a5e94e">A fingerprint tree is a <b>Merkle tree</b> or <b>hash tree</b>; its root is the <b>Merkle root</b>, and a path proof an <b>audit path</b> or <b>inclusion proof</b>. Marking items with 0 and joins with 1 is <b>domain separation</b>, against a <b>second-preimage attack</b> on the tree. Running F backwards is finding a <b>preimage</b>. The one-time signature is the <b>Lamport signature</b>, and many of them under one root the <b>Merkle signature scheme</b>; its modern kin are <b>XMSS</b> and <b>SPHINCS+</b>, valued because they rest on fingerprints alone. The chain is <b>linked timestamping</b> on a <b>hash chain</b>, the office a <b>time-stamping authority</b>, and the per-second trees a <b>hash calendar</b>; the whole is <b>trusted timestamping</b>. The public log is <b>Certificate Transparency</b>; its signed root is a <b>signed tree head</b>, the proof from an old root a <b>consistency proof</b>, and swapping roots <b>gossip</b>. The token check is the <b>ACME</b> <b>HTTP-01 challenge</b>; the pin is <b>HTTP Public Key Pinning</b> (HPKP), the spare a <b>backup pin</b>, and the unguarded first visit <b>trust on first use</b>. A name holding a key fingerprint is a <b>self-certifying name</b>, from the <b>Self-certifying File System</b> (SFS), where the ending is the <b>HostID</b>. The three-way choice is <b>Zooko’s triangle</b>, and a private table of names a <b>petname system</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="59e681">Ralph Merkle described the tree and the many-key signature in 1979, and Leslie Lamport the one-time signature in a report of the same year. Stuart Haber and W. Scott Stornetta chained timestamps in 1991, and from 1995 a company built on their work printed its weekly head in a notice in <i>The New York Times</i>. Ben Laurie, Adam Langley and Emilia Käsper set out Certificate Transparency in 2013, and Chrome asked it of all new certificates from 2018. HPKP was set down in 2015 and dropped by the main browsers within a few years, after sites locked out their own visitors. ACME was set down as a standard in 2019, after the free issuer Let’s Encrypt began using it in 2015. David Mazières built SFS in 1999. Zooko Wilcox-O’Hearn named the three-way choice around 2001, and Marc Stiegler wrote up petname systems in 2005. Name systems on a shared record, such as Namecoin in 2011, claim all three corners; whether they truly hold them is argued.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

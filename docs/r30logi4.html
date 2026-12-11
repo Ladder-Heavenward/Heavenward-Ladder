@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30·logi4 · Does a Steadier Clerk Shorten the Line?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r30logi3.html">← 30·logi3 how many stalls, lifts or spaces does a crowd need?</a><a href="r30logi5.html">next: 30·logi5 how do queues in a network pass customers on? →</a></p>
+  <div class="tags"><span class="tag vcls">queues</span><span class="tag logi">30·logi4 · logistics</span></div>
+  <h1>Does a Steadier Clerk Shorten the Line?</h1>
+  <p data-pid="45a810">Does a steadier clerk shorten the line? Two clerks take two minutes a customer on average, but one takes exactly two every time and the other sometimes one and sometimes ten. 30o4 found the line at one window when service times are exponential; real service is often steadier, or wilder. This page finds the wait at one counter from the average and the spread of service, carries it to counters whose arrivals are steadier than random, and then asks what happens to those who cannot wait or will not: a waiting room that holds only a few, a fleet of machines sharing one fitter, callers who give up, a server who walks between lines, and callers who try again later.</p>
+  <p class="gesture" data-pid="471fd2">Spread costs time. A newcomer waits for the work already there, and long services leave far more leftover work than short ones, by their squares. So the wait grows with the spread of service as well as its average, and with the busy-ness term ρ/(1 − ρ). When people leave, are turned away or come from a fixed few, write the step up and the step down for each state, use 30o4’s cut line, and read the losses off the steady chances.</p>
+</header>
+
+<section class="class step" data-step="30logi41">
+  <h2 class="sthead"><span class="stno">30logi41</span>A Steady Clerk Against a Variable One</h2>
+  <p data-pid="f99d29">Terry’s post office has one clerk. Customers arrive as a rare-arrival stream of 24 an hour, and service takes 2 minutes on average, so the clerk is busy a share ρ = 0.8. 30o4 took services to be exponential; Terry’s clerk is very steady, taking close to 2 minutes every time.</p>
+  <p data-pid="479d28">From here on, the <i>leftover work</i> at a moment is the time the clerk still needs for the customer now being served. Over a long time each service S draws a triangle of leftover work of area S²/2, so at a random moment the average leftover is λ E S²/2. A newcomer waits for that, and for the full services of those queued ahead, λW of them on average (10logi2). That arrivals of a rare stream see the time averages is held in trust, as in 30o4.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the wait W before service">
+W = \tfrac{\lambda E S^2}{2} + \lambda W \cdot E S = \tfrac{\lambda E S^2}{2} + \rho W @@ leftover, then the line ahead
+W = \dfrac{\lambda\,E S^2}{2(1 - \rho)} @@ 
+\text{exponential: } E S^2 = \tfrac{2}{\mu^2} \Rightarrow W = \tfrac{\rho}{\mu - \lambda} @@ 30m2; the same as 30o4
+\htmlClass{new}{\text{steady: } E S^2 = \tfrac{1}{\mu^2} \Rightarrow \text{half}} @@ spread 0
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s clerk">
+\text{exponential: } \tfrac{0.8}{0.2} \times 2 = 8 \text{ min} @@ 
+\htmlClass{new}{\text{steady: } 4 \text{ min}} @@ same average, half the wait
+  </pre>
+  <p data-pid="8b9d12">From here on, the <i>variation</i> c² is the spread of a time over its average squared: 1 for exponential, 0 for steady. Spread-wait technique: <b>at one counter fed by a rare-arrival stream, the average wait before service is λ E S²/(2(1 − ρ)), which is ρ/(1 − ρ) × E S × (1 + c²)/2; perfectly steady service halves the exponential wait, and service wilder than exponential lengthens it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·logi4.1.1</span><span class="ph understand">understand</span>Why does the wait at a counter depend on the spread of service times and not only on their average, and why does perfectly steady service halve the wait?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30logi42">
+  <h2 class="sthead"><span class="stno">30logi42</span>Variation Times Busy-ness Times Time</h2>
+  <p data-pid="58f5c1">Sarah’s workstation on an assembly line is fed by the station before it, so its arrivals are steadier than a rare stream: their gaps have variation 0.25. Its own jobs take 5 minutes on average with variation 0.5, and it is busy 90% of the time.</p>
+<div class="eqline c6" data-tex="W \approx \dfrac{c_a^2 + c_s^2}{2} \cdot \dfrac{\rho}{1 - \rho} \cdot E S"></div>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s station">
+\tfrac{0.25 + 0.5}{2} \times \tfrac{0.9}{0.1} \times 5 \approx 16.9 \text{ min} @@ 
+c_s^2 = 0.25:\ \ 0.25 \times 9 \times 5 \approx 11.3 @@ steadier jobs
+\htmlClass{new}{\rho = 0.8:\ \ 0.375 \times 4 \times 5 = 7.5} @@ a little more capacity
+  </pre>
+  <p data-pid="9e5cb6">Three-factor technique: <b>the wait at any single counter is about a variation term, (c_a² + c_s²)/2, times a busy-ness term, ρ/(1 − ρ), times the service time; with a rare-arrival stream, c_a² = 1, it is the spread-wait technique exactly, and it is closest when the counter is nearly full.</b> The terms multiply, so a busy line gains most from steadiness, and a steady line gains most from spare capacity. For arrivals that are not a rare stream it is an approximation, held in trust: its proof is not on the Ladder.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·logi4.2.1</span><span class="ph understand">understand</span>What are the three factors whose product estimates the wait at a single counter, and why does steadiness matter most when the counter is busy?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30logi43">
+  <h2 class="sthead"><span class="stno">30logi43</span>A Waiting Room That Holds Only a Few</h2>
+  <p data-pid="33684a">Claire’s car wash has one bay and room for 3 cars to wait. A car that finds 4 there, one washing and three waiting, drives on. Cars come 10 an hour as a rare-arrival stream, and a wash takes 5 minutes on average, exponential: 12 an hour.</p>
+  <p data-pid="9d11b9">30o4’s cut line still holds at every cut below the full room, λp_n = μp_{n+1}, so each chance is ρ times the one before, up to the room’s limit K. There are only finitely many states, so the chances add to 1 for every ρ, even ρ ≥ 1: a full room keeps the line from wandering off.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the car wash, K = 4">
+p_n = \dfrac{\rho^n (1 - \rho)}{1 - \rho^{K+1}},\ \ n = 0, \ldots, K @@ the finite ratio sum (15i1)
+1 : 0.83 : 0.69 : 0.58 : 0.48,\ \ \text{sum } 3.59 @@ ρ = 5/6
+p_4 = \tfrac{0.48}{3.59} \approx 0.134 @@ the room is full
+\htmlClass{new}{10 \times (1 - 0.134) \approx 8.7 \text{ washed an hour}} @@ 1.3 an hour lost
+  </pre>
+  <p data-pid="3e32bd">Full-room technique: <b>a line that holds at most K has steady chances in proportion to ρ^n for n from 0 to K, for every ρ; an arrival is turned away with chance p_K, taking arrivals to see the steady chances as 30o4 does, and the rate served is λ(1 − p_K).</b> With K = 1 it is the window with no waiting room of 30o’s standing questions.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·logi4.3.1</span><span class="ph understand">understand</span>Why does a line with a limited waiting room have steady chances even when arrivals outpace service, and how is the share turned away found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30logi44">
+  <h2 class="sthead"><span class="stno">30logi44</span>A Few Machines Sharing One Fitter</h2>
+  <p data-pid="6410ab">Mike keeps 4 looms running with one fitter. Each running loom breaks down at rate 0.1 an hour, and a repair takes 2 hours on average, exponential: rate 0.5. Breakdowns come only from looms that are running, so with n down they come at (4 − n) × 0.1: the arrivals slow as the line grows.</p>
+<div class="eqline c6" data-tex="(M - n)\,\lambda\,p_n = \mu\,p_{n+1}"></div>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s looms">
+\text{factors } 0.8,\ 0.6,\ 0.4,\ 0.2 @@ (4 − n) × 0.1 over 0.5
+1 : 0.8 : 0.48 : 0.192 : 0.038,\ \ \text{sum } 2.51 @@ 
+p_0 \approx 0.40,\ \ \text{average down} \approx 0.99 @@ the fitter is busy 60%
+\htmlClass{new}{\text{running} \approx 3.01 \text{ of } 4} @@ a second fitter: about 3.31
+  </pre>
+  <p data-pid="cc79e6">Fixed-fleet technique: <b>when a fixed fleet of M machines shares r repairers, the count down steps up at (M − n)λ and down at μ times the number of repairers at work; the cut line gives each steady chance from the one before, and the fleet’s output is its average number running.</b> Here a second fitter buys three tenths of a loom; whether that pays is a question of price, as in 7logi33.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·logi4.4.1</span><span class="ph understand">understand</span>Why do breakdowns from a fixed fleet slow down as more machines are waiting for repair, and how does the cut line give the steady chances?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30logi45">
+  <h2 class="sthead"><span class="stno">30logi45</span>Callers Who Give Up</h2>
+  <p data-pid="2d13a8">Joy’s help line has one agent. Calls come 12 an hour, and each takes 5 minutes on average: 12 an hour, so ρ = 1, and 30o’s line would wander off without bound. But callers on hold give up: each waiting caller hangs up at rate 6 an hour, an average patience of 10 minutes, independently of the others.</p>
+  <p data-pid="081097">With one caller served and n waiting, the next change down is a service or one of the n giving up: by the first-of-two technique (30o2) its rate is μ + nθ. So the cut line reads λp_n = (μ + nθ)p_{n+1}, and the chances shrink faster and faster, so they add up for every arrival rate.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s line, θ = 6 an hour">
+\text{factors } \tfrac{12}{12},\ \tfrac{12}{18},\ \tfrac{12}{24},\ \tfrac{12}{30},\ \ldots @@ λ over μ + nθ
+1 : 1 : 0.667 : 0.333 : 0.133 : 0.044 : \cdots,\ \ \text{sum} \approx 3.19 @@ 
+p_0 \approx 0.31,\ \ \text{busy} \approx 0.69 @@ 
+\tfrac{12 - 12 \times 0.69}{12} \approx 0.31 @@ calls in less calls finished
+\htmlClass{new}{\tfrac{6 \times 0.63}{12} \approx 0.31 \text{ lost}} @@ θ times the average on hold, the same
+  </pre>
+  <p data-pid="f34733">Give-up technique: <b>when each waiting customer leaves at rate θ, the step down from a state with n waiting is μ + nθ; the cut line gives steady chances for every arrival rate, and the share lost is what arrives less what the server finishes, over what arrives, which is also θ times the average number waiting over λ.</b> Customers who will not join a long line enter the same sums, by a smaller step up from the long states.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·logi4.5.1</span><span class="ph understand">understand</span>How do customers who give up keep a line steady even when arrivals match service, and what are the two ways to count the share lost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30logi46">
+  <h2 class="sthead"><span class="stno">30logi46</span>A Server Who Walks, and Callers Who Try Again</h2>
+  <p data-pid="76bfc9">Randy runs three ticket windows on a ferry quay alone. At each he serves until it is empty, then walks half a minute to the next. Travellers come to each window at 0.1 a minute, and services take 2 minutes on average, exponential: ρ = 0.6 in all.</p>
+  <p data-pid="3ec6ea">While a server works, the leftover work falls at rate 1, whatever order he takes people in; so any order that never idles while work waits leaves the same leftover work as one line, and the same weighted average wait. Walking is idle time while work waits, and adds a term. For equal windows served until empty, that term is s(1 − ρ/N)/(2(1 − ρ)) for a walk s round all N; its proof is not on the Ladder.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s windows">
+\tfrac{0.3 \times 8}{2 \times 0.4} = 3 \text{ min} @@ the spread-wait part, λ = 0.3, E S² = 8
+\tfrac{1.5\,(1 - 0.2)}{2 \times 0.4} = 1.5 \text{ min} @@ the walking part
+\htmlClass{new}{W = 4.5 \text{ min}} @@ 
+  </pre>
+  <p data-pid="0bdf7b">Jean’s booking line has no hold. A caller who finds it busy tries again later, after an exponential time of average 5 minutes, so θ = 0.2 a minute for each. Calls come at 0.2 a minute and take 3 minutes on average, exponential: ρ = 0.6. The line now idles while callers are waiting to try again.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s callers">
+\tfrac{0.2 \times 18}{2 \times 0.4} = 4.5 \text{ min} @@ the spread-wait part
+\tfrac{0.6}{0.2 \times 0.4} = 7.5 \text{ min} @@ the retry part
+\htmlClass{new}{W = 12 \text{ min}} @@ from first call to service
+  </pre>
+  <p data-pid="65939c">Conservation technique: <b>a server who never idles while work waits keeps the same leftover work whatever the order of service, so time lost to walking or to waiting for retries shows as an added term: for N equal lines served until empty with a walk s round them, the wait is the spread-wait plus s(1 − ρ/N)/(2(1 − ρ)); for blocked callers who retry at rate θ, it is the spread-wait plus ρ/(θ(1 − ρ)).</b> Both added terms are held in trust: their proofs are not on the Ladder.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·logi4.6.1</span><span class="ph understand">understand</span>Why does the order of service leave the leftover work unchanged when the server never idles, and where do walking and retries add to the wait?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30logi47">
+  <h2 class="sthead"><span class="stno">30logi47</span>Moves to Watch Out For</h2>
+  <p data-pid="2fe2d5">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{same average service, so the same wait}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the wait grows with the spread of service as well (30logi41)
+\text{perfectly steady service, so no wait}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; steady service halves the exponential wait; random arrivals still bunch (30logi41)
+\text{a tenth more capacity, a tenth less wait}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the busy-ness term ρ/(1 − ρ) falls much faster near full use (30logi42)
+\text{arrivals outpace service, so no steady chances}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a limited room or callers who give up keep the chances adding to 1 (30logi43)
+\text{breakdowns arrive at a fixed rate}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only running machines break; the rate falls as more are down (30logi44)
+\text{order the line by job, and the total leftover work falls}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; no order that keeps the server busy changes the leftover work (30logi46)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·logi4.7.1</span><span class="ph understand">understand</span>Which move above treats two counters with the same average service time as giving the same wait, and what else decides the wait?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">30·logi4.8.1</span><span class="tagq">do</span>Choose an arrival rate and a service time, and find the wait for steady, exponential and very variable service; then find the busy-ness at which steady service gives the same wait as exponential service at a lower busy-ness of your choosing.</div>
+  <div class="chq"><span class="chid">30·logi4.8.2</span><span class="tagq">make</span>Make a fleet of machines of your own with one repairer and then two, find the average number running in each case, and say when the second repairer pays.</div>
+  <div class="chq"><span class="chid">30·logi4.8.3</span><span class="tagq">converse</span>Steadier service shortens the wait at a counter fed by random arrivals. Decide whether a shorter wait measured at a counter shows that its service became steadier, and give a reason.</div>
+  <div class="chq"><span class="chid">30·logi4.8.4</span><span class="tagq">edge</span>Say what happens to the line of callers who give up when their patience grows without bound, and when it shrinks to nothing.</div>
+  <div class="chq"><span class="chid">30·logi4.8.5</span><span class="tagq">open</span>For a server who walks between lines that are not alike, the average wait at each line has no simple formula. Say what you could still find exactly, and how you would estimate the rest.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r30logi3.html">← 30·logi3 · how many stalls, lifts or spaces does a crowd need?</a><a href="r30logi5.html">30·logi5 · how do queues in a network pass customers on? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="4e1e3d">The spread-wait technique is the <b>Pollaczek-Khinchine formula</b> for the <b>M/G/1</b> queue; the leftover work is the <b>residual service time</b> or <b>unfinished work</b>, and that arrivals see time averages is <b>PASTA</b>. The variation is the <b>squared coefficient of variation</b> (SCV), and the steady clerk is the <b>M/D/1</b> queue. The three-factor technique is <b>Kingman’s formula</b>, also the <b>VUT equation</b>, for the <b>G/G/1</b> queue in <b>heavy traffic</b>. The limited room is the <b>M/M/1/K</b> queue, and p_K its <b>blocking probability</b>. A fixed fleet sharing repairers is the <b>machine repair</b> or <b>machine interference</b> problem, a <b>finite-source</b> queue. Giving up on hold is <b>reneging</b> or <b>abandonment</b>, patience its <b>patience time</b>, and the line with one agent the <b>M/M/1+M</b> queue, called <b>Erlang-A</b> with many agents; refusing to join is <b>balking</b>. The walking server is a <b>polling system</b>, serving until empty <b>exhaustive service</b>, the walk the <b>switchover time</b>, and the rule that order cannot change the leftover work the <b>work conservation</b> law, with the walking case the <b>pseudo-conservation law</b>. Callers who try again make a <b>retrial queue</b>, and those waiting to try again are in <b>orbit</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="b56361">Felix Pollaczek gave the wait for any spread of service in 1930, and Aleksandr Khinchin put it in its usual form in 1932. John Kingman gave the heavy-traffic approximation in 1961, and Wallace Hopp and Mark Spearman named it the VUT equation in 1996. Tore Engset studied a few sources sharing lines in 1918. Frank Haight wrote on balking in 1957 and on reneging in 1959, and Conny Palm studied impatient telephone callers in the 1940s. Leonard Kleinrock gave the conservation law in 1965; Onno Boxma and Wim Groenendijk extended it to polling with walking times in 1987. Callers who try again were studied for telephone lines from the 1950s, and Gennadi Falin and James Templeton gathered the results in 1997.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

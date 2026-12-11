@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>28·nav3 · How Does a Spacecraft Turn Without Pushing on Anything?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r28nav2.html">← 28·nav2 what can calculus read off a map?</a><a href="r28nav4.html">next: 28·nav4 how is an orbit found from a few sightings? →</a></p>
+  <div class="tags"><span class="tag vcls">orbits and space traffic</span><span class="tag nav">28·nav3 · navigation</span></div>
+  <h1>How Does a Spacecraft Turn Without Pushing on Anything?</h1>
+  <p data-pid="b13b02">How does a spacecraft turn without pushing on anything? 21space4 answered with wheels, tipping gyros, a spin, a long boom and coils, each worked about one axis by one number. Rung 27 made spin and turning push into vectors (27phys1, 27phys2), gave every body an inertia grid with three principal axes (27phys4), and found that every turn of space has one axis (27o2). With those, this page finds how far a wheel turns a craft and about which axis, turns a craft from one pointing to another about a single axis, finds the poses where tipping gyros cannot push one way, proves that coils set against the changing field always brake a tumble, stops a spin with two weights on cords, and writes a swung engine’s turning push as a cross (27k3).</p>
+  <p class="gesture" data-pid="d1d918">Keep the spin of everything aboard, as a vector, and ask what changes it: nothing from outside for wheels, gyros and weights, the earth’s field for coils, the engine for a swung nozzle. Then each question is a cross, a grid or a turn: which axis, which pose, which sign.</p>
+</header>
+
+<section class="class step" data-step="28nav31">
+  <h2 class="sthead"><span class="stno">28nav31</span>Wheels, and How Far the Craft Turns</h2>
+  <p data-pid="099d1c">Evita’s small craft floats with no outside twist and carries wheels along its axes. 21space41 found that the craft’s spin changes by minus the wheels’. As vectors (27phys2), the craft’s spin is its inertia grid Θ times its turning ω (27phys4), and Θω plus the wheels’ spin h stays fixed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one wheel along the first axis">
+\Theta\omega + h = L \text{, kept} @@ no outside twist (27phys2)
+\text{from still: } \omega = -\Theta^{-1} h @@ 
+\Theta = \begin{pmatrix} 100 & 20 \\ 20 & 200 \end{pmatrix},\ h = (2, 0) @@ kg m², two axes
+\omega = -\tfrac{1}{19\,600}(400,\ -40) @@ 27g2’s stand-in grid
+\htmlClass{new}{\omega \approx (-0.0204,\ 0.0020) \text{ rad/s}} @@ a turn about both axes
+  </pre>
+  <p data-pid="962089">So unless the wheel lies along a principal axis (27phys4), the craft turns partly about another axis. Now take one wheel along a principal axis, with inertia J about it, in a craft whose whole inertia about that axis, wheel included, is I. If the wheel turns at rate φ′ against the craft, kept spin gives Iω + Jφ′ = 0, so the craft turns at −Jφ′/I. Adding up over time (16), the craft’s angle is −J/I times the angle the wheel turns against it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: J = 0.02 kg m², I = 50 kg m², a quarter turn">
+\theta = -\tfrac{J}{I}\,\varphi @@ 
+\varphi = \tfrac{\pi}{2} \times \tfrac{50}{0.02} \approx 3927 \text{ rad} @@ 
+\htmlClass{new}{\approx 625 \text{ wheel turns, at any speed}} @@ 
+  </pre>
+  <p data-pid="227890">Wheel-angle technique: <b>with no outside twist Θω + h is kept, so a change h of the wheels’ spin turns a still craft at −Θ⁻¹h, about the wheel’s own axis only when that is a principal axis; along a principal axis the craft turns through −J/I times the angle the wheel turns against it, however fast the wheel is spun, and stops when the wheel stops.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·nav3.1.1</span><span class="ph understand">understand</span>Why does the angle a craft turns through depend only on how far its wheel turns and not how fast, and when does a wheel also turn the craft about another axis?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28nav32">
+  <h2 class="sthead"><span class="stno">28nav32</span>One Turn About One Axis</h2>
+  <p data-pid="d7518e">Jean must swing a telescope craft from one pointing to another. Its attitude is a frame (28nav1): the old frame’s grid R₁ and the new one’s R₂ turn earth parts into craft parts (28nav3), so the change is the single turn Q = R₂R₁ᵀ. By 27o2 every turn has an axis u with Qu = u, and an angle θ with 1 + 2cos θ equal to the sum down its middle.</p>
+  <pre class="lines" data-k="ember" data-label="this page: nose to where the wing was, wing to the floor, floor to the nose">
+Q = \begin{pmatrix} 0 & 0 & 1 \\ 1 & 0 & 0 \\ 0 & 1 & 0 \end{pmatrix} @@ 
+Q\,(1, 1, 1) = (1, 1, 1) @@ the axis
+1 + 2\cos\theta = 0,\ \theta = 120° @@ the middle sum
+\htmlClass{new}{\text{one turn of } 120° \text{, not two of } 90°} @@ 120° in place of 180°
+  </pre>
+  <p data-pid="ec261c">Turning about the one fixed axis covers the least angle. Along it the wheels or gyros speed the turn up at their largest rate α, coast at the top rate ω allowed, and brake the same way. Speeding up and braking each take ω/α and cover ω²/(2α); the coast covers the rest.</p>
+  <pre class="lines" data-k="ember" data-label="this page: α = 0.002 rad/s², ω = 0.02 rad/s, θ = 2.094 rad">
+\text{up and down: } 2 \times \tfrac{\omega^2}{2\alpha} = 0.2 \text{ rad} @@ in 20 s
+\text{coast: } (2.094 - 0.2)/0.02 \approx 94.7 \text{ s} @@ 
+\htmlClass{new}{T = \tfrac{\theta}{\omega} + \tfrac{\omega}{\alpha} \approx 104.7 + 10 = 114.7 \text{ s}} @@ 
+  </pre>
+  <p data-pid="39bf1f">If θ is less than ω²/α the craft never reaches the top rate, and the turn takes 2√(θ/α). The one-axis turn is the shortest in angle, though not always in time, since a craft can often turn faster about some axes than others. A large station can also follow a curved path on which the outside twists of gravity’s slope (21space45) do part of the work, so its gyros never fill and no propellant is burned; finding the best such path is a search over whole paths that this page does not work by hand.</p>
+  <p data-pid="e4b82a">From here on, a <i>one-axis turn</i> is a change of attitude made about the axis of Q. One-axis technique: <b>the change from attitude R₁ to attitude R₂ is the single turn Q = R₂R₁ᵀ, whose axis is the vector it keeps and whose angle has 1 + 2cos θ equal to its middle sum; a speed-up, coast and brake about that axis covers the least angle, in time θ/ω + ω/α when θ is more than ω²/α.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·nav3.2.1</span><span class="ph understand">understand</span>Why does a change between two attitudes come down to one turn about one axis, and how is the time of that turn found from the largest speeding-up and the top rate?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28nav33">
+  <h2 class="sthead"><span class="stno">28nav33</span>Tipping Gyros and the Directions They Cannot Push</h2>
+  <p data-pid="be98df">21space43 found that a wheel of spin store H tipped on its gimbal at rate Ω twists the craft by HΩ. Write it with vectors. Gyro i tips about a fixed gimbal axis gᵢ, and its spin hᵢ, of fixed length, turns about gᵢ, so it changes at δᵢ′ gᵢ × hᵢ, square to itself as 27k4 requires. The craft is twisted by minus the sum.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the twist from tip rates δᵢ′">
+\tau = -\textstyle\sum \delta_i' \, (g_i \times h_i) @@ 
+\tau = -A\,\delta' @@ column i of A is gᵢ × hᵢ
+\htmlClass{new}{A = \text{slope grid of the total spin}} @@ by the tip angles (28b2)
+  </pre>
+  <p data-pid="8b495a">Sarah’s small craft has two gyros, both tipping about the z axis, with spins H(cos δ₁, sin δ₁, 0) and H(cos δ₂, sin δ₂, 0). Then gᵢ × hᵢ = H(−sin δᵢ, cos δᵢ, 0), so they twist only in the xy plane, as 21space43 warned, and within it:</p>
+  <pre class="lines" data-k="ember" data-label="this page: the two columns, in x and y">
+\det = H^2(-\sin\delta_1\cos\delta_2 + \cos\delta_1\sin\delta_2) @@ 
+= H^2 \sin(\delta_2 - \delta_1) @@ 21’s difference formula
+\htmlClass{new}{0 \text{ when } \delta_2 = \delta_1 \text{ or } \delta_1 + \pi} @@ stuck
+  </pre>
+  <p data-pid="f87331">With both spins along x the total is 2H and full; with them opposite the total is 0; yet in both poses no tipping gives any twist along x, since each column gᵢ × hᵢ is square to its hᵢ. In general, where A’s columns lie in one plane there is a direction c square to all of them, and every spin is then as far along c, one way or the other, as its gimbal allows. These poses are like 28mech4’s stuck poses of an arm.</p>
+  <p data-pid="19fdce">With four or more gyros, the tip rates that A loses (27c1) change the angles and twist nothing, so the set can often be steered away from a stuck pose for free; at some stuck poses no such escape exists, and the steering keeps well away from them. From here on, a <i>stuck pose</i> is a set of gimbal angles where A’s columns lie in one plane. Stuck-pose technique: <b>the twist from tipping gyros is −Aδ′, with column i of A equal to gᵢ × hᵢ; where those columns lie in one plane there is a direction in which no tip rates give any twist, the direction along which every spin is as far as its gimbal allows; tip rates that A loses move the gimbals without twisting the craft, and the steering keeps away from stuck poses.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·nav3.3.1</span><span class="ph understand">understand</span>Why can a set of tipping gyros be unable to twist a craft in some direction even when their total spin is far from full, and how do spare gyros help?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28nav34">
+  <h2 class="sthead"><span class="stno">28nav34</span>Coils That Always Brake a Tumble</h2>
+  <p data-pid="3bbc09">21space46 found that a coil in the earth’s field twists the craft, always square to the field, and 21space47 stopped a tumble by driving the coils against the change of the measured field. With the cross (27k3), a coil of strength m, a vector along its axis of size NIA, twists the craft by τ = m × B in the field B.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a coil of 10 A m² square to a field of 30 µT">
+|\tau| = 10 \times 3 \times 10^{-5} = 3 \times 10^{-4} \text{ N m} @@ small, and steady
+  </pre>
+  <p data-pid="7a763f">Terry’s craft tumbles at ω, far faster than its orbit turns, so seen from the craft the earth’s field turns the other way: its rate of change measured aboard is −ω × B, by 27k4’s rule for a vector of fixed length. Set the coil by that measured change, m = −k times it, with k > 0. The twist does work on the tumble at ω · τ (27phys1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the sign of the work">
+m = k\,(\omega \times B) @@ 
+\tau = k\,(\omega \times B) \times B @@ 
+\omega \cdot \big((\omega \times B) \times B\big) = (\omega \times B)\cdot(B \times \omega) @@ a · (b × c) = det[a b c], kept by a cyclic shift (27e)
+\htmlClass{new}{\omega \cdot \tau = -k\,|\omega \times B|^2 \le 0} @@ energy only leaves
+  </pre>
+  <p data-pid="b82568">So the tumble’s energy never rises, and falls while ω has any part square to the field. Spin along the field is not braked, since ω × B is then 0, but the field’s direction swings as the craft goes round its orbit (21space46), so no spin stays along it for long. The rule needs only a field reader and coils; it does not need to know the attitude.</p>
+  <p data-pid="fc146e">Field-brake technique: <b>a coil of strength m in a field B twists by m × B; set m = −k times the field’s rate of change measured aboard, with k > 0, and the twist k(ω × B) × B takes energy from the tumble at k|ω × B|², never adding any; spin along the field is left until the field’s direction swings.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·nav3.4.1</span><span class="ph understand">understand</span>Why does setting a coil against the measured change of the field always take energy out of a tumble, and which spin does it leave alone?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28nav35">
+  <h2 class="sthead"><span class="stno">28nav35</span>Weights on Cords Carry the Spin Off</h2>
+  <p data-pid="33b1e7">Mike’s probe leaves its rocket spinning fast about its axis, and must stop. Two weights, of mass m together, sit on its rim at radius R, each on a cord wound round the rim. Let go, they swing out and the cords unwind; at full length the cords slip off their hooks and the weights fly away with the spin, using no propellant.</p>
+  <p data-pid="ca1f54">Choose the cord length ℓ so the craft is left still. At that moment each cord is straight, touching the rim, and the rim is not turning, so each weight moves square to its cord; its place is R along the radius plus ℓ along the cord, and its spin about the axis is ℓ times its mass times its speed v (27phys2, 27k3). Kept spin and kept energy (27phys3) give two equations, with I the craft’s inertia about its axis without the weights.</p>
+  <pre class="lines" data-k="ember" data-label="this page: kept spin and kept energy">
+(I + mR^2)\,\omega_0 = m\,\ell\,v @@ spin before and after
+(I + mR^2)\,\omega_0^2 = m\,v^2 @@ twice the energy
+v = \omega_0 \sqrt{(I + mR^2)/m} @@ from the second
+\htmlClass{new}{\ell = \sqrt{(I + mR^2)/m}} @@ no ω₀ left
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: I = 4 kg m², R = 0.5 m, m = 1 kg">
+\ell = \sqrt{(4 + 0.25)/1} \approx 2.06 \text{ m} @@ 
+\htmlClass{new}{\text{the same at any starting spin}} @@ 
+  </pre>
+  <p data-pid="a8558d">Shorter cords leave some spin; longer ones turn the craft the other way. Spin about the widest axis (21space44) and a long boom (21space45) hold a craft steady without wheels; the weights undo a spin once it is no longer wanted. Cord technique: <b>weights of mass m on cords wound round a rim of radius R, let go and released at full length, carry off a craft’s spin; kept spin and kept energy leave the craft still exactly when the cords are √((I + mR²)/m) long, whatever the starting spin.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·nav3.5.1</span><span class="ph understand">understand</span>Why does the cord length that stops a spinning craft not depend on how fast it was spinning?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28nav36">
+  <h2 class="sthead"><span class="stno">28nav36</span>A Swung Engine, as a Cross</h2>
+  <p data-pid="391116">21space21 found that a rocket engine swung by δ pushes sideways by T sin δ, turns the vehicle by that push times the distance to the balance point, and loses T(1 − cos δ) along the axis. With the cross (27k3), let the nose be x and the engine’s pivot be at r = (−ℓ, 0, 0) from the balance point. Randy’s engine is swung by small angles a sideways and b up or down, so its thrust is about T(1, a, b).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the turning push">
+\tau = r \times T(1, a, b) @@ 
+= T\,(0,\ \ell b,\ -\ell a) @@ the cross technique (27k3)
+\htmlClass{new}{\text{no part about the nose}} @@ one engine cannot roll (21space22)
+  </pre>
+  <p data-pid="df66f8">The loss along the axis is second order: by the hug of degree 2 (28n1), 1 − cos δ is about δ²/2. And as propellant burns, the balance point moves; a thrust line that misses it by e turns the vehicle by Te, so the engine is held at about δ = e/ℓ to cancel that, and the angle is renewed as e and ℓ change.</p>
+  <pre class="lines" data-k="ember" data-label="this page: T = 100 kN, ℓ = 10 m, δ = 2° ≈ 0.0349 rad">
+|\tau| \approx 100\,000 \times 10 \times 0.0349 \approx 34.9 \text{ kN m} @@ 
+\text{loss} \approx 100\,000 \times 0.0349^2/2 \approx 61 \text{ N} @@ about 0.06%
+\htmlClass{new}{e = 5 \text{ cm}:\ \delta \approx 0.05/10 = 0.005 \text{ rad}} @@ the hold angle
+  </pre>
+  <p data-pid="da1b76">Swung-engine technique: <b>the turning push of a swung engine is r × T, the arrow from the balance point to the pivot crossed with the thrust, so small swings a and b give turning pushes −Tℓa and Tℓb about the two cross axes and none about the long axis; the push lost along the axis is only about Tδ²/2, and a held swing of about e/ℓ keeps the thrust line through a balance point that sits e off the axis.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·nav3.6.1</span><span class="ph understand">understand</span>Why does a swung engine give turning push about the two cross axes but none about the long axis, and why is the push it loses so small?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28nav37">
+  <h2 class="sthead"><span class="stno">28nav37</span>Moves to Watch Out For</h2>
+  <p data-pid="9ff2aa">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a wheel turns the craft about the wheel’s axis}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only along a principal axis; otherwise −Θ⁻¹h has other parts (28nav31)
+\text{a faster wheel turns the craft further}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the angle is −J/I times the wheel’s angle, whatever its speed (28nav31)
+\text{heading, pitch, roll as three turns}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but one turn about the axis of Q covers less angle (28nav32)
+\text{total spin below full, so any twist}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; at a stuck pose some direction gets none, even with a total of 0 (28nav33)
+\text{coils brake a spin along the field}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; ω × B is 0 there; wait for the field to swing (28nav34)
+\text{longer cords stop the spin better}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; past √((I + mR²)/m) they turn the craft the other way (28nav35)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·nav3.7.1</span><span class="ph understand">understand</span>Which move above expects coils to brake a spin along the field line, and what supplies that axis instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">28·nav3.8.1</span><span class="tagq">do</span>Choose an inertia grid and a change of the wheels’ spin, find how a still craft starts to turn, and say whether it turns only about the wheel’s axis.</div>
+  <div class="chq"><span class="chid">28·nav3.8.2</span><span class="tagq">make</span>Make up two attitudes as frames, find the single turn between them, its axis and its angle, and the time of a speed-up, coast and brake with rates of your choosing.</div>
+  <div class="chq"><span class="chid">28·nav3.8.3</span><span class="tagq">converse</span>A one-axis turn covers the least angle between two attitudes. Decide whether it must also take the least time, and give a reason.</div>
+  <div class="chq"><span class="chid">28·nav3.8.4</span><span class="tagq">edge</span>Say what the cord technique asks for when the weights are very light beside the craft, and what that means for a real design.</div>
+  <div class="chq"><span class="chid">28·nav3.8.5</span><span class="tagq">open</span>Tipping gyros have stuck poses with no free escape. Say how you would search a set of four gyros for such poses, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r28nav2.html">← 28·nav2 · what can calculus read off a map?</a><a href="r28nav4.html">28·nav4 · how is an orbit found from a few sightings? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="63f2ef">The wheels are <b>reaction wheels</b> or <b>momentum wheels</b>, and keeping Θω + h is the <b>conservation of angular momentum</b>; the inertia grid is the <b>inertia tensor</b> and its axes the <b>principal axes</b>. The one-axis turn is an <b>eigenaxis slew</b> or <b>eigenvector slew</b>; the axis and angle of a turn are its <b>axis-angle</b> form, named for Euler’s rotation result; the speed-up, coast and brake is a <b>bang-coast-bang</b> or trapezoidal rate profile; and the curved path that lets gravity help is the <b>zero-propellant maneuver</b> (ZPM). Tipping gyros are <b>control moment gyroscopes</b> (CMGs), here <b>single-gimbal</b>; the grid A is the <b>CMG Jacobian</b>; a stuck pose is a <b>singularity</b>, with the full one an <b>external</b> or <b>saturation singularity</b> and the others <b>internal singularities</b>; and tip rates that A loses are <b>null motion</b>. Coils are <b>magnetorquers</b> or <b>torque rods</b>, the coil’s strength its <b>magnetic dipole moment</b>, and the field brake the <b>B-dot</b> control law for <b>detumbling</b>. The weights on cords are <b>yo-yo de-spin</b>. Spin about the widest axis is <b>spin stabilisation</b> and the long boom <b>gravity-gradient stabilisation</b>. The swung engine is <b>gimbaled thrust</b>, a kind of <b>thrust vector control</b>, and the balance point the <b>centre of mass</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="c3d614">Leonhard Euler showed in 1775 that every turn of a body about a fixed point is a turn about one axis. Skylab carried three large tipping gyros in 1973, and the International Space Station holds its attitude with four. A. Craig Stickler and Kyle Alfriend described the B-dot law for magnetic detumbling in the 1970s. Weights on cords were devised at the Jet Propulsion Laboratory and have flown since the late 1950s. Nazareth Bedrossian and colleagues planned the zero-propellant maneuvers that turned the International Space Station by 90° in November 2006 and by 180° in March 2007.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

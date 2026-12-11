@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>28·nav2 · What Can Calculus Read Off a Map?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r28mech2.html">← 28·mech2 how does heat leave through fins and glow?</a><a href="r28nav3.html">next: 28·nav3 how does a spacecraft turn without pushing on anything? →</a></p>
+  <div class="tags"><span class="tag vcls">charts and maps</span><span class="tag nav">28·nav2 · navigation</span></div>
+  <h1>What Can Calculus Read Off a Map?</h1>
+  <p data-pid="e92f34">What can calculus read off a map? A height map is a grid of numbers, one ground height for each cell, and rung 28’s partial slopes can be read straight off it. From them come how steep the ground is and which way it faces, where the rain runs and how much ground drains through each place, and where the soil stays wet. Under the ground a layer of rock is a tilted plane, fixed by three boreholes, and where it meets the surface it draws bands and Vs on a geological map. And an arm with a wheel, traced round a lake on the map, rolls by exactly the lake’s area. This page reads partial slopes as differences (28a2), uses the uphill vector and its level curves (28g1), takes rung 17’s logs and rung 21’s tangent and sine, solves a plane by 27l’s elimination, and proves 21comp37’s area wheel by the swirl technique (28l2).</p>
+  <p class="gesture" data-pid="944c5b">Treat the map as a function of two inputs. Its uphill vector tells steepness, facing and where water goes; its level curves are where it equals something; a plane under it is three numbers fixed by three places; and a total round an outline is a total of swirl inside. Each reading is then a short sum on the grid.</p>
+</header>
+
+<section class="class step" data-step="28nav21">
+  <h2 class="sthead"><span class="stno">28nav21</span>Slope and Facing From a Height Grid</h2>
+  <p data-pid="8fb8e9">Terry has a height map of a hillside: a grid of cells 10 m across, each holding the ground’s height. Round one cell the heights are 104 m to the east, 100 m to the west, 98 m to the north and 102 m to the south. From here on, a <i>height grid</i> is such a map.</p>
+  <p data-pid="520e9d">Each partial slope (28a2) is read as a difference: the height one cell east less the height one cell west, over the distance between those two cells, and the same from south to north. The two make the uphill vector (28g1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: one cell of the hillside">
+z_x \approx \tfrac{104 - 100}{20} = 0.2 @@ east less west, over 2 cells
+z_y \approx \tfrac{98 - 102}{20} = -0.2 @@ north less south
+\nabla z \approx (0.2,\ -0.2) @@ uphill: toward the south-east
+|\nabla z| \approx 0.283 @@ 28 m up for each 100 m across
+\htmlClass{new}{-\nabla z = (-0.2,\ 0.2):\ \text{faces } 315°} @@ north-west
+  </pre>
+  <p data-pid="6533fa">By 28g1 the uphill vector points straight up the slope, and its length is the steepest rise for each metre across, the tangent of the slope’s angle (21): here about 15.8°. Water and shadow run the other way, so the ground faces along minus the uphill vector; read as a bearing from north, as 20nav read headings, that is the cell’s facing. A flat cell has no facing.</p>
+  <p data-pid="549d1e">From here on, the <i>steepness</i> of a cell is the length of its uphill vector and its <i>facing</i> is the bearing of minus that vector. Slope technique: <b>read each partial slope of a height grid as the height of the next cell one way less the height of the next cell the other way, over twice the spacing; the uphill vector they make has the steepness as its length, the tangent of the slope’s angle, and the ground faces the opposite way, read as a bearing.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·nav2.1.1</span><span class="ph understand">understand</span>Why does the length of the uphill vector built from a height grid give the steepness, and why is the facing read from minus that vector?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28nav22">
+  <h2 class="sthead"><span class="stno">28nav22</span>Where the Water Goes</h2>
+  <p data-pid="83b941">Rain on Joy’s height grid runs downhill. A simple rule follows it: each cell sends all its water to the one of its eight neighbours with the steepest drop, the fall in height over the distance, where a corner neighbour is √2 cell widths away. The table gives nine cells one unit apart, each with its height, its way out, and a count explained below.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th></th><th>west</th><th>middle</th><th>east</th></tr>
+    <tr><th>north</th><td>9 ↘ 1</td><td>8 ↘ 1</td><td>7 ↓ 1</td></tr>
+    <tr><th>middle</th><td>8 ↘ 1</td><td>6 ↘ 2</td><td>5 ↓ 3</td></tr>
+    <tr><th>south</th><td>7 → 1</td><td>5 → 3</td><td>3 out, 9</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: the middle cell’s choice">
+\text{to 5, east: } (6 - 5)/1 = 1 @@ 
+\text{to 3, south-east: } (6 - 3)/\sqrt2 \approx 2.12 @@ steepest
+\text{to 5, south: } (6 - 5)/1 = 1 @@ 
+\htmlClass{new}{\text{corner count: } 1 + 2 + 3 + 3 = 9} @@ itself and all it is fed
+  </pre>
+  <p data-pid="d4ea64">Now count. Take the cells from highest to lowest. Each counts 1 for itself and passes its total on to the cell it drains to, so by the time a cell is reached, everything upslope of it has already arrived. From here on, a cell’s <i>drain count</i> is that total; times the area of a cell, it is the ground that drains through the cell. Cells with large counts line up as streams.</p>
+  <p data-pid="721f1b">The cells whose paths reach one chosen cell are its <i>catchment</i>, and the line between two catchments is a <i>divide</i>, running along ridges, where the uphill vectors on either side point toward it (28g1). A pit, a cell lower than all eight neighbours, traps water; real grids have false pits from rounding, so they are filled to the height of their lowest rim before counting. Flow technique: <b>send each cell’s water to the neighbour with the steepest drop, the fall over the distance; fill pits first; take cells from highest to lowest, each passing on one plus all it has received; the count times a cell’s area is the ground draining through it, and the cells that drain to one cell make its catchment.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·nav2.2.1</span><span class="ph understand">understand</span>Why must the cells be taken from highest to lowest when the drain counts are passed on, and why are pits filled first?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28nav23">
+  <h2 class="sthead"><span class="stno">28nav23</span>Where the Ground Stays Wet</h2>
+  <p data-pid="df8026">Mike wants to know where a field will be soggy. Two things make a cell wet: much ground draining into it, and too gentle a slope to send the water on. So divide the upslope ground by the cell’s steepness (footing 1), and take the log (17) to tame a range that runs over many powers of ten.</p>
+  <p data-pid="9fd1bf">The upslope ground is counted for each metre of the width the water crosses: the drain count (footing 2) times a cell’s area, over a cell’s width. The steepness is the tangent of the slope’s angle.</p>
+  <pre class="lines" data-k="ember" data-label="this page: cells 10 m across">
+\text{valley: } a = 200 \times 100/10 = 2000 \text{ m} @@ drain count 200
+\ln(2000/0.05) = \ln 40\,000 \approx 10.6 @@ steepness 0.05
+\text{hillside: } a = 3 \times 100/10 = 30 \text{ m} @@ drain count 3
+\htmlClass{new}{\ln(30/0.3) = \ln 100 \approx 4.6} @@ steepness 0.3
+  </pre>
+  <p data-pid="1921ff">High numbers mark hollows and valley floors, low ones ridges and steep sides. A flat cell would divide by 0, so a small least steepness is set. The number assumes that the water below ground follows the surface and that the soil is alike everywhere, so it is checked against places known to be wet.</p>
+  <p data-pid="049131">From here on, the <i>wetness number</i> of a cell is ln(a/s), with a the upslope ground for each metre of width and s the steepness. Wetness technique: <b>the wetness number ln(a/s) grows with the ground draining into a cell and shrinks with its steepness; it ranks cells by how readily they gather water, with a least steepness set for flat cells, and it holds only where soil and ground water behave alike.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·nav2.3.1</span><span class="ph understand">understand</span>Why does the wetness number divide the upslope ground by the steepness, and why is the log taken?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28nav24">
+  <h2 class="sthead"><span class="stno">28nav24</span>A Buried Layer From Three Boreholes</h2>
+  <p data-pid="c473b3">Randy drills three boreholes to a buried layer of sandstone. From hole A, hole B is 400 m east and hole C is 300 m north. Taking each hole’s ground height less the depth where it met the layer, the layer’s top lies at heights 100 m, 80 m and 70 m. Over ground this small the layer is flat but tilted: a plane.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the plane z = z₀ + px + qy">
+A\ (0, 0):\ z_0 = 100 @@ 
+B\ (400, 0):\ 100 + 400p = 80,\ p = -0.05 @@ 
+C\ (0, 300):\ 100 + 300q = 70,\ q = -0.1 @@ 
+\nabla z = (-0.05,\ -0.1) @@ the uphill vector (28g1)
+\tan(\text{slant}) = |\nabla z| \approx 0.112 @@ slant about 6.4°
+\htmlClass{new}{-\nabla z = (0.05,\ 0.1):\ \text{bearing } 027°} @@ the way it runs down
+  </pre>
+  <p data-pid="d73170">Holes in general places give three equations in z₀, p and q, solved by elimination (27l); or the cross of the arrows from A to B and from A to C stands square to the plane (27k3) and gives the same p and q. Three holes on one line leave the plane free to turn about that line, and the elimination meets a lead of 0. The plane’s level lines run square to its uphill vector (28g1), here along bearings of about 117° and 297°.</p>
+  <p data-pid="8c1724">From here on, the <i>level bearing</i> of a layer is the bearing of its level lines, its <i>slant</i> the angle of its steepest line below the level, and its <i>slant direction</i> the bearing that line runs down. Three-hole technique: <b>three heights of a plane layer at three places not on one line fix the plane z = z₀ + px + qy; its uphill vector (p, q) gives the slant by tan(slant) = |(p, q)|, the slant direction as the bearing of −(p, q), and the level bearing square to it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·nav2.4.1</span><span class="ph understand">understand</span>How do the heights of a layer at three places fix its level bearing and its slant, and why must the three places not lie on one line?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28nav25">
+  <h2 class="sthead"><span class="stno">28nav25</span>Where a Tilted Layer Meets the Ground</h2>
+  <p data-pid="1d0aa0">Where Sarah’s layer reaches the surface it shows as a band of rock on the map. The band’s edge is where the ground’s height equals the layer’s height: the level curve at 0 of the ground’s height less the layer’s (28g1). From here on, that band is the layer’s <i>showing</i>.</p>
+  <p data-pid="59b767">On level ground the layer’s top and bottom cut the surface in two parallel lines. A layer t thick at slant δ shows a band wider than t, since the thickness is measured square to the layer: the thickness is the band’s width times sin δ (21).</p>
+  <pre class="lines" data-k="ember" data-label="this page: a layer 20 m thick, on level ground">
+w = t / \sin\delta @@ 
+\delta = 30°:\ w = 20/0.5 = 40 \text{ m} @@ 
+\delta = 90°:\ w = 20 \text{ m} @@ upright: the true thickness
+\htmlClass{new}{\delta \to 0:\ w \text{ grows without bound}} @@ a flat layer spreads wide
+  </pre>
+  <p data-pid="96479e">In a valley the band bends into a V. Walk down a valley floor of height f(x), with sides that rise k for each metre of distance s from the stream, and a layer whose height under the stream is L(x). The layer shows on a side where f(x) + ks = L(x).</p>
+  <pre class="lines" data-k="ember" data-label="this page: where the layer shows on a valley side">
+s = \big(L(x) - f(x)\big)/k @@ 
+s \ge 0 \text{ only where } L(x) \ge f(x) @@ the arms of the V
+\text{flat layer: } L - f \text{ grows downstream} @@ the V points upstream
+\htmlClass{new}{\text{falls faster than floor: grows upstream}} @@ the V points down the slant
+  </pre>
+  <p data-pid="dba5a6">So the V points down the slant only when the layer slants downstream more steeply than the valley floor; flat layers, layers slanting upstream and layers slanting downstream more gently all make Vs that point upstream, and an upright layer crosses straight. Read backward, the two rules let a map reader draw the section under the map: the V gives the slant direction, and the width with the slant gives the thickness. A map of curves of equal thickness of one layer is drawn from many holes the same way. Showing technique: <b>a layer shows where the ground’s height equals the layer’s; on level ground its band is t/sin δ wide; crossing a valley it makes a V that points down the slant only when it slants downstream more steeply than the valley floor, and otherwise points upstream.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·nav2.5.1</span><span class="ph understand">understand</span>Why does a layer that crosses a valley make a V on the map, and what decides which way the V points?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28nav26">
+  <h2 class="sthead"><span class="stno">28nav26</span>Area by Tracing</h2>
+  <p data-pid="29190a">Claire measures a lake on a map by tracing its shore with an arm and wheel, as in 21comp37: an arm of length L with one end kept on a straight guide and the other end traced round the outline, and a wheel on the arm that rolls only for sideways motion. 21comp37 found that the arm sweeps the area; the swirl technique (28l2) shows why the wheel’s roll measures it.</p>
+  <p data-pid="414244">Let the guide be the x axis and the traced end be at (x, y). The arm then points along (√(L² − y²), y)/L, and the wheel rolls by the part of the tracer’s motion square to the arm: a total along the path (28l1) of the field F of unit vectors square to the arm.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the field the wheel totals">
+F = \big(-y,\ \sqrt{L^2 - y^2}\big)/L @@ square to the arm
+P = -y/L,\ \ Q \text{ holds no } x @@ 
+Q_x - P_y = 0 + 1/L @@ the swirl, the same everywhere
+\htmlClass{new}{\text{roll} = \oint F \cdot dr = \text{area}/L} @@ the swirl technique (28l2)
+  </pre>
+  <p data-pid="e55b71">The wheel sits on the arm, a little way from the tracer, so it also rolls by that distance times each small turn of the arm; round a closed outline the arm comes back to its first angle, and that part adds to 0. An arm pivoted about a fixed point in place of the guide gives the same result, with one fixed circle’s area added when the pivot lies inside the outline.</p>
+  <pre class="lines" data-k="ember" data-label="this page: L = 20 cm, a roll of 3 cm, scale 1 : 25 000">
+\text{area} = 20 \times 3 = 60 \text{ cm}^2 @@ on the map
+1 \text{ cm}^2 = 250 \text{ m} \times 250 \text{ m} = 0.0625 \text{ km}^2 @@ 
+\htmlClass{new}{60 \times 0.0625 = 3.75 \text{ km}^2} @@ on the ground
+  </pre>
+  <p data-pid="791400">Tracing technique: <b>a wheel on an arm, rolling only for sideways motion, totals round the outline the field of unit vectors square to the arm; that field’s swirl is 1/L everywhere, so by the swirl technique the roll is the area over L, and the arm’s own turning adds nothing round a closed loop.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·nav2.6.1</span><span class="ph understand">understand</span>Why does a wheel that rolls only for sideways motion, carried round an outline on an arm, record the area inside?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28nav27">
+  <h2 class="sthead"><span class="stno">28nav27</span>Moves to Watch Out For</h2>
+  <p data-pid="51572b">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{steepness} = z_x + z_y\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it is the length of the uphill vector, √(z_x² + z_y²) (28nav21)
+\text{facing along } \nabla z\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the ground faces downhill, along minus the uphill vector (28nav21)
+\text{drain counts passed on in any order}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; take the highest cells first, so everything upslope has arrived (28nav22)
+\text{wetness number on a flat cell}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a steepness of 0 divides by 0; set a least steepness (28nav23)
+\text{band width} = \text{thickness}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; on level ground the band is t/sin δ, wider unless upright (28nav25)
+\text{every V points downstream}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only for a layer slanting downstream more steeply than the floor (28nav25)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·nav2.7.1</span><span class="ph understand">understand</span>Which move above reads the band of a slanting layer as its thickness, and what corrects it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">28·nav2.8.1</span><span class="tagq">do</span>Make a height grid of nine cells with heights of your choosing, find the middle cell’s steepness and facing, the way each cell drains, and each drain count.</div>
+  <div class="chq"><span class="chid">28·nav2.8.2</span><span class="tagq">make</span>Choose three borehole places and the layer’s height in each, and find the level bearing, the slant and the slant direction.</div>
+  <div class="chq"><span class="chid">28·nav2.8.3</span><span class="tagq">converse</span>A cell with much ground draining into it and a gentle slope has a large wetness number. Decide whether a large wetness number must mean a large drain count, and give a reason.</div>
+  <div class="chq"><span class="chid">28·nav2.8.4</span><span class="tagq">edge</span>Say what the steepest-drop rule does on a perfectly flat stretch of a height grid, and suggest a way to route the water across it.</div>
+  <div class="chq"><span class="chid">28·nav2.8.5</span><span class="tagq">open</span>The steepest-drop rule sends all of a cell’s water one way. Say how you would test whether sharing it among several lower neighbours gives truer streams, and what you would measure.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r28mech2.html">← 28·mech2 · how does heat leave through fins and glow?</a><a href="r28nav3.html">28·nav3 · how does a spacecraft turn without pushing on anything? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="a0eea2">A height grid is a <b>digital elevation model</b> (DEM) or <b>raster elevation model</b>; reading partial slopes from neighbouring cells is a <b>central difference</b>, a kind of <b>finite difference</b>. The steepness is the <b>slope</b> or <b>slope gradient</b> and the facing the <b>aspect</b>. The steepest-drop rule is the <b>D8 flow direction</b> method, the drain count is <b>flow accumulation</b>, a catchment a <b>drainage basin</b> or <b>watershed</b>, a divide a <b>drainage divide</b>, and filling pits is <b>depression filling</b> or <b>sink filling</b>. The wetness number is the <b>topographic wetness index</b> (TWI), also the <b>compound topographic index</b>, and the upslope ground for each metre of width the <b>specific catchment area</b>. Three boreholes to one layer is the <b>three-point problem</b>; the level bearing is the <b>strike</b>, the slant the <b>dip</b> or <b>true dip</b>, and the slant direction the <b>dip direction</b>. The showing is the layer’s <b>outcrop</b>, the rule for valleys the <b>rule of Vs</b>, the band’s width the <b>outcrop width</b>, the section under the map a <b>geological cross-section</b>, and the map of equal thickness an <b>isopach map</b>; all are read from a <b>geological map</b>. The arm and wheel is a <b>planimeter</b>, with a straight guide a <b>linear planimeter</b> and with a pivot a <b>polar planimeter</b>; the swirl technique carries the name of <b>Green</b>, as Green’s formula in the plane.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="7dab66">William Smith published the first geological map of a whole country, of England and Wales, in 1815. Johann Martin Hermann built a planimeter in 1814, and Jakob Amsler made the polar planimeter in 1854; George Green gave the swirl technique in 1828. Keith Beven and Mike Kirkby introduced the topographic wetness index with their TOPMODEL in 1979, and John O’Callaghan and David Mark set out the D8 rule for drawing streams from a height grid in 1984.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

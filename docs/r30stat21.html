@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30·stat21 · Why Do the Rich Get Richer in a Draw?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r30stat20.html">← 30·stat20 where does a wandering step end up?</a><a href="r30stat22.html">next: 30·stat22 when should you stop and take what you have? →</a></p>
+  <div class="tags"><span class="tag vcls">probability</span><span class="tag stat">30·stat21 · statistics</span></div>
+  <h1>Why Do the Rich Get Richer in a Draw?</h1>
+  <p data-pid="349347">Why do the rich get richer in a draw? Grab sweets from a tin in the dark and the big ones come out first. Watch people come into a café and most sit at tables already busy, while a new table is started less and less often. Watch a website grow and new pages link mostly to pages that already have many links. In each, a weight sets the chance of a draw, and in the last two each draw adds to the weight that won it. 30math27’s jar, where each drawn marble brings another of its colour, was the first case. This page works a draw with weights ball by ball, counts the tables in a room where newcomers join big tables, and finds why a growing network has a few great hubs, with 30f3’s whole chance, 22f4’s harmonic sum and 24f’s parting of the letters.</p>
+  <p class="gesture" data-pid="4d9695">Make each chance a weight over the total weight left, and work one draw at a time. When a draw adds to the weight that won it, the big grow faster than the small, so a few kinds come to hold most of the draws, and something new turns up ever more rarely.</p>
+</header>
+
+<section class="class step" data-step="30stat211">
+  <h2 class="sthead"><span class="stno">30stat211</span>Draws That Favour the Heavy</h2>
+  <p data-pid="ed5953">Evita’s tin holds two big sweets and two small. She takes two in the dark, one after the other, and a big one is twice as likely to come to hand as a small one. From here on, a ball’s <i>weight</i> is how much likelier it is to be drawn than a plain ball: each draw takes a ball with chance its weight over the total weight left in the tin.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two from the tin, big weight 2">
+\text{big, big}:\ \tfrac46 \cdot \tfrac24 = \tfrac13 @@ weights 4 of 6, then 2 of 4
+\text{big, small}:\ \tfrac46 \cdot \tfrac24 = \tfrac13 @@ 
+\text{small, big}:\ \tfrac26 \cdot \tfrac45 = \tfrac4{15} @@ 
+\text{small, small}:\ \tfrac26 \cdot \tfrac15 = \tfrac1{15} @@ 
+\htmlClass{new}{\text{one of each}:\ \tfrac13 + \tfrac4{15} = \tfrac35} @@ the branch-product technique (30l2)
+  </pre>
+  <p data-pid="91263b">With every weight 1 the tin is a plain draw, and counting equally likely pairs (30l1) gives 1/6 for two big, 2/3 for one of each and 1/6 for two small. The weight pulls the count toward big, but not by doubling: two big has twice the plain chance, two small less than half. A weight acts on each draw as balls leave, so the chances must be worked draw by draw.</p>
+  <p data-pid="ca34aa">For a larger tin, a tree is too big to draw. Write f_n(k) for the chance of k heavy balls in the first n draws. Each next draw depends only on what is left, so the whole-chance technique (30f3) gives the next row from the last.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one row of chances from the last">
+f_{n+1}(k) = f_n(k-1)\,h_{n,k-1} + f_n(k)\,(1 - h_{n,k}) @@ 
+h_{n,k} = \tfrac{w\,(a - k)}{w\,(a - k) + (b - n + k)} @@ heavy next, after k of n
+\htmlClass{new}{a \text{ heavy of weight } w,\ b \text{ plain of weight } 1} @@ 
+  </pre>
+  <p data-pid="e5e1b9">Weighted-draw technique: <b>when balls are drawn one at a time without putting back and each draw takes a ball with chance its weight over the weight left, the chance of each count is built draw by draw, the next row from the last by the whole-chance technique; heavy balls come out early, and the counts lean toward them, though not in proportion to their weight.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat21.1.1</span><span class="ph understand">understand</span>Why must the chances of a draw with weights be worked one draw at a time, and why does a weight of two not double the chance of a count?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat212">
+  <h2 class="sthead"><span class="stno">30stat212</span>Join a Big Table, or Start a New One</h2>
+  <p data-pid="be4e5b">Sarah watches people come into a long café. The first sits at a table. Each later one joins a table already in use with chance its number of people over n + α, where n are already seated, or starts a new table with chance α over n + α. From here on, α is the <i>newness weight</i>: the weight of an empty table.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three people, newness weight 1">
+\text{all at one table}:\ 1 \cdot \tfrac12 \cdot \tfrac23 = \tfrac13 @@ 
+\text{two and one}:\ 3 \times \tfrac16 = \tfrac12 @@ any one of the three alone
+\text{all apart}:\ 1 \cdot \tfrac12 \cdot \tfrac13 = \tfrac16 @@ 
+\htmlClass{new}{\text{average tables}:\ \tfrac13 + 1 + \tfrac12 = \tfrac{11}{6} = 1 + \tfrac12 + \tfrac13} @@ 
+  </pre>
+  <p data-pid="8e0366">Person i + 1 starts a new table with chance α/(α + i), so by the average-adds technique (30g1) the average number of tables is the sum of those chances. With α = 1 it is the harmonic sum, which keeps within 1 of ln n (22f4): new tables come ever more rarely, and big tables, drawing more, grow faster.</p>
+  <pre class="lines" data-k="ember" data-label="this page: tables after n people">
+E\,K_n = \textstyle\sum_{i=0}^{n-1} \tfrac{\alpha}{\alpha + i} @@ 
+\alpha = 1:\ 1 + \tfrac12 + \cdots + \tfrac1n \approx \ln n + 0.577 @@ 22f4
+\htmlClass{new}{n = 1000:\ \text{about } 7.5 \text{ tables}} @@ 
+  </pre>
+  <p data-pid="647de1">The café is 30math27’s jar with one black marble of weight α: drawing it brings a new colour. As there, the chance of any seating depends only on the table sizes, not on the order people came in. A version that takes a share d from each table’s weight and gives it to the new table opens tables like a power n^d, with a few huge tables and many small; that is stated here, not proved.</p>
+  <p data-pid="bc3067">Seating technique: <b>when each newcomer joins an old group with chance its size over n + α and starts a new group with chance α over n + α, the chance of a new group falls as α/(α + n), the average number of groups is the sum of those chances, near α ln n for many newcomers, and big groups grow fastest; the chance of a set of group sizes does not depend on the order of arrival.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat21.2.1</span><span class="ph understand">understand</span>Why does the average number of groups grow only like a log when newcomers join groups in proportion to their size?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat213">
+  <h2 class="sthead"><span class="stno">30stat213</span>Links Go to the Well Linked</h2>
+  <p data-pid="1f906d">Joy’s website grows by one page a day. Each new page brings m links to old pages, and picks each old page in proportion to the links it already has. After t days there are about mt links, so 2mt link ends. Treat the links k of a page born on day s as a smooth amount that grows at a rate (24a1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: one page’s links">
+\tfrac{dk}{dt} = m \cdot \tfrac{k}{2mt} = \tfrac{k}{2t},\ \ k(s) = m @@ its share of each day’s m links
+\ln k = \tfrac12 \ln t + c @@ parting the letters (24f)
+\htmlClass{new}{k = m\sqrt{t/s}} @@ early pages far ahead
+  </pre>
+  <p data-pid="1b7e96">Pages are born evenly over the days, so the share of pages with more than k links is the share born before the day on which k is reached. Its count of links per page then falls like a power, not by a fixed factor.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the share above k">
+m\sqrt{t/s} > k \iff s < \tfrac{t\,m^2}{k^2} @@ 
+\text{share above } k = \tfrac{m^2}{k^2} @@ double k, a quarter of the share
+\htmlClass{new}{\text{share at } k \approx \tfrac{2m^2}{k^3}} @@ the slope: a power of 3
+m = 2,\ t = 10\,000:\ \text{day } 1:\ 200,\ \text{day } 100:\ 20 @@ 1% have more than 20
+  </pre>
+  <p data-pid="e9bb02">If each new page picked old pages evenly instead, a page would gain m/t a day, so k = m(1 + ln(t/s)), and the share above k would fall by the fixed factor e^(−1/m) for each extra link: no great hubs. Preference turns a fixed factor into a power.</p>
+  <p data-pid="7d9a6d">Preference technique: <b>when a growing network joins each newcomer to old nodes in proportion to their links, a node born at s has about m√(t/s) links at t, so the share with more than k links is m²/k² and the share with exactly k falls like a power of 3; joining evenly gives a share that falls by a fixed factor per link instead.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat21.3.1</span><span class="ph understand">understand</span>Why does joining newcomers in proportion to links give a share of well-linked nodes that falls like a power, and what does joining evenly give?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat214">
+  <h2 class="sthead"><span class="stno">30stat214</span>Moves to Watch Out For</h2>
+  <p data-pid="30bf81">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{weight } 2 \text{ doubles the chance of a count}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the weight acts on each draw as balls leave; work draw by draw (30stat211)
+\text{weights fixed, counts read off the plain draw}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the weight left changes with every draw, so build each row from the last (30stat211)
+P(\text{new table}) = \alpha \text{ for every newcomer}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it is α/(α + n), falling as people come in (30stat212)
+\text{tables grow like } \alpha\,n\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the sum of α/(α + i) grows like α ln n (30stat212)
+\text{the order of arrival changes the chance of the sizes}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; only the table sizes enter the chance (30stat212)
+\text{share above } k \text{ falls by a fixed factor}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; with preference it is m²/k², a power; a fixed factor is joining evenly (30stat213)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat21.4.1</span><span class="ph understand">understand</span>Which move above takes the chance of a new group to stay the same as newcomers arrive, and what is it in truth?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">30·stat21.5.1</span><span class="tagq">do</span>Work out the chance of each count for a small draw with weights, draw by draw, and compare it with the plain draw.</div>
+  <div class="chq"><span class="chid">30·stat21.5.2</span><span class="tagq">make</span>Choose a newness weight and follow the average number of groups for the first few newcomers; check it against the sum of the chances of a new group.</div>
+  <div class="chq"><span class="chid">30·stat21.5.3</span><span class="tagq">converse</span>Nodes joined in proportion to their links give a power tail. Decide whether a power tail in a network shows that its nodes joined that way, and give a reason.</div>
+  <div class="chq"><span class="chid">30·stat21.5.4</span><span class="tagq">edge</span>Say what the seating rule gives when the newness weight is very large and when it heads to zero.</div>
+  <div class="chq"><span class="chid">30·stat21.5.5</span><span class="tagq">open</span>Whether real networks have power tails is often argued over. Say what you would measure to tell a power tail from one that falls by a fixed factor, and what could fool you.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r30stat20.html">← 30·stat20 · where does a wandering step end up?</a><a href="r30stat22.html">30·stat22 · when should you stop and take what you have? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="f97558">A draw one at a time with weights is <b>Wallenius’ noncentral hypergeometric distribution</b>, the weight the <b>odds ratio</b>, and the plain draw the <b>hypergeometric distribution</b>; weighting whole counts at once is <b>Fisher’s noncentral hypergeometric distribution</b>, a different thing. The café is the <b>Chinese restaurant process</b>, the newness weight its <b>concentration parameter</b>, the jar with a black marble <b>Hoppe’s urn</b>, the chance of a set of sizes the <b>Ewens sampling formula</b>, and the law behind it the <b>Dirichlet process</b>; the version with a share d taken from each table is the <b>Pitman-Yor process</b>, and relatives are the <b>hierarchical Dirichlet process</b> and the <b>Indian buffet process</b>. Joining in proportion to links is <b>preferential attachment</b>, the model the <b>Barabási-Albert model</b>, links per node the <b>degree</b>, a power tail a <b>power law</b> and such a network <b>scale-free</b>; the smooth rate is the <b>mean-field</b> or <b>continuum</b> approach. The rule itself is <b>cumulative advantage</b> or the <b>Matthew effect</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="d35750">Ronald Fisher used the counts-at-once form in 1935, and Kenneth Ted Wallenius worked the one-at-a-time form in 1963. Warren Ewens found his formula in 1972, Thomas Ferguson set out the Dirichlet process in 1973, and David Aldous wrote up the café in 1985, crediting Jim Pitman and Lester Dubins. Pitman and Marc Yor gave the shared-out version in 1997. Udny Yule grew power tails in 1925 and Herbert Simon in 1955; Derek de Solla Price applied cumulative advantage to papers citing papers in 1976; Robert Merton named the Matthew effect in 1968; Albert-László Barabási and Réka Albert gave the network model in 1999.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

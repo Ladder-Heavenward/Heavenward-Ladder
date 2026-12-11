@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30·comp8 · How Can a Computer Breed a Solution?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r30comp7.html">← 30·comp7 how do you weigh a risk before it happens?</a><a href="r30comp9.html">next: 30·comp9 can a machine toss a fair coin? →</a></p>
+  <div class="tags"><span class="tag vcls">machine learning and AI</span><span class="tag comp">30·comp8 · computing</span></div>
+  <h1>How Can a Computer Breed a Solution?</h1>
+  <p data-pid="d8dd43">How can a computer breed a solution? A timetable, the shape of an aerial, the settings of a heater’s controller: some problems have no formula for the best answer, only a way to score any answer offered. A computer can keep a pool of answers, let the better ones have more children, change the children a little at random, and repeat. This page turns scores into parents with 30g’s expected counts and spreads, counts how patterns survive by a product of chances (30l2), keeps one chance per bit and moves it by a weighted average, steers the size of bell-shaped nudges (30m3) by how often they succeed, makes new points from differences of old ones (27a), and finds with the bell (30j) why small changes win.</p>
+  <p class="gesture" data-pid="b8147e">Selection in proportion to fitness pushes the pool uphill; random change keeps it searching. Count what each step does on average: how many copies a parent expects, what share of a pattern survives, how often a nudge helps. Then set the knobs, how hard to select and how far to step, so that the pool keeps climbing without losing the variety it climbs with.</p>
+</header>
+
+<section class="class step" data-step="30comp81">
+  <h2 class="sthead"><span class="stno">30comp81</span>Turning Scores Into Parents</h2>
+  <p data-pid="3c209f">Sarah’s program breeds timetables. Her pool holds four, scored 1, 2, 3 and 4, and she must pick four parents. Her first way is a wheel with one slice per timetable, each slice in proportion to its score, spun four times. A timetable with share p of the total expects 4p copies, and its count of copies has 30g3’s spread 4p(1 − p), as a count of independent hits (14·stat).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the best timetable, score 4 of 10">
+\text{wheel: } 4 \times 0.4 = 1.6 \text{ copies expected} @@ spread 4 × 0.4 × 0.6 = 0.96
+P(\text{no copies}) = 0.6^4 \approx 0.13 @@ the best can be lost
+\text{one spin, four pointers: } 1 \text{ or } 2 \text{ copies} @@ chance 0.4 of 1, 0.6 of 2
+\htmlClass{new}{\text{same } 1.6 \text{ expected, spread } 0.24} @@ never 0
+  </pre>
+  <p data-pid="5101b4">The second way lays four pointers a quarter turn apart on the same wheel and spins once. Each timetable then gets its expected count rounded down or up, never fewer, so luck no longer decides who breeds. A third way ignores the sizes of the scores: draw two timetables at random and keep the better. The one ranked r from the bottom of N wins with chance (2r − 1)/N², so here 1, 3, 5 and 7 sixteenths, and drawing more each time selects harder.</p>
+  <p data-pid="e3a1ef">Scores that are close, such as 101, 102, 103 and 104, give a wheel with nearly equal slices and almost no push; one huge score takes the whole wheel. The drawn contest sees only ranks, so neither happens. When the score is a reward earned over time, a parent can instead be picked in proportion to the reward its own children have earned. From here on, the <i>push</i> of a way of picking is how far it favours the best.</p>
+  <p data-pid="a13fc8">Parent-picking technique: <b>a wheel with slices in proportion to score gives each answer expected copies N times its share, with a binomial spread, so the best can be lost; equally spaced pointers in one spin give the same expected copies with each count rounded down or up; the best of k drawn at random depends only on rank, and larger k gives more push.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·comp8.1.1</span><span class="ph understand">understand</span>How do a wheel spun many times and pointers laid in one spin give the same expected copies but different spreads, and why does a drawn contest not care how far apart the scores are?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30comp82">
+  <h2 class="sthead"><span class="stno">30comp82</span>Which Patterns Survive</h2>
+  <p data-pid="dcd3dd">Randy’s program breeds strings of 8 bits. Two parents make a child by one cut at a gap chosen evenly among the 7 gaps: the child takes the left part of one and the right of the other. Then each bit flips with a small chance. From here on, a <i>pattern</i> is a string with some places fixed and the rest left free, written * : 11****** fixes the first two bits.</p>
+  <p data-pid="ae21c2">A cut breaks a pattern only if it falls between its first and last fixed places. From here on, a pattern’s <i>span</i> is the number of gaps between them. With cuts made with chance 0.7, the pattern survives the cut with chance at least 1 − 0.7 × span/7, and survives the flips with chance 0.99 for each fixed place, by 30l2’s branch products.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 10 copies, fitness 1.2 times the average">
+11{*}{*}{*}{*}{*}{*}:\ 10 \times 1.2 \times \big(1 - \tfrac{0.7 \times 1}{7}\big) \times 0.99^2 @@ span 1
+\approx 10.6 @@ grows
+1{*}{*}{*}{*}{*}{*}1:\ 10 \times 1.2 \times \big(1 - \tfrac{0.7 \times 7}{7}\big) \times 0.99^2 @@ span 7
+\htmlClass{new}{\approx 3.5} @@ shrinks, though as fit
+  </pre>
+  <p data-pid="a8827d">Pattern-count technique: <b>a pattern with m copies, fitness f against the pool’s average f̄, span δ and o fixed places in strings of length L expects, next round, at least m · f/f̄ · (1 − p_c δ/(L − 1)) · (1 − p_m)^o copies, for wheel picking, cuts made with chance p_c and flips with chance p_m; so short, fit patterns with few fixed places spread.</b> It is a floor: a cut can also make new copies.</p>
+  <p data-pid="a4be48">From here on, a pattern’s <i>survival fitness</i> is f times its survival chances, the factor its count grows by. A pattern with high fitness and a long span can have survival fitness below the average, and fade while it is still good.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·comp8.2.1</span><span class="ph understand">understand</span>Why does a pattern with a long span spread more slowly than an equally fit short one, and why is the count only a floor?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30comp83">
+  <h2 class="sthead"><span class="stno">30comp83</span>One Chance per Bit, Nudged Toward the Best</h2>
+  <p data-pid="d2e636">Jean drops the pool altogether. She keeps one chance per bit, all starting at 0.5. Each round she draws twenty strings, bit by bit with those chances, scores them, and moves every chance a tenth of the way toward the best string’s bit.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four bits, best string 1101">
+p \leftarrow 0.9\,p + 0.1\,b @@ b the best string’s bit
+(0.5, 0.5, 0.5, 0.5) \to (0.55, 0.55, 0.45, 0.55) @@ one round
+\text{same bit } 1 \text{ for } n \text{ rounds:}\ 1 - 0.5 \times 0.9^n @@ the gap shrinks by 0.9
+\htmlClass{new}{n = 22:\ \approx 0.95} @@ 
+  </pre>
+  <p data-pid="33b3ff">Each new chance is a weighted average of the old and the best bit, so it stays between 0 and 1, and the gap to a bit that keeps winning shrinks by the same factor each round, as 22e’s geometric sum. A larger step learns faster and fixes bits before the evidence is in; a chance of exactly 0 or 1 never moves again, so some versions nudge each chance a little at random as well.</p>
+  <p data-pid="69bfd3">The same idea works for numbers that are not bits: keep a bell-shaped cloud of tries (30m3), and move its centre to the average of the tries that passed. Another variant replaces random change by rules learned from which tries scored well and which badly. From here on, a <i>chance vector</i> is the list of chances that stands in for a pool.</p>
+  <p data-pid="577834">Chance-vector technique: <b>keep one chance per bit in place of a pool, draw samples from it, and move each chance a fixed fraction α toward the best sample’s bit, p ← (1 − α)p + αb; a bit that keeps winning closes in geometrically, by the factor 1 − α each round, and a small α keeps the search open longer.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·comp8.3.1</span><span class="ph understand">understand</span>How does moving each chance by a weighted average toward the best sample stand in for a pool, and what does the size of the step trade?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30comp84">
+  <h2 class="sthead"><span class="stno">30comp84</span>Bell Nudges, and the Share That Succeeds</h2>
+  <p data-pid="4d32eb">Mike tunes the ten dials of a heater’s controller to cut its wobble. His program keeps one setting, adds to each dial a bell-shaped nudge of width s (30m3), and keeps the new setting only if it does better. Everything depends on s. Running many tries, from a setting a distance d from the best, gives this table.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>step s</th><th>share that succeed</th><th>average gain</th></tr>
+    <tr><th>0.1 d</th><td>0.44</td><td>0.011 d</td></tr>
+    <tr><th>0.3 d</th><td>0.33</td><td>0.021 d</td></tr>
+    <tr><th>0.5 d</th><td>0.24</td><td>0.021 d</td></tr>
+    <tr><th>d</th><td>0.08</td><td>0.008 d</td></tr>
+    <tr><th>2 d</th><td>0.003</td><td>0.0003 d</td></tr>
+  </table></div>
+  <p data-pid="19cc02">Tiny steps succeed nearly half the time and gain almost nothing; big steps nearly always fail. Progress is greatest in a narrow window, where roughly one try in four or five succeeds. The program cannot see d, but it can count its successes. So every ten tries it compares the share that succeeded with one fifth: above it, it widens s by about 1.22; below it, it narrows s by about 0.82.</p>
+<div class="eqline c6" data-tex="\text{share} &gt; \tfrac15:\ s \times 1.22;\ \ \text{share} &lt; \tfrac15:\ s \times 0.82"></div>
+  <p data-pid="3a4830">As the setting closes in, d shrinks, the share that succeed rises, and s shrinks with it, so the steps keep the size the window wants. From here on, the <i>success-share rule</i> is this feedback.</p>
+  <p data-pid="2e8c39">Bell-nudge technique: <b>improve an answer by adding bell-shaped nudges and keeping the better of parent and child; since progress peaks in a narrow window of step size, where about one try in five succeeds, widen the step when more than a fifth of recent tries succeed and narrow it when fewer do.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·comp8.4.1</span><span class="ph understand">understand</span>Why does progress peak at a middling step size, and how can a program steer toward that size without knowing how far it is from the best?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30comp85">
+  <h2 class="sthead"><span class="stno">30comp85</span>New Points From Differences</h2>
+  <p data-pid="99182e">Claire’s program tunes two numbers of a model, and keeps a pool of points in the plane. For each point x in turn it picks three others a, b and c, and makes a trial point by adding to a a scaled difference of b and c (27a’s adding and stretching).</p>
+  <pre class="lines" data-k="ember" data-label="this page: one trial point, scale 0.8">
+a = (1, 2),\ b = (3, 1),\ c = (2, 3) @@ 
+b - c = (1, -2) @@ 
+v = a + 0.8\,(b - c) = (1.8,\ 0.4) @@ the trial
+\htmlClass{new}{\text{mix } v \text{ with } x \text{, keep the better}} @@ each place from v with chance 0.9
+  </pre>
+  <p data-pid="b0763e">The trial is mixed with x place by place, each place taken from v with a set chance and at least one always from v, and the mix replaces x only if it scores better. Why differences? If b and c are drawn independently from a pool with spread σ² in each place, b − c has spread 2σ² (30g3). Spread out, the pool makes long steps; closed in, short ones, and lined up along a valley, steps along the valley.</p>
+  <p data-pid="74464e">From here on, a <i>difference step</i> is a scaled difference of two pool members added to a third. It sets its own size from the pool, as the success-share rule set it from a count.</p>
+  <p data-pid="960d68">Difference-step technique: <b>for each pool member x, make a trial a + F(b − c) from three others, mix it with x place by place, and keep whichever scores better; since b − c has twice the pool’s spread, the steps grow and shrink with the pool and line up with its shape.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·comp8.5.1</span><span class="ph understand">understand</span>Why do steps made from differences of pool members shrink as the pool closes in, and what keeps a worse trial from entering the pool?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30comp86">
+  <h2 class="sthead"><span class="stno">30comp86</span>Why Small Changes Win</h2>
+  <p data-pid="cdf6a2">Back to biology. A living thing’s fitness depends on many traits at once, say n, and there is a best set of values, a distance d away in the space of traits. A random change moves every trait at once. Does a change of size r bring it nearer?</p>
+  <p data-pid="c99388">Model the change as n independent bell nudges, each with spread r²/n, so their squares add to r² on average (30g3) and, for large n, settle near r² (30h2). Turn the axes so that one points straight at the best (27o); the bell keeps its shape under turns, so the part x of the change along that axis is one bell nudge with spread r²/n.</p>
+  <pre class="lines" data-k="ember" data-label="this page: nearer or not">
+\text{new distance}^2 = d^2 - 2dx + r^2 @@ x the part toward the best
+\text{nearer} \iff x > \tfrac{r^2}{2d} @@ 
+P \approx P\big(Z > \tfrac{r\sqrt n}{2d}\big) @@ Z the standard bell (30j)
+r = \tfrac{d}{10}:\ n = 1,\ 0.48;\ n = 100,\ 0.31 @@ 
+\htmlClass{new}{n = 2500:\ 0.006} @@ many traits, few helpful changes
+  </pre>
+  <p data-pid="018d76">As r shrinks the chance rises to one half, whatever n is; as n grows, a change of any fixed size almost never helps. So small changes are favoured, and a body with many linked traits adapts more slowly than a simple one, as Mike’s ten dials needed smaller steps than one dial would.</p>
+  <p data-pid="ab715d">Small-change technique: <b>with n traits at distance d from the best, a random change of size r brings it nearer with chance about P(Z > r√n/(2d)), the bell’s tail; the chance rises to one half as r shrinks and falls fast as n grows, so small changes are favoured and many-trait bodies adapt slowly.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·comp8.6.1</span><span class="ph understand">understand</span>Why does a random change of a fixed size help less often the more traits it touches, and what happens to the chance as the change shrinks?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30comp87">
+  <h2 class="sthead"><span class="stno">30comp87</span>Moves to Watch Out For</h2>
+  <p data-pid="2cfc38">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{close scores, so the wheel still favours the best}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; nearly equal slices give almost no push; draw a contest by rank (30comp81)
+\text{best of two depends on how far ahead the best is}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a drawn contest sees only ranks (30comp81)
+\text{as fit, so a long pattern spreads as fast}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a cut inside its span breaks it: survival 1 − p_c δ/(L − 1) (30comp82)
+\text{move each chance all the way to the best bit}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it fixes bits on one sample and never moves again (30comp83)
+\text{shrink the step after every failure}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; steer by the share that succeed over many tries (30comp84)
+\text{big changes adapt a complex body faster}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; with many traits a big change almost never helps (30comp86)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·comp8.7.1</span><span class="ph understand">understand</span>Which move above steers the step size by single failures, and what does the page steer it by instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">30·comp8.8.1</span><span class="tagq">do</span>Choose scores for a small pool, find each member’s expected copies and spread under a wheel spun many times and under pointers laid in one spin, and compare.</div>
+  <div class="chq"><span class="chid">30·comp8.8.2</span><span class="tagq">make</span>Make up two patterns of the same fitness and different spans, and find the cut chance at which the longer one stops growing.</div>
+  <div class="chq"><span class="chid">30·comp8.8.3</span><span class="tagq">converse</span>Small changes help more often. Decide whether the change that helps most often is also the change that helps most on average, and give a reason.</div>
+  <div class="chq"><span class="chid">30·comp8.8.4</span><span class="tagq">edge</span>Say what the success-share rule does when the answer sits on a flat plateau where no nudge does better or worse, and what you would change.</div>
+  <div class="chq"><span class="chid">30·comp8.8.5</span><span class="tagq">open</span>Pools that breed answers often find good ones and sometimes stall far from the best. Say what you think decides which happens on a given problem, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r30comp7.html">← 30·comp7 · how do you weigh a risk before it happens?</a><a href="r30comp9.html">30·comp9 · can a machine toss a fair coin? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="64929f">Breeding answers is a <b>genetic algorithm</b> or, more widely, an <b>evolutionary algorithm</b>, and the score a <b>fitness function</b>. The wheel is <b>fitness proportionate selection</b> or <b>roulette-wheel selection</b>, the pointers in one spin <b>stochastic universal sampling</b>, the drawn contest <b>tournament selection</b>, and picking by children’s rewards <b>reward-based selection</b>; the push is <b>selection pressure</b>. The cut is <b>one-point crossover</b> and the flips <b>mutation</b>. A pattern is a <b>schema</b>, its span the <b>defining length</b>, its fixed places its <b>order</b>, and the floor on its count <b>Holland’s schema</b> result (its usual name ends in the word this ladder keeps for proved results); survival fitness is <b>effective fitness</b>. The chance vector is <b>population-based incremental learning</b> (PBIL); the bell cloud moved to the passing tries is <b>Gaussian adaptation</b>; rules learned in place of random change are the <b>learnable evolution model</b>; <b>minimum population search</b> is a related method with a very small pool. Bell nudges with the better kept are a <b>(1+1) evolution strategy</b>, the success-share rule the <b>one-fifth success rule</b>, and the window of good step sizes the <b>evolution window</b>. The difference step is <b>differential evolution</b>, its scale the <b>differential weight</b> F and its mixing chance the <b>crossover rate</b> CR. The small-change model is <b>Fisher’s geometric model</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="35acdd">Ronald Fisher gave his geometric model in 1930, and H. Allen Orr worked out its cost of many traits in 2000. Ingo Rechenberg and Hans-Paul Schwefel built evolution strategies in Berlin in the 1960s, and Rechenberg gave the one-fifth rule in 1973. John Holland set out genetic algorithms and the schema count in 1975. Gregor Kjellström described Gaussian adaptation in 1969. Shumeet Baluja introduced PBIL in 1994. Rainer Storn and Kenneth Price published differential evolution in 1995 and 1997. James Baker studied stochastic universal sampling in 1987. Ryszard Michalski proposed the learnable evolution model in 2000.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

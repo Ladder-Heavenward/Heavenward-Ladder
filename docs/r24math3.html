@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>24·math3 · How Does a Simple Map Turn Wild?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r24math2.html">← 24·math2 how do you solve a linear rate equation by hand?</a><a href="r24math4.html">next: 24·math4 which curve touches a whole family? →</a></p>
+  <div class="tags"><span class="tag vcls">dynamical systems</span><span class="tag math">24·math3 · mathematics</span></div>
+  <h1>How Does a Simple Map Turn Wild?</h1>
+  <p data-pid="4c8178">How does a simple map turn wild? 24m fed the yearly logistic function its own answers and watched one resting value split into two, four, eight, and then a run that never repeats. One function, repeated, holds far more than that. This page shows that one cycle of three forces cycles of every length, explains long calm stretches broken by bursts, finds the knobs where the top of the hump lands on a cycle, shows when two maps are the same map in different units, finds half a step of a map by a change of units, and watches a cycle end when it meets a resting place.</p>
+  <p class="gesture" data-pid="d643f3">Repeat one function and ask what the runs do. To compare two maps, look for a change of units that carries one into the other; to see how a cycle is born or dies, watch where it runs slowly. In-between values (12a) do most of the proving.</p>
+</header>
+
+<section class="class step" data-step="24math31">
+  <h2 class="sthead"><span class="stno">24math31</span>A Cycle of Three Forces Every Cycle</h2>
+  <p data-pid="37107e">At μ = 4, 24m4 found the yearly logistic run from sin²(π/7) returning after three steps: 0.1883, 0.6113, 0.9505 (24m4). The same run hides cycles of every length. A cycle of three alone forces that, for any continuous function from an interval into itself. From here on, an interval K <i>covers</i> an interval L under f when f(K) contains L.</p>
+  <p data-pid="4b5391">Two facts from in-between values (12a) do the work. If K covers L, some closed piece of K is carried onto L exactly. If K covers itself, f has a fixed point in K, since f(x) − x changes sign there. Chaining coverings K₁ → K₂ → ⋯ and back to K₁ gives nested pieces, and a fixed point of the n-th repeat whose run follows the chain.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the coverings of a cycle of three">
+p < q < r:\ \ f(p) = q,\ f(q) = r,\ f(r) = p @@ one of two orders; the other is its mirror
+I = [p, q],\ \ J = [q, r] @@ 
+f(I) \supseteq J,\ \ f(J) \supseteq I \cup J @@ in-between values (12a)
+J \to J \to \cdots \to J \to I \to J @@ n − 1 steps in J, one in I
+\htmlClass{new}{\text{a point of exact period } n} @@ its run leaves J first at step n − 1
+  </pre>
+  <p data-pid="3fb67c">Forcing-order technique: <b>order the whole numbers as 3, 5, 7, 9, …, then twice those, 6, 10, 14, …, then four times, eight times, and so on, and last the powers of 2 falling, …, 16, 8, 4, 2, 1. A continuous function from an interval into itself with a cycle of some length has cycles of every length after it in this order.</b> The coverings above prove the case of 3, which comes first, so it forces every length. The full order needs longer chains of coverings and is not proved here. The order is sharp: for every length some function has a cycle of that length and of no length before it.</p>
+  <p data-pid="83a075">The doublings of 24m3 and 24m4 climb the order from its far end: 1, 2, 4, 8, …. Odd cycles appear only after every power of 2, past μ ≈ 3.5699, and the cycle of three, first in the order, is born last, at μ = 1 + √8 ≈ 3.8284.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·math3.1.1</span><span class="ph understand">understand</span>How does covering intervals prove that a cycle of the smallest odd length above one forces cycles of every length, and in what order do cycle lengths force one another?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24math32">
+  <h2 class="sthead"><span class="stno">24math32</span>Long Calm, Sudden Bursts</h2>
+  <p data-pid="8f753f">Joy runs 24l4’s yearly rule for a beetle count with the knob just below 1 + √8, at μ = 3.8282. For a few dozen years at a time the count nearly repeats every three years; then it scatters for a while; then it falls back into the near cycle of three, again and again. The cycle of three is about to be born: g∘g∘g almost touches the line y = x, the fold of 24m2 in a map.</p>
+  <p data-pid="6acc97">Near the touch, one step of g∘g∘g moves a point z, measured from the touch, to about z + ε + az²: a parabola just clear of the line, with a gap ε that shrinks as the knob nears the fold. The steps there are tiny, so the run creeps through a narrow channel.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the narrow channel">
+z_{n+1} - z_n \approx \varepsilon + az^2 @@ one step of g∘g∘g near the touch
+\tfrac{dz}{dn} \approx \varepsilon + az^2 @@ tiny steps: a statement on rates
+n \approx \textstyle\int_{-\infty}^{\infty}\tfrac{dz}{\varepsilon + az^2} @@ parting the letters (24f)
+\htmlClass{new}{n \approx \tfrac{\pi}{\sqrt{a\varepsilon}}} @@ the slope of arctan (21m3)
+  </pre>
+  <p data-pid="686bad">Narrow-channel technique: <b>just before a fold of a map, runs pass slowly through the narrow channel between its graph and the line y = x, taking about π/√(aε) steps, with ε the gap and a the bend; so calm stretches grow like 1/√ε as the knob nears the fold, and bursts fill the time between them.</b></p>
+  <p data-pid="77ac1a">The top of the hump, x = ½, steers everything: a cycle that pulls must draw in the top’s run. From here on, a <i>landing knob</i> is one where the top lands, after a few steps, exactly on a cycle that pushes, without lying on it. Landing-knob technique: <b>at a landing knob no cycle pulls, and the runs spread over whole intervals instead of settling.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: two landing knobs">
+\mu = 4:\ \ \tfrac12 \to 1 \to 0 \to 0 @@ 0 pushes: g′(0) = 4
+\mu \approx 3.6786:\ \ g^3(\tfrac12) = 1 - \tfrac1\mu @@ found by halving (12)
+\htmlClass{new}{\text{the top lands on a pushing cycle}} @@ at 3.6786 two bands of runs merge into one
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·math3.2.1</span><span class="ph understand">understand</span>Why does a run just before a fold of a map show long calm stretches broken by bursts, how does the length of a calm stretch grow as the gap closes, and what happens at a knob where the top lands on a cycle that pushes?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24math33">
+  <h2 class="sthead"><span class="stno">24math33</span>Two Rules, One Behaviour</h2>
+  <p data-pid="21342e">Sarah and Mike follow the same beetle colony. Sarah counts in shares of the ceiling, x, and Mike in a shifted, scaled count, y = μ(½ − x). Sarah’s yearly rule is x ↦ μx(1 − x); in Mike’s units it is y ↦ y² + c with c = μ/2 − μ²/4. Whatever one sees, the other sees in his or her own units: a fixed point, a cycle of two, a run that never repeats.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one rule in two units">
+y_{n+1} = \mu\big(\tfrac12 - \mu x_n(1 - x_n)\big) @@ Mike’s count of Sarah’s next value
+y_n^2 = \tfrac{\mu^2}{4} - \mu^2x_n(1 - x_n) @@ (½ − x)² = ¼ − x(1 − x)
+\htmlClass{new}{y_{n+1} = y_n^2 + \tfrac\mu2 - \tfrac{\mu^2}{4}} @@ the same step; at μ = 4, c = −2
+  </pre>
+  <p data-pid="b771a8">From here on, two maps f and g are <i>twins</i> when some continuous h, one to one onto, with a continuous undoing, has h∘f = g∘h: running f and then changing units is the same as changing units and then running g. Twin technique: <b>twins have the same picture of runs: h carries fixed points to fixed points, cycles to cycles of the same length, runs that settle to runs that settle, and runs that never repeat to runs that never repeat; slopes at a cycle agree where h and its undoing have slopes that are not 0.</b></p>
+  <p data-pid="2b158e">24m4’s angle doubling is half of a twin pair: x = sin²θ turns the logistic rule at 4 into θ ↦ 2θ, but that change is not one to one over every θ. The tent rule, T(θ) = 2θ for θ ≤ ½ and 2 − 2θ for θ ≥ ½, is a true twin on [0, 1].</p>
+  <pre class="lines" data-k="ember" data-label="this page: the tent and the logistic rule at 4">
+h(\theta) = \sin^2\tfrac{\pi\theta}{2} @@ one to one from [0, 1] onto [0, 1]
+g(h(\theta)) = \sin^2\pi\theta @@ 24m4’s angle doubling
+h(T(\theta)) = \sin^2\pi\theta \text{ or } \sin^2(\pi - \pi\theta) @@ the two halves of the tent
+\htmlClass{new}{g \circ h = h \circ T} @@ sin²(π − u) = sin² u (21e4)
+  </pre>
+  <p data-pid="401f74">So the logistic rule at 4 has, like the tent, exactly 2ⁿ points that return after n steps, one on each straight piece of the tent’s n-th repeat. The tent’s fixed point 2/3 has slope −2, and g’s twin fixed point h(2/3) = 3/4 has g′(3/4) = −2 too. At 0 the tent’s slope is 2 and g’s is 4, because h has slope 0 there.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·math3.3.1</span><span class="ph understand">understand</span>When are two maps twins, what does a twin change of units carry from one to the other, and what can it fail to keep?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24math34">
+  <h2 class="sthead"><span class="stno">24math34</span>Half a Step of a Rule</h2>
+  <p data-pid="f05370">Randy stands a 1 Ω resistor beside a resistor of x Ω. By the proportion law (7phys3) the two currents add, so 1 over the resistance adds, and the pair has x/(1 + x) Ω. Doing it twice gives x/(1 + 2x). What single step, done twice, is one such step? Counting in 1 over the resistance turns the step into adding 1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: half a step, by a counter">
+\alpha(x) = \tfrac1x:\ \ \alpha(f(x)) = \alpha(x) + 1 @@ f(x) = x/(1 + x)
+f^{t}(x) = \alpha^{-1}(\alpha(x) + t) = \tfrac{x}{1 + tx} @@ t steps, for any real t
+\htmlClass{new}{t = \tfrac12:\ \ g(x) = \tfrac{2x}{2 + x}} @@ a 2 Ω resistor beside
+g(g(x)) = \tfrac{4x}{4 + 4x} = \tfrac{x}{1 + x} @@ check
+  </pre>
+  <p data-pid="b91a43">Counter technique: <b>to repeat f a fraction of a time, find a change of units in which f becomes a plain step: a counter α with α(f(x)) = α(x) + 1, a scale σ with σ(f(x)) = λσ(x), or a square coordinate φ with φ(f(x)) = φ(x)²; then t steps of f are α⁻¹(α + t), σ⁻¹(λᵗσ) or φ⁻¹(φ^(2ᵗ)).</b> The slope at a fixed point says which to look for: slope 1, a counter; slope λ > 0 other than 1, a scale; slope 0, a square coordinate.</p>
+  <p data-pid="ce76b8">Near a fixed point a scale can be built as a power sum, order by order. Take f(x) = 2x + x², whose fixed point 0 has slope 2.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a scale, order by order">
+\sigma(x) = x + a_2x^2 + \cdots,\ \ \sigma(f(x)) = 2\sigma(x) @@ the scale’s statement
+2x + x^2 + 4a_2x^2 + \cdots = 2x + 2a_2x^2 + \cdots @@ balance x² (24n1)
+a_2 = -\tfrac12,\ \ \ldots,\ \ \sigma(x) = \ln(1 + x) @@ f(x) + 1 = (x + 1)²
+\htmlClass{new}{f^{1/2}(x) = (1 + x)^{\sqrt2} - 1} @@ σ⁻¹(√2·σ(x)); real powers (17)
+  </pre>
+  <p data-pid="4d0819">The same map has a second fixed point, −1, with slope 0, and there φ(x) = 1 + x is the square coordinate. One map, two fixed points, two kinds of coordinate, one half step. A half step need not be unique, and it need not exist: x ↦ −x on the line has no continuous half step, since such a g would be one to one, so climbing or falling throughout, and either way g∘g climbs.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·math3.4.1</span><span class="ph understand">understand</span>How does a change of units that turns a map into a plain step give a half step of the map, and how does the slope at a fixed point decide which change of units to look for?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24math35">
+  <h2 class="sthead"><span class="stno">24math35</span>A Cycle That Ends at a Resting Place</h2>
+  <p data-pid="2eea1b">Mike builds a wheel turned by a steady trickle, with a weight fixed on one spoke and heavy friction in the axle. Its angle obeys θ′ = ω − sin θ, where ω is the trickle’s push against the weight’s greatest pull. With ω < 1 the wheel finds a resting angle where sin θ = ω and stops; with ω > 1 it turns forever, slowly where the weight must be lifted and quickly past it. As ω comes down to 1, the time for one turn passes every bound.</p>
+  <p data-pid="dc65b2">Near ω = 1 the time goes on the bottleneck near θ = π/2, where ω − sin θ is smallest.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the bottleneck">
+\omega - \sin\theta \approx \varepsilon + \tfrac12 u^2 @@ ω = 1 + ε, u = θ − π/2 (23a3)
+T \approx \textstyle\int_{-\infty}^{\infty}\tfrac{du}{\varepsilon + u^2/2} @@ parting the letters (24f)
+\htmlClass{new}{T \approx \tfrac{\pi\sqrt2}{\sqrt\varepsilon}} @@ arctan (21m3)
+\text{exactly: } T = \tfrac{2\pi}{\sqrt{\omega^2 - 1}} @@ the half-arc letter (21math9)
+  </pre>
+  <p data-pid="2b842b">Bottleneck technique: <b>when a resting place is about to be born by a fold on a cycle, the run slows in the bottleneck there, the period grows like 1/√ε as the gap ε closes, and at the fold the cycle becomes a loop through a resting place and stops.</b> It is the narrow channel of 24math32 in a statement on rates.</p>
+  <p data-pid="51ddd5">Another way for a cycle to end needs pictures of statements on two letters in a plane, which 27i draws: the cycle grows until it touches a saddle, a resting place that pulls in along one line and pushes out along another (27i). From here on that ending is a <i>loop touch</i>; a loop through two resting places is a <i>chain touch</i>, and a cycle whose size and period both pass every bound with no resting place met makes a <i>run-off ending</i>. Near a resting place that pushes at rate λ, 24a’s growth sets the time spent.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the slow pass at a loop touch">
+|y| = \delta e^{\lambda t} = 1 \iff t = \tfrac1\lambda\ln\tfrac1\delta @@ leaving from distance δ (24a3)
+\htmlClass{new}{\text{period} \approx \tfrac1\lambda\ln\tfrac1\delta + \text{a fixed time}} @@ far slower growth than 1/√ε
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·math3.5.1</span><span class="ph understand">understand</span>How does a cycle end when a resting place is born on it, how does it end when it touches a resting place that pushes, and how fast does the period grow in each case?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24math36">
+  <h2 class="sthead"><span class="stno">24math36</span>Moves to Watch Out For</h2>
+  <p data-pid="f138af">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a cycle of 4, so a cycle of 3}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the order runs the other way: 4 forces only 2 and 1 (24math31)
+\text{calm for long, so the run has settled}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; near a fold a run lingers in the narrow channel, then bursts (24math32)
+\text{twins have equal slopes at every cycle}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only where h and its undoing have slopes that are not 0; the tent and the rule at 4 differ at 0 (24math33)
+\text{every map has exactly one half step}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a half step may be one of many, or there may be none: x ↦ −x has no continuous one (24math34)
+\text{a loop touch: period like } 1/\sqrt\varepsilon\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; that is the bottleneck; a loop touch grows like a logarithm (24math35)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·math3.6.1</span><span class="ph understand">understand</span>Which move above reads the forcing order backwards, and what does a cycle whose length is a power of two force?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">24·math3.7.1</span><span class="tagq">do</span>Find a cycle of two of the tent rule, carry it to the logistic rule at the top of its knob by the twin change of units, and compare the slopes of the two cycles.</div>
+  <div class="chq"><span class="chid">24·math3.7.2</span><span class="tagq">make</span>Make a continuous function on an interval with a cycle of odd length, draw the coverings its points give, and find which lengths those coverings force.</div>
+  <div class="chq"><span class="chid">24·math3.7.3</span><span class="tagq">converse</span>Does a function with cycles of every power of two have to have a cycle of odd length? Find an argument, or a function that shows it need not.</div>
+  <div class="chq"><span class="chid">24·math3.7.4</span><span class="tagq">edge</span>At the fold itself the channel closes. Find what the narrow-channel count of steps does when the gap is exactly zero, and what the run then does.</div>
+  <div class="chq"><span class="chid">24·math3.7.5</span><span class="tagq">open</span>Which maps have a half step that is smooth everywhere is only partly understood. Choose a map with two fixed points of different kinds, try to join the coordinates found at each, and say where the join fails.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r24math2.html">← 24·math2 · how do you solve a linear rate equation by hand?</a><a href="r24math4.html">24·math4 · which curve touches a whole family? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="0637d6">The forcing order is the <b>Sharkovskii ordering</b> and the forcing-order technique <b>Sharkovskii’s result</b>; its first case is often quoted as <b>period three implies chaos</b>. Covering is the <b>covering relation</b> of intervals, and a chain of them a <b>Markov graph</b>. Calm stretches and bursts are <b>intermittency</b>, here of <b>type I</b>, at a <b>tangent bifurcation</b> (saddle-node of a map); the calm stretches are <b>laminar phases</b>. The top of the hump is the <b>critical point</b>, a landing knob a <b>Misiurewicz point</b> with the top <b>strictly preperiodic</b>, and the merging of bands a <b>band-merging</b> point. Twins are <b>topologically conjugate</b> maps and h a <b>conjugacy</b>; the angle doubling is a <b>semiconjugacy</b>; y² + c is the <b>quadratic family</b> and T the <b>tent map</b>. A half step is a <b>half-iterate</b> or <b>functional square root</b>, and repeating a fraction of a time is <b>fractional iteration</b>. The counter solves <b>Abel’s equation</b>, the scale <b>Schröder’s equation</b> (its solution a <b>Koenigs function</b>), and the square coordinate <b>Böttcher’s equation</b>. The wheel’s statement is <b>Adler’s equation</b> (an overdamped driven pendulum), its ending an <b>infinite-period bifurcation</b> or <b>saddle-node on an invariant circle</b>; a loop touch is a <b>homoclinic bifurcation</b>, a chain touch a <b>heteroclinic bifurcation</b>, and a run-off ending a <b>blue sky catastrophe</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="7a6cd5">Oleksandr Sharkovsky published the forcing order in 1964. Tien-Yien Li and James Yorke rediscovered the case of three in 1975 and gave chaos its name in mathematics. Yves Pomeau and Paul Manneville sorted the kinds of intermittency in 1980. Michał Misiurewicz studied the landing knobs in 1981. Stanisław Ulam and John von Neumann used the twin of the tent and the logistic rule at 4 in 1947. Niels Henrik Abel wrote the counter’s equation in the 1820s; Ernst Schröder wrote the scale’s in 1870, Gabriel Koenigs proved it solvable near a fixed point in 1884, and Lucjan Böttcher wrote the square coordinate’s in 1904. Hellmuth Kneser built a smooth half step of the growth function in 1950. Aleksandr Andronov and Evgenia Leontovich studied cycles that end at a saddle in the 1930s. Robert Adler wrote the wheel’s statement for locking oscillators in 1946.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

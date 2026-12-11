@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>26·elec8 · How Far Can You Turn Up the Gain?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r26elec7.html">← 26·elec7 how is a filter built from coils and capacitors?</a><a href="r26elec9.html">next: 26·elec9 how does an antenna aim without moving? →</a></p>
+  <div class="tags"><span class="tag vcls">signals and control</span><span class="tag elec">26·elec8 · electrical engineering</span></div>
+  <h1>How Far Can You Turn Up the Gain?</h1>
+  <p data-pid="cac1a7">How far can you turn up the gain? A motor that holds an angle answers faster as its gain rises, and then begins to ring, and then swings wider each time. A pilot who corrects too hard and a little late rocks the aircraft instead of steadying it. A controller in a chip looks at its sensor only now and then, and that alone sets a limit. This page follows the swings of a closed loop as the gain rises, reads how close the loop is to ringing from a chart, adds a zero and a pole to buy room, shows how lateness feeds a swing and how a rate-fed rudder brakes it, and tests a sampled loop by a circle. It uses 24i’s transform and 24j4’s roots below zero, 26·cb24’s swings at complex rates, 26then3’s feedback, 17elec23’s loop gain, 23j1’s storing function and 25f4’s maps.</p>
+  <p class="gesture" data-pid="637484">A loop’s swings are the roots of one polynomial, and the gain is one of its numbers. Watch the roots move as the gain rises: while every root stays left of the upright, every swing dies. Read the same loop at each pace as a size and a turn, and see how much more gain or lateness it could take before a trip round the loop comes back as large and in step.</p>
+</header>
+
+<section class="class step" data-step="26elec81">
+  <h2 class="sthead"><span class="stno">26elec81</span>Where the Swings Go as the Gain Rises</h2>
+  <p data-pid="f107ef">Sarah’s motor turns a camera to an ordered angle. Its amplifier pushes in proportion to the gap, with gain K. With a lag in the amplifier, the angle answers the push as G(s) = 1/(s(s + 1)(s + 2)) in scaled time (24i). Closing the loop, the swings of the whole are the roots of one polynomial (24j4), and K sits in its last number.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the closed loop’s swings">
+1 + K\,G(s) = 0 @@ a trip round the loop returns −1 times itself
+s(s + 1)(s + 2) + K = 0 @@ clear the fraction
+K = 0:\ s = 0,\ -1,\ -2 @@ the loop’s own poles
+  </pre>
+  <p data-pid="2b1be7">As K rises the three roots move. From here on, their paths are the <i>gain paths</i>. A point s is on a gain path when the turns of G there add to an odd number of half turns, since K G must be −1 with K positive. On the floor that leaves the stretches with an odd count of poles to their right: from 0 to −1, and left of −2. Two roots leave 0 and −1, meet where K = −s(s + 1)(s + 2) is greatest between them, and split into the plane.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the paths, step by step">
+3s^2 + 6s + 2 = 0:\ s \approx -0.42 @@ they meet and split (14a)
+\text{far out: centre } \tfrac{0 - 1 - 2}{3} = -1 @@ the far paths leave from here
+\text{turns } 60°,\ 180°,\ 300° @@ odd half turns shared by three
+s = i\omega:\ -3\omega^2 + K = 0,\ \ -\omega^3 + 2\omega = 0 @@ floor and upright parts
+\htmlClass{new}{\omega = \sqrt2,\ K = 6} @@ the pair crosses the upright
+  </pre>
+  <p data-pid="1ee191">For K below 6 every root lies left of the upright and every swing dies (26·cb24). At 6 the loop swings steadily at pace √2, 24elec43’s edge gain. Above it the swing grows. The same rules hold for any loop: paths start at the loop’s poles, end at its zeros or run out along evenly turned lines from a centre.</p>
+  <p data-pid="b5abbb">Gain-path technique: <b>the swings of a closed loop are the roots of 1 + K G(s) = 0; as K rises from 0 they leave the poles of G and end at its zeros or run off along lines at odd half turns shared out evenly, from the centre (sum of poles less sum of zeros) over their count difference; a point lies on a path when the turns of G there add to an odd number of half turns, so on the floor the paths fill the stretches with an odd count of poles and zeros to their right; the loop rings without end at the gain where a path crosses the upright.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·elec8.1.1</span><span class="ph understand">understand</span>How do the swings of a closed loop move as the gain rises, which rules sketch their paths, and what happens where a path crosses the upright?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26elec82">
+  <h2 class="sthead"><span class="stno">26elec82</span>Reading the Loop on a Chart of Size Against Turn</h2>
+  <p data-pid="23d439">Sarah sets K = 2 and asks how close the loop is to ringing. She puts s = iω into the loop K G and reads its size in decibels and its turn at each pace. From here on, the <i>size margin</i> is how many decibels the size could rise before reaching 0 dB at the pace where the turn is a half turn, and the <i>turn margin</i> is how far the turn is from a half turn at the pace where the size is 0 dB.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the loop at K = 2">
+\omega = 0.5:\ +4.8 \text{ dB},\ -131° @@ 
+\omega = 0.75:\ 0 \text{ dB},\ -147° @@ turn margin 33°
+\omega = \sqrt2:\ -9.5 \text{ dB},\ -180° @@ size margin 9.5 dB
+  </pre>
+  <p data-pid="1e5ddd">The closed loop passes T = L/(1 + L) of the order, where L is the loop. Where L has size 1 and turn margin φ, the bottom 1 + L has size 2 sin(φ/2), so a small margin means a large peak. Her chart plots the loop as a curve of decibels against turn, over a fixed net of contours, each joining the points where the size of T is the same.</p>
+  <pre class="lines" data-k="ember" data-label="this page: margin and peak">
+|1 + e^{i(\varphi - 180°)}| = 2\sin\tfrac{\varphi}{2} @@ the chord of a unit circle
+\varphi = 45°:\ |T| \approx 1.31,\ +2.3 \text{ dB} @@ 
+\htmlClass{new}{K = 2:\ \text{curve touches the } +5.3 \text{ dB contour}} @@ the closed loop’s peak
+  </pre>
+  <p data-pid="4d2c56">Doubling K adds 6 dB at every pace (17c’s log of a product) and leaves every turn alone, so the whole curve slides straight up the chart. Sarah slides it until it just touches the contour she will allow, and reads the gain. Where the curve crosses the −3 dB contour she reads how fast the closed loop can follow. At K = 1 the peak is under 1 dB; at K = 4 it is near 15 dB.</p>
+  <p data-pid="83c518">Size-and-turn chart technique: <b>plot a loop’s size in decibels against its turn at each pace, over contours of equal size of L/(1 + L); the highest contour the curve touches is the closed loop’s peak, the −3 dB contour its reach in pace, and the turn margin and size margin are read where the curve crosses 0 dB and a half turn; a change of gain slides the curve straight up or down, so the gain for a wanted peak is read by sliding.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·elec8.2.1</span><span class="ph understand">understand</span>What do the turn margin and size margin of a loop measure, and why does a change of gain only slide the loop’s curve on a chart of size against turn?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26elec83">
+  <h2 class="sthead"><span class="stno">26elec83</span>A Zero and a Pole to Buy Room</h2>
+  <p data-pid="1d195a">Sarah wants a quicker answer and a smaller resting gap without more ringing. She adds a small filter to the loop: a zero and a pole, C(s) = (1 + s/z)/(1 + s/p). With z below p, the zero lifts the turn before the pole takes it back. Write α = p/z.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the most lift">
+\tan\varphi = \tfrac{\omega/z - \omega/p}{1 + \omega^2/(zp)} @@ the tangent of a difference (21d4)
+\text{greatest at } \omega = \sqrt{zp} @@ aω/(1 + bω²) peaks at 1/√b
+\htmlClass{new}{\sin\varphi_{\max} = \tfrac{\alpha - 1}{\alpha + 1}} @@ α = 10: about 55°
+  </pre>
+  <p data-pid="d5800f">She places the greatest lift at the pace where the loop will cross 0 dB, so the turn margin grows and the gain can rise. The lift costs size: at high paces the filter multiplies by α, and it passes more noise. From here on, this is the <i>lifting pair</i>.</p>
+  <p data-pid="f7b999">For the resting gap she uses the pair the other way round, the pole below the zero: (s + z)/(s + p) with p below z. At very low paces it multiplies by z/p, so the resting gap, read off by 24j4, shrinks by about that factor. Near the crossing pace it multiplies by nearly 1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the low-pace pair a decade down">
+z = 0.1\,\omega_c,\ p = 0.01\,\omega_c:\ \tfrac{z}{p} = 10 @@ ten times the low-pace gain
+\htmlClass{new}{\text{turn lost at } \omega_c:\ \arctan 0.1 - \arctan 0.01 \approx 5°} @@ a small price
+  </pre>
+  <p data-pid="134dec">Lifting-pair technique: <b>a zero below a pole, (1 + s/z)/(1 + s/p) with α = p/z, lifts the turn most at √(zp), by an angle whose sine is (α − 1)/(α + 1), and is placed at the crossing pace to widen the turn margin, at the cost of α more size at high paces; a pole below a zero, (s + z)/(s + p), multiplies the low-pace gain by z/p to shrink the resting gap, and set a decade below the crossing it costs only a few degrees of turn there.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·elec8.3.1</span><span class="ph understand">understand</span>Where does a zero below a pole lift the turn most, how large is the lift, and what does the pair with the pole below the zero do instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26elec84">
+  <h2 class="sthead"><span class="stno">26elec84</span>A Late Correction That Feeds the Swing</h2>
+  <p data-pid="e79774">Joy flies a small jet through gusty air. Its nose wags left and right as the wings rock, a light-braked swing. She corrects each wag with the rudder, but a correction always comes a little late, by a time τ. In made-up scaled units, the swing obeys y″ + 2b y′ + ω₀² y = −K y(t − τ), with ω₀ = 1.5 and 2b = 0.15.</p>
+  <pre class="lines" data-k="ember" data-label="this page: lateness as a brake taken off">
+y(t - \tau) \approx y - \tau\,y^{\prime} @@ the tangent line (13k), τ small
+y^{\prime\prime} + (2b - K\tau)\,y^{\prime} + (\omega_0^2 + K)\,y \approx 0 @@ 
+\htmlClass{new}{K = 1,\ \tau = 0.3:\ 2b - K\tau = -0.15} @@ the brake is now a push: the swing grows
+  </pre>
+  <p data-pid="f9f9c6">A correction in step with the swing would only change its pace. Lateness turns it back by ωτ, and the part that is a quarter turn behind pushes with the motion, like a hand on a swing (24nav24’s weaving vane). The harder and later the correction, the faster the swing grows. Easing off, or holding still for a moment, stops it.</p>
+  <p data-pid="c3521b">So the jet carries a damper that moves the rudder against the rate of turning, not the angle: u = −K_r y′. It adds brake directly. To leave a steady turn alone, it passes only changes in the rate, washing out any rate that lasts.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the rate-fed rudder">
+y^{\prime\prime} + (2b + K_r)\,y^{\prime} + \omega_0^2\,y = 0 @@ 
+\htmlClass{new}{K_r = 1.5:\ 2b + K_r = 1.65} @@ the brake share rises from 0.05 to 0.55 (26·cb24)
+  </pre>
+  <p data-pid="5b8010">Late-correction technique: <b>a correction against a swing that comes τ late is turned back by ωτ, and for small τ acts as K τ of brake taken away; when that exceeds the swing’s own brake the swing grows, so a hard, late correction feeds the swing it meant to stop; a correction fed by the rate of the swing instead of its size adds brake directly, and a washout keeps it from fighting a steady turn.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·elec8.4.1</span><span class="ph understand">understand</span>Why can a correction of the right size but a little late make a swing grow, and why does feeding the correction from the rate add brake instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26elec85">
+  <h2 class="sthead"><span class="stno">26elec85</span>A Loop That Looks Only Now and Then</h2>
+  <p data-pid="411f08">Terry’s room heater is run by a chip that reads the room once a minute. Each minute the warmth gap y keeps nine tenths of itself and gains a tenth of the heater’s push u: y₍ₙ₊₁₎ = 0.9 yₙ + 0.1 uₙ. Store the list in powers of 1/z, 23j1’s storing function read in 1/z.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the list as a ratio in z">
+Y(z) = \textstyle\sum_n y_n z^{-n} @@ the storing function in 1/z
+\textstyle\sum_n y_{n+1} z^{-n} = z\,\big(Y(z) - y_0\big) @@ one step on is times z
+(z - 0.9)\,Y = 0.1\,U + z\,y_0 @@ 
+\htmlClass{new}{\text{pole } z = 0.9:\ y_n \propto 0.9^n} @@ a geometric list dies when its ratio is less than 1 in size (15i)
+  </pre>
+  <p data-pid="80034e">From here on, this is the <i>z-store</i> of the list. A list dies away when every pole of its z-store lies inside the circle of size 1. With the push u = K(r − y), the pole moves to 0.9 − 0.1K. At K = 19 it reaches −1, and beyond that the warmth flips sign each minute and grows. The heater with an unbroken loop could take any gain; looking only now and then sets a limit. 24nav22 met the same test as roots less than 1 in size.</p>
+  <pre class="lines" data-k="ember" data-label="this page: unbroken designs carried to a sampled loop">
+e^{st} \text{ sampled every } T:\ z = e^{sT} @@ left of the upright goes inside the circle (26b)
+z = \tfrac{1 + sT/2}{1 - sT/2} @@ a map of 25f4, for designs made in s
+\htmlClass{new}{s = i\omega:\ |1 + i\omega T/2| = |1 - i\omega T/2|,\ |z| = 1} @@ the upright goes onto the circle
+  </pre>
+  <p data-pid="6bd24d">Sampled-loop technique: <b>store a sampled list as Y(z) = Σ yₙ z⁻ⁿ, so a step forward is multiplying by z and a difference equation becomes a ratio of polynomials in z; the list dies away when every pole lies inside the circle of size 1; a growth e^(st) sampled every T sits at z = e^(sT), and the map z = (1 + sT/2)/(1 − sT/2) carries a design made in s to a sampled one, sending the upright onto the circle so a steady design stays steady, with paces squeezed near half the sampling rate.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·elec8.5.1</span><span class="ph understand">understand</span>How does storing a sampled list in powers of one over z turn a step forward into a multiplication, and what test on the poles says the list dies away?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26elec86">
+  <h2 class="sthead"><span class="stno">26elec86</span>Moves to Watch Out For</h2>
+  <p data-pid="f4a2c2">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{more gain, always a faster, better loop}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; past the edge gain a pair of roots crosses the upright and the swing grows (26elec81)
+\text{a path on the floor wherever two poles lie}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only stretches with an odd count of poles and zeros to the right (26elec81)
+\text{doubling the gain reshapes the chart curve}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it adds 6 dB at every pace: the curve slides up (26elec82)
+\text{lifting pair at any pace, the same lift}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the lift is greatest at √(zp); place it at the crossing (26elec83)
+\text{correct harder to stop a growing wag}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; a late hard correction feeds it; ease off or feed the rate (26elec84)
+\text{steady unbroken, so steady sampled}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; sampling moves the pole; test it inside the circle (26elec85)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·elec8.6.1</span><span class="ph understand">understand</span>Which move above answers a growing swing by correcting harder, and what does a late correction do to the swing’s brake?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">26·elec8.7.1</span><span class="tagq">do</span>Choose a loop with three real poles and find, by putting s equal to i times a pace, the gain at which its closed loop rings without end and the pace of that ringing.</div>
+  <div class="chq"><span class="chid">26·elec8.7.2</span><span class="tagq">make</span>Make up a lifting pair for a chosen lift in degrees, find the ratio of its pole to its zero, and say how much more size it passes at high paces.</div>
+  <div class="chq"><span class="chid">26·elec8.7.3</span><span class="tagq">converse</span>A loop whose closed loop is steady has every root left of the upright. Decide whether a loop with a large turn margin must also have a large size margin, and give a reason or a loop that shows otherwise.</div>
+  <div class="chq"><span class="chid">26·elec8.7.4</span><span class="tagq">edge</span>Say what a sampled loop does when its pole sits exactly on the circle of size one, at one and at minus one.</div>
+  <div class="chq"><span class="chid">26·elec8.7.5</span><span class="tagq">open</span>A correction that comes late can feed a swing. Say how you would find, for a person in a loop, how late and how hard the corrections are, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r26elec7.html">← 26·elec7 · how is a filter built from coils and capacitors?</a><a href="r26elec9.html">26·elec9 · how does an antenna aim without moving? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="97591c">The gain paths are the <b>root locus</b>; the far lines are its <b>asymptotes</b> from the <b>centroid</b>, the meeting point the <b>breakaway point</b>, and the odd half-turn rule the <b>angle condition</b>; 1 + KG = 0 is the <b>characteristic equation</b> and K G the <b>open-loop transfer function</b>. The size margin is the <b>gain margin</b>, the turn margin the <b>phase margin</b>, the chart the <b>Nichols chart</b> or <b>Nichols plot</b>, its contours <b>M-contours</b> and <b>N-contours</b>, the closed loop’s peak the <b>resonant peak</b> and its reach the <b>bandwidth</b>. The lifting pair is a <b>lead compensator</b>, the low-pace pair a <b>lag compensator</b>, together a <b>lead-lag compensator</b>. A late, hard correction that feeds a swing is <b>pilot-induced oscillation</b> (PIO); the wag and rock is the <b>Dutch roll</b>, the rate-fed rudder a <b>yaw damper</b>, and the passing of changes only a <b>washout filter</b>. The z-store is the <b>z-transform</b>, the circle the <b>unit circle</b>, the sampled loop <b>discrete-time control</b>; z = e^(sT) is the <b>matched z-transform</b> map, and z = (1 + sT/2)/(1 − sT/2) the <b>bilinear transform</b> or <b>Tustin’s method</b>, its squeezing of paces <b>frequency warping</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="b46d27">Harry Nyquist gave the loop test of size and turn in 1932, and Hendrik Bode the margins in the 1940s. Nathaniel Nichols published his chart in 1947. Walter Evans published the root locus in 1948 and 1950. Arnold Tustin described his map in 1947. Witold Hurewicz worked with sampled loops in 1947, and John Ragazzini and Lotfi Zadeh named the z-transform in 1952. The space shuttle test vehicle Enterprise showed pilot-induced oscillation on its last approach and landing test in 1977. Yaw dampers came into use on swept-wing jets in the late 1940s and 1950s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

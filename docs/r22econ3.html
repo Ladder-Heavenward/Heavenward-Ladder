@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>22·econ3 · When Does a Chain of Passing It On Run Out?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r22econ2.html">← 22·econ2 how do spending, money and policy rules settle the economy?</a><a href="r22logi2.html">next: 22·logi2 how many trips will a new town make? →</a></p>
+  <div class="tags"><span class="tag vcls">money and banking</span><span class="tag econ">22·econ3 · economics</span></div>
+  <h1>When Does a Chain of Passing It On Run Out?</h1>
+  <p data-pid="c2b90d">When does a chain of passing it on run out? A deposit is lent and comes back as a deposit. A reader invites friends, and some of them invite theirs. A subscriber stays another month, and another. Each round passes on a fixed share of the round before, so the whole chain is 15i’s endless ratio sum, the same sum as 22econ1’s rounds of spending. This page uses it to find what one deposit becomes, why saving more can leave saving where it was, when invites run away, what one customer is worth and how a table of who stayed shows it, what a rare prize costs when the seller promises it after a set number of tries, and how far a government’s plans fall short when every future year is counted now.</p>
+  <p class="gesture" data-pid="0bf26c">Name the share each round passes on. If it is below one, the whole chain is the first round over one less that share, and what leaks at each round adds back to exactly the first round (22econ2). If the share is one or more, the rounds never shrink and the total passes every bound. When the chain is cut off after a set number of rounds, use the finite sum of 15i1 instead.</p>
+</header>
+
+<section class="class step" data-step="22econ31">
+  <h2 class="sthead"><span class="stno">22econ31</span>Deposits Lent Round Again</h2>
+  <p data-pid="5e8ca5">Evita pays 1000 dollars into her bank. The bank must keep one tenth of every deposit as a reserve, and lends the rest, 900, to a builder. The builder pays a timber yard, and the yard pays the 900 into its own bank. That bank keeps 90 and lends 810, which comes back as a deposit somewhere else, and so on.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s deposit, round by round">
+1000,\ 900,\ 810,\ 729,\ \ldots @@ each round 0.9 of the last
+\tfrac{1000}{1 - 0.9} = 10\,000 @@ endless-ratio-sum (15i3)
+\htmlClass{new}{\text{reserves: } 100 + 90 + 81 + \cdots = 1000} @@ the leaks add to the first round (22econ2)
+  </pre>
+  <p data-pid="6f951c">The reserve kept at each round is the leak of 22econ2, so the reserves of every round add to exactly Evita’s 1000. If the builder and the yard keep one fifth of each payment as cash instead of paying it in, the cash leaks too, and the share passed on is 0.9 times 0.8, which is 0.72. The total falls to 1000 over 0.28, about 3571.</p>
+  <p data-pid="c52096">From here on, the <i>deposit multiple</i> is the total of deposits that one first deposit becomes, over the first deposit. Deposit-round technique: <b>when each bank keeps a share ρ of every deposit and lends the rest, and each loan comes back as a new deposit less a share h kept as cash, the share passed on is (1 − ρ)(1 − h), and the deposit multiple is one over one less that share; with no cash kept it is 1/ρ.</b></p>
+<div class="eqline c6" data-tex="\text{multiple} = \frac{1}{1 - (1 - \rho)(1 - h)} \le \frac{1}{\rho}"></div>
+  <p data-pid="c5c323">The multiple is a ceiling, not a forecast. It assumes every bank lends all it may and every loan is asked for. Banks in fact lend when a borrower they trust asks, and find the reserve afterwards, so the deposits a reserve supports are usually well below the ceiling.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·econ3.1.1</span><span class="ph understand">understand</span>What share of each deposit is passed on in a chain of lending, and what ceiling does it set on the deposits one first deposit can become?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22econ32">
+  <h2 class="sthead"><span class="stno">22econ32</span>Saving More, Saving No More</h2>
+  <p data-pid="f9d747">In Jean’s town, firms spend 100 a year on new workshops and machines, whatever the town’s income. Every household spends 0.8 of each new dollar it earns and saves 0.2; nothing else leaks. The firms’ 100 is round 0 of 22econ1’s chain, so the town’s income is 100 over 0.2, which is 500, and the savings are 0.2 of 500, which is 100.</p>
+  <p data-pid="f91b2e">Now every household decides to save 0.25 of each new dollar. Each household alone would put more aside. But each round now passes on only 0.75, so the chain is shorter.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s town saves a larger share">
+\text{income} = \tfrac{100}{0.25} = 400 @@ was 500
+\text{saving} = 0.25 \times 400 = 100 @@ was 0.2 × 500 = 100
+\htmlClass{new}{\text{saving} = s \cdot \tfrac{A}{s} = A} @@ the leaks add to round 0 (22econ2)
+  </pre>
+  <p data-pid="d7268a">Thrift technique: <b>when the only spending not tied to income is a fixed first round A, the leaks of the whole chain add to A whatever the share saved, so a higher share saved s lowers income, A over s, and leaves total saving at A.</b> If firms also build more when income is higher, the fall in income cuts their building, and total saving falls. The rounds model has no rate of interest; where more saving lowers the rate and so draws more building, the fall in income is smaller.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·econ3.2.1</span><span class="ph understand">understand</span>In a chain of spending rounds started by a fixed first round, why does a higher share saved leave total saving unchanged, and what happens to income?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22econ33">
+  <h2 class="sthead"><span class="stno">22econ33</span>Invites That Bring Invites</h2>
+  <p data-pid="321103">Sarah starts a newsletter for her running club with 500 readers. Each new reader sends invites to 4 friends, and 1 invite in 5 is taken up. So each wave of new readers brings a wave 4 times one fifth, 0.8 times as large.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s waves">
+K = 4 \times 0.2 = 0.8 @@ invites times the share taken up
+500,\ 400,\ 320,\ 256,\ \ldots @@ each wave K times the last
+\htmlClass{new}{\tfrac{500}{1 - 0.8} = 2500} @@ endless-ratio-sum (15i3)
+  </pre>
+  <p data-pid="b622fb">From here on, the <i>pass-on number</i> K is the invites each new member sends times the share of invites taken up. Invite-wave technique: <b>a seed of S members grows by waves S, SK, SK², and so on; when K is below one the total is S/(1 − K); when K is one or more the waves never shrink and the total passes every bound, until the people who might still join run short.</b></p>
+  <p data-pid="e1c285">After n waves the share of the total already in is 1 − Kⁿ, by 15i1. Half is in once Kⁿ is at most one half, so the waves needed are ln 2 over ln(1/K), rounded up (17c). For Sarah that is 4 waves; a K close to one needs many more, and each wave takes as long as members take to send their invites.</p>
+  <pre class="lines" data-k="ember" data-label="this page: when half are in">
+1 - 0.8^3 = 0.488,\ \ 1 - 0.8^4 \approx 0.59 @@ by the fourth wave
+\tfrac{\ln 2}{\ln 1.25} \approx 3.1 @@ so 4 waves (17c)
+  </pre>
+  <p data-pid="b81c07">Below one, invites are still worth having: they add SK/(1 − K) members to every seed, which is four times the seed for Sarah. That is why the pass-on number is tracked even when it is well below one.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·econ3.3.1</span><span class="ph understand">understand</span>How is the pass-on number of a stream of invites found, and what decides whether the members it brings settle at a total or grow without bound?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22econ34">
+  <h2 class="sthead"><span class="stno">22econ34</span>What One Subscriber Is Worth</h2>
+  <p data-pid="8942f6">Terry runs a monthly delivery box of cat food; Serena and Murphy are subscribers. Each subscriber brings a margin of 12 dollars a month, paid at the start of the month. Each month 9 subscribers in 10 stay on; 1 in 10 leaves. Money earns 1 in a hundred a month.</p>
+  <p data-pid="ff7a5e">A new subscriber pays the first month for certain. The second is paid only if they stay, with chance 0.9, and is worth 12 over 1.01 now (15econ2). The month k later is paid with chance 0.9ᵏ and is counted down by 1.01ᵏ. By 5stat3, the worth now is the sum of each margin times its chance.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one subscriber">
+12\left(1 + \tfrac{0.9}{1.01} + \left(\tfrac{0.9}{1.01}\right)^2 + \cdots\right) @@ ratio 0.9/1.01 below 1
+= \tfrac{12}{1 - 0.9/1.01} = \tfrac{12 \times 1.01}{0.11} @@ endless-ratio-sum (15i3)
+\htmlClass{new}{\approx 110.18 \text{ dollars}} @@ with no interest: 12/0.1 = 120
+  </pre>
+  <p data-pid="d0cad8">From here on, the <i>stay share</i> r is the share of customers kept from one period to the next, and the <i>leave share</i> is 1 − r. Customer-worth technique: <b>a customer who brings margin m at the start of each period and stays each period with chance r, with money counted at rate j a period, is worth m(1 + j)/(1 + j − r) now; the average number of periods a customer stays is 1/(1 − r).</b> The second part is 15stat31’s fresh-try technique, with leaving as the try that works.</p>
+<div class="eqline c6" data-tex="\text{worth} = \frac{m}{1 - \frac{r}{1 + j}} = \frac{m(1 + j)}{1 + j - r}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·econ3.4.1</span><span class="ph understand">understand</span>What is a customer worth who brings the same margin each period and stays each period with a fixed chance, and how long do such customers stay on average?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22econ35">
+  <h2 class="sthead"><span class="stno">22econ35</span>Reading Who Stays From a Table</h2>
+  <p data-pid="30b53a">Terry keeps a table. Each row is the subscribers who joined in one month. Each column is the number still subscribed one month later, two months later, and so on.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>joined</th><th>start</th><th>after 1</th><th>after 2</th><th>after 3</th></tr>
+    <tr><th>January</th><td>200</td><td>170</td><td>153</td><td>138</td></tr>
+    <tr><th>February</th><td>250</td><td>210</td><td>189</td><td></td></tr>
+    <tr><th>March</th><td>220</td><td>187</td><td></td><td></td></tr>
+  </table></div>
+  <p data-pid="ded1fb">Divide each entry by the one to its left. The first month keeps 0.85 in every row; after that each month keeps about 0.9. New subscribers leave faster than settled ones, so one stay share for every month would overstate the worth.</p>
+  <pre class="lines" data-k="ember" data-label="this page: worth with a weak first month">
+\tfrac{170}{200} = \tfrac{187}{220} = 0.85,\ \ \tfrac{153}{170} = \tfrac{189}{210} = 0.9 @@ shares kept, read across
+12\left(1 + \tfrac{0.85}{1.01}\cdot\tfrac{1}{1 - 0.9/1.01}\right) @@ first month alone, then the steady tail
+\htmlClass{new}{\approx 104.73 \text{ dollars}} @@ not 110.18
+  </pre>
+  <p data-pid="1ff096">From here on, a <i>join-month table</i> has one row for each group that joined together and one column for each period since joining. Join-month technique: <b>read the share kept in each period of a customer’s life as each column over the one before, row by row; sum the early periods one at a time, and the steady periods after them as an endless ratio sum.</b> A row that keeps fewer than the rows above it shows a change in who is joining, not in how long customers last.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·econ3.5.1</span><span class="ph understand">understand</span>How is the share of customers kept in each period of their life read from a table of groups that joined together, and how is a customer’s worth found when the early periods keep fewer?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22econ36">
+  <h2 class="sthead"><span class="stno">22econ36</span>Paying Until the Rare Prize Comes</h2>
+  <p data-pid="c3a0b4">Mike plays a card game in which a pack costs 2 dollars and holds the rare card with chance 1 in 50. The game promises the rare card in the 60th pack if none of the first 59 held it. Without that promise, the average wait would be 50 packs, by 15stat31.</p>
+  <p data-pid="86ef27">Count the packs one at a time. The count is 1 for the first pack, plus 1 if a second pack is bought, plus 1 if a third is, and so on. By 5stat3’s expected-values-add, the average count is the sum of the chances that each pack is bought. Pack k + 1 is bought only if the first k all missed, with chance 0.98ᵏ, and no pack after the 60th is ever bought.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s packs">
+1 + 0.98 + 0.98^2 + \cdots + 0.98^{59} @@ the chance each pack is bought
+= \tfrac{1 - 0.98^{60}}{0.02} \approx \tfrac{1 - 0.298}{0.02} @@ finite-ratio-sum (15i1)
+\htmlClass{new}{\approx 35.1 \text{ packs},\ \approx 70.24 \text{ dollars}} @@ not 50 packs and 100 dollars
+  </pre>
+  <p data-pid="460e07">Capped-wait technique: <b>when each try wins with chance p, and the prize is promised on try n if it has not come before, the average number of tries is the sum of the chances that each try happens, 1 + q + ⋯ + qⁿ⁻¹ = (1 − qⁿ)/p with q = 1 − p, and the average spend is the price of a try times that.</b> As n grows the cap matters less and the average heads to 1/p. The chance of reaching the promised try is qⁿ⁻¹, here about 0.3: nearly a third of players pay the full 120 dollars.</p>
+  <p data-pid="8d4613">Goods that are free to start and paid for by a few are priced the same way: the average take per player is the share who pay times the average a payer spends, by 5stat3. A sale where buyers name their own price takes in the average price named.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·econ3.6.1</span><span class="ph understand">understand</span>When a prize is won with a fixed chance each try and promised on a set try, how is the average number of tries found, and what does the promise change?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22econ37">
+  <h2 class="sthead"><span class="stno">22econ37</span>The Gap Left for Later Years</h2>
+  <p data-pid="1f53fc">Claire builds a model of a small country. Its output this year is 1000, and output grows 2 in a hundred each year. The government plans to spend 20 in a hundred of output every year and to raise 18 in a hundred in taxes. It already owes 600. Money is counted at 4 in a hundred a year.</p>
+  <p data-pid="b41e49">Count every future year’s output at its worth now. Year k’s output is 1000 times 1.02ᵏ, counted down by 1.04ᵏ, so the years form an endless ratio sum with ratio 1.02/1.04, below 1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s country">
+\textstyle\sum_{k \ge 1} 1000\left(\tfrac{1.02}{1.04}\right)^k = 1000 \cdot \tfrac{1.02}{0.02} @@ endless-ratio-sum (15i3)
+= 51\,000 @@ all future output, now
+\text{gap} = 600 + 0.02 \times 51\,000 = 1620 @@ owed now, plus spending less taxes
+\htmlClass{new}{\tfrac{1620}{51\,000} \approx 0.032} @@ the lasting rise in the tax share
+  </pre>
+  <p data-pid="120ef6">From here on, the <i>lasting gap</i> is what a government owes now plus the worth now of all its planned spending less all its planned taxes. Lasting-gap technique: <b>count every future year’s spending and taxes at worth now and add what is owed now; the rise in the tax share, kept for ever, that closes the gap is the gap over the worth now of all future output, and when output grows at g a year and money is counted at r above g, that worth is today’s output times (1 + g)/(r − g).</b></p>
+<div class="eqline c6" data-tex="\text{rise} = \frac{\text{gap}\,(r - g)}{Y(1 + g)}"></div>
+  <p data-pid="5cec3b">Split the same sums by year of birth and each group of people gets its own worth now of taxes paid less benefits received. If those alive keep their plans, the whole gap falls on those born later, who would need a larger rise from a smaller share of the output. The count says how large the gap is; it does not say whether taxes or spending should close it. When g reaches r the sum of output passes every bound, and the count needs a horizon.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·econ3.7.1</span><span class="ph understand">understand</span>What does the lasting gap of a government’s plans count, and how is the lasting rise in the tax share that closes it found from it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22econ38">
+  <h2 class="sthead"><span class="stno">22econ38</span>Moves to Watch Out For</h2>
+  <p data-pid="3187e1">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{deposit multiple} = \tfrac{1}{1 - \rho}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the share passed on is 1 − ρ, so the multiple is one over ρ (22econ31)
+\text{save a larger share, so the town saves more}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the leaks add to the first round; income falls and saving stays (22econ32)
+K < 1 \text{ so invites add nothing}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; they add SK/(1 − K) to every seed (22econ33)
+\text{worth} = \tfrac{m}{1 - r}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; that leaves out the rate money earns, and overstates the worth (22econ34)
+\text{one stay share for every month}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; read each month’s share across the table; early months keep fewer (22econ35)
+\text{average tries} = \tfrac1p \text{ with a promised try}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the cap cuts the tail: (1 − qⁿ)/p (22econ36)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·econ3.8.1</span><span class="ph understand">understand</span>Which move above leaves out a round or a cap that the chain really has, and which footing puts it back?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">22·econ3.9.1</span><span class="tagq">do</span>Choose a reserve share and a share of loans kept as cash, find the deposit multiple, and say which of the two shares moves it more when each rises a little.</div>
+  <div class="chq"><span class="chid">22·econ3.9.2</span><span class="tagq">make</span>Make a join-month table of your own in which the first two periods keep fewer than the later ones, and find a customer’s worth from it.</div>
+  <div class="chq"><span class="chid">22·econ3.9.3</span><span class="tagq">converse</span>When the pass-on number is below one, the total that joins is finite. Decide whether a finite total must mean the pass-on number was below one in every wave, and give a reason or an example.</div>
+  <div class="chq"><span class="chid">22·econ3.9.4</span><span class="tagq">edge</span>Let the rate money is counted at fall toward the growth rate of output, and say what the lasting gap and the lasting rise in the tax share do.</div>
+  <div class="chq"><span class="chid">22·econ3.9.5</span><span class="tagq">open</span>Whether a wish to save more lowers a real economy’s income depends on whether the saving is lent on and spent on new building. Say what records you would gather to tell, and over what span of years.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r22econ2.html">← 22·econ2 · how do spending, money and policy rules settle the economy?</a><a href="r22logi2.html">22·logi2 · how many trips will a new town make? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="9f91c8">The deposit multiple is the <b>money multiplier</b>, keeping a share of deposits is <b>fractional-reserve banking</b>, ρ is the <b>reserve ratio</b> and h the <b>currency drain</b>; the view that banks lend first and find reserves after is <b>endogenous money</b>. The thrift technique is the <b>paradox of thrift</b>, and the case where saving falls is its stronger form with <b>induced investment</b>. The pass-on number is the <b>viral coefficient</b> or <b>K-factor</b>, its waves a <b>referral loop</b>, and the time a wave takes the <b>cycle time</b>; the field is <b>referral marketing</b> and <b>growth hacking</b>. A customer’s worth is <b>customer lifetime value</b> (CLV or LTV); the stay share is the <b>retention rate</b> and the leave share the <b>churn rate</b>; a join-month table is a <b>cohort table</b> and its reading <b>cohort analysis</b>. A pack with a chance of a rare item is a <b>loot box</b> or <b>gacha</b>, and the promised try is a <b>pity counter</b> or <b>pity timer</b>; free to start is <b>freemium</b>, and naming your own price is <b>pay what you want</b>. The lasting gap is the <b>fiscal gap</b>, the split by year of birth is <b>generational accounting</b>, and the rule that the worth now of taxes must cover spending and what is owed is the <b>intertemporal budget constraint</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="7dd516">Chester Arthur Phillips set out deposit creation round by round in <i>Bank Credit</i> (1920). The Bank of England’s 2014 paper “Money creation in the modern economy” described banks lending first. Bernard Mandeville’s <i>Fable of the Bees</i> (1714) praised spending over thrift; John M. Robertson argued against saving in <i>The Fallacy of Saving</i> (1892), and John Maynard Keynes gave the paradox its place in the <i>General Theory</i> (1936). Tim Draper and Steve Jurvetson named viral marketing in 1997, after a free mail service that put an invite at the foot of every message; Sean Ellis named growth hacking in 2010. Customer lifetime value was set out for marketers by Robert Shaw and Merlin Stone in <i>Database Marketing</i> (1988). Pity counters spread with gacha games in Japan in the early 2010s. Alan Auerbach, Jagadeesh Gokhale and Laurence Kotlikoff introduced generational accounting in 1991; Gokhale and Kent Smetters measured a national fiscal gap in 2003.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

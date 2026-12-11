@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30·bio5 · How Do You Map a Gene From Families?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r30bio4.html">← 30·bio4 how far back is the common ancestor?</a><a href="r30bio6.html">next: 30·bio6 how do populations drift apart? →</a></p>
+  <div class="tags"><span class="tag vcls">genetics and DNA</span><span class="tag bio">30·bio5 · biology</span></div>
+  <h1>How Do You Map a Gene From Families?</h1>
+  <p data-pid="f97590">How do you map a gene from families? 30·bio drew a map of a strand from the shares of young sent out mixed (30·bio.6), in a cross set up to show every swap. Real families are smaller and messier. A yeast cell’s four spores come in one sac, a litter of rabbits gives a handful of young, a salmon at sea carries no label, and a reading of DNA gives the two letters at each site without saying which strand holds which. This page maps genes from the spores of one cell, scores families on a log scale with 30r’s likelihood, sends an animal home by the same product, follows how the pairing of two genes in a population fades, and sorts out which letters ride together on one strand.</p>
+  <p class="gesture" data-pid="15e9ef">For every share r sent out mixed, write the chance of what the families show, and compare it with the chance when the genes sort apart, at r = 1/2. Independent families multiply, so take logs and add. Where the data leave a choice open, which strand, which home, weigh each choice by its chance and keep the one the data favour most.</p>
+</header>
+
+<section class="class step" data-step="30bio51">
+  <h2 class="sthead"><span class="stno">30bio51</span>Four Spores From One Cell</h2>
+  <p data-pid="8a3701">Randy crosses two strains of baker’s yeast, one AB and one ab. The joined cell makes four spores in one sac, one sac for each parting of strands, and he tests every spore of a hundred sacs. Each sac is of one of three sorts. From here on, a <i>parent-sac</i> holds only the parents’ pairings, AB, AB, ab, ab; a <i>new-sac</i> holds only new pairings, Ab, Ab, aB, aB; and a <i>both-sac</i> holds one of each of the four.</p>
+  <p data-pid="54a39c">Genes on different strands sort apart (5·bio), and the two pairs of strands line up either way at equal chances, so parent-sacs and new-sacs come equally often. Genes on one strand make a new-sac only when two swaps between them use all four strands. Count the swaps between the genes in one parting, taking at most two.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what each count of swaps makes">
+\text{no swap} \to P,\ \ \text{one swap} \to T @@ a swap mixes two of the four strands
+\text{two swaps} \to P,\ T,\ Q \text{ at } \tfrac14,\ \tfrac12,\ \tfrac14 @@ which strands the second swap joins
+Q = \tfrac D4,\ \ T = S + \tfrac D2 @@ S sacs with one swap, D with two
+\text{swaps per sac} = \tfrac{S + 2D}{\text{total}} = \tfrac{T + 6Q}{\text{total}} @@ D = 4Q, S = T − 2Q
+\htmlClass{new}{\text{units} = 50\,\tfrac{T + 6Q}{\text{total}}} @@ a swap mixes half the strands: halve, times 100
+  </pre>
+  <p data-pid="cb3c76">Sac-count technique: <b>sort the sacs of one cross into parent-sacs P, new-sacs Q and both-sacs T; genes on different strands give P and Q equally often, and for genes on one strand, with at most two swaps between them, the map length is 50(T + 6Q)/total units, in 30·bio’s units of swaps per hundred copies.</b> The plain share of mixed spores, (T/2 + Q)/total, misses half the swaps in a sac with two of them.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s hundred sacs, made up">
+P = 72,\ \ T = 26,\ \ Q = 2 @@ P far above Q: one strand
+\text{mixed share} = \tfrac{13 + 2}{100} = 0.15 @@ 15 units, too short
+\text{sac count} = 50 \times \tfrac{26 + 12}{100} = 19 @@ units
+\htmlClass{new}{-\tfrac12\ln(1 - 0.3) \approx 0.178} @@ 30·bio’s odd-crossing technique: 17.8 units
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·bio5.1.1</span><span class="ph understand">understand</span>How do the three sorts of sac tell genes on different strands from genes on one strand, and why does the plain share of mixed spores undercount the swaps?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30bio52">
+  <h2 class="sthead"><span class="stno">30bio52</span>Spores in a Row, and the Distance to the Pinch Point</h2>
+  <p data-pid="824fc1">Jean grows a bread mould whose sac is a narrow tube. Its spores lie in a row of eight, in the order the strands parted: the first parting sends two strands to each half of the tube, the second sends one strand to each quarter, and one more copying makes each quarter a pair. Every strand is held at one place, the <i>pinch point</i> from here on, where the two halves of a strand pair are joined until the first parting.</p>
+  <p data-pid="7deccd">If no swap falls between a gene A and the pinch point, the first parting sends both A strands one way: the row reads AAAA aaaa, or the reverse. A swap between them puts an A and an a on each half, and the row alternates, AA aa AA aa or AA aa aa AA, or a turned version. From here on, such a sac is an <i>alternating sac</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s two hundred sacs, made up">
+\text{alternating} = 36,\ \ \text{share} = 0.18 @@ 
+\text{mixed strands} = \tfrac12 \times 0.18 = 0.09 @@ a swap mixes two of four strands
+\htmlClass{new}{\text{distance} = 9 \text{ units}} @@ from gene to pinch point
+  </pre>
+  <p data-pid="4d7f76">Pinch-distance technique: <b>in a mould whose spores lie in the order the strands parted, a gene parts from its partner at the first parting unless a swap falls between it and the pinch point, which shows as an alternating sac; the gene lies half the share of alternating sacs from the pinch point, times 100 units, while that share is small.</b> Far from the pinch point the swaps are many and the order is chance: the share then heads to two thirds, and stops reading distance.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·bio5.2.1</span><span class="ph understand">understand</span>Why does a swap between a gene and the pinch point show as an alternating row of spores, and why is the distance half the share of such sacs?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30bio53">
+  <h2 class="sthead"><span class="stno">30bio53</span>Scoring Families on a Log Scale</h2>
+  <p data-pid="1dd205">Claire breeds rabbits and follows a coat gene and a marker read from DNA. One buck carries C and M on one strand and c and m on the other; she mates him to does that are cc mm, so each young shows at once whether it got a swapped strand. Three litters give 1 swapped young of 8, none of 6, and 2 of 10. Are the two genes on one strand?</p>
+  <p data-pid="821b9a">For a share r sent out mixed, a litter with k swapped young of n has chance r^k (1 − r)^(n − k), each young independent (30f2). From here on, a litter’s <i>linkage score</i> at r is the log base 10 (17g4) of that chance over its chance at r = 1/2, where the genes sort apart. Independent litters multiply, so their scores add (17c1), and the best guess of r is where the total is highest (30r1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s litters, made up">
+Z(r) = \log_{10}\tfrac{r^k (1 - r)^{n - k}}{(1/2)^n} @@ one litter
+= k\log_{10} r + (n - k)\log_{10}(1 - r) + n\log_{10} 2 @@ logs of products and powers (17c)
+\hat r = \tfrac{3}{24} = 0.125 @@ all litters: the same best (30r1)
+1.10 + 1.46 + 0.74 @@ each litter at 0.125
+\htmlClass{new}{Z(0.125) \approx 3.30} @@ odds about 2000 to 1
+  </pre>
+  <p data-pid="074663">Log-odds technique: <b>for each family, divide the chance of its young at share r sent out mixed by the chance at r = 1/2, take the log base 10, and add over independent families; the r with the highest total is the best guess, and a total of 3, odds of a thousand to one, is the usual bar for calling two genes linked.</b> When a parent’s strands are not known, its chance is the average of the two ways round: ½(r^k (1 − r)^(n − k) + r^(n − k) (1 − r)^k).</p>
+  <p data-pid="f2693b">Why so high a bar? A score is the odds of the data, not of the linking. Suppose about one pair of genes in fifty, picked at random, lies close enough to show linkage. Then 30l3’s odds update turns odds of 1 to 49 before into about 1000/49, some 20 to 1, after a score of 3: a chance near 0.95, the same line as 30s1’s tests. And if the genes sort apart, the chance that the score at a fixed r ever reaches 3 is at most 1/1000 (30t1).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·bio5.3.1</span><span class="ph understand">understand</span>Why are linkage scores added across families, and why does the usual bar sit at a log odds of three rather than lower?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30bio54">
+  <h2 class="sthead"><span class="stno">30bio54</span>Sending an Animal Home</h2>
+  <p data-pid="389ff4">Mike finds a young salmon in the sea off the mouth of a bay where two rivers come in. Salmon go back to the river they hatched in, and the two rivers’ fish differ in the shares of the forms at three markers. He reads the fish: AA at the first marker, Bb at the second, cc at the third.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>form</th><th>share in river one</th><th>share in river two</th></tr>
+    <tr><th>A</th><td>0.7</td><td>0.3</td></tr>
+    <tr><th>B</th><td>0.4</td><td>0.5</td></tr>
+    <tr><th>C</th><td>0.2</td><td>0.6</td></tr>
+  </table></div>
+  <p data-pid="64d9f5">In each river, at rest, the fish’s kind at one marker has chance p², 2pq or q² (30·bio.1). Markers far apart on the strands are independent, so the chances multiply (30f2).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s salmon, made up">
+\text{river one: } 0.49 \times 0.48 \times 0.64 \approx 0.151 @@ p², 2pq, q²
+\text{river two: } 0.09 \times 0.50 \times 0.16 \approx 0.0072 @@ 
+\log_{10} 0.151 - \log_{10} 0.0072 \approx 1.32 @@ the products as a sum of logs
+\htmlClass{new}{P(\text{river one}) = \tfrac{0.151}{0.151 + 0.0072} \approx 0.95} @@ equal chances before (30u1)
+  </pre>
+  <p data-pid="f13c73">Home-assignment technique: <b>for each candidate population, multiply the resting chances, p², 2pq or q², of the animal’s kind at every marker, with the markers independent; the population with the largest product is the best guess, logs turn the product into a sum, and with equal chances before, the shares of the products give the chance of each home.</b> A form never seen in a population’s sample would make its product 0, so each count is given a small floor. If every product is tiny, the animal may come from a home that was not sampled at all.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·bio5.4.1</span><span class="ph understand">understand</span>How does a product of resting chances across markers send an animal to its likeliest home, and what must be true of the markers for the product to be fair?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30bio55">
+  <h2 class="sthead"><span class="stno">30bio55</span>Pairings That Fade</h2>
+  <p data-pid="0a9ac9">Sarah founds a flock of sheep from equal numbers of two old breeds. In one breed every strand carries A and B at two genes; in the other, a and b. In the first lambs, A almost always rides with B. Mixing should wear that away. How fast?</p>
+  <p data-pid="c2a2ff">From here on, the <i>pairing excess</i> of two genes is D = P(AB) − P(A)P(B), for a strand drawn at random: 0 when the genes on a strand are independent (30f2). A strand in the next generation came whole from a parent strand, with chance 1 − r, or was joined by a swap from two different strands, with chance r, and then its A and its B were drawn apart.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one generation">
+P'(AB) = (1 - r)\,P(AB) + r\,P(A)P(B) @@ whole, or joined by a swap
+P'(A) = P(A),\ \ P'(B) = P(B) @@ a swap moves no copies
+D' = (1 - r)\big(P(AB) - P(A)P(B)\big) @@ subtract P(A)P(B)
+\htmlClass{new}{D_t = (1 - r)^t D_0} @@ equal steps, equal factors (17j1)
+  </pre>
+  <p data-pid="7b77a1">Fading-excess technique: <b>with random mating and nothing else acting, the pairing excess D = P(AB) − P(A)P(B) shrinks by the factor 1 − r every generation, so after t generations it is (1 − r)^t times its start; genes on different strands lose half of it each generation, and close genes keep it for about 0.69/r generations to the half.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s flock, made up">
+D_0 = \tfrac12 - \tfrac12 \cdot \tfrac12 = \tfrac14 @@ 
+r = \tfrac12:\ \ D_t = \tfrac14 \cdot \tfrac{1}{2^t} @@ different strands
+\htmlClass{new}{r = 0.01:\ \ t_{1/2} = \tfrac{\ln 2}{-\ln 0.99} \approx 69} @@ close genes
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·bio5.5.1</span><span class="ph understand">understand</span>Why does the pairing excess of two genes shrink by the same factor each generation, and why do close genes keep it so much longer?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30bio56">
+  <h2 class="sthead"><span class="stno">30bio56</span>Which Letters Ride Together?</h2>
+  <p data-pid="1b59a4">Terry reads two sites in ten goats. The reading gives each site’s two letters, but not which strand holds which. A goat AA BB must carry AB and AB, and one Aa BB must carry AB and aB. A goat Aa Bb may carry AB and ab, or Ab and aB. Three of his goats are Aa Bb.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>goats</th><th>reading</th><th>strands</th></tr>
+    <tr><th>3</th><td>AA BB</td><td>AB, AB</td></tr>
+    <tr><th>2</th><td>AA Bb</td><td>AB, Ab</td></tr>
+    <tr><th>1</th><td>Aa BB</td><td>AB, aB</td></tr>
+    <tr><th>1</th><td>aa bb</td><td>ab, ab</td></tr>
+    <tr><th>3</th><td>Aa Bb</td><td>AB, ab or Ab, aB</td></tr>
+  </table></div>
+  <p data-pid="651994">The sure goats give 14 strands: AB 9, Ab 2, aB 1, ab 2. One plain rule explains each unsure goat as a sure strand plus the partner it needs, but here both ways round use sure strands. A second rule weighs them: if strands join at random, AB with ab has chance in proportion to the product of their shares, and so does Ab with aB (30·bio.1). Split the unsure goats in that proportion, recount, and repeat.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s goats, made up">
+\tfrac{9 \times 2}{9 \times 2 + 2 \times 1} = 0.90 @@ first split, from the sure counts
+AB = 9 + 2.7,\ ab = 2 + 2.7,\ Ab = 2.3,\ aB = 1.3 @@ recount the 20 strands
+\tfrac{0.585 \times 0.235}{0.585 \times 0.235 + 0.115 \times 0.065} \approx 0.95 @@ second split
+\htmlClass{new}{0.90,\ 0.95,\ 0.958,\ 0.960,\ \ldots} @@ the split settles
+  </pre>
+  <p data-pid="3951a7">Strand-guess technique: <b>from readings that give each site’s two letters but not their strands, first list the sure strands, from animals that vary at no more than one site; explain an unsure animal as a sure strand plus its partner where only one way fits; otherwise split each unsure animal among its pairings in proportion to the products of the present strand shares, recount the shares, and repeat until they settle.</b> An animal that varies at k sites has 2^(k − 1) pairings, since each site picks a strand and swapping every choice gives the same pair (4k6), so the splitting is done by computer. Each round never lowers the likelihood of the strand shares (30r1); a start far off can still settle on a lower top, so runs from several starts are compared.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·bio5.6.1</span><span class="ph understand">understand</span>How are unsure animals split among their possible strand pairings, and why must the splitting be repeated?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30bio57">
+  <h2 class="sthead"><span class="stno">30bio57</span>Moves to Watch Out For</h2>
+  <p data-pid="9e63a2">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{shares sent out mixed add along a strand}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; shares miss double swaps; map lengths add, and the sac count adds back the doubles (30bio51)
+P \approx Q, \text{ so the genes are close}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; equal parent-sacs and new-sacs is what genes on different strands give (30bio51)
+Z = 3 \Rightarrow \text{linked, at odds of } 1000 \text{ to } 1\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a score is the odds of the data; the odds of linking need the odds before (30bio53)
+Z_{\text{all}} = Z_1 \times Z_2 \times Z_3\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; independent families multiply their chances, so their logs add (30bio53)
+\text{the largest product names the home, surely}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the shares of the products give a chance, and the home may not have been sampled (30bio54)
+D' = D - r\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the excess shrinks by the factor 1 − r each generation (30bio55)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·bio5.7.1</span><span class="ph understand">understand</span>Which move above reads a log odds of the data as the odds that two genes are linked, and what is missing to turn one into the other?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">30·bio5.8.1</span><span class="tagq">do</span>Make up a set of families of your own, score them at several shares sent out mixed, and find the share with the highest total score.</div>
+  <div class="chq"><span class="chid">30·bio5.8.2</span><span class="tagq">make</span>Make readings of unsure animals for which the strand-guess repeat settles on different answers from different starts, or show why it cannot.</div>
+  <div class="chq"><span class="chid">30·bio5.8.3</span><span class="tagq">converse</span>Close genes keep a pairing excess longer. If two genes show a pairing excess, must they lie close on one strand? Give a history of a population that makes one for genes on different strands.</div>
+  <div class="chq"><span class="chid">30·bio5.8.4</span><span class="tagq">edge</span>Find what the sac-count technique gives when the swaps between two genes are many, and why the count of new-sacs then stops reading distance.</div>
+  <div class="chq"><span class="chid">30·bio5.8.5</span><span class="tagq">open</span>How to set the bar when many thousands of markers are scored at once is still argued. Say what the bar must guard against, and what is lost by raising it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r30bio4.html">← 30·bio4 · how far back is the common ancestor?</a><a href="r30bio6.html">30·bio6 · how do populations drift apart? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="be1a03">The sac is an <b>ascus</b>, and its four spores a <b>tetrad</b>; studying them is <b>tetrad analysis</b>. A parent-sac is a <b>parental ditype</b> (PD), a new-sac a <b>non-parental ditype</b> (NPD), a both-sac a <b>tetratype</b> (T), and 50(T + 6NPD)/total is <b>Perkins’ formula</b>. The pinch point is the <b>centromere</b>; a gene that parts at the first parting shows <b>first-division segregation</b>, and an alternating sac <b>second-division segregation</b>; half its share is the <b>gene-to-centromere distance</b>. The yeast is <i>Saccharomyces cerevisiae</i> and the mould <i>Neurospora crassa</i>. The linkage score is the <b>LOD score</b>, the logarithm of the odds; a parent whose strands are known is <b>phase-known</b>, and the mating of a carrier of both to a pure recessive is a <b>backcross</b> or <b>test cross</b>. The home-assignment technique is a <b>genetic assignment test</b>. The pairing excess is <b>linkage disequilibrium</b>, written D; scaled forms are D′ and r², and its fading is the <b>decay of linkage disequilibrium</b>. Readings without strands are <b>unphased genotypes</b>, the strands are <b>haplotypes</b>, and the strand-guess technique is <b>haplotype estimation</b> or <b>phasing</b>: the plain rule is <b>Clark’s algorithm</b> and the repeated split the <b>expectation-maximization</b> (EM) algorithm.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="bb2262">Carl Lindegren mapped genes to the pinch point in <i>Neurospora</i> from ordered spores in the early 1930s, and David Perkins gave the sac-count formula in 1949. J. B. S. Haldane and Cedric Smith scored human families by likelihood in 1947, and Newton Morton set out the LOD score and the bar of 3 in 1955. Herbert Jennings in 1917 and Rollin Robbins in 1918 found how a pairing fades under random mating; Richard Lewontin and Ken-ichi Kojima named the excess D in 1960. David Paetkau and colleagues sent polar bears home from their markers in 1995, and Bruce Rannala and Joanna Mountain gave the likelihood method in 1997. Andrew Clark gave his rule in 1990; Arthur Dempster, Nan Laird and Donald Rubin set out the general repeated split in 1977, and Laurent Excoffier and Montgomery Slatkin applied it to strands in 1995.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

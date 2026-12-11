@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>22·nav2 · Which Flat Map Keeps What?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r22math4.html">← 22·math4 how many ways can you tie or lace?</a><a href="r22nav3.html">next: 22·nav3 how do you search for something lost? →</a></p>
+  <div class="tags"><span class="tag vcls">charts and maps</span><span class="tag nav">22·nav2 · navigation</span></div>
+  <h1>Which Flat Map Keeps What?</h1>
+  <p data-pid="58fc22">Which flat map keeps what? 22nav showed that no flat map keeps everything: a straight grid keeps headings or sizes, never both, and no map keeps every distance. So every world map is a choice. A school atlas, a polar air chart, a printed globe, a satellite picture and a map of the sky for counting galaxies each choose differently. What makes it hard is that there are hundreds of maps with names, and they look unrelated. This page sorts them by the rule that builds them: a rule for the height of each latitude, a rule for the radius about a centre, a rule that draws each parallel at its true length, a rule that keeps distances from chosen points, a table or a blend, a light at one point, a solid round the globe. It reads each with 22nav’s stretches, 21j’s arcs, 21k’s half arcs, 21·cb18’s city distance and 15e’s scaled areas.</p>
+  <p class="gesture" data-pid="dbe8e4">Ask what the map must keep, then find the stretch rule that keeps it. Measure every map by its two stretches at a point: their product is how much it swells areas, their ratio how much it bends shapes. Keep areas by giving each ring or each band its true area; keep distances by measuring from chosen points; cut down shape error by blending, by splicing two maps where they agree, or by cutting the globe into pieces and laying each one flat near where it touches.</p>
+</header>
+
+<section class="class step" data-step="22nav21">
+  <h2 class="sthead"><span class="stno">22nav21</span>One Stretch Rule for Every Straight Grid</h2>
+  <p data-pid="1800a2">Claire compares four classroom maps of the same world, each a straight grid (22nav1). All draw the meridians evenly spaced, so all stretch east-west lengths at latitude φ by sec φ. They differ only in the height y(φ) at which each draws latitude φ, and so in the north stretch y′(φ)/R (22nav2).</p>
+  <pre class="lines" data-k="ember" data-label="this page: four rules at 60° N, east stretch 2">
+y = R\varphi:\ \text{north } 1,\ \text{area } 2 @@ evenly spaced latitudes
+y = R\tan\varphi:\ \text{north } \sec^2\varphi = 4,\ \text{area } 8 @@ a light at the centre (21g3)
+y = \tfrac54 R\ln\big(\sec\tfrac{4\varphi}{5} + \tan\tfrac{4\varphi}{5}\big) @@ a softened heading map
+\text{north } \sec 48^\circ \approx 1.49,\ \text{area} \approx 2.99 @@ the chain (13)
+\htmlClass{new}{\text{pole at } \tfrac54 R \ln(\sec 72^\circ + \tan 72^\circ) \approx 2.30\,R} @@ it stays on the sheet
+  </pre>
+  <p data-pid="fd97b6">From here on, the <i>stretch ellipse</i> at a point is the shape a small round patch of ground takes on the map. Where the drawn meridians and parallels cross square, its two half axes are the east and north stretches: their product is the area stretch and their ratio says how far shapes are bent. The heading map makes the ratio 1 everywhere; the size map makes the product 1.</p>
+  <p data-pid="5aabf6">A light can also build y. Put the light on the equator at the far side of the globe, and wrap the sheet round the globe so it cuts through at 45° N and S. A point at latitude φ lands at a height in proportion to sin φ / (1 + cos φ), which is tan(φ/2) by the double and half arcs (21d4, 21k2). Turning the whole cylinder on its side gives another member: a chosen meridian plays the equator, so lengths along it, and along every great circle square to it, are true. That suits a land long from north to south.</p>
+<div class="eqline c6" data-tex="\tfrac{\sin\varphi}{1 + \cos\varphi} = \tfrac{2\sin\frac{\varphi}{2}\cos\frac{\varphi}{2}}{2\cos^2\frac{\varphi}{2}} = \tan\tfrac{\varphi}{2}"></div>
+  <p data-pid="72b75d">Stretch-rule technique: <b>a straight-grid map is fixed by one rule, the height y(φ) of each latitude; its east stretch is sec φ times any fixed shrink chosen for the width, its north stretch y′(φ)/R, and the stretch ellipse at each point has these as its half axes, so their product measures the swelling of areas and their ratio the bending of shapes; turning the cylinder on its side makes a chosen meridian play the equator.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·nav2.1.1</span><span class="ph understand">understand</span>How does the one rule for the height of each latitude decide the north stretch, and what do the product and the ratio of the two stretches measure?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22nav22">
+  <h2 class="sthead"><span class="stno">22nav22</span>A Disc Drawn as Big as Its Cap</h2>
+  <p data-pid="1256a1">Terry wants a polar chart on which every patch of ice keeps its true area. He draws every point in its true direction from the pole, at a radius r(c) that depends only on its angle c from the pole, seen from the earth’s centre. Each cap round the pole must then be drawn as a disc of the same area.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the radius that keeps a cap’s area">
+\text{cap} = 2\pi R\,(R - R\cos c) @@ its band on the size map (22nav4)
+\pi r^2 = 2\pi R^2 (1 - \cos c) @@ the disc must match it (21n3)
+r^2 = 4R^2\sin^2\tfrac{c}{2} @@ half arcs (21k2)
+\htmlClass{new}{r = 2R\sin\tfrac{c}{2}} @@ the straight line through the ground (21·cb18.2)
+  </pre>
+  <p data-pid="12bc42">So each point is drawn at the length of the straight line through the ground to the pole. Every ring between two caps keeps its area, and its directions are spread evenly round the ring, so every piece of a ring keeps its share too. The whole globe, c = π, becomes a disc of radius 2R and area 4πR², the sphere’s own (21o4). The same rule works about any centre, not only a pole.</p>
+  <p data-pid="73de38">A world map can be built from it. Halve every longitude, which squeezes the whole globe onto one half of it and halves every area; draw that half with this rule centred on the equator; then stretch the map across by two, which doubles every area (15e). The world lands in an oval twice as wide as it is tall, with every area true.</p>
+  <p data-pid="753d94">Cap-radius technique: <b>a map that draws every point in its true direction from a centre keeps every area exactly when it draws the point at angle c from the centre at radius 2R sin(c/2), the straight line through the ground, so that each cap becomes a disc of the same area; halving longitudes, drawing with this rule and stretching across by two keeps area too and shows the whole world in an oval.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·nav2.2.1</span><span class="ph understand">understand</span>Why must the radius of each drawn disc be the straight line through the ground for every cap to keep its area, and why does halving and then stretching by two keep areas too?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22nav23">
+  <h2 class="sthead"><span class="stno">22nav23</span>Parallels at Their True Length</h2>
+  <p data-pid="5e0cd7">Sarah wants a world map that keeps areas and keeps the parallels straight. She spaces the parallels truly along the middle meridian, y = Rφ, and draws each parallel at its true length, 2πR cos φ, centred on that meridian. From here on, this is the <i>true-parallel rule</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a band between two parallels">
+x = R\lambda\cos\varphi,\quad y = R\varphi @@ λ, φ in radians (21j)
+\text{map band} \approx 2\pi R\cos\varphi \times R\,h @@ true length, true width
+\text{globe band} \approx 2\pi R\cos\varphi \times R\,h @@ the same thin band
+\htmlClass{new}{\text{every band, so every region, keeps its area}} @@ add the thin strips (15)
+  </pre>
+  <p data-pid="51be44">The bands’ ends slant, which bends shapes near the edge, but a slanted end does not change a thin band’s area. So the parallels may also be bent. Draw them as arcs about one centre on the middle meridian, still truly spaced and each at its true length, and areas stay true; put that centre at the pole and the world takes the shape of a heart.</p>
+  <p data-pid="aa04d3">Two area-keeping maps can be joined where they draw one parallel at the same length: one serves the low latitudes, where it bends shapes least, the other the high ones. And a map can be cut along chosen meridians in the oceans, each piece with its own middle meridian, so no land sits far from a middle line where the slant is small. Areas stay true; only the oceans are torn.</p>
+  <p data-pid="051bbe">True-parallel technique: <b>space the parallels truly along a middle meridian and draw each at its true length, straight or as arcs about one centre, and every thin band, so every region, keeps its area; shape error grows with the slant of the band ends away from the middle, and is cut by joining two area-keeping maps at a parallel they draw at one length, or by cutting the map along chosen meridians so each piece has its own middle line.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·nav2.3.1</span><span class="ph understand">understand</span>Why does drawing each parallel at its true length and true spacing keep every area, and how do joining and cutting reduce the bending of shapes?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22nav24">
+  <h2 class="sthead"><span class="stno">22nav24</span>Strips to Wrap a Globe</h2>
+  <p data-pid="0dc681">Jean prints a paper skin for a globe 30 cm across, R = 15 cm, as twelve strips that each run from pole to pole and cover 30° of longitude. From here on, such a strip is a <i>gore</i>. Each gore is one piece of a true-parallel map (footing 3), cut along meridians every 30°.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one gore’s outline">
+\text{width at the equator}:\ \tfrac{2\pi \times 15}{12} \approx 7.85 \text{ cm} @@ 
+\text{width at } \varphi:\ 7.85\cos\varphi @@ each parallel true
+60^\circ:\ 7.85 \times 0.5 \approx 3.93 \text{ cm} @@ 
+\text{equator to pole}:\ 15 \times \tfrac{\pi}{2} \approx 23.56 \text{ cm} @@ arcs on any circle (21j3)
+\htmlClass{new}{\text{half width} = 3.93\cos\tfrac{y}{15}} @@ y cm up the middle line
+  </pre>
+  <p data-pid="ee90af">The middle line of a gore is a true meridian and every parallel across it is true. But its curved edges are a little longer than the meridians they must lie along, so the paper is damped and eased into place as it is pasted. Narrower gores fit with less easing.</p>
+  <p data-pid="6e4486">Gore technique: <b>to cover a globe of radius R with n strips from pole to pole, cut each as a lens whose middle line is R times the arc from the equator and whose width at latitude φ is the equator width 2πR/n times cos φ; each gore is one piece of the true-parallel map, so it keeps areas, and its edges run slightly long, by less as n grows.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·nav2.4.1</span><span class="ph understand">understand</span>Why is the width of a gore at each latitude the equator width times the cosine of the latitude, and why do more, narrower gores fit a globe better?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22nav25">
+  <h2 class="sthead"><span class="stno">22nav25</span>True Distances From Chosen Points</h2>
+  <p data-pid="7ef14b">Mike flies between two cities and wants a map on which the distance from either city to any place is true. He draws the two cities their true great-circle distance apart (21·cb18.2). Then each place P goes where the circle about the first city, with radius P’s true distance from it, meets the circle about the second. Two circles meet in two points; P takes the one on its own side of the line between the cities (20g).</p>
+  <pre class="lines" data-k="ember" data-label="this page: two cities on the equator, 90° apart">
+A\prime = (-\tfrac{\pi R}{4},\ 0),\ \ B\prime = (\tfrac{\pi R}{4},\ 0) @@ AB = πR/2
+\text{pole: both distances } \tfrac{\pi R}{2} @@ 
+\text{pole} \to \big(0,\ \tfrac{\sqrt3}{2}\cdot\tfrac{\pi R}{2}\big) \approx (0,\ 1.36\,R) @@ the circles meet
+\htmlClass{new}{\text{pole to midpoint: } 1.36\,R,\ \text{true } 1.57\,R} @@ as 22nav4 found
+  </pre>
+  <p data-pid="848338">Distances from the two cities are true; others are not, as 22nav4 forced. With one city only, draw every place in its true direction at its true distance, and every route out of that city is true. With three cities, three circles seldom meet in one point, so a compromise puts each place near the middle of the small triangle the circles leave.</p>
+  <p data-pid="a21c02">For a land in middle latitudes, use a cone. Draw the parallels as arcs about one centre, truly spaced along the meridians, radius ρ = G − Rφ, and draw the meridians at angles nλ, choosing n and G so that two chosen parallels come out at true length.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a cone true at 30° and 60°">
+n(G - R\varphi_1) = R\cos\varphi_1,\ \ n(G - R\varphi_2) = R\cos\varphi_2 @@ arc length (21j3)
+n = \tfrac{\cos\varphi_1 - \cos\varphi_2}{\varphi_2 - \varphi_1} = \tfrac{0.866 - 0.5}{\pi/6} \approx 0.699 @@ subtract the two
+\htmlClass{new}{G = \tfrac{R\cos 30^\circ}{0.699} + \tfrac{\pi R}{6} \approx 1.76\,R} @@ check: n(G − π R/3) = 0.5 R
+  </pre>
+  <p data-pid="fd974f">True-distance technique: <b>to keep distances from two chosen points, draw them their true distance apart and place every other point where the circles of its two true distances meet, on its own side; from one point, keep direction and distance; to keep distance along the meridians of a cone, space the parallels truly about one centre and choose the cone’s n and G so that two chosen parallels have their true length.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·nav2.5.1</span><span class="ph understand">understand</span>How do two circles place a point on a map that keeps distances from two chosen points, and why can three chosen points not all be kept?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22nav26">
+  <h2 class="sthead"><span class="stno">22nav26</span>Blends and Tables</h2>
+  <p data-pid="eb0339">Joy picks a world map for a wall. She wants no map that swells the north four times, nor one that crushes shapes to keep areas. Many such maps keep the parallels straight and the middle meridian upright, but draw each parallel at a chosen length f(φ) for each radian of longitude: x = f(φ)λ, y = y(φ). The meridians then slant, but slanting does not change area, so the area stretch is still a product.</p>
+  <pre class="lines" data-k="ember" data-label="this page: area stretch at 60° N">
+\tfrac{f(\varphi)}{R\cos\varphi} \times \tfrac{y\prime(\varphi)}{R} @@ along the parallel, times up
+f = R\sqrt{1 - 3(\varphi/\pi)^2},\ y = R\varphi:\ \ 1.63 @@ a smooth oval
+f = \tfrac{3R}{2\pi}\sqrt{\pi^2/3 - \varphi^2},\ y = R\varphi:\ \ 1.41 @@ a flatter oval
+\htmlClass{new}{\text{even latitudes } 2,\ \text{heading map } 4} @@ footing 1
+  </pre>
+  <p data-pid="704755">Some such maps come from no formula at all, but from a table: a designer chooses, every 5° of latitude, the length of the parallel and its height, by eye, until the world looks right, and the map reads between the rows. Others are a blend: each point is drawn at the average of where two maps put it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: reading between the rows at 62° N">
+60^\circ:\ 0.7986,\ 0.7346;\ \ 65^\circ:\ 0.7597,\ 0.7903 @@ length, height, in the table’s units
+\text{length} \approx 0.7986 + 0.4(0.7597 - 0.7986) = 0.7830 @@ two fifths of the way
+\htmlClass{new}{\text{height} \approx 0.7346 + 0.4 \times 0.0557 = 0.7569} @@ 
+  </pre>
+  <p data-pid="34feeb">Compromise technique: <b>a map that keeps neither areas nor shapes is chosen to keep both errors moderate over the whole world; when parallels are straight and each is drawn at length f(φ) a radian, the area stretch is f(φ) over R cos φ, times y′(φ)/R, whatever the slant of the meridians; such maps are built from a formula, from a table of parallel lengths and heights read between the rows, or by averaging the points of two maps, and are judged by their stretches across the world.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·nav2.6.1</span><span class="ph understand">understand</span>When the meridians of a map slant, why is its area stretch still the stretch along the parallel times the stretch upward, and how is a map built from a table?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22nav27">
+  <h2 class="sthead"><span class="stno">22nav27</span>A Light at One Point</h2>
+  <p data-pid="9fa06c">Randy photographs the earth from a spacecraft high above one spot. His picture is a map: each point is drawn where the line from his eye through it meets a flat sheet touching the globe below him. Let his eye sit at P times R from the earth’s centre, on the line through the touching point, and let a point lie at angle c from it, seen from the centre.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one rule, many lights">
+r = \tfrac{R\,(P - 1)\sin c}{P - \cos c} @@ similar triangles (18nav2)
+P \text{ endless}:\ r = R\sin c @@ parallel light
+P = -1:\ r = 2R\tan\tfrac{c}{2} @@ eye at the far side: keeps shapes
+\htmlClass{new}{P = 0:\ r = R\tan c} @@ light at the centre
+  </pre>
+  <p data-pid="d6034c">The last needs only one fact to be useful. A great circle lies in a flat plane through the centre, and with the light at the centre that plane carries every point of the circle onto the line where it meets the sheet. So every great circle is drawn straight, and a ruler laid between two places on this map lays the shortest route. Only half the globe, and less in practice, fits on the sheet.</p>
+  <p data-pid="2a2cf9">Perspective technique: <b>a map made by light from an eye at P times R from the centre onto the sheet touching the globe draws the point at angle c at radius R(P − 1) sin c/(P − cos c); far light gives R sin c, light from the far side 2R tan(c/2), and light from the centre R tan c, which draws every great circle as a straight line because each lies in a plane through the centre.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·nav2.7.1</span><span class="ph understand">understand</span>Why does a map lit from the centre of the globe draw every great circle as a straight line, and what does it give up to do so?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22nav28">
+  <h2 class="sthead"><span class="stno">22nav28</span>A Solid Round the Globe, Unfolded</h2>
+  <p data-pid="dabc4c">Evita builds a world map from a box round a globe. Each face is lit from the centre (footing 7), so each face is a centre-lit map of the part of the globe beneath it. Two faces that share an edge both draw every point above that edge on the edge itself, since the edge lies in both sheets. So the faces join without a gap, and the box can be cut along some edges and unfolded flat.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the worst stretch on a face">
+\text{along the radius } \sec^2 c,\ \text{across } \sec c @@ slope of tan (21g3)
+\text{cube corner}:\ c \approx 54.7^\circ,\ \sec^2 c \approx 3 @@ 
+\text{twenty faces}:\ c \approx 37.4^\circ,\ \sec^2 c \approx 1.58 @@ 
+\htmlClass{new}{\text{more faces, less stretch}} @@ 
+  </pre>
+  <p data-pid="04c88d">The more faces, the nearer each sits to the globe and the less it stretches. The unfolded map has gaps only where it is cut, and the cuts can be chosen to run through the oceans, so the land lies in one piece, or through the land, so the oceans do.</p>
+  <p data-pid="1118e7">The same idea, turned to areas, cuts the globe into cells of exactly equal area. On the size map (22nav4) any two equal squares are equal areas on the globe; a sky map can start from twelve equal base cells built on that, with a different equal-area rule near the poles, and cut every cell into four again and again, so each cell is 4πR² over 12 times a power of 4.</p>
+  <p data-pid="1d8290">Solid-unfolding technique: <b>surround the globe by a solid, light each face from the centre so that neighbouring faces agree along their shared edge, and unfold the solid along cuts chosen to fall in the oceans or in the land; the worst stretch on a face falls as the number of faces grows; for equal-area cells, start from equal cells on an area-keeping map and cut each into four again and again.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·nav2.8.1</span><span class="ph understand">understand</span>Why do the faces of a solid lit from the centre join without gaps along a shared edge, and why does a solid with more faces stretch the map less?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22nav29">
+  <h2 class="sthead"><span class="stno">22nav29</span>Maps That Keep One Chosen Thing</h2>
+  <p data-pid="77e83c">Sarah needs a survey map of a long country on which every parallel has its true length. She draws each parallel as it would lie on its own cone, the cone that touches the globe along that parallel, unrolled: an arc of radius R cot φ about a point on the middle meridian. The parallels are truly spaced along the middle meridian, and each arc spans the angle λ sin φ.</p>
+  <pre class="lines" data-k="ember" data-label="this page: every parallel at true length">
+\text{radius } R\cot\varphi @@ its own touching cone
+\text{arc} = R\cot\varphi \times \lambda\sin\varphi @@ arcs on any circle (21j3)
+\htmlClass{new}{= R\lambda\cos\varphi} @@ the true length
+  </pre>
+  <p data-pid="6b52d0">Other maps keep one other thing. A map can draw, from one centre, every steady-heading route as a straight line at its true length: a route on heading β climbs Δφ in a distance RΔφ sec β (21nav4), and β comes from the heading map’s heights (22nav2). And a map can draw the direction from any place to one chosen city truly, so that a traveller anywhere reads the bearing toward it off the map; showing that one design does this needs the bearing between two places, carried by rung 29’s spherical triangles. A satellite’s strip of pictures is mapped with the heading map’s rule built along its ground track instead of the equator.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a steady-heading route from the centre">
+\tan\beta = \tfrac{R\,\Delta\lambda}{y(\varphi) - y(\varphi_0)} @@ y: the heading map’s height (22nav2)
+\htmlClass{new}{\text{drawn at distance } R(\varphi - \varphi_0)\sec\beta \text{ on heading } \beta} @@ its true length
+  </pre>
+  <p data-pid="aa412b">Chosen-property technique: <b>to keep one thing everywhere, build the map around it: true length on every parallel by drawing each as the unrolled arc of its own touching cone, radius R cot φ; true steady-heading routes from a centre by drawing each place at its heading-route distance in its heading; true bearings toward one city by choosing heights so that the line to that city leans at the true bearing; whatever is not chosen is left to stretch.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·nav2.9.1</span><span class="ph understand">understand</span>How does drawing each parallel as the unrolled arc of its own touching cone keep every parallel at its true length, and what is given up in return?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22nav210">
+  <h2 class="sthead"><span class="stno">22nav210</span>Moves to Watch Out For</h2>
+  <p data-pid="4a8f60">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a straight-grid map stretches the north by } \sec\varphi\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only the east stretch is forced; the rule for y chooses the north (22nav21)
+r = R\,c \text{ keeps every cap’s area}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; that keeps distances from the centre; areas need r = 2R sin(c/2) (22nav22)
+\text{slanted meridians change the area stretch}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a slant does not change a thin band’s area: the stretch is still a product (22nav26)
+\text{true from two cities, so true everywhere}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only distances from the two are true; others are not (22nav25)
+\text{gore width} = \text{equator width} \times \sin\varphi\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a parallel at latitude φ shrinks by cos φ (22nav24)
+\text{a straight line on the centre-lit map is a steady heading}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it is a great circle, the shortest route; the heading map draws steady headings straight (22nav27)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·nav2.10.1</span><span class="ph understand">understand</span>Which move above confuses a map that keeps distances from a centre with one that keeps areas, and what radius keeps areas?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">22·nav2.11.1</span><span class="tagq">do</span>Choose a latitude and find the east stretch, north stretch, area stretch and shape ratio of each straight-grid map on this page there.</div>
+  <div class="chq"><span class="chid">22·nav2.11.2</span><span class="tagq">make</span>Make a set of gores for a globe of your own size and number of strips, and find how much longer an edge is than the meridian it must lie along.</div>
+  <div class="chq"><span class="chid">22·nav2.11.3</span><span class="tagq">converse</span>A map that keeps every area makes the product of its stretches one everywhere. Decide whether a map whose stretch product is one everywhere must keep every area, and give a reason.</div>
+  <div class="chq"><span class="chid">22·nav2.11.4</span><span class="tagq">edge</span>Say what the cap-radius rule does to points near the far side of the globe from its centre, and what the centre-lit map does as a point nears a right angle from its centre.</div>
+  <div class="chq"><span class="chid">22·nav2.11.5</span><span class="tagq">open</span>Mapmakers still propose new world maps that claim the least error overall. Say how you would score a world map’s error as one number, and what such a score would hide.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r22math4.html">← 22·math4 · how many ways can you tie or lace?</a><a href="r22nav3.html">22·nav3 · how do you search for something lost? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="cfad4e">The straight-grid maps are <b>cylindrical projections</b>: evenly spaced latitudes is the <b>equirectangular projection</b> (with true scale on the equator the <b>plate carrée</b>, with true scale on 45° the <b>Gall isographic</b>), the centre-lit one the <b>central cylindrical projection</b>, the softened heading map the <b>Miller cylindrical projection</b>, the far-side light on a cylinder cut at 45° the <b>Gall stereographic projection</b>, and the sideways cylinder the <b>Cassini projection</b>. The stretch ellipse is <b>Tissot’s indicatrix</b>, and the stretches are <b>scale factors</b>. The cap-radius map is the <b>Lambert azimuthal equal-area projection</b>, and the oval world built from it the <b>Hammer projection</b>. The true-parallel map with straight parallels is the <b>sinusoidal projection</b>; with arcs about one centre the <b>Bonne projection</b>, and with that centre at the pole the heart-shaped <b>Werner projection</b>. The joined map is the <b>Goode homolosine projection</b>, an <b>interrupted</b> map; other area-keeping designs include <b>Collignon</b>, <b>Eckert II</b>, the <b>quartic authalic</b>, the <b>Boggs eumorphic</b>, the <b>Tobler hyperelliptical</b> and the <b>Mollweide</b>. Strips for a globe are <b>globe gores</b>. The two-city map is the <b>two-point equidistant projection</b>, the one-city map the <b>azimuthal equidistant</b>, the three-city compromise the <b>Chamberlin trimetric</b>, and the cone the <b>equidistant conic</b>, its n the <b>cone constant</b>. Maps with straight parallels and slanting meridians are <b>pseudocylindrical</b>; the smooth oval is <b>Wagner VI</b>, the flatter one <b>Kavrayskiy VII</b>, the table map the <b>Robinson projection</b>, the blend of the equirectangular and the <b>Aitoff</b> the <b>Winkel tripel</b>, and a newer area-keeping one the <b>Equal Earth</b>. The light maps are <b>perspective</b> or <b>azimuthal</b> projections: <b>general perspective</b>, <b>orthographic</b>, <b>stereographic</b> and <b>gnomonic</b>. Unfolded solids are <b>polyhedral maps</b>: the <b>Dymaxion map</b> (twenty faces), the <b>Cahill-Keyes</b> and <b>Waterman butterfly</b>, the <b>AuthaGraph</b>, and <b>octant</b> maps; the equal cells are <b>HEALPix</b>, and the <b>Snyder equal-area</b> rule makes polyhedral maps keep areas. The cone-per-parallel map is the <b>American polyconic projection</b>, the steady-heading map from a centre the <b>loximuthal projection</b>, bearing-keeping maps <b>retroazimuthal</b> (the <b>Craig</b> and <b>Hammer retroazimuthal</b>), and the satellite map the <b>space-oblique Mercator</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="073ddb">The equirectangular map goes back to Marinus of Tyre, about the year 100. Johannes Werner published his heart-shaped map in 1514, and Rigobert Bonne used his in the eighteenth century. César-François Cassini de Thury used the sideways cylinder for the survey of France. Johann Heinrich Lambert set out the cap-radius map in 1772. James Gall described his two cylinders in 1855, Ernst Hammer his oval in 1892, and Ferdinand Hassler used the polyconic for the coast survey of the United States from about 1820. James Ireland Craig drew his bearing-keeping map in 1909, and Hammer drew another in 1910. J. Paul Goode joined his maps in 1923. Osborn Maitland Miller published his cylinder in 1942. Buckminster Fuller patented the Dymaxion map in 1946. Hans Maurer described the two-point equidistant map in 1919, and Karlheinz Wagner drew his oval in the twentieth century. Arthur Robinson made his table in 1963, and Oswald Winkel his blend in 1921. Bernard Cahill drew his butterfly in 1909. Krzysztof Górski and colleagues built HEALPix around 1999 for maps of the sky. Bojan Šavrič, Tom Patterson and Bernhard Jenny published the Equal Earth in 2018. Hajime Narukawa made the AuthaGraph in 1999.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>22·math4 · How Many Ways Can You Tie or Lace?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r22math3.html">← 22·math3 how do you test a sum that the easy tests miss?</a><a href="r22nav2.html">next: 22·nav2 which flat map keeps what? →</a></p>
+  <div class="tags"><span class="tag vcls">combinatorics and counting</span><span class="tag math">22·math4 · mathematics</span></div>
+  <h1>How Many Ways Can You Tie or Lace?</h1>
+  <p data-pid="d83437">How many ways can you tie or lace? A tie can be knotted in a handful of ways that people name and a great many that nobody does. A shoe with six pairs of holes can be laced along hundreds of paths. A round braid on a stand is made by moving the same bobbins in the same order again and again, and its pattern either repeats or does not. What makes it hard is that a knot, a lace or a braid is a thing in the hands, not a list. This page writes each one down as a list: a knot as a walk among three places, a lace as a path of measured segments, a braid as a shuffle done over and over. Then it counts with 4i’s counted recursion and 15i’s sums, measures with 18a’s right triangles and 20e’s flips, and repeats with 19math32’s loops.</p>
+  <p class="gesture" data-pid="5a4828">Find the few moves the hands really make, and write the thing as a string of them. Rules about which move may follow which become a walk on a small map, and walks are counted one step at a time. A path made of straight pieces is measured piece by piece, and a path that zigzags is flattened by flipping it into one straight line. A routine repeated is a shuffle, and its loops say when it comes home.</p>
+</header>
+
+<section class="class step" data-step="22math41">
+  <h2 class="sthead"><span class="stno">22math41</span>A Knot Written as a Walk</h2>
+  <p data-pid="8f5619">Randy ties a tie in a mirror. Watch only the wide blade. Each time it moves, it goes to one of three places: to the left of the knot, to the right, or up to the centre at the neck. And each time it goes either toward the shirt or away from it. From here on, a <i>knot word</i> is the list of the blade’s moves, each written L, R or C, with i for toward the shirt and o for away, and a final T for tucking the blade down through the front loop.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four knots as words">
+\text{small knot}:\ L_o\,R_i\,C_o\,T @@ 
+\text{four-in-hand}:\ L_i\,R_o\,L_i\,C_o\,T @@ 
+\text{half-Windsor}:\ L_i\,R_o\,C_i\,L_o\,R_i\,C_o\,T @@ 
+\text{Windsor}:\ L_i\,C_o\,R_i\,L_o\,C_i\,R_o\,L_i\,C_o\,T @@ 
+  </pre>
+  <p data-pid="73815a">The hands obey three rules. The blade never moves to the place it is already in, so no letter comes twice in a row. In and out take turns. And the knot must end with the blade wrapped across the front, then up through the centre and away from the shirt, so that the tuck has a loop to go through: the word ends L R C or R L C, with the last C an o. Every knot is begun at L; its mirror, with L and R swapped, is counted as the same knot.</p>
+  <p data-pid="8fa4d8">Since in and out take turns and the last move is out, the letters alone settle every i and o, counting back from the end. So a knot is just a string of letters.</p>
+<div class="eqline c6" data-tex="\text{knot} \leftrightarrow \text{letters } L, R, C \text{ with no repeat}"></div>
+  <p data-pid="7b808a">Knot-word technique: <b>a tie knot is coded as a word in L, R and C that starts at L, never repeats a letter twice in a row, and ends with L and R in either order followed by C; in and out alternate back from a final out, so the letters fix the knot, and counting knots is counting such words.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·math4.1.1</span><span class="ph understand">understand</span>Why do the letters of a knot word alone fix the whole knot, and which rules must the letters obey?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22math42">
+  <h2 class="sthead"><span class="stno">22math42</span>Counting the Words: Eighty-Five in All</h2>
+  <p data-pid="9b4e14">Draw L, R and C as the corners of a triangle. A knot word is then a walk: each step goes from one corner to one of the other two. From L there are 2 walks of one step, 4 of two steps, and 2ⁿ of n steps. From here on, c<sub>n</sub> is the number of walks of n steps from L that end at C.</p>
+  <p data-pid="35e604">A walk of n steps ends at C exactly when the walk of its first n − 1 steps did not end at C and its last step went to C, which is then the one way. So c<sub>n</sub> comes from the step before (4i’s counted recursion).</p>
+  <pre class="lines" data-k="ember" data-label="this page: walks from L that end at C">
+c_0 = 0,\quad c_n = 2^{n-1} - c_{n-1} @@ walks not at C, then one step in
+c_1 = 1,\ c_2 = 1,\ c_3 = 3,\ c_4 = 5 @@ 
+c_5 = 11,\ c_6 = 21 @@ 
+\htmlClass{new}{c_n = \tfrac{2^n - (-1)^n}{3}} @@ true at 0, and kept by each step
+  </pre>
+  <p data-pid="bb6dc8">Now count the knots of h moves, not counting the tuck. The last three letters are L R C or R L C. So the first h − 2 letters are a walk of h − 3 steps from L that does not end at C; then the next letter is whichever of L and R it did not end on, and then C. There are 2<sup>h−3</sup> − c<sub>h−3</sub> such walks.</p>
+  <pre class="lines" data-k="ember" data-label="this page: knots by number of moves">
+h = 3, 4, 5, 6:\ \ 1,\ 1,\ 3,\ 5 @@ 2^{h−3} − c_{h−3}
+h = 7, 8, 9:\ \ 11,\ 21,\ 43 @@ 
+\htmlClass{new}{1 + 1 + 3 + 5 + 11 + 21 + 43 = 85} @@ knots of at most nine moves
+  </pre>
+  <p data-pid="abf061">Walk-count technique: <b>to count words in which each letter must differ from the one before, treat them as walks on a map of the letters and count the walks ending at each place step by step; on three places, the walks of n steps from one corner that end at a chosen other corner number c<sub>n</sub> = 2<sup>n−1</sup> − c<sub>n−1</sub>, and the tie knots of h moves number 2<sup>h−3</sup> − c<sub>h−3</sub>, eighty-five in all up to nine moves.</b> Longer knots use up too much of an ordinary tie, so the count stops at nine. Each knot can then be ranked by how evenly its moves fall left and right and how evenly the blade winds one way and the other; the pleasing knots are the few that score well on both.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·math4.2.1</span><span class="ph understand">understand</span>How does counting walks one step at a time give the number of knots of each length, and why must a walk that ends at the centre not have ended there one step before?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22math43">
+  <h2 class="sthead"><span class="stno">22math43</span>The Shortest Lace</h2>
+  <p data-pid="9dea7e">Evita relaces a shoe with six pairs of holes in two upright columns, 4 cm apart, the pairs 3 cm apart. The lace goes through every hole once, starting and ending at the top pair, where the ends are tied in a bow. Each hole must have at least one of its two lace pieces running across to the other column, or that hole pulls nothing together. From here on, a <i>crossing piece</i> runs from one column to the other, and an <i>upright piece</i> runs between two holes of one column.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two lacings, piece by piece">
+\text{slant piece}:\ \sqrt{4^2 + 3^2} = 5 \text{ cm} @@ right triangles (18a2)
+\text{criss-cross}:\ 4 + 10 \times 5 = 54 \text{ cm} @@ one level, ten slants
+\text{bow tie}:\ 4 + 6 \times 3 + 4 \times 5 = 42 \text{ cm} @@ level, six uprights, four slants
+\htmlClass{new}{\text{bow tie shorter by } 12 \text{ cm}} @@ 
+  </pre>
+  <p data-pid="783d54">Why the bow tie wins: an upright piece is the shortest piece there is, but every hole needs a crossing piece. A crossing piece serves two holes, so with the bow counted at least six of the twelve pieces must cross. The bow tie crosses no more than that and makes every other piece upright. That no lacing does better, by mixing level and slanting crossings, takes a longer argument; the page uses its result.</p>
+  <p data-pid="e39365">For one part of a lace there is a short proof of a floor. Flip the strip between the columns over the column the lace meets, again and again (20e); the zigzag unfolds into one straight segment of the same length (21d1), and a straight segment is the shortest path between its ends.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a zigzag unfolded">
+k \text{ crossings, climbing } m \text{ rows} @@ 
+\text{unfolded}:\ k \times 4 \text{ across},\ m \times 3 \text{ up} @@ flips keep lengths (21d1)
+\htmlClass{new}{\text{length} \ge \sqrt{(4k)^2 + (3m)^2}} @@ equal for the criss-cross strand
+  </pre>
+  <p data-pid="8f39db">Unfolding technique: <b>a lace path made of straight pieces is measured piece by piece with right triangles; a part that crosses between two columns k times while climbing m rows is at least as long as the straight line k gaps across and m spacings up, found by flipping the strip at each crossing so the zigzag unfolds; among lacings in which every hole has a crossing piece, the bow tie, which crosses as few times as the rule allows and runs upright everywhere else, is the shortest.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·math4.3.1</span><span class="ph understand">understand</span>How does flipping the strip between two columns turn a zigzag into a straight line, and why does that give a floor for the length of a lace?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22math44">
+  <h2 class="sthead"><span class="stno">22math44</span>The Strongest Lace</h2>
+  <p data-pid="0bff14">Mike wants his boots to grip. Pulling the lace ends puts one steady pull along the whole lace. Each crossing piece then pulls the two columns together by the pull times the share of its length that runs across; an upright piece pulls them together not at all.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the grip of two lacings, pull P">
+\text{slant}:\ \tfrac{4}{5}\,P \text{ across} @@ across over length
+\text{criss-cross}:\ P + 10 \times 0.8\,P = 9\,P @@ 
+\text{bow tie}:\ P + 4 \times 0.8\,P = 4.2\,P @@ 
+\htmlClass{new}{\text{criss-cross grips over twice as hard}} @@ 
+  </pre>
+  <p data-pid="90cc31">So the shortest lacing is not the strongest. The bow tie saves lace by running upright, and upright pieces do no gripping. For a strand that only slants, the unfolded picture of footing 3 gives the grip at once: the across part of its straight line, k gaps, over its length, times the pull, for every piece alike.</p>
+  <p data-pid="3c8bf3">Which lacing grips hardest depends on the shape of the shoe. When the holes sit close together for the gap between the columns, slants lie nearly level and the criss-cross wins; when they sit far apart, a lacing with more level crossings can do better.</p>
+  <p data-pid="3c8685">Grip technique: <b>with one pull along the whole lace, each crossing piece draws the columns together by the pull times the across share of its length, and upright pieces draw them not at all; add the shares over the pieces to compare lacings, and expect the shortest lacing, which runs upright wherever it can, to grip less than one that crosses at every row.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·math4.4.1</span><span class="ph understand">understand</span>Why can the shortest lacing not also be the one that grips hardest, and what is added up to compare the grip of two lacings?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22math45">
+  <h2 class="sthead"><span class="stno">22math45</span>A Braid as a Shuffle Repeated</h2>
+  <p data-pid="dc15cc">Jean braids a round cord on a stand with a hole in its top. Eight bobbins hang round the hole in four pairs: north, east, south and west. One round of her routine: the right bobbin of the south pair moves up to the north, the left bobbin of the north pair moves down to the south, and she turns the stand a quarter so the east pair comes to the north.</p>
+  <p data-pid="9974ed">Number the places 1 to 8 clockwise from the left of the north pair. One round sends the bobbin in each place to a new place, so one round is a shuffle of the eight places (19a), the same every time.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one round as a shuffle">
+1 \to 4,\ 2 \to 7,\ 3 \to 1,\ 4 \to 2 @@ moves, then a quarter turn
+5 \to 8,\ 6 \to 3,\ 7 \to 5,\ 8 \to 6 @@ 
+\htmlClass{new}{(1\,4\,2\,7\,5\,8\,6\,3)} @@ one loop of eight (19math32)
+  </pre>
+  <p data-pid="ef7cb1">Each bobbin travels round the loop, one place a round, so every bobbin visits every place and all come home after eight rounds. But the pattern repeats sooner. Jean puts dark bobbins in the north and south pairs and light ones east and west. Along the loop the colours then alternate, so each round swaps dark for light in every place, and after two rounds every place holds its first colour again.</p>
+<div class="eqline c6" data-tex="\text{colours alternate on the loop} \Rightarrow \text{repeat every } 2"></div>
+  <p data-pid="526726">Braid-shuffle technique: <b>write one round of bobbin moves, with the turn of the stand, as a shuffle of the places; its loops are the paths the bobbins travel, the bobbins all come home after the least number of rounds that every loop length divides, and a colour setup repeats after the least number of rounds that moves each colour along its loop onto the same colour, which is sooner when colours repeat along each loop.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·math4.5.1</span><span class="ph understand">understand</span>How does writing one round of a braid as a shuffle tell when the bobbins come home, and why can the colour pattern repeat sooner than that?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22math46">
+  <h2 class="sthead"><span class="stno">22math46</span>Moves to Watch Out For</h2>
+  <p data-pid="4b489c">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+L_i\,R_o\,R_i\,C_o\,T \text{ is a knot}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the blade cannot move to the place it is in: no letter twice in a row (22math41)
+\text{knots of } h \text{ moves} = 2^{h-1}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the word must start at L and end L R C or R L C: count walks, 2^(h−3) − c_(h−3) (22math42)
+c_n = 2^{n-1} \text{ walks end at C}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a walk already at C cannot step to C: c_n = 2^(n−1) − c_(n−1) (22math42)
+\text{shortest lace, so the strongest}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; upright pieces save lace and grip nothing (22math44)
+\text{zigzag length} = \text{rows climbed} \times \text{spacing}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; unfold it: the straight line runs k gaps across as well as m rows up (22math43)
+\text{the colours repeat only when the bobbins come home}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; colours that repeat along a loop come back sooner (22math45)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·math4.6.1</span><span class="ph understand">understand</span>Which move above counts walks without removing those that were already at the target one step before, and what recursion puts it right?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">22·math4.7.1</span><span class="tagq">do</span>Choose a number of moves and list by hand every knot word of that length that obeys the rules, then check your list against the walk count.</div>
+  <div class="chq"><span class="chid">22·math4.7.2</span><span class="tagq">make</span>Make up a shoe with your own column gap, hole spacing and number of pairs, and find the length and the grip of the criss-cross and the bow tie lacings for it.</div>
+  <div class="chq"><span class="chid">22·math4.7.3</span><span class="tagq">converse</span>A walk count gives the number of words that obey the rules. Decide whether every such word can really be tied as a knot, and say what the count would miss if the hands obeyed an extra rule.</div>
+  <div class="chq"><span class="chid">22·math4.7.4</span><span class="tagq">edge</span>Say what happens to the grip of a slanting lace piece as the holes of one column come very close together, and as they move very far apart.</div>
+  <div class="chq"><span class="chid">22·math4.7.5</span><span class="tagq">open</span>Describe a round braid routine of your own on a stand, and ask how many different colour patterns it could make from two colours. Say what you would count first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r22math3.html">← 22·math3 · how do you test a sum that the easy tests miss?</a><a href="r22nav2.html">22·nav2 · which flat map keeps what? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="f1e88c">The knot word is the <b>Fink and Mao notation</b> for tie knots, and the count of eighty-five comes from <b>The 85 Ways to Tie a Tie</b>. The knots named here are the <b>small knot</b> (also called the Oriental), the <b>four-in-hand</b>, the <b>half-Windsor</b> and the <b>Windsor</b>; others in the count include the <b>Pratt knot</b> (or Shelby), the <b>Nicky knot</b> and the <b>Grantchester knot</b>. The <b>Merovingian knot</b> lies outside the count: it needs a different ending. The numbers c<sub>n</sub> are the <b>Jacobsthal numbers</b>, and the update step by step is a <b>recurrence</b>. Fink and Mao scored knots for <b>symmetry</b> and <b>balance</b>. The holes of a shoe are <b>eyelets</b>; the lacings are the <b>criss-cross lacing</b> and the <b>bowtie lacing</b>, and those with level crossings include the <b>straight European lacing</b>. Unfolding a zigzag by flips is the <b>method of reflection</b> used for billiard paths and light between mirrors. Round braiding on a stand is <b>kumihimo</b>, the stand a <b>marudai</b>, its bobbins <b>tama</b>, and the eight-bobbin round braid <b>kongo gumi</b>. A shuffle’s loops are its <b>cycles</b>, and the number of rounds to come home its <b>order</b>. <b>Ply-split braiding</b>, in which one twisted cord is passed through the plies of another, is a related craft not worked on this page.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="4828ac">Thomas Fink and Yong Mao, physicists at Cambridge, published the walk model of tie knots and the count of eighty-five in Nature in 1999 and in a book the same year. In 2015 Dan Hirsch, Ingemar Markström, Meredith Patterson, Anders Sandberg and Mikael Vejdemo-Johansson widened the rules for the ending and counted many thousands of knots, the Merovingian among them. Burkard Polster showed in Nature in 2002 which lacings are the shortest and which the strongest. Ernst Jacobsthal studied the numbers that bear his name in the twentieth century. Kumihimo is an old Japanese craft; the marudai stand was in use by the Edo period.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

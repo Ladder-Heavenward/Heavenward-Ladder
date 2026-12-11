@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>22·math3 · How Do You Test a Sum That the Easy Tests Miss?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r22math2.html">← 22·math2 can a weight show a goal is out of reach?</a><a href="r22math4.html">next: 22·math4 how many ways can you tie or lace? →</a></p>
+  <div class="tags"><span class="tag vcls">analysis and calculus</span><span class="tag math">22·math3 · mathematics</span></div>
+  <h1>How Do You Test a Sum That the Easy Tests Miss?</h1>
+  <p data-pid="14eb64">How do you test a sum that the easy tests miss? Sarah and Claire toss a coin, one point for each, and ask how often the score will be level. The chance of a level score after each pair of tosses shrinks, and the ratio test of 22e2 falls silent, because the ratio of one chance to the next heads to 1. This page builds finer comparisons for such cases. It adds sums down a triangle of unit fractions by collapsing, strikes every number with a nine out of the harmonic sum and finds that the rest settles, looks at how fast a ratio nears 1, finds limits of ratios of sequences from their steps, swaps a limit with an endless sum to write eˣ as a sum of powers, and finds the growth rate of a count from one inequality.</p>
+  <p class="gesture" data-pid="5518b9">When a test is silent, compare more finely: with the sum next door to the one you tried, with the steps instead of the totals, or with one settling sum that holds every term under it. Count what is left in each block, look at how fast a ratio nears 1, and split a long count into short ones.</p>
+</header>
+
+<section class="class step" data-step="22math31">
+  <h2 class="sthead"><span class="stno">22math31</span>A Triangle of Unit Fractions</h2>
+  <p data-pid="727f00">Jean has cut a cake into n equal slices for n friends when one more arrives. Each of the n gives up a sliver, 1/n − 1/(n + 1), and the n slivers make the newcomer’s slice. So 1/n is the sum of 1/(n + 1) and the sliver 1/(n(n + 1)).</p>
+  <p data-pid="d13bf4">Write the unit fractions down the edges of a triangle, and fill each place below two others so that each entry is the sum of the two entries just below it. Jean’s slivers are the second diagonal; each entry is 1/n times one over a number of the choosing table (4k12).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the triangle">
+1 @@ 
+\tfrac12 \quad \tfrac12 @@ 
+\tfrac13 \quad \tfrac16 \quad \tfrac13 @@ ½ = ⅓ + ⅙
+\tfrac14 \quad \tfrac{1}{12} \quad \tfrac{1}{12} \quad \tfrac14 @@ ⅙ = 1/12 + 1/12
+\htmlClass{new}{L(n, k) = \tfrac{1}{n \binom{n-1}{k-1}}} @@ row n, place k
+  </pre>
+  <p data-pid="7e167c">Turn the rule round: an entry of one diagonal is an entry of the diagonal before it less the next one down that diagonal. So running totals down a diagonal collapse (15g), and the leftover end heads to 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: down a diagonal">
+L(n + 1, k + 1) = L(n, k) - L(n + 1, k) @@ the rule, turned round
+\textstyle\sum_{n = k}^{N} L(n + 1, k + 1) = L(k, k) - L(N + 1, k) @@ collapse (15g)
+\tfrac12 + \tfrac16 + \tfrac{1}{12} + \cdots = 1 @@ the second diagonal
+\htmlClass{new}{\tfrac13 + \tfrac{1}{12} + \tfrac{1}{30} + \cdots = \tfrac12} @@ the third
+  </pre>
+  <p data-pid="5d285d">Triangle technique: <b>in the triangle of unit fractions where each entry is the sum of the two below it, each diagonal after the first adds to the top entry of the diagonal before it, since its running totals collapse.</b> The first diagonal is the harmonic sum and wanders; every later one settles. The third, halved, gives Σ 1/(n(n + 1)(n + 2)) = ¼.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·math3.1.1</span><span class="ph understand">understand</span>Why do the running totals down a diagonal of the triangle collapse, and what does each diagonal after the first add to?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22math32">
+  <h2 class="sthead"><span class="stno">22math32</span>Strike Out Every Nine</h2>
+  <p data-pid="148243">Terry’s music box plays its first note for one second, its second for half a second, its n-th for 1/n of a second. By 22d3 the tune never ends. Then a fault makes it skip every note whose number has a 9 in it: the 9th, the 19th, the 90th to the 99th, and so on. Does the tune now end?</p>
+  <p data-pid="b95833">Count the notes kept in each block of numbers with the same count of digits. A kept number of k digits has a first digit from 1 to 8 and each other digit from 0 to 8. Each is at least 10ᵏ⁻¹, so each piece of the block is at most 1/10ᵏ⁻¹.</p>
+  <pre class="lines" data-k="ember" data-label="this page: block by block">
+k \text{ digits, no } 9:\ 8 \cdot 9^{k-1} \text{ numbers} @@ stages multiply (4k6)
+\text{block} \le 8 \cdot 9^{k-1} \cdot \tfrac{1}{10^{k-1}} = 8\big(\tfrac{9}{10}\big)^{k-1} @@ each piece at most 1/10ᵏ⁻¹
+\textstyle\sum_{k \ge 1} 8\big(\tfrac{9}{10}\big)^{k-1} = \tfrac{8}{1 - \frac{9}{10}} = 80 @@ geometric sum (15i)
+\htmlClass{new}{\text{the tune ends, within } 80 \text{ s}} @@ climbs with a ceiling (22a2)
+  </pre>
+  <p data-pid="c65a6d">Digit-block technique: <b>to test a sum over numbers whose digits obey a rule, group the numbers by their count of digits, count the members of each block and bound each piece by the block’s smallest number; if the counts grow by a smaller factor than the numbers, the blocks are under a geometric sum that settles.</b> The true total is about 22.92.</p>
+  <p data-pid="f7e66e">Why so much is lost: the share of k-digit numbers with no 9 is (8/9)(9/10)ᵏ⁻¹, which heads to 0. Almost every large number has a 9 in it somewhere.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·math3.2.1</span><span class="ph understand">understand</span>How does grouping numbers by their count of digits show that the harmonic sum with every nine struck out settles, and why does striking out one digit lose almost every number?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22math33">
+  <h2 class="sthead"><span class="stno">22math33</span>When the Ratio Heads to One</h2>
+  <p data-pid="78bc9f">Sarah and Claire toss a fair coin, Sarah scoring for heads and Claire for tails. After 2n tosses the score is level with chance uₙ, the share of the 4ⁿ ways that have n heads (4k12). Added up, the uₙ give the average number of times the score is ever level. Does it settle?</p>
+  <pre class="lines" data-k="ember" data-label="this page: the ratio test is silent">
+u_n = \tbinom{2n}{n} \big/ 4^n:\ \ \tfrac12,\ \tfrac38,\ \tfrac{5}{16},\ \ldots @@ 
+\tfrac{u_{n+1}}{u_n} = \tfrac{2n + 1}{2n + 2} \to 1 @@ the ratio test (22e2) says nothing
+n\Big(\tfrac{u_n}{u_{n+1}} - 1\Big) = \tfrac{n}{2n + 1} \to \tfrac12 @@ how fast it nears 1
+\htmlClass{new}{\tfrac12 < 1:\ \text{the sum wanders}} @@ the score is level endlessly often, on average
+  </pre>
+  <p data-pid="822bcb">Why the factor n: for the p-sums, uₙ/uₙ₊₁ = (1 + 1/n)ᵖ, which is about 1 + p/n, and the line between settling and wandering is p = 1 (22f2). The proof needs no p-sums at all, only a falling sequence and a collapse.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why above 1 settles">
+n\Big(\tfrac{u_n}{u_{n+1}} - 1\Big) \ge R > 1 \text{ from } N \text{ on} @@ 
+n\,u_n - (n + 1)\,u_{n+1} \ge (R - 1)\,u_{n+1} > 0 @@ multiply out by uₙ₊₁
+(R - 1)(u_{N+1} + \cdots + u_{m+1}) \le N u_N @@ collapse (15g)
+\htmlClass{new}{\text{a ceiling: the sum settles}} @@ the partial-sum technique (22d1)
+\le 1 \Rightarrow n\,u_n \text{ climbs} \Rightarrow u_n \ge \tfrac{N u_N}{n} @@ below 1: like the harmonic sum (22e1)
+  </pre>
+  <p data-pid="d3f130">Finer-ratio technique: <b>when uₙ₊₁/uₙ heads to 1, look at n(uₙ/uₙ₊₁ − 1); if it heads to R, the sum settles when R > 1 and wanders when R < 1; more generally, for any positive cₙ, the sum settles if cₙuₙ/uₙ₊₁ − cₙ₊₁ stays above some δ > 0, and wanders if it stays at most 0 while Σ 1/cₙ wanders.</b> At R = 1 take cₙ = n ln n, whose Σ 1/cₙ wanders by 22f1, since ∫ dx/(x ln x) = ln ln x.</p>
+  <p data-pid="d16b77">The same lines settle a common case at once: if uₙ/uₙ₊₁ = 1 + R/n plus a piece at most a constant over n² in size, the sum settles exactly when R > 1. The cube of the coin’s chance has R = 3/2, so three games all level at once happen only finitely often, on average.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·math3.3.1</span><span class="ph understand">understand</span>When the ratio of pieces heads to one, what finer quantity decides the sum, and how does a falling sequence with a collapse prove the settling half?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22math34">
+  <h2 class="sthead"><span class="stno">22math34</span>Steps Instead of Totals</h2>
+  <p data-pid="82732f">Mike stacks oranges in a square pyramid: layer k has k² oranges. With n layers, how does the count compare with n³? He compares the steps instead: one more layer adds (n + 1)² oranges, and n³ grows by 3n² + 3n + 1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the oranges">
+a_n = 1^2 + \cdots + n^2,\ \ b_n = n^3 @@ 
+\tfrac{a_{n+1} - a_n}{b_{n+1} - b_n} = \tfrac{(n + 1)^2}{3n^2 + 3n + 1} \to \tfrac13 @@ divide top and bottom by n² (22h1)
+\htmlClass{new}{\tfrac{a_n}{n^3} \to \tfrac13} @@ the step-ratio technique
+\tfrac{n(n + 1)(2n + 1)}{6n^3} \to \tfrac13 @@ check: sum of squares (15g3)
+  </pre>
+  <p data-pid="4fc058">Step-ratio technique: <b>if bₙ climbs and passes every ceiling, and (aₙ₊₁ − aₙ)/(bₙ₊₁ − bₙ) heads to L, then aₙ/bₙ heads to L.</b> It is the sequences’ twin of 14i2’s slope-ratio technique, with steps for slopes. The averages technique of 22g4 is the case bₙ = n.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why">
+n \ge N:\ \ L - \varepsilon < \tfrac{a_{n+1} - a_n}{b_{n+1} - b_n} < L + \varepsilon @@ far out
+(L - \varepsilon)(b_n - b_N) < a_n - a_N < (L + \varepsilon)(b_n - b_N) @@ add the steps; bottoms positive
+\tfrac{a_n}{b_n} = \tfrac{a_N}{b_n} + \tfrac{a_n - a_N}{b_n - b_N} \cdot \tfrac{b_n - b_N}{b_n} @@ 
+\htmlClass{new}{\text{within } 2\varepsilon \text{ of } L \text{ far out}} @@ bₙ passes every ceiling, N held
+  </pre>
+  <p data-pid="6fa933">Run it on 22f4’s harmonic sum: the steps are 1/(n + 1) and ln(n + 1) − ln n, which lies between 1/(n + 1) and 1/n (17a3), so their ratio heads to 1, and Hₙ/ln n heads to 1.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·math3.4.1</span><span class="ph understand">understand</span>What does the step-ratio technique say, what must the bottom sequence do, and which earlier technique is its twin?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22math35">
+  <h2 class="sthead"><span class="stno">22math35</span>Swapping a Limit With an Endless Sum</h2>
+  <p data-pid="aecec6">Evita’s savings earn interest at rate x a year, added n times a year. After a year each pound is (1 + x/n)ⁿ, and as n grows that heads to eˣ: the log bounds (17a3) squeeze n ln(1 + x/n) to x. Expanded by the two-term power (4k15), the amount is a sum of n + 1 pieces, and each piece has a limit.</p>
+  <pre class="lines" data-k="ember" data-label="this page: piece by piece">
+\big(1 + \tfrac xn\big)^n = \textstyle\sum_{k=0}^{n} \tbinom nk \tfrac{x^k}{n^k} @@ two-term power (4k15)
+\tbinom nk \tfrac{x^k}{n^k} = \tfrac{x^k}{k!}\big(1 - \tfrac1n\big)\cdots\big(1 - \tfrac{k-1}{n}\big) @@ 
+\to \tfrac{x^k}{k!},\ \ \text{in size at most } \tfrac{|x|^k}{k!} @@ each piece, held under
+\textstyle\sum \tfrac{|x|^k}{k!} \text{ settles} @@ ratio |x|/(k + 1) → 0 (22e2)
+\htmlClass{new}{e^x = \textstyle\sum_{k \ge 0} \tfrac{x^k}{k!}} @@ the held-under technique
+  </pre>
+  <p data-pid="630117">Held-under technique: <b>if aₖ(n) heads to aₖ for each k as n grows, and |aₖ(n)| ≤ Mₖ for every n and k with Σ Mₖ settling, then Σₖ aₖ(n) heads to Σₖ aₖ.</b> Pick K so that the tail of Σ Mₖ past K is under ε. Both tails are then under ε, and the first K pieces are a finite sum, whose limit is the sum of the limits (10c).</p>
+  <pre class="lines" data-k="ember" data-label="this page: why one settling sum is needed">
+a_k(n) = 1 \text{ if } k = n,\ 0 \text{ otherwise} @@ 
+a_k(n) \to 0 \text{ for each } k @@ 
+\htmlClass{new}{\textstyle\sum_k a_k(n) = 1 \text{ for every } n} @@ no Mₖ with Σ Mₖ settling holds them
+  </pre>
+  <p data-pid="2fe56d">With x = 1 it gives e = 1 + 1 + ½ + ⅙ + ⋯; eleven pieces already give 2.7182818. It is the twin of 22e6’s swap of two endless sums, with a limit in place of one of them. Rung 23 builds such sums of powers for other functions.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·math3.5.1</span><span class="ph understand">understand</span>When may a limit be passed inside an endless sum, and what goes wrong when no single settling sum holds every piece?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22math36">
+  <h2 class="sthead"><span class="stno">22math36</span>Counts That Split</h2>
+  <p data-pid="9fc0fe">Terry counts the walks on a square grid of streets that never come back to a crossing already visited. From a corner there are 4 walks of one block, 12 of two, 36 of three, 100 of four, 284 of five. How fast does the count grow?</p>
+  <p data-pid="f1492f">Cut a walk of m + n blocks after its first m. Both parts are walks that never revisit, so the count of the long ones is at most the product of the counts of the short ones (4k6). Logs (17c1) turn the product into a sum.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the split">
+c_{m+n} \le c_m\,c_n @@ every long walk cuts in two
+a_n = \ln c_n:\ \ a_{m+n} \le a_m + a_n @@ log of a product (17c1)
+2^n \le c_n \le 4 \cdot 3^{n-1} @@ only up or right; never straight back
+\htmlClass{new}{\sqrt[n]{c_n} \to \mu,\ \ 2 \le \mu \le 3} @@ the split-count technique
+  </pre>
+  <p data-pid="657abb">From here on, a sequence <i>splits under</i> when aₘ₊ₙ ≤ aₘ + aₙ for all m and n. Split-count technique: <b>if a sequence splits under, then aₙ/n heads to the greatest lower bound of the aₙ/n, which may be minus every number.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: why">
+n = qm + r,\ 0 \le r < m:\ \ a_n \le q\,a_m + a_r @@ split n into q blocks of m
+\tfrac{a_n}{n} \le \tfrac{qm}{n} \cdot \tfrac{a_m}{m} + \tfrac{a_r}{n} @@ 
+\tfrac{qm}{n} \to 1,\ \ \tfrac{a_r}{n} \to 0 @@ only m choices of r
+\htmlClass{new}{\lambda \le \tfrac{a_n}{n} < \tfrac{a_m}{m} + \varepsilon \text{ far out}} @@ λ the greatest lower bound; pick m near it
+  </pre>
+  <p data-pid="301022">For the grid walks, μ is about 2.638, computed from counts of very long walks. Nobody knows an exact form for it on the square grid; on a grid of hexagons the same growth rate is known exactly.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·math3.6.1</span><span class="ph understand">understand</span>What does it mean for a sequence to split under, why does its average per step settle, and how does it give a growth rate for counts?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22math37">
+  <h2 class="sthead"><span class="stno">22math37</span>Moves to Watch Out For</h2>
+  <p data-pid="cdbd4b">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\tfrac{u_{n+1}}{u_n} \to 1,\ \text{so the sum wanders}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; Σ 1/n² has ratios heading to 1 and settles; look at how fast (22math33)
+n\Big(\tfrac{u_n}{u_{n+1}} - 1\Big) \to 1,\ \text{so it settles}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; at 1 the finer test is silent too; weigh by n ln n (22math33)
+\text{each piece settles, so the sums do}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; one settling sum must hold every piece under it (22math35)
+\text{strike out the nines: still like } \textstyle\sum \tfrac1n\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the kept counts grow by 9 a digit, the numbers by 10 (22math32)
+\tfrac{a_n}{b_n} \to L,\ \text{so the steps’ ratio} \to L\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the technique runs from steps to totals, not back (22math34)
+c_{m+n} \le c_m + c_n \text{ for walk counts}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; counts of joined walks multiply; take logs first (22math36)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·math3.7.1</span><span class="ph understand">understand</span>Which move above trusts each piece’s limit to carry over to the endless sum, and what must hold for that to be allowed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">22·math3.8.1</span><span class="tagq">do</span>Add the fourth diagonal of the triangle of unit fractions, and write down the sum of products of whole numbers that it gives.</div>
+  <div class="chq"><span class="chid">22·math3.8.2</span><span class="tagq">make</span>Make a sum whose ratio of pieces heads to one and which the finer ratio test settles, and check it against a p-sum.</div>
+  <div class="chq"><span class="chid">22·math3.8.3</span><span class="tagq">converse</span>If aₙ/bₙ settles and bₙ climbs past every ceiling, must the ratio of steps settle? Find a pair where it does not.</div>
+  <div class="chq"><span class="chid">22·math3.8.4</span><span class="tagq">edge</span>Strike out of the harmonic sum every number that contains some other digit, or some fixed block of two digits, and fence the total that is left.</div>
+  <div class="chq"><span class="chid">22·math3.8.5</span><span class="tagq">open</span>The growth rate of walks on a square grid that never revisit a crossing is known only to some places. Say what bounds you can prove by hand, and what an exact answer would have to explain.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r22math2.html">← 22·math2 · can a weight show a goal is out of reach?</a><a href="r22math4.html">22·math4 · how many ways can you tie or lace? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="ffbb1a">The triangle is the <b>Leibniz harmonic triangle</b>. The sum with the nines struck out is the <b>Kempner series</b>, and sums with other digits or blocks struck out are its <b>generalisations by Irwin</b>. The finer ratio test is <b>Raabe’s test</b>, its general form with cₙ is <b>Kummer’s test</b>, the case cₙ = n ln n is <b>Bertrand’s test</b>, and the form with R/n and a piece of size 1/n² is <b>Gauss’s test</b>. The coin’s level scores are returns of a <b>simple random walk</b>, and the cube case is why such walks in three dimensions need not return. The step-ratio technique carries the names of <b>Stolz and Cesàro</b>. The held-under technique carries Tannery’s name. A sequence that splits under is <b>subadditive</b>, the split-count technique carries Fekete’s name, the walks are <b>self-avoiding walks</b>, and μ is the <b>connective constant</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="a639b3">Gottfried Leibniz drew the harmonic triangle in the 1670s, beside Pascal’s. Aubrey Kempner showed in 1914 that the sum with the nines struck out settles; Frank Irwin widened it in 1916, and Robert Baillie computed its total in 1979. Joseph Raabe gave his test in 1832, Ernst Kummer his in 1835, Joseph Bertrand his in 1842, and Carl Friedrich Gauss his in 1812, in work on a series of his own. George Pólya proved in 1921 that a walk on a grid returns for certain in one or two dimensions and not in three. Otto Stolz gave the step-ratio rule in 1885 and Ernesto Cesàro in 1888. Jules Tannery stated his rule in 1886. Michael Fekete proved the split-count rule in 1923. Paul Flory and others counted walks that avoid themselves from the 1940s, and Hugo Duminil-Copin and Stanislav Smirnov proved the hexagon grid’s rate, the square root of 2 + √2, in 2010.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

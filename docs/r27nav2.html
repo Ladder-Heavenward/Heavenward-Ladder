@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>27·nav2 · What Can a Satellite Picture Measure?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r27mech2.html">← 27·mech2 how do linked bars, cables and needles place a point in space?</a><a href="r27phys3.html">next: 27·phys3 how do matrices carry light through a lens system? →</a></p>
+  <div class="tags"><span class="tag vcls">charts and maps</span><span class="tag nav">27·nav2 · navigation</span></div>
+  <h1>What Can a Satellite Picture Measure?</h1>
+  <p data-pid="3415c4">What can a satellite picture measure? Each cell of a picture from orbit is not one brightness but a short list of them, one for each band of colour, from blue through the near infrared to the long-wave glow, and a radar adds the turn of its echo. Weighted sums, ratios and differences of those lists turn a picture into plant cover, water depth, the warmth of the sea, the wind over it and the rise or fall of the ground by a centimetre. This page treats each cell as one of 27a’s vectors, turns bands with 27o1’s length-keeping grids, takes off haze with 24phys3’s glow from above, reads depth with rung 17’s logs, corrects a temperature as 27nav6 corrects a delay, solves for the wind with 21d’s double angle and 27l’s elimination, and reads ground motion with 26nav2’s turned echo.</p>
+  <p class="gesture" data-pid="efbc87">Ask what changes one band and not another, then make a sum, ratio or difference that keeps the thing you want and cancels the rest: haze is the same offset in every dark pixel, a bottom’s brightness scales two bands alike, water vapour dims one long-wave band more than its neighbour. Calibrate the answer on a few places measured on the ground, and know where it stops working.</p>
+</header>
+
+<section class="class step" data-step="27nav21">
+  <h2 class="sthead"><span class="stno">27nav21</span>Haze Taken Off First</h2>
+  <p data-pid="49ad17">Jean has a picture of farmland with four bands: blue, green, red and near infrared. Each cell is a list of four readings, a vector (27a). A green field reads (0.12, 0.10, 0.08, 0.40) as shares of the sunlight falling on it. A deep, clear lake nearby reads (0.07, 0.04, 0.02, 0.00).</p>
+  <p data-pid="fd67de">Deep clear water sends back almost nothing in red and infrared and very little in blue, so what the lake shows is mostly the air’s own glow, sunlight turned toward the satellite by haze (24phys3). That glow adds about the same amount to every cell of the scene, more in blue than in red. So the darkest cells, band by band, give the haze to take off.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the field, haze taken off">
+(0.12, 0.10, 0.08, 0.40) - (0.07, 0.04, 0.02, 0.00) @@ 
+= (0.05, 0.06, 0.06, 0.40) @@ what the ground sends
+\htmlClass{new}{\text{each band: } \tfrac{\text{reading} - \text{haze}}{\text{sun} \times \text{passing share}}} @@ a straight line per band
+  </pre>
+  <p data-pid="ddca8a">The haze also dims what passes it, by a share e<sup>−τ</sup> on the way down and again on the way up (17phys77); dividing by those shares and the sunlight turns each reading into the ground’s own share. From here on, the <i>dark-cell haze</i> is the reading of the darkest cells of a band. Haze technique: <b>take off each band’s dark-cell haze from every cell, then divide by the sunlight and the share the air passes; it is a straight line, band by band, and it must come before any ratio of bands, since haze adds unequally to the bands and so changes every ratio.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·nav2.1.1</span><span class="ph understand">understand</span>Why are the darkest cells of a scene used to take off haze, and why must that come before any ratio of bands?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27nav22">
+  <h2 class="sthead"><span class="stno">27nav22</span>Green Growth From Two Bands</h2>
+  <p data-pid="59f424">A growing leaf soaks up red light for its work and throws back most of the near infrared. Bare soil reads about the same in both; water and cloud give little difference. So Mike compares the two bands, divided by their sum to cancel how brightly each cell is lit.</p>
+  <pre class="lines" data-k="ember" data-label="this page: (near infrared − red) / (near infrared + red)">
+\text{crop: } \tfrac{0.45 - 0.05}{0.45 + 0.05} = 0.80 @@ 
+\text{soil: } \tfrac{0.25 - 0.20}{0.25 + 0.20} \approx 0.11 @@ 
+\text{water: } \tfrac{0.02 - 0.05}{0.02 + 0.05} \approx -0.43 @@ 
+\htmlClass{new}{\text{the field above, before and after haze: } 0.67,\ 0.74} @@ haze lowers it
+  </pre>
+  <p data-pid="e3d060">The index lies between −1 and 1 whatever the light. Cloud and haze pull it down. So over half a month of daily pictures, keep in each cell the day with the highest index: the clearest view wins, and the result is a nearly cloudless picture. From here on, the <i>green index</i> is the difference of near infrared and red over their sum, and a <i>highest-index picture</i> keeps each cell’s highest value over many days.</p>
+  <p data-pid="6a206a">Green-index technique: <b>the green index (N − R)/(N + R) of near infrared N and red R lies between −1 and 1, near 1 for thick growing leaves, near 0 for bare soil and below 0 for water; it cancels how brightly a cell is lit, but not haze, which must come off first; keeping each cell’s highest index over many days removes most clouds.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·nav2.2.1</span><span class="ph understand">understand</span>Why does dividing the difference of two bands by their sum make an index that does not care how brightly a cell is lit?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27nav23">
+  <h2 class="sthead"><span class="stno">27nav23</span>Bands Turned to Brightness and Greenness</h2>
+  <p data-pid="6d05ad">Plot every cell of Sarah’s picture by its red and near infrared readings. Bare soils, dry and wet, light and dark, fall along one line through 0; growing plants stand off that line toward more infrared. So turn the axes: one along the soil line, one square to it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a turn of the two bands">
+\begin{pmatrix} b \\ g \end{pmatrix} = \begin{pmatrix} 0.6 & 0.8 \\ -0.8 & 0.6 \end{pmatrix}\begin{pmatrix} R \\ N \end{pmatrix} @@ rows of length 1, square
+\text{dry soil } (0.18, 0.24):\ b = 0.30,\ g = 0 @@ 
+\text{wet soil } (0.09, 0.12):\ b = 0.15,\ g = 0 @@ darker, same line
+\htmlClass{new}{\text{crop } (0.05, 0.45):\ b = 0.39,\ g = 0.23} @@ off the line
+  </pre>
+  <p data-pid="2b26fc">The rows have length 1 and stand at right angles, so the grid keeps lengths and its undoing is its side-turn (27o1); each new reading is a dot product with a row (27k2). For a picture of six bands the same is done with six rows found from measured soils and crops, and the first three are read as brightness, greenness and wetness.</p>
+  <p data-pid="d88e6d">From here on, <i>turned bands</i> are new readings made by a length-keeping grid from the old. Turned-band technique: <b>choose rows of length 1 at right angles, the first along the line where soils lie and the next toward growing plants and toward water; each cell’s turned readings are dot products with the rows, so brightness, greenness and wetness can be read apart, and the side-turn of the grid gives the bands back.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·nav2.3.1</span><span class="ph understand">understand</span>Why does a grid whose rows have length one and stand at right angles let a picture’s bands be turned and turned back without loss?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27nav24">
+  <h2 class="sthead"><span class="stno">27nav24</span>A Fine Grey Band Sharpens the Colours</h2>
+  <p data-pid="987262">Claire’s satellite reads its colour bands in cells 30 m across and one wide grey band in cells 15 m across, so four grey cells sit in each colour cell. She wants colour at the finer size.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one colour cell (0.10, 0.12, 0.08), grey mean 0.10">
+\text{grey cells}: 0.14,\ 0.12,\ 0.08,\ 0.06 @@ 
+\text{first: } (0.10, 0.12, 0.08) \times \tfrac{0.14}{0.10} @@ 
+\htmlClass{new}{= (0.14, 0.168, 0.112)} @@ colour kept, detail from the grey
+  </pre>
+  <p data-pid="78b829">Each fine cell keeps the coarse cell’s colour ratios and takes its brightness from the grey band. Another way uses footing 3: turn the bands so one reading is brightness, put the fine grey band in its place, and turn back. Both shift colours where the grey band’s range of wavelengths differs from the colour bands’.</p>
+  <p data-pid="7b8c53">From here on, <i>sharpening</i> is giving colour bands the detail of a finer grey band. Sharpening technique: <b>multiply each colour band by the fine grey reading over the coarse grey made from the colours, or turn the bands to a brightness reading, swap in the fine grey band and turn back; either keeps the colour of the coarse cell and takes the detail of the fine one, with a colour shift where the grey band sees light the colour bands do not.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·nav2.4.1</span><span class="ph understand">understand</span>How does a fine grey band give colour bands its detail, and why can the colours shift?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27nav25">
+  <h2 class="sthead"><span class="stno">27nav25</span>Two Dates Compared, Many Pictures Joined</h2>
+  <p data-pid="ee5a2b">Randy has green-index pictures of a river valley from two springs, after a flood moved the channel. Take one from the other cell by cell. Most cells change a little with the season; a cell that changed far more than the rest is where something happened.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one cell, two dates">
+0.72 - 0.05 = 0.67 @@ field to bare gravel
+\text{most cells: within } \pm 0.08 @@ 
+\htmlClass{new}{\text{flag a change past a set multiple of the usual}} @@ 
+  </pre>
+  <p data-pid="f56cb2">The pictures must lie on the same ground grid first, to a fraction of a cell, or every edge shows as change. Where the light differs in kind between dates, a ratio of the two dates serves better than a difference.</p>
+  <p data-pid="b1afe5">To join two neighbouring pictures into one map, scale the second so its overlap agrees with the first, then across the overlap blend them with a weight w that runs from 1 to 0: each cell is w times the first plus 1 − w times the second, so no seam shows. From here on, a <i>joined map</i> is pictures blended this way. Two-date technique: <b>after putting both dates on one ground grid, take one from the other, or divide, and flag cells that changed by more than a set multiple of the usual change; to join pictures, match them over the overlap and blend with a weight that runs from 1 to 0 across it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·nav2.5.1</span><span class="ph understand">understand</span>Why must two pictures be put on the same ground grid before one is taken from the other, and what shows when they are not?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27nav26">
+  <h2 class="sthead"><span class="stno">27nav26</span>Depth From Blue and Green</h2>
+  <p data-pid="5c2b1b">Joy charts a shallow clear bay. Light that reaches the bottom and comes back is dimmed by a share for each metre, down and up, so its log falls in a straight line with depth (17). Blue is dimmed less than green in clear water, so blue’s log falls more slowly, and the ratio of the two logs rises with depth.</p>
+<div class="eqline c6" data-tex="\text{ratio} = \tfrac{\ln(1000\,R_{\text{blue}})}{\ln(1000\,R_{\text{green}})}"></div>
+  <p data-pid="8ec4c1">The 1000 keeps both logs above 0. A brighter or darker bottom multiplies both bands alike, which adds the same to both logs and changes their ratio little. So the ratio is drawn against depth as a line, and the line is fixed by soundings taken from a boat.</p>
+  <pre class="lines" data-k="ember" data-label="this page: soundings 2 m at ratio 1.10, 8 m at 1.30">
+z = m_1 \cdot \text{ratio} - m_0 @@ 
+m_1 = \tfrac{8 - 2}{1.30 - 1.10} = 30,\ \ m_0 = 30 \times 1.10 - 2 = 31 @@ 
+\htmlClass{new}{\text{ratio } 1.18:\ z = 35.4 - 31 = 4.4 \text{ m}} @@ 
+  </pre>
+  <p data-pid="7ee461">With many soundings, 13·stat’s best line replaces the two-point line. The method fails in murky water, over weed that changes colour, and past the depth where the bottom no longer shows. From here on, the <i>log ratio</i> is the ratio of the logs of the blue and green readings. Depth technique: <b>blue is dimmed less than green, so the log ratio rises steadily with depth while the bottom’s brightness nearly cancels; fix the line from depth to log ratio with a few soundings and read every other cell’s depth from it, only in clear water and only as deep as the bottom shows.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·nav2.6.1</span><span class="ph understand">understand</span>Why does a ratio of the logs of two colours rise with depth, and why does the brightness of the bottom nearly cancel in it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27nav27">
+  <h2 class="sthead"><span class="stno">27nav27</span>Windows in the Air, and the Warmth of the Sea</h2>
+  <p data-pid="f69196">The air passes some wavelengths and soaks up others. It passes visible light, bands of the near infrared, a band near 4 micrometres, the long-wave band from about 8 to 13 micrometres that 17meas7’s hand thermometer uses, and most microwaves. Water vapour and carbon dioxide soak up the bands between. From here on, a <i>window</i> is a band the air passes.</p>
+  <p data-pid="1beb9a">Terry reads the sea’s warmth in two neighbouring channels inside the long-wave window, near 11 and near 12 micrometres, each turned into a temperature by a table of the glow law. Water vapour soaks up a little more at 12, so that channel reads colder, and the gap grows with the vapour. As 27nav6 cancelled a delay by measuring at two frequencies, the gap gives the correction.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two channels over a damp sea">
+T_{11} = 295.0 \text{ K},\ \ T_{12} = 293.8 \text{ K} @@ 
+T_{\text{sea}} \approx T_{11} + c\,(T_{11} - T_{12}) @@ c fitted to floats
+\htmlClass{new}{c = 2.5:\ 295.0 + 3.0 = 298.0 \text{ K}} @@ 
+  </pre>
+  <p data-pid="d58584">The multiple c is fitted against floats that measure the water directly. Cloud blocks the long-wave window, so cloudy cells are thrown out, and the reading is the warmth of the topmost skin of the water. Two-channel technique: <b>read through a window, and correct for what the air still soaks up by adding a fitted multiple of the difference between two neighbouring channels that the air dims unequally; the multiple is found against direct measurements, and cloudy cells are dropped.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·nav2.7.1</span><span class="ph understand">understand</span>Why does the difference between two neighbouring channels inside a window tell how much the air has dimmed a reading?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27nav28">
+  <h2 class="sthead"><span class="stno">27nav28</span>Wind From the Roughness of the Sea</h2>
+  <p data-pid="44eda7">Wind raises ripples a few centimetres long, and they send a radar’s echo back. Evita’s satellite radar looks at each patch of sea from several directions. The echo grows with wind speed; it is strongest looking along the wind and weakest across it, so it goes as the cosine of twice the angle θ between the look and the wind’s direction φ.</p>
+  <pre class="lines" data-k="ember" data-label="this page: echo = A + C cos 2(θ − φ)">
+= A + p\cos 2\theta + q\sin 2\theta @@ 21d, p = C cos 2φ, q = C sin 2φ
+\theta = 0, 45°, 90°:\ 1.10,\ 1.06,\ 0.90 @@ three looks
+A + p = 1.10,\ A + q = 1.06,\ A - p = 0.90 @@ 
+A = 1.00,\ p = 0.10,\ q = 0.06 @@ by elimination (27l)
+\htmlClass{new}{2\varphi \approx 31°:\ \varphi \approx 15.5° \text{ or } 195.5°} @@ two answers
+  </pre>
+  <p data-pid="4ca893">The sizes A and C are read against a table built from measured winds to give the speed. The cosine of twice an angle cannot tell a wind from one blowing the opposite way; a smaller term in cos θ, stronger looking upwind than downwind, and agreement with neighbouring patches pick the right one. A microwave glow reader, which does not send, gives the speed only.</p>
+  <p data-pid="f2b501">From here on, an <i>echo curve</i> is the echo against look direction. Echo-curve technique: <b>write the echo as A + p cos 2θ + q sin 2θ, straight in three unknowns, so three or more looks give A, p and q by elimination; the size gives the wind speed from a table and half the angle of (p, q) gives its direction, up to a half turn, settled by the smaller upwind term and by neighbours.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·nav2.8.1</span><span class="ph understand">understand</span>Why does an echo that varies as the cosine of twice the angle to the wind leave the wind’s direction open by a half turn, and what settles it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27nav29">
+  <h2 class="sthead"><span class="stno">27nav29</span>Ground Motion From Two Radar Passes</h2>
+  <p data-pid="c19168">A radar echo comes back turned by 4π times the distance over the wavelength, there and back (26nav2). Sarah’s satellite passes over a hillside twice, a month apart, from the same place in its orbit. If the ground moved toward the satellite by Δr, the echo’s turn changed by 4πΔr/λ, so each full turn of change is half a wavelength of motion.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a radar of wavelength 5.6 cm">
+\Delta\phi = \tfrac{4\pi\,\Delta r}{\lambda} @@ 
+\text{one full turn: } \Delta r = \tfrac{\lambda}{2} = 2.8 \text{ cm} @@ 
+\htmlClass{new}{\text{four bands from still ground: } 4 \times 2.8 = 11.2 \text{ cm}} @@ toward or away
+  </pre>
+  <p data-pid="16155c">Drawn as colours, the change of turn makes bands, each a half wavelength of motion. The turn wraps past a full circle (26nav4), so the bands are counted outward from ground known to be still. The two passes are never from exactly the same place, so part of the change comes from the hills’ heights, and a height map takes it off. Only motion along the line of sight shows, and the method fails where the ground’s surface changes between passes, as in fields and forest.</p>
+  <p data-pid="07b666">From here on, <i>motion bands</i> are the bands of equal change of turn between two radar passes. Two-pass technique: <b>the change of an echo’s turn between two passes is 4π times the ground’s motion along the line of sight over the wavelength, so each band is half a wavelength of motion; take off the part due to height, count bands from still ground to undo the wrapping, and read only motion along the line of sight.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·nav2.9.1</span><span class="ph understand">understand</span>Why is each band of a two-pass radar picture half a wavelength of ground motion and not a whole one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27nav210">
+  <h2 class="sthead"><span class="stno">27nav210</span>Moves to Watch Out For</h2>
+  <p data-pid="028109">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{green index before taking off haze}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; haze adds unequally to red and infrared and lowers the index; take it off first (27nav21)
+\text{one picture’s cells taken from another’s, unaligned}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; put both on one ground grid first, or every edge shows as change (27nav25)
+\text{log ratio line used in murky water}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the line holds only in clear water, as deep as the bottom shows (27nav26)
+\text{one long-wave channel read as the sea’s warmth}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; vapour dims it; correct by the gap between two channels (27nav27)
+\text{wind direction read straight from } 2\varphi\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; half the angle leaves two answers a half turn apart (27nav28)
+\text{one band of radar change} = \lambda\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the echo goes there and back: one band is λ/2 (27nav29)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·nav2.10.1</span><span class="ph understand">understand</span>Which move above forgets that a radar echo crosses the distance twice, and what does that do to the reading?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">27·nav2.11.1</span><span class="tagq">do</span>Choose readings in red and near infrared for a field, a road and a pond, take off a haze of your choosing, and find each green index before and after.</div>
+  <div class="chq"><span class="chid">27·nav2.11.2</span><span class="tagq">make</span>Make up three looks at a patch of sea with readings of your choosing, solve for the size and direction of the echo curve, and give both directions it allows.</div>
+  <div class="chq"><span class="chid">27·nav2.11.3</span><span class="tagq">converse</span>A deeper bay gives a larger log ratio. Decide whether a larger log ratio always means a deeper bay, and give a reason.</div>
+  <div class="chq"><span class="chid">27·nav2.11.4</span><span class="tagq">edge</span>Say what happens to the two-pass radar reading when the ground moves more than a quarter wavelength between neighbouring cells.</div>
+  <div class="chq"><span class="chid">27·nav2.11.5</span><span class="tagq">open</span>A satellite picture reads the warmth of the sea’s topmost skin. Say what you would measure to find how that skin differs from the water a metre down, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r27mech2.html">← 27·mech2 · how do linked bars, cables and needles place a point in space?</a><a href="r27phys3.html">27·phys3 · how do matrices carry light through a lens system? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="316e6f">Taking off the dark-cell haze is <b>dark-object subtraction</b>, part of <b>atmospheric correction</b>, and the result is <b>surface reflectance</b>; the readings before are <b>top-of-atmosphere reflectance</b>. The green index is the <b>normalized difference vegetation index</b> (NDVI), and the highest-index picture a <b>maximum-value composite</b>. Turned bands are the <b>tasseled cap transformation</b>, with <b>brightness</b>, <b>greenness</b> and <b>wetness</b>, and the soil line the <b>soil line</b>. Sharpening is <b>pansharpening</b>, the grey band the <b>panchromatic band</b>, the ratio way the <b>Brovey transform</b> and the swap way <b>component substitution</b>. Two dates compared is <b>change detection</b>, and the joined map an <b>image mosaic</b>, its blending <b>feathering</b>. Depth from colour is <b>satellite-derived bathymetry</b>, and the log ratio the <b>ratio transform</b> or <b>band-ratio method</b>. Windows are <b>atmospheric windows</b>, the long-wave one the <b>infrared window</b>, and the two-channel correction the <b>split-window method</b>, used with the <b>Advanced Very-High-Resolution Radiometer</b> and gathered by <b>GHRSST</b>; the skin reading is the <b>skin temperature</b>. The radar that reads wind is a <b>scatterometer</b> (among them <b>ISS-RapidScat</b> and <b>ScatSat-1</b>), the echo’s strength the <b>normalized radar cross-section</b>, the table the <b>geophysical model function</b>, and the choosing between directions <b>ambiguity removal</b>; the glow reader was the <b>electrically scanning microwave radiometer</b>. The two-pass method is <b>interferometric synthetic aperture radar</b> (InSAR), the bands <b>fringes</b>, the change of turn the <b>interferometric phase</b>, counting the bands <b>phase unwrapping</b>, and the loss over changing ground <b>decorrelation</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="9fd063">R. J. Kauth and G. S. Thomas described the tasseled cap in 1976, and E. P. Crist and R. C. Cicone gave its brightness, greenness and wetness for six bands in 1984. J. W. Rouse and colleagues introduced the green index in 1973, Compton Tucker spread its use from 1979, and Brent Holben set out the maximum-value composite in 1986. Pat Chavez refined dark-object subtraction in 1988. David Lyzenga related colour bands to water depth in 1978, and Richard Stumpf, Kristine Holderied and Mark Sinclair gave the log-ratio method in 2003. Two-channel sea temperatures were developed for the Advanced Very-High-Resolution Radiometer around 1980 to 1985. The Seasat satellite carried a wind scatterometer in 1978, and Nimbus 5 the electrically scanning microwave radiometer in 1972. L. C. Graham made height maps by radar interferometry in 1974, A. K. Gabriel, R. M. Goldstein and H. A. Zebker measured ground motion by it in 1989, and Didier Massonnet and colleagues mapped a quake’s ground motion from orbit in 1993.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

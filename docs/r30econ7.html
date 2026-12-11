@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30·econ7 · When Should You Stop Looking and Take the Offer?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r30econ6.html">← 30·econ6 is one gamble better than another?</a><a href="r30econ8.html">next: 30·econ8 how likely is a borrower to default, and what is that worth? →</a></p>
+  <div class="tags"><span class="tag vcls">decisions under uncertainty</span><span class="tag econ">30·econ7 · economics</span></div>
+  <h1>When Should You Stop Looking and Take the Offer?</h1>
+  <p data-pid="d6f632">When should you stop looking and take the offer? Offers come one at a time, and one turned down is gone. 30k2 showed that in a fair game no way of stopping helps. Most offers are not a fair game, and a well-chosen moment to stop helps a great deal. This page watches before it chooses and finds the best share to watch; sums odds backwards to know when to start accepting; sets one threshold that earns at least half of what foresight would; decides between waiting for a bus and walking; tries untested options against tested ones; chooses the age to replace a part; finds the lowest pay worth taking; and draws the curve that links jobs on offer with people looking for them.</p>
+  <p class="gesture" data-pid="5cc219">Stop at the first offer that beats a threshold. Choose the threshold by asking what one more look is worth: its chance of something better times how much better, against what the look costs or what it risks. Where the chances do not change with time the answer is often all or nothing; where they do, the threshold moves.</p>
+</header>
+
+<section class="class step" data-step="30econ71">
+  <h2 class="sthead"><span class="stno">30econ71</span>Watch First, Then Take the Best So Far</h2>
+  <p data-pid="9624ff">Claire must hire a baker. A hundred applicants come one at a time in a random order; she can rank each against those already seen, must say yes or no on the spot, and wants the very best. Her plan: turn down the first k, then take the first applicant better than all seen so far.</p>
+  <p data-pid="7ff42a">The best is at place i with chance 1/n. Claire takes them exactly when the best of the first i − 1 sits among the first k she watched, which has chance k/(i − 1). Adding over i, and comparing the sum with the area under 1/x (22f, 17a), the chance depends only on the share x = k/n watched.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the share to watch">
+P(\text{best}) = \sum_{i = k+1}^{n} \tfrac1n \cdot \tfrac{k}{i - 1} @@ 
+\approx x \ln \tfrac1x,\ \ x = \tfrac kn @@ sum against area
+\text{slope } \ln \tfrac1x - 1 = 0:\ x = \tfrac1e @@ 14h
+\htmlClass{new}{n = 100:\ k = 37,\ P = 0.371} @@ near 1/e = 0.368
+  </pre>
+  <p data-pid="fa634e">Watch-first technique: <b>to pick the very best of n candidates seen once each in random order, judging only by rank, turn down the first share 1/e of them and then take the first who beats everyone seen; the chance of getting the best heads to 1/e as n grows, however large n is.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·econ7.1.1</span><span class="ph understand">understand</span>Why is the best share of candidates to watch before choosing near one over e, and why does the chance of getting the best not shrink as the number of candidates grows?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30econ72">
+  <h2 class="sthead"><span class="stno">30econ72</span>Sum the Odds Backwards</h2>
+  <p data-pid="f8c093">Jean has only ten applicants. Applicant i is better than all before with chance 1/i, independently of the rest, and the best overall is the last such one. So Jean wants to stop on the last success in a row of independent tries of known chances. From here on, the <i>odds</i> of a try are its chance over its chance of failing, as in 30l3.</p>
+  <pre class="lines" data-k="ember" data-label="this page: odds 1/(i − 1), summed from the end">
+\tfrac19 + \tfrac18 + \tfrac17 + \tfrac16 + \tfrac15 + \tfrac14 = 0.996 @@ not yet 1
++ \tfrac13 = 1.329 @@ reaches 1 at applicant 4
+P = \tfrac34 \cdot \tfrac45 \cdots \tfrac9{10} \times 1.329 @@ no success after, times the odds
+\htmlClass{new}{= \tfrac{3}{10} \times 1.329 = 0.399} @@ watch the first 3
+  </pre>
+  <p data-pid="a63790">The rule needs no ranks and no ordering argument: only the chances of each try. It gives footing 1’s answer for any n, and works as well when the chances differ from try to try.</p>
+  <p data-pid="534619">Odds-sum technique: <b>to stop on the last success in a row of independent tries of known chances, add the odds from the last try backwards until the sum reaches 1, and stop at the first success from that try on; the chance of winning is the product of the failure chances from there times the sum of the odds.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·econ7.2.1</span><span class="ph understand">understand</span>How does adding odds from the last try backwards tell you when to start accepting, and what does the product of failure chances times the summed odds give?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30econ73">
+  <h2 class="sthead"><span class="stno">30econ73</span>Half of What Foresight Gets</h2>
+  <p data-pid="e16a41">Evita sells her bike. The first buyer offers 10, for sure; the second, if she waits, offers 100 with chance 0.1 and nothing otherwise. Someone who could see both offers first would average 0.1 × 100 + 0.9 × 10 = 19. Evita, who must answer the first before the second comes, gets 10 whatever she does.</p>
+  <p data-pid="7a3fc4">Now any run of independent offers of known spreads. Set one threshold τ, half the average of the best offer, and take the first offer that reaches it. Let p be the chance that no offer reaches τ.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one threshold, half the best">
+E\max \le \tau + \sum_i E(X_i - \tau)^+ @@ the best is τ plus its excess
+E(\text{taken}) \ge (1 - p)\tau + p\sum_i E(X_i - \tau)^+ @@ each excess caught with chance at least p
+\ge (1 - p)\tau + p\,(E\max - \tau) @@ 
+\htmlClass{new}{= \tau = \tfrac12 E\max} @@ 
+  </pre>
+  <p data-pid="f9d887">Threshold technique: <b>with independent offers of known spreads seen in turn, take the first that reaches half the average of the best offer; this earns at least half of what foresight would, and the two-offer case shows that no rule can promise more than half.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·econ7.3.1</span><span class="ph understand">understand</span>Why does taking the first offer above half the average of the best earn at least half of what foresight would, and why can no rule promise more?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30econ74">
+  <h2 class="sthead"><span class="stno">30econ74</span>Wait for the Bus, or Walk</h2>
+  <p data-pid="49a4b9">Terry is at a stop. Walking takes 20 minutes; the bus takes 5 once it comes. Buses arrive as a rare-arrival stream (30o1), so the wait forgets (30m2): however long he has waited, the rest of the wait averages the same.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s two cases">
+\text{wait averages } 10:\ 10 + 5 = 15 < 20 @@ wait, and never give up
+\text{wait averages } 18:\ 18 + 5 = 23 > 20 @@ walk at once
+  </pre>
+  <p data-pid="5aebb8">Suppose he waits until time t at most, then walks. With W the walk, B the ride and h the hazard of the bus arriving (24stat2), the slope of his expected total in t has the sign of 1 − h(t)(W − B). A steady hazard gives one sign throughout: the best t is 0 or the end. A hazard that rises can only turn the slope from plus to minus, which makes a highest point of the expected total, never a lowest.</p>
+<div class="eqline c6" data-tex="\tfrac{d}{dt}E(\text{total}) = P(T &gt; t)\big(1 - h(t)(W - B)\big)"></div>
+  <p data-pid="ca99c0">Wait-or-walk technique: <b>compare walking now with waiting by the slope of the expected total, P(T > t)(1 − h(t)(W − B)); when the hazard of the bus never falls, the best plan is to walk at once or to wait until it comes, never to wait a while and then walk; only a falling hazard makes a time limit worth setting.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·econ7.4.1</span><span class="ph understand">understand</span>Why does a steady or rising hazard of the bus make the best plan either walking at once or waiting until it comes, and when is a time limit worth setting?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30econ75">
+  <h2 class="sthead"><span class="stno">30econ75</span>Try the Untested, or Use the Best So Far</h2>
+  <p data-pid="d40d59">Mike bakes one of two new loaves each day, and each customer who tries it likes it or not. Loaf A has been liked 7 times in 10, loaf B once in 2. Always baking the better average learns nothing more about B, which may be the better loaf.</p>
+  <p data-pid="d5fbdf">He keeps a belief about each share liked, a beta that keeps its shape (30u2): beta(8, 4) for A, average 0.67, and beta(2, 2) for B, average 0.5. Each day he draws one share from each belief, at random (30v4), and bakes the loaf with the higher draw; then he updates that loaf’s belief.</p>
+  <pre class="lines" data-k="ember" data-label="this page: drawing from the beliefs">
+A:\ \text{beta}(8, 4),\ \ B:\ \text{beta}(2, 2) @@ beliefs after 10 and 2 tries
+P(\text{draw}_B > \text{draw}_A) \approx 0.28 @@ by many draws
+\htmlClass{new}{\text{B baked on about 28\% of days}} @@ more tries, less often
+  </pre>
+  <p data-pid="922e99">A loaf is baked as often as it is believed best: often while its belief is wide, rarely once it is narrow and low. Another way gives each option one number, its <i>index</i>: the steady return that would make one just willing to give the option up for good. An untested option’s index sits above its average, for what trying it may teach; with future returns weighed down by a fixed factor each day, always taking the highest index is the best plan.</p>
+  <p data-pid="1039c3">Draw-from-belief technique: <b>to choose among options of unknown payoff, keep a belief about each, draw one value from each belief and take the option whose draw is highest, so each is tried as often as it is believed best; or rank by an index, the steady return that would just buy the option out, which counts what trying it may teach.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·econ7.5.1</span><span class="ph understand">understand</span>How does drawing from one’s beliefs balance trying untested options against using the best so far, and why does an untested option’s index sit above its average?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30econ76">
+  <h2 class="sthead"><span class="stno">30econ76</span>The Age to Replace a Part</h2>
+  <p data-pid="fde47b">Sarah’s oven has a heating part that wears out in its first, second, third or fourth year with chances 0.1, 0.2, 0.3 and 0.4. Changing it on a planned day costs 1; changing it after it fails costs 4, with the lost baking. She will change it at age T, or at failure if that comes first.</p>
+  <p data-pid="e4bbaf">Each change starts a fresh cycle. Over many cycles, by 30h4, the cost per year is the average cost of a cycle over its average length, and the average length is the area under the still-going curve up to T (24stat21).</p>
+  <pre class="lines" data-k="ember" data-label="this page: cost per year for each T">
+T = 1:\ \tfrac{1(0.9) + 4(0.1)}{1} = 1.30 @@ 
+T = 2:\ \tfrac{1(0.7) + 4(0.3)}{1 + 0.9} = 1.00 @@ least
+T = 3:\ \tfrac{1(0.4) + 4(0.6)}{1 + 0.9 + 0.7} = 1.08 @@ 
+\htmlClass{new}{T = 4:\ \tfrac{4}{3.0} = 1.33} @@ run to failure
+  </pre>
+  <p data-pid="2f40bf">Age-replacement technique: <b>replace at the age T that makes least the planned cost times the chance of reaching T, plus the failure cost times the chance of failing first, all over the area under the still-going curve up to T; planned changes pay only when failure costs more than a planned change and the hazard rises with age.</b> Changing every part of a kind on fixed dates, failures between, is the block form: cost of the planned changes and the expected failures, over the time between dates. 22logi3 replaced for ageing costs with no chance in them.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·econ7.6.1</span><span class="ph understand">understand</span>Why is the cost per year of replacing at a chosen age the cost of a cycle over the area under the still-going curve, and when do planned replacements pay?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30econ77">
+  <h2 class="sthead"><span class="stno">30econ77</span>The Lowest Pay Worth Taking</h2>
+  <p data-pid="7053a0">Jean is looking for work. Each week brings one offer of a day’s pay spread evenly from 0 to 100, gone if she turns it down; each week of looking costs her 2.</p>
+  <p data-pid="ba2507">Let V be what looking is worth. One more week costs 2 and ends with the better of the offer and going on looking, so V = −2 + E max(W, V). Then 2 = E(W − V)⁺: one more look costs exactly its expected gain over V.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s lowest pay">
+E(W - w)^+ = \tfrac{(100 - w)^2}{200} @@ area of the excess
+\tfrac{(100 - w)^2}{200} = 2:\ w = 80 @@ 
+\text{weeks } \tfrac{1}{0.2} = 5,\ \text{pay } 90 @@ average once above 80
+\htmlClass{new}{90 - 5 \times 2 = 80 = V} @@ a check
+  </pre>
+  <p data-pid="69ed61">Lowest-pay technique: <b>take the first offer at or above the level where one more look’s expected gain over that level, E(W − w)⁺, equals what a look costs; a wider spread of offers at the same average raises that gain, and so raises the lowest pay worth taking.</b> A smaller cost of looking raises the level: cheap looking lets her be choosier.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·econ7.7.1</span><span class="ph understand">understand</span>How is the lowest offer worth taking set by the expected gain of one more look, and why does a wider spread of offers raise it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30econ78">
+  <h2 class="sthead"><span class="stno">30econ78</span>Jobs on Offer Against People Looking</h2>
+  <p data-pid="114946">A town’s jobless share is u and its share of unfilled jobs is v, both of everyone able to work. Each month a share s of jobs ends (24econ1), and hires come from meetings of the two. From here on, the <i>meeting rule</i> gives hires per month as A√(uv): twice as many of both, twice the hires.</p>
+  <pre class="lines" data-k="ember" data-label="this page: s = 0.02, A = 0.5">
+\text{finding rate } f = \tfrac{A\sqrt{uv}}{u} = A\sqrt{v/u} @@ 
+s(1 - u) = A\sqrt{uv} @@ flows in and out balance
+v = \tfrac{s^2(1 - u)^2}{A^2 u} @@ 
+\htmlClass{new}{u = 5\%:\ v = 2.9\%,\ \ u = 8\%:\ v = 1.7\%} @@ a falling curve
+  </pre>
+  <p data-pid="a76f44">The balance traces a curve that falls: when firms want more workers, v rises and u falls along it. If meetings become harder, A falls and the whole curve moves out, so the same number of unfilled jobs sits beside more jobless people.</p>
+  <p data-pid="aff51c">Meeting-curve technique: <b>with hires a meeting rule of the jobless and the unfilled jobs, the steady state where job endings equal hires traces a falling curve of unfilled jobs against the jobless share; moves along it follow demand, and a move of the whole curve outward says that meeting has become harder.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·econ7.8.1</span><span class="ph understand">understand</span>How do job endings and a meeting rule for hires trace a falling curve of unfilled jobs against the jobless share, and what does a move of the whole curve mean?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30econ79">
+  <h2 class="sthead"><span class="stno">30econ79</span>Moves to Watch Out For</h2>
+  <p data-pid="a10c8b">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{take the first who beats all before, from the start}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; watch a share near 1/e first, or the first applicant is always taken (30econ71)
+\text{add the odds from the first try forward}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; add from the last try backwards until the sum reaches 1 (30econ72)
+\text{one threshold earns what foresight earns}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it is promised half, and no rule is promised more (30econ73)
+\text{waited long, so the bus must be close}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; with a steady hazard the rest of the wait averages the same (30econ74)
+\text{always choose the best average so far}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; an untested option may be better; its index counts what trying teaches (30econ75)
+\text{replace at the cheapest cost per cycle}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; divide by the cycle’s average length: cost per year (30econ76)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·econ7.9.1</span><span class="ph understand">understand</span>Which move above judges a replacement plan by its cost per cycle, and what must that cost be divided by?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">30·econ7.10.1</span><span class="tagq">do</span>For a small number of candidates, work out the chance of getting the best for every number watched, and find the best number; then check it with the odds summed backwards.</div>
+  <div class="chq"><span class="chid">30·econ7.10.2</span><span class="tagq">make</span>Make up a spread of offers and a cost of looking, and find the lowest pay worth taking; then widen the spread at the same average and find it again.</div>
+  <div class="chq"><span class="chid">30·econ7.10.3</span><span class="tagq">converse</span>A steady hazard of the bus makes the best plan walk at once or wait to the end. Decide whether a falling hazard always makes a time limit best, and give a reason or a case.</div>
+  <div class="chq"><span class="chid">30·econ7.10.4</span><span class="tagq">edge</span>Let the failure cost of a part fall to the planned cost. Say what the best replacement age becomes, and why.</div>
+  <div class="chq"><span class="chid">30·econ7.10.5</span><span class="tagq">open</span>The rule of drawing from one’s beliefs works well in practice. Say what you would measure, and over how many trials, to compare it with the index rule when future returns are not weighed down.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r30econ6.html">← 30·econ6 · is one gamble better than another?</a><a href="r30econ8.html">30·econ8 · how likely is a borrower to default, and what is that worth? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="8af087">Watching first is the <b>secretary problem</b>, its answer the <b>1/e rule</b>, and the field <b>optimal stopping</b>. Summing odds backwards is <b>Bruss’s odds algorithm</b>, or the <b>odds rule</b>. Half of what foresight gets is the <b>prophet inequality</b>, the one who sees all offers the <b>prophet</b>. Waiting or walking is the <b>wait/walk dilemma</b>. Choosing among unknown payoffs is the <b>multi-armed bandit</b> problem, the trade the <b>exploration-exploitation</b> trade; drawing from beliefs is <b>Thompson sampling</b>, and the index the <b>Gittins index</b>. Replacing at an age is <b>age replacement</b>, on fixed dates <b>block replacement</b>, both parts of <b>optimal maintenance</b>; cost per cycle over cycle length is the <b>renewal-reward</b> rule. The lowest pay worth taking is the <b>reservation wage</b> of <b>search theory</b>; the meeting rule is the <b>matching function</b>, and the falling curve the <b>Beveridge curve</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="394b91">The secretary problem spread in the late 1950s; Martin Gardner published it in 1960, and Dennis Lindley solved it in 1961. F. Thomas Bruss published the odds algorithm in 2000. Ulrich Krengel and Louis Sucheston proved the prophet inequality in 1977, and Ester Samuel-Cahn gave a single threshold in 1984. William Thompson proposed drawing from beliefs in 1933, and John Gittins published his index in 1979. Richard Barlow and Larry Hunter studied age and block replacement in 1960. George Stigler wrote on search in 1961 and John McCall on the reservation wage in 1970. William Beveridge’s name went on the curve in the 1950s, and Peter Diamond, Dale Mortensen and Christopher Pissarides built search with matching from the 1970s on.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>27·strc · How Do Plies at Angles Share a Load?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r27phys8.html">← 27·phys8 how does rock decide which way to break?</a><a href="r27concl.html">next: 27·∎ the rung’s conclusion →</a></p>
+  <div class="tags"><span class="tag vcls">materials, fatigue and fracture</span><span class="tag strc">27·strc · structural engineering</span></div>
+  <h1>How Do Plies at Angles Share a Load?</h1>
+  <p data-pid="61e047">How do plies at angles share a load? A gas bottle wound from carbon fibre has its fibres laid at one angle so that they carry the pressure alone. A panel of a boat hull or a wing is built from sheets of fibres laid at several angles, each stiff along its fibres and soft across, and plywood is built with an odd number of veneers so that it stays flat. Whether a ply breaks under a mix of pulls, squeezes and slides is tested against one surface built from its few measured strengths, and soil, rock and concrete, which grow stronger when squeezed all round, against a cone. This page reads each with 16mech’s pipe wall, 9strc’s stiff and soft directions, 23cvl’s stress circle, 27d’s grids, 27h’s two-slot readings and 16strc2’s bending sums.</p>
+  <p class="gesture" data-pid="c799e5">Split each fibre’s pull into the directions of the load. For a ply laid at an angle, turn its stiffness grid by the stress circle’s double angles; for a stack, add the turned grids through the thickness, weighted by height for bending, and look for the places that cancel. For strength, write the stresses as a list and test a two-slot reading of it, plus a straight part, against 1; scale the stresses to find the margin.</p>
+</header>
+
+<section class="class step" data-step="27strc1">
+  <h2 class="sthead"><span class="stno">27strc1</span>Fibres Alone Round a Pressure Pipe</h2>
+  <p data-pid="e9e586">Mike’s gas bottle is wound from carbon fibre over a thin plastic liner. The resin holds the fibres in place but is weak, so the design lets the fibres alone carry the pressure. A thin pipe under pressure p, of radius r, is pulled pr/t round and pr/2t along (16mech2): twice as hard round as along.</p>
+  <p data-pid="0b633d">The fibres are wound as a helix at α to the pipe’s axis, with an equal set at −α so the pipe does not twist. A layer of fibres of total thickness t_f pulled to σ_f along the fibres carries, by the stress circle’s turning (23cvl3), σ_f cos²α along the pipe and σ_f sin²α round it.</p>
+  <pre class="lines" data-k="ember" data-label="fibre pull, split two ways">
+\text{along: } \sigma_f t_f \cos^2\alpha = \tfrac{pr}{2} @@ 
+\text{round: } \sigma_f t_f \sin^2\alpha = pr @@ 
+\htmlClass{new}{\tan^2\alpha = 2:\ \alpha \approx 54.7^\circ} @@ divide the two lines
+\cos^2\alpha = \tfrac13:\ \sigma_f t_f = \tfrac{3pr}{2} @@ the sum of the two loads
+  </pre>
+  <p data-pid="de3670">A metal wall needs pr over its allowed stress (16mech7); the fibres need 3pr/2 over theirs, but carbon fibre is several times stronger and far lighter. In practice winders mix hoop layers laid nearly round with helical layers laid at a low angle, and the mix carries the same two loads. A sphere’s round and along pulls are equal, so its domed ends are wound at angles that change with the radius.</p>
+  <p data-pid="5e8658">Netting technique: <b>if only the fibres carry load, fibres at ±α to a pipe’s axis carry cos²α of their pull along and sin²α round; the pipe’s round pull is twice its along pull, so the balanced angle has tan²α = 2, about 54.7°, and the fibres’ thickness times their strength must be 3pr/2, the sum of the two loads.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·strc.1.1</span><span class="ph understand">understand</span>Why must fibres carrying a pressure pipe’s load alone be wound at the angle whose tangent squared is two, and why do the fibres carry the sum of the round and along loads?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27strc2">
+  <h2 class="sthead"><span class="stno">27strc2</span>A Ply Turned to an Angle</h2>
+  <p data-pid="ab8703">From here on, a <i>ply</i> is one sheet of parallel fibres in resin. Along its fibres it is stiff and across them soft (9strc1, 9strc2). In its own directions, 1 along and 2 across, its stresses and strains are tied by a grid Q, with γ₁₂ the change of a right angle.</p>
+  <pre class="lines" data-k="ember" data-label="a ply in its own directions">
+\begin{bmatrix}\sigma_1\\ \sigma_2\\ \tau_{12}\end{bmatrix} = \begin{bmatrix}Q_{11} & Q_{12} & 0\\ Q_{12} & Q_{22} & 0\\ 0 & 0 & Q_{66}\end{bmatrix}\begin{bmatrix}\varepsilon_1\\ \varepsilon_2\\ \gamma_{12}\end{bmatrix} @@ 
+Q_{11} = \tfrac{E_1}{1 - \nu_{12}\nu_{21}},\ \ Q_{22} = \tfrac{E_2}{1 - \nu_{12}\nu_{21}} @@ narrowing shares (17meas10)
+Q_{12} = \nu_{12}Q_{22},\ \ Q_{66} = G_{12} @@ 
+\text{carbon, say: } 141,\ 10,\ 3,\ 5 \text{ GPa} @@ Q₁₁, Q₂₂, Q₁₂, Q₆₆
+  </pre>
+  <p data-pid="1d46c4">Laid at θ to the panel’s x direction, the ply must be read in the panel’s directions. Stresses turn by the stress circle’s double angles (23cvl3), as a grid T. The work done, stress times strain, is the same read either way, so the strains turn by T⁻ᵀ, and the grid changes as 27d4 changed a grid between bases.</p>
+  <pre class="lines" data-k="ember" data-label="the ply read in the panel’s directions">
+T = \begin{bmatrix}c^2 & s^2 & 2cs\\ s^2 & c^2 & -2cs\\ -cs & cs & c^2 - s^2\end{bmatrix} @@ c = cos θ, s = sin θ
+\htmlClass{new}{\bar Q = T^{-1}\,Q\,T^{-\mathsf T}} @@ 
+\bar Q_{11} = Q_{11}c^4 + 2(Q_{12} + 2Q_{66})s^2c^2 + Q_{22}s^4 @@ 
+\theta = 0^\circ, 45^\circ, 90^\circ:\ 141,\ 44,\ 10 \text{ GPa} @@ 
+  </pre>
+  <p data-pid="b97d83">Turned only 45°, the ply keeps less than a third of its stiffness along x. And at every angle but 0° and 90°, the places Q̄₁₆ and Q̄₂₆ are not 0: pulling along x makes the ply slide out of square as well.</p>
+  <p data-pid="d841f2">Turned-ply technique: <b>a ply’s stiffness grid Q in its fibre directions, read in directions turned by θ, is Q̄ = T⁻¹QT⁻ᵀ, where T turns stresses by the stress circle’s double angles; its stiffness along x, Q₁₁c⁴ + 2(Q₁₂ + 2Q₆₆)s²c² + Q₂₂s⁴, falls steeply away from the fibres, and off 0° and 90° a pull also slides the ply out of square.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·strc.2.1</span><span class="ph understand">understand</span>How is a ply’s stiffness found in directions turned from its fibres, and why does a ply laid off its main directions slide out of square when pulled?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27strc3">
+  <h2 class="sthead"><span class="stno">27strc3</span>Plies Stacked Through the Thickness</h2>
+  <p data-pid="4bdb76">Plywood always has an odd number of veneers, their grain crossing at right angles, so it is the same above and below its middle. A sheet of just two veneers glued across each other curls as it dries, as a strip of two metals curls when warmed. Cross-laminated timber panels for walls and floors are built the same way as plywood.</p>
+  <p data-pid="d077d2">Stack plies with faces at heights z₀ < z₁ < ⋯ from the middle. A panel stretched by ε⁰ at its middle and bent to a curvature κ has strain ε⁰ + zκ at height z (16strc21). Add every ply’s stress through the thickness, and its stress times z for the bending (16strc22).</p>
+  <pre class="lines" data-k="ember" data-label="adding plies through the thickness">
+N = A\varepsilon^0 + B\kappa,\ \ M = B\varepsilon^0 + D\kappa @@ forces and bending per width
+A = \textstyle\sum \bar Q_k\,(z_k - z_{k-1}) @@ stretch
+B = \tfrac12\textstyle\sum \bar Q_k\,(z_k^2 - z_{k-1}^2) @@ coupling
+D = \tfrac13\textstyle\sum \bar Q_k\,(z_k^3 - z_{k-1}^3) @@ bending
+  </pre>
+  <p data-pid="20d388">B ties stretching to bending. In a stack that mirrors itself about its middle, each ply’s share of B is matched by an equal ply with z² differences of opposite sign, so B = 0: it stretches, or shrinks as it cools after curing, without warping. In a stack whose +θ plies are matched by −θ plies, the sliding places of A cancel: it does not slide out of square when pulled.</p>
+  <pre class="lines" data-k="ember" data-label="this page: plies of thickness t">
+[0/90]:\ B_{11} = \tfrac12 t^2(Q_{22} - Q_{11}) \neq 0 @@ it curls
+[0/90/0]:\ \text{mirrored},\ B = 0 @@ it stays flat
+\htmlClass{new}{[+45/{-45}/{-45}/{+45}]:\ B = 0,\ A_{16} = A_{26} = 0} @@ mirrored and matched
+  </pre>
+  <p data-pid="c26c96">Stack technique: <b>a stack’s stretch, coupling and bending stiffnesses are the sums of each ply’s turned grid times its thickness, times half the change in z², and times a third of the change in z³; a stack that mirrors itself about its middle has no coupling, so it does not warp when stretched or cooled, and one whose +θ and −θ plies match does not slide out of square when pulled.</b> Such a stack can still twist a little when bent, since its D₁₆ and D₂₆ need not cancel.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·strc.3.1</span><span class="ph understand">understand</span>Why does a stack of plies that mirrors itself about its middle stay flat when it cools, and what does matching each ply at one angle with one at the opposite angle add?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27strc4">
+  <h2 class="sthead"><span class="stno">27strc4</span>One Ply Against Its Five Strengths</h2>
+  <p data-pid="9031bd">Claire tests a carbon ply five ways and finds five strengths: along the fibres in pull, X_t, and in squeeze, X_c, lower because fibres buckle; across in pull, Y_t, weak because only resin holds; across in squeeze, Y_c; and in slide, S. Under a mix of stresses, when does it break? One surface in the space of (σ₁, σ₂, τ₁₂) is fitted through the five tests: a two-slot reading (27h2) plus a straight part.</p>
+  <pre class="lines" data-k="ember" data-label="a surface through the five tests">
+F_1\sigma_1 + F_2\sigma_2 + F_{11}\sigma_1^2 + F_{22}\sigma_2^2 @@ 
+\quad + F_{66}\tau_{12}^2 + 2F_{12}\sigma_1\sigma_2 = 1 @@ breaks at 1
+F_1 = \tfrac{1}{X_t} - \tfrac{1}{X_c},\ \ F_{11} = \tfrac{1}{X_tX_c},\ \ F_{66} = \tfrac{1}{S^2} @@ and F₂, F₂₂ from Y
+\htmlClass{new}{\sigma_1 = X_t:\ 1 - \tfrac{X_t}{X_c} + \tfrac{X_t}{X_c} = 1} @@ it passes through each test
+  </pre>
+  <p data-pid="b08308">The straight part moves the surface’s middle, so pull and squeeze strengths can differ. F₁₂ needs a test in two directions at once; without one, F₁₂ = −½√(F₁₁F₂₂) is the usual choice. To find the margin, scale every stress by R: the left side becomes aR² + bR, with a from the square terms and b from the straight ones, and its positive root at 1 is how far the load can grow.</p>
+  <pre class="lines" data-k="ember" data-label="this page: σ₁ = 500, σ₂ = 20, τ = 30 MPa">
+X_t, X_c = 1500, 1200;\ Y_t, Y_c = 50, 200;\ S = 70 @@ strengths, say
+a \approx 0.139 + 0.040 + 0.184 - 0.075 \approx 0.288 @@ the square terms
+b \approx -0.083 + 0.300 \approx 0.217 @@ the straight terms
+\htmlClass{new}{0.288R^2 + 0.217R = 1:\ R \approx 1.5} @@ 
+  </pre>
+  <p data-pid="ebb057">The small stress across the fibres gives most of b: the resin across them is the weak link, and a ply should be laid so that the large stresses run along its fibres.</p>
+  <p data-pid="91d466">Strength-surface technique: <b>a ply breaks when F₁σ₁ + F₂σ₂ + F₁₁σ₁² + F₂₂σ₂² + F₆₆τ² + 2F₁₂σ₁σ₂ reaches 1, a two-slot reading plus a straight part fitted through its five strengths, with F₁ = 1/X_t − 1/X_c and F₁₁ = 1/(X_tX_c) along and the like across; scaling the stresses by R gives aR² + bR = 1, whose positive root is the margin.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·strc.4.1</span><span class="ph understand">understand</span>How is one breaking surface for a ply fitted through its separate strengths, and how does it give the margin under a mix of stresses?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27strc5">
+  <h2 class="sthead"><span class="stno">27strc5</span>Simpler Surfaces With One Strength Each Way</h2>
+  <p data-pid="276ed6">Jean wants a quicker check of the same ply. A simpler surface drops the straight part and takes for X and Y the pull or the squeeze strength according to each stress’s sign. It grew from a rule for metals rolled stiffer one way than another.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the same ply by the simpler surface">
+\big(\tfrac{\sigma_1}{X}\big)^2 - \tfrac{\sigma_1\sigma_2}{X^2} + \big(\tfrac{\sigma_2}{Y}\big)^2 + \big(\tfrac{\tau}{S}\big)^2 = 1 @@ breaks at 1
+0.111 - 0.004 + 0.160 + 0.184 \approx 0.450 @@ X = 1500, Y = 50
+\htmlClass{new}{R = 1/\sqrt{0.450} \approx 1.49} @@ all square terms: R² times the sum
+  </pre>
+  <p data-pid="1eb50c">For a material alike in every direction but stronger in squeeze than in pull, as cast iron or glassy plastics, the same kind of fit needs only two strengths, T in pull and C in squeeze, and readings that do not change when the axes turn: the sum I₁ of the principal stresses, unchanged by a change of basis as the middle sum is (27n4), and the spread s.</p>
+  <pre class="lines" data-k="ember" data-label="two strengths, readings that ignore turning">
+s^2 = \tfrac12\big[(\sigma_1 - \sigma_2)^2 + (\sigma_2 - \sigma_3)^2 + (\sigma_3 - \sigma_1)^2\big] @@ 
+\htmlClass{new}{\big(\tfrac1T - \tfrac1C\big)I_1 + \tfrac{s^2}{TC} = 1} @@ 
+\text{pull } T:\ 1 - \tfrac{T}{C} + \tfrac{T}{C} = 1 @@ through the pull test
+\text{squeeze } C:\ -\tfrac{C}{T} + 1 + \tfrac{C}{T} = 1 @@ and the squeeze test
+  </pre>
+  <p data-pid="28e7cd">When T = C the straight part goes and the surface is s = T, the rule used for metals, which bend before they break (27phys2) whatever the squeeze all round.</p>
+  <p data-pid="ea3f0c">Two-strength technique: <b>dropping the straight part gives the simpler ply surface (σ₁/X)² − σ₁σ₂/X² + (σ₂/Y)² + (τ/S)² = 1, with each strength chosen by the sign of its stress; for a material alike in every direction but unequal in pull and squeeze, (1/T − 1/C)I₁ + s²/(TC) = 1 uses only readings that do not change when the axes turn, and becomes the metals’ rule s = T when T = C.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·strc.5.1</span><span class="ph understand">understand</span>What is lost when a breaking surface drops its straight part, and how can a material alike in every direction be tested with only its pull and squeeze strengths?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27strc6">
+  <h2 class="sthead"><span class="stno">27strc6</span>A Cone for Rock, Soil and Concrete</h2>
+  <p data-pid="daf396">A concrete column wrapped tightly in steel bands carries far more than a bare one, and rock deep down bears slides that would break it at the surface. A squeeze all round adds strength, as the grip of soil grows with its push (23cvl4). Write p for the mean squeeze, counted positive in squeeze, and use the spread s of footing 5.</p>
+  <pre class="lines" data-k="ember" data-label="a cone round the line of equal squeezes">
+p = \tfrac13(\sigma_1 + \sigma_2 + \sigma_3) @@ squeezes positive
+\htmlClass{new}{s = k + \beta p} @@ breaks when the spread reaches this
+\beta = 0:\ s = k @@ the metals’ rule
+\sigma_1 = \sigma_2 = \sigma_3:\ s = 0 @@ an equal squeeze never breaks it
+  </pre>
+  <p data-pid="4a20f1">Fit it to soil whose stress circle touches a grip line of angle φ through the origin. In a squeeze test the side squeeze σ₃ is held and the top squeeze σ₁ raised until the circle touches.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a sand cone fitted to the circle">
+\varphi = 30^\circ:\ \sigma_1 = 3\sigma_3 \text{ at failure} @@ circle touches the line (23cvl4)
+\sigma_3 = 100 \text{ kPa}:\ \sigma_1 = 300,\ p \approx 167,\ s = 200 @@ 
+\htmlClass{new}{\beta = \tfrac{s}{p} = 1.2 = \tfrac{6\sin\varphi}{3 - \sin\varphi}} @@ k = 0: no grip at zero push
+  </pre>
+  <p data-pid="e81677">The circle ignores the middle squeeze σ₂, while the cone counts it in full; tests on rock suggest the truth lies between, and families of rules weight the middle squeeze by a chosen share to span the two.</p>
+  <p data-pid="32d58d">Cone technique: <b>where an all-round squeeze adds strength, as in soil, rock and concrete, failure comes when the spread s reaches k + βp, with p the mean squeeze; this is a cone round the line of equal squeezes, fitted to the grip circle in squeeze tests by β = 6 sin φ/(3 − sin φ), and an equal squeeze all round never breaks it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·strc.6.1</span><span class="ph understand">understand</span>Why does a squeeze all round make soil, rock and concrete stronger, and how is a breaking cone fitted to a soil’s grip angle?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27strc7">
+  <h2 class="sthead"><span class="stno">27strc7</span>Moves to Watch Out For</h2>
+  <p data-pid="412f1f">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\alpha = 45^\circ \text{ shares the load evenly}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the round pull is twice the along pull: tan²α = 2, about 54.7° (27strc1)
+\bar Q_{11}(45^\circ) = \tfrac12(Q_{11} + Q_{22})\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; turn by c⁴, s⁴ and the slide term: about 44, not 75 (27strc2)
+[0/90] \text{ is balanced, so it stays flat}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it is not mirrored about its middle: B is not 0, and it curls (27strc3)
+\text{check each strength alone}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; stresses act together: the surface counts their mix (27strc4)
+X_c = X_t \text{ for a ply}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; fibres buckle in squeeze; the straight terms carry the difference (27strc4)
+\text{an all-round squeeze breaks rock}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; on the line of equal squeezes s = 0: the cone never reaches it (27strc6)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·strc.7.1</span><span class="ph understand">understand</span>Which move above trusts a stack to stay flat because its angles balance, and what must the stack be as well?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">27·strc.8.1</span><span class="tagq">do</span>Choose a pipe’s pressure and radius and a fibre’s strength, find the fibre thickness by netting at the balanced angle, and compare it with a metal wall of a strength you choose.</div>
+  <div class="chq"><span class="chid">27·strc.8.2</span><span class="tagq">make</span>Make up a stack of four plies at angles of your own, find which of its coupling and sliding places are zero, and say how it will behave when cooled and when pulled.</div>
+  <div class="chq"><span class="chid">27·strc.8.3</span><span class="tagq">converse</span>A mirrored stack does not warp when it cools. Decide whether a stack that does not warp when it cools must be mirrored, and give a reason.</div>
+  <div class="chq"><span class="chid">27·strc.8.4</span><span class="tagq">edge</span>Say what the ply’s breaking surface becomes when its pull and squeeze strengths are equal in both directions, and what the cone becomes as the grip angle falls to nothing.</div>
+  <div class="chq"><span class="chid">27·strc.8.5</span><span class="tagq">open</span>Breaking surfaces for plies disagree most where stresses in two directions act together. Say what test you would run to settle the coupling term, and what makes it hard to run.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r27phys8.html">← 27·phys8 · how does rock decide which way to break?</a><a href="r27concl.html">27·∎ · the rung’s conclusion →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="cdb46a">Fibres alone carrying the load is <b>netting analysis</b> of a <b>fibre wound composite cylinder</b>, made by <b>filament winding</b> with <b>helical</b> and <b>hoop windings</b>; domes are wound on <b>geodesic</b> paths, and 54.74° is often called the <b>magic angle</b>. A ply is a <b>lamina</b>; Q is the <b>reduced stiffness matrix</b>, Q̄ the <b>transformed reduced stiffness matrix</b> and T the <b>transformation matrix</b>. Adding plies is <b>classical laminate theory</b> for a <b>composite plate</b>; A, B and D are the <b>extensional</b>, <b>coupling</b> and <b>bending stiffness</b> matrices, together the <b>ABD matrix</b>. A mirrored stack is a <b>symmetric laminate</b>, a matched one a <b>balanced laminate</b>, the twist under bending <b>bend and twist coupling</b>, and stacks built from repeated pairs of angles <b>double-double laminates</b>. Gluing layers is <b>lamination</b>; plywood and <b>cross-laminated timber</b> are laminates of wood. The ply surface is the <b>Tsai and Wu failure criterion</b>, F₁₂ its <b>interaction term</b> and R the <b>strength ratio</b> or <b>reserve factor</b>; the simpler surface is the <b>Tsai and Hill failure criterion</b>, from <b>Hill’s yield criterion</b> for metals stiffer one way. The two-strength rule is the <b>Christensen failure criterion</b>; I₁ is the <b>first invariant</b> of stress, and s² is three times the <b>second deviatoric invariant</b> J₂, with s = T the <b>von Mises yield criterion</b>. The cone is the <b>Drucker and Prager yield criterion</b>, the circle’s rule the <b>Mohr and Coulomb criterion</b>, and the family weighting the middle squeeze the <b>unified strength theory</b>; a column wrapped in bands is <b>confined concrete</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="e5fa45">Rodney Hill set out his rule for metals stiffer one way in 1948, and V. D. Azzi and Stephen Tsai applied it to plies in 1965. Stephen Tsai and Edward Wu gave their surface in 1971. Daniel Drucker and William Prager gave their cone in 1952. Richard Christensen set out his two-strength rule from the late 1990s. Yu Mao-Hong set out the unified strength theory in 1991. Classical laminate theory was worked out by Eric Reissner and Yehuda Stavsky in 1961, and by others soon after. Filament winding of pressure vessels grew in the late 1940s and the 1950s. Thin layers of wood glued with crossed grain are very old; cross-laminated timber was developed in Austria and Germany in the 1990s. Stephen Tsai proposed double-double laminates around 2021.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

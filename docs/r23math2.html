@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>23·math2 · How Do You Squeeze More From a Few Terms?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r23math.html">← 23·math how can one table turn a list into another?</a><a href="r23math3.html">next: 23·math3 how do you squeeze out the digits of π? →</a></p>
+  <div class="tags"><span class="tag vcls">analysis and calculus</span><span class="tag math">23·math2 · mathematics</span></div>
+  <h1>How Do You Squeeze More From a Few Terms?</h1>
+  <p data-pid="111c78">How do you squeeze more from a few terms? The sum for π/4 of 23e4 needs about a million pieces for six places, and the power sum for ln(1 + x) gives nothing at all past its reach of 1 (23c2). Yet a handful of running totals already hold the answer, if you know the shape of their error. This page jumps from three running totals to their limit when the gaps shrink by one share, repeats the jump, averages a sum whose signs take turns into one that settles like a geometric sum, matches a power sum by a ratio of two polynomials that reaches past the sum’s own reach, and fits a curve through areas computed with two, four and six strips to read off the area with no strips at all. It spends 22i2’s leftover fences, 22g1’s bracket, 23c’s reach, 23l’s trapezoids and rung 9’s small systems of equations.</p>
+  <p class="gesture" data-pid="bad04f">Do not add more terms: find the shape of the error and remove it. If each gap is a fixed share of the one before, three totals fix the limit. If the error is a power sum in the step, a few computed values fix a curve whose value at step zero is the answer. Then check the result against a second, different fit: a squeeze that is not checked can land confidently in the wrong place.</p>
+</header>
+
+<section class="class step" data-step="23math21">
+  <h2 class="sthead"><span class="stno">23math21</span>Three Readings, One Jump</h2>
+  <p data-pid="7fb81c">Jean reads the temperature of a mug of tea every five minutes: 80 °C, 56 °C, 41.6 °C. She wants the temperature it is heading for, the room’s, without waiting an hour. The gaps are 24 and 14.4, and 14.4 is 0.6 of 24. If every gap is 0.6 of the one before, what is left to fall is a geometric sum (22i2).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s three readings">
+s_0 = 80,\ s_1 = 56,\ s_2 = 41.6 @@ every five minutes
+r = \tfrac{s_2 - s_1}{s_1 - s_0} = \tfrac{-14.4}{-24} = 0.6 @@ the share
+\text{still to fall: } 14.4\,(0.6 + 0.6^2 + \cdots) @@ each gap 0.6 of the last
+= 14.4 \times \tfrac{0.6}{1 - 0.6} = 21.6 @@ geometric sum (22i2)
+\htmlClass{new}{L = 41.6 - 21.6 = 20\ ^\circ\text{C}} @@ the room
+  </pre>
+  <p data-pid="af1689">Put the share into the leftover and the sum collapses to one line in the three readings alone. The bottom is the gap between the two gaps, so the line needs no r at all.</p>
+<div class="eqline c6" data-tex="L = s_2 - \frac{(s_2 - s_1)^2}{s_2 - 2s_1 + s_0}"></div>
+  <p data-pid="6fdd81">From here on, the <i>three-total jump</i> of three neighbours in a sequence is that L. Three-total jump technique: <b>if a sequence has sₙ = L + c·rⁿ, a fixed gap to its limit shrinking by one share r each step, then the three-total jump of any three neighbours is L exactly; if the share only settles toward some r other than 1, the jumps settle at L faster than the sequence does.</b> The exact case is 22i2’s geometric leftover written in three totals; the second half is held in trust here.</p>
+  <p data-pid="c80d76">The bottom is a difference of differences, small when the totals are nearly settled, so round the totals carefully: a slip in the fourth place of the totals can become a slip in the second place of L.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·math2.1.1</span><span class="ph understand">understand</span>What does the three-total jump assume about the gaps of a sequence, and why is it exact when that assumption holds?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23math22">
+  <h2 class="sthead"><span class="stno">23math22</span>Jumping Again, and Again</h2>
+  <p data-pid="a3ff4a">Sarah adds the sum for π/4 (23e4) and multiplies each running total by four. The totals swing above and below π (22g1), and after seven pieces they are still off by about 0.14. Each gap is nearly the last one with its sign flipped, a share near −1, but not exactly.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s seven totals, times four">
+4,\ 2.6667,\ 3.4667,\ 2.8952,\ 3.3397,\ 2.9760,\ 3.2837 @@ 0.14 off
+\text{jumped: } 3.1667,\ 3.1333,\ 3.1452,\ 3.1397,\ 3.1427 @@ each from three
+\text{again: } 3.142105,\ 3.141450,\ 3.141643 @@ jump the jumps
+\htmlClass{new}{\text{again: } 3.1415994} @@ off by 0.000007
+  </pre>
+  <p data-pid="aafb2b">The jumped totals are a new sequence with the same limit, and their gaps are nearer a fixed share than the old ones were. So the jump can be taken again, each time using three of the last row. Seven totals jumped three times give five places of π.</p>
+  <p data-pid="cc3126">Repeating is a cheap cousin of a fuller fit. Suppose the gap to the limit is a sum of k geometric pieces, each with its own share. Then 2k + 1 neighbouring totals fix L through k + 1 equations in the unknowns of rung 9, and with k = 1 that fit is the three-total jump.</p>
+  <pre class="lines" data-k="ember" data-label="the fuller fit, for k pieces">
+s_n = L + c_1 r_1^n + \cdots + c_k r_k^n @@ k geometric pieces
+s_n, s_{n+1}, \ldots, s_{n+2k} @@ 2k + 1 totals
+\htmlClass{new}{k = 1:\ \text{the three-total jump}} @@ 
+  </pre>
+  <p data-pid="96b903">Repeat technique: <b>the three-total jumps of a sequence settle at the same limit and may be jumped again; more fully, if the gap to the limit is a sum of k geometric pieces, 2k + 1 neighbouring totals fix the limit exactly, and when the gap is only close to such a sum the fit lands close to the limit.</b> Applied to the running totals of a power sum, the fuller fit gives the same number as footing 4’s ratio of polynomials.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·math2.2.1</span><span class="ph understand">understand</span>Why may the three-total jump be applied again to its own results, and what does a fit with several geometric pieces need?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23math23">
+  <h2 class="sthead"><span class="stno">23math23</span>Averaging a Sum Whose Signs Take Turns</h2>
+  <p data-pid="b3b564">Terry adds 1 − ½ + ⅓ − ¼ + ⋯, whose total is ln 2 by 23c5. The running totals 1, 0.5, 0.833, 0.583, 0.783 bracket the total (22g1) but close in slowly. He notices that the average of two neighbouring totals is much nearer. Averaging is the start of a whole new sum.</p>
+  <p data-pid="d0ac43">Write S(a) for a₀ − a₁ + a₂ − ⋯, and d for the list of neighbouring differences, dₖ = aₖ − aₖ₊₁. Adding the sum to itself, shifted by one place, turns it into half its first piece plus half the same kind of sum of the differences.</p>
+  <pre class="lines" data-k="ember" data-label="the shift">
+\textstyle\sum (-1)^k (a_k - a_{k+1}) @@ 
+= S(a) + \big(S(a) - a_0\big) @@ sum of sums (22d4)
+\htmlClass{new}{S(a) = \tfrac12 a_0 + \tfrac12 S(d)} @@ 
+  </pre>
+  <p data-pid="3c8e11">Do it again to S(d), and again. For Terry’s pieces aₖ = 1/(k + 1), the first piece of the nth difference list is 1/(n + 1), and the new sum has each piece less than half the one before.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s sum, averaged">
+d_k = \tfrac{1}{(k + 1)(k + 2)},\ \ d^2_k = \tfrac{2}{(k + 1)(k + 2)(k + 3)} @@ 
+d^n_0 = \tfrac{n!}{(n + 1)!} = \tfrac{1}{n + 1} @@ induction (4c)
+\ln 2 = \tfrac12 + \tfrac18 + \tfrac1{24} + \tfrac1{64} + \tfrac1{160} + \cdots @@ 
+\text{totals: } 0.5,\ 0.625,\ 0.6667,\ 0.6823,\ 0.6885 @@ 
+\htmlClass{new}{\text{tail} \le \tfrac{1}{384} \big/ \big(1 - \tfrac12\big) \approx 0.0052} @@ leftover (22i2)
+  </pre>
+  <p data-pid="b9f0e0">Average technique: <b>a sum a₀ − a₁ + a₂ − ⋯ that settles equals ½a₀ + ¼d₀ + ⅛d²₀ + ⋯ + (1/2ⁿ)d^(n−1)₀, plus (1/2ⁿ) times the same kind of sum of the nth differences; when every difference list falls and heads to 0, that last sum lies between 0 and its first piece by the bracket, so the new sum settles at least as fast as a geometric sum with share ½.</b> Terry’s new sum is the power sum for −ln(1 − x) at x = ½ (23h3), a far nearer point than x = 1.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·math2.3.1</span><span class="ph understand">understand</span>How does adding a sum whose signs take turns to itself, shifted by one place, give a new sum, and when does that new sum settle fast?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23math24">
+  <h2 class="sthead"><span class="stno">23math24</span>A Ratio That Reaches Past the Sum</h2>
+  <p data-pid="501c01">Randy wants ln 2, ln 3 and ln 4 from the power sum x − x²/2 + x³/3 − x⁴/4 + ⋯ of ln(1 + x) (23h3). Its reach is 1 (23c3), because of the trouble at x = −1. At x = 1 four pieces give 0.583; at x = 3 they give −12.75 and more pieces only make it worse.</p>
+  <p data-pid="2d8db5">He matches the same four pieces by a ratio instead: a polynomial of degree 2 over one of degree 2 whose bottom starts with 1. Multiply the bottom by the sum and ask that the pieces in x³ and x⁴ vanish. That is two equations in two unknowns (rung 9), and the top is then read off.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s ratio">
+(1 + b_1 x + b_2 x^2)\big(x - \tfrac{x^2}{2} + \tfrac{x^3}{3} - \tfrac{x^4}{4}\big) @@ 
+x^3:\ \tfrac13 - \tfrac{b_1}{2} + b_2 = 0 @@ 
+x^4:\ -\tfrac14 + \tfrac{b_1}{3} - \tfrac{b_2}{2} = 0 @@ 
+b_1 = 1,\ \ b_2 = \tfrac16 @@ two equations (rung 9)
+\htmlClass{new}{\ln(1 + x) \approx \frac{6x + 3x^2}{6 + 6x + x^2}} @@ top: the low pieces
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: sum and ratio, against the truth">
+x = 1:\ 0.583,\ \ 0.6923,\ \ \ln 2 = 0.6931 @@ four pieces, ratio, truth
+x = 2:\ -1.33,\ \ 1.0909,\ \ \ln 3 = 1.0986 @@ 
+\htmlClass{new}{x = 3:\ -12.75,\ \ 1.3636,\ \ \ln 4 = 1.3863} @@ far past the reach
+  </pre>
+  <p data-pid="cd91c4">From here on, a <i>ratio fit</i> of a power sum is a ratio p/q of polynomials, with q(0) = 1, whose own power sum agrees with it up to the power that the count of unknowns allows. Ratio-fit technique: <b>to fit p/q, with p of degree m, q of degree n and q(0) = 1, to a power sum through the power x^(m+n), multiply q by the sum and set the pieces in x^(m+1) up to x^(m+n) to zero: n linear equations for q; then p is the pieces of q times the sum up to x^m.</b> The reach of a power sum is set by the nearest trouble in any direction, but a ratio can place a trouble of its own, a zero of its bottom, and stay close elsewhere. Randy’s bottom is zero at −3 ± √3, about −1.27 and −4.73, out on the far side of −1.</p>
+  <p data-pid="81146e">The three-total jump of the totals 0, x and x − x²/2 is exactly the ratio fit 2x/(2 + x), so footing 1’s jump is the smallest ratio fit in disguise. A fit can also put a zero of its bottom where it is not wanted, so compare two fits of neighbouring degrees before trusting either.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·math2.4.1</span><span class="ph understand">understand</span>How is a ratio of two polynomials fitted to a power sum, and why can it stay close beyond the reach of the sum it was fitted to?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23math25">
+  <h2 class="sthead"><span class="stno">23math25</span>Steps of Two, Four, Six, and a Fit to Zero</h2>
+  <p data-pid="debb97">Mike computes ln 2 = ∫₁² dx/x by 23l1’s trapezoids with two, four and six strips. 23l2 blended two trapezoid sums to cancel the part of the error that goes as h². Mike uses all three sums at once.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s three trapezoid sums">
+h = \tfrac12:\ T = \tfrac{17}{24} \approx 0.708333 @@ 
+h = \tfrac14:\ T \approx 0.697024 @@ 23l1
+h = \tfrac16:\ T \approx 0.694877 @@ still 0.0017 off
+  </pre>
+  <p data-pid="2249ca">The trapezoid treats the left and right ends of a strip alike, so a strip’s error, matched about its middle (23a2), has only odd powers of h, by the same symmetry 23l2 used for odd powers. Added over the strips, the whole error runs in h², h⁴, h⁶ and so on, with no odd powers. That even-powers fact is held in trust here. So the sums lie on a curve in u = h², and its height at u = 0 is the area.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a curve in h², read at zero">
+T(u) = A + Bu + Cu^2,\ \ u = \tfrac14,\ \tfrac1{16},\ \tfrac1{36} @@ three equations (rung 9)
+A = \tfrac{1}{120}\big(5T_{\frac12} - 128T_{\frac14} + 243T_{\frac16}\big) @@ 
+= 0.6931484 @@ off by 0.0000013
+\text{ratio } \tfrac{A + Bu}{1 + Cu} \text{ through the same three} @@ 
+= 0.6931481 @@ off by 0.0000009
+\htmlClass{new}{\text{add } h = \tfrac18 \text{: off by } 0.00000002} @@ one power more
+  </pre>
+  <p data-pid="54e541">Zero-step technique: <b>when a value computed with step h has an error that runs in powers of h² only, compute it with several step counts, such as 2, 4, 6 and 8, fit a polynomial or a ratio of polynomials in h² through the results, and read the fit at h = 0; each new step count removes one more power of h² from the error.</b> Counts that grow by two cost less than counts that double, and the ratio fit copes better when the sums are still far apart.</p>
+  <p data-pid="d453a3">The same fit is used for a statement on rates, crossed with 2, 4, 6, ⋯ short midpoint steps whose error also runs in h²; rung 24 (24k) carries stepping along a statement on rates, and this page uses only the fit.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·math2.5.1</span><span class="ph understand">understand</span>Why does an error that runs in even powers of the step let a few computed values be fitted and read at zero step, and what does each extra step count buy?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23math26">
+  <h2 class="sthead"><span class="stno">23math26</span>Moves to Watch Out For</h2>
+  <p data-pid="7afe65">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{three totals always give the limit exactly}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only when every gap is the same share of the last; otherwise the jump is only nearer (23math21)
+\text{round the totals, then jump}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the bottom is a difference of differences, so rounding slips are magnified; keep extra places (23math21)
+\text{the ratio fit has the sum’s reach}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the ratio places its own trouble and can stay close far past the reach (23math24)
+\text{one ratio fit is enough}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a zero of the bottom may fall among the inputs; compare fits of neighbouring degrees (23math24)
+\text{fit } A + Bh + Ch^2 \text{ to trapezoid sums}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the error has no odd powers, so fit in h², which buys a power each time (23math25)
+\text{average then take differences}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; take the half of the first piece, then do the same to the difference list, over and over (23math23)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·math2.6.1</span><span class="ph understand">understand</span>Which move above trusts a ratio fit without checking it, and what check would catch a misplaced zero of its bottom?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">23·math2.7.1</span><span class="tagq">do</span>Take the running totals of a sum whose gaps shrink by one share, jump three of them, and confirm that the jump lands on the limit exactly.</div>
+  <div class="chq"><span class="chid">23·math2.7.2</span><span class="tagq">make</span>Make a sequence whose gap to its limit is a sum of two geometric pieces with different shares, and find how many totals the fuller fit needs and how close the three-total jump comes.</div>
+  <div class="chq"><span class="chid">23·math2.7.3</span><span class="tagq">converse</span>An exact geometric gap makes the three-total jump exact. If the jump gives the same value from every three neighbours, must the gaps be exactly geometric?</div>
+  <div class="chq"><span class="chid">23·math2.7.4</span><span class="tagq">edge</span>Find a sequence that settles so slowly that each gap is almost equal to the one before, and show what happens to the bottom of the three-total jump.</div>
+  <div class="chq"><span class="chid">23·math2.7.5</span><span class="tagq">open</span>For which power sums does the ratio fit of equal degrees close in on the function everywhere except at its troubles? Choose a sum, test it, and say what you would have to show.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r23math.html">← 23·math · how can one table turn a list into another?</a><a href="r23math3.html">23·math3 · how do you squeeze out the digits of π? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="6ac752">Squeezing a limit from a few totals is <b>series acceleration</b> or <b>sequence transformation</b>. The three-total jump is <b>Aitken’s delta-squared process</b>; repeating it is the <b>iterated Aitken process</b>, and the fit with k geometric pieces is the <b>Shanks transformation</b>, computed in practice by Wynn’s <b>epsilon algorithm</b>. The averaged sum is the <b>Euler transform</b>, and averaging neighbouring totals over and over is the <b>van Wijngaarden</b> form of it. A ratio fit is a <b>Padé approximant</b>, written [m/n], and the Shanks transformation of a power sum’s totals gives Padé approximants. Reading a fit at zero step is <b>extrapolation to the limit</b>; a fit in h² is <b>Richardson extrapolation</b>, the even-powers fact is the <b>Euler-Maclaurin formula</b>, the trapezoid version with doubling is <b>Romberg integration</b>, and the version with midpoint steps, counts 2, 4, 6, ⋯ and a ratio fit is the <b>Bulirsch-Stoer algorithm</b>, its steps the <b>modified midpoint method</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="04e8e7">Alexander Aitken published the delta-squared process in 1926; Takakazu Seki had used the same step in Japan around 1680 to sharpen polygon estimates of π. Daniel Shanks published his transformation in 1955, and Peter Wynn gave the epsilon algorithm in 1956. Leonhard Euler gave his transform in 1755. Henri Padé studied the ratio fits in his thesis of 1892, after earlier work by Ferdinand Georg Frobenius and others. Lewis Fry Richardson proposed extrapolation to zero step in 1911 and 1927, Werner Romberg gave his integration in 1955, and Roland Bulirsch and Josef Stoer published their algorithm in 1966, building on William Gragg’s study of the midpoint steps in 1965.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

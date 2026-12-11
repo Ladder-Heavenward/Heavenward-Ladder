@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>22·bio · How Do You Measure How Often Genes Change?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r22now.html">← 22·now can one digit of π be found alone?</a><a href="r22bio2.html">next: 22·bio2 what does a count of zero tell you? →</a></p>
+  <div class="tags"><span class="tag vcls">genetics and DNA</span><span class="tag bio">22·bio · biology</span></div>
+  <h1>How Do You Measure How Often Genes Change?</h1>
+  <p data-pid="7cb663">How do you measure how often genes change? A change in a gene is a slip in copying, so rare that a cell may divide a thousand million times before one turns up, and nobody can watch for it. Yet the slips are many small chances that come apart from one another, so their counts follow 22stat1’s rare-count pattern, and one number, the expected count, fixes the whole pattern. This page reads that number off cultures with no mutant cells at all, tells changes that happened by chance from changes caused by the test by the spread of the counts, bounds the rate of harmful changes from lines of flies that pile them up, and finds the price a whole population pays for its changes, and how a small one can lose its best members for good.</p>
+  <p class="gesture" data-pid="1d5203">Count what you can see, and let the zero term do the rest: if changes come as a rare count with expected number m, the share with none is e to the minus m, so m is minus the log of that share. Then read the spread: a rare count has its variance equal to its mean (22stat3), so a spread far wider than the mean says something other than plain rare chances is at work.</p>
+</header>
+
+<section class="class step" data-step="22bio1">
+  <h2 class="sthead"><span class="stno">22bio1</span>Cultures With No Mutants</h2>
+  <p data-pid="4117ee">Jean grows twenty small cultures of yeast, each from a few hundred cells, until each holds about two hundred million cells. She spreads each culture on its own dish of food that only a rare changed kind of cell, a mutant, can live on. Each mutant cell grows into a spot. On eleven dishes no spot grows.</p>
+  <p data-pid="616101">Each time a cell divides, one of its daughters may carry the change, with some tiny chance μ. Growing from a few hundred cells to two hundred million takes about two hundred million divisions, since each division adds one cell. So the number of changes in a culture is a rare count with expected number m about μ times the final count of cells (22stat1).</p>
+  <p data-pid="009b3c">A culture with no mutant spot is a culture in which no change happened, however late. That is the zero term: its chance is e to the minus m. The counts of spots on the other dishes are not needed at all.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s twenty cultures">
+P_0 = \tfrac{11}{20} = 0.55 @@ the share with no mutants
+e^{-m} = 0.55 @@ the zero term (22stat1)
+m = -\ln 0.55 \approx 0.60 @@ changes in a culture
+\htmlClass{new}{\mu \approx \tfrac{0.60}{2 \times 10^{8}} = 3 \times 10^{-9}} @@ per cell, per division
+  </pre>
+  <p data-pid="ba306f">From here on, a <i>mutation rate</i> is the chance that a given gene changes in one cell division. Empty-share technique: <b>grow many small cultures from few cells to N cells each, find the share P₀ with no mutants, and read the expected number of changes per culture as m = −ln P₀; the mutation rate is about m over N.</b> It works best when about a third to two thirds of the cultures are empty: with almost none or almost all empty, the share is too rough to take a log of.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·bio.1.1</span><span class="ph understand">understand</span>Why does the share of cultures with no mutants give the mutation rate, and why are the counts on the other cultures not needed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22bio2">
+  <h2 class="sthead"><span class="stno">22bio2</span>Jackpots: By Chance or Caused by the Test?</h2>
+  <p data-pid="109b67">On Jean’s other nine dishes the spots number 1, 1, 2, 3, 5, 9, 17, 40 and 110. There are two stories. In one, the food on the dish itself causes the change, in a few cells, as they land. In the other, the changes happened by chance while the culture grew, long before the dish, and the food only shows which cells already had them.</p>
+  <p data-pid="742360">In the first story every cell on every dish has the same tiny chance, at the same moment, so the counts per dish are a rare count, and their variance equals their mean (22stat3). In the second, a change that happens early is copied into all of that cell’s descendants: a change in the first few divisions leaves a culture full of mutants, a jackpot. So the counts swing wildly from culture to culture.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two sets of counts">
+\text{twenty cultures: mean } 9.4 @@ 0, eleven times, then the nine
+\text{variance} \approx 617 \approx 66 \times \text{mean} @@ mean of squares less square of mean (8stat1)
+\text{ten samples of one culture: mean } 10 @@ the same growth, shared
+\htmlClass{new}{\text{variance} = 10 = \text{mean}} @@ the rare-count spread
+  </pre>
+  <p data-pid="9d8f09">The second line is the control: ten samples taken from one big culture all share its history, so only the luck of sampling separates them, and the spread is the rare-count spread. Jean’s twenty separate cultures have a spread sixty times that. The changes happened by chance during growth, before the cells met the food.</p>
+  <p data-pid="18a5a5">Spread-of-counts technique: <b>to tell changes that happen by chance during growth from changes caused by the test, compare mutant counts across separate cultures with counts across samples of one culture; caused changes give a variance about equal to the mean in both, while chance changes during growth give jackpots, and a variance far above the mean across separate cultures.</b> The full chance pattern of the jackpot counts needs the growth of each clone as well, and belongs to rung 30 (30i).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·bio.2.1</span><span class="ph understand">understand</span>How does the spread of mutant counts across separate cultures tell changes that came by chance during growth from changes caused by the test?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22bio3">
+  <h2 class="sthead"><span class="stno">22bio3</span>Lines That Pile Up Changes</h2>
+  <p data-pid="ec878a">Mike keeps forty lines of fruit flies, all started from one stock. Each generation he carries each line on with one pair, chosen without regard to how fit they are, so selection can hardly remove a harmful change once it appears. Every few generations he measures how many young each line raises, as a share of the stock’s number.</p>
+  <p data-pid="eb7efe">Harmful changes pile up. The mean of the forty lines falls, and the lines drift apart, so the variance among them rises. If every change cut the share by the same amount s, the number of changes in a line after t generations would be a rare count with expected number U t, where U is the rate of harmful changes per generation (22stat4: the generations add). The fall in the mean is U t s; the variance is s² times the count’s variance, U t s² (22stat3, 8stat1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: one size of change">
+\Delta M = U s @@ fall in the mean, per generation
+\Delta V = U s^2 @@ rise in the variance, per generation
+\htmlClass{new}{U = \tfrac{\Delta M^2}{\Delta V},\ \ s = \tfrac{\Delta V}{\Delta M}} @@ divide, then square
+  </pre>
+  <p data-pid="ae414d">Real changes have different sizes. Then the rise in the variance is U times the mean of s² over the changes, a fact rung 30 proves (30g3). The mean of s² is never below the square of the mean of s, since their difference is a variance (8stat1). So the line above becomes a pair of bounds.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s forty lines">
+\Delta M = U\,\bar s,\ \ \Delta V = U\,\overline{s^2} \ge U\,\bar s^{\,2} @@ mean square at least square mean
+\Delta M = 0.004,\ \ \Delta V = 0.0001 @@ per generation, over forty
+U \ge \tfrac{0.004^2}{0.0001} = 0.16 @@ changes per fly, per generation
+\htmlClass{new}{\bar s \le \tfrac{0.0001}{0.004} = 0.025} @@ cut per change
+  </pre>
+  <p data-pid="d8ccb4">Pile-up technique: <b>carry many lines on with selection held off, measure the fall ΔM in their mean fitness and the rise ΔV in its variance among lines each generation; then the rate of harmful changes is at least ΔM²/ΔV and their mean effect at most ΔV/ΔM, with equality when all changes cut fitness alike.</b> Many small changes look like a few large ones only if you forget that this is a bound.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·bio.3.1</span><span class="ph understand">understand</span>How do the fall in mean fitness and the rise in its variance among lines kept from selection bound the rate and the size of harmful changes?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22bio4">
+  <h2 class="sthead"><span class="stno">22bio4</span>The Price a Population Pays</h2>
+  <p data-pid="4f9c42">Evita keeps a large culture of single-celled algae that divide without mating. Every new cell carries a rare count of fresh harmful changes, with expected number U = 0.2, and each change cuts a cell’s chance of dividing again by a share s, the cuts multiplying. Selection removes changed cells; copying makes new ones. After many generations the two balance. How fit is the culture then?</p>
+  <p data-pid="646143">Look only at the cells with no harmful change. They are the fittest, with fitness 1. In the next generation their share is multiplied by 1 over the mean fitness w̄, as selection favours them, and then by e to the minus U, the chance that a daughter picks up no new change. At balance the share does not move, so the two factors cancel.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the clean class at balance">
+x_0 \to x_0 \cdot \tfrac{1}{\bar w} \cdot e^{-U} @@ selection, then copying
+x_0 = x_0\,\tfrac{e^{-U}}{\bar w} @@ balance
+\htmlClass{new}{\bar w = e^{-U} = e^{-0.2} \approx 0.82} @@ whatever s is
+  </pre>
+  <p data-pid="74ede9">The whole balance agrees. Suppose the counts of changes per cell make a rare-count pattern with expected number θ. Weighting each count k by (1 − s) to the k and adding gives, by 22j3’s sum, the mean fitness, and leaves a rare-count pattern with expected number θ(1 − s). New changes add a rare count of U (22stat4). Balance needs θ(1 − s) + U = θ.</p>
+  <pre class="lines" data-k="ember" data-label="this page: every class at balance">
+\textstyle\sum_k e^{-\theta}\tfrac{\theta^k}{k!}(1 - s)^k = e^{-\theta s} @@ the mean fitness (22j3)
+\theta(1 - s) + U = \theta @@ selection, then new changes (22stat4)
+\theta = \tfrac{U}{s} @@ changes per cell at balance
+\htmlClass{new}{\bar w = e^{-\theta s} = e^{-U}} @@ the same answer
+  </pre>
+  <p data-pid="b8e715">From here on, the <i>price of changes</i> is the share by which balance lowers mean fitness below that of a clean cell: 1 − e^(−U). Price technique: <b>in a population that breeds without mating, harmful changes arriving as a rare count with expected number U per newborn settle at a mean fitness of e^(−U) times that of a clean individual, whatever the harm of each change; mild changes are not cheaper, they only pile up more, U/s per individual.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·bio.4.1</span><span class="ph understand">understand</span>Why does the mean fitness at balance depend only on the rate of harmful changes and not on how harmful each one is?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22bio5">
+  <h2 class="sthead"><span class="stno">22bio5</span>Losing the Best Class for Good</h2>
+  <p data-pid="da7473">In Evita’s culture the changes per cell at balance make a rare-count pattern with expected number U/s. Take s = 0.02, so U/s = 10. The share of clean cells is the zero term, e to the minus ten, about one cell in twenty two thousand. In a culture of a thousand million cells that is some forty five thousand clean cells. In a small culture of a hundred thousand it is four or five.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the clean class">
+n_0 = N e^{-U/s} @@ the zero term, times the count
+N = 10^9:\ n_0 \approx 45\,000 @@ safe
+\htmlClass{new}{N = 10^5:\ n_0 \approx 4.5} @@ at the mercy of chance
+  </pre>
+  <p data-pid="035ed3">At balance each clean cell leaves, on average, one clean daughter, and the numbers it leaves come apart from one another as rare counts. So the chance that none of the n₀ clean cells leaves a clean daughter is the zero term of a rare count with expected number n₀ (22stat4). With four or five that is about one in ninety each generation. Once the clean class is gone, no cell can get it back: a cell that breeds without mating can only gain changes, never shed them.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a click of the ratchet">
+P(\text{no clean daughter}) \approx e^{-n_0} @@ the zero term again
+e^{-4.5} \approx 0.011 @@ about one generation in ninety
+\htmlClass{new}{e^{-45\,000} \approx 0} @@ never, in practice
+  </pre>
+  <p data-pid="660eb9">Then the class with one change is the best there is, a new balance forms with it in place of the clean class, and the same loss can happen again, one click at a time. Ratchet technique: <b>in a population that breeds without mating, the best class holds about N e^(−U/s) members; when that is a handful, chance loses it, and since no newborn can shed a change, each loss lowers fitness for good; mating, which can join two clean halves, or changes that undo changes, stop the ratchet.</b> The first guess here ignores that n₀ itself wanders; finer reckonings need rung 30.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·bio.5.1</span><span class="ph understand">understand</span>Why can a small population that breeds without mating lose its fittest class by chance, and why can it never win that class back?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22bio6">
+  <h2 class="sthead"><span class="stno">22bio6</span>Moves to Watch Out For</h2>
+  <p data-pid="020834">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+m = 1 - P_0\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the share with none is e to the minus m, so m is minus its log (22bio1)
+\text{mutation rate} = \tfrac{\text{mean mutant count}}{N}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; jackpots swell the mean count; the empty share counts changes, not cells (22bio1)
+\text{a huge variance, so the test caused the changes}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; caused changes give variance near the mean; jackpots come from chance changes during growth (22bio2)
+U = \tfrac{\Delta M^2}{\Delta V}\ \text{exactly}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; with changes of different sizes it is only a floor under the rate (22bio3)
+\text{milder changes, so a higher mean fitness}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; at balance mean fitness is e to the minus U, whatever the harm of each (22bio4)
+\text{the best class is lost, so it will come back}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; without mating or a change that undoes a change, a newborn cannot shed a change (22bio5)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·bio.6.1</span><span class="ph understand">understand</span>Which move above uses the mean count of mutants per culture in place of the share of empty cultures, and why do jackpots make it wrong?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">22·bio.7.1</span><span class="tagq">do</span>Plan a set of cultures for a gene whose rate you guess roughly: choose the final count of cells so that about half the cultures come out empty, and say how you would read the rate from the result.</div>
+  <div class="chq"><span class="chid">22·bio.7.2</span><span class="tagq">make</span>Make two lists of mutant counts across cultures, one as the test causing the changes would make it and one with jackpots, and compute the variance against the mean for each.</div>
+  <div class="chq"><span class="chid">22·bio.7.3</span><span class="tagq">converse</span>A mean fitness of e to the minus the rate follows from a balance of harmful changes. Say whether a measured mean fitness well below one shows that such a balance holds, and what else could lower it.</div>
+  <div class="chq"><span class="chid">22·bio.7.4</span><span class="tagq">edge</span>Say what the empty-share technique gives when every culture is empty, and when none is, and what you would change in the next run in each case.</div>
+  <div class="chq"><span class="chid">22·bio.7.5</span><span class="tagq">open</span>Whether mating is kept in so many living things because it stops the ratchet, or for other reasons, is still argued. Say what count or experiment would help settle it for one kind of living thing.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r22now.html">← 22·now · can one digit of π be found alone?</a><a href="r22bio2.html">22·bio2 · what does a count of zero tell you? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="772e69">The empty-share technique is the <b>p₀ method</b> of the <b>fluctuation test</b>, and the spread of counts across cultures is the <b>Luria-Delbrück</b> fluctuation analysis; the pattern of jackpot counts is the <b>Luria-Delbrück distribution</b>, and a cell with the change is a <b>mutant</b>. Lines carried on with selection held off are <b>mutation accumulation lines</b>, and the pile-up technique is the <b>Bateman-Mukai method</b>. The price of changes is the <b>mutational load</b>, a kind of <b>genetic load</b>, and its independence of the harm of each change is the <b>Haldane-Muller principle</b>; the related <b>cost of selection</b> counts the deaths a population pays while one form replaces another. The pattern of changes per individual at balance is the <b>Kimura-Maruyama</b> result, the clean class is the <b>least-loaded class</b>, and its loss for good is <b>Muller’s ratchet</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="8406bc">Salvador Luria and Max Delbrück published the fluctuation test in 1943, and used the share of empty cultures to estimate the rate. Douglas Lea and Charles Coulson worked out the jackpot pattern in 1949. Angus Bateman in 1959 and Terumi Mukai in 1964 carried lines of fruit flies on with selection held off and bounded the rate of harmful changes. J. B. S. Haldane showed in 1937 that the load does not depend on the harm of each change, and Hermann Muller took it up in 1950; Haldane described the cost of selection in 1957. Motoo Kimura and Takeo Maruyama gave the balance with many changes in 1966. Muller described the ratchet in 1964, and Joseph Felsenstein named it in 1974.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

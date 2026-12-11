@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>26·elec5 · How Much Power Can a Line Carry?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r26elec4.html">← 26·elec4 why does a capacitor pass what a coil blocks?</a><a href="r26elec6.html">next: 26·elec6 what limits a real amplifier? →</a></p>
+  <div class="tags"><span class="tag vcls">power and grids</span><span class="tag elec">26·elec5 · electrical engineering</span></div>
+  <h1>How Much Power Can a Line Carry?</h1>
+  <p data-pid="763c16">How much power can a line carry? 26·elec gave one answer, V₁V₂/X at a quarter turn (26elec8), and another, that loss falls as the voltage squared (26elec4). A real line meets three limits: its wires must not grow too hot, its voltage must not sag or swell too far, and its two ends must stay in step. This page works each: the feed spacing of an electric railway, a rating that changes with the weather, the voltage that rises at the open end of a long line, taps that hold the voltage and steer power between two lines, the nose past which no more power can be drawn, the length past which a direct current link pays, and the bridge of valves that turns three swings into a steady voltage and back.</p>
+  <p class="gesture" data-pid="36a4a5">Write the line as what it is per metre: a resistance that heats, a coil that drops voltage a quarter turn ahead of the current, and a capacitance that leaks current from one wire to the other. Then every limit is a balance: heat made against heat shed, voltage sent against voltage dropped, power asked against the most the line can pass, cost of the ends against cost per kilometre.</p>
+</header>
+
+<section class="class step" data-step="26elec51">
+  <h2 class="sthead"><span class="stno">26elec51</span>Why a Railway Wire Runs at High Voltage</h2>
+  <p data-pid="629da6">Jean’s line runs trains that each draw 2 MW. One part of the line has a wire overhead at 25 kV, another a third rail at 750 V (14rail23, 14rail24). The voltage at the train may sag by a share of a fifth before it slows. Each kilometre of the 25 kV wire and its return resists 0.3 Ω; each kilometre of the heavy third rail and its return only 0.01 Ω.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one train at the far end of a feed">
+25 \text{ kV}:\ I = \tfrac{2 \times 10^6}{25\,000} = 80 \text{ A} @@ current is power over voltage
+80 \times 0.3 = 24 \text{ V per km}:\ d = \tfrac{5\,000}{24} \approx 208 \text{ km} @@ a fifth of 25 kV
+750 \text{ V}:\ I \approx 2\,667 \text{ A},\ \ 26.7 \text{ V per km} @@ 
+d = \tfrac{150}{26.7} \approx 5.6 \text{ km} @@ a fifth of 750 V
+\htmlClass{new}{d = \tfrac{s V^2}{P r}} @@ the spacing grows as the voltage squared
+  </pre>
+  <p data-pid="4752a0">The heat lost tells the same story (9elec2): 80² × 0.3 ≈ 1.9 kW per kilometre at 25 kV, 2 667² × 0.01 ≈ 71 kW per kilometre at 750 V. Real lines carry many trains at once, so the worst train sees several currents, and 25 kV feeds sit tens of kilometres apart and 750 V feeds a few kilometres apart. A 25 kV wire swings, so its coil also drops voltage, as footing 4 works.</p>
+  <p data-pid="c7ab82">Feed-spacing technique: <b>a train of power P on a line at voltage V draws P/V; with r the resistance of wire and return per kilometre and s the share of voltage that may be lost, a feed can serve a train up to sV²/(Pr) away, and the heat lost per kilometre is (P/V)²r; so a line at a higher voltage needs far fewer feeding stations, by the square of the voltage ratio.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·elec5.1.1</span><span class="ph understand">understand</span>Why does a railway supply at a higher voltage need fewer feeding stations, and by what power of the voltage ratio does the spacing grow?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26elec52">
+  <h2 class="sthead"><span class="stno">26elec52</span>A Rating That Changes With the Weather</h2>
+  <p data-pid="bdcce6">Randy’s company may run a line’s wire no hotter than 75 °C, or it sags too near the ground. The wire is 28 mm across and resists 7 × 10⁻⁵ Ω per metre when hot. How much current may it carry? Heat comes in from the current and the sun, and goes out to the moving air and as glow (25phys1). The wire is hottest allowed when they balance.</p>
+  <pre class="lines" data-k="ember" data-label="this page: each metre of wire, 25 °C, sunny">
+\text{sun: } 0.8 \times 1\,000 \times 0.028 = 22.4 \text{ W} @@ a share absorbed, on its width
+\text{glow: } 0.8\,\sigma\,\pi D\,(348^4 - 298^4) \approx 27.1 \text{ W} @@ the fourth-power law
+\text{air: } h\,\pi D\,(75 - 25) @@ h grows with the wind
+I^2 R + \text{sun} = \text{air} + \text{glow} @@ the balance
+\text{calm, } h = 8:\ I = \sqrt{\tfrac{35.2 + 27.1 - 22.4}{7 \times 10^{-5}}} \approx 754 \text{ A} @@ 
+\htmlClass{new}{\text{breeze, } h = 30:\ I \approx 1\,397 \text{ A}} @@ nearly twice
+  </pre>
+  <p data-pid="2ba7ba">On a cold breezy day at 5 °C the same wire may carry about 1 680 A. A fixed rating must assume the worst, a hot still sunny day, and so wastes the line on most days. Sensors on the wire, or the weather along it, let the company set the rating hour by hour. The air term depends on the wind’s angle to the wire too: wind along the wire cools far less than wind across it.</p>
+  <p data-pid="472a0a">Weather-rating technique: <b>a wire may carry the current at which its heat made, the current squared times its hot resistance plus the sunlight it absorbs, equals its heat shed, to the moving air in proportion to its excess temperature and as glow by the fourth-power law, at the hottest temperature it may reach; since the air term grows with the wind and falls with warm air, the rating changes with the weather, and setting it from the weather of the hour carries more than a fixed rating set for the worst day.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·elec5.2.1</span><span class="ph understand">understand</span>What heats a line’s wire and what cools it, and why does a rating set from the weather of the hour carry more than a fixed rating?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26elec53">
+  <h2 class="sthead"><span class="stno">26elec53</span>The Open End Stands Higher</h2>
+  <p data-pid="9fa40b">Sarah’s company energises a 300 km line from one end before joining any load at the other. The far end reads 5% higher than the sending end. Per metre the line has a coil L that drops voltage and a capacitance C between its wires that leaks current; at 50 Hz the leak runs through the coil and lifts the voltage on the way.</p>
+  <pre class="lines" data-k="ember" data-label="this page: voltage along the line, x from the sending end">
+V^\prime = -i\omega L\,I,\ \ I^\prime = -i\omega C\,V @@ per metre, as complex numbers
+V^{\prime\prime} = -i\omega L\,I^\prime = -\omega^2 LC\,V @@ 
+V = V_r \cos\beta(\ell - x),\ \ \beta = \omega\sqrt{LC} @@ a steady swing in x (24h); I = 0 at the open end
+V_s = V_r \cos\beta\ell @@ at x = 0
+\htmlClass{new}{\tfrac{V_r - V_s}{V_s} \approx \tfrac{\beta^2\ell^2}{2} = \tfrac{\omega^2 LC\,\ell^2}{2}} @@ the cos series (23)
+  </pre>
+  <p data-pid="d9c0ba">For an overhead line 1/√(LC) is close to the speed of light. At 300 km, βℓ = 2π × 50 × 300 000 ÷ (3 × 10⁸) ≈ 0.314, and 1/cos 0.314 ≈ 1.051, a 5% rise; at 600 km it is about 24%. The rise grows as the length squared, so long lines are fitted with coils from each wire to earth at the far end, which take the capacitance’s current locally, and are left unloaded as briefly as possible.</p>
+  <p data-pid="00ab24">Open-end technique: <b>a line of coil L and capacitance C per metre, open at the far end, obeys V″ = −ω²LC V along its length, so its voltage is V_r cos β(ℓ − x) with β = ω√(LC); the far end stands higher than the sending end by the factor 1/cos βℓ, about ω²LCℓ²/2 as a share for a short line, growing as the length squared.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·elec5.3.1</span><span class="ph understand">understand</span>Why does the open far end of a long unloaded line stand at a higher voltage than the sending end, and how does the rise grow with length?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26elec54">
+  <h2 class="sthead"><span class="stno">26elec54</span>Taps That Hold the Voltage and Steer the Power</h2>
+  <p data-pid="035662">Terry’s feeder delivers 200 A to a town at 6 350 V on each wire, worked one wire at a time. Each wire resists 1 Ω and its coil opposes 2 Ω. The town’s current lags its voltage with cos φ = 0.8, sin φ = 0.6. How high must the sending end stand?</p>
+  <pre class="lines" data-k="ember" data-label="this page: the drop along a feeder">
+V_s = V_r + (R + iX)\,|I|\,(\cos\varphi - i\sin\varphi) @@ the current behind by φ
+= V_r + |I|(R\cos\varphi + X\sin\varphi) + i\,|I|(X\cos\varphi - R\sin\varphi) @@ 
+= 6\,350 + 400 + 200\,i,\ \ |V_s| \approx 6\,753 @@ the upright part adds little
+\htmlClass{new}{\text{rise} \approx \tfrac{|I|(R\cos\varphi + X\sin\varphi)}{V_r} \approx 6.3\%} @@ 
+  </pre>
+  <p data-pid="d59993">The transformer at the sending end has a winding with taps, each changing its turns ratio by 1.25%. A small transformer steps the town’s voltage down to a meter’s level, and a controller moves the tap under load until the voltage is right: here five taps up, 6.25%. As the load changes through the day, the taps follow.</p>
+  <p data-pid="df9792">Two lines of opposition 10 Ω and 20 Ω join the same two stations at 230 kV and share 300 MW. By 26elec8, with small angles, each carries V²δ/X: 200 MW on the first and 100 MW on the second, and the first is overloaded. A transformer adds to the second line a small voltage a quarter turn ahead of its own, which turns its sending arrow forward by an extra angle α.</p>
+  <pre class="lines" data-k="ember" data-label="this page: steering power between two lines">
+P_1 = \tfrac{V^2\delta}{X_1},\ \ P_2 = \tfrac{V^2(\delta + \alpha)}{X_2} @@ 
+P_1 = P_2 = 150 \text{ MW}:\ \alpha = \tfrac{150 \times 10^6\,(20 - 10)}{230\,000^2} \approx 0.028 @@ about 1.6°
+\htmlClass{new}{\text{added voltage} \approx \alpha V \approx 6.5 \text{ kV}} @@ a quarter turn ahead
+  </pre>
+  <p data-pid="ae0732">Tap technique: <b>the voltage dropped along a line is about the current times R cos φ + X sin φ, the share lost is that over the voltage, and a tap changer restores it by changing the turns ratio in steps; adding a small voltage a quarter turn ahead turns a line’s sending angle by α ≈ that voltage over V, and since each line carries V² times its angle over X, this steers power from one of two parallel lines to the other.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·elec5.4.1</span><span class="ph understand">understand</span>What sets how much a line’s voltage sags under a lagging load, and how does a small voltage added a quarter turn ahead move power from one line to another?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26elec55">
+  <h2 class="sthead"><span class="stno">26elec55</span>The Nose Past Which Voltage Falls Away</h2>
+  <p data-pid="b078e2">Claire’s city is fed through a line of opposition X = 50 Ω from a station held at 132 kV. Its load draws power P with the current in step with the voltage V at the city. How does V fall as P grows?</p>
+  <pre class="lines" data-k="ember" data-label="this page: voltage against power">
+V_s e^{i\delta} = V + iX\tfrac{P}{V} @@ the line’s drop, a quarter turn ahead
+V_s^2 = V^2 + \tfrac{X^2P^2}{V^2} @@ sizes squared
+V^4 - V_s^2V^2 + X^2P^2 = 0 @@ a quadratic in V²
+V^2 = \tfrac{1}{2}\big(V_s^2 \pm \sqrt{V_s^4 - 4X^2P^2}\big) @@ 
+\htmlClass{new}{P \le \tfrac{V_s^2}{2X} \approx 174 \text{ MW},\ \text{at } V = \tfrac{V_s}{\sqrt2}} @@ the nose
+  </pre>
+  <p data-pid="59cc2d">At 100 MW the two roots are V ≈ 125.9 kV, where the city runs, and V ≈ 39.7 kV, a rest that does not hold. As P grows they close, meeting at 93.3 kV and 174 MW. Drawn as V against P the curve is a nose lying on its side. Many loads hold their power as the voltage falls, so they draw more current, the line drops more, and near the nose the voltage falls away. A lagging load moves the nose lower; capacitors beside it (26elec9) move it higher.</p>
+  <p data-pid="52cde0">Lowering the voltage a little on purpose cuts the power of loads that act as resistors (9elec6), which buys a margin in a short shortage. The opposite fault, a voltage too high, comes from an open line (footing 3) or from brief spikes, which clamps catch (17elec5).</p>
+  <p data-pid="02749c">Nose technique: <b>a load of power P in step with its voltage, fed through a line of opposition X from a held voltage V_s, sees V⁴ − V_s²V² + X²P² = 0; this has real roots only for P up to V_s²/(2X), reached at V_s/√2; the upper root is the working voltage, it falls ever faster toward the nose, and loads that hold their power drive it over.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·elec5.5.1</span><span class="ph understand">understand</span>Why is there a largest power that can be drawn through a line, and why do loads that hold their power make the voltage fall away near it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26elec56">
+  <h2 class="sthead"><span class="stno">26elec56</span>When a Direct Current Link Pays</h2>
+  <p data-pid="7bf5aa">Mike’s grid must bring power from a far station. An AC line needs three wires and costs 1.0 million per kilometre; a DC line needs two and costs 0.6 million. But a DC line needs a converter station at each end, 300 million more than the AC line’s ends.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two straight lines of cost">
+\text{AC}: a + 1.0\,d,\ \ \text{DC}: a + 300 + 0.6\,d @@ millions, d in km
+a + 1.0\,d = a + 300 + 0.6\,d @@ where they cross
+\htmlClass{new}{d = \tfrac{300}{0.4} = 750 \text{ km}} @@ beyond it, DC is cheaper
+  </pre>
+  <p data-pid="4f5a21">Loss tilts it further. Insulation must stand the peak, and an AC line’s peak is √2 times its steady stand-in (26phys1); a DC line can run at that peak all the time. For the same power its current is 1/√2 as large, and its loss I²R half as large. Under the sea the break-even is far shorter: a cable’s capacitance, about 0.2 μF per kilometre, draws ωCV ≈ 314 × 0.2 × 10⁻⁶ × 127 000 ≈ 8 A per kilometre at 50 Hz, so a 1 000 A cable is full of that current alone after about 125 km. DC draws none once charged.</p>
+  <p data-pid="508c24">An AC tie forces the grids at its two ends to keep the same pace and an angle between them (26elec8). A DC link carries whatever power its converters are told to, whatever the angle and even between grids at different paces, so two grids out of step can still trade power.</p>
+  <p data-pid="8552c1">Link technique: <b>the cost of an AC and a DC line are two straight lines in the distance, DC starting higher by its converter stations and rising slower; they cross at the extra cost of the ends over the saving per kilometre; DC also halves the loss for the same insulation, draws no charging current, which decides it for long cables, and joins grids that are not in step.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·elec5.6.1</span><span class="ph understand">understand</span>What decides the distance past which a direct current link costs less than an AC line, and why can it join two grids that are not in step?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26elec57">
+  <h2 class="sthead"><span class="stno">26elec57</span>Six Pulses and a Firing Delay</h2>
+  <p data-pid="d1520a">Evita’s converter station feeds a DC link from three wires whose voltage between any two is 200 kV as a steady stand-in. Six valves form a bridge: the top three pass current from whichever wire is highest, the bottom three return it to whichever is lowest (21elec3). So the output follows the largest of the six voltages between wires, each for a sixth of a turn: six humps a cycle.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the average over one sixth">
+\overline{V} = \tfrac{3}{\pi}\int_{-\pi/6+\alpha}^{\pi/6+\alpha} \sqrt2\,V_{LL}\cos\theta\,d\theta @@ α the firing delay
+= \tfrac{3\sqrt2}{\pi}V_{LL}\big[\sin(\tfrac{\pi}{6} + \alpha) - \sin(\alpha - \tfrac{\pi}{6})\big] @@ area and slope (16c)
+= \tfrac{3\sqrt2}{\pi}V_{LL} \cdot 2\cos\alpha\sin\tfrac{\pi}{6} @@ the sum formulas (21d)
+\htmlClass{new}{\overline{V} \approx 1.35\,V_{LL}\cos\alpha} @@ 
+\alpha = 15^\circ: 261 \text{ kV};\ \ \alpha = 150^\circ: -234 \text{ kV} @@ V_LL = 200 kV
+  </pre>
+  <p data-pid="81cd3e">With plain diodes α = 0. Valves that conduct only when told can wait an angle α after their turn comes. Past a quarter turn the average is below 0 while the current still flows the same way through the valves, so power flows from the DC side into the AC grid. Each end of a link sets its own α, one under a quarter turn and one over, and swapping them sends the power the other way without reversing the current. The valves are stacks of many switching parts in a tall clean hall. In small supplies, transistors switched on in step with the wave stand in for the diodes and save their drop.</p>
+  <p data-pid="0f65f3">Bridge-firing technique: <b>a bridge of six valves on three wires follows the largest voltage between wires, a sixth of a turn each; delaying each valve by α gives the average 1.35 V_LL cos α, found by averaging a cosine over a sixth of a turn; past a quarter turn the average turns below 0 with the current unchanged, so the bridge sends power back into the AC grid, and a link reverses its power by swapping the delays at its two ends.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·elec5.7.1</span><span class="ph understand">understand</span>How does delaying the valves of a six-valve bridge set its average voltage, and how does a link reverse its power without reversing its current?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26elec58">
+  <h2 class="sthead"><span class="stno">26elec58</span>Moves to Watch Out For</h2>
+  <p data-pid="307266">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{thirty times the voltage, thirty times the spacing}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the spacing grows as the voltage squared (26elec51)
+\text{a line has one fixed rating}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; wind, sun and air temperature change the heat it can shed (26elec52)
+\text{an unloaded line sits at the sending voltage}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; its capacitance’s current through its coil lifts the far end (26elec53)
+\text{drop} = |I|\,|Z|\ \text{off the size}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the sag is about |I|(R cos φ + X sin φ); turns matter (26elec54)
+\text{more load always draws more power}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; past the nose no more power can be drawn (26elec55)
+\text{reverse the current to send power back}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the valves pass one way; fire past a quarter turn to turn the average below 0 (26elec57)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·elec5.8.1</span><span class="ph understand">understand</span>Which move above expects the open far end of a line to sit at the sending voltage, and what lifts it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">26·elec5.9.1</span><span class="tagq">do</span>Find the current a wire of your choosing may carry on a hot still sunny day and on a cold breezy night, and say what share of the extra comes from the air and what from the glow.</div>
+  <div class="chq"><span class="chid">26·elec5.9.2</span><span class="tagq">make</span>Make a cost model for a link across a stretch of sea, with a cable’s charging current included, and find the length at which a direct current link becomes the only choice.</div>
+  <div class="chq"><span class="chid">26·elec5.9.3</span><span class="tagq">converse</span>An open line’s far end stands higher than its sending end. Decide whether a line whose far end stands higher must be unloaded, and give a reason.</div>
+  <div class="chq"><span class="chid">26·elec5.9.4</span><span class="tagq">edge</span>Let the firing delay of a six-valve bridge run from nothing to nearly a half turn, and say what the average voltage and the direction of power do at each end and at a quarter turn.</div>
+  <div class="chq"><span class="chid">26·elec5.9.5</span><span class="tagq">open</span>A grid’s operators must keep every line away from its nose with a margin. Say what you would measure in real time to judge how near the nose a city stands, and why a reading of voltage alone may not warn in time.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r26elec4.html">← 26·elec4 · why does a capacitor pass what a coil blocks?</a><a href="r26elec6.html">26·elec6 · what limits a real amplifier? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="054d45">The railway sums are <b>railway electrification</b>; the feeds are <b>traction substations</b> fed from a <b>traction power network</b>, the overhead line a <b>catenary</b> and the third rail a <b>conductor rail</b>. A rating from the weather is <b>dynamic line rating</b>, as against a <b>static rating</b>; the balance is the <b>conductor heat balance</b> of <b>Joule heating</b>, <b>solar heating</b>, <b>convective cooling</b> and <b>radiative cooling</b>, and the hottest allowed temperature is set by <b>sag</b> and <b>clearance</b>. The open-end rise is the <b>Ferranti effect</b>; the per-metre picture is the <b>transmission line</b> model, βℓ its <b>electrical length</b>, the capacitance’s current the <b>charging current</b>, and the coils to earth <b>shunt reactors</b>. The share of sag is <b>voltage regulation</b>; the tapped winding a <b>tap changer</b>, on-load in this use; the small measuring transformer a <b>voltage transformer</b> or <b>potential transformer</b>; the quarter-turn voltage comes from a <b>quadrature booster</b> or <b>phase-shifting transformer</b>; and a <b>zigzag transformer</b>, wound to give an earth point, is a relative of these windings. The nose is the <b>PV curve</b> or <b>nose curve</b>, its tip the <b>maximum loadability</b>, the fall past it <b>voltage collapse</b>, a deliberate lowering a <b>brownout</b>, and a voltage too high an <b>overvoltage</b> or, if brief, a <b>voltage spike</b>. The DC link is <b>high-voltage direct current</b> (HVDC); a link joining grids at different paces is a <b>back-to-back</b> link or <b>asynchronous tie</b>; a grid all at one pace is a <b>wide area synchronous grid</b>, and a network of long links a <b>super grid</b>. The bridge is the <b>six-pulse bridge</b> or <b>three-phase bridge rectifier</b> of an <b>HVDC converter</b>, the delay its <b>firing angle</b>, the factor 3√2/π ≈ 1.35, and running past a quarter turn <b>inverter</b> operation; the hall is the <b>valve hall</b>. A spinning switch timed to the mains was a <b>mechanical rectifier</b>; transistors switched in step are <b>active</b> or <b>synchronous rectification</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="af9e38">Sebastian Ziani de Ferranti met the open-end rise on his Deptford scheme of the late 1880s. René Thury built DC links from machines in series from the 1880s to the 1930s, and the first modern HVDC link, with mercury arc valves designed by Uno Lamm’s team, joined Gotland to the Swedish mainland in 1954; thyristor valves took over in the 1970s. Overhead lines at 25 kV and 50 Hz were proved on French railways in the early 1950s. On-load tap changers came into use in the 1920s and 1930s. Dynamic line rating spread from the 1980s onward with sensors on the wires.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

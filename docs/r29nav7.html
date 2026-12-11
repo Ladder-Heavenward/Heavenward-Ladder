@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>29·nav7 · How Do You Work Out Routes and Middles on a Globe?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r29nav6.html">← 29·nav6 what shape is the earth, exactly?</a><a href="r29nav8.html">next: 29·nav8 what does the earth’s turn do to things that move? →</a></p>
+  <div class="tags"><span class="tag vcls">charts and maps</span><span class="tag nav">29·nav7 · navigation</span></div>
+  <h1>How Do You Work Out Routes and Middles on a Globe?</h1>
+  <p data-pid="f461dc">How do you work out routes and middles on a globe? The halfway point between two cities, the middle of a spread-out population, how far a ship has strayed from its great circle, the line halfway between two coasts, the place farthest from any sea, the places that see a mast on one bearing, the steering near the pole and the orbits a launch site can reach: each is a question about points on a sphere. Averaging latitudes and longitudes gets most of them wrong. Two tools get them right: each place as a unit arrow from the earth’s centre, added and multiplied by 27k’s dot and cross products, and 29m’s spherical triangles with 29nav2’s kept product. This page reads them with 28nav2’s unit arrows, 27k3’s cross product, 29g3’s turning of the heading and 29nav5’s half-angle distance.</p>
+  <p class="gesture" data-pid="b4688c">Turn every place into a unit arrow from the centre. A great circle is then a plane through the centre, fixed by the arrow square to it; a middle is a sum of arrows scaled back to length 1; a distance off a track is a dot product with that square arrow. Where a heading is asked, use the spherical triangle with the pole, and remember the one number a great circle keeps.</p>
+</header>
+
+<section class="class step" data-step="29nav71">
+  <h2 class="sthead"><span class="stno">29nav71</span>A Middle Found by Adding Arrows</h2>
+  <p data-pid="6b262d">Joy and Evita live at 40° N, one on longitude 0° and one on 90° E, and want to meet halfway. Averaging gives 40° N, 45° E, but that place is not on the shortest route between them. Each place is a unit arrow from the centre (28nav2). The sum of two unit arrows points along the line that halves the angle between them, so scaled back to length 1 it is the middle of the great circle joining them.</p>
+  <pre class="lines" data-k="ember" data-label="this page: halfway along the great circle">
+u = (\cos\varphi\cos\lambda,\ \cos\varphi\sin\lambda,\ \sin\varphi) @@ (28nav2)
+u_A + u_B = (0.766,\ 0.766,\ 1.286) @@ length 1.681
+m = (0.456,\ 0.456,\ 0.765) @@ scaled to length 1
+\htmlClass{new}{\varphi = \arcsin 0.765 \approx 49.9^\circ \text{ N},\ \ \lambda = 45^\circ \text{ E}} @@ ten degrees north
+  </pre>
+  <p data-pid="b76a90">The great circle bends toward the pole (29nav2), so its middle lies nearly 10° north of the average. For many places with weights, such as the people living in each town, add the weighted arrows and scale back. That point makes the total of weight times squared straight-line distance through the ground least, since that total is Σ w (2 − 2u · p), smallest when p points along Σ w u (27k1). It is not the point of least total travel along the surface, which is found by 28q’s downhill steps.</p>
+  <p data-pid="5905a1">Arrow-middle technique: <b>write each place as the unit arrow u from the earth’s centre; the middle of the great circle between two places is (u_A + u_B) scaled to length 1, and the weighted middle of many is Σ w u scaled to length 1, the point that makes the weighted total of squared straight-line distances least; when the sum is nearly 0 there is no useful middle.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·nav7.1.1</span><span class="ph understand">understand</span>Why does adding two unit arrows and scaling back give the middle of the great circle between two places, and what does the weighted sum of many arrows make least?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29nav72">
+  <h2 class="sthead"><span class="stno">29nav72</span>How Far Off the Great Circle</h2>
+  <p data-pid="c835e2">Sarah flies the great circle from the first place of footing 1 to the second and finds herself at 45° N, 30° E. How far is she off the route, and how far along it? 20aero2 answered this on a flat chart. On the globe the route lies in a plane through the centre, and the cross product of the two end arrows is square to that plane (27k3).</p>
+  <pre class="lines" data-k="ember" data-label="this page: off and along the route">
+n = \tfrac{u_A \times u_B}{|u_A \times u_B|} = (-0.541,\ -0.541,\ 0.644) @@ square to the route
+u_P = (0.612,\ 0.354,\ 0.707) @@ 45° N, 30° E
+n \cdot u_P \approx -0.0666:\ \ d = \arcsin(-0.0666) \approx -3.82^\circ @@ off the route
+3.82^\circ \times 60 \approx 229 \text{ nm} @@ south side
+\htmlClass{new}{\text{along}: 22.2^\circ \text{ of } 65.6^\circ} @@ to the foot of the drop
+  </pre>
+  <p data-pid="70ba6b">The dot product n · u_P is the sine of P’s angle from the plane, since n has length 1 and is square to it. Its sign tells the side: positive to the left of the route, as n points left of the direction of travel. The foot of the drop from P is u_P less (n · u_P) n, scaled to length 1, and its angle from u_A is the distance flown. One nautical mile is one minute of arc (29nav3).</p>
+  <p data-pid="6ffb7e">Off-track technique: <b>the arrow square to the great circle from A to B is n = u_A × u_B scaled to length 1; a place P lies off the route by the angle whose sine is n · u_P, on the left when it is positive, and along the route by the angle from u_A to u_P − (n · u_P)n scaled to length 1.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·nav7.2.1</span><span class="ph understand">understand</span>How do the cross product of two end arrows and a dot product give how far a place lies off a great-circle route, and on which side?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29nav73">
+  <h2 class="sthead"><span class="stno">29nav73</span>The Line Halfway Between Two Coasts</h2>
+  <p data-pid="2653d6">Two neighbouring island coasts face each other across 379 nautical miles of sea. Each may claim the sea within 200 nautical miles of its shore. From here on, the <i>outer limit</i> is the edge of all the circles of radius 200 nm about the points of a coast: it is the curve that every such circle touches from inside, as 24math4 found the curve a whole family touches. Here the circles overlap, so the overlap is split by the line halfway between the coasts.</p>
+  <p data-pid="568f35">For one point on each coast, the places P equally far from both have P · u_A = P · u_B (29m2), so P · (u_A − u_B) = 0: a plane through the centre, which is a great circle. A coast is many points, so the halfway line is made of pieces of such great circles, each for the nearest pair, meeting where three points are equally near.</p>
+  <pre class="lines" data-k="ember" data-label="this page: points at 0° N, 0° E and 2° N, 6° E">
+u_A - u_B = (0.0061,\ -0.1045,\ -0.0349) @@ square to the halfway circle
+\text{equator}:\ \tan\lambda = \tfrac{0.0061}{0.1045} @@ z = 0 on the plane
+\lambda \approx 3.33^\circ \text{ E}:\ \ 3.33^\circ \text{ from each} \approx 200 \text{ nm} @@ 
+\htmlClass{new}{3^\circ \text{ E}:\ \varphi \approx 1.00^\circ \text{ N},\ \ 190 \text{ nm from each}} @@ 
+  </pre>
+  <p data-pid="2e229a">Halfway-line technique: <b>the places equally far from two points on the globe form the great circle square to u_A − u_B; the line halfway between two coasts is pieced from such great circles for the nearest pairs of coast points, and the outer limit of a zone of fixed width is the curve touched by the circles of that radius about every coast point.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·nav7.3.1</span><span class="ph understand">understand</span>Why are the places equally far from two points on a globe a great circle, and how is the line halfway between two coasts built from such circles?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29nav74">
+  <h2 class="sthead"><span class="stno">29nav74</span>The Point Farthest From Every Coast</h2>
+  <p data-pid="c27fd4">Randy wants the place on a large island that is farthest from the sea. From here on, a place’s <i>sea distance</i> is its distance to the nearest coast point, found by 29nav5’s half-angle form for each. He wants the largest sea distance: the centre of the largest circle that fits inside the land. Such a circle usually touches the coast at three points, so its centre is where three of footing 3’s halfway circles meet.</p>
+  <p data-pid="009255">Searching every place is too slow, so he searches by cells. Moving a place by r changes its sea distance by at most r. So a cell whose centre has sea distance f and whose corners are within r of the centre holds no place with sea distance above f + r.</p>
+  <pre class="lines" data-k="ember" data-label="this page: keep or drop a cell">
+\text{best so far: } 812 \text{ km} @@ 
+f = 640,\ r = 150:\ \ 790 < 812 @@ drop the cell
+f = 700,\ r = 150:\ \ 850 > 812 @@ split into four
+\htmlClass{new}{\text{four cells with } r = 75 \text{ each}} @@ repeat
+  </pre>
+  <p data-pid="4579ef">He splits every cell that might still win, and stops when none can beat the best by more than he cares about. The best cell is never dropped, so the answer is within that tolerance of the true farthest point.</p>
+  <p data-pid="46a6da">Farthest-point technique: <b>the place farthest from every coast is the centre of the largest circle inside the land, usually equally far from three coast points; find it by cells: a cell with centre at sea distance f and corners within r can hold nothing beyond f + r, so drop cells whose bound is below the best found and split the rest until no cell can beat the best by more than the tolerance.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·nav7.4.1</span><span class="ph understand">understand</span>Why can a cell whose centre lies a known distance from the coast be dropped from the search, and why is the farthest point usually equally far from three coast points?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29nav75">
+  <h2 class="sthead"><span class="stno">29nav75</span>Every Place With One Bearing to a Mast</h2>
+  <p data-pid="97178b">A tall radio mast stands at 50° N. Listeners point their aerials at it along the great circle. Terry asks: which places see it at 60° east of north? 29m2 gives the heading from a place at latitude φ toward the mast, Δλ east of it, and he solves it for φ.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the places at heading 60°">
+\tan h = \tfrac{\sin\Delta\lambda\cos\varphi_B}{\cos\varphi\sin\varphi_B - \sin\varphi\cos\varphi_B\cos\Delta\lambda} @@ (29m2)
+\cos\varphi\sin\varphi_B - \sin\varphi\cos\varphi_B\cos\Delta\lambda = \sin\Delta\lambda\cos\varphi_B\cot h @@ 
+r\cos(\varphi + \psi) = C @@ one cosine (21e)
+\Delta\lambda = 30^\circ:\ r \approx 0.947,\ \psi \approx 36.0^\circ,\ C \approx 0.186 @@ 
+\htmlClass{new}{\varphi \approx 42.7^\circ \text{ N}} @@ check: h = 60.0°
+  </pre>
+  <p data-pid="b7149a">Here r cos ψ = sin φ_B and r sin ψ = cos φ_B cos Δλ. Done for Δλ = 10°, 20°, 40° and 60°, it gives 46.7°, 44.3°, 42.1° and 44.5° N: a curve that is neither a parallel nor a great circle. From here on, it is the mast’s <i>equal-bearing curve</i> for 60°. Each place on it sees the mast at 60°, but the mast sees the places at many different headings, since the heading back is not the heading out turned round (29nav2).</p>
+  <p data-pid="ff7b19">Equal-bearing technique: <b>the heading from a place toward a fixed point comes from the spherical triangle with the pole; fixing the heading and the longitude gap and writing the latitude terms as one cosine, r cos(φ + ψ) = C, gives the latitude of the place, and doing so for many longitudes traces the curve of all places that see the point on that heading.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·nav7.5.1</span><span class="ph understand">understand</span>How is the latitude of a place that sees a fixed point on a given heading found, and why is the curve of such places not a great circle?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29nav76">
+  <h2 class="sthead"><span class="stno">29nav76</span>A Grid Laid Over the Pole</h2>
+  <p data-pid="d985f0">Claire flies across the Arctic. Near the pole the meridians crowd together, so true north swings quickly as the aircraft moves, and a magnetic compass is of little use (21nav16). So her chart carries a square grid, from here on <i>grid north</i>, laid parallel to the meridian of longitude 0°, and she steers by grid headings.</p>
+  <pre class="lines" data-k="ember" data-label="this page: true heading to grid heading, north">
+\text{grid} = \text{true} + \text{west longitude} @@ or − east longitude
+100^\circ \text{ W, true } 040^\circ:\ \ \text{grid } 140^\circ @@ 
+du^2 + \cos^2\!u\,dv^2:\ \ d\psi = \sin\varphi\,d\lambda @@ heading turn (29g3)
+\htmlClass{new}{70^\circ \text{ N, } 30^\circ \text{ of longitude}:\ 28.2^\circ} @@ Δλ sin φ
+  </pre>
+  <p data-pid="c5f708">On the sphere’s ruler, u the latitude and v the longitude, 29g3’s heading technique says a straightest path turns its true heading by sin φ for each unit of longitude crossed. From here on, that turning is the <i>convergence</i> of the meridians. Near the pole sin φ is nearly 1, so a great circle turns its true heading by nearly the longitude it crosses, while its grid heading, on a polar chart where great circles are nearly straight, hardly changes.</p>
+  <p data-pid="94ae47">Polar-grid technique: <b>near the pole steer by a grid parallel to the meridian of longitude 0°: in the north, grid heading is true heading plus west longitude, or less east longitude; between two meridians a great circle turns its true heading by about the longitude difference times the sine of the latitude, so near the pole its grid heading stays nearly steady.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·nav7.6.1</span><span class="ph understand">understand</span>Why does a great circle near the pole turn its true heading by nearly the longitude it crosses, and why does steering by a grid avoid that?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29nav77">
+  <h2 class="sthead"><span class="stno">29nav77</span>Which Orbits a Launch Site Can Reach</h2>
+  <p data-pid="a56458">Mike watches launches from a site at 28.5° N. A craft goes up into an orbit whose plane passes through the earth’s centre, so its path over the turning sky is a great circle; the highest latitude it reaches is the orbit’s tilt to the equator, from here on its <i>tilt</i>. At the site the path has heading A, so 29nav2’s kept product fixes the tilt.</p>
+  <pre class="lines" data-k="ember" data-label="this page: tilt from the heading">
+\cos\varphi\,\sin A = \cos i @@ kept product (29nav2)
+A = 90^\circ:\ \ i = 28.5^\circ @@ due east: the least tilt
+i = 51.6^\circ:\ \sin A = \tfrac{0.621}{0.879} \approx 0.707 @@ 
+\htmlClass{new}{A \approx 45.0^\circ} @@ north-east
+  </pre>
+  <p data-pid="dfbf9f">Since sin A is at most 1, cos i is at most cos φ: no heading reaches a tilt below the site’s own latitude. A smaller tilt needs a turn of the orbit’s plane later, which costs a great deal of speed. The ground itself moves east at 465 cos φ m/s, the equator’s length over one turn of the earth against the stars, a little less than a day (21j), and the craft keeps the part of that along its heading.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the spin’s gift">
+\tfrac{2\pi \times 6\,378\,137}{86\,164} \approx 465.1 \text{ m/s} @@ one turn of the stars
+\text{east}:\ 465.1\cos 28.5^\circ \approx 409 \text{ m/s} @@ 
+\htmlClass{new}{A = 45^\circ:\ 409 \times \sin 45^\circ \approx 289 \text{ m/s}} @@ 
+  </pre>
+  <p data-pid="f7a3ba">Launch-heading technique: <b>an orbit launched at heading A from latitude φ has tilt i with cos i = cos φ sin A, so no tilt below the latitude can be reached directly; the earth’s spin gives the craft 465 cos φ sin A m/s toward its heading, most for a launch due east.</b> A small correction for the ground’s own motion, which turns the heading flown a little from the heading in space, is left out here.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·nav7.7.1</span><span class="ph understand">understand</span>Why can a launch site reach no orbit tilted less than its own latitude, and why does a launch due east gain the most from the earth’s spin?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29nav78">
+  <h2 class="sthead"><span class="stno">29nav78</span>Moves to Watch Out For</h2>
+  <p data-pid="fc912e">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{halfway} = \text{average latitude and longitude}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; add the unit arrows and scale back: the middle lies poleward (29nav71)
+\Sigma w u \text{ scaled is the least total travel}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it makes squared straight-line distances least, not surface travel (29nav71)
+n \cdot u_P \text{ is the distance off, in radians}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it is the sine of that angle (29nav72)
+\text{farthest from the sea} = \text{middle of the area}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it is the centre of the largest circle inside the land (29nav74)
+\text{every place sees the mast at the heading the mast sees it}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the heading back is not the heading out turned round (29nav75)
+\text{any tilt by choosing the launch heading}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; cos i = cos φ sin A, so the tilt is at least the latitude (29nav77)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·nav7.8.1</span><span class="ph understand">understand</span>Which move above takes the middle of two places on a globe as the average of their latitudes and longitudes, and how is the true middle found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">29·nav7.9.1</span><span class="tagq">do</span>Choose three places and weights, and find their weighted middle by adding unit arrows; then find how far each place lies from the great circle through the other two.</div>
+  <div class="chq"><span class="chid">29·nav7.9.2</span><span class="tagq">make</span>Make up two short coasts of a few points each, facing each other across a strait, and draw the line halfway between them from pieces of great circles.</div>
+  <div class="chq"><span class="chid">29·nav7.9.3</span><span class="tagq">converse</span>On a sphere the places equally far from two points form a great circle. Decide whether, the other way round, every great circle is the set of places equally far from some two points, and give a reason.</div>
+  <div class="chq"><span class="chid">29·nav7.9.4</span><span class="tagq">edge</span>Say what happens to the arrow middle of two places as they come to lie at opposite ends of a diameter, and what happens to grid steering at the pole itself.</div>
+  <div class="chq"><span class="chid">29·nav7.9.5</span><span class="tagq">open</span>The pole farthest from any sea has been placed differently by different surveys. Say what about the coastline data and the method could move the answer, and how you would decide between them.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r29nav6.html">← 29·nav6 · what shape is the earth, exactly?</a><a href="r29nav8.html">29·nav8 · what does the earth’s turn do to things that move? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="1aaa45">Unit arrows are <b>n-vectors</b> or <b>normal vectors</b> to the earth, and the method <b>vector navigation</b>; the arrow middle is the <b>geographic midpoint</b>, the weighted one a <b>centre of population</b> or <b>mean centre</b>, and the point of least total surface travel the <b>geometric median</b>. The distance off a route is the <b>cross-track distance</b>, the distance flown the <b>along-track distance</b>, and n the <b>pole</b> of the great circle. The zone of 200 nautical miles is the <b>exclusive economic zone</b>, measured from the <b>baseline</b>, and the halfway line the <b>median line</b> or <b>equidistance line</b>; limits of the <b>continental shelf</b> follow further rules. The farthest point from the sea is a <b>pole of inaccessibility</b>, the largest circle inside the land the <b>largest empty circle</b>, the halfway pieces a <b>Voronoi diagram</b>, and the cell search a <b>quadtree</b> search with <b>branch and bound</b>. The equal-bearing curve is an <b>isoazimuth</b>. Grid steering is <b>grid navigation</b>, the grid north <b>grid north</b>, the turning of a great circle’s heading <b>convergency</b> or <b>convergence of the meridians</b>, and its ratio to the longitude the <b>convergence factor</b>. The tilt is the orbit’s <b>inclination</b>, the heading the <b>launch azimuth</b>, and the spin’s gift the <b>rotational velocity bonus</b> of the launch site.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="830fa0">Spherical geometry for routes and bearings goes back to Ptolemy and to astronomers writing in Arabic in the ninth to eleventh centuries, among them al-Biruni (not yet revisited). Unit-arrow methods were set out for navigation by Kenneth Gade in 2010 (not yet revisited). Grid navigation came into use for polar flights in the 1940s and 1950s. The exclusive economic zone of 200 nautical miles, with equidistance lines between facing coasts, entered the United Nations Convention on the Law of the Sea, agreed in 1982. The Arctic pole of inaccessibility was named by Vilhjalmur Stefansson in the early twentieth century, and an overland expedition reached the Antarctic one in 1958 (not yet revisited).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

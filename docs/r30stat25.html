@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30·stat25 · How Do You Draw From a Belief You Cannot Add Up?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r30stat24.html">← 30·stat24 how does a computer roll any die you like?</a><a href="r30stat26.html">next: 30·stat26 why should each group’s estimate lean toward the others? →</a></p>
+  <div class="tags"><span class="tag vcls">bayesian methods</span><span class="tag stat">30·stat25 · statistics</span></div>
+  <h1>How Do You Draw From a Belief You Cannot Add Up?</h1>
+  <p data-pid="6e5a8d">How do you draw from a belief you cannot add up? 30u1’s belief after is the belief before times the likelihood, scaled to total 1. Outside the shape-keeping families of 30u2 the scaling total is an integral nobody can work out, yet the heights are easy to compute up to that total. This page builds a chance that steps, 30p’s chain, whose settled list is the belief, so that 30p3’s share of time spent near each value is the belief there: by proposing a move and accepting it by a ratio of heights, and by drawing one unknown at a time. It checks when the chains have settled by comparing several, makes long moves with 28’s slopes, draws one value exactly by running chains from the past, counts how many arrangements have each energy with a walk that visits every energy evenly, and finally finds the scaling total itself by shrinking a set of live points.</p>
+  <p class="gesture" data-pid="b53f9a">Never add the belief up: compare it with itself. A ratio of two heights does not need the total, so a walk that moves by ratios can be made to spend its time in proportion to the heights. Then distrust the walk: run several from scattered starts and stop only when they agree; and when the total itself is wanted, peel the belief like an onion, from its least likely layer inward.</p>
+</header>
+
+<section class="class step" data-step="30stat251">
+  <h2 class="sthead"><span class="stno">30stat251</span>Propose, Then Accept by a Ratio of Heights</h2>
+  <p data-pid="1f121c">Claire tests seeds and believed before testing that the sprouting share θ was likeliest near one half, falling straight to 0 at both ends: a tent. Then 7 of 10 sprouted. Her belief after is the tent times θ⁷(1 − θ)³, which is not a beta, and its total is an integral she would rather not do. So she walks: from θ, propose θ plus an even step between −0.1 and 0.1, and accept with chance the ratio of heights, or 1 if the ratio is above 1; on a refusal, stay and count θ again.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two proposals">
+q(\theta) = \theta^7(1 - \theta)^3 \min(\theta, 1 - \theta) @@ the height, total unknown
+0.6 \to 0.7:\ \tfrac{q(0.7)}{q(0.6)} \approx 0.93 @@ accept with chance 0.93
+0.7 \to 0.8:\ \tfrac{q(0.8)}{q(0.7)} \approx 0.50 @@ accept with chance 0.50
+\htmlClass{new}{\text{the total cancels in every ratio}} @@ 
+  </pre>
+  <p data-pid="1d2a06">30phys21’s flip-or-stay chain did this for magnets with a symmetric proposal. A proposal J that is not symmetric needs its own ratio as well. The flow from a to b then equals the flow back, and balanced flows give a settled list (30p2), as 30o4’s cut line did.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why the belief is settled">
+A = \min\Big(1,\ \tfrac{\pi(b)\,J(b \to a)}{\pi(a)\,J(a \to b)}\Big) @@ accept chance
+\pi(a)J(a \to b)A = \min\big(\pi(a)J(a \to b),\ \pi(b)J(b \to a)\big) @@ the same read from b
+\textstyle\sum_a \pi(a)P(a \to b) = \sum_a \pi(b)P(b \to a) @@ flows balance pair by pair
+\htmlClass{new}{= \pi(b)} @@ the chances out of b add to 1
+  </pre>
+  <p data-pid="a689f1">Propose-accept technique: <b>to draw from a belief known only up to its total, propose a move from a to b by a rule J and accept it with chance the least of 1 and π(b) J(b → a) over π(a) J(a → b), staying put on a refusal; flows then balance pair by pair, so the belief is a settled list, and the share of time the chain spends near each value heads to the belief there.</b> Accepting with chance π(b) over π(a) + π(b), for a symmetric J, balances too, and is the gentler rule. For a belief with a density the same lines hold with totals as integrals; that proof is not on the Ladder.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat25.1.1</span><span class="ph understand">understand</span>Why does accepting a proposed move by a ratio of heights never need the belief’s total, and why does the belief stay settled?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat252">
+  <h2 class="sthead"><span class="stno">30stat252</span>One Unknown at a Time</h2>
+  <p data-pid="3fc4fe">Mike plants ten trays of two seeds and records only whether each tray has at least one sprout: 8 yes, 2 no. With a flat belief before, the belief after about θ is awkward. But if he knew how many yes trays had two sprouts, the count of sprouts in twenty seeds would make the belief a beta at once (30u2). So he treats that number m as a second unknown and draws each unknown in turn given the other.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one cycle">
+P(\text{two} \mid \text{yes},\ \theta) = \tfrac{\theta^2}{\theta^2 + 2\theta(1 - \theta)} = \tfrac{\theta}{2 - \theta} @@ given chance (30f2)
+\theta = 0.5:\ \text{each yes tray two with } \tfrac13 @@ draw m: say 3
+k = 8 + 3 = 11 \text{ of } 20 @@ sprouts
+\htmlClass{new}{\theta \text{ from beta}(12, 10)} @@ by 30stat245’s covering curve
+  </pre>
+  <p data-pid="301084">Each draw is a proposal from the given chance of one unknown, and its ratio in footing 1 is always 1, so every draw is accepted and the joint belief stays settled. Repeating the cycle and keeping each θ gives draws from the awkward belief, with m thrown away.</p>
+<div class="eqline c6" data-tex="\tfrac{\pi(\theta^{\prime}, m)\,\pi(\theta \mid m)}{\pi(\theta, m)\,\pi(\theta^{\prime} \mid m)} = \tfrac{\pi(\theta^{\prime} \mid m)\,\pi(m)\,\pi(\theta \mid m)}{\pi(\theta \mid m)\,\pi(m)\,\pi(\theta^{\prime} \mid m)} = 1"></div>
+  <p data-pid="f706b1">One-at-a-time technique: <b>when each unknown’s chance given all the others is easy to draw from, update one unknown at a time by drawing it from that given chance and cycle through them; each update is a proposal accepted with chance 1, so the joint belief stays settled; an unknown added only to make the given chances easy is drawn and then ignored.</b> When two unknowns lean hard on each other, each moves little given the other, and the chain crawls.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat25.2.1</span><span class="ph understand">understand</span>Why is a draw from one unknown’s given chance always accepted, and when does updating one unknown at a time crawl?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat253">
+  <h2 class="sthead"><span class="stno">30stat253</span>Several Chains Must Agree</h2>
+  <p data-pid="42d84f">A chain started far out spends its first steps getting home, and a chain can sit in one hump of a belief with two. Joy runs four chains on footing 1’s belief from scattered starts, drops the first half of each, and compares the spread between chains with the spread within them. If all four have forgotten their starts, the averages of the chains differ only as much as the within-spread allows.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four chains, a thousand kept each">
+W = \text{average within-chain spread} = 0.010 @@ 
+B/n = \text{spread of chain averages} @@ 30q2, over m − 1
+\hat V = \tfrac{n - 1}{n}W + \tfrac{B}{n} @@ the pooled guess of the spread
+\text{averages } 0.61, 0.63, 0.60, 0.62:\ \sqrt{\hat V / W} \approx 1.008 @@ agree
+\htmlClass{new}{0.45, 0.70, 0.62, 0.55:\ \sqrt{\hat V / W} \approx 1.46} @@ run on
+  </pre>
+  <p data-pid="005091">From here on, √(V̂/W) is the <i>agreement ratio</i>. It heads to 1 as the chains settle, and a common rule runs on until it is below about 1.01. Draws one after another in a chain lean on each other, so a thousand kept draws are worth fewer independent ones; counting how many is footing 4’s concern too.</p>
+  <p data-pid="c18e7b">Agreement technique: <b>run several chains from scattered starts, drop the early part of each, and compare the pooled spread, built from the within-chain spread W and the spread of the chain averages, with W alone; the agreement ratio √(V̂/W) is near 1 only when the chains have forgotten their starts, and a large ratio says run longer or look for humps a chain cannot leave.</b> Agreement shows only that no chain found a difference: chains that all miss the same hump agree.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat25.3.1</span><span class="ph understand">understand</span>Why does comparing the spread between chains with the spread within them show whether the chains have forgotten their starts, and what can it miss?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat254">
+  <h2 class="sthead"><span class="stno">30stat254</span>Long Moves Down the Slope</h2>
+  <p data-pid="d46f63">Small proposals make a chain wander slowly; large ones are refused. Sarah treats minus the log of the height as a landscape and lets a ball slide on it. Give the ball a random push p from a bell, let it roll for some steps by the slope (28a), and propose where it stops. Sliding keeps landscape plus push energy, so the stopping point is far away yet nearly always accepted.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one step for a bell belief">
+U(\theta) = \tfrac{\theta^2}{2},\ \ H = U + \tfrac{p^2}{2} @@ θ = 1, p = 1: H = 1
+p \to 1 - \tfrac{0.5}{2}\,U^{\prime}(1) = 0.75 @@ half a push by the slope
+\theta \to 1 + 0.5 \times 0.75 = 1.375 @@ a whole move
+p \to 0.75 - 0.25 \times 1.375 \approx 0.406 @@ half a push
+\htmlClass{new}{H \approx 1.028:\ \text{accept with } e^{-0.028} \approx 0.97} @@ 
+  </pre>
+  <p data-pid="71ecc3">The steps can be run backwards from where they end, and they keep areas of θ and p together (28k), which is why accepting by e to the minus the change in H keeps the belief settled; that proof is held in trust. Another way to go further is to propose several candidates at once, pick one by weight, and accept by a ratio of summed weights.</p>
+  <p data-pid="0ba40a">Sliding technique: <b>treat minus the log height as a landscape, draw a push from a bell, move by alternating half pushes from the slope and whole moves for a number of steps, and accept the end with chance the least of 1 and e to the minus the change in landscape plus push energy; long moves are then accepted nearly always, since sliding nearly keeps that energy.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat25.4.1</span><span class="ph understand">understand</span>Why does sliding a ball on minus the log height give long moves that are seldom refused?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat255">
+  <h2 class="sthead"><span class="stno">30stat255</span>An Exact Draw From Chains Started in the Past</h2>
+  <p data-pid="3c6200">A chain run for a long time is only nearly settled. Randy wants one draw that is exact. His chain has three states; each step one even fraction U moves every state down one if U is below one half and up one if not, stopping at the walls. Its settled list is one third each. He runs chains from every state together, sharing the fractions, so chains that meet stay together.</p>
+  <pre class="lines" data-k="ember" data-label="this page: from the past to time 0">
+\text{from } -3:\ U = 0.7,\ 0.2,\ 0.8 @@ 
+(1, 2, 3) \to (2, 3, 3) \to (1, 2, 2) \to (2, 3, 3) @@ not met
+\text{from } -6:\ 0.3,\ 0.4,\ 0.1 \text{ new} @@ then the same three: the old fractions kept
+(1, 2, 3) \to (1, 1, 2) \to (1, 1, 1) \to \cdots @@ met by −4
+\htmlClass{new}{\text{at time } 0:\ \text{state } 2} @@ an exact draw
+  </pre>
+  <p data-pid="53cb3d">Running forward until the chains meet does not work: here they can meet only at a wall, so the meeting state is never 2. Started at time minus infinity, every chain would be settled at time 0; once all starts at some past time give one state at 0, so does that one. When the update keeps the order of states, only the top and the bottom chains need running.</p>
+  <p data-pid="73ba6a">Past-start technique: <b>run chains from every state at a past time to time 0, sharing the random fractions so that chains that meet stay together; if they have all met by time 0, the state there is an exact draw from the settled list; if not, start further back and reuse the same fractions for the later steps; meeting forward in time gives a leaning draw.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat25.5.1</span><span class="ph understand">understand</span>Why must the chains be started in the past with the later fractions kept, rather than run forward until they meet?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat256">
+  <h2 class="sthead"><span class="stno">30stat256</span>A Walk That Visits Every Energy Evenly</h2>
+  <p data-pid="71fec8">Jean wants how many ways ten dice can show each total. A walk that changes one die at a time visits totals as often as they have ways, so it sees a total of 10 once in about sixty million steps. She makes the walk avoid totals it has seen: keep a running guess g of the ways for each total, accept a move with chance the guess at the old total over the guess at the new, and each time she lands on a total multiply its guess by a factor f.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the guesses, refined">
+A = \min\big(1,\ g(E_{\text{old}})/g(E_{\text{new}})\big) @@ footing 1 with 1/g as height
+\ln g(E) \mathrel{+}= \ln f \text{ at each visit} @@ start ln f = 1
+\text{visits to every total within } 80\% \text{ of their average} @@ flat: halve ln f, clear the visits
+\htmlClass{new}{\text{till } \ln f < 10^{-8}:\ g \propto \text{ways}} @@ total 10: 1 way; 35: 4 395 456
+  </pre>
+  <p data-pid="056ad8">A walk with height 1/g visits each total in proportion to its ways over g, so the visits are even exactly when g is in proportion to the ways. Each halving makes the corrections finer. The guesses are known up to one factor, fixed by the total count, six to the tenth.</p>
+  <p data-pid="c59513">Even-visit technique: <b>to count how many states have each energy, walk with acceptance the guessed count at the old energy over the guessed count at the new, multiply the guess at each visited energy by a factor, and halve the factor’s log whenever the visits to every energy are nearly even; the guesses head to the counts up to one factor.</b> Since the acceptance changes as the walk runs, it is not a fixed chain, and its settling is held in trust.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat25.6.1</span><span class="ph understand">understand</span>Why are the visits of the walk even exactly when the guessed counts are right, and why is the factor made smaller in stages?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat257">
+  <h2 class="sthead"><span class="stno">30stat257</span>Shrinking a Set of Live Points to Find the Total</h2>
+  <p data-pid="9b2ceb">Evita has two stories about her seeds and wants the odds between them after the data. 30l3 multiplied odds by a likelihood ratio; for whole stories, the ratio of their totals of likelihood times belief before. From here on, a story’s <i>evidence</i> is that total, exactly what footing 1 avoided. She keeps N live points drawn from the belief before, removes the one of least likelihood, and replaces it by a draw from the belief before with higher likelihood.</p>
+  <p data-pid="cddeb7">Let X be the share of belief before with likelihood above the level just removed. Each removal shrinks X by a factor t, the largest of N even fractions, whose running total is t to the N, so its density is N t to the N − 1. Its log has a known average, so X after i removals is about e to the minus i over N.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the shrink, and the total">
+E\ln t = \textstyle\int_0^1 \ln t \cdot N t^{N - 1}\,dt @@ 30m1
+= \big[t^N \ln t\big]_0^1 - \textstyle\int_0^1 t^{N - 1}\,dt = -\tfrac1N @@ parts (16e)
+X_i \approx e^{-i/N} @@ 
+Z \approx \textstyle\sum_i L_i\,(X_{i-1} - X_i) @@ heights times widths (15)
+\htmlClass{new}{N = 4:\ X \approx 0.779,\ 0.607,\ 0.472,\ 0.368} @@ 
+  </pre>
+  <p data-pid="4a08c4">The removed points, weighted by L times their width, are also draws from the belief after, and the run stops when the live points can add little more. The replacement draws are made by a short chain of footing 1 kept above the level.</p>
+  <p data-pid="d3c6fc">Live-point technique: <b>keep N live points from the belief before; repeatedly remove the one of least likelihood L, record it, and replace it by a draw from the belief before with likelihood above L; the share of belief before above the i th level is about e to the minus i over N, since each shrink factor has log average −1/N, and the evidence is the sum of each recorded L times the share it removed.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat25.7.1</span><span class="ph understand">understand</span>Why does each removal of the least likely live point shrink the share of belief before by a known factor on average, and how does that give the evidence?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat258">
+  <h2 class="sthead"><span class="stno">30stat258</span>Moves to Watch Out For</h2>
+  <p data-pid="00d7af">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{refused, so draw again without counting}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a refusal stays put and counts the old value again (30stat251)
+\text{unequal proposals, ratio of heights alone}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; multiply by the proposals’ own ratio (30stat251)
+\text{one long chain looks steady, so settled}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; run several from scattered starts and compare spreads (30stat253)
+\text{run forward till the chains meet}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; start in the past and keep the later fractions (30stat255)
+\text{keep multiplying by the same factor}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; halve the factor’s log each time the visits are even (30stat256)
+\text{the walk’s draws give the evidence}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the walk never finds the total; shrink live points (30stat257)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat25.8.1</span><span class="ph understand">understand</span>Which move above treats a refused proposal as if it were never made, and what should the chain do instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">30·stat25.9.1</span><span class="tagq">do</span>Make up a belief on a few values known only up to its total, run the propose-accept chain by hand with even fractions for a dozen steps, and compare its share of time with the belief.</div>
+  <div class="chq"><span class="chid">30·stat25.9.2</span><span class="tagq">make</span>Make up a chain on a few states whose update keeps their order, and draw one exact value by starting chains in the past.</div>
+  <div class="chq"><span class="chid">30·stat25.9.3</span><span class="tagq">converse</span>Balanced flows pair by pair give a settled list. Decide whether every settled list of a chain must have balanced flows, and give an example or a reason.</div>
+  <div class="chq"><span class="chid">30·stat25.9.4</span><span class="tagq">edge</span>Say what happens to the propose-accept chain as its proposed steps grow very large and as they grow very small, and what that suggests about choosing the step.</div>
+  <div class="chq"><span class="chid">30·stat25.9.5</span><span class="tagq">open</span>The agreement ratio can be near one while every chain misses the same hump. Say how you would design a check that catches a hump no chain has found, and what it would cost.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r30stat24.html">← 30·stat24 · how does a computer roll any die you like?</a><a href="r30stat26.html">30·stat26 · why should each group’s estimate lean toward the others? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="b49be1">A chain whose settled list is the target is <b>Markov chain Monte Carlo</b> (MCMC). Propose-accept is the <b>Metropolis-Hastings algorithm</b>, its symmetric case the <b>Metropolis algorithm</b>, balanced flows <b>detailed balance</b> (reversibility), and the gentler rule <b>Barker’s rule</b>, the rule of <b>Glauber dynamics</b> (heat bath) for spins. One at a time is <b>Gibbs sampling</b>, an added unknown <b>data augmentation</b>. Dropping the early part is <b>burn-in</b>. The agreement ratio is the <b>Gelman-Rubin statistic</b> R̂ (potential scale reduction factor), and the worth of leaning draws the <b>effective sample size</b>. Sliding is <b>Hamiltonian Monte Carlo</b> (hybrid Monte Carlo), its steps the <b>leapfrog integrator</b>; several candidates at once is <b>multiple-try Metropolis</b>. Chains from the past are <b>coupling from the past</b> (perfect sampling), and meeting chains a <b>coupling</b>. The even-visit walk is the <b>Wang-Landau algorithm</b>, the counts the <b>density of states</b>, the even visits a <b>flat histogram</b>. Live points are <b>nested sampling</b>, the evidence the <b>marginal likelihood</b>, the ratio of two evidences the <b>Bayes factor</b>, and X the <b>prior volume</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="2e25e5">Nicholas Metropolis, Arianna and Marshall Rosenbluth and Augusta and Edward Teller published the symmetric chain in 1953, and W. Keith Hastings the general ratio in 1970. Roy Glauber gave his dynamics in 1963. Stuart and Donald Geman named Gibbs sampling in 1984, and Alan Gelfand and Adrian Smith brought it into wide use for beliefs in 1990. Andrew Gelman and Donald Rubin gave their check in 1992. Simon Duane, Anthony Kennedy, Brian Pendleton and Duncan Roweth gave hybrid Monte Carlo in 1987. Jun Liu, Faming Liang and Wing Hung Wong gave multiple-try Metropolis in 2000. James Propp and David Wilson gave coupling from the past in 1996. Fugao Wang and David Landau published their walk in 2001, and John Skilling nested sampling in 2004.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

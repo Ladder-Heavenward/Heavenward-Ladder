@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30·stat5 · How Do You Draw an Honest Range?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r30stat4.html">← 30·stat4 can a chance be an area?</a><a href="r30stat6.html">next: 30·stat6 how far can an average stray? →</a></p>
+  <div class="tags"><span class="tag vcls">estimation</span><span class="tag stat">30·stat5 · statistics</span></div>
+  <h1>How Do You Draw an Honest Range?</h1>
+  <p data-pid="b69082">How do you draw an honest range? 30q3 built the interval “estimate, plus or minus 1.96 widths” and said what its 95% promises: used again and again, it covers the truth 95 times in 100. A range is honest when it keeps that promise. This page first reads the bars drawn on charts, which may show any of three different things. Then it checks the promise: for small counts and shares near 0 the plus-or-minus rule breaks it badly. It builds ranges that keep it, by stacking a band of likely data for every value of the knob, by solving the bell test for the share, by finding a quantity whose chances are free of every unknown, and by maximising over a knob that is not wanted. It ends with the errors a range is drawn to avoid: a wrong sign and an inflated size. It uses 30q’s intervals, 30r’s likelihood, 30s’s tests and power, 30now3’s filtered averages and 8i4’s quadratic formula.</p>
+  <p class="gesture" data-pid="74228b">Say what a bar shows before reading it. Judge a method by its coverage, the chance it covers the truth, at every value of the truth. To build a range that keeps its promise, find for every value the data it makes likely, and keep the values that make the seen data likely; in practice, turn a test round, or find a quantity whose chances are known whatever the unknowns. And when a weak study passes, ask how often its sign is wrong and how much its size is inflated.</p>
+</header>
+
+<section class="class step" data-step="30stat51">
+  <h2 class="sthead"><span class="stno">30stat51</span>What a Bar on a Chart Shows</h2>
+  <p data-pid="c0bbff">Sarah grows sixteen tomato plants on each of two fertilisers and plots the average height of each group as a dot, with a bar through it. The averages are 52 cm and 47 cm, and the plants in each group spread with a width of about 8 cm. What the bar shows is her choice, and it changes the picture.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three bars on one dot">
+\text{spread: } 52 \pm 8 @@ where single plants lie
+\text{width of the average: } 52 \pm \tfrac{8}{\sqrt{16}} = 52 \pm 2 @@ how far the dot may wander (30q1)
+\htmlClass{new}{\text{95\% interval: } 52 \pm 1.96 \times 2 = 52 \pm 3.9} @@ covers the true average (30q3)
+  </pre>
+  <p data-pid="c1402a">The spread bar does not shrink as plants are added; the other two shrink as one over the root of the count. A chart must say which bar it draws, and the count. From here on, the <i>wander bar</i> is the bar of one width of the average either side of the dot.</p>
+  <p data-pid="c80f89">Is the difference real? Two independent groups with equal widths w give a difference of width √2·w (30s2). So the overlap of the bars can be read, by the bell test (30s1):</p>
+  <pre class="lines" data-k="ember" data-label="this page: reading two bars of equal width w">
+\text{wander bars just touch: } z = \tfrac{2w}{\sqrt2\,w} \approx 1.41 @@ surprise ≈ 0.16
+\text{95\% bars just touch: } z = \tfrac{3.92w}{\sqrt2\,w} \approx 2.77 @@ surprise ≈ 0.006
+\text{surprise } 0.05:\ \text{95\% bars overlap } 1.15w @@ about half an arm
+\htmlClass{new}{\text{Sarah: } z = \tfrac{5}{2\sqrt2} \approx 1.77,\ \text{surprise} \approx 0.08} @@ arms overlap 2.8, over half
+  </pre>
+  <p data-pid="01c75e">Error-bar technique: <b>a bar on a plotted average shows the spread of single readings, or one width of the average, or an interval at a stated level, and must say which and the count; for two independent groups of about equal width, wander bars that just touch mean a surprise near 0.16, 95% bars that just touch mean one near 0.006, and 95% bars overlapping by about half an arm mean one near 0.05.</b> For readings paired within the same units, bars on the two averages say nothing about the difference; draw the bar on the paired differences instead.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat5.1.1</span><span class="ph understand">understand</span>What three different things can a bar on a plotted average show, and how is the overlap of two bars read as a test?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat52">
+  <h2 class="sthead"><span class="stno">30stat52</span>Does the Range Keep Its Promise?</h2>
+  <p data-pid="412dd7">Jean inspects batches of twenty bolts for a rare flaw. Suppose the true share of flawed bolts is 0.05. If she uses 30q3’s plus-or-minus rule for the share, how often does her range actually cover 0.05? Every count k from 0 to 20 has a chance, and for each count the range either covers 0.05 or it does not.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the plus-or-minus rule at a share of one in twenty">
+k = 0:\ \ 0 \pm 0 @@ misses: a range of one point
+k = 1 \text{ to } 4:\ \ \text{covers } 0.05 @@ e.g. k = 4: 0.20 ± 0.18
+k \ge 5:\ \ \text{misses} @@ 0.25 ± 0.19 starts at 0.06
+P(K = 0) = 0.95^{20} \approx 0.358,\ \ P(K \ge 5) \approx 0.003 @@ 
+\htmlClass{new}{\text{coverage} \approx 1 - 0.358 - 0.003 = 0.64} @@ promised 0.95
+  </pre>
+  <p data-pid="8ede7d">From here on, the <i>coverage</i> of a method at a value of the knob is the chance, when that value is the truth, that the range it builds covers it. A method is honest at level 0.95 when its coverage is at least 0.95 at every value of the knob, not only on average or for large counts.</p>
+  <p data-pid="27b3d4">When the sum over all outcomes is too long, the coverage is found by simulation: draw many data sets at the chosen value with 30v4’s computer coin, build the range from each, and count the share that cover; 30v4’s run-count technique says how close that share is.</p>
+  <p data-pid="766509">Coverage technique: <b>the coverage of a range-building method at a value of the knob is the chance, with that value true, that the range covers it; it is found by adding the chances of the outcomes whose range covers, or by simulation, and a method is honest at a level when its coverage reaches the level at every value of the knob.</b> The plus-or-minus rule for a share falls far short near 0 and 1, and for small counts.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat5.2.1</span><span class="ph understand">understand</span>What is the coverage of a method that builds ranges, and why must it be checked at every value of the knob?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat53">
+  <h2 class="sthead"><span class="stno">30stat53</span>A Band of Likely Counts for Every Share</h2>
+  <p data-pid="778d76">Evita sows ten seeds of a slow alpine plant, and two come up. She wants a range for the share p that comes up, which keeps its promise at every p. Build it backwards: for each possible p, first mark the counts that p makes likely.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>share p</th><th>likely counts</th><th>chance inside</th></tr>
+    <tr><th>0.02</th><td>0 to 1</td><td>0.98</td></tr>
+    <tr><th>0.05</th><td>0 to 2</td><td>0.99</td></tr>
+    <tr><th>0.3</th><td>0 to 6</td><td>0.99</td></tr>
+    <tr><th>0.5</th><td>2 to 8</td><td>0.98</td></tr>
+    <tr><th>0.55</th><td>2 to 8</td><td>0.97</td></tr>
+    <tr><th>0.6</th><td>3 to 9</td><td>0.98</td></tr>
+  </table></div>
+  <p data-pid="20d78f">Each band drops counts from both ends while each end’s dropped chance stays at most 0.025, so it holds at least 0.95. Stack the bands for every p into a belt. Then read across at the seen count, 2: the range is every p whose band contains 2. On a fine grid, that is from about 0.025 to about 0.556.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why the belt keeps its promise">
+p \text{ in the range} \iff k \text{ in } p\text{’s band} @@ how the range is read
+P_p(\text{range covers } p) = P_p(K \text{ in } p\text{’s band}) @@ the same event
+\htmlClass{new}{\ge 0.95 \text{ at every } p} \quad \blacksquare @@ how each band was built
+  </pre>
+  <p data-pid="b780bd">From here on, the <i>belt</i> is the stack of bands, one for every value of the knob. The 30q3 range for two of ten would be 0.2 ± 0.25, reaching below 0. The belt’s range is lopsided, as the counts are.</p>
+  <p data-pid="45fec9">Belt technique: <b>for every value of the knob, mark a band of data holding at least the level’s chance at that value; the range for the seen data is every value whose band contains them, and it covers the truth with at least the level’s chance whatever the truth is.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat5.3.1</span><span class="ph understand">understand</span>How is a range read off a stack of bands of likely data, and why does it cover the truth with at least the promised chance at every value?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat54">
+  <h2 class="sthead"><span class="stno">30stat54</span>Ranges for a Share That Work Near the Ends</h2>
+  <p data-pid="5e5d60">Jean finds one flawed bolt in twenty. The plus-or-minus rule gives 0.05 ± 0.10, from below 0 to 0.15, and with no flaws it gives the single point 0 (30u3). Two better ranges come from keeping the truth p inside the width, not the estimate.</p>
+  <p data-pid="ac3f98">The first turns the bell test (30s1) round: keep every p that the test, with p’s own width, would not reject. That is a quadratic in p, solved by the quadratic formula (8i4).</p>
+  <pre class="lines" data-k="ember" data-label="this page: solving the bell test for p, at z = 1.96">
+(\hat p - p)^2 \le z^2\,\tfrac{p(1 - p)}{n} @@ width at p, not at p̂
+\big(1 + \tfrac{z^2}{n}\big)p^2 - \big(2\hat p + \tfrac{z^2}{n}\big)p + \hat p^2 \le 0 @@ 
+\hat p = 0.05,\ n = 20:\ \ 0.009 \le p \le 0.236 @@ between the roots
+\hat p = 0:\ \ 0 \le p \le 0.161 @@ still a real range
+  </pre>
+  <p data-pid="c5e05e">The second is footing 3’s belt with exact tails: the lower end is the p at which a count of 1 or more has chance 0.025, the upper the p at which 1 or fewer has chance 0.025. With no flaws the upper end solves (1 − p)²⁰ = 0.025.</p>
+  <pre class="lines" data-k="ember" data-label="this page: exact tails, and the coverage of each at p = 0.05">
+\text{one flaw: } 0.001 \text{ to } 0.249 @@ exact tails
+\text{no flaws: } 1 - 0.025^{1/20} \approx 0.168 @@ the upper end
+\htmlClass{new}{\text{coverage: } 0.64,\ \ 0.925,\ \ 0.98} @@ plus-or-minus, bell solved, exact tails
+  </pre>
+  <p data-pid="c8b670">Share-range technique: <b>for a share, the bell test solved for p, with the width taken at p, gives the range between the roots of (1 + z²/n)p² − (2p̂ + z²/n)p + p̂² = 0, which stays inside 0 to 1 and covers close to the level; the belt with exact tails of the count gives a range that covers at least the level at every p, at the cost of being wider.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat5.4.1</span><span class="ph understand">understand</span>Why does keeping the true share inside the width, rather than the estimate, mend the plus-or-minus range near the ends, and what does the exact-tails range give up for its guarantee?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat55">
+  <h2 class="sthead"><span class="stno">30stat55</span>A Quantity Free of Every Unknown</h2>
+  <p data-pid="04b0ad">Joy sees five shared bikes in town and notes their fleet numbers. The fleet is numbered from 1 up to an unknown top θ, and the five seen are taken as readings dropped evenly on 0 to θ. The largest seen is M = 412. How large might the fleet be?</p>
+  <pre class="lines" data-k="ember" data-label="this page: the share M/θ has known chances">
+P(M \le m) = \big(\tfrac{m}{\theta}\big)^5 @@ all five below m (30f2)
+P\big(\tfrac{M}{\theta} \le u\big) = u^5 @@ free of θ
+0.025^{1/5} \le \tfrac{M}{\theta} \le 0.975^{1/5} @@ with chance 0.95
+\htmlClass{new}{\tfrac{412}{0.995} \le \theta \le \tfrac{412}{0.478}:\ \ 414 \text{ to } 862} @@ turned round for θ
+  </pre>
+  <p data-pid="731542">The trick is the share M/θ: its chances are the same whatever θ is, so a stretch holding 0.95 of them can be fixed once, and then solved for θ. From here on, a <i>free quantity</i> is a function of the data and the knob whose chance pattern does not depend on any unknown. 30q4’s T = (X̄ − μ)/(S/√n) is one: its table holds for every μ and σ.</p>
+  <p data-pid="b5872d">Free-quantity technique: <b>find a function of the data and the knob whose chances are free of every unknown; fix a stretch holding the level’s chance of it, and the set of knob values that put it inside that stretch is a range that covers with exactly that chance.</b> A knob-free statistic (30stat31) is a free quantity that happens not to involve the knob.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat5.5.1</span><span class="ph understand">understand</span>What makes a quantity free of every unknown, and how is a range for the knob read from it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat56">
+  <h2 class="sthead"><span class="stno">30stat56</span>A Range for a Ratio</h2>
+  <p data-pid="f7923a">Terry compares two looms. The new one weaves 12 m an hour on average, with a width of 0.6; the old one 10, with a width of 0.5, from independent runs. The ratio is 1.2. How sure is that? A ratio of two wandering averages is awkward, but a difference is not.</p>
+  <p data-pid="b28215">For each trial ratio θ, the difference ā − θb̄ has average 0 when θ is the true ratio, and width √(s_a² + θ²s_b²) by 30g’s spreads. So it is close to a free quantity, a bell of width 1 once divided. Keep every θ the bell test would not reject: a quadratic again.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the ratio of the looms">
+(\bar a - \theta\bar b)^2 \le z^2(s_a^2 + \theta^2 s_b^2) @@ 
+(\bar b^2 - z^2 s_b^2)\,\theta^2 - 2\bar a\bar b\,\theta + \bar a^2 - z^2 s_a^2 \le 0 @@ 
+99.04\,\theta^2 - 240\,\theta + 142.62 \le 0 @@ 
+\htmlClass{new}{1.044 \le \theta \le 1.379} @@ lopsided about 1.2
+  </pre>
+  <p data-pid="4d926c">If the bottom average is itself not clearly away from 0, b̄ less than 1.96 widths, the first coefficient is negative and the set of kept θ is not a range at all but two endless rays, or the whole line. That is the honest answer: data that cannot rule out a bottom near 0 cannot bound the ratio.</p>
+  <p data-pid="df6ec3">Ratio-range technique: <b>for a ratio of two averages, keep every θ for which ā − θb̄ passes the bell test with width √(s_a² + θ²s_b²); the kept set is the solution of a quadratic, a lopsided range when the bottom average is clearly away from 0, and endless otherwise.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat5.6.1</span><span class="ph understand">understand</span>How does a range for a ratio come from a difference, and when does the honest answer have no ends?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat57">
+  <h2 class="sthead"><span class="stno">30stat57</span>Maximise Over the Knob You Do Not Want</h2>
+  <p data-pid="9ae091">Claire has 30q2’s eight readings of lake clarity, and wants a range for the average μ. The spread v is unknown too, but she does not want it. For each trial μ, set v to its best value for that μ (30r3) and keep the log-likelihood that results.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the log-likelihood with v maximised away">
+\hat v(\mu) = \tfrac{D}{n} + (\bar x - \mu)^2 @@ best v for each μ (30r3)
+\ell_p(\mu) = -\tfrac n2 \ln \hat v(\mu) + \text{const} @@ 
+2\big(\ell_p(\bar x) - \ell_p(\mu)\big) = n\ln\!\big(1 + \tfrac{(\bar x - \mu)^2}{D/n}\big) @@ 
+\le 3.841:\ \ (\bar x - \mu)^2 \le 0.394\,(e^{0.48} - 1) @@ n = 8, D/n = 0.394
+\htmlClass{new}{5.13 \text{ to } 6.12 \text{ m}} @@ 30q4 exact: 5.06 to 6.19
+  </pre>
+  <p data-pid="23cad1">From here on, the <i>maximised-away log-likelihood</i> is ℓ with every unwanted knob set to its best value for each value of the wanted one. Held in trust: for large samples, twice the drop from its top, at the true value, is spread like 30s4’s χ² with one degree, so a drop of 3.841 marks about 95%. Its proof is not on the Ladder.</p>
+  <p data-pid="a4848b">For eight readings the promise is too generous: the range is narrower than 30q4’s exact one, so it covers less than 95%. For large samples the two agree. Where no free quantity is known, this method still gives a range, and footing 2’s coverage check says how far to trust it.</p>
+  <p data-pid="3bd613">Maximise-away technique: <b>to range one knob when others are unknown, set the others to their best values for each value of the one wanted, and keep the values whose maximised-away log-likelihood is within 3.841/2 of its top; the range is about 95% for large samples, and its coverage for small ones must be checked.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat5.7.1</span><span class="ph understand">understand</span>How is an unwanted knob removed by maximising, and why must the resulting range be checked for small samples?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat58">
+  <h2 class="sthead"><span class="stno">30stat58</span>The Wrong Sign, the Wrong Size, the Wrong Question</h2>
+  <p data-pid="175278">Mike runs a small trial of a new lawn seed mix against the old one, measuring growth. The true gain is real but small: half a width of his estimate. 30now3 found that passed one-sided results overstate. Now take the usual two-sided test, which passes when the estimate is 1.96 widths or more from 0 in either direction.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a weak trial, true gain half a width">
+P(Z > 1.96) = 0.072,\ \ P(Z < -1.96) = 0.007 @@ Z a bell of width 1 about 0.5
+\text{power} \approx 0.079 @@ 30s3
+\text{wrong sign among passes} = \tfrac{0.007}{0.079} \approx 9\% @@ 
+E\big[|Z| \mid \text{pass}\big] \approx 2.39 @@ 30now3’s working, both tails
+\htmlClass{new}{\text{size inflated } \tfrac{2.39}{0.5} \approx 4.8 \text{ times}} @@ 
+  </pre>
+  <p data-pid="a71e91">A pass from this trial points one way or the other, and points the wrong way about one time in eleven; and whichever way it points, it reports a gain nearly five times the truth. From here on, the <i>sign error</i> is passing with the wrong direction, and the <i>size error</i> is the factor by which passed estimates overstate.</p>
+  <p data-pid="e580d4">There is a third error that no number catches: answering a question nobody asked, such as testing growth when the question was hardiness in drought. It is guarded by writing the question down first (30now4), not by any range.</p>
+  <p data-pid="cafb18">Sign-and-size technique: <b>besides the errors of the first and second kind, a test can pass in the wrong direction, with chance among passes P(wrong tail)/power, and passed estimates overstate the true size by E[|Z| | pass] over the true size; both are large when the power is small, and a range reported with the estimate shows them, since it reaches the other sign or near 0.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat5.8.1</span><span class="ph understand">understand</span>Besides the errors of the first and second kind, what errors can a passed test make, and why are they worst when power is small?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat59">
+  <h2 class="sthead"><span class="stno">30stat59</span>Moves to Watch Out For</h2>
+  <p data-pid="6c0a08">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{bars overlap, so no difference}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; say which bar first: 95% bars can overlap by half an arm at a surprise of 0.05 (30stat51)
+\text{promised } 95\%, \text{ so it covers } 95\%\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; check the coverage at every value: the plus-or-minus share range covers 64% at one in twenty (30stat52)
+0 \text{ of } 20,\ \text{so the share is exactly } 0\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; keep p inside the width: the range still runs to about 0.16 (30stat54)
+\tfrac{\bar a}{\bar b} \pm 1.96 \times \text{width, always}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; legal for a bottom far from 0, but the quadratic gives the lopsided or endless honest range (30stat56)
+\text{drop of } 3.841 \text{ is } 95\% \text{ for eight readings}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; held in trust only for large samples; here it is too narrow (30stat57)
+\text{it passed, so the sign and size are right}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; with small power the sign is often wrong and the size inflated (30stat58)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat5.9.1</span><span class="ph understand">understand</span>Which move above trusts what a method promises without checking how often it covers the truth, and how is that checked?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">30·stat5.10.1</span><span class="tagq">do</span>For a share and a small number of tries, choose a true value, find the coverage of the plus-or-minus range and of the range from solving the bell test, and say which keeps its promise.</div>
+  <div class="chq"><span class="chid">30·stat5.10.2</span><span class="tagq">make</span>Make up a family of readings in which the knob only stretches every reading, find a free quantity, and use it to build a range for the knob.</div>
+  <div class="chq"><span class="chid">30·stat5.10.3</span><span class="tagq">converse</span>A range read from a belt covers the truth with at least the promised chance. Decide whether every honest method of building ranges can be read from some belt, and give a reason.</div>
+  <div class="chq"><span class="chid">30·stat5.10.4</span><span class="tagq">edge</span>Say what happens to the range for a ratio of averages as the bottom average comes closer to zero in widths, and what the endless answer means in words.</div>
+  <div class="chq"><span class="chid">30·stat5.10.5</span><span class="tagq">open</span>For a share, ranges with exact tails cover too often and the plus-or-minus range too seldom. Say what you would want from a best range for a share, and how you would compare candidates.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r30stat4.html">← 30·stat4 · can a chance be an area?</a><a href="r30stat6.html">30·stat6 · how far can an average stray? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="f3fba1">A bar on a plotted point is an <b>error bar</b>; the wander bar is the <b>standard error</b> bar, and the rules of overlap are Cumming’s rules of eye. The coverage is the <b>coverage probability</b>, and a method whose coverage is never below its level is <b>conservative</b>. The belt is the <b>confidence belt</b> of the <b>Neyman construction</b>. The plus-or-minus share range is the <b>Wald interval</b>, the bell test solved for p the <b>Wilson score interval</b>, and the belt with exact tails the <b>Clopper-Pearson interval</b>; all three are <b>binomial proportion confidence intervals</b>, and the upper end near 3/n for no successes is the <b>rule of three</b>. A free quantity is a <b>pivotal quantity</b>, or pivot; the fleet numbers are the <b>German tank problem</b>’s model. The range for a ratio is <b>Fieller’s</b> interval, on Wikipedia under Fieller’s name. The maximised-away log-likelihood is the <b>profile likelihood</b>, and the drop of 3.841 rests on <b>Wilks’s</b> result. The sign error is a <b>type S error</b> and the size error a <b>type M error</b>, or exaggeration ratio; a wrong direction, or the right answer to the wrong question, has been called a <b>type III error</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="f4ff1f">Edwin Bidwell Wilson gave the score interval in 1927. Charles Clopper and Egon Pearson gave the exact interval in 1934. Jerzy Neyman set out the confidence belt in 1937. Edgar Fieller gave the interval for a ratio in 1940 and 1954. Samuel Wilks found the large-sample law of the likelihood ratio in 1938. Frederick Mosteller described an error of the third kind in 1948, and Allyn Kimball named the right answer to the wrong problem in 1957. Andrew Gelman and Francis Tuerlinckx wrote of sign errors in 2000, and Gelman and John Carlin of sign and size errors in 2014. Alan Agresti and Brent Coull showed in 1998 how far the plus-or-minus share range falls short.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30·comp2 · How Does a Zip File Shrink Text?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r30chem2.html">← 30·chem2 how sure can a count of decays make a date?</a><a href="r30comp3.html">next: 30·comp3 how short can a message be written? →</a></p>
+  <div class="tags"><span class="tag vcls">algorithms</span><span class="tag comp">30·comp2 · computing</span></div>
+  <h1>How Does a Zip File Shrink Text?</h1>
+  <p data-pid="c8aae2">How does a zip file shrink text? A page of English is stored a byte a letter, eight bits, yet 30comp7 found that it carries about one bit a letter, and 30comp2 proved that no code without commas averages fewer bits than the average surprise H. Between eight and one there is a great deal of room. This page shows the methods that take it: pointing back to an earlier copy, numbering strings in a dictionary built while reading, short codes for small whole numbers, the best code lengths by merging the two rarest, codes sent as their lengths alone, codes that learn as they go, a whole message written as one fraction, chances guessed from the last few letters, sorting every rotation of a block, and small sets of rewriting rules. Each one makes a repeat or a likely letter cost fewer bits, and the best come close to H.</p>
+  <p class="gesture" data-pid="29a2b1">A thing seen before, or likely now, should cost little; a thing never seen, or unlikely, may cost a lot. Every method here is one of two moves, or both: turn the text into something with fewer, more lopsided symbols, by pointing, numbering, sorting or rule-making, and then give each symbol close to its surprise in bits, by a prefix code (30comp2) or by narrowing an interval. The decoder must be able to do every step backwards with nothing but what it has already read.</p>
+</header>
+
+<section class="class step" data-step="30comp21">
+  <h2 class="sthead"><span class="stno">30comp21</span>Pointers Back to an Earlier Copy</h2>
+  <p data-pid="7b0697">Joy types the line “row, row, row your boat”. After the first “row, ” the next eight letters, “row, row”, are a copy of what began five places back. So instead of the eight letters, write a pair: go back 5, copy 8. The copy may run into letters it is still writing: when it has copied five, the next three come from the copy itself.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the line, pointed">
+\texttt{row,\_}\ \ \langle 5, 8\rangle\ \ \texttt{\_your\_boat} @@ letters and one pair
+\langle 5, 8\rangle:\ \texttt{row,\_} \to \texttt{row,\_row} @@ copy letter by letter
+\htmlClass{new}{23 \text{ letters} \to 15 \text{ letters} + 1 \text{ pair}} @@ 
+  </pre>
+  <p data-pid="4ebefa">From here on, a <i>back-pointer</i> is a pair, distance back and length, that stands for a copy of earlier text. The coder keeps a window of the most recent text, a few tens of thousands of letters, and at each place looks for the longest match in it; if the match is at least three letters it writes a back-pointer, and otherwise one plain letter. The decoder needs no list of anything: it copies from what it has already written.</p>
+  <p data-pid="c87ee9">The zip format does exactly this, and then codes the stream of letters, lengths and distances with prefix codes of footing 4, sent by footing 5’s lengths alone. On ordinary text the back-pointers alone save about half.</p>
+  <p data-pid="e77581">Back-pointer technique: <b>replace each stretch of text that matches an earlier stretch inside a window by its distance back and its length, letting a copy overlap what it is writing, and leave the rest as plain letters; the decoder rebuilds the text by copying from what it has already rebuilt.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·comp2.1.1</span><span class="ph understand">understand</span>What does a back-pointer stand for, and why can the decoder follow it without being sent any list?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30comp22">
+  <h2 class="sthead"><span class="stno">30comp22</span>A Dictionary Built While Reading</h2>
+  <p data-pid="7a85a0">Mike’s sensor sends a long run of two readings, a and b, that often alternate. Instead of pointing back, number strings. Start with a dictionary holding only the single letters, a as 0 and b as 1. Read on while what is read is still in the dictionary; when the next letter would make a new string, send the number of the old one and add the new string as the next number.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>read</th><th>send</th><th>add to dictionary</th></tr>
+    <tr><th>a, then b</th><td>0 (a)</td><td>2 = ab</td></tr>
+    <tr><th>b, then a</th><td>1 (b)</td><td>3 = ba</td></tr>
+    <tr><th>ab, then a</th><td>2 (ab)</td><td>4 = aba</td></tr>
+    <tr><th>aba, end</th><td>4 (aba)</td><td></td></tr>
+  </table></div>
+  <p data-pid="ef4ba1">So “abababa”, seven letters, goes as four numbers: 0 1 2 4. The decoder builds the same dictionary one step behind: each number it reads gives a string, and that string with the first letter of the next one is the entry the coder added. Once the coder sends a number it has only just added, as 4 here. Then the decoder knows that entry must be the last string plus its own first letter: ab with a, so aba.</p>
+  <p data-pid="f9592b">From here on, a <i>reading dictionary</i> is a table of strings that coder and decoder build alike from the text already passed. The numbers grow a bit wider as the table fills, and a full table is frozen or cleared. The longer the run, the longer the strings that one number stands for.</p>
+  <p data-pid="16ffe7">Reading-dictionary technique: <b>start with every single letter numbered, send the number of the longest string already in the dictionary, and add that string with the next letter as a new entry; the decoder builds the same dictionary one step behind, and a number it has not yet stored must be the last string plus that string’s first letter.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·comp2.2.1</span><span class="ph understand">understand</span>How do coder and decoder end up with the same dictionary when it is never sent, and what does the decoder do with a number it has not yet stored?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30comp23">
+  <h2 class="sthead"><span class="stno">30comp23</span>Short Codes for Small Whole Numbers</h2>
+  <p data-pid="978ed4">Back-pointers, dictionary numbers and the outputs of footing 10 are whole numbers, mostly small, with no top. A code for them must say where each one ends, and should make small ones short. The plainest writes n as n − 1 ones and a zero. The next writes n in binary, k + 1 bits long, after k zeros that say how long it is.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the number nine">
+111111110 @@ n − 1 ones, a zero: 9 bits
+9 = 1001_2:\ \ 000\,1001 @@ k zeros, then k + 1 bits: 7
+4 \to 00100,\ \text{then } 001:\ 00100\,001 @@ length by the last code: 8
+9 = 8 + 1:\ \ 10001\,1 @@ neighbour-free sum, then a 1: 6
+  </pre>
+  <p data-pid="5cb881">The third line codes the length with the second code and drops the leading 1, which is always there; for big numbers it costs about log₂ n bits plus twice the log of that. The last writes n as a sum of numbers from 4k20’s list 1, 2, 3, 5, 8, … with no two neighbours, one bit for each list member from the bottom, and adds a 1: since no two 1s sit together inside, “11” can only be the end. A fourth kind fixes a step 2^k, writes how many steps fit with the first code and the rest in k bits; it suits numbers whose chances fall by a fixed factor each time.</p>
+  <p data-pid="29669e">Each code is a prefix code, and its length for n says what chances it suits best: a length ℓ is right for chance 2^(−ℓ) (30comp2). The second code’s 2 log₂ n + 1 bits suit chances falling as one over n², and its leaf-count total is exactly 1, so no room is wasted.</p>
+  <pre class="lines" data-k="ember" data-label="this page: no room wasted">
+\text{numbers with } k + 1 \text{ binary bits: } 2^k \text{ of them} @@ 
+\textstyle\sum_k 2^k \cdot 2^{-(2k + 1)} = \sum_k 2^{-(k + 1)} @@ the leaf count (30comp2)
+\htmlClass{new}{= \tfrac12 + \tfrac14 + \cdots = 1} @@ 
+  </pre>
+  <p data-pid="6e9833">Number-code technique: <b>a code for every whole number must mark its own end: unary by a final zero, length-first codes by writing the length before the binary digits, and the neighbour-free code by a closing pair of ones; a code of length ℓ(n) is best when n has chance about 2^(−ℓ(n)), so choose the code whose lengths fall as the numbers’ chances fall.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·comp2.3.1</span><span class="ph understand">understand</span>How does a code for every whole number mark where each number ends, and how do its lengths tell which numbers it suits?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30comp24">
+  <h2 class="sthead"><span class="stno">30comp24</span>Merging the Two Rarest</h2>
+  <p data-pid="a722a4">Claire tallies the letters of a coded message: a 15 times, b 7, c 6, d 6, e 5, out of 39. One way to make a prefix code is to split the letters into two groups of nearly equal total, give one group 0 and the other 1, and split again inside each. Another is to work from the bottom: join the two rarest into one, as if a single letter, and repeat until one is left; the joins draw the code tree.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two codes">
+\{a, b\}\,22 \mid \{c, d, e\}\,17:\ \ 2, 2, 2, 3, 3 @@ split from the top
+5 + 6 = 11,\ 6 + 7 = 13,\ 11 + 13 = 24 @@ join the two rarest
+24 + 15 = 39:\ \ 1, 3, 3, 3, 3 @@ lengths for a to e
+\tfrac{89}{39} \approx 2.28 \text{ against } \tfrac{87}{39} \approx 2.23 @@ bits a letter
+\htmlClass{new}{H \approx 2.19 \le 2.23} @@ 30comp2’s floor
+  </pre>
+  <p data-pid="771737">Why the joins are best: in a best tree the two rarest letters can sit together at the deepest level, since swapping a rarer letter deeper never adds length. Joined, they act as one letter of their summed count in a tree one leaf smaller, and the best code for that smaller list, split back, is best for the whole. So join after join is safe all the way up. Splitting from the top has no such step and can lose, as it does here by two bits in 39 letters.</p>
+  <p data-pid="e92ece">From here on, a <i>merge tree</i> is the code tree built by joining the two rarest again and again. Its average length is at least H and less than H + 1 (30comp2), and no prefix code for single letters does better.</p>
+  <p data-pid="ed9ea1">Merge-tree technique: <b>to give letters of known counts the shortest prefix code, join the two rarest into one of their summed count and repeat until one remains; reading the joins as a tree gives lengths no prefix code for single letters can beat, while splitting into near-equal halves from the top can do worse.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·comp2.4.1</span><span class="ph understand">understand</span>Why is joining the two rarest letters at each step safe, and why can splitting into near-equal halves from the top do worse?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30comp25">
+  <h2 class="sthead"><span class="stno">30comp25</span>A Code Sent as Its Lengths</h2>
+  <p data-pid="4f0e4e">The merge tree of footing 4 gave a, b, c, d, e the lengths 1, 3, 3, 3, 3. The decoder must know the code, and sending the whole tree costs bits. But the lengths alone are enough, if both sides agree how to hand out codewords for given lengths.</p>
+  <pre class="lines" data-k="ember" data-label="this page: codewords from lengths">
+a:\ 0 @@ first length 1: all zeros
+b:\ (0 + 1) \text{ then } 00 \to 100 @@ add 1, pad to the new length
+c:\ 101,\ \ d:\ 110,\ \ e:\ 111 @@ add 1 each time
+\htmlClass{new}{\text{send } 1, 3, 3, 3, 3 \text{ only}} @@ 
+  </pre>
+  <p data-pid="17d44b">From here on, the <i>ordered code</i> for a list of lengths sorts the letters by length and then alphabetically, gives the first all zeros, and gives each next letter the last codeword plus 1, with zeros added on the right when the length grows. The leaf-count technique (30comp2) says it never runs out of room. The zip format sends only these lengths, themselves squeezed by a small code of their own.</p>
+  <p data-pid="83572a">Ordered-code technique: <b>any prefix code can be replaced, at no cost in length, by the one that hands out codewords in order of length and then of letter, each the last plus one with zeros added when the length grows; so a code is sent as its list of lengths, and the decoder rebuilds every codeword from them.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·comp2.5.1</span><span class="ph understand">understand</span>Why is a list of lengths enough to send a prefix code, and how does the decoder rebuild each codeword?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30comp26">
+  <h2 class="sthead"><span class="stno">30comp26</span>Capped Lengths and Kept Order</h2>
+  <p data-pid="fe2b33">Randy’s decoder reads codes through a table that can hold codewords of at most 3 bits. His letters have counts 8, 4, 2, 1, 1, and the merge tree gives them lengths 1, 2, 3, 4, 4. The 4s are not allowed. Which lengths of at most 3 cost least?</p>
+  <pre class="lines" data-k="ember" data-label="this page: lengths capped at three">
+1, 2, 3, 4, 4:\ \ 8 + 8 + 6 + 4 + 4 = 30 @@ the merge tree
+1, 3, 3, 3, 3:\ \ 8 + 12 + 6 + 3 + 3 = 32 @@ leaf count 1
+2, 2, 2, 3, 3:\ \ 16 + 8 + 4 + 3 + 3 = 34 @@ leaf count 1
+\htmlClass{new}{\text{best under the cap: } 1, 3, 3, 3, 3} @@ 
+  </pre>
+  <p data-pid="25ff8f">A method finds the best capped lengths without trying them all. Write each letter once for every allowed depth. Starting at the deepest depth, sort that depth’s items, pair them off from the cheapest into packages of summed count, and merge the packages into the list for the depth above. At the top depth keep the cheapest items, twice the number of letters less two. A letter’s length is the number of times it appears among the kept items, counting the letters inside packages. It is footing 4’s join of the two cheapest, done once per depth.</p>
+  <p data-pid="9b69ea">Sometimes the code must keep the letters’ order: codewords must sort in the same order as the letters, so a table can be searched by comparing codes. The merge tree breaks the order. A method that keeps it joins, at each step, the leftmost neighbouring pair that is cheap compared with what lies beside it, places the joined item further left past every smaller item, and reads off depths; a tree with those depths in the letters’ own order then exists, and is best among order-keeping codes.</p>
+  <p data-pid="d7c2f7">Capped-code technique: <b>when no codeword may exceed a set length, find the best lengths by packaging the cheapest items in pairs depth by depth from the bottom and keeping twice the letters less two at the top, each letter’s length being its count among the kept items; when codewords must keep the letters’ order, join neighbours only, and then lay the depths out in order.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·comp2.6.1</span><span class="ph understand">understand</span>Why can a cap on codeword length cost bits, and how does packaging the cheapest items depth by depth find the best capped lengths?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30comp27">
+  <h2 class="sthead"><span class="stno">30comp27</span>A Code That Learns as It Goes</h2>
+  <p data-pid="a4aa61">Sarah sends a live stream of letters whose counts no one knows in advance. Counting first and sending the tree means reading everything twice. Instead, both sides start with the same tree, holding only an escape leaf of count 0 for “a letter not seen yet”. After each letter both add one to its count and fix the tree in the same way, so they stay alike.</p>
+  <p data-pid="e5e40b">Fixing is cheap because of a test. List the nodes of a tree from the bottom level up, left to right. From here on, the tree is <i>in order</i> when this list never falls in count and every node stands next to its sibling. A tree is a merge tree for its counts exactly when it is in order. To add one to a letter, first swap its node with the last node in the list of the same count, unless that is its parent; then add one, and climb to the parent and do the same, up to the root.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the stream a, b, b">
+a:\ \text{escape (no bits), then a plain} @@ tree: escape 0, a 1
+b:\ \text{escape } 0,\text{ then b plain} @@ tree: a 1, (escape 0, b 1)
+b:\ 11 @@ b’s codeword now
+b \leftrightarrow a,\ \text{then } b = 2 @@ same count, a later in the list
+\htmlClass{new}{\text{next b costs } 1 \text{ bit}} @@ b now sits at the top
+  </pre>
+  <p data-pid="8424a2">Learning-code technique: <b>coder and decoder start from the same tree with an escape leaf for unseen letters, send each letter by its current codeword, and after each letter add one to its count by swapping each node on its path with the last node of equal count before adding; the tree stays a merge tree for the counts so far, so no table is sent and only one pass is made.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·comp2.7.1</span><span class="ph understand">understand</span>How do coder and decoder keep identical trees when no tree is sent, and what keeps the tree a best tree after each update?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30comp28">
+  <h2 class="sthead"><span class="stno">30comp28</span>One Fraction for the Whole Message</h2>
+  <p data-pid="7b52b2">Terry’s weather station sends a (fair) with chance 0.6, b (cloud) with 0.3 and c (rain) with 0.1. A prefix code must spend a whole number of bits on each, at least one even on a, whose surprise is 0.74. Instead, code the whole message as one number. Start with the interval from 0 to 1, give each letter a slice of it in proportion to its chance, and narrow to the slice of each letter in turn.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the message a, b, a">
+[0, 1) \to [0, 0.6) @@ a: the first 0.6
+[0.36, 0.54) @@ b: the slice from 0.6 to 0.9 of it
+[0.36, 0.468) @@ a: its first 0.6
+0.6 \times 0.3 \times 0.6 = 0.108 @@ width: chances multiply
+[0.0110_2, 0.0111_2) = [0.375, 0.4375) @@ inside it
+\htmlClass{new}{\text{send } 0110:\ 4 \text{ bits}} @@ surprise 3.21 bits
+  </pre>
+  <p data-pid="44d9a8">The intervals nest, each inside the last, so they close on one number (12). The final width is the product of the chances, two to the minus the total surprise, and some binary fraction with at most two bits more than that surprise names a run of numbers lying wholly inside it. So a whole message costs its total surprise plus at most two bits, not plus one bit a letter. Done with whole numbers in place of fractions, sending each leading digit as soon as it can no longer change, it runs at any length.</p>
+  <p data-pid="561420">Fraction technique: <b>code a whole message as a number inside an interval narrowed letter by letter to each letter’s slice, of width in proportion to its chance; the final width is the product of the chances, so the message costs at most its total surprise plus two bits, and the chances may change from letter to letter as long as the decoder can compute them too.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·comp2.8.1</span><span class="ph understand">understand</span>Why does narrowing an interval for each letter let a whole message cost close to its total surprise, when a prefix code cannot?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30comp29">
+  <h2 class="sthead"><span class="stno">30comp29</span>Chances From the Last Few Letters, and a Code in One Number</h2>
+  <p data-pid="0a6ad0">Jean’s coder guesses each letter from the two before it, by counts kept as it goes, as 31comp1 counted pairs. After “th” it has seen e 6 times, a twice and i once. It also keeps a count of 1 for escape: a letter never seen after “th”. If the letter has been seen, footing 8 codes it at its surprise under these counts; if not, it codes the escape and tries again with only one letter of context, then none.</p>
+  <pre class="lines" data-k="ember" data-label="this page: after “th”">
+\text{total} = 6 + 2 + 1 + 1 = 10 @@ escape counts 1
+e:\ \log_2 \tfrac{10}{6} \approx 0.74 \text{ bits} @@ seen before
+o:\ \log_2 10 \approx 3.3,\ \text{then fewer letters} @@ escape first
+\htmlClass{new}{\text{the better the guess, the fewer bits}} @@ 30comp7
+  </pre>
+  <p data-pid="cd0cd8">A newer coder does footing 8’s job with one whole number. From here on, the <i>state number</i> x carries everything sent so far. Give the chances as counts f out of a total M, each letter owning a run of M’s slots starting at c. To add a letter, x becomes about x times M over f, so its bits grow by the letter’s surprise; the decoder reads the letter from x’s remainder by M and undoes the step. Letters come back last in, first out.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a has 3 of 4 slots from 0, b has 1 from 3">
+x \to \lfloor x / f\rfloor M + c + (x \bmod f) @@ add a letter
+5 \xrightarrow{a} 6 \xrightarrow{b} 27 \xrightarrow{a} 36 @@ adding a, b, a
+36 \bmod 4 = 0 \to a,\ \ 3 \cdot 9 + 0 = 27 @@ take it back
+\htmlClass{new}{\log_2 \tfrac{36}{5} \approx 2.85 \approx 2 \times 0.42 + 2} @@ bits match the surprise
+  </pre>
+  <p data-pid="1019c1">Context-guess technique: <b>guess each letter’s chances from counts of what followed the same few letters before, with an escape to fewer letters for anything unseen, and code it at its surprise, either by narrowing an interval or by multiplying one whole number by about M over f for each letter; the code is only as short as the guesses are good.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·comp2.9.1</span><span class="ph understand">understand</span>What does an escape do when a letter has never followed the same context, and how does one whole number grow by each letter’s surprise?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30comp210">
+  <h2 class="sthead"><span class="stno">30comp210</span>Sorting Every Rotation</h2>
+  <p data-pid="cc66f3">Evita writes “banana$”, with $ as an end mark that sorts first. She writes all seven rotations of it, one under another, sorts them, and keeps only the last column. Letters that come before the same few letters land next to each other, because their rotations sort together.</p>
+  <pre class="lines" data-k="ember" data-label="this page: banana$">
+\$banana,\ a\$banan,\ ana\$ban,\ anana\$b @@ sorted rotations
+banana\$,\ na\$bana,\ nana\$ba @@ 
+\htmlClass{new}{\text{last column: } annb\$aa} @@ like letters bunch
+  </pre>
+  <p data-pid="9f2682">It can be undone. Sorting the last column gives the first column, since every column holds the same letters. Write the last column beside the first and sort the pairs: that gives the first two columns. Write the last column in front again and sort: three columns. After seven rounds the whole sorted table is back, and the row ending in $ is the text.</p>
+  <p data-pid="c0a87e">From here on, <i>move to front</i> recodes the bunched column: keep a list of the letters, send each letter’s place in the list, and move it to the front. A run of one letter becomes a run of zeros, and letters used lately get small numbers, ready for footing 3 or 4. On long English, where “he” is nearly always after t, s or a space, most of the numbers are 0 or 1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: move to front on annb$aa">
+\text{list } \$, a, b, n @@ start
+a \to 1,\ n \to 3,\ n \to 0,\ b \to 3 @@ move each to the front
+\htmlClass{new}{\$ \to 3,\ a \to 3,\ a \to 0} @@ repeats give 0
+  </pre>
+  <p data-pid="e91249">Rotation-sort technique: <b>sort all rotations of a block and keep the last column, which bunches letters by what follows them; undo it by writing the last column in front of the table and sorting, as many times as the block is long; then send each letter’s place in a list of recently used letters, moving it to the front, so bunches become small numbers.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·comp2.10.1</span><span class="ph understand">understand</span>Why does the last column of the sorted rotations bunch like letters together, and how is it undone by repeated sorting?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30comp211">
+  <h2 class="sthead"><span class="stno">30comp211</span>Rules for Repeated Pairs</h2>
+  <p data-pid="6d5273">Mike’s log line reads “abcdbcabcd”. 12comp3’s grammars made strings from rules; here the rules are made from the string. Find the pair of neighbours that occurs most often, give it a new name by a rule, replace it everywhere, and repeat until no pair occurs twice.</p>
+  <pre class="lines" data-k="ember" data-label="this page: abcdbcabcd">
+bc \text{ three times}:\ X \to bc,\ \ aXdXaXd @@ 
+aX \text{ twice}:\ Y \to aX,\ \ YdXYd @@ 
+Yd \text{ twice}:\ Z \to Yd,\ \ ZXZ @@ no pair repeats
+\htmlClass{new}{S \to ZXZ,\ Z \to Yd,\ Y \to aX,\ X \to bc} @@ 9 symbols for 10
+  </pre>
+  <p data-pid="a09adb">A second method works in one pass from left to right and keeps two rules true all the time: no pair of neighbours appears twice in the rules, and every rule is used at least twice. When a new letter makes a pair seen before, a rule is made or reused; when a rule falls to one use, it is folded back in. The grammar grows with the text and shows its structure: words, then phrases, then repeated lines.</p>
+  <p data-pid="d1c896">From here on, the <i>size</i> of a grammar is the number of symbols on the right of all its rules. The smallest grammar for a string is a fine measure of its repeats, but no quick method is known for finding it, and the pair methods find grammars within a modest factor of it on real text (not yet revisited). Coded with footing 4 or 8, grammars of a long text from a source of average surprise H reach about H bits a letter in the long run (not yet revisited).</p>
+  <p data-pid="983871">Pair-rule technique: <b>squeeze a string into a grammar by naming its most frequent pair of neighbours with a new rule and replacing it, again and again until no pair repeats, or in one pass keeping no pair repeated and every rule used twice; the smallest grammar measures the string’s repeats, but finding it is a hard search, and the pair methods come near it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·comp2.11.1</span><span class="ph understand">understand</span>How does naming repeated pairs build a grammar for a string, and what does the size of the smallest such grammar measure?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30comp212">
+  <h2 class="sthead"><span class="stno">30comp212</span>Moves to Watch Out For</h2>
+  <p data-pid="ca8a28">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a copy cannot overlap what it writes}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it can: the decoder copies letter by letter from what it has rebuilt (30comp21)
+\text{the dictionary must be sent first}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the decoder builds it one step behind from what it reads (30comp22)
+\text{split into equal halves: always best}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; joining the two rarest is best; top-down splitting can lose (30comp24)
+\text{send the code tree with the file}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but the lengths alone are enough (30comp25)
+\text{one fraction beats the average surprise}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it reaches the total surprise plus two bits, never below (30comp28)
+\text{sorted, so the order is lost}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; repeated sorting with the last column brings the block back (30comp210)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·comp2.12.1</span><span class="ph understand">understand</span>Which move above forgets that the decoder can rebuild what the coder built from what it has already read, and which footing shows it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">30·comp2.13.1</span><span class="tagq">do</span>Run the reading-dictionary method by hand on a run over a small alphabet of your choosing, then decode your numbers, and find a run that makes the coder send a number the decoder has not yet stored.</div>
+  <div class="chq"><span class="chid">30·comp2.13.2</span><span class="tagq">make</span>Make up counts for a handful of letters, build the merge tree, write the ordered code from its lengths, and compare its average length with the average surprise.</div>
+  <div class="chq"><span class="chid">30·comp2.13.3</span><span class="tagq">converse</span>A merge tree is in order. Decide whether every tree that is in order is a merge tree for its counts, and say what the counts must be for it to be so.</div>
+  <div class="chq"><span class="chid">30·comp2.13.4</span><span class="tagq">edge</span>Find what the fraction method costs when one letter has chance close to one, and compare it with a prefix code for single letters on the same source.</div>
+  <div class="chq"><span class="chid">30·comp2.13.5</span><span class="tagq">open</span>No quick method is known for the smallest grammar of a string. Choose a short string, find the smallest grammar you can, and say what you would have to check to be sure no smaller one exists.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r30chem2.html">← 30·chem2 · how sure can a count of decays make a date?</a><a href="r30comp3.html">30·comp3 · how short can a message be written? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="9ceb56">Back-pointers are <b>LZ77</b> coding, after Lempel and Ziv, with a <b>sliding window</b>; the reading dictionary is <b>LZ78</b> and its common form <b>LZW</b>; the zip format’s method is <b>Deflate</b>, LZ77 followed by Huffman codes. Codes for whole numbers are <b>universal codes</b>: <b>unary coding</b>, <b>Elias gamma</b> and <b>Elias delta coding</b>, <b>Golomb</b> and <b>Rice coding</b> for the fixed step, and <b>Fibonacci coding</b>, whose neighbour-free sums are <b>Zeckendorf representations</b>. Splitting from the top is <b>Shannon-Fano coding</b>; the merge tree is the <b>Huffman code</b>. The ordered code is the <b>canonical Huffman code</b>. Capped lengths are <b>length-limited Huffman codes</b>, found by the <b>package-merge algorithm</b>; order-keeping codes are <b>alphabetic codes</b>, found by the <b>Hu-Tucker</b> and <b>Garsia-Wachs algorithms</b>. The learning code is <b>adaptive Huffman coding</b> (the <b>FGK</b> and <b>Vitter</b> algorithms), the escape leaf the <b>NYT</b> node, and being in order the <b>sibling property</b>. One fraction is <b>arithmetic coding</b>, and its whole-number form <b>range coding</b>. Guessing from the last few letters is <b>prediction by partial matching</b> (PPM), a kind of <b>context modelling</b>; the state number is <b>asymmetric numeral systems</b> (ANS), here its <b>rANS</b> form. Sorting rotations is the <b>Burrows-Wheeler transform</b>, recoding by place the <b>move-to-front transform</b>. Pair rules are <b>grammar-based compression</b>: <b>Re-Pair</b> for the most frequent pair, <b>Sequitur</b> for the one-pass method with its <b>digram uniqueness</b> and <b>rule utility</b>; the hard search is the <b>smallest grammar problem</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="8bcc34">Abraham Lempel and Jacob Ziv published LZ77 in 1977 and LZ78 in 1978; Terry Welch gave LZW in 1984; Phil Katz’s Deflate appeared in PKZIP in the early 1990s and was written up by Peter Deutsch in 1996. Peter Elias gave his codes in 1975, Solomon Golomb his in 1966 and Robert Rice his in 1979. Claude Shannon and Robert Fano gave the top-down code in 1948 and 1949, and David Huffman, a student in Fano’s class, the merge tree in 1952. Eugene Schwartz and Bruce Kallick described the ordered code in 1964. Lawrence Larmore and Daniel Hirschberg gave package-merge in 1990; T. C. Hu and Alan Tucker gave order-keeping codes in 1971, and Adriano Garsia and Michelle Wachs their simpler method in 1977. Newton Faller (1973), Robert Gallager (1978) and Donald Knuth (1985) built the learning code, and Jeffrey Vitter improved it in 1987. Jorma Rissanen and Richard Pasco made arithmetic coding practical in 1976, and G. Nigel N. Martin gave range coding in 1979. John Cleary and Ian Witten gave PPM in 1984, and Jarek Duda asymmetric numeral systems around 2009. Michael Burrows and David Wheeler published the rotation sort in 1994; move to front was described by Boris Ryabko in 1980 and by Jon Bentley and colleagues in 1986. Craig Nevill-Manning and Ian Witten gave Sequitur in 1997, and Jesper Larsson and Alistair Moffat Re-Pair in 1999. Moses Charikar and colleagues studied the smallest grammar problem in 2005.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

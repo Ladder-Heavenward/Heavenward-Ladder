@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>26·phys4 · How Sharp Is a Resonance?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r26phys3.html">← 26·phys3 why do some things start shaking on their own?</a><a href="r26phys5.html">next: 26·phys5 why does glass slow light more for blue? →</a></p>
+  <div class="tags"><span class="tag vcls">mechanics</span><span class="tag phys">26·phys4 · physics</span></div>
+  <h1>How Sharp Is a Resonance?</h1>
+  <p data-pid="6eba7b">How sharp is a resonance? A loudspeaker cone rings broadly; a quartz crystal in a watch rings so sharply that its pace holds to a few parts in a million; a tiny silicon strip feels a single layer of atoms through a shift in its ringing; a quake heard far away rumbles low because the high notes have died on the way; a moon of Jupiter is heated to volcanoes by its own flexing; and an atom’s light has a width set by how long the atom waits before it shines. This page builds on 26phys2’s impedance, 26phys5’s sharpness Q, 26phys6’s pushed swing, 24phys27’s keeping number, 26mech1’s width between the half-power paces, 5meas26’s ringing crystal, 21meas42’s bending strip and 17phys3’s lumps of light.</p>
+  <p class="gesture" data-pid="7b7a1a">Sharpness and loss are one number. The width of a resonance over its pace is 1/Q, and 2π/Q is the share of the stored energy lost in each swing. So read Q from whichever is easy to measure, the width, the fading or the parts, and use it for the other: how far a pace can shift and still be seen, how fast high notes die, how much heat a flexing body makes, how long a ringing state lasts.</p>
+</header>
+
+<section class="class step" data-step="26phys41">
+  <h2 class="sthead"><span class="stno">26phys41</span>Force Over Speed, Part by Part</h2>
+  <p data-pid="6b0fae">Terry tests a loudspeaker cone. With its coil and the air it carries, it has mass m = 10 g; its rim and centre springs give k = 1000 N/m; air and the rim’s rubbing give a damper c = 0.5 N s/m. Push it at pace ω with a force F e^(iωt), and its speed is v e^(iωt). From here on, the <i>push-over-speed</i> Z of a part is F over v, a complex number, like 26phys2’s impedance with force for voltage and speed for current.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three parts as complex numbers">
+\text{mass: } F = m v' = i\omega m\,v @@ Z = iωm
+\text{spring: } F = k x,\ v = i\omega x @@ Z = k/(iω) = −ik/ω
+\text{damper: } F = c\,v @@ Z = c
+\htmlClass{new}{\text{one motion: } Z = c + i\big(\omega m - \tfrac{k}{\omega}\big)} @@ the pushes add (26phys3)
+  </pre>
+  <p data-pid="c1f9f9">Parts that share one motion, fixed together, add their pushes, so their push-over-speeds add, as impedances in a row do. The dictionary is mass for coil, spring for a store with C = 1/k, damper for resistor, so 26phys4 and 26phys5 carry straight over: the speed is largest where mass and spring cancel, and the sharpness is Q = ω₀m/c.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s cone">
+\omega_0 = \sqrt{\tfrac{k}{m}} = \sqrt{10^5} \approx 316:\ 50.3 \text{ Hz} @@ 
+Q = \tfrac{316 \times 0.01}{0.5} \approx 6.3 @@ a broad bump, about 8 Hz wide
+\text{sealed box: } k = 1000 + 2000 @@ the box air shares the motion
+\htmlClass{new}{87.2 \text{ Hz},\ \ Q \approx 11} @@ 
+  </pre>
+  <p data-pid="9d6384">Parts that carry one push in a chain, a spring between the cone and a heavy frame, say, share the force and add their speeds, so for them the ones over Z add, as stores side by side do. Push-over-speed technique: <b>for a part driven at pace ω, the push over the speed is iωm for a mass, k/(iω) for a spring and c for a damper; parts sharing one motion add their push-over-speeds, parts carrying one push add the ones over them; so a structure combines like a circuit, mass as coil, spring as a store of 1/k, damper as resistor, with resonance where mass and spring cancel and sharpness ω₀m/c.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·phys4.1.1</span><span class="ph understand">understand</span>How are a mass, a spring and a damper written as push over speed, and when do they add directly and when do their ones over add?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26phys42">
+  <h2 class="sthead"><span class="stno">26phys42</span>A Crystal’s Two Resonances</h2>
+  <p data-pid="bced3c">Joy’s watch keeps time by a quartz fork ringing at 32 768 Hz (5meas26). Squeeze quartz and charge appears on its faces in proportion to the force, about 2.3 pC for each newton; put a voltage across it and it bends. From here on, this two-way link is the crystal’s <i>squeeze charge</i>.</p>
+  <p data-pid="5d826e">Through the squeeze charge, the fork’s motion shows up between its plates as a row of parts by the dictionary of 26phys41: its mass as a coil L₁, its springiness as a store C₁, its loss as a resistor R₁. Beside that row sits C₀, the plates’ own store. So the crystal has two paces: the row alone at f_s, and a little above, where the row looks like a coil that cancels C₀.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the row and the plates">
+f_s = \tfrac{1}{2\pi\sqrt{L_1 C_1}} @@ the row alone (26phys4)
+f_p = f_s\sqrt{1 + \tfrac{C_1}{C_0}} \approx f_s\big(1 + \tfrac{C_1}{2C_0}\big) @@ binomial series (23h2)
+C_1 = 3 \text{ fF},\ C_0 = 1.5 \text{ pF},\ R_1 = 35 \text{ k}\Omega @@ Joy’s fork
+L_1 = \tfrac{1}{(2\pi f_s)^2 C_1} \approx 7860 \text{ H} @@ a huge coil
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: how sharp the fork is">
+Q = \tfrac{2\pi f_s L_1}{R_1} \approx 46\,000 @@ (26phys5)
+f_p - f_s \approx 32\,768 \times 0.001 \approx 32.8 \text{ Hz} @@ 
+\text{width} = \tfrac{f_s}{Q} \approx 0.71 \text{ Hz} @@ 
+\htmlClass{new}{\text{a load store } C_L:\ f_s\big(1 + \tfrac{C_1}{2(C_0 + C_L)}\big)} @@ 12.5 pF: about 3.5 Hz up
+  </pre>
+  <p data-pid="03fd11">The circuit that drives the fork runs it between the two paces, where it looks like a coil, and the store it is loaded with trims the pace there. On a phone’s filter chip, combs of fingers on a crystal’s surface launch waves along it; each pair of fingers adds an arrow, and they add in step when the finger-pair spacing is one wavelength, so the comb passes v over the spacing, with a width about that pace over the number of pairs (26elec91).</p>
+  <p data-pid="5a95e4">Crystal technique: <b>a squeezed crystal gives charge in proportion to the force and bends under a voltage, so near its own pace it acts between its plates as a coil, a store and a resistor in a row, beside the plates’ own store; it has a row pace f_s and a second pace about f_s C₁/(2C₀) above it, its Q is the row’s ω₀L₁/R₁, often tens of thousands or more, and an added store trims its pace between the two.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·phys4.2.1</span><span class="ph understand">understand</span>Why does a squeezed crystal show two paces close together, and what sets how far apart they are and how sharp each is?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26phys43">
+  <h2 class="sthead"><span class="stno">26phys43</span>A Strip Whose Pace Feels the Pull</h2>
+  <p data-pid="b8d0f7">Evita maps a surface with a stiff silicon strip, k = 40 N/m, that rings on its own at f₀ = 300 kHz with its tip just above the surface (21meas42). The surface pulls on the tip with a force F that changes with the gap z. Near a gap z, a change in gap changes the force by F′ times the change, which adds to the strip’s own spring.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the pull changes the spring">
+k_{\text{eff}} = k - F'(z) @@ the pull’s slope adds to the spring
+f = f_0\sqrt{1 - \tfrac{F'}{k}} \approx f_0\big(1 - \tfrac{F'}{2k}\big) @@ binomial series (23h2)
+\Delta f = -30 \text{ Hz}:\ F' = \tfrac{2k\,|\Delta f|}{f_0} @@ 
+\htmlClass{new}{F' = \tfrac{2 \times 40 \times 30}{300\,000} = 0.008 \text{ N/m}} @@ the pull’s slope, read
+  </pre>
+  <p data-pid="ae77fa">How small a shift can be seen is set by the sharpness. In a vacuum the strip’s Q is near 30 000, a width of f₀/Q = 10 Hz, and its pace can be read to a small share of that. But a sharp strip is slow: its swing settles in about Q/(πf₀), here 0.03 s, so a map of many points read by the swing’s size would take hours. So the pace itself is tracked, which follows at once.</p>
+  <p data-pid="72d431">A curve of force against gap is read by moving the surface in and out. Far off, no force; nearer, a growing pull; where F′ passes k, k_eff falls through zero, the strip has no resting place that holds (24m1), and the tip snaps onto the surface. Pressed in, the bend follows the stage. Pulled back, the surface holds the tip until the strip’s pull beats the hold, and it snaps free. The pull at that moment is the surface’s grip.</p>
+  <p data-pid="2d342f">Pace-shift technique: <b>a strip of spring k ringing at f₀ near a surface whose force changes with the gap at F′ rings at f₀√(1 − F′/k), shifted by about −f₀F′/(2k), so the shift reads the slope of the force; the smallest readable shift is set by the width f₀/Q, while the swing’s size settles only in about Q/(πf₀), so a sharp strip is followed by its pace; and the tip snaps in where F′ passes k.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·phys4.3.1</span><span class="ph understand">understand</span>How does the shift in a strip’s ringing pace read the slope of a surface force, and why is a very sharp strip followed by its pace and not by the size of its swing?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26phys44">
+  <h2 class="sthead"><span class="stno">26phys44</span>Quakes Lose a Share Each Swing</h2>
+  <p data-pid="4431f9">Claire records a quake whose waves travelled 10 s through rock. Rock is not perfectly springy: each swing of a wave loses a share 2π/Q of its stored energy (24phys27). For many rocks Q is about the same over a wide range of pitches. A wave of pace f makes f t swings on its way.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a share lost each swing">
+\text{energy} \times \big(1 - \tfrac{2\pi}{Q}\big)^{ft} \approx e^{-2\pi f t/Q} @@ log of 1 less a small share (23a3)
+\htmlClass{new}{\text{size} \times e^{-\pi f t/Q}} @@ half the rate for the size
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s rock, Q = 200, t = 10 s">
+1 \text{ Hz}:\ e^{-0.157} \approx 0.86 @@ 
+10 \text{ Hz}:\ e^{-1.57} \approx 0.21 @@ 
+\htmlClass{new}{30 \text{ Hz}:\ e^{-4.71} \approx 0.009} @@ a far quake rumbles low
+  </pre>
+  <p data-pid="357036">To measure Q, compare the same wave at two stations. Taking logs of the ratio of sizes at each pace gives a straight line in f whose slope is −πΔt/Q, whatever the source sent. Claire’s two stations, 5 s apart in travel, give a slope of −0.0393 a hertz, so Q ≈ π × 5/0.0393 ≈ 400 for that rock. To undo the loss in a recording, each pace is multiplied by e^(πft/Q); that gain grows without bound with pitch, and noise with it, so it is capped. With a cap of 100 at Q = 200 and t = 10 s, the full undoing stops near 29 Hz. A Q that stays the same at every pitch also makes the wave’s speed change a little with pitch, a link that a later rung carries.</p>
+  <p data-pid="fa13c8">Share-loss technique: <b>a wave losing a share 2π/Q of its energy each swing keeps a share e^(−πft/Q) of its size after a time t, so high pitches die first; Q is read as π times the time difference over minus the slope of the log of the ratio of sizes at two places against pace, and the loss is undone by a gain e^(πft/Q), capped to keep the noise down.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·phys4.4.1</span><span class="ph understand">understand</span>Why does losing a fixed share each swing make high pitches die first, and how is that share read from a wave recorded at two places?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26phys45">
+  <h2 class="sthead"><span class="stno">26phys45</span>A Moon Warmed by Flexing</h2>
+  <p data-pid="e3790a">Mike asks why Io, Jupiter’s nearest large moon, has active volcanoes. Io’s orbit is a little stretched, e = 0.0041, so Jupiter’s tide on it grows and shrinks and rocks to and fro once an orbit. The flexing stores energy E each orbit and, like any swing, loses a share 2π/Q of it (24phys27). At n radians a second, it makes n/2π flexes a second.</p>
+  <pre class="lines" data-k="ember" data-label="this page: heat from a swing’s loss">
+\text{heat} = \tfrac{n}{2\pi}\cdot\tfrac{2\pi E}{Q} = \tfrac{n E}{Q} @@ any flexing swing
+E \propto e^2 @@ the flex grows with e; energy as its square
+\dot E = \tfrac{21}{2}\,\tfrac{k_2}{Q}\,\tfrac{G M^2 R^5\, n\, e^2}{a^6} @@ the full form, quoted
+  </pre>
+  <p data-pid="ae064e">The full form puts in how much the moon gives, k₂, and how strongly a planet of mass M stretches a moon of radius R at distance a; working out the 21/2 and k₂ from the bending of an elastic ball waits for a later rung. With Io’s values, k₂/Q is near 0.015.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Io">
+n = \tfrac{2\pi}{1.769 \text{ days}} \approx 4.11 \times 10^{-5} @@ per second
+\tfrac{G M^2 R^5}{a^6} \approx 8.57 \times 10^{23} @@ M = 1.90 × 10²⁷ kg, R = 1822 km, a = 421 700 km
+\times\, n e^2 \times 10.5 \times 0.015 @@ 
+\htmlClass{new}{\dot E \approx 9 \times 10^{13} \text{ W}} @@ about 10¹⁴ W is measured
+  </pre>
+  <p data-pid="72e5cf">Rock of the kind found in stony meteorites makes about 5 × 10⁻¹² W a kilogram from its slow decay; Io’s 8.93 × 10²² kg would give about 4.5 × 10¹¹ W, some two hundred times less than the tide. The heat would also round the orbit and stop itself, but Europa and Ganymede, whose orbits take two and four times as long, keep tugging the orbit back into its stretch. Flex-heat technique: <b>a body flexed once a cycle by a changing tide loses a share 2π/Q of the flex energy each cycle, so it is heated at n E over Q; the flex energy goes as the square of the orbit’s stretch, so heating goes as e² over Q, and it lasts only while something keeps the stretch from being rounded away.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·phys4.5.1</span><span class="ph understand">understand</span>Why does a moon on a stretched orbit heat at a rate set by its Q and the square of the stretch, and what must keep the stretch from fading?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26phys46">
+  <h2 class="sthead"><span class="stno">26phys46</span>A Short Life Makes a Wide Bump</h2>
+  <p data-pid="1e6454">Sarah shines a laser across a thin, slow beam of sodium atoms and sweeps its pace through the yellow line, recording how much light the atoms take. Lit at the right pace, an atom rises to a raised state, and it falls back after a wait whose average is τ = 16.2 ns, shining as it falls. The atom behaves as a swing whose energy fades as e^(−t/τ).</p>
+  <pre class="lines" data-k="ember" data-label="this page: a fading swing’s bump">
+|Y|^2 \propto \tfrac{1}{(\omega - \omega_0)^2 + b^2} @@ near the peak (26mech1)
+\text{energy} \propto e^{-2bt}:\ 2b = \tfrac{1}{\tau} @@ 
+\htmlClass{new}{\text{full width at half: } \Delta\omega = 2b = \tfrac{1}{\tau}} @@ width times life is 1
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s sodium line">
+\Delta f = \tfrac{1}{2\pi\tau} = \tfrac{1}{2\pi \times 16.2 \times 10^{-9}} @@ 
+\approx 9.8 \text{ MHz} @@ out of about 509 million MHz
+\Gamma = h\,\Delta f = \tfrac{h}{2\pi}\,\Delta\omega = \tfrac{\hbar}{\tau} @@ a lump’s energy hf (17phys3)
+\htmlClass{new}{\Gamma\tau = \hbar:\ \Gamma \approx 4.1 \times 10^{-8} \text{ eV}} @@ ħ = h/2π
+  </pre>
+  <p data-pid="bc0cf3">The atoms’ own motion along the beam would smear the line wider by shifting their pace, so the beam crosses the light square on. Some states live far too briefly to time at all. They show only as a bump in how often something happens against energy, and the same rule turns the bump’s width into a lifetime; rung 47 carries that to short-lived particles.</p>
+  <p data-pid="7a242c">Width-life technique: <b>a ringing state whose energy fades as e^(−t/τ) answers a sweep of pace with a bump of shape 1/((ω − ω₀)² + 1/(4τ²)), whose full width at half its top is 1/τ in pace, or Γ = ħ/τ in energy since a lump carries hf; so a lifetime too short to time is read from the width of its bump, and Q is the pace over the width, ω₀τ.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·phys4.6.1</span><span class="ph understand">understand</span>How does the width of a resonance bump give the lifetime of the state that rings, and how does the lump’s energy carry that width from pace to energy?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26phys47">
+  <h2 class="sthead"><span class="stno">26phys47</span>Moves to Watch Out For</h2>
+  <p data-pid="7882d8">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a spring resists more at higher pace}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a spring’s push over speed is k/(iω): it falls with pace; a mass’s grows (26phys41)
+\text{parts in a chain: add their } Z\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; parts carrying one push add the ones over Z; parts sharing one motion add Z (26phys41)
+\text{a crystal rings at one pace only}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; its row and its plates give two paces, a share C₁/(2C₀) apart (26phys42)
+\text{a sharper strip maps faster}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; its size settles only in about Q/(πf₀); follow its pace instead (26phys43)
+\text{undo the loss with gain at every pitch}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; e^(πft/Q) grows without bound and lifts the noise; cap it (26phys44)
+\text{a wider bump, a longer life}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; width times life is 1: the wider the bump, the shorter the life (26phys46)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·phys4.7.1</span><span class="ph understand">understand</span>Which move above reads a wider resonance bump as a longer-lived state, and what relation between width and life corrects it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">26·phys4.8.1</span><span class="tagq">do</span>Choose a mass, a spring and a damper fixed together and a second spring carrying them from a frame, write each part’s push over speed, combine them, and find the pace at which the frame feels the least push.</div>
+  <div class="chq"><span class="chid">26·phys4.8.2</span><span class="tagq">make</span>Make up a crystal’s row and plate values, find its two paces and its Q, and choose a load store that moves its pace to a value you pick.</div>
+  <div class="chq"><span class="chid">26·phys4.8.3</span><span class="tagq">converse</span>A sharp resonance loses little energy each swing. Decide whether a body that loses little energy each swing must show a sharp resonance when pushed, and give a reason.</div>
+  <div class="chq"><span class="chid">26·phys4.8.4</span><span class="tagq">edge</span>Say what happens to a crystal’s two paces as the plates’ own store grows without bound, and to a strip’s ringing as the slope of the surface force approaches its spring.</div>
+  <div class="chq"><span class="chid">26·phys4.8.5</span><span class="tagq">open</span>Q is often assumed the same at every pitch in rock. Say what you would measure to test that over a wide range of pitches, and what a Q that changes with pitch would do to a far quake’s rumble.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r26phys3.html">← 26·phys3 · why do some things start shaking on their own?</a><a href="r26phys5.html">26·phys5 · why does glass slow light more for blue? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="aaaca8">Push over speed is <b>mechanical impedance</b>, its one over the <b>mobility</b>, and the dictionary the <b>mechanical-electrical analogy</b> (the <b>impedance analogy</b>, with mass as inductance; the <b>mobility analogy</b> swaps the roles). The squeeze charge is <b>piezoelectricity</b>, the charge per newton the <b>piezoelectric coefficient</b> d, and the strength of the two-way link the <b>electromechanical coupling factor</b>; the row with the plates beside it is the <b>Butterworth-Van Dyke model</b>, its row the <b>motional arm</b>, f_s the <b>series resonance</b> and f_p the <b>parallel</b> or <b>antiresonance</b>; trimming by a store is <b>load capacitance</b> or <b>pulling</b>. The comb is an <b>interdigital transducer</b> making <b>surface acoustic waves</b>. The strip instrument is the <b>atomic force microscope</b>, reading by pace shift <b>frequency-modulation</b> or <b>non-contact</b> AFM, the curve a <b>force-distance curve</b>, the snap <b>jump-to-contact</b> and the release <b>pull-off</b> or <b>adhesion force</b>. The rock’s loss is <b>anelastic attenuation</b> with <b>seismic Q</b>, a Q the same at every pitch a <b>constant-Q model</b>, the two-station method the <b>spectral ratio method</b> and the undoing <b>inverse Q filtering</b>. The moon’s heat is <b>tidal heating</b>, k₂ the <b>Love number</b> and the orbits of two and four times the <b>Laplace resonance</b>. The bump is the <b>Breit-Wigner</b> or <b>Lorentzian</b> curve, its width the <b>natural linewidth</b> or <b>decay width</b> Γ, and ħ the <b>reduced Planck constant</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="235c57">Pierre and Jacques Curie found piezoelectricity in 1880, and Gabriel Lippmann predicted the reverse effect in 1881. Walter Cady built a quartz-controlled oscillator in 1921, Warren Marrison a quartz clock in 1927, and Karl Van Dyke gave the crystal’s circuit in 1928, after Stephen Butterworth’s 1915 work. Richard White and Fred Voltmer launched surface waves from a comb in 1965. Floyd Firestone set out the mobility analogy in 1933. Gerd Binnig, Calvin Quate and Christoph Gerber built the atomic force microscope in 1986, and Thomas Albrecht and colleagues read it by pace shift in 1991. Einar Kjartansson gave a constant-Q model in 1979. Stanton Peale, Patrick Cassen and Ray Reynolds predicted Io’s tidal volcanoes in 1979, days before Linda Morabito found a plume in a Voyager 1 picture. Gregory Breit and Eugene Wigner gave the bump’s shape for nuclear reactions in 1936.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

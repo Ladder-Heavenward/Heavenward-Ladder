@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>26·math4 · Which Functions Repeat in Two Directions?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r26math3.html">← 26·math3 what else can a complex slope do?</a><a href="r26math5.html">next: 26·math5 which special functions solve what elementary ones cannot? →</a></p>
+  <div class="tags"><span class="tag vcls">analysis and calculus</span><span class="tag math">26·math4 · mathematics</span></div>
+  <h1>Which Functions Repeat in Two Directions?</h1>
+  <p data-pid="52bdd9">Which functions repeat in two directions? sin repeats along the floor, and 26b3 showed that exp repeats up the upright, every 2πi. No function of rung 26 yet repeats both ways at once. This page builds such functions by running arc integrals backwards, the way 21m ran ∫ 1/√(1 − t²) backwards to get sin. It measures the figure of eight of 21math73 and defines its sine, writes the exact swing of 24phys4’s wide pendulum, finds that swing’s second period off the floor, shows with 26g3 and 26h that a function with two periods must have poles, builds one from a sum over a grid of points, and computes its periods fast from a sum whose terms shrink like q to a square.</p>
+  <p class="gesture" data-pid="d738c0">Run an arc integral backwards and the inverse repeats: once along the floor, once again up a slanted or upright direction. Then the plane’s tools take over. A function with two periods lives on one cell of its grid, so it is bounded unless it has poles (26g3), and its residues in a cell add to 0 (26h). Every fact about it is a fact about one cell.</p>
+</header>
+
+<section class="class step" data-step="26math41">
+  <h2 class="sthead"><span class="stno">26math41</span>The Figure of Eight and Its Sine</h2>
+  <p data-pid="e50a96">Randy lays a model railway in a figure of eight: in turn and reach, r² = cos 2θ, with each loop reaching 1 m from the crossing (21math73). How much track does one quarter, from the crossing out to the tip, take? And where is a train that has run half a metre out from the crossing?</p>
+  <p data-pid="6f385a">From r² = cos 2θ, r r′ = −sin 2θ and sin² 2θ = 1 − r⁴, so the turn rate is fixed by the reach. Put that in 18i4’s distance travelled, with x = r cos θ and y = r sin θ, and the length run out to reach r is an integral in r alone.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the track, quarter by quarter">
+ds^2 = dr^2 + r^2\,d\theta^2 @@ distance travelled (18i4), in turn and reach
+r^2\,d\theta^2 = \tfrac{r^4}{1 - r^4}\,dr^2 @@ r dr = −sin 2θ dθ
+s(r) = \int_0^r \tfrac{dt}{\sqrt{1 - t^4}} @@ length out to reach r
+\htmlClass{new}{s(1) \approx 1.31103 \text{ m}} @@ one quarter; the whole track 5.244 m
+  </pre>
+  <p data-pid="7b10ca">From here on, the <i>figure sine</i> sl is the function that runs s backwards: sl(s) is the reach after length s of track. Half the figure, from tip back to tip through the crossing, is ϖ ≈ 2.62206, as half the circle is π. The figure cosine is cl(s) = sl(ϖ/2 − s). Figure-sine technique: <b>sl runs ∫₀ʳ dt/√(1 − t⁴) backwards, as sin runs ∫₀ʳ dt/√(1 − t²) backwards; its slope is √(1 − sl⁴) (13l), sl(ϖ − s) = sl(s), sl(s + ϖ) = −sl(s), so sl repeats every 2ϖ, with ϖ = 2∫₀¹ dt/√(1 − t⁴).</b> The train half a metre out is at reach sl(0.5) ≈ 0.4969 m, almost straight out, since near the crossing the track barely curves.</p>
+  <p data-pid="6a7910">sl has an adding law like 21d’s: sl(u + v) = (sl u sl′v + sl v sl′u)/(1 + sl²u sl²v), checked by taking its slope in u with u + v held fixed and finding 0. Put v = u and the doubled arc comes from sl u by sums, products, quotients and one square root.</p>
+  <pre class="lines" data-k="ember" data-label="this page: doubling the arc">
+\mathrm{sl}(2u) = \tfrac{2\,s\sqrt{1 - s^4}}{1 + s^4},\ \ s = \mathrm{sl}\,u @@ the adding law with v = u
+s = 0.49689:\ \ \mathrm{sl}(1) \approx 0.90768 @@ one metre of track
+\htmlClass{new}{\text{only } +,\ \times,\ \div,\ \sqrt{\ } \text{ appear}} @@ each drawn by 18j
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·math4.1.1</span><span class="ph understand">understand</span>How is the figure sine defined from the length of the figure of eight, and why can its doubled arc be drawn with straightedge and compass?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26math42">
+  <h2 class="sthead"><span class="stno">26math42</span>The Wide Pendulum, Exactly</h2>
+  <p data-pid="f2ee2e">Evita lets a pendulum 1 m long go from level, 90° out. 24phys4 turned its quarter swing into an integral and opened it by a series; the series said about 18% slow. Here the same integral is run backwards, and the swing is written exactly.</p>
+  <p data-pid="8fdeb7">Write k = sin(A/2) for the release angle A, and u = √(g/L) t, with the clock started as the weight passes the bottom. 24phys4’s substitution sin(θ/2) = k sin φ gave u = ∫₀^φ dψ/√(1 − k² sin² ψ).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s pendulum">
+u(\varphi) = \int_0^{\varphi} \tfrac{d\psi}{\sqrt{1 - k^2\sin^2\psi}} @@ 24phys4
+\mathrm{sn}\,u = \sin\varphi,\ \ \mathrm{cn}\,u = \cos\varphi @@ φ read back from u
+\sin\tfrac{\theta}{2} = k\,\mathrm{sn}\big(\sqrt{g/L}\;t\big) @@ the exact swing
+K = u(\tfrac{\pi}{2}) \approx 1.85407 \text{ for } k^2 = \tfrac12 @@ the quarter swing
+\htmlClass{new}{T = 4K\sqrt{L/g} \approx 2.368 \text{ s}} @@ against 2π√(L/g) ≈ 2.006 s
+  </pre>
+  <p data-pid="2663b4">From here on, the <i>pendulum sine</i> sn u is sin φ where φ is read back from u, the <i>pendulum cosine</i> cn u is cos φ, and the <i>third function</i> dn u is √(1 − k² sn² u). Pendulum-sine technique: <b>sn, cn and dn run the integral ∫₀^φ dψ/√(1 − k² sin² ψ) backwards; sn² + cn² = 1, dn² + k² sn² = 1, sn′ = cn dn, cn′ = −sn dn, dn′ = −k² sn cn; sn repeats every 4K along the floor, with K the integral to π/2; and a pendulum released at A swings exactly as sin(θ/2) = k sn(√(g/L) t), k = sin(A/2), with period 4K√(L/g).</b></p>
+  <p data-pid="6c8b60">At k = 0, sn is sin and the swing is 24phys3’s. As k heads to 1 the release heads to straight up, K grows without bound, and the swing creeps toward the top for ever. Put t = sin ψ and the integral becomes ∫ dt/√((1 − t²)(1 − k²t²)); with k² = −1 that is 1 − t⁴ under the root, so the figure sine is sn with k² = −1. Halfway through Evita’s quarter swing, at u = K/2, sn = 1/√(1 + √(1 − k²)) ≈ 0.7654, and the weight is 65.5° out, ahead of a plain sine wave’s 63.6°.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·math4.2.1</span><span class="ph understand">understand</span>How does running the quarter-swing integral backwards give the exact swing of a wide pendulum, and what happens to its period as the release nears the top?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26math43">
+  <h2 class="sthead"><span class="stno">26math43</span>A Second Period Off the Floor</h2>
+  <p data-pid="e4ed81">Evita’s integral can be walked further than the swing ever goes. In the form u(x) = ∫₀ˣ dt/√((1 − t²)(1 − k²t²)), let x run along the whole floor, past 1 and past 1/k, and watch where u goes in the plane.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the walk, for k² = ½">
+0 \le x \le 1:\ u \text{ runs } 0 \to K @@ the root is real
+1 \le x \le \tfrac1k:\ \text{the root is } i \text{ times real} @@ one bracket below 0
+\int_1^{1/k} \tfrac{dt}{\sqrt{(t^2 - 1)(1 - k^2t^2)}} = K^{\prime} @@ t = 1/√(1 − k′²s²), k′² = 1 − k²
+\htmlClass{new}{\mathrm{sn}(K + iK^{\prime}) = \tfrac1k = \sqrt2} @@ u has climbed iK′; here K′ = K
+  </pre>
+  <p data-pid="3ecfc9">Past 1/k both brackets are below 0, the integrand is real again and u runs back toward iK′, reached as x runs off to forever: sn has a pole at iK′. So the whole floor is carried to the edge of the rectangle with corners −K, K, K + iK′, −K + iK′, and the upper half plane fills its inside, a hard shape matched to an easy one as in 26i3. Flip the rectangle across each side and sn carries on: across the top side it comes back to its values, shifted by 2iK′.</p>
+<div class="eqline c6" data-tex="\mathrm{sn}(u + 4K) = \mathrm{sn}\,u = \mathrm{sn}(u + 2iK^{\prime})"></div>
+  <p data-pid="7f2029">Second-period technique: <b>sn has two periods, 4K along the floor and 2iK′ up the upright, where K′ is the same quarter integral with k replaced by k′ = √(1 − k²); the walk of ∫₀ˣ dt/√((1 − t²)(1 − k²t²)) along the floor traces a rectangle of sides 2K and K′, and sn carries that rectangle onto the upper half plane, with a pole at iK′.</b> The floor period is the pendulum’s; the upright one is invisible on the floor, and it is what makes sn a function of the whole plane rather than of a line.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·math4.3.1</span><span class="ph understand">understand</span>Where does the walk of the quarter-swing integral go when its upper end runs past the release point, and what second period does that give the pendulum sine?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26math44">
+  <h2 class="sthead"><span class="stno">26math44</span>Two Periods Force Poles</h2>
+  <p data-pid="35d429">Jean’s wallpaper repeats every roll width across and every pattern drop down a slant. One tile of it, a parallelogram, holds the whole design; the rest is copies. A function of the plane with two periods ω₁ and ω₂ not on one line through 0 is the same: from here on its <i>cell</i> is the parallelogram with corners 0, ω₁, ω₁ + ω₂, ω₂, and its <i>grid</i> is every mω₁ + nω₂ with m and n whole.</p>
+  <p data-pid="143e93">If such a function has a complex slope everywhere, it is continuous on the closed cell, so bounded there, so bounded everywhere, and 26g3 makes it constant. So a two-period function worth having has poles. Go once round the cell’s edge: opposite sides carry the same values in opposite directions and cancel.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one lap of the cell">
+\textstyle\oint_{\text{cell}} f = 0 @@ opposite sides cancel
+= 2\pi i \sum \mathrm{Res}(f) @@ residue technique (26h2)
+\textstyle\oint \tfrac{f^{\prime}}{f} = 2\pi i\,(\text{zeros} - \text{poles}) @@ near a zero of order m, f′/f = m/(z − w) + ⋯
+\htmlClass{new}{\text{zeros} = \text{poles in a cell}} @@ f′/f has the same two periods
+  </pre>
+  <p data-pid="d68cd7">Two-period technique: <b>a function with two periods and a complex slope everywhere is constant; one with poles has residues adding to 0 in each cell, so it cannot have a single pole of order 1 there, and it takes every value, counted with repeats, as often in a cell as it has poles.</b> The fewest poles are two of order 1, as sn has at iK′ and 2K + iK′, or one of order 2, the next footing’s.</p>
+  <p data-pid="0e1092">The cell is moved off any zero or pole on its edge by a small slide first; the count does not depend on where the cell sits. f − c has the same poles as f, so the count of its zeros, the times f takes the value c, is the same for every c.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·math4.4.1</span><span class="ph understand">understand</span>Why must a function with two periods have poles, and what does a lap round one cell show about its residues and how often it takes each value?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26math45">
+  <h2 class="sthead"><span class="stno">26math45</span>A Sum Over the Grid and Its Cubic</h2>
+  <p data-pid="dbca83">Jean’s square tiles again: the grid of every m + ni. To build a function with this grid as periods and one double pole in each cell, sum 1/(z − ω)² over every grid point ω. That sum does not settle, so take away the constant 1/ω² from each term. From here on, Σ′ is a sum over every grid point but 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the grid sum">
+\wp(z) = \tfrac{1}{z^2} + \textstyle\sum\nolimits^{\prime} \Big(\tfrac{1}{(z - \omega)^2} - \tfrac{1}{\omega^2}\Big) @@ 
+\big|\tfrac{1}{(z - \omega)^2} - \tfrac{1}{\omega^2}\big| \le \tfrac{C}{|\omega|^3} @@ for |ω| large
+\text{about } 8n \text{ points at size near } n @@ square rings
+\htmlClass{new}{\textstyle\sum 8n/n^3 \text{ settles}} @@ comparison (22e)
+  </pre>
+  <p data-pid="f0417c">The slope −2Σ 1/(z − ω)³ plainly has both periods, so ℘(z + ω₁) − ℘(z) is a constant; ℘ is even, and at z = −ω₁/2 the constant is ℘(ω₁/2) − ℘(−ω₁/2) = 0. Near 0, ℘ − 1/z² has a complex slope, so it is a power sum (26g2) whose pieces come from the grid: write Gₙ = Σ′ 1/ωⁿ.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the cubic">
+\wp = z^{-2} + 3G_4z^2 + 5G_6z^4 + \cdots @@ odd powers cancel: ℘ is even
+\wp^{\prime 2} = 4z^{-6} - 24G_4z^{-2} - 80G_6 + \cdots @@ 
+4\wp^3 = 4z^{-6} + 36G_4z^{-2} + 60G_6 + \cdots @@ 
+\wp^{\prime 2} - 4\wp^3 + 60G_4\wp + 140G_6 \to 0 @@ no pole left, 0 at z = 0
+\htmlClass{new}{\wp^{\prime 2} = 4\wp^3 - g_2\wp - g_3} @@ constant by 26g3; g₂ = 60G₄, g₃ = 140G₆
+  </pre>
+  <p data-pid="49dbeb">From here on, ℘ is the <i>grid function</i>. Grid-function technique: <b>for any grid, ℘(z) = 1/z² + Σ′(1/(z − ω)² − 1/ω²) settles, has the grid as periods and one double pole in each cell, and obeys ℘′² = 4℘³ − g₂℘ − g₃ with g₂ = 60 Σ′ ω⁻⁴ and g₃ = 140 Σ′ ω⁻⁶; so the point (℘(z), ℘′(z)) runs over the cubic curve y² = 4x³ − g₂x − g₃.</b> On Jean’s square grid, turning by i carries the grid to itself and ω⁻⁶ to −ω⁻⁶, so g₃ = 0; that square-grid case is the figure sine’s.</p>
+  <p data-pid="a8ab0d">Three points of the cell adding to a grid point land on one line of the cubic, which gives ℘ an adding law: ℘(u + v) = ¼((℘′u − ℘′v)/(℘u − ℘v))² − ℘u − ℘v. Run backwards, the grid function has an undoing ζ with ζ′ = −℘, and ζ is the slope of the log of a product σ over the grid; neither repeats exactly, each shifting by a fixed amount or factor at each period. Adding points on such a cubic is rung 45’s work.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·math4.5.1</span><span class="ph understand">understand</span>How is a function with two periods and one double pole per cell built from a sum over the grid, and why does it satisfy a cubic relation with its own slope?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26math46">
+  <h2 class="sthead"><span class="stno">26math46</span>Periods From a Fast Sum</h2>
+  <p data-pid="25eafa">Evita wants her pendulum’s 18% to many digits, and the quarter integral K converges slowly by strips. A sum over whole numbers n of q to the n², where q = e^(−πK′/K), gets there in two terms.</p>
+  <p data-pid="703ed1">Write q = e^(iπτ) with τ = iK′/K, so |q| < 1. The sum θ(z) = Σ q^(n²) e^(2inz), over every whole n, settles fast and has period π. Slide z by πτ: shifting n by 1 in the sum gives θ back, times a simple factor. From here on, θ is a <i>square-power sum</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a square-power sum">
+\theta(z) = \textstyle\sum_n q^{n^2}e^{2inz} @@ n runs over every whole number
+\theta(z + \pi) = \theta(z) @@ e^(2inπ) = 1 (26b3)
+\htmlClass{new}{\theta(z + \pi\tau) = q^{-1}e^{-2iz}\,\theta(z)} @@ n² + 2n = (n + 1)² − 1
+  </pre>
+  <p data-pid="d6150e">Square-power technique: <b>a square-power sum repeats with period π and, slid by πτ, returns times q⁻¹e^(−2iz); so a quotient of two such sums with the same factor has two periods, and sn is such a quotient; the quarter period is K = (π/2)(1 + 2q + 2q⁴ + 2q⁹ + ⋯)², with q = e^(−πK′/K).</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s 18%">
+k^2 = \tfrac12:\ K^{\prime} = K,\ q = e^{-\pi} \approx 0.043214 @@ 
+1 + 2q + 2q^4 \approx 1.086435 @@ q⁴ ≈ 0.0000035
+\htmlClass{new}{\tfrac{T}{T_0} = \tfrac{2K}{\pi} \approx 1.086435^2 \approx 1.18034} @@ 18.034% slow
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·math4.6.1</span><span class="ph understand">understand</span>Why does a quotient of two square-power sums repeat in two directions, and why does the sum for the quarter period need so few terms?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26math47">
+  <h2 class="sthead"><span class="stno">26math47</span>Moves to Watch Out For</h2>
+  <p data-pid="3cd4bc">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{two periods and no poles: a new function}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it is bounded on one cell, so constant (26math44)
+\text{one simple pole in each cell}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the residues in a cell add to 0, so at least two poles counted (26math44)
+\textstyle\sum 1/(z - \omega)^2 \text{ settles}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it does not; take away 1/ω² from each term first (26math45)
+T = 2\pi\sqrt{L/g}\ \text{for any release}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the exact period is 4K√(L/g), and K grows with the release (26math42)
+\mathrm{sn} \text{ repeats only along the floor}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; its walk climbs iK′ past 1, so it also repeats every 2iK′ (26math43)
+\mathrm{sl}\ \text{is the inverse of } \textstyle\int dt/\sqrt{1 - t^2}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; that is sin; sl undoes ∫ dt/√(1 − t⁴) (26math41)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·math4.7.1</span><span class="ph understand">understand</span>Which move above forgets that a function repeating in two directions is bounded on one cell unless it has poles, and what does a lap of the cell show?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">26·math4.8.1</span><span class="tagq">do</span>Find the doubling formula for the pendulum sine from its adding law, and use it to say whether the quarter-swing point can be halved with straightedge and compass.</div>
+  <div class="chq"><span class="chid">26·math4.8.2</span><span class="tagq">make</span>Make a function with two periods as a quotient of square-power sums, and find where its zeros and poles sit in a cell.</div>
+  <div class="chq"><span class="chid">26·math4.8.3</span><span class="tagq">converse</span>Every grid gives a cubic through its grid function. Say what would have to be shown for every cubic of that form with no repeated root to come from some grid.</div>
+  <div class="chq"><span class="chid">26·math4.8.4</span><span class="tagq">edge</span>As the release of a pendulum heads to straight up, follow what happens to the two periods of the pendulum sine and to the shape of its cell.</div>
+  <div class="chq"><span class="chid">26·math4.8.5</span><span class="tagq">open</span>Some values of the quarter period, such as the figure sine’s, are known in closed form through the factorial past the counting numbers. Choose a modulus and ask what it would take to know whether its quarter period has such a form.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r26math3.html">← 26·math3 · what else can a complex slope do?</a><a href="r26math5.html">26·math5 · which special functions solve what elementary ones cannot? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="89ee19">The figure of eight is the <b>lemniscate of Bernoulli</b>; the figure sine and cosine are the <b>lemniscate sine and cosine</b> sl and cl, and ϖ is the <b>lemniscate constant</b>. The integral of 24phys4 is the <b>incomplete elliptic integral of the first kind</b> F(φ, k), φ its <b>amplitude</b> am u, k the <b>modulus</b> and k′ the <b>complementary modulus</b>; K and K′ are the <b>complete elliptic integrals</b> and the <b>quarter periods</b>. The pendulum sine, cosine and third function are the <b>Jacobi elliptic functions</b> sn, cn and dn. A function with two periods and only poles is an <b>elliptic function</b> or <b>doubly periodic function</b>; the cell is the <b>fundamental parallelogram</b> and the grid the <b>period lattice</b>. That a pole-free one is constant, that residues add to 0, and that every value is taken equally often are <b>Liouville’s</b> results on elliptic functions, and the count of poles is the <b>order</b>. The grid function is the <b>Weierstrass ℘ function</b>, g₂ and g₃ its <b>invariants</b>, Gₙ the <b>Eisenstein series</b>, and its cubic an <b>elliptic curve</b> in Weierstrass form; ζ and σ are the <b>Weierstrass zeta and sigma functions</b>, which are <b>quasi-periodic</b>. The square grid is the <b>lemniscatic case</b>. The square-power sums are the <b>Jacobi theta functions</b>, q is the <b>nome</b>, τ the <b>period ratio</b>, and K = (π/2)θ₃² is a classical theta identity.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="3ef197">Jacob Bernoulli described the lemniscate in 1694. Giulio Fagnano found how to double its arc in 1718, and Leonhard Euler turned that into the adding law for these integrals in the 1750s. Carl Friedrich Gauss studied the lemniscate functions and their two periods about 1797 without publishing. Niels Henrik Abel in 1827 and Carl Gustav Jacobi in 1829 published the inversion of the integrals; Jacobi named sn, cn and dn and built them from theta functions in his Fundamenta nova. Abel showed in 1827 that the lemniscate can be cut into n equal arcs by straightedge and compass for exactly the same n as the circle. Joseph Liouville gave the boundedness argument about 1847, and Karl Weierstrass set out ℘, ζ and σ in his Berlin lectures from the 1860s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

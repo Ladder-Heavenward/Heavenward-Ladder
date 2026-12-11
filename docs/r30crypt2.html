@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30·crypt2 · Can a Small Bias Break a Big Cipher?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r30crypt.html">← 30·crypt can a computer tell when a guess reads like English?</a><a href="r30econ2.html">next: 30·econ2 how do you price an option down a tree of chances? →</a></p>
+  <div class="tags"><span class="tag vcls">codebreaking</span><span class="tag crypt">30·crypt2 · cryptography</span></div>
+  <h1>Can a Small Bias Break a Big Cipher?</h1>
+  <p data-pid="00124b">Can a small bias break a big cipher? A key with more settings than anyone could try may still leak, if some combination of its bits comes out 0 a little more than half the time. One message shows nothing; ten thousand show a count that chance alone would not give. This page cancels the slow wheels of a teleprinter cipher by taking differences and counts its way to the fast ones, multiplies small leans along a chain, reads key bits from a count over known texts, breaks combined registers one at a time, and tests two modern keystreams, one built from adding, turning and exclusive-or, one from a table that keeps swapping, by the same count against chance (30g, 30s1).</p>
+  <p class="gesture" data-pid="6c57df">Write the breaker’s hope as a bit that should be 0 or 1 at random, and ask whether it leans. A lean of ε over N tries moves a count by about εN, while chance spreads it by about √N / 2; so the lean shows once N is several times one over ε², however many keys the cipher has.</p>
+</header>
+
+<section class="class step" data-step="30crypt21">
+  <h2 class="sthead"><span class="stno">30crypt21</span>Differences That Cancel the Slow Wheels</h2>
+  <p data-pid="ad7d04">A teleprinter cipher machine of the 1940s sent each character as five bits, as 4crypt29’s two typefaces spelled a letter. For each of the five bit places, its key bit was the exclusive-or (9crypt2) of two wheels’ bits: a fast wheel that stepped at every character, and a slow wheel that, at many characters, stood still. The fast wheels for the first two places had 41 and 31 positions.</p>
+  <p data-pid="7ceac1">From here on, the <i>difference</i> of a stream of bits is the stream of each bit ⊕ the next. Where a wheel stood still, its difference is 0, so taking differences wipes out the slow wheels much of the time. Plain text helps too: it repeats characters and spaces, so its differences lean to 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one bit place, then two">
+z = p \oplus \chi \oplus \psi @@ cipher = plain ⊕ fast ⊕ slow
+\Delta z = \Delta p \oplus \Delta\chi \oplus \Delta\psi @@ differences pass through ⊕
+\Delta z_1 \oplus \Delta z_2 \oplus \Delta\chi_1 \oplus \Delta\chi_2 @@ places 1 and 2 together
+= \Delta p_1 \oplus \Delta p_2 \oplus \Delta\psi_1 \oplus \Delta\psi_2 @@ the right side
+\htmlClass{new}{\text{right side } 0 \text{ about } 55\% \text{ of places}} @@ a lean of about 0.05
+  </pre>
+  <p data-pid="4732c6">The left side needs only the cipher text and the two fast wheels’ starts: 41 × 31 = 1271 settings. For each, count the places where the left side is 0. A wrong setting gives a fair coin at each place; the right one gives the lean.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a message of 4000 characters">
+\text{wrong: average } 2000,\ \text{width } \sqrt{4000/4} \approx 31.6 @@ a count of fair coins (30g3)
+\text{right: about } 2200,\ \tfrac{200}{31.6} \approx 6.3 \text{ widths} @@ 
+1271 \times P(Z > 4) \approx 0.04 @@ a wrong one reaching 4 widths (30m3)
+\htmlClass{new}{\text{the top count is the right setting}} @@ very likely
+  </pre>
+  <p data-pid="32cfe6">Difference-count technique: <b>when a key is a fast part ⊕ a slow part that often stands still, take differences to cancel the slow part, then for each setting of the fast part count how often the result is 0; the right setting stands above half by more widths than chance lifts any wrong one.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·crypt2.1.1</span><span class="ph understand">understand</span>Why does taking differences cancel a part of the key that often stands still, and how does a count over many characters pick out the right setting of the other part?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30crypt22">
+  <h2 class="sthead"><span class="stno">30crypt22</span>Leans That Multiply</h2>
+  <p data-pid="a3175e">Joy has two bent coins that each land heads three times in four, and writes 0 for heads, 1 for tails. The ⊕ of the two marks is 0 when they agree: both heads, or both tails.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two bent coins">
+\tfrac34 \cdot \tfrac34 + \tfrac14 \cdot \tfrac14 = \tfrac{10}{16} = \tfrac12 + \tfrac18 @@ independent (30f2)
+\tfrac18 = 2 \cdot \tfrac14 \cdot \tfrac14 @@ each coin leans by a quarter
+  </pre>
+  <p data-pid="105881">From here on, a bit’s <i>lean</i> is its chance of being 0 less one half. To see why leans multiply, trade each bit X for the sign (−1)^X, which is 1 for 0 and −1 for 1. Its average is twice the lean, and ⊕ of bits becomes the product of signs.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the proof">
+E(-1)^X = (\tfrac12 + \varepsilon) - (\tfrac12 - \varepsilon) = 2\varepsilon @@ the average (30g1)
+(-1)^{X \oplus Y} = (-1)^X (-1)^Y @@ odd count of 1s, a minus
+2\varepsilon = 2\varepsilon_1 \cdot 2\varepsilon_2 \cdots 2\varepsilon_n @@ independent averages multiply (30g3)
+\htmlClass{new}{\varepsilon = 2^{n-1}\varepsilon_1\varepsilon_2\cdots\varepsilon_n} @@ 
+  </pre>
+  <p data-pid="a85362">Pile-up technique: <b>the ⊕ of independent bits with leans ε₁ to εₙ has lean 2ⁿ⁻¹ε₁⋯εₙ; leans multiply, so a chain of leans is weaker than its weakest link, and one link with no lean kills it.</b> In a cipher the bits along a chain share key bits and are only nearly independent, so the technique is a good guess there, not a proof.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·crypt2.2.1</span><span class="ph understand">understand</span>Why does the lean of an exclusive-or of independent bits come from multiplying their leans, and what happens to a chain when one link has no lean?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30crypt23">
+  <h2 class="sthead"><span class="stno">30crypt23</span>Reading Key Bits From a Count</h2>
+  <p data-pid="498a9f">Randy studies a cipher whose rounds use a 4-bit table (20crypt31) that sends 0, 1, 2, … , 15 to 14, 4, 13, 1, 2, 15, 11, 8, 3, 10, 6, 12, 5, 9, 0, 7. He names the input bits x₁ to x₄ from the left, and the output bits y₁ to y₄, and checks all 16 rows.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one table">
+x_2 \oplus x_3 = y_1 \oplus y_3 \oplus y_4 @@ holds in 12 rows of 16
+\tfrac{12}{16} = \tfrac12 + \tfrac14 @@ a lean of a quarter
+  </pre>
+  <p data-pid="6bc54d">Before each table the cipher adds round-key bits by ⊕, so one row’s equation ties plain bits, key bits and the next round’s bits. Chained through the rounds, the inner bits cancel and the key bits pile into one ⊕, K, fixed for the key. With two rounds of lean a quarter, the pile-up technique gives the chain’s lean.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two rounds, then a count">
+P\text{-bits} \oplus C\text{-bits} = K @@ with chance ½ + ε
+\varepsilon = 2 \cdot \tfrac14 \cdot \tfrac14 = \tfrac18 @@ pile-up (30crypt22)
+T = \#\{\text{pairs with } P\text{-bits} \oplus C\text{-bits} = 0\} @@ over N known pairs
+\tfrac{T}{N}\ \text{width } \tfrac{1}{2\sqrt N} @@ a sample share (30q1)
+\htmlClass{new}{N = 256:\ 2 \cdot \tfrac18 \cdot 16 = 4 \text{ widths}} @@ the lean against the width
+  </pre>
+  <p data-pid="56c692">Lean-count technique: <b>find an ⊕ of plain, cipher and key bits that holds with chance away from half, by chaining the tables’ leans; count over N known pairs how often the plain and cipher side is 0; a count above half reads K as 0 when the lean is positive, below half as 1, and the reading is safe once N is several times one over the lean squared.</b></p>
+  <p data-pid="7488ac">Against the 16-round cipher of 1977 (20crypt23), the best chain known leans so little that about 2⁴³ known pairs were needed. Designers now choose tables whose every equation leans little, and add rounds until the best chain needs more pairs than the cipher will ever lock (20crypt24).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·crypt2.3.1</span><span class="ph understand">understand</span>How is an exclusive-or of plain, cipher and key bits that leans away from half turned into a key bit by counting, and how many known pairs does a given lean need?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30crypt24">
+  <h2 class="sthead"><span class="stno">30crypt24</span>One Register at a Time</h2>
+  <p data-pid="b5159c">Mike’s stream cipher runs three bit registers like 11crypt25’s neighbour sums, each new bit the ⊕ of fixed earlier bits, of 13, 15 and 17 bits. At each step the middle register chooses: if its bit is 1, the output is the first register’s bit, and if 0, the third’s. To try every start at once is 2⁴⁵ tries.</p>
+  <pre class="lines" data-k="ember" data-label="this page: how often the output agrees">
+\text{with register 1: } \tfrac12 \cdot 1 + \tfrac12 \cdot \tfrac12 = \tfrac34 @@ chosen, or agreeing by luck
+\text{with register 3: } \tfrac34 @@ the same
+\text{with register 2: } \tfrac12 @@ no lean
+  </pre>
+  <p data-pid="8be1bc">So take N output bits, try each of the 2¹³ starts of register 1 alone, and count agreements. A wrong start agrees half the time, with width √N / 2; the right one agrees three quarters of the time, √N / 2 widths higher. Then register 3 alone, then register 2 with the other two known.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the work">
+2^{13} + 2^{17} + 2^{15} = 172\,032 @@ one register at a time
+2^{13 + 15 + 17} = 2^{45} \approx 3.5 \times 10^{13} @@ all at once
+\htmlClass{new}{N = 200:\ \tfrac{\sqrt{200}}{2} \approx 7 \text{ widths}} @@ enough to stand out
+  </pre>
+  <p data-pid="032725">Agreement technique: <b>when a combined stream agrees with one register’s bits more often than half, try every start of that register alone and keep the start whose agreement count stands out; the work becomes a sum over the registers instead of a product.</b> A safe combining rule must not lean toward any one input, nor toward any ⊕ of a few.</p>
+  <p data-pid="e595fc">Other designs combine by stepping. A shrinking design keeps register B’s bit only when register A’s bit is 1; an alternating design lets one register say which of two others steps. A phone cipher of the 1990s stepped three registers of 19, 22 and 23 bits by a majority vote of one bit from each, and sent the ⊕ of their last bits. Stepping hides the plain agreement, but leans survive in subtler counts, and that cipher fell to them.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·crypt2.4.1</span><span class="ph understand">understand</span>Why does a combined stream that agrees with one register more often than half let that register be found alone, and how does that change the work from a product to a sum?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30crypt25">
+  <h2 class="sthead"><span class="stno">30crypt25</span>Add, Turn and Mix</h2>
+  <p data-pid="6609a1">A modern keystream design uses no registers and no tables, only three operations on words of 32 bits: word addition with the remainder on 2³², ⊞ (20crypt33); ⊕; and turning the bits round by a fixed number of places, ⋘. Its basic step works on four words a, b, c, d.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the quarter step">
+a \gets a \boxplus b,\ \ d \gets (d \oplus a) \lll 16 @@ 
+c \gets c \boxplus d,\ \ b \gets (b \oplus c) \lll 12 @@ 
+a \gets a \boxplus b,\ \ d \gets (d \oplus a) \lll 8 @@ 
+\htmlClass{new}{c \gets c \boxplus d,\ \ b \gets (b \oplus c) \lll 7} @@ turns of 16, 12, 8, 7
+  </pre>
+  <p data-pid="b75ff8">The state is 16 words: four fixed words, eight words of key, a block counter and a once-only number. Twenty rounds of quarter steps mix it, and the mixed state ⊞ the starting state is 64 bytes of keystream. The next block adds one to the counter.</p>
+  <p data-pid="d6f8b2">Why the turns: carries in ⊞ run only leftward, toward the high bits. The lowest bit of a ⊞ b is just the ⊕ of the two lowest bits, so without turning, the low bits would form a pure ⊕ system, the kind footing 3 counts through. Turning carries the mixed high bits down into the low places.</p>
+<div class="eqline c6" data-tex="\text{lowest bit of } a \boxplus b = a_0 \oplus b_0"></div>
+  <p data-pid="ee37a7">Add-turn-mix technique: <b>build a keystream by many rounds of word addition, exclusive-or and fixed turns on a state of key, counter and once-only number; addition mixes leftward, turns carry the mix round, and exclusive-or spreads it, so no one arithmetic describes the whole and every lean found so far dies within a few rounds.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·crypt2.5.1</span><span class="ph understand">understand</span>Why does a design built only from word addition, exclusive-or and turns need the turns, and what does each of the three operations add to the mixing?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30crypt26">
+  <h2 class="sthead"><span class="stno">30crypt26</span>A Table That Keeps Swapping</h2>
+  <p data-pid="3e3441">An older keystream keeps a table of the 256 numbers 0 to 255, shuffled by the key as 11crypt26’s deck was shuffled by hand. Two pointers walk it, i one place at a time and j by the table’s entries, and every step swaps two entries and sends out one; all sums keep the remainder on 256.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one output step">
+i \gets i + 1,\ \ j \gets j + S[i] @@ move the pointers
+\text{swap } S[i],\ S[j] @@ the table keeps changing
+\htmlClass{new}{\text{send } S[\,S[i] + S[j]\,]} @@ one byte of keystream
+  </pre>
+  <p data-pid="971ae3">Over a long run its bytes look even. Its early bytes do not. When the key shuffle leaves 0 in place 2 and place 1 does not hold 2, the second byte sent is 0 for sure; that adds about one chance in 256 to the one in 256 of luck. Count it over many keys, as footing 1 counted settings.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the second byte over 25 600 keys">
+\text{no lean: average } 100,\ \text{width} \approx 10 @@ chance 1/256 (30g3)
+\text{this table: about } 200 @@ chance about 2/256
+\htmlClass{new}{\tfrac{200 - 100}{10} = 10 \text{ widths}} @@ far beyond chance
+  </pre>
+  <p data-pid="d67885">Lean-test technique: <b>test a keystream by counting one early output over many keys and comparing the count with chance and its width; a count several widths off is a lean, and a lean in the early bytes means they must be thrown away, or better, the design replaced.</b> This one also leaked key bytes when the key was a secret with a once-only number joined on, which broke a wireless locking scheme built on it, and it has since been retired in favour of footing 5’s design.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·crypt2.6.1</span><span class="ph understand">understand</span>How does a count of one early output over many keys reveal a lean in a keystream, and what should be done with a design whose early outputs lean?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30crypt27">
+  <h2 class="sthead"><span class="stno">30crypt27</span>Moves to Watch Out For</h2>
+  <p data-pid="c18548">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{one key setting gives 55\% zeros: it is right}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; compare the excess with the width, and with how many settings were tried (30crypt21)
+\text{lean of a chain} = \text{sum of the leans}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; leans multiply, with a factor 2ⁿ⁻¹ (30crypt22)
+\text{lean } \tfrac{1}{100}\text{: a hundred pairs will do}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the count needs several times one over the lean squared, tens of thousands (30crypt23)
+\text{three registers: try every start at once}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; legal, but a register the output leans toward can be found alone (30crypt24)
+\text{drop the turns; addition already mixes}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; carries run leftward only, and the lowest bits stay a pure exclusive-or (30crypt25)
+\text{even over a long run, so no lean anywhere}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; count each early output across many keys (30crypt26)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·crypt2.7.1</span><span class="ph understand">understand</span>Which move above takes a count that is high for its setting as proof, and what two things must it be compared with?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">30·crypt2.8.1</span><span class="tagq">do</span>Choose a small table of your own on inputs of a few bits, find an exclusive-or of input and output bits that holds in as many rows as possible, and give its lean.</div>
+  <div class="chq"><span class="chid">30·crypt2.8.2</span><span class="tagq">make</span>Make a rule that combines three bit streams so that the output agrees with each single stream exactly half the time, and check whether it agrees more often with the exclusive-or of some two.</div>
+  <div class="chq"><span class="chid">30·crypt2.8.3</span><span class="tagq">converse</span>Independent bits with leans have an exclusive-or whose lean is the product rule’s. Decide whether an exclusive-or whose lean obeys the product rule must come from independent bits, and give a reason or an example.</div>
+  <div class="chq"><span class="chid">30·crypt2.8.4</span><span class="tagq">edge</span>One link of a chain has lean exactly one half, so its bit never changes. Say what the pile-up technique then gives, and why that link is no link at all.</div>
+  <div class="chq"><span class="chid">30·crypt2.8.5</span><span class="tagq">open</span>Nobody can prove that a cipher has no useful lean in any chain. Say what you would count, and over how much output, to be confident that a new keystream design has none that a breaker could use.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r30crypt.html">← 30·crypt · can a computer tell when a guess reads like English?</a><a href="r30econ2.html">30·econ2 · how do you price an option down a tree of chances? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="97857e">The teleprinter machine is the <b>Lorenz SZ40 and SZ42</b>, called <b>Tunny</b> by its breakers; the fast wheels are the <b>chi wheels</b>, the slow ones the <b>psi wheels</b>, the difference the <b>delta</b>, and the count of footing 1 the <b>1 + 2 break-in</b>, run on the <b>Colossus</b> machines. A lean is a <b>bias</b>, and the pile-up technique is <b>Matsui’s piling-up</b> result; reading key bits from a count is <b>linear cryptanalysis</b>, the equation a <b>linear approximation</b>. Combined registers are <b>linear-feedback shift registers</b> with a <b>nonlinear combining function</b>; the choosing rule is the <b>Geffe generator</b>, finding one register alone a <b>correlation attack</b>, and a rule that leans toward no small ⊕ is <b>correlation immune</b>. The stepping designs are the <b>shrinking generator</b>, the <b>alternating step generator</b> and <b>A5/1</b>. Add, turn and mix is <b>ARX</b> (add, rotate, XOR), the quarter step that of <b>ChaCha</b>, a cousin of <b>Salsa20</b>; the swapping table is <b>RC4</b>, its key shuffle the <b>key-scheduling algorithm</b>, and the wireless scheme <b>WEP</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="4d4c92">John Tiltman recovered a long stretch of Tunny key from two messages sent on one setting in 1941; Bill Tutte worked out the wheels from it in 1942 and found the difference count; Max Newman pressed for machines to run it, and Tommy Flowers built Colossus, working from early 1944. Mitsuru Matsui published linear cryptanalysis in 1993 and recovered a key of the 1977 cipher from 2⁴³ known pairs in 1994. Thomas Siegenthaler described correlation attacks in 1985, and P. R. Geffe the choosing rule in 1973. Ron Rivest designed RC4 in 1987; it was leaked in 1994. Itsik Mantin and Adi Shamir found the second-byte lean in 2001, and Scott Fluhrer, Mantin and Shamir the key leak that broke WEP the same year. Daniel Bernstein designed Salsa20 in 2005 and ChaCha in 2008.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

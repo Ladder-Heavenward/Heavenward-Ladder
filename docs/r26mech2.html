@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>26·mech2 · How Do Ships Push, Steer and Steady Themselves?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r26mech.html">← 26·mech how fast do swings die away?</a><a href="r26nav2.html">next: 26·nav2 can circles on circles track a planet? →</a></p>
+  <div class="tags"><span class="tag vcls">pumps and fluid machines</span><span class="tag mech">26·mech2 · mechanical engineering</span></div>
+  <h1>How Do Ships Push, Steer and Steady Themselves?</h1>
+  <p data-pid="e7fff2">How do ships push, steer and steady themselves? A propeller does more than push: going astern it swings the stern sideways, and a skipper who knows which way can turn a boat in its own length. A second propeller turning the other way cancels that swing, and a pair side by side turns a ship where it lies. A disc of upright blades aims its push anywhere by tilting each blade toward one point, and a U-shaped tank of water, tuned to the ship’s roll, sloshes a quarter beat behind and steadies it. This page reads each with 25mech1’s force times arm, 25mech2’s swirl, 17marine28’s blade disc, 21marine35’s sloshing tank, 26k3’s powers of a turn as sums and 26strc’s complex response.</p>
+  <p class="gesture" data-pid="91094c">Find the sideways part of every push and ask what it does about the point the ship turns on. Then, where a push is unwanted, set a twin against it turning the other way; where a push is wanted in any direction, add up the turning arrows of the blades; and where a swing is unwanted, tune a second swing to it and let it lag a quarter.</p>
+</header>
+
+<section class="class step" data-step="26mech21">
+  <h2 class="sthead"><span class="stno">26mech21</span>Which Way the Stern Walks</h2>
+  <p data-pid="a7f2ef">Randy’s harbour launch has one propeller, right-handed: seen from astern, it turns clockwise when driving ahead. When he goes astern it turns the other way, and the stern swings to port as well as moving back. From here on, that sideways swing is the stern’s <i>walk</i>.</p>
+  <p data-pid="12e74a">Two things make it. The blades at the bottom of their circle bite deeper, less stirred water than the blades at the top, close under the hull, so the bottom blades push sideways harder. And the swirling stream the propeller throws forward meets one side of the hull’s run more squarely than the other. Going astern, both push the stern the same way.</p>
+  <p data-pid="90eff1">The walk is a sideways force at the stern. What it does to the heading is its turning effect, force times arm (25mech1), about the boat’s pivot point: the point it seems to turn about. With headway the pivot point sits about a third of the length from the bow; with sternway it moves to about a quarter of the length from the stern.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a walk of 1.5 kN on a 24 m launch">
+\text{headway: arm} = 24 - 8 = 16 \text{ m} @@ pivot a third from the bow
+1.5 \times 16 = 24 \text{ kN m} @@ a strong swing
+\text{sternway: arm} = 6 \text{ m} @@ pivot a quarter from the stern
+\htmlClass{new}{1.5 \times 6 = 9 \text{ kN m}} @@ less swing, more crabbing
+  </pre>
+  <p data-pid="da684d">Randy turns short round to starboard in a narrow harbour. Ahead with the rudder hard to starboard, the bow swings to starboard. Then a burst astern: at low speed the rudder does little, but the walk throws the stern to port, which keeps the bow swinging to starboard. Ahead, astern, ahead, and the launch turns in little more than its length. Turned the other way, every burst astern fights the turn. For the same reason he berths port side to: the burst astern that stops him walks the stern in toward the quay.</p>
+  <p data-pid="dd87fc">Walk technique: <b>a propeller going astern pushes the stern sideways, to port for a right-handed propeller and to starboard for a left-handed one; its effect on the heading is that force times its arm from the pivot point, large while the boat still has headway and smaller once it moves astern; so a single-screw boat turns short round best toward the side the walk helps, and berths best on the side the walk throws the stern toward.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·mech2.1.1</span><span class="ph understand">understand</span>Why does a single propeller going astern swing the stern sideways, and why does that swing turn the boat more while it still has headway than once it moves astern?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26mech22">
+  <h2 class="sthead"><span class="stno">26mech22</span>Two Screws Turning Opposite Ways</h2>
+  <p data-pid="71e7a7">Joy’s motor boat has two propellers on one shaft line, one just behind the other, turning opposite ways. The front one, going astern, walks the stern one way; the rear one walks it the other way, and the two walks cancel. The turning push each puts back on the hull cancels too, so the boat no longer heels a little against its engine.</p>
+  <p data-pid="c236ea">There is a gain in push as well. The front propeller leaves the water spinning, carrying swirl about the shaft (25mech2). A lone propeller wastes that swirl in its wake. The rear one, turning the other way, meets the swirl head-on and takes it out, and the power taken from swirl comes back as push (25mech3).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the swirl the rear propeller takes back">
+\text{power per kg} = u\,(w_\text{in} - w_\text{out}) @@ the turbine’s rule (25mech3)
+\text{lone propeller: } w \text{ left in the wake} @@ lost
+\htmlClass{new}{\text{rear propeller: } w_\text{in} = w,\ w_\text{out} \approx 0} @@ the swirl turned into push
+  </pre>
+  <p data-pid="339b2a">Claire’s ferry has two shafts side by side, 6 m apart, turning outward: the starboard propeller right-handed, the port one left-handed. Both astern, their walks cancel and she backs straight. Port ahead and starboard astern, the two pushes make a turning pair about the middle, and both walks throw the stern to port, adding to the swing.</p>
+  <pre class="lines" data-k="ember" data-label="this page: turning the ferry where it lies">
+20 \text{ kN ahead, } 3 \text{ m to port} @@ 
+14 \text{ kN astern, } 3 \text{ m to starboard} @@ astern pushes less
+20 \times 3 + 14 \times 3 = 102 \text{ kN m} @@ bow to starboard
+\htmlClass{new}{20 - 14 = 6 \text{ kN left ahead}} @@ trimmed off on the throttles
+  </pre>
+  <p data-pid="545192">Counter-turning technique: <b>a second propeller turning the opposite way cancels the first one’s walk and its turning push on the hull; set behind it on one shaft line, it also takes out the swirl the first leaves and turns it into push; set beside it, the pair backs straight, and one ahead with one astern turns the ship about its middle by the two pushes times their arms, the walks adding when the propellers turn outward.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·mech2.2.1</span><span class="ph understand">understand</span>How do two propellers turning opposite ways cancel the walk, and how can a pair side by side turn a ship where it lies?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26mech23">
+  <h2 class="sthead"><span class="stno">26mech23</span>Aiming a Disc of Upright Blades</h2>
+  <p data-pid="566cf7">Terry’s ferry is driven by 17marine28’s blade disc: upright blades on a disc turning flat under the hull, each blade swung about its own upright axis as the disc turns. The linkage sets every blade square to the line from its axis to one steering point N. With N at the disc’s centre O, every blade lies along its own path and pushes nothing. Move N off centre by n and each blade tilts.</p>
+  <p data-pid="e5ce42">The tilt comes from a triangle. A blade’s axis P is on the disc’s circle, radius R, at angle φ from the line ON. The blade moves square to OP; it is set square to NP; so its tilt from its path is the angle at P in the triangle OPN.</p>
+  <pre class="lines" data-k="ember" data-label="this page: R = 1.5 m, n = 0.6 m">
+\tan\alpha = \tfrac{n \sin\varphi}{R - n\cos\varphi} @@ the angle at P
+\varphi = 0^\circ \text{ or } 180^\circ:\ \alpha = 0 @@ blade along its path
+\varphi = 90^\circ:\ \tan\alpha = 0.4,\ \alpha \approx 21.8^\circ @@ 
+\htmlClass{new}{\varphi = 270^\circ:\ \alpha \approx -21.8^\circ} @@ tilted the other way
+  </pre>
+  <p data-pid="316781">For a small offset α is close to (n/R) sin φ. A blade at a tilt pushes the water across its path, that is along its reach from O, in proportion to the tilt. So the disc’s whole push is the average round the turn of the tilt times the reach’s direction, written as the turning arrow e to the iφ (26a3).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the average push">
+\sin\varphi \; e^{i\varphi} = \tfrac{e^{2i\varphi} - 1}{2i} @@ sine as two arrows (26k3)
+\textstyle\sum_k e^{2i\varphi_k} = 0 @@ blades spread evenly
+\text{average} = -\tfrac{1}{2i} = \tfrac{i}{2} @@ 
+\htmlClass{new}{\text{push} \propto \tfrac{n}{R}\; i} @@ a quarter turn from the offset
+  </pre>
+  <p data-pid="f3e32d">The double-angle arrows of evenly spread blades add to nothing, as 26elec5’s three swings do. What is left grows with the offset and lies square to it, a quarter turn one way or the other as the disc turns. So the push is aimed by moving N square to the push wanted, and swings round as N is carried round O.</p>
+  <p data-pid="2e6de2">Steering-point technique: <b>set each upright blade square to the line from its axis to one steering point; a blade’s tilt from its path is the angle at its axis in the triangle of axis, centre and steering point, close to the offset over the radius times the sine of the blade’s angle from the offset; adding the blades’ pushes as turning arrows leaves a push that grows with the offset and lies square to it, so moving the point sets the push’s size and direction at once.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·mech2.3.1</span><span class="ph understand">understand</span>Why does setting every blade square to the line toward one steering point give a push that lies square to that point’s offset and grows with it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26mech24">
+  <h2 class="sthead"><span class="stno">26mech24</span>A U-Tube Tuned to the Roll</h2>
+  <p data-pid="d35f1d">Evita’s cargo ship carries 21marine35’s sloshing tank: a tank high in each side, joined low across the hull by a duct. Its job is to slosh at the ship’s own rolling period. What sets the water’s period is a plain U-tube: water of length L along the tube, the same width all the way. Lift one side by s and the other falls by s, so a height of 2s pushes the whole column back.</p>
+  <pre class="lines" data-k="ember" data-label="this page: water in a U-tube">
+\text{mass } \rho A L,\ \text{push } \rho g A \cdot 2s @@ A the tube’s area
+s'' = -\tfrac{2g}{L}\, s @@ push over mass
+\htmlClass{new}{T = 2\pi\sqrt{\tfrac{L}{2g}}} @@ a sine, twice changed (21g4)
+  </pre>
+  <p data-pid="9ad641">The ship rolls once in 12 s. A plain tube with that period would need L = gT² over 2π², about 72 m of water, far wider than the ship. The duct cures it. Water in a duct narrower than the side tanks by a share A_w over A_d must run that many times faster, so it takes that many times the push to speed it, and counts as that many times its length.</p>
+  <pre class="lines" data-k="ember" data-label="this page: side tanks 18 m apart, 2.5 m of water in each">
+L = \tfrac{9.81 \times 144}{2\pi^2} \approx 71.6 \text{ m} @@ needed for 12 s
+L_\text{eff} = 2h + w\,\tfrac{A_w}{A_d} @@ two sides and the duct
+71.6 = 5 + 18 \times \tfrac{A_w}{A_d} @@ 
+\htmlClass{new}{\tfrac{A_w}{A_d} \approx 3.7} @@ a duct under a third as wide
+  </pre>
+  <p data-pid="001c23">Why tuning makes the water lag: the roll drives the water as the ground drives 26strc’s building, and the water answers by the same factor. Where the roll’s pace r over the tank’s is 1, the factor is 1 over 2iζ, which is minus i over 2ζ, a quarter turn behind. So the water stands highest on the side the ship is swinging down toward, and its weight turns against the roll (21marine35). Well below tune the factor is close to 1: the water runs to the low side with the roll and adds to it, as loose water does.</p>
+<div class="eqline c6" data-tex="r = 1:\ \tfrac{1}{2i\zeta} = -\tfrac{i}{2\zeta}\ \text{a quarter behind}"></div>
+  <p data-pid="882c98">U-tube technique: <b>water in a U-shaped tank sloshes with period 2π√(L/2g), where L is its effective length, the length of the side columns plus each narrow stretch times how many times narrower it is than the sides; choose the duct so that period equals the ship’s rolling period, and at that tune the water lags the roll by a quarter cycle and damps it, while well below tune it runs with the roll and adds to it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·mech2.4.1</span><span class="ph understand">understand</span>What sets the period of water sloshing through a U-shaped tank, how is it brought up to a ship’s slow roll, and why does tuning make the water lag a quarter of a cycle?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26mech25">
+  <h2 class="sthead"><span class="stno">26mech25</span>Moves to Watch Out For</h2>
+  <p data-pid="cb7a64">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{astern slowly: the bow follows the rudder}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; at low speed astern the rudder does little and the walk decides (26mech21)
+\text{short round against the walk, as easily}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it can be done, but every burst astern fights the turn (26mech21)
+\text{twin screws turning the same way}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; their walks add instead of cancelling, so the ship will not back straight (26mech22)
+\text{the push points the way the offset points}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the blades’ arrows leave a push square to the offset (26mech23)
+\text{tube as long as the period needs}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a narrow duct counts as many times its length, so the tank fits the ship (26mech24)
+\text{tank slower than the roll still damps}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; well below tune the water runs to the low side and adds to the roll (26mech24)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·mech2.5.1</span><span class="ph understand">understand</span>Which move above reads the push of a disc of upright blades as lying along the steering point’s offset, and where does the push truly lie?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">26·mech2.6.1</span><span class="tagq">do</span>Choose a boat’s length, a walk force and pivot points with headway and with sternway, and find how the walk’s turning effect changes as the boat stops and begins to move astern.</div>
+  <div class="chq"><span class="chid">26·mech2.6.2</span><span class="tagq">make</span>Make up a disc of upright blades with a radius and an offset, find each blade’s tilt from the triangle at several places round the turn, and add their pushes as arrows to check the direction of the whole.</div>
+  <div class="chq"><span class="chid">26·mech2.6.3</span><span class="tagq">converse</span>A tuned tank lags the roll by a quarter cycle. Decide whether water that lags the roll by a quarter cycle must come from a tank tuned to the roll, and give a reason.</div>
+  <div class="chq"><span class="chid">26·mech2.6.4</span><span class="tagq">edge</span>Say what a sloshing tank does when the ship rolls far faster than the tank can slosh, and what happens to the push of a blade disc as the steering point is carried out to the disc’s rim.</div>
+  <div class="chq"><span class="chid">26·mech2.6.5</span><span class="tagq">open</span>A ship’s rolling period changes with every loading. Say how a tank might keep itself in tune at sea without a crew, and what you would measure first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r26mech.html">← 26·mech · how fast do swings die away?</a><a href="r26nav2.html">26·nav2 · can circles on circles track a planet? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="85b496">The stern’s walk is <b>propeller walk</b>, also called the <b>paddle-wheel effect</b> or <b>transverse thrust</b>; a propeller is <b>right-handed</b> or <b>left-handed</b>; the point the ship seems to turn about is the <b>pivot point</b>; turning short round by bursts ahead and astern is a <b>standing turn</b> or <b>three-point turn</b>, and berthing on the helpful side is <b>berthing port side to</b>. Two propellers on one shaft line turning opposite ways are <b>contra-rotating propellers</b>; two shafts side by side turning opposite ways are <b>counter-rotating propellers</b>, <b>outward turning</b> when the tops of the blades move away from the centreline; turning a twin-screw ship by one ahead and one astern is <b>twin-screw manoeuvring</b>. The blade disc is a <b>cycloidal propeller</b> or <b>Voith Schneider propeller</b>, the steering point the <b>steering centre</b>, and the offset over the radius the <b>pitch ratio</b>; drives that push sideways at low speed are <b>manoeuvring thrusters</b>. The tuned tank is an <b>antiroll tank</b>; the U-shaped form a <b>U-tube tank</b> or <b>Frahm tank</b>; the side tanks are <b>wing tanks</b>, the duct the <b>cross duct</b>, and the length the water counts for its <b>effective length</b>. A tank with valves that hold the water and let it go at the right moment is a <b>controlled</b> or <b>active antiroll tank</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="468e9e">Seamen have used propeller walk to handle single-screw ships since screw propellers replaced paddle wheels in the middle of the 1800s. Contra-rotating propellers were tried on boats in the 1800s and came into wide use on pleasure boat drives in the 1980s. Ernst Schneider, an Austrian engineer, devised the cycloidal propeller in the 1920s, and the firm of J. M. Voith built the first in 1927 and fitted it to a boat in 1928. Hermann Frahm fitted U-shaped antiroll tanks to ocean liners around 1910, and the tuned tank became a standard way to steady ships that roll at sea.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

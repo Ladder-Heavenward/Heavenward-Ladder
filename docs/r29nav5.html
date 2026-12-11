@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>29·nav5 · How Much Does a Map Stretch at Each Point?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r29nav4.html">← 29·nav4 what can the sun’s place in the sky tell you?</a><a href="r29nav6.html">next: 29·nav6 what shape is the earth, exactly? →</a></p>
+  <div class="tags"><span class="tag vcls">charts and maps</span><span class="tag nav">29·nav5 · navigation</span></div>
+  <h1>How Much Does a Map Stretch at Each Point?</h1>
+  <p data-pid="08f066">How much does a map stretch at each point? 22·nav2 drew a small round patch of ground as a stretch ellipse, but only where the drawn meridians and parallels cross square. Most maps slant their meridians, and a navigator, a census office and a sky survey each need to know the stretch everywhere. With rung 28’s slope grids the ellipse comes from four partial slopes at any point. It then ranks the maps of this page: cones that keep shape or keep area, the centre-lit chart whose straight lines are the shortest routes, a cube of equal cells, a world in a square that keeps every angle but four, and a map made from tilted photographs. It reads them with 28b2’s slope grid, 28k1’s area scale, 27f’s stretched vectors, 29q’s painter’s window and 26i’s angle-keeping maps.</p>
+  <p class="gesture" data-pid="c3e741">Turn a step on the ground into a step on the map: that is a straight map, a two by two grid, at each point. Its stretched directions and their stretches are the ellipse; its determinant is the area stretch; the gap between its two stretches is the bending of shapes. Then choose the drawing rule to fix one of these: the two stretches equal, their product one, or every great circle straight.</p>
+</header>
+
+<section class="class step" data-step="29nav51">
+  <h2 class="sthead"><span class="stno">29nav51</span>The Ellipse From Four Partial Slopes</h2>
+  <p data-pid="6d2853">Claire checks the true-parallel map of 22nav23 at 60° N, a quarter turn east of its middle meridian. There the meridians slant, so 22nav21’s rule, which read the stretches off the grid lines, does not apply. She writes the map as x = Rλ cos φ, y = Rφ and takes its slope grid in λ and φ (28b2). A step east on the ground is R cos φ dλ long and a step north R dφ, so she divides the columns by those lengths to get the grid A that turns ground steps into map steps.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the grid at 60° N, λ = π/2">
+A = \begin{pmatrix} 1 & -\lambda\sin\varphi \\ 0 & 1 \end{pmatrix} @@ columns: per metre east, north
+-\lambda\sin\varphi \approx -1.360 @@ 
+\det A = 1 @@ areas true (28k1)
+A^{\mathsf T}\!A = \begin{pmatrix} 1 & -1.360 \\ -1.360 & 2.851 \end{pmatrix} @@ 
+t^2 - 3.851\,t + 1 = 0:\ t \approx 3.570,\ 0.280 @@ its stretches (27f)
+\htmlClass{new}{a \approx 1.890,\ \ b \approx 0.529,\ \ ab = 1} @@ square roots
+  </pre>
+  <p data-pid="c965e9">A ground step v becomes Av, of squared length vᵀAᵀAv. AᵀA is symmetric, so its stretched directions are square to each other (27phys4’s two-slot argument), and along them the squared length is multiplied by its two stretches. So a ground circle of radius 1 becomes an ellipse with half axes a and b, their squares the stretches of AᵀA. AᵀA is the map’s ruler grid, measured per metre of ground (29d1).</p>
+  <p data-pid="08f6ca">A direction at angle u from the long axis is drawn at angle u′ with tan u′ = (b/a) tan u. The largest turn of a direction is ω with sin ω = (a − b)/(a + b), so two directions that cross square can be drawn crossing at up to 2ω away from square. Here ω ≈ 34.2°: right angles near that corner are drawn as much as 68° off.</p>
+  <p data-pid="6743e7">Slope-grid ellipse technique: <b>divide the map’s slope grid in longitude and latitude by R cos φ and R to get the grid A from ground steps to map steps; the square roots of the two stretches of AᵀA are the half axes a and b of the stretch ellipse, along directions square to each other; ab = |det A| is the area stretch, and the largest bending of an angle is 2ω, with sin ω = (a − b)/(a + b).</b> A map keeps angles where a = b and areas where ab = 1.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·nav5.1.1</span><span class="ph understand">understand</span>How do the partial slopes of a map give the half axes of its stretch ellipse, and how are the area stretch and the bending of angles read from them?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29nav52">
+  <h2 class="sthead"><span class="stno">29nav52</span>Cones That Keep Shape or Keep Area</h2>
+  <p data-pid="1795db">Randy draws a chart of a land between 30° and 60° N on a cone. As in 22nav25, the parallels are arcs of radius ρ(φ) about one centre and the meridians are lines at angles nλ. Along a parallel the stretch is k = nρ/(R cos φ); along a meridian it is h = −ρ′/R. The grid lines cross square, so these are the ellipse’s half axes (footing 1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: two rules for the radius">
+h = k:\ \ \tfrac{\rho\prime}{\rho} = -\tfrac{n}{\cos\varphi} @@ keep shape
+\rho = F\tan^{n}\!\big(\tfrac{\pi}{4} - \tfrac{\varphi}{2}\big) @@ total of sec φ (22nav2)
+hk = 1:\ \ -n\rho\rho\prime = R^2\cos\varphi @@ keep area
+\rho = \tfrac{R}{n}\sqrt{C - 2n\sin\varphi} @@ total of cos φ
+  </pre>
+  <p data-pid="647d8b">Each rule has two knobs, n and F or n and C, so two chosen parallels can be made true, k = 1. For 30° and 60°, the shape cone needs n ≈ 0.716 and the area cone n = (sin 30° + sin 60°)/2 ≈ 0.683; 22nav25’s distance cone needed 0.699. Between the true parallels each map shrinks a little, and beyond them it swells.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the stretch at 45° and 75° N">
+\text{shape cone, } 45^\circ:\ h = k \approx 0.966 @@ area 0.933
+\text{area cone, } 45^\circ:\ k \approx 0.967,\ h \approx 1.035 @@ shapes 7% off
+\text{shape cone, } 75^\circ:\ h = k \approx 1.162 @@ 
+\htmlClass{new}{\text{area cone, } 75^\circ:\ k \approx 1.302,\ h \approx 0.768} @@ 
+  </pre>
+  <p data-pid="002fdb">Cone-chart technique: <b>a cone map draws parallels as arcs of radius ρ(φ) and meridians at angles nλ, with stretches k = nρ/(R cos φ) and h = −ρ′/R; setting h = k keeps every angle and gives ρ = F tan^n(π/4 − φ/2), setting hk = 1 keeps every area and gives ρ = (R/n)√(C − 2n sin φ), and the two constants are chosen to make two parallels true, so the errors stay small in the band between them.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·nav5.2.1</span><span class="ph understand">understand</span>How does each cone rule for the radius of a parallel come from setting the two stretches equal or their product to one, and why are two parallels made true?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29nav53">
+  <h2 class="sthead"><span class="stno">29nav53</span>Plan the Route Straight, Then Sail It in Legs</h2>
+  <p data-pid="c5ef90">Jean plans an ocean passage on the centre-lit chart, whose straight lines are great circles (22nav27). Seen as 29q1’s painter’s window, the chart touches the globe at its centre point with the eye at the earth’s centre. A great circle lies in a plane through the eye, n · P = 0, and every point of that plane is painted on one line of the window (29q1). So she rules a line between her start and her landfall.</p>
+  <p data-pid="3df19c">Her ship cannot steer a great circle; it steers headings. So she reads waypoints off the straight line every 10° of longitude and copies them onto the heading map of 22nav, where she joins them by straight lines and steers each one at a steady heading. Writing a waypoint’s latitude in her route’s plane gives it without the chart.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a route whose highest point is 45° N">
+n \cdot (\cos\varphi\cos\lambda,\ \cos\varphi\sin\lambda,\ \sin\varphi) = 0 @@ the plane
+\tan\varphi = \tan\varphi_m\cos(\lambda - \lambda_m) @@ λₘ: longitude of the top
+10^\circ, 20^\circ, 30^\circ, 40^\circ \text{ from the top}: @@ 
+44.6^\circ,\ 43.2^\circ,\ 40.9^\circ,\ 37.5^\circ @@ the waypoints
+\htmlClass{new}{\text{six legs: } 3048 \text{ nm; great circle } 3046} @@ one heading: 3099
+  </pre>
+  <p data-pid="3a7c9b">Six legs of steady heading come within 2 miles of the great circle over 3000, while one steady heading the whole way adds about 53. The legs’ headings change by roughly the convergence of the meridians between waypoints.</p>
+  <p data-pid="393e50">Plan-and-legs technique: <b>on a chart lit from the centre, every great circle is a straight line because its plane passes through the eye; rule the route, read waypoints at chosen longitudes (or from tan φ = tan φₘ cos(λ − λₘ)), copy them onto the heading map and steer each leg at a steady heading, which follows the great circle closely for a little extra distance.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·nav5.3.1</span><span class="ph understand">understand</span>Why does a chart lit from the centre of the globe draw every great circle straight, and why is the route then carried to the heading map in legs?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29nav54">
+  <h2 class="sthead"><span class="stno">29nav54</span>Six Square Faces of Equal Area</h2>
+  <p data-pid="7d0256">Evita stores a picture of the whole sky as six square arrays, one for each face of a cube round the globe. Lit from the centre, each face is a chart of the last footing (22nav28). But its cells are not equal: a cell of size dx dy on the face z = 1 covers sky of area dx dy/(1 + x² + y²)^{3/2} (29d2), so a corner cell covers 3√3 ≈ 5.2 times less sky than a centre cell. Counting stars per cell would then mislead.</p>
+  <p data-pid="4f1327">She moves the grid lines until every cell covers the same sky, one direction at a time, as 28e5 split a map into steps that change one entry each. First the columns: the sky in the strip at x, across the whole face, is a plain integral in y.</p>
+  <pre class="lines" data-k="ember" data-label="this page: columns of equal sky">
+\int_{-1}^{1}\tfrac{dy}{(1 + x^2 + y^2)^{3/2}} = \tfrac{2}{(1 + x^2)\sqrt{2 + x^2}} @@ (16)
+\text{total to } x:\ 2\arctan\tfrac{x}{\sqrt{2 + x^2}} + \tfrac{\pi}{3} @@ face: 2π/3
+u = \tfrac{6}{\pi}\arctan\tfrac{x}{\sqrt{2 + x^2}} @@ u from −1 to 1
+\htmlClass{new}{u = \pm\tfrac12 \text{ at } x \approx \pm 0.393} @@ centre columns narrower
+  </pre>
+  <p data-pid="495f16">Within each column the same is done in y: v is the share of the column’s sky below y, scaled from −1 to 1. Then equal steps in u and v cover equal sky, every cell of the face holds 4π over six times the number of cells, and the faces still meet along their edges.</p>
+  <p data-pid="a90262">Equal-cube technique: <b>light each face of a cube from the centre, then replace its coordinates by the share of the face’s sky lying left of a point and, within that column, the share lying below it; equal steps in the new coordinates cover equal areas, so six square arrays hold the globe in cells of one size.</b> The accepted design does the same with a rule that treats the two directions alike.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·nav5.4.1</span><span class="ph understand">understand</span>Why does a cube lit from the centre give cells of unequal area, and how do shares of area, taken one direction at a time, make every cell equal?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29nav55">
+  <h2 class="sthead"><span class="stno">29nav55</span>Every Angle True in a Square, but Four</h2>
+  <p data-pid="8db0ff">Sarah wants a world map that keeps every angle and tiles a wall without gaps. The far-side light of 22nav27 keeps angles and draws the northern half inside a disc, the equator its rim, as one of 29h1’s two charts: write the point as a complex number z. 26i showed that a function with a complex slope that is not 0 keeps angles, and a chain of such maps keeps them too. So she needs one from the disc onto a square.</p>
+  <pre class="lines" data-k="ember" data-label="this page: w with slope 1/√(1 − z⁴)">
+w = \textstyle\int_0^z \tfrac{dt}{\sqrt{1 - t^4}} @@ slope not 0 inside
+\text{rim: } z = e^{i\theta},\ \ dz = iz\,d\theta @@ 
+1 - z^4 = -2i\sin 2\theta\,e^{2i\theta} @@ polar form (26)
+\arg dw = \theta + \tfrac{\pi}{2} - \tfrac12\big(2\theta - \tfrac{\pi}{2}\big) @@ 0 < θ < π/2
+\htmlClass{new}{= \tfrac{3\pi}{4}:\ \text{a straight edge}} @@ 
+  </pre>
+  <p data-pid="bc6ba6">Past θ = π/2, sin 2θ changes sign, so the argument of 1 − z⁴ jumps by π and that of dw turns by π/2: a right-angled corner. The rim goes to a square with corners at the four points z⁴ = 1. Its half diagonal is the integral from 0 to 1, about 1.311, so its side is about 1.854, the same integral 24phys4 met for a pendulum let go from level.</p>
+  <p data-pid="878d13">The southern half, carried across each edge by the same formula, fills four triangles round the inner square to make a larger square, and copies of that tile the plane. Only at the four corners, all on the equator, is the slope endless and the angle-keeping lost. Other powers give other shapes: a slope of 1/(1 − z³)^{2/3} turns by 2π/3 three times and gives a triangle. Reading a place back off the map means undoing the integral, done by 13m’s root-finding steps.</p>
+  <p data-pid="2ed749">Square-world technique: <b>draw a hemisphere in a disc by the far-side light, then map the disc onto a square by w = ∫ dt/√(1 − t⁴), whose complex slope is never 0 inside, so every angle is kept; along the rim the direction of dw is fixed between the four points where t⁴ = 1 and turns by a right angle at each, so the rim becomes a square, and the other hemisphere fills the corners; angles fail only at those four points.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·nav5.5.1</span><span class="ph understand">understand</span>Why does the integral of one over the square root of one less the fourth power carry a disc onto a square while keeping angles, and where does it fail to keep them?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29nav56">
+  <h2 class="sthead"><span class="stno">29nav56</span>A Map From Tilted Photographs</h2>
+  <p data-pid="7a9405">Mike maps a wide wilderness from an aircraft at 6000 m with three cameras: one pointing straight down and two tilted to the sides so that each catches the horizon. A tilted photo is 29q1’s painter’s window turned: a point below the horizontal at angle α is painted at f tan(α − δ) below the photo’s centre, where δ is how far the camera is tilted down from level and f its focal length, 150 mm.</p>
+  <p data-pid="0c1a82">The horizon gives δ. The sea or plain at the horizon lies below level by the dip, √(2h/R) (23nav1), about 2.5° from 6000 m. So if the horizon sits 78.1 mm above the photo’s centre, the camera points down by arctan(78.1/150) plus the dip.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one tilted photo">
+\delta = \arctan\tfrac{78.1}{150} + 2.5^\circ \approx 30.0^\circ @@ tilt from the horizon
+\text{centre}:\ \alpha = 30^\circ,\ \ D = \tfrac{6000}{\tan 30^\circ} \approx 10.4 \text{ km} @@ out from below
+50 \text{ mm lower}:\ \alpha = 30^\circ + \arctan\tfrac{50}{150} \approx 48.4^\circ @@ 
+\htmlClass{new}{D = \tfrac{6000}{\tan 48.4^\circ} \approx 5.3 \text{ km}} @@ 
+  </pre>
+  <p data-pid="089005">Each point of the photo is so carried to the ground: from here on, that is <i>laying the photo flat</i>. By 29q3, a painter’s move is fixed by four points, so four ground marks seen in a photo also fix it without the horizon. Joining the three photos where they overlap maps a strip from horizon to horizon on each pass.</p>
+  <p data-pid="aca377">Tilted-photo technique: <b>a photo tilted down by δ paints a ground point seen at angle α below level at f tan(α − δ) from its centre; δ is found from the horizon’s place in the photo plus the dip for the aircraft’s height, or from four known ground points, and each point is then laid flat at distance h / tan α from below the aircraft, along its own bearing.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·nav5.6.1</span><span class="ph understand">understand</span>How does the horizon in a tilted photograph fix the camera’s tilt, and how is each point of the photograph then carried to the ground?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29nav57">
+  <h2 class="sthead"><span class="stno">29nav57</span>Moves to Watch Out For</h2>
+  <p data-pid="8475fd">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+a, b \text{ read off the grid lines on any map}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only where meridians and parallels cross square; else take the stretches of AᵀA (29nav51)
+\det A = 1, \text{ so shapes are kept}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; that keeps areas; shapes need a = b (29nav51)
+\text{one cone keeps both shape and area}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; h = k and hk = 1 together force both to 1, which no cone does over a band (29nav52)
+\text{steer the straight line on the centre-lit chart}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; it is a great circle; copy waypoints to the heading map and steer legs (29nav53)
+\text{equal cells on the face of a lit cube}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; corner cells cover about five times less; reshape by shares of area (29nav54)
+\text{tilt} = \arctan(\text{horizon height} / f)\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the visible horizon lies below level: add the dip (29nav56)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·nav5.7.1</span><span class="ph understand">understand</span>Which move above takes a map that keeps every area to keep shapes as well, and what condition on the stretch ellipse keeps shapes?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">29·nav5.8.1</span><span class="tagq">do</span>Choose a map from this page or from the earlier map annex, a latitude and a longitude, and find its stretch ellipse, area stretch and largest bending of angles there from its partial slopes.</div>
+  <div class="chq"><span class="chid">29·nav5.8.2</span><span class="tagq">make</span>Make a cone chart for a band of latitude of your own choosing, keeping shapes, and find where in the band its scale error is largest.</div>
+  <div class="chq"><span class="chid">29·nav5.8.3</span><span class="tagq">converse</span>A map that keeps every angle has equal stretches in every direction at each point. Decide whether a map with equal stretches at every point must keep every angle, and give a reason.</div>
+  <div class="chq"><span class="chid">29·nav5.8.4</span><span class="tagq">edge</span>Say what happens to the stretch ellipse of an angle-keeping square map as a point nears one of its four corners, and why no angle-keeping world map can avoid such points altogether.</div>
+  <div class="chq"><span class="chid">29·nav5.8.5</span><span class="tagq">open</span>Mapmakers still seek the world map with the least error of some kind. Choose a way to add up the stretch ellipses of a whole map into one score, and say what that score would favour and what it would hide.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r29nav4.html">← 29·nav4 · what can the sun’s place in the sky tell you?</a><a href="r29nav6.html">29·nav6 · what shape is the earth, exactly? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="4f4366">The stretch ellipse is <b>Tissot’s indicatrix</b>; a and b are the <b>principal scale factors</b>, h and k the <b>scale factors along the meridian and the parallel</b>, ab the <b>areal scale</b>, and 2ω the <b>maximum angular distortion</b>; AᵀA is the <b>first fundamental form</b> of the map, or its <b>metric tensor</b>, and finding a and b is a <b>singular value decomposition</b> of the <b>Jacobian</b>. The shape cone is the <b>Lambert conformal conic projection</b>, the area cone the <b>Albers equal-area conic projection</b>, the true parallels the <b>standard parallels</b>, and n the <b>cone constant</b>. The centre-lit chart is the <b>gnomonic projection</b>; sailing it in legs is <b>composite great-circle sailing</b> by <b>waypoints</b> transferred to a <b>Mercator chart</b>, each leg a <b>rhumb line</b>, and the top of the route its <b>vertex</b>. The cube of equal cells is the <b>quadrilateralized spherical cube</b> (the <b>COBE sky cube</b>), its lit form the <b>gnomonic cube</b>, and HEALPix a rival. The square world is the <b>Peirce quincuncial projection</b>; the integral is an <b>elliptic integral of the first kind</b> and the mapping a <b>Schwarz-Christoffel mapping</b>; related angle-keeping maps are the <b>Guyou</b> hemisphere-in-a-square, the <b>Adams hemisphere-in-a-square</b>, the <b>Lee conformal world on a tetrahedron</b>, and the <b>Littrow projection</b>. Mapping with one straight-down and two side-tilted cameras is <b>trimetrogon</b> photography, a tilted photo an <b>oblique aerial photograph</b>, laying it flat <b>rectification</b>, and the four-point fix a <b>projective transformation</b> or <b>homography</b>; oblique imagery sold commercially, such as <b>Pictometry</b>, uses the same method.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="1fa00a">Nicolas Auguste Tissot published his ellipse between 1859 and 1881. Johann Heinrich Lambert set out the angle-keeping cone in 1772, and Heinrich Christian Albers the area-keeping cone in 1805. The gnomonic map is the oldest of all, credited to Thales of Miletus in the sixth century BCE (not yet revisited). Charles Sanders Peirce published the square world in 1879, Émile Guyou his in 1887, and Oscar Adams his hemisphere in a square in 1925; Laurence Patrick Lee drew the world on a tetrahedron in 1965, and Joseph Johann von Littrow his map in 1833. F. Kenneth Chan and Ernest O’Neill built the quadrilateralized spherical cube in 1975, and it held the sky maps of the COBE satellite. Trimetrogon photography was used from the early 1940s to chart large unmapped regions, Alaska and Antarctica among them.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

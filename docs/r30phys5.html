@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30·phys5 · What Do Simple Random Rules Make in a Crowd?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r30phys4.html">← 30·phys4 how do you count clicks you can trust?</a><a href="r30phys6.html">next: 30·phys6 how far does a molecule get before it hits another? →</a></p>
+  <div class="tags"><span class="tag vcls">heat and thermodynamics</span><span class="tag phys">30·phys5 · physics</span></div>
+  <h1>What Do Simple Random Rules Make in a Crowd?</h1>
+  <p data-pid="07e412">What do simple random rules make in a crowd? One child copying a neighbour’s flag, one grain toppling off a pile, one car moving up when the space ahead is free: none of these shows anything worth watching. Thousands of them together reach agreement, build arms like a galaxy’s, set off avalanches of every size, jam, sort a jar of nuts, and pile their numbers into a semicircle. This page runs ten such rules by hand and by the techniques of rung 30: 30k’s fair games, 30n’s walks that come home, 30i4’s family lines that die out, 30p’s settled lists, 30phys1’s most ways under a fixed total, 30chem2’s share over a barrier and 27n1’s middle sum, with 22math2’s firing piles.</p>
+  <p class="gesture" data-pid="d18283">Look for the one quantity the rule keeps or the one number that decides. A share that is a fair game; a count of offspring that is above or below one; a weight that falls with every firing; a settled list in which every arrangement is equally likely; a total shared out in the most ways; a wait that matches a rhythm. The crowd’s pattern comes from that, not from anything a single unit does.</p>
+</header>
+
+<section class="class step" data-step="30phys51">
+  <h2 class="sthead"><span class="stno">30phys51</span>Copying a Neighbour Until All Agree</h2>
+  <p data-pid="d4ff09">Evita’s class stands in a ring, each child holding a red or a blue flag. Each tick, one child chosen at random looks at one of the two neighbours, chosen at random, and copies that neighbour’s flag. Nobody prefers a colour. From here on, the <i>copy rule</i> is this rule, on any network in which every place has the same number of neighbours.</p>
+  <p data-pid="8d4599">Take the count of red flags. A tick raises it by one when the chooser is blue and the neighbour red, and lowers it by one when the chooser is red and the neighbour blue. Each pair of neighbours that disagree can be picked in either order with the same chance, so the two are equally likely: the count is a fair game (30k1). It stops only when all agree.</p>
+  <pre class="lines" data-k="ember" data-label="this page: k red flags among N">
+\operatorname{E}[\text{change}] = (+1)\,q + (-1)\,q = 0 @@ each disagreeing pair, either order
+\operatorname{E}[\text{red at the end}] = k @@ stopping keeps a fair game (30k2)
+N \cdot P(\text{all red}) + 0 = k @@ 
+\htmlClass{new}{P(\text{all red}) = \tfrac{k}{N}} @@ 30k4’s ruin chance, again
+  </pre>
+  <p data-pid="f63517">Does agreement always come? On the ring, each place where red meets blue is a wall, and walls step left or right at random, vanishing in pairs when they meet. The gap between two walls is a fair walk, and a fair walk on a line comes back to 0 for sure (30n3), so on an endless line every patch of one colour sooner or later meets its end, and any stretch you watch agrees in the end. A walk in the plane also comes home for sure, so the plane agrees too; a walk in space need not, and in space both colours can last for ever. Why the plane walk comes home is carried by later rungs.</p>
+  <p data-pid="d0dcd0">Copy-rule technique: <b>under the copy rule on a network where every place has the same number of neighbours, the count of one opinion is a fair game, so on a finite network that opinion wins everything with chance equal to its starting share; on an endless line or plane the walls between opinions are fair walks that meet and vanish, so every stretch comes to agree, while in space opinions can last side by side.</b> A rule where two neighbours who agree win over the neighbours beside them also ends in agreement, faster.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·phys5.1.1</span><span class="ph understand">understand</span>Why is the count of one opinion a fair game under the copy rule, what chance does that give it of winning everything, and why does a line come to agree?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30phys52">
+  <h2 class="sthead"><span class="stno">30phys52</span>A Branching Tree With No Loops</h2>
+  <p data-pid="ba4fd4">Claire builds a model filter of tubes that branch with no loops: from each joint three tubes leave, so every joint touches three tubes, and the branching goes on and on. Each tube is open with chance p, apart from every other. Does water poured in at one joint reach the endless far end? From here on, a <i>loopless tree</i> is such a network, with z tubes at each joint.</p>
+  <p data-pid="0839a9">Arriving at a joint through one tube, there are z − 1 onward tubes, each open with chance p. So the joints reached are a family line in which each has z − 1 tries at a child (30i4), on average (z − 1)p children. The line dies out for sure when that average is 1 or less.</p>
+  <pre class="lines" data-k="ember" data-label="this page: z = 3">
+(z - 1)\,p = 1 \iff p_c = \tfrac{1}{z - 1} = \tfrac12 @@ the opening share
+Q = 1 - p + p\,Q^{2} @@ Q: the chance a branch is finite
+Q = 1 \text{ or } Q = \tfrac{1 - p}{p} @@ take the least in [0, 1] (30i4)
+p = 0.6:\ Q = \tfrac23,\ \ 1 - Q^{3} \approx 0.70 @@ the joint reaches the far end
+\htmlClass{new}{0 \text{ up to } p = \tfrac12,\ \text{then rising}} @@ a sharp start
+  </pre>
+  <p data-pid="30c0f3">The working is exact because the tree has no loops, so the branches below a joint never share a tube. On a square grid, loops join branches, and the same question has no such one-line answer.</p>
+  <p data-pid="1f493d">Loopless-tree technique: <b>on a loopless tree with z tubes at each joint, each open with chance p, the share Q of finite branches is the least root in [0, 1] of Q = 1 − p + pQ^(z − 1), so a joint reaches the endless far end with chance 1 − Q^z, which is 0 up to the opening share 1/(z − 1) and rises above it.</b> The same one-line recursion, with 30phys2’s single sum, solves the spin magnet on such a tree; that is not worked here.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·phys5.2.1</span><span class="ph understand">understand</span>Why does the opening share on a loopless tree come from a family line, and why is the working exact there and not on a grid?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30phys53">
+  <h2 class="sthead"><span class="stno">30phys53</span>Star Birth That Spreads, on Rings That Turn</h2>
+  <p data-pid="66c8d5">Randy runs a model galaxy on paper: a disc cut into rings, each ring cut into cells. A cell where stars formed this step makes each of its neighbours form stars next step with chance p; then it rests for some steps, its gas used up. Each ring turns at its own rate, as stars in a galaxy do: the inner rings go round in less time.</p>
+  <p data-pid="1b6965">A busy cell has, say, ν fresh neighbours, so on average νp children: 30i4’s family line again. Below νp = 1, every patch dies out; well above it the whole disc blazes and burns out; near it, patches last and wander.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one patch, sheared">
+\text{inner ring at } 5:\ \text{once round in } 100 \text{ Myr} @@ kpc and millions of years
+\text{outer ring at } 10:\ \text{once in } 200 \text{ Myr} @@ the same speed along the ring
+100 \text{ Myr}:\ 1 - \tfrac12 = \tfrac12 \text{ turn gained} @@ inner end on outer end
+\htmlClass{new}{\text{a straight patch becomes an arm}} @@ trailing the turn
+  </pre>
+  <p data-pid="9e2110">Spreading-birth technique: <b>let each busy cell set off each fresh neighbour with chance p and then rest; patches last only near the line where the average number of children, ν times p, is one; on rings that turn faster nearer the middle, every lasting patch is drawn out into a trailing arm, so spiral arms appear and reform with no plan behind them.</b> Arms made this way are ragged and short; the long smooth arms of some galaxies need a wave, carried by later physics.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·phys5.3.1</span><span class="ph understand">understand</span>Why do patches of star birth last only near a line of the average number of children, and how do rings turning at different rates make arms?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30phys54">
+  <h2 class="sthead"><span class="stno">30phys54</span>A Pile That Tunes Itself</h2>
+  <p data-pid="61f3c8">Jean drops grains one at a time on random squares of a grid. A square holding four grains topples: it gives one to each of its four neighbours, and a grain given past the edge is lost. 22math2 proved that firing must stop, by a weight that falls, and that the order of firing does not change the end. Here the question is what the toppling looks like.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a 3 by 3 grid, all at 3, one grain in the middle">
+\text{middle } 4 \to 0;\ \text{edges } 4 @@ the middle topples
+\text{edges } \to 0;\ \text{middle } 4,\ \text{corners } 5 @@ each edge topples
+\text{middle and corners topple} @@ 
+\htmlClass{new}{10 \text{ topplings};\ 28 - 12 = 16 \text{ grains}} @@ corners 1, edges 3, middle 0
+  </pre>
+  <p data-pid="1d20ac">From here on, an <i>avalanche</i> is the topplings set off by one dropped grain, and its size their number. From an empty grid the first grains topple nothing. Then the grid fills, and settles where grains in equal to grains lost at the edge, on average: a state with avalanches of every size, from none to the whole grid. Counted, the number of avalanches of size s falls as a power of s, so its log against log s is close to a straight line (17h).</p>
+  <p data-pid="f73315">Self-tuning technique: <b>a pile that topples at a fixed load and loses grains only at its edges, fed slowly, tunes itself to a state where avalanches of every size occur, their counts falling as a power of their size, with no knob set from outside.</b> The slope of the line is found by running the pile; its exact value is not settled.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·phys5.4.1</span><span class="ph understand">understand</span>Why does a pile that topples at a fixed load and loses grains at its edges end with avalanches of every size, and what does a straight line on a log against log picture say?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30phys55">
+  <h2 class="sthead"><span class="stno">30phys55</span>One-Way Traffic That Cannot Overtake</h2>
+  <p data-pid="3cc79b">Terry models a one-lane ring road of N cells holding M cars. Each tick, each car moves forward one cell with chance q, but only if the cell ahead is empty. From here on, the <i>no-overtaking rule</i> is this rule, and the <i>flow</i> the cars that cross a fixed line per tick.</p>
+  <p data-pid="2fa6e6">In the long run every arrangement of the cars is equally likely. A row of cars nose to tail can break up only at its front car, and can have formed only by its back car moving up: so each arrangement is left at q times its number of rows and entered at the same, and the equal list is settled (30p).</p>
+  <pre class="lines" data-k="ember" data-label="this page: flow against crowding ρ = M/N">
+P(\text{full, then empty}) \approx \rho(1 - \rho) @@ every arrangement equal
+J = q\,\rho\,(1 - \rho) @@ the flow
+\htmlClass{new}{\text{greatest at } \rho = \tfrac12:\ J = \tfrac{q}{4}} @@ fuller roads flow less
+  </pre>
+  <p data-pid="599619">Open the road: cars join at the left end with chance α when the first cell is free, and leave at the right with chance β. With q = 1, a slow entrance sets a thin road with flow α(1 − α); a slow exit backs up a crowded road with flow β(1 − β); when both are at least a half, the road carries the most it can, a quarter.</p>
+  <p data-pid="6139fb">No-overtaking technique: <b>cars moving one way that cannot pass, on a ring, settle with every arrangement equally likely, so the flow is qρ(1 − ρ), greatest at half full; on an open road the slower of entrance and exit sets the flow while both are under a half, and above that the road carries its greatest flow whatever the ends do.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·phys5.5.1</span><span class="ph understand">understand</span>Why are all arrangements equally likely for one-way traffic that cannot overtake, and why does the flow fall when the road is more than half full?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30phys56">
+  <h2 class="sthead"><span class="stno">30phys56</span>Money Passed in Random Trades</h2>
+  <p data-pid="671dc4">Sarah runs a game with a class of a hundred, each starting with 100 tokens. Each turn, two players are picked at random, put their tokens together, and split the pile by a random share, every share equally likely. The total never changes. After many turns, a few hold many tokens and many hold few. This is a model of trading, not a claim about any real economy.</p>
+  <p data-pid="a85a0d">The game is 30phys1’s question in other words: a fixed total shared among many holders, every sharing reached by trades. The pattern that can be made in the most ways under that total is a fading exponential, with energy now tokens, and the average holding in the place of kT.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the settled share">
+P(m) = \tfrac{1}{\bar m}\,e^{-m/\bar m} @@ most ways under a fixed total (30phys1)
+\bar m = 100 @@ the average holding
+P(\text{over } 300) = e^{-3} \approx 0.05 @@ about five players
+\htmlClass{new}{P(\text{under } 100) = 1 - e^{-1} \approx 0.63} @@ most below the average
+  </pre>
+  <p data-pid="8174d2">Random-trade technique: <b>when pairs of holders pool what they hold and split it at random, with the total kept, the holdings settle to a fading exponential with the average holding as its scale, the most-ways pattern for a fixed total; most end below the average because the pattern piles up near zero.</b> A rule in which each player keeps a share back before pooling narrows the pattern into a hump.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·phys5.6.1</span><span class="ph understand">understand</span>Why do random trades that keep the total settle to a fading exponential, and why do most holders end below the average?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30phys57">
+  <h2 class="sthead"><span class="stno">30phys57</span>Why the Big Nuts Rise</h2>
+  <p data-pid="982f48">Mike shakes a jar of muesli and the brazil nuts end on top, though they are heavier than the flakes. No single grain is pulled upward. Two crowd effects do it.</p>
+  <p data-pid="79caa3">First, gaps. Each shake lifts everything a little and lets it fall. While a big nut is lifted, a gap opens under it, and small pieces trickle into the gap. For the nut to fall back to where it was, a gap as wide as the nut must open under it; for a small piece, a small gap will do. A small gap is far more common than a wide one, so the small pieces fill below the nut, and the nut comes down a little higher each shake.</p>
+  <p data-pid="81312e">Second, a roll. The jar’s walls drag the grains beside them as the jar drops, so grains sink in a thin layer by the walls and rise in the middle. A big nut rises with the middle but cannot fit into the thin sinking layer, so it stays at the top while the small pieces go round.</p>
+  <p data-pid="8bb86d">Big-rise technique: <b>in a shaken mix of grains, large pieces rise because a gap wide enough for a large piece to fall back into is much rarer than a gap for a small one, so small pieces fill under each lifted large piece, and because wall drag drives a roll that rises in the middle and sinks in a layer too thin for a large piece; a heavy mix or smooth walls weaken the roll, and with light large pieces and air in the jar the order can turn over.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·phys5.7.1</span><span class="ph understand">understand</span>Why does a gap under a lifted large piece get filled by small pieces, and why can a large piece rise with a wall-driven roll and not sink with it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30phys58">
+  <h2 class="sthead"><span class="stno">30phys58</span>A Chain on a Washboard</h2>
+  <p data-pid="eeb8e2">Claire lays a chain of five balls joined by springs on a sheet ridged like a washboard, ridges a apart. One ball alone stays in a groove until pushed harder than the steepest slope can hold it back. From here on, the <i>ridge pull</i> on a ball is the push back from the slope it sits on, which goes as sin of its place across a ridge.</p>
+  <p data-pid="5a3f74">If the chain’s natural spacing is a, every ball sits at the same place across a ridge, and the chain needs five times one ball’s push. If the spacing is 1.2a and the springs are stiff, the balls sit at every fifth of a ridge.</p>
+  <pre class="lines" data-k="ember" data-label="this page: spacing 1.2a, five balls">
+\text{places: } 0,\ 0.2,\ 0.4,\ 0.6,\ 0.8 \text{ of a ridge} @@ 
+\sum \sin\big(2\pi(0.2k + s)\big) = 0 \text{ for every } s @@ evenly spaced round the circle: they balance
+\htmlClass{new}{\text{no net ridge pull: the smallest push slides it}} @@ stiff springs
+  </pre>
+  <p data-pid="b25acf">With soft springs the balls drop into grooves anyway, and the chain sticks again. So there is a spring stiffness at which a mismatched chain changes from sliding freely to sticking.</p>
+  <p data-pid="eb3ce6">Washboard-chain technique: <b>a chain of springs on a ridged floor sticks like a single ball, multiplied, when its spacing matches the ridges; when the spacing is a mismatched ratio and the springs are stiff, the balls sit at every place across a ridge and their ridge pulls cancel, so the chain slides for the smallest push; softer springs let the balls drop into grooves and the chain sticks.</b> It is the simplest picture of why two crystal faces that do not match can slide with almost no friction.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·phys5.8.1</span><span class="ph understand">understand</span>Why does a chain whose spacing matches the ridges stick, and why does a stiff mismatched chain feel no net pull from the ridges?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30phys59">
+  <h2 class="sthead"><span class="stno">30phys59</span>Noise That Helps a Weak Signal</h2>
+  <p data-pid="8a6572">Jean has a ball in one of two dips with a hump of height ΔV between them. A slow rocking, once each period T, tilts the floor one way and then the other, but too weakly to carry the ball over. Shaking adds noise of strength D, playing the part of kT, and the ball now hops at a rate set by the share over a barrier (30chem2).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the best noise">
+r = r_0\,e^{-\Delta V / D} @@ hops a second
+\text{best: one hop each half rocking: } \tfrac1r = \tfrac{T}{2} @@ hops follow the tilt
+D_{\text{best}} = \tfrac{\Delta V}{\ln(r_0 T / 2)} @@ 
+\htmlClass{new}{r_0 = 1000,\ T = 1:\ D_{\text{best}} \approx \tfrac{\Delta V}{6.2}} @@ ln 500 ≈ 6.2
+  </pre>
+  <p data-pid="59392d">With too little noise the ball never hops and the rocking is not seen. With too much it hops at random, often against the tilt. In between, its hops follow the tilt: the weak signal shows, loudest at one noise strength. From here on, that is <i>helpful noise</i>.</p>
+  <p data-pid="a1f0ab">Helpful-noise technique: <b>a system with two resting states and a hump between them, rocked by a signal too weak to cross the hump, follows the signal best at the noise strength for which the average wait between noisy hops is half the signal’s period, D = ΔV / ln(r₀T/2); less noise hides the signal and more drowns it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·phys5.9.1</span><span class="ph understand">understand</span>Why is a weak rocking signal followed best at one noise strength, and what sets that strength?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30phys510">
+  <h2 class="sthead"><span class="stno">30phys510</span>Random Grids Pile Their Stretches Into a Semicircle</h2>
+  <p data-pid="7b2bcc">Evita fills a big N by N grid with coin tosses, +1 or −1, scaled by 1/√N, mirrored across the diagonal so that the grid is symmetric. Its stretches (27f) are real numbers, as rung 31 proves for symmetric grids (31d). Plotted, thousands of them pile up into a semicircle from −2 to 2.</p>
+  <p data-pid="9c0702">Count the averages of their powers. The average of λ^k over the N stretches is the middle sum of A^k over N, since A^k stretches by λ^k and the middle sum adds the stretches (27n1). The middle sum of A^k adds a product of entries along every closed walk of k steps through the grid’s rows. Each entry averages 0, so a walk counts only if it uses each entry an even number of times.</p>
+  <pre class="lines" data-k="ember" data-label="this page: closed walks that count">
+k = 2:\ \sum a_{ij}^2 = N^2 \cdot \tfrac1N = N @@ average of λ²: 1
+k = 4:\ \text{out and back on a tree of two links} @@ two shapes: 2
+k = 6:\ \text{five shapes} @@ walks with loops fade as 1/N
+\htmlClass{new}{1,\ 2,\ 5,\ 14,\ \ldots} @@ split at the first return home
+  </pre>
+  <p data-pid="c08a45">The semicircle has the same averages. For the second, put x = 2 sin θ, a change of letter (16):</p>
+  <pre class="lines" data-k="ember" data-label="this page: the semicircle’s second average">
+\tfrac{1}{2\pi}\textstyle\int_{-2}^{2} x^2\sqrt{4 - x^2}\,dx @@ 
+= \tfrac{16}{2\pi}\textstyle\int_{-\pi/2}^{\pi/2} \sin^2\theta\cos^2\theta\,d\theta @@ dx = 2 cos θ dθ
+\htmlClass{new}{= \tfrac{16}{2\pi} \cdot \tfrac{\pi}{8} = 1} @@ the same as the walks
+  </pre>
+  <p data-pid="d5caf2">Semicircle technique: <b>a big symmetric grid of independent entries of average 0 and spread 1/N piles its stretches into the semicircle (1/2π)√(4 − x²) on [−2, 2], shown by matching averages of powers: the average of λ^k is the middle sum of A^k over N, which counts closed walks that trace a tree with each link twice, giving 1, 2, 5, 14 for k = 2, 4, 6, 8, the semicircle’s own averages.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·phys5.10.1</span><span class="ph understand">understand</span>Why does the average of a power of the stretches of a random symmetric grid count closed walks, and why do only walks that trace a tree with each link twice survive?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30phys511">
+  <h2 class="sthead"><span class="stno">30phys511</span>Moves to Watch Out For</h2>
+  <p data-pid="cbfb49">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the larger opinion always wins}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the count is a fair game: it wins with chance equal to its share (30phys51)
+p_c = \tfrac{1}{z} \text{ on a loopless tree}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; arriving by one tube leaves z − 1 onward tries: 1/(z − 1) (30phys52)
+\text{toppling order changes the avalanche’s end}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; 22math2: any order fires each square the same number of times (30phys54)
+\text{more cars, more flow}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the flow is qρ(1 − ρ), falling past half full (30phys55)
+\text{random fair splits leave everyone equal}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; they settle to a fading exponential, most below the average (30phys56)
+\text{less noise always shows a signal better}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; with too little noise the ball never hops; one noise strength is best (30phys59)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·phys5.11.1</span><span class="ph understand">understand</span>Which move above expects a rule with no preference to favour the side that starts larger, and what does the fair game say instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">30·phys5.12.1</span><span class="tagq">do</span>Run the toppling rule by hand on a small grid from a load of your choice, and record the size of each avalanche over many dropped grains.</div>
+  <div class="chq"><span class="chid">30·phys5.12.2</span><span class="tagq">make</span>Make up a loopless tree with a number of tubes at each joint, and work out its opening share and the chance a joint reaches the endless far end just above it.</div>
+  <div class="chq"><span class="chid">30·phys5.12.3</span><span class="tagq">converse</span>Under the copy rule the count of one opinion is a fair game. Decide whether every rule that makes that count a fair game must end in agreement, and give a reason or an example.</div>
+  <div class="chq"><span class="chid">30·phys5.12.4</span><span class="tagq">edge</span>Say what the no-overtaking flow does as the road empties and as it fills, and what an open road does when entrance and exit are exactly equal.</div>
+  <div class="chq"><span class="chid">30·phys5.12.5</span><span class="tagq">open</span>The slope of a self-tuning pile’s avalanche line is found by running it and is not settled exactly. Say what you would run to pin it down, and what would stop you.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r30phys4.html">← 30·phys4 · how do you count clicks you can trust?</a><a href="r30phys6.html">30·phys6 · how far does a molecule get before it hits another? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="bd5b3d">The copy rule is the <b>voter model</b>, its walls between opinions <b>coalescing random walks</b> in the <b>dual</b> picture, and the rule where an agreeing pair wins over its neighbours the <b>Sznajd model</b>. The loopless tree is the <b>Bethe lattice</b> or <b>Cayley tree</b>, z its <b>coordination number</b>, the opening share the <b>percolation threshold</b> 1/(z − 1), and the spin magnet on it the <b>Ising model</b> on the Bethe lattice. The model galaxy is <b>stochastic self-propagating star formation</b> (SSPSF), the turning of rings faster inside <b>differential rotation</b>, the trailing arms <b>flocculent spiral arms</b>, and the smooth kind <b>density waves</b>. The toppling pile is the <b>Abelian sandpile model</b> or <b>Bak-Tang-Wiesenfeld model</b>, its tuned state <b>self-organized criticality</b>, and its avalanche counts a <b>power law</b>. The no-overtaking rule is the <b>totally asymmetric simple exclusion process</b> (TASEP), the flow law the <b>current-density relation</b> or <b>fundamental diagram</b>, and the three road states the <b>low-density</b>, <b>high-density</b> and <b>maximal-current phases</b>. The trading game is a <b>kinetic exchange model</b> of wealth, its settled pattern the <b>Boltzmann-Gibbs</b> or exponential distribution, and the kept-back share a <b>saving propensity</b>. The rising nuts are the <b>Brazil nut effect</b> or <b>granular convection</b>, and the turned-over order the <b>reverse Brazil nut effect</b>. The chain on a washboard is the <b>Frenkel-Kontorova model</b>, its mismatched spacing <b>incommensurate</b>, the change from sliding to sticking the <b>Aubry transition</b>, and near-frictionless sliding <b>superlubricity</b>. Helpful noise is <b>stochastic resonance</b>, the hop rate <b>Kramers’ rate</b>. The semicircle is <b>Wigner’s semicircle law</b>, the grids <b>Wigner matrices</b>, the averages of powers <b>moments</b>, and 1, 2, 5, 14 the <b>Catalan numbers</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="28d6c5">Peter Clifford and Aidan Sudbury set out the copy rule in 1973, and Richard Holley and Thomas Liggett named it the voter model in 1975; Katarzyna Sznajd-Weron and Józef Sznajd gave their rule in 2000. Hans Bethe used the tree in 1935, and Paul Flory solved branching on it for gels in 1941. Humberto Gerola and Philip Seiden ran spreading star birth on turning rings in 1978, after Mueller and Arnett in 1976. Per Bak, Chao Tang and Kurt Wiesenfeld gave the toppling pile in 1987, and Deepak Dhar showed the order does not matter in 1990. Carolyn MacDonald, Julian Gibbs and Allen Pipkin used the no-overtaking rule in 1968, Frank Spitzer studied it in 1970, and Bernard Derrida and colleagues found the open road’s phases exactly in 1993. Adrian Drăgulescu and Victor Yakovenko and, separately, Anirban Chakraborti and Bikas Chakrabarti set out trading models in 2000. Anthony Rosato and colleagues named the Brazil nut problem in 1987, and James Knight, Heinrich Jaeger and Sidney Nagel showed the wall-driven roll in 1993. Yakov Frenkel and Tatiana Kontorova gave the chain in 1938, and Serge Aubry found its change from sliding to sticking around 1983. Roberto Benzi, Alfonso Sutera and Angelo Vulpiani proposed helpful noise in 1981. Eugene Wigner found the semicircle in 1955.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

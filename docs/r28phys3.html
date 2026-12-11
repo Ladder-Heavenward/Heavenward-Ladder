@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>28·phys3 · How Do Fields Steer a Charged Beam?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r28nav6.html">← 28·nav6 how do you chase something that moves?</a><a href="r28phys4.html">next: 28·phys4 what does a moving wire make? →</a></p>
+  <div class="tags"><span class="tag vcls">electricity and magnetism</span><span class="tag phys">28·phys3 · physics</span></div>
+  <h1>How Do Fields Steer a Charged Beam?</h1>
+  <p data-pid="0c99e8">How do fields steer a charged beam? 28phys21 found that a magnetic field pushes a moving charge sideways, and 28phys22 that it then goes round a circle in a time that does not depend on its speed. 17meas136 read particles’ kinds from their trails. This page reads a particle’s momentum from the curve of its trail, adds an electric field and finds the circle sliding, finds where a spiral along crowding field lines turns back, bends and focuses beams with plates and tubes, gathers a stiff beam with pairs of four-pole magnets, carries a whole beam through lenses as an oval of fixed area, and sizes the cavity that speeds it up. It uses 27k3’s cross product, rung 27’s grids and stretches (27g1, 27n1), rung 28’s no-spread rule (28l3) and 24c3’s map that shrinks.</p>
+  <p class="gesture" data-pid="aebcbe">Write the push qE + qv × B and split the motion: a fast circle, and whatever is left over. The magnetic part never changes the speed, so energy bookkeeping is done by the electric part alone. Near the axis every lens, gap and magnet is a 2 by 2 grid of determinant 1, so a beam is carried by multiplying grids, and its spread area is kept.</p>
+</header>
+
+<section class="class step" data-step="28phys31">
+  <h2 class="sthead"><span class="stno">28phys31</span>Momentum From the Curve of a Trail</h2>
+  <p data-pid="f8b4de">Mike’s cloud chamber sits in a magnet of 1.5 T. A source on one wall throws short, thick, straight alpha trails about 4 cm long; fast particles from the sky leave thin trails that cross the whole chamber, gently curved; slow electrons leave thin curls a few millimetres across. A thick photographic layer records the same kinds of trail and keeps them. 17meas136 read the kind from length, thickness and wandering. The curve gives a number.</p>
+  <p data-pid="246f2a">28phys22’s circle has radius r = mv/(qB), so the momentum across the field is p = qBr, whatever the particle. The radius is read from the bulge: over a chord of length L, a circle of radius r stands s ≈ L²/(8r) off the chord at the middle.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a sky trail, chord 0.2 m, bulge 10 mm">
+p = qBr,\ \ s \approx \tfrac{L^2}{8r} @@ circle (28phys22); the bulge
+r = \tfrac{0.2^2}{8 \times 0.01} = 0.5 \text{ m} @@ 
+\htmlClass{new}{p = 1.6 \times 10^{-19} \times 1.5 \times 0.5 = 1.2 \times 10^{-19}} @@ kg m/s, charge e
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: why the alpha trails look straight">
+p = \sqrt{2mK} = 1.03 \times 10^{-19} \text{ kg m/s} @@ K = 5 MeV = 8.0 × 10⁻¹³ J
+r = \tfrac{p}{2eB} \approx 0.21 \text{ m} @@ charge 2e
+\htmlClass{new}{s = \tfrac{0.04^2}{8 \times 0.21} \approx 1 \text{ mm}} @@ it stops before it bends
+  </pre>
+  <p data-pid="f481d9">The side of the bend gives the sign of the charge, by 28phys21’s sideways push, once the direction of travel is known; that comes from the radius shrinking as the particle loses momentum along the trail, or from a metal plate across the chamber, crossed faster on one side than the other. Turning a fast particle’s momentum into its energy needs rung 29. Trail technique: <b>a charged particle in a field B draws a circle whose radius r gives its momentum across the field, p = qBr, whatever its kind; read r from the bulge s ≈ L²/(8r) over a chord L, the sign of the charge from the side of the bend once the direction of travel is known from the radius shrinking, and the kind from length and thickness: heavy slow particles stop before they bend, fast light ones run long and thin.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·phys3.1.1</span><span class="ph understand">understand</span>How is a particle’s momentum read from the curve of its trail, and why can a short heavy trail look straight in a strong field?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28phys32">
+  <h2 class="sthead"><span class="stno">28phys32</span>A Circle That Slides</h2>
+  <p data-pid="0043cd">Sarah’s velocity filter has an electric field E across a beam and a magnetic field B square to both. A particle at speed E/B goes straight through, its two pushes cancelling. What does a particle at another speed do? Move to a frame sliding at a velocity v_d chosen so that the electric push is cancelled there.</p>
+  <pre class="lines" data-k="ember" data-label="this page: splitting off the slide">
+m v' = q(E + v \times B) @@ 
+v = u + v_d,\ \ E + v_d \times B = 0 @@ choose v_d
+v_d = \frac{E \times B}{B^2} @@ 27k3, E square to B
+\htmlClass{new}{m u' = q\,u \times B} @@ only a circle is left (28phys22)
+  </pre>
+  <p data-pid="1f567b">So every charged particle circles at its own rate while the centre of its circle slides at E/B along E × B, the same for every charge and mass. From here on, that centre is the particle’s <i>guiding point</i>. Electrons and cores slide together, so the slide carries no current; it is what keeps the electrons of 17space4’s gentle engines circling round their ring-shaped channel. A push F that does not grow with the charge slides the guiding point at F × B/(qB²) instead, opposite ways for opposite charges, and so makes a current.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s filter">
+E = 2 \times 10^4 \text{ V/m},\ B = 0.1 \text{ T} @@ 
+E/B = 2 \times 10^5 \text{ m/s} @@ passes straight
+\text{proton at } 10^5:\ u = 10^5,\ r = \tfrac{mu}{qB} \approx 1 \text{ cm} @@ circles
+\htmlClass{new}{\text{its guiding point slides at } 2 \times 10^5 \text{ m/s}} @@ loops of a centimetre, sliding
+  </pre>
+  <p data-pid="6fa448">Slide technique: <b>in an electric field E square to a magnetic field B, a charge moves as a circle of 28phys22 whose guiding point slides at E × B/B², of size E/B, whatever its charge and mass; a push F that does not grow with the charge slides it at F × B/(qB²), opposite ways for opposite charges.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·phys3.2.1</span><span class="ph understand">understand</span>Why does the guiding point of a charge in crossed fields slide at the same speed whatever the charge and mass, and when does a slide make a current?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28phys33">
+  <h2 class="sthead"><span class="stno">28phys33</span>Where a Spiral Turns Back</h2>
+  <p data-pid="f3b8f0">Charged particles caught in the Earth’s field spiral along its lines from north to south and back, held for years in two belts. The lines crowd together toward the poles, where the field is stronger. Where lines crowd, the field must also point a little toward the axis, by 28l3’s no-spread rule, and that part pushes the circling charge back along the line.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the push along the line, and what it keeps">
+B_\rho \approx -\tfrac{\rho}{2}\,\tfrac{dB}{dz} @@ no spread (28l3)
+F_z = -\mu\,\tfrac{dB}{dz},\ \ \mu = \tfrac{m v_\perp^2}{2B} @@ q v⊥ × B_ρ over a turn
+m v_\parallel v_\parallel' = -\mu\,B' @@ along the path
+(\mu B)' = \mu B' @@ speed kept (28phys21)
+\htmlClass{new}{B\,\mu' = 0:\ \mu \text{ is kept}} @@ and so the loop’s flux
+  </pre>
+  <p data-pid="050e78">With μ and the speed both kept, a particle crossing the weakest point at angle θ₀ to the line, where the field is B₀, turns back where B = B₀/sin²θ₀. From here on, a crowding of lines is a <i>field mirror</i>. A particle whose angle is too small never meets a strong enough field and escapes: the mirror leaks a cone round the line.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the leak cone">
+\sin^2\theta = \tfrac{v_\perp^2}{v^2} = \tfrac{B}{B_0}\sin^2\theta_0 @@ μ and v kept
+\tfrac{B_{\max}}{B_0} = 4:\ \text{held if } \theta_0 > 30^\circ @@ 
+\htmlClass{new}{\tfrac{B_{\max}}{B_0} \approx 100:\ \text{leak cone} \approx 6^\circ} @@ the Earth’s belts
+  </pre>
+  <p data-pid="be30c4">Mirror technique: <b>a charge circling in a field that changes slowly along its line keeps μ = mv⊥²/(2B), so the flux through its loop, and is pushed by −μ dB/dz toward weaker field; it turns back where B = B₀/sin²θ₀, so two crowdings hold it between them, all but those within the leak cone sin²θ₀ &lt; B₀/B_max.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·phys3.3.1</span><span class="ph understand">understand</span>Why does a charge spiralling into crowding field lines turn back, and which charges does such a mirror let escape?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28phys34">
+  <h2 class="sthead"><span class="stno">28phys34</span>Plates That Bend a Beam</h2>
+  <p data-pid="9968ef">Claire restores an old oscilloscope (14meas6). Its electron beam, sped up through 2000 V, passes between two plates 2 cm long and 0.5 cm apart, then flies 20 cm to the screen. Between the plates the beam falls sideways on a parabola like a thrown thing, and leaves on a straight line that points back to the plates’ middle. How far does 50 V on the plates move the spot?</p>
+  <pre class="lines" data-k="ember" data-label="this page: the spot’s shift">
+\tfrac12 m v^2 = eV_a @@ sped up
+\text{slope out} = \tfrac{eE}{m}\,\tfrac{\ell}{v}\,\tfrac1v = \tfrac{V_d\,\ell}{2dV_a} @@ E = V_d/d, time ℓ/v
+y = L\,\tfrac{V_d\,\ell}{2dV_a} @@ L from the plates’ middle
+\htmlClass{new}{y = \tfrac{0.2 \times 0.02 \times 50}{2 \times 0.005 \times 2000} = 1 \text{ cm}} @@ 
+  </pre>
+  <p data-pid="a7f082">Mass and charge cancel: every charged particle sped up through the same voltage follows the same path, so straight plates cannot sort masses. Bend the plates into arcs, and a particle goes round between them only if the field supplies exactly its circling push.</p>
+  <pre class="lines" data-k="ember" data-label="this page: curved plates of radius 0.1 m, 5 mm apart, 100 V">
+qE = \tfrac{mv^2}{R}:\ \tfrac{K}{q} = \tfrac{ER}{2} @@ K: energy of motion
+E = \tfrac{100}{0.005} = 2 \times 10^4 \text{ V/m} @@ 
+\htmlClass{new}{\tfrac{K}{q} = 1000 \text{ V}:\ 1 \text{ keV per charge}} @@ 
+  </pre>
+  <p data-pid="e5bf47">Plate technique: <b>a particle sped up through V_a and crossing plates of length ℓ, gap d and voltage V_d leaves on a slope V_dℓ/(2dV_a), as if bent at the plates’ middle, whatever its charge and mass; curved plates of radius R and field E pass only the energy per charge ER/2, so they sort a beam by energy, not by mass.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·phys3.4.1</span><span class="ph understand">understand</span>Why does a beam bent between straight plates follow the same path whatever its charge and mass, and what do curved plates sort by instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28phys35">
+  <h2 class="sthead"><span class="stno">28phys35</span>A Lens Made of Three Tubes</h2>
+  <p data-pid="629234">Jean’s electron gun throws a beam that spreads. A short tube between two grounded tubes, all on one axis, gathers it to a spot, whichever sign of voltage the middle tube carries. Where the field changes along the axis it must also point toward or away from the axis, by the same no-spread rule as the field mirror, and that part bends the rays.</p>
+  <p data-pid="bb0812">Let U(z) be the beam’s energy per charge on the axis and ρ a ray’s distance from it. Following the ray at speed √(2qU/m) gives a rate statement for ρ along z; the change of letter R = ρU^(1/4) clears its middle term, as two slopes by the product rule check.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the ray statement and the lens">
+m\ddot\rho = -\tfrac{q\rho}{2}\,U'' @@ no spread (28l3)
+\rho'' + \tfrac{U'}{2U}\rho' + \tfrac{U''}{4U}\rho = 0 @@ slopes along z
+R = \rho\,U^{1/4}:\ R'' = -\tfrac{3}{16}\big(\tfrac{U'}{U}\big)^2 R @@ 
+\htmlClass{new}{\tfrac1f = \tfrac{3}{16}\int \big(\tfrac{U'}{U}\big)^2 dz} @@ same U at both ends, thin lens
+  </pre>
+  <p data-pid="d21940">The integrand is a square, never below zero, so the three-tube lens always gathers, whether its middle slows the beam or speeds it. For a rough size, let U fall straight from U₀ to U₁ over a length s and rise back: each ramp gives (U₀ − U₁)²/(sU₀U₁).</p>
+  <pre class="lines" data-k="ember" data-label="this page: a 1000 V beam slowed to 500 V, ramps of 1 cm">
+\tfrac1f \approx \tfrac38\,\tfrac{(U_0 - U_1)^2}{s\,U_0U_1} @@ two straight ramps
+= \tfrac38 \times \tfrac{500^2}{0.01 \times 1000 \times 500} \approx 18.8 \text{ /m} @@ 
+\htmlClass{new}{f \approx 5 \text{ cm}} @@ a rough guide
+  </pre>
+  <p data-pid="360cd9">Three-tube technique: <b>near the axis a beam of energy per charge U(z) obeys ρ″ + (U′/2U)ρ′ + (U″/4U)ρ = 0, and with R = ρU^(1/4) a short lens with the same U at both ends has power 1/f = (3/16)∫(U′/U)² dz, which is never below zero, so a three-tube lens always gathers.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·phys3.5.1</span><span class="ph understand">understand</span>Why does a lens of three tubes always gather a beam, whether its middle tube slows the beam or speeds it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28phys36">
+  <h2 class="sthead"><span class="stno">28phys36</span>Magnets That Squeeze One Way</h2>
+  <p data-pid="599495">Terry’s proton line carries a beam whose momentum per charge is 3.3 T m, the field times the radius it would circle in (footing 1). A round lens like footing 5’s is far too weak for so stiff a beam. A four-pole magnet is stronger: its field grows straight out from the axis with gradient g.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the push of a four-pole magnet">
+B = (g\,y,\ g\,x),\ \ v = v\,\hat z @@ four poles
+F = qv \times B = qvg\,(-x,\ y) @@ 28phys21
+\Delta x' = -\tfrac{g\ell}{p/q}\,x,\ \ \Delta y' = +\tfrac{g\ell}{p/q}\,y @@ length ℓ
+\htmlClass{new}{\tfrac1f = \tfrac{g\ell}{p/q}:\ \text{gathers } x,\ \text{spreads } y} @@ 
+  </pre>
+  <p data-pid="a73f03">One magnet gathers in one plane and spreads in the other. Two of them, the second turned a quarter turn, make a pair that gathers in both: in each plane it is a gathering and a spreading lens of equal strength d apart, and 23phys35’s two-lens power, or the product of ray grids of 27phys31, is positive either way, because the ray is nearer the axis in the spreading lens.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s pair, g = 10 T/m, ℓ = 0.2 m">
+\tfrac1F = \tfrac1f - \tfrac1f + \tfrac{d}{f^2} = \tfrac{d}{f^2} @@ f then −f, or −f then f
+\tfrac1f = \tfrac{10 \times 0.2}{3.3},\ \ f \approx 1.65 \text{ m} @@ 
+\htmlClass{new}{d = 1 \text{ m}:\ F \approx 2.7 \text{ m in both planes}} @@ 
+  </pre>
+  <p data-pid="693284">A single bending magnet whose field falls gently outward also gathers both planes, but only weakly; rows of alternating pairs hold a beam far more tightly, so large rings are built from them. Six-pole magnets add a push growing as the square of the offset, to correct particles of slightly wrong momentum, which every lens focuses at the wrong distance; and four bends out and back make a detour whose length depends on momentum, which squeezes a bunch. Four-pole technique: <b>a four-pole magnet of gradient g and length ℓ is a thin lens of power gℓ/(p/q) that gathers in one plane and spreads in the other; a pair of opposite ones d apart has power d/f² in both planes, so alternating pairs hold a stiff beam far more tightly than any single bending magnet.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·phys3.6.1</span><span class="ph understand">understand</span>Why does a pair of four-pole magnets gather a beam in both planes when each one alone spreads it in one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28phys37">
+  <h2 class="sthead"><span class="stno">28phys37</span>A Beam as an Oval of Fixed Area</h2>
+  <p data-pid="df533a">Randy measures a beam at its narrowest: each particle has an offset x and a slope x′, and plotted against each other they fill an oval. A gap and a thin lens are ray grids of determinant 1 (27phys31), and a straight map scales area by its determinant (28k1), so the oval’s area never changes through gaps and lenses; 27phys33’s kept product of two rays is the same fact. From here on, the beam’s <i>spread area</i> ε is that area over π. Write the oval with a grid Σ of determinant ε², as a two-slot reading (27h5); a ray grid M carries Σ to MΣMᵀ (27g1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the beam after a gap">
+\Sigma_0 = \varepsilon\begin{pmatrix}\beta_0 & 0\\ 0 & 1/\beta_0\end{pmatrix} @@ at the narrowest
+M = \begin{pmatrix}1 & d\\ 0 & 1\end{pmatrix}:\ \Sigma_{11} = \varepsilon\big(\beta_0 + \tfrac{d^2}{\beta_0}\big) @@ a gap of d
+\varepsilon = 10^{-6},\ \beta_0 = 1:\ \text{width } \sqrt{\Sigma_{11}} = 1 \text{ mm} @@ 
+\htmlClass{new}{d = 3:\ \sqrt{10} \approx 3.2 \text{ mm}} @@ 
+  </pre>
+  <p data-pid="6e1c08">In a ring the beam passes the same lenses every lap, so one lap is a grid M of determinant 1, with stretches λ and 1/λ whose sum is its middle sum t (27n1). If |t| &lt; 2 the stretches are e^(±iμ) (26a3), powers stay bounded, and each particle swings about the axis μ/2π times a lap. If |t| &gt; 2 one stretch exceeds 1, and the beam grows until it is lost.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a cell of a gathering and a spreading magnet, gaps L">
+t = 2 - \tfrac{L^2}{f^2} @@ product of four grids
+|t| < 2 \iff f > \tfrac{L}{2} @@ 
+\htmlClass{new}{f = 2,\ L = 3:\ \cos\mu = -0.125,\ \mu \approx 97^\circ} @@ a held beam
+  </pre>
+  <p data-pid="a4738c">No gap or lens can shrink ε; only something that is not a ray grid can: light given off by the particles as they bend, a cold beam of electrons riding alongside to soak up sideways speed, or small kicks timed from measuring the beam. A source’s first spread area is set by its width times the spread of sideways speeds it gives the particles. Oval technique: <b>plot offset against slope and enclose the beam in an oval of grid Σ; carry it through gaps and lenses as MΣMᵀ, which keeps its area πε because every ray grid has determinant 1, and read the width anywhere as √Σ₁₁; a ring holds the beam when the middle sum of its one-lap grid lies between −2 and 2.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·phys3.7.1</span><span class="ph understand">understand</span>Why can no arrangement of gaps and lenses shrink the area of a beam’s oval, and what decides whether a ring holds a beam?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28phys38">
+  <h2 class="sthead"><span class="stno">28phys38</span>How Hard a Cavity Can Push</h2>
+  <p data-pid="b935f1">Joy sizes a copper cavity that gives a beam a push field of 3 MV per metre at 200 MHz. Its walls waste power, and the field at its surface must stay below the field where it sparks. From here on, the cavity’s <i>wall figure</i> r is the push voltage squared per watt wasted in the walls, for each metre of length.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the power Joy’s walls waste">
+P = \frac{V^2}{R} = \frac{E^2 L}{r} @@ r = R per metre
+r = 50 \text{ M}\Omega/\text{m}:\ \frac{(3 \times 10^6)^2}{5 \times 10^7} @@ 
+\htmlClass{new}{180 \text{ kW per metre}} @@ twice the field, four times the power
+  </pre>
+  <p data-pid="98e530">The spark field was fitted to tests as f = 1.64E²e^(−8.5/E), with f in MHz and E in MV/m. It cannot be solved for E by algebra, but rearranged it is a map that shrinks (24c3), and feeding the guess back in settles on the answer.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the spark field at 200 MHz">
+E \leftarrow \sqrt{\tfrac{f}{1.64}\,e^{8.5/E}} @@ 
+15 \to 14.66 \to 14.76 \to 14.73 @@ feed the guess back in
+\htmlClass{new}{E_k \approx 14.7 \text{ MV/m}} @@ the fitted spark field
+  </pre>
+  <p data-pid="d6f955">The surface field at the noses where the beam enters is often about twice the push field, so Joy’s 3 MV/m sits well inside the limit; designers allow the peak to reach a chosen multiple of E_k. The power comes from a tube that bunches electrons: a small voltage swing at its input speeds some and slows others, and after a drift the fast ones catch the slow ones, so the beam arrives in bunches that ring a second cavity hard. Cavity technique: <b>size a cavity by its wall figure r, which wastes E²/r watts per metre at push field E, so the power grows as the square of the field; keep the peak surface field within a chosen multiple of the fitted spark field E_k from f = 1.64E_k²e^(−8.5/E_k), found by feeding the guess back in; and feed the cavity from a tube that bunches its electrons.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·phys3.8.1</span><span class="ph understand">understand</span>How does a cavity’s wall figure set the power it needs, and how is the fitted spark field found when the law cannot be solved by algebra?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28phys39">
+  <h2 class="sthead"><span class="stno">28phys39</span>Moves to Watch Out For</h2>
+  <p data-pid="6986a6">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a straight trail, so no charge}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a short heavy trail stops before it bends (28phys31)
+\text{the slide speed depends on the mass}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; every charge slides at E/B (28phys32)
+\text{every spiralling charge turns back}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; those inside the leak cone escape (28phys33)
+\text{straight plates sort a beam by mass}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; mass and charge cancel; curved plates sort by energy per charge (28phys34)
+\text{one four-pole magnet focuses the beam}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it spreads in the other plane; use a pair (28phys36)
+\text{a lens can shrink the spread area}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; ray grids have determinant 1, so the area is kept (28phys37)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·phys3.9.1</span><span class="ph understand">understand</span>Which move above expects a lens to shrink a beam’s spread area, and why can no gap or lens do it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">28·phys3.10.1</span><span class="tagq">do</span>Choose a field and a chord, measure the bulge on a sketch of a curved trail, and find the momentum per charge of the particle that made it.</div>
+  <div class="chq"><span class="chid">28·phys3.10.2</span><span class="tagq">make</span>Design a pair of four-pole magnets for a beam of your choosing, with gradient, length and spacing, and find its focal length in both planes.</div>
+  <div class="chq"><span class="chid">28·phys3.10.3</span><span class="tagq">converse</span>A charge whose angle to the line is large enough turns back at a field mirror. Decide whether every charge that turns back must have had that angle where the field is weakest, and give a reason.</div>
+  <div class="chq"><span class="chid">28·phys3.10.4</span><span class="tagq">edge</span>Say what happens to the slide of a guiding point when the electric field is not square to the magnetic one.</div>
+  <div class="chq"><span class="chid">28·phys3.10.5</span><span class="tagq">open</span>How high a field a metal surface can hold before it sparks is not yet explained from first principles; the spark law here is fitted to tests. Say what you would measure to test it at a new frequency.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r28nav6.html">← 28·nav6 · how do you chase something that moves?</a><a href="r28phys4.html">28·phys4 · what does a moving wire make? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="878d5e">The chamber is a <b>cloud chamber</b> and the thick photographic layer a <b>nuclear emulsion</b>; the bulge is the <b>sagitta</b>, the momentum per charge p/q = Br the <b>magnetic rigidity</b> Bρ, and the push qE + qv × B the <b>Lorentz force</b>. The slide is the <b>E × B drift</b>, the guiding point the <b>guiding centre</b>, the velocity filter a <b>Wien filter</b>, and the slide from another push a <b>drift</b> such as the <b>gravitational</b> or <b>gradient drift</b>. The field mirror is a <b>magnetic mirror</b>, μ the <b>magnetic moment</b> and <b>first adiabatic invariant</b>, B_max/B₀ the <b>mirror ratio</b>, the leak cone the <b>loss cone</b>, and the Earth’s belts the <b>Van Allen radiation belts</b>. Bending by plates is <b>electrostatic deflection</b> in a <b>cathode-ray tube</b>; the curved plates are an <b>electrostatic analyzer</b>. The three-tube lens is an <b>einzel lens</b>, its ray statement the <b>paraxial ray equation</b>. The four-pole magnet is a <b>quadrupole magnet</b>, the pair a <b>quadrupole doublet</b>, and alternating pairs <b>strong focusing</b> or <b>alternating-gradient focusing</b>, against the <b>weak focusing</b> of a field with a <b>field index</b>; a repeating cell is a <b>FODO cell</b> in a <b>magnetic lattice</b>, six-pole magnets <b>sextupoles</b> correcting <b>chromaticity</b>, and the detour a <b>magnetic chicane</b>. The oval is the beam’s <b>phase-space ellipse</b>, ε its <b>emittance</b>, β, α and γ the <b>Courant-Snyder</b> or <b>Twiss parameters</b>, the swing a <b>betatron oscillation</b> and μ/2π the <b>tune</b>; the kept area follows from <b>Liouville’s</b> result. Shrinking it is <b>beam cooling</b>: <b>radiation damping</b>, <b>electron cooling</b>, <b>stochastic cooling</b>, <b>ionization cooling</b>; a source’s spread is set by its <b>mean transverse energy</b>. The wall figure is the <b>shunt impedance</b> per metre of a <b>microwave cavity</b>, the spark field the <b>Kilpatrick limit</b>, and the bunching tube a <b>klystron</b>, working by <b>velocity modulation</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="ea263c">C. T. R. Wilson built the cloud chamber in 1911, and Carl Anderson found the positron in one in 1932, telling its direction by a lead plate. Cecil Powell’s group used nuclear emulsions to find the pion in 1947. Wilhelm Wien used crossed fields to sort fast charges in 1898, and Hannes Alfvén set out the guiding centre in the 1940s. James Van Allen’s instruments on Explorer 1 found the belts in 1958. J. J. Thomson bent cathode rays with plates in 1897, the year Karl Ferdinand Braun built his tube; Hans Busch showed in 1926 that fields act as lenses for electrons. Strong focusing was found by Nicholas Christofilos in 1949 and independently by Ernest Courant, M. Stanley Livingston and Hartland Snyder in 1952, and Courant and Snyder set out the beam oval in 1958. Gersh Budker proposed electron cooling in 1966 and Simon van der Meer stochastic cooling in 1972. W. D. Kilpatrick gathered spark tests in 1957, and T. J. Boyd fitted the law used here in 1982. Russell and Sigurd Varian built the klystron in 1937.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>23·econ2 · How Much Does a Bond’s Price Move When Rates Move?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r23cvl2.html">← 23·cvl2 how hard does soil push on a wall?</a><a href="r23econ3.html">next: 23·econ3 why can a fair-looking bet shrink your money? →</a></p>
+  <div class="tags"><span class="tag vcls">accounting and finance</span><span class="tag econ">23·econ2 · economics</span></div>
+  <h1>How Much Does a Bond’s Price Move When Rates Move?</h1>
+  <p data-pid="947d86">How much does a bond’s price move when rates move? 15·econ2 priced a bond as the sum of its payments brought to today, and found that the price falls as the rate rises. It did not say by how much. Rung 23 rebuilds a function near a point from its slopes there. This page rebuilds a bond’s price as a polynomial in the change of rate: the first slope gives one number, the bond’s length in years, and the second gives its bend. With them it estimates a price move without repricing, matches what a fund holds to what it must pay so that a rate change cancels, finds the same numbers by nudging the rate one date at a time, finds how long a share lasts, screens for firms worth less than their spare cash, and measures how much of a bank’s owners’ money a loss or a rate rise takes. It uses 15econ21’s bond price, 15econ24’s rate for each date, 15econ51’s growing payments, 8econ510’s capital ratio, 13’s slopes and 23a2’s matching polynomial.</p>
+  <p class="gesture" data-pid="573ec6">Treat the price as a function of the rate and rebuild it near today’s rate: the first slope, scaled by the price, is the bond’s length in years; the second is its bend. To protect a promise to pay, hold assets with the same worth and the same length, and a little more bend. When the price has no formula, nudge the rate up and down and take the difference. Wherever owners’ money is thin, multiply the length by what is held to see how far a rate rise reaches into it.</p>
+</header>
+
+<section class="class step" data-step="23econ21">
+  <h2 class="sthead"><span class="stno">23econ21</span>The First Slope: a Bond’s Length in Years</h2>
+  <p data-pid="230e01">Jean holds a bond that pays 5 a year for ten years and 100 at the end. At a market rate of 5 per cent it is worth 100 (15econ21). She wants to know, without repricing, what a rise of one point does. The price is a function of the rate y, and its slope is found term by term (13d).</p>
+  <pre class="lines" data-k="ember" data-label="the price and its slope">
+P(y) = \sum_{t} \dfrac{C_t}{(1 + y)^t} @@ each payment brought to today
+P^{\prime}(y) = -\sum_{t} \dfrac{t\,C_t}{(1 + y)^{t + 1}} @@ the slope of each piece (13e)
+-\dfrac{P^{\prime}}{P} = \dfrac{1}{1 + y}\sum_t t\,\dfrac{C_t/(1 + y)^t}{P} @@ 
+  </pre>
+  <p data-pid="459233">The sum on the right is a weighted mean of the payment dates, each weighted by its share of today’s price (5stat6). From here on, a bond’s <i>length</i> D is that mean date in years, and its <i>stretch</i> D/(1 + y) is the share of price lost for each unit of rise in the rate.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s bond">
+D \approx 8.11 \text{ years},\ \ D/(1.05) \approx 7.72 @@ 
+\Delta P \approx -7.72 \times 0.01 \times 100 = -7.72 @@ one point up
+\htmlClass{new}{\text{estimate } 92.28;\ \text{ repriced } 92.64} @@ 
+  </pre>
+  <p data-pid="694719">A bond paying all at the end has a length equal to its life. Coupons pull the length shorter, and a higher rate shortens it further, since it shrinks the far payments’ shares most.</p>
+  <p data-pid="e09a13">Length technique: <b>a bond’s length is the mean of its payment dates weighted by each payment’s share of today’s price; the share of price lost for a small rise Δy in the rate is about the length over one plus the rate, times Δy, the first term of the price rebuilt about today’s rate.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·econ2.1.1</span><span class="ph understand">understand</span>What is a bond’s length, and why is the share of price lost for a small rise in the rate about its length over one plus the rate?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23econ22">
+  <h2 class="sthead"><span class="stno">23econ22</span>The Second Slope: the Bend</h2>
+  <p data-pid="cc429a">Jean’s estimate of 92.28 is below the true 92.64, and for a fall of a point it is again below, 107.72 against 108.11. The price curve bends upward, so its tangent line lies under it on both sides. 23a2 matches one more slope.</p>
+  <pre class="lines" data-k="ember" data-label="two terms of the rebuilt price">
+P^{\prime\prime}(y) = \sum_t \dfrac{t(t + 1)\,C_t}{(1 + y)^{t + 2}} @@ every piece positive
+\dfrac{\Delta P}{P} \approx -\dfrac{D}{1 + y}\,\Delta y + \tfrac12\,K\,\Delta y^2 @@ with K = P″/P
+  </pre>
+  <p data-pid="5a149f">From here on, a bond’s <i>bend</i> K is its second slope over its price. Every term of P″ is positive, so a bond that pays fixed amounts always bends upward: it gains more when rates fall than it loses when they rise by the same.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s bond, K ≈ 75">
++1 \text{ point}:\ 100(1 - 0.0772 + 0.00375) @@ 
+= 92.65 @@ repriced 92.64
+\htmlClass{new}{+2 \text{ points}:\ 86.06 \text{ against } 85.95} @@ still close
+  </pre>
+  <p data-pid="8ee94f">The error left over is the next term, with its slope taken somewhere between (23b1), so it grows like the cube of the move. For the small moves of a day, length alone is enough; for a large move, the bend matters.</p>
+  <p data-pid="841f4d">Bend technique: <b>a bond’s bend is its second slope with respect to the rate over its price; the share of price moved by a change Δy is about minus the stretch times Δy plus half the bend times Δy squared, and a bond of fixed payments always bends upward, gaining more from a fall in rates than it loses from an equal rise.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·econ2.2.1</span><span class="ph understand">understand</span>Why does a bond of fixed payments always bend upward, and when does the bend matter beside the length?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23econ23">
+  <h2 class="sthead"><span class="stno">23econ23</span>Holding Assets That Move as the Promise Moves</h2>
+  <p data-pid="2e5c38">Claire runs a fund that has promised 1000 in ten years. At 5 per cent that promise is worth 613.91 today. She has that much to invest, but no bond lasting exactly ten years. She buys two that pay all at the end, in five and in fifteen years, half the money in each, so the mean date is ten.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what Claire holds">
+0.5 \times 5 + 0.5 \times 15 = 10 @@ the same length
+\text{faces: } 391.76 \text{ at five},\ 638.14 \text{ at fifteen} @@ each worth 306.96 today
+  </pre>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>rate</th><th>promise</th><th>held</th><th>held less promise</th></tr>
+    <tr><td>3%</td><td>744.09</td><td>747.54</td><td>3.44</td></tr>
+    <tr><td>4%</td><td>675.56</td><td>676.34</td><td>0.77</td></tr>
+    <tr><td>5%</td><td>613.91</td><td>613.91</td><td>0</td></tr>
+    <tr><td>6%</td><td>558.39</td><td>559.02</td><td>0.63</td></tr>
+    <tr><td>7%</td><td>508.35</td><td>510.61</td><td>2.26</td></tr>
+  </table></div>
+  <p data-pid="c2e9ba">Same worth means the gap is zero now. Same length means its first slope is zero, so it is flat at today’s rate (14a1). Two payments spread either side of ten bend more than one payment at ten, so the gap bends upward and is a bottom: whichever way the rate moves, what is held stays ahead. The cover lasts only for small moves of every rate together, and must be rebalanced as time passes and rates change.</p>
+  <p data-pid="96dd6d">Matching technique: <b>to protect a promise to pay against a small change in rates, hold assets with the same worth today and the same length as the promises, and a bend at least as large; then the gap between them has a bottom at today’s rate, and a small shift of every rate together leaves the assets ahead.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·econ2.3.1</span><span class="ph understand">understand</span>Why do equal worth and equal length protect a promise against small rate changes, and what does the larger bend add?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23econ24">
+  <h2 class="sthead"><span class="stno">23econ24</span>Nudging the Rate Each Way</h2>
+  <p data-pid="3b52c2">Mike holds a bond that its issuer may pay off early, so its payments depend on the rate and no simple sum gives its slopes. He reprices it with a model at the rate nudged up and down by a small h, and uses 13a1’s chord slopes in place of the true ones.</p>
+  <pre class="lines" data-k="ember" data-label="slopes from three prices">
+D_{\text{eff}} \approx \dfrac{P_- - P_+}{2\,P\,h} @@ the stretch
+K_{\text{eff}} \approx \dfrac{P_- + P_+ - 2P}{P\,h^2} @@ the bend
+\text{value of one hundredth of a point} \approx \dfrac{P_- - P_+}{2} @@ with h of that size
+  </pre>
+  <p data-pid="c13b85">For Jean’s plain bond, nudges of a hundredth of a point give back 7.72 and 75.0, matching footings 1 and 2. A trader quotes the third line, from here on the <i>hundredth value</i>: what a holding gains when rates fall by one hundredth of a point, 0.077 for each 100 of Jean’s bond, or 772 on a holding of a million.</p>
+  <p data-pid="9b3f36">Sometimes the rate’s move is quoted as a share of itself. Then the share of price moved for each share of rate moved is the stretch times the rate, 7.72 × 0.05 ≈ 0.39 for Jean’s bond: a rise of the rate by a hundredth of itself lowers the price by about 0.39 hundredths.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s bond">
+P = 101.20,\ P_+ = 98.10,\ P_- = 103.90 @@ h = 0.005
+D_{\text{eff}} \approx \dfrac{5.80}{2 \times 101.20 \times 0.005} \approx 5.7 @@ 
+\htmlClass{new}{K_{\text{eff}} \approx \dfrac{-0.40}{101.20 \times 0.000025} \approx -158} @@ it bends down: the early pay-off caps it
+  </pre>
+  <p data-pid="925a82">Nudging technique: <b>when the price has no simple formula, reprice at the rate nudged up and down by a small h; the stretch is the fall from the lower to the higher price over twice h times the price, and the bend is the sum of the two nudged prices less twice the price, over the price times h squared.</b> A bond that can be paid off early can bend downward, unlike a plain one.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·econ2.4.1</span><span class="ph understand">understand</span>How are a bond’s stretch and bend found from three prices, and why can a bond that may be paid off early bend downward?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23econ25">
+  <h2 class="sthead"><span class="stno">23econ25</span>One Date at a Time</h2>
+  <p data-pid="a618f7">Rates for different dates do not always move together (15econ24). Short rates may rise while long ones fall. Sarah, who manages a pile of bonds, wants to know how much each date’s rate matters. She nudges the rate for one date only, keeps the others, and reprices.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s bond, date by date">
+\text{year } 10 \text{ alone}:\ 6.14 @@ the final payment
+\text{years } 1 \text{ to } 9 \text{ together}:\ 1.58 @@ the coupons
+\htmlClass{new}{6.14 + 1.58 = 7.72} @@ the whole stretch
+  </pre>
+  <p data-pid="92dbce">From here on, a <i>date stretch</i> is the share of price lost for a small rise in one date’s rate alone. Nudging every date together is the sum of nudging each, to first order (13d2), so the date stretches add up to the whole. Two holdings with the same whole stretch can carry very different date stretches, and lose differently when the curve twists.</p>
+  <p data-pid="c4df55">In practice a few dates are chosen, say two, five, ten and thirty years, and each nudge is spread to its neighbours in a tent shape so that the nudges together move every rate equally.</p>
+  <p data-pid="05803f">Date-stretch technique: <b>reprice with the rate for one date nudged and the others held to find that date’s stretch; the date stretches add to the whole stretch, and they show how a holding gains or loses when rates for different dates move by different amounts.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·econ2.5.1</span><span class="ph understand">understand</span>Why do the date stretches add up to the whole stretch, and what do they show that the whole stretch hides?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23econ26">
+  <h2 class="sthead"><span class="stno">23econ26</span>How Long a Share Lasts</h2>
+  <p data-pid="e0bc74">Evita looks at a share expected to pay 4 next year, growing 3 per cent a year forever, priced at a wanted return of 7 per cent. 15econ51 gives its price, 4 over the gap. Its stretch with respect to the wanted return follows from one slope (13d).</p>
+  <pre class="lines" data-k="ember" data-label="the stretch of a growing stream">
+P = \dfrac{C}{r - g} @@ 15econ51
+-\dfrac{1}{P}\dfrac{dP}{dr} = \dfrac{1}{r - g} @@ the slope of 1/x (13a6)
+\htmlClass{new}{\dfrac{1}{0.07 - 0.03} = 25 \text{ years}} @@ 
+  </pre>
+  <p data-pid="2845cf">A rise of one point in the wanted return takes the price from 100 to 80, a fall of a fifth; the first slope said a quarter, and the upward bend makes up the rest. A share whose payments grow fast and lie far in the future lasts longer, and moves more with rates, than a ten-year bond.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s share">
+r = 0.08:\ P = 4 / 0.05 = 80 @@ repriced
+\htmlClass{new}{-25 \times 0.01 = -25\% \text{ against } -20\%} @@ the bend matters here
+  </pre>
+  <p data-pid="946ae3">Share-length technique: <b>a share valued as a payment growing forever at g, at a wanted return r, has a stretch of one over r − g, which is long when growth is close to the wanted return; so shares of fast-growing firms move most when the wanted return moves.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·econ2.6.1</span><span class="ph understand">understand</span>Why does a share whose payments grow nearly as fast as the wanted return move so much when that return moves?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23econ27">
+  <h2 class="sthead"><span class="stno">23econ27</span>A Firm Worth Less Than Its Spare Cash</h2>
+  <p data-pid="047f80">Terry reads a small firm’s accounts. It holds cash of 30, owed by customers 25 and stock of 45, all things that turn into cash within a year. It owes 60 in all, short and long. It has 10 shares, priced at 2.50 each.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s firm">
+30 + 25 + 45 - 60 = 40 @@ quick assets less all it owes
+40 / 10 = 4 \text{ a share} @@ 
+\htmlClass{new}{2.50 < \tfrac23 \times 4 \approx 2.67} @@ passes the screen
+  </pre>
+  <p data-pid="efe120">From here on, a firm’s <i>spare cash</i> is what it holds that turns into cash within a year, less everything it owes. Buildings and machines are counted at nothing. A price below spare cash means a buyer gets the rest of the firm free, if the spare cash is real and is not spent away. The usual screen asks for a price below two thirds of it, for margin.</p>
+  <p data-pid="365c66">Spare-cash technique: <b>a firm’s spare cash is its assets that turn into cash within a year less everything it owes; a share priced below a set share of spare cash per share, often two thirds, passes the screen, with the firm’s other assets counted at nothing.</b> Such firms are rare and often shrinking; the screen picks many, expecting some to fail.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·econ2.7.1</span><span class="ph understand">understand</span>What is counted in a firm’s spare cash, and why does a price below it look cheap?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23econ28">
+  <h2 class="sthead"><span class="stno">23econ28</span>What a Bank’s Owners Can Lose</h2>
+  <p data-pid="b07d11">Randy studies a small bank. It holds loans and bonds of 100 and owes its savers 92; the owners’ part is the 8 left. From here on, its <i>stretch of owners’ money</i> is what it holds over the owners’ part: 12.5 here.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s bank">
+100 / 8 = 12.5 @@ held over owners’ part
+\text{loss that ends the owners} = 8\% @@ one over 12.5
+\htmlClass{new}{\text{a } 2\% \text{ loss takes } 25\% \text{ of theirs}} @@ 
+  </pre>
+  <p data-pid="0ed823">Rules ask for owners’ money of at least a set share of what is held, each holding first weighted by how risky it is, 8econ510’s capital ratio. A bank also asks of each line of loans whether it earns enough on the owners’ money it ties up: its income less costs less its expected loss (5stat3), over the owners’ money set aside for its bad years.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a loan book">
+\dfrac{3 - 1 - 0.5}{8} \approx 18.8\% @@ income, costs, expected loss, money set aside
+\htmlClass{new}{\text{take it if above the owners’ wanted return}} @@ 
+  </pre>
+  <p data-pid="e04306">Owners’-stretch technique: <b>a bank’s owners lose their whole part when what it holds loses one over its stretch of owners’ money, and every loss is multiplied by that stretch in their share; a line of business pays when its income less costs less expected loss, over the owners’ money set aside for it, beats the return the owners want.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·econ2.8.1</span><span class="ph understand">understand</span>Why does a small loss on what a bank holds take a large share of its owners’ money, and how is a line of loans judged against the money it ties up?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23econ29">
+  <h2 class="sthead"><span class="stno">23econ29</span>The Gap Between a Bank’s Two Lengths</h2>
+  <p data-pid="208776">Randy’s bank holds loans of length 5 years and owes savers whose deposits have length 1 year. If rates rise one point from 5 per cent, both sides fall in worth, but what it holds falls more, by footing 1, and the owners’ part takes the difference.</p>
+  <pre class="lines" data-k="ember" data-label="the owners’ part after a rate rise">
+\Delta E \approx -\Big(D_A - \tfrac{L}{A} D_L\Big) A\,\dfrac{\Delta y}{1 + y} @@ each side by footing 1
+5 - 0.92 \times 1 = 4.08 @@ the gap
+\htmlClass{new}{\Delta E \approx -4.08 \times 100 \times \tfrac{0.01}{1.05} \approx -3.9} @@ of 8
+  </pre>
+  <p data-pid="edf84f">From here on, the <i>length gap</i> is the length of what is held less the length of what is owed scaled by owed over held. One point of rates takes nearly half the owners’ part, without a single loan going bad. A bank that lends long and borrows short carries this gap, and closes it by matching, footing 3, or by swapping fixed payments for floating ones (15·econ3).</p>
+  <p data-pid="9fc3cf">Length-gap technique: <b>when rates rise by Δy, a firm’s owners’ part changes by about minus its length gap, the length of what it holds less the length of what it owes times owed over held, times what it holds, times Δy over one plus the rate; a bank that lends long and borrows short loses owners’ money when rates rise.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·econ2.9.1</span><span class="ph understand">understand</span>How does a rise in rates reduce a bank’s owners’ part when no loan goes bad, and what sets the size of the loss?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23econ210">
+  <h2 class="sthead"><span class="stno">23econ210</span>Moves to Watch Out For</h2>
+  <p data-pid="832908">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{length} = \text{years to the last payment}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only for a bond paying all at the end; coupons pull the weighted mean date shorter (23econ21)
+\text{rise and fall of a point move it alike}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a fixed bond bends upward: it gains more than it loses (23econ22)
+\text{same worth today, so the promise is safe}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the lengths must match too, and the bend be no smaller (23econ23)
+\text{length from the sum formula for an early-paid bond}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; its payments depend on the rate; nudge and reprice (23econ24)
+\text{same whole stretch, so the same risk}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it holds only when every date’s rate moves alike; compare date stretches (23econ25)
+\text{no bad loans, so the owners are safe}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a length gap loses owners’ money when rates rise (23econ29)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·econ2.10.1</span><span class="ph understand">understand</span>Which move above treats two holdings with equal worth today as equally safe, and what else must match?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">23·econ2.11.1</span><span class="tagq">do</span>Choose a bond’s coupon, life and rate, find its length and bend, and compare the two-term estimate of a price move with the repriced value.</div>
+  <div class="chq"><span class="chid">23·econ2.11.2</span><span class="tagq">make</span>Make up a promise to pay at one date and two bonds paying all at the end on either side, find the shares that match worth and length, and check the gap for rises and falls.</div>
+  <div class="chq"><span class="chid">23·econ2.11.3</span><span class="tagq">converse</span>A bond of fixed payments always bends upward. Decide whether a holding that bends upward must be made of fixed payments, and give an example or a reason.</div>
+  <div class="chq"><span class="chid">23·econ2.11.4</span><span class="tagq">edge</span>Say what a share’s length becomes as its growth rate nears the wanted return, and what that says about the formula there.</div>
+  <div class="chq"><span class="chid">23·econ2.11.5</span><span class="tagq">open</span>Matching worth, length and bend protects against an equal shift of every rate. Say what pattern of rate moves could still hurt a matched fund, and how you would test for it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r23cvl2.html">← 23·cvl2 · how hard does soil push on a wall?</a><a href="r23econ3.html">23·econ3 · why can a fair-looking bet shrink your money? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="6cdc6c">The length is the <b>Macaulay duration</b> and the stretch the <b>modified duration</b>; the bend is <b>convexity</b>. The two-term estimate is the <b>duration-convexity approximation</b>, a <b>Taylor expansion</b> of the price. Matching worth and length with greater bend is <b>immunization</b> by <b>Redington’s conditions</b>; two payments either side of the promise make a <b>barbell</b>, one at the date a <b>bullet</b>. Nudged slopes are <b>effective duration</b> and <b>effective convexity</b>; the hundredth value is the <b>DV01</b>, <b>PV01</b> or <b>basis point value</b>, a hundredth of a point being a <b>basis point</b>; the share-for-share measure is <b>yield elasticity</b>; a bond the issuer may pay off early is a <b>callable bond</b>, and its downward bend <b>negative convexity</b>. Date stretches are <b>key rate durations</b>, the tent-shaped nudges <b>key rate shifts</b>, and an uneven move of the curve a <b>non-parallel shift</b> or <b>twist</b>. A share’s length is <b>equity duration</b>, from the <b>Gordon growth model</b>. Spare cash is <b>net current asset value</b>, and the screen is <b>net-net</b> investing. The stretch of owners’ money is <b>leverage</b>, the owners’ part <b>equity</b> or <b>capital</b>, and the risk-weighted share the <b>capital adequacy ratio</b> with <b>risk-weighted assets</b>; income less costs less expected loss over the money set aside is <b>risk-adjusted return on capital</b> (RAROC), the money set aside <b>economic capital</b>. The length gap is the <b>duration gap</b>, and managing it <b>asset-liability management</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="e7eef6">Frederick Macaulay defined duration in 1938, and John Hicks found the same measure as an elasticity in 1939. Frank Redington set out immunization for life insurers in 1952. Benjamin Graham described buying below net current asset value in the 1930s and 1940s. The Basel committee’s first capital accord, with risk weights and a ratio of 8 per cent, came in 1988; RAROC was developed at Bankers Trust in the late 1970s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

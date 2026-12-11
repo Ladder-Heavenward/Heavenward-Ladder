@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>24·phys2 · What Else Swings Like a Pendulum?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r24nav5.html">← 24·nav5 how does air drag bend a flight path?</a><a href="r24phys3.html">next: 24·phys3 how does light fade and spread over many bounces? →</a></p>
+  <div class="tags"><span class="tag vcls">mechanics</span><span class="tag phys">24·phys2 · physics</span></div>
+  <h1>What Else Swings Like a Pendulum?</h1>
+  <p data-pid="5d2742">What else swings like a pendulum? A weight on a spring, a stick hung from a nail, a ball bobbing on the air in a jar, a bubble ringing in water, the needle of a slow meter, and the spinning rotor of a power station locked to the grid. Each has something that pushes it back toward rest in proportion to how far it has gone, and something heavy that overshoots. So each obeys 24h2’s steady swing, and its period is set by a stiffness and a mass. Turn that round and a timed swing measures whichever of the two is unknown: a mass, a spin sum, a gas’s squeeze, the water a bubble drags, a pulse of charge. This page uses 24h2’s steady swing, 24phys1’s spring and 24phys2’s energy, 24phys4’s wide-swing slowing, 24f1’s side-by-side areas, 17phys141’s spin sum, 16phys’s impulse and work, 19·mech’s fast squeeze, 13m8’s relative errors, 13k4’s nearby line and 21m3’s slopes backwards.</p>
+  <p class="gesture" data-pid="b96079">Find the stiffness and the mass. The stiffness is the push back for each unit of displacement; the mass is whatever has to be set moving, which may be a spin sum, or water that is not part of the body at all. Write the energy, moving plus stored, and ask it to stay the same: its slope gives the statement, and the statement is a steady swing with ω² equal to stiffness over mass. Then read the period backwards for the unknown.</p>
+</header>
+
+<section class="class step" data-step="24phys21">
+  <h2 class="sthead"><span class="stno">24phys21</span>A Load Lowers the Pitch</h2>
+  <p data-pid="a40862">Evita hangs a 0.200 kg mass on a spring and times fifty swings: 25.0 s, so one swing takes 0.500 s. She clips on a small unknown load and fifty swings take 25.5 s. By 24phys1 the period is 2π√(m/κ), so the first timing gives the spring’s stiffness and the second the new mass. By 13m8, the period’s share of change is half the mass’s share.</p>
+  <pre class="lines" data-k="ember" data-label="this page: weighing by a stopwatch">
+\kappa = \tfrac{4\pi^2 m}{T^2} = \tfrac{39.48 \times 0.200}{0.250} \approx 31.6 \text{ N/m} @@ from the first timing
+\tfrac{\Delta T}{T} = \tfrac{0.010}{0.500} = 0.02 @@ the period’s share of change
+\tfrac{\Delta m}{m} \approx 2 \times 0.02 = 0.04 @@ twice the share (13m8)
+\htmlClass{new}{\Delta m \approx 0.04 \times 200 \text{ g} = 8 \text{ g}} @@ exactly: 1.02² gives 8.08 g
+  </pre>
+  <p data-pid="ed0464">Frequency is one over the period, so a small load lowers the frequency by half its share of the mass. A quartz disc is different. 21meas83 found that a thin film lowers its rate by the whole share of the film’s mass over the disc’s, because the disc’s rate is set by its thickness and the film adds thickness: the load joins the part that sets the length of the wave, not a weight on the end of a spring.</p>
+<div class="eqline c6" data-tex="\text{spring: } \tfrac{\Delta f}{f} \approx -\tfrac12\,\tfrac{\Delta m}{m} \qquad \text{disc: } \tfrac{\Delta f}{f} \approx -\tfrac{\Delta m}{m}"></div>
+  <p data-pid="7cd29e">Load technique: <b>any swing has ω = √(stiffness/mass), so a timed swing with a known stiffness weighs, and with a known mass gives the stiffness; a small added mass lowers the frequency by half its share of the mass, and by the whole share when the load adds to what sets the length of the wave, as a film on a quartz disc does (21meas83).</b> Time many swings and divide: the error of starting and stopping the watch is shared among them all.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·phys2.1.1</span><span class="ph understand">understand</span>Why does a small load on a spring lower the frequency by half its share of the mass, and why does a film on a ringing disc lower it by the whole share?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24phys22">
+  <h2 class="sthead"><span class="stno">24phys22</span>Any Body, Swinging, and Its Sweet Spot</h2>
+  <p data-pid="67be7e">Mike hangs a metre stick from a nail through a hole at one end and lets it swing. It is not a weight on a string: every part of it swings. Its moving energy is half its spin sum about the nail times the square of its turn rate (17phys141), and its balance point, a distance d below the nail, rises as it swings. Ask the energy to stay the same, as 24phys2 did.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a body swinging from a pivot">
+E = \tfrac12 I\,\theta'^2 + m g d\,(1 - \cos\theta) @@ moving plus height (16·phys)
+E' = \theta'\,\big(I\theta'' + m g d \sin\theta\big) = 0 @@ the chain technique
+\theta'' \approx -\tfrac{m g d}{I}\,\theta @@ small swings (24phys3)
+\htmlClass{new}{T = 2\pi\sqrt{\tfrac{I}{m g d}} = 2\pi\sqrt{\tfrac{\ell}{g}},\ \ \ell = \tfrac{I}{m d}} @@ a plain pendulum of length ℓ
+  </pre>
+  <p data-pid="7845db">From here on, ℓ = I/(md) is the body’s <i>matching length</i>: the string length of a plain pendulum that keeps the same time. For the stick, 17phys141’s rod gives I = mL²/3 about its end and d = L/2. Spin sums about any pivot come from the one about the balance point: write each bit’s distance from the pivot as d plus its distance s from the balance point, and the cross term vanishes because the bits balance (15phys1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the stick, and a shifted pivot">
+\ell = \tfrac{L^2/3}{L/2} = \tfrac23 L = 0.667 \text{ m} @@ hung from its end
+T = 2\pi\sqrt{0.667/9.8} \approx 1.64 \text{ s} @@ 
+I = I_G + m d^2 @@ Σm(d + s)² with Σms = 0
+\htmlClass{new}{\ell = d + \tfrac{I_G}{m d}} @@ the same for the pivot d and for ℓ − d
+  </pre>
+  <p data-pid="de2faa">Hung instead from a hole at the matching length, the stick keeps the same time: d and ℓ − d give the same ℓ. 16meas9 met this as a pendulum with two edges. That same point is where a stick held at the pivot can hit a post and leave the hand untroubled: from here on, the <i>sweet spot</i>. Why the matching length is the sweet spot needs turning pushes, which rung 27 carries.</p>
+  <p data-pid="6c1ec8">Matching-length technique: <b>a rigid body swinging a little about a pivot a distance d above its balance point has period 2π√(I/(mgd)), the time of a plain pendulum of length ℓ = I/(md) = d + I_G/(md); pivots at d and at ℓ − d give the same period, and a blow at the distance ℓ from the pivot leaves the pivot with no jolt.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·phys2.2.1</span><span class="ph understand">understand</span>What is the matching length of a swinging body, and why do two different pivots on one line through its balance point give the same period?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24phys23">
+  <h2 class="sthead"><span class="stno">24phys23</span>Air as the Spring</h2>
+  <p data-pid="8207c4">Joy fits a glass tube of bore 16.0 mm into the neck of a 10.0 litre jar and drops in a steel ball, 16.7 g, that just fits. The ball bobs up and down on the trapped air several times before it settles. Each bob is too quick for heat to flow, so the air obeys 19·mech’s fast squeeze, pV^γ the same. A drop x squeezes the volume by Ax, and the pressure rises by γp times that share.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the ball on the air">
+\Delta p = -\gamma p\,\tfrac{A x}{V} @@ fast squeeze, small share (13m8)
+m x'' = A\,\Delta p = -\tfrac{\gamma p A^2}{V}\,x @@ a stiffness γpA²/V
+\gamma = \tfrac{4\pi^2 m V}{A^2 p\,T^2} @@ from the period
+\htmlClass{new}{T = 1.07 \text{ s}:\ \gamma \approx 1.39} @@ p = 102 140 Pa, the air plus the ball
+  </pre>
+  <p data-pid="121b39">Claire does it a second way, with no ball. She pumps a large closed bottle a little above the air outside and reads the excess on a water gauge once it has cooled back: 200 mm of water. She opens the cap for an instant, so the air rushes out and the inside falls to the outside pressure, too quickly for heat to flow; she closes it, and as the air inside warms back the excess climbs to 57 mm. Compare the first and last states, at one warmth, and the instant between them, a fast squeeze.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two pressures">
+\tfrac{p_1}{p_0} = \Big(\tfrac{v_2}{v_1}\Big)^{\gamma} = \Big(\tfrac{p_1}{p_2}\Big)^{\gamma} @@ fast, then at one warmth
+\gamma = \tfrac{\ln(p_1/p_0)}{\ln(p_1/p_2)} \approx \tfrac{h_1}{h_1 - h_2} @@ ln(1 + u) ≈ u (13k4)
+\htmlClass{new}{\gamma \approx \tfrac{200}{200 - 57} \approx 1.40} @@ 
+  </pre>
+  <p data-pid="cb5065">Squeeze-ratio technique: <b>a gas’s squeeze ratio γ is read from a fast swing or a fast release: a ball of mass m bobbing in a neck of area A on a volume V at pressure p has period 2π√(mV/(γpA²)), so γ = 4π²mV/(A²pT²); or a vessel pumped to an excess h₁, released for an instant and closed, recovers to h₂ as it warms, and γ ≈ h₁/(h₁ − h₂).</b> Both read low if the ball rubs or leaks, or if the cap stays open long enough for heat to flow.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·phys2.3.1</span><span class="ph understand">understand</span>Why does a ball bobbing on trapped air measure the gas’s squeeze ratio, and what makes the reading come out low?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24phys24">
+  <h2 class="sthead"><span class="stno">24phys24</span>Water That Moves With the Body</h2>
+  <p data-pid="24166a">Sarah lets a bubble go from the bottom of a tank. The water pushes it up with the weight of the water it displaces, and the air inside weighs almost nothing: about an eight-hundredth as much. Force over mass would start it up at some eight hundred g. Filmed, it starts at about 2g. The bubble cannot move without moving the water round it, and that water must be set moving too.</p>
+  <p data-pid="fb180b">For a ball moving at speed U through still water, the water’s moving energy is the same as if half the displaced water moved with the ball. That share comes from the shape of the flow round a ball, which rung 28 carries. From here on, the <i>carried mass</i> is that extra mass the body behaves as if it had. Ask the push’s work to equal the gain in moving energy, and take the slope (16phys).</p>
+  <pre class="lines" data-k="ember" data-label="this page: a bubble and a glass ball">
+F x = \tfrac12\big(m + \tfrac12\rho V\big)U^2 @@ work into moving energy
+F = \big(m + \tfrac12\rho V\big)\,U' @@ slope in x: U dU/dx is U′
+\text{bubble: } \rho V g = \tfrac12\rho V\,U' \Rightarrow U' = 2g @@ m almost nothing
+\htmlClass{new}{\text{glass, density } 2.5:\ U' = \tfrac{1.5}{3}\,g = 0.5\,g} @@ not 0.6 g
+  </pre>
+  <p data-pid="4fd78d">Carried mass matters only when the fluid is dense against the body. A steel ball in air carries under a ten-thousandth of its own mass; a ship rolling (21marine3) or a bubble carries a large share or most of it. Drag soon slows the bubble to a steady speed (24phys5); the carried mass sets only how it starts.</p>
+  <p data-pid="5dcf9f">Carried-mass technique: <b>a body speeding up in a fluid speeds up some of the fluid too, and behaves as if its mass were raised by a carried mass, half the displaced fluid for a ball; so the push is shared over the body plus the carried mass, and a bubble, nearly massless, starts upward at 2g.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·phys2.4.1</span><span class="ph understand">understand</span>Why does a nearly massless bubble start upward at only twice the acceleration of falling, and when can the carried mass be left out?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24phys25">
+  <h2 class="sthead"><span class="stno">24phys25</span>A Bubble That Rings</h2>
+  <p data-pid="008b48">Jean listens to a dripping tap: each drop traps a bubble, and each bubble sings a short note. A bubble breathing in and out is a swing. The water round it is the mass and the gas inside is the spring. When the bubble’s radius R grows at R′, water at distance r flows out at R′R²/r², since the same volume crosses every sphere round it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the water’s energy as the bubble breathes">
+\int_R^{\infty} \tfrac12 \rho \Big(\tfrac{R'R^2}{r^2}\Big)^2 4\pi r^2\,dr @@ every shell of water (15)
+= 2\pi\rho R^3 R'^2 @@ a carried mass 4πρR³
+\Delta p = -3\gamma p\,\tfrac{x}{R} @@ swelling by x: volume share 3x/R
+\htmlClass{new}{\text{stiffness } 4\pi R^2 \cdot \tfrac{3\gamma p}{R} = 12\pi\gamma p R} @@ push per unit of swelling
+  </pre>
+  <p data-pid="e3a450">Stiffness over carried mass gives ω², and the pitch follows. The carried mass is three times the water the bubble displaces, so a bubble rings far lower than a ball of air its size on a spring would suggest. Smaller bubbles ring higher, in proportion to one over the radius.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s bubbles">
+\omega^2 = \tfrac{12\pi\gamma p R}{4\pi\rho R^3} = \tfrac{3\gamma p}{\rho R^2} @@ 
+f = \tfrac{1}{2\pi R}\sqrt{\tfrac{3\gamma p}{\rho}} @@ 
+\htmlClass{new}{R = 1 \text{ mm}:\ f \approx \tfrac{20.6}{0.00628} \approx 3.3 \text{ kHz}} @@ γ = 1.4, p = 101 kPa, water
+  </pre>
+  <p data-pid="5a3c3e">Bubble-pitch technique: <b>a gas bubble of radius R in a liquid of density ρ at pressure p rings at f = (1/2πR)√(3γp/ρ): the gas is the spring, 12πγpR, and the liquid round it the mass, 4πρR³, three times the liquid displaced; so the pitch goes as one over the radius, and a millimetre bubble in water sings at about three kilohertz.</b> In very small bubbles the squeeze is slow enough for heat to flow and the surface pull adds stiffness, so the rule needs care below a few hundredths of a millimetre (not yet revisited).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·phys2.5.1</span><span class="ph understand">understand</span>In a ringing bubble, what plays the spring and what plays the mass, and why does the pitch go as one over the radius?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24phys26">
+  <h2 class="sthead"><span class="stno">24phys26</span>A Cavity That Falls In</h2>
+  <p data-pid="148d67">Behind a fast boat’s screw, the pressure can drop so low that the water tears open into cavities with almost nothing inside. When they are carried back to ordinary pressure, they fall in. Terry wants to know how long that takes for a cavity of radius 1 mm. There is no gas to push back, so there is no swing: only the water rushing inward, paid for by the pressure doing work on a shrinking hole.</p>
+  <pre class="lines" data-k="ember" data-label="this page: energy as the cavity shrinks from R₀ to R">
+2\pi\rho R^3 R'^2 = p \cdot \tfrac43\pi\big(R_0^3 - R^3\big) @@ water’s energy = pressure’s work
+R'^2 = \tfrac{2p}{3\rho}\Big(\tfrac{R_0^3}{R^3} - 1\Big) @@ 
+t = \int_0^{R_0} \tfrac{dR}{|R'|} @@ side by side (24f1)
+\htmlClass{new}{t = R_0\sqrt{\tfrac{3\rho}{2p}} \int_0^1 \tfrac{u^{3/2}\,du}{\sqrt{1 - u^3}}} @@ u = R/R₀
+  </pre>
+  <p data-pid="5eda09">The last area has no formula on this rung, but strips (15) give it as about 0.747, so the time is about 0.915 R₀√(ρ/p). For Terry’s cavity at ordinary air pressure that is about 0.09 ms. Near the end the wall’s speed grows as R to the power minus three halves, without limit in this account: in water, a little gas and the water’s own squeeze stop it, with a sharp jolt that pits metal over many collapses.</p>
+<div class="eqline c6" data-tex="R_0 = 1 \text{ mm}:\ 0.915 \times 0.001 \times \sqrt{\tfrac{1000}{10^5}} \approx 9.2 \times 10^{-5} \text{ s}"></div>
+  <p data-pid="25200b">Fall-in technique: <b>an empty cavity of radius R₀ in a liquid at pressure p falls in as the pressure’s work fills the moving energy of the liquid, 2πρR³R′²; the statement parts side by side, and the time to close is about 0.915 R₀√(ρ/p), with the wall speeding up without limit as the radius shrinks, until gas or the liquid’s squeeze stops it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·phys2.6.1</span><span class="ph understand">understand</span>Why does a collapsing empty cavity not swing like a bubble, and what pays for the rush of liquid inward?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24phys27">
+  <h2 class="sthead"><span class="stno">24phys27</span>A Swing That Fades, and Where to Nudge It</h2>
+  <p data-pid="0bb8da">Randy’s clock pendulum, left without its drive, swings a little less each time: its swing halves in about an hour. Air and the hinge take a push in proportion to its speed, as 24auto3’s damper does. Light damping can be handled on this rung: write the swing as a fading growth times a new function u, and the product and chain techniques leave a steady swing for u (24h2).</p>
+  <pre class="lines" data-k="ember" data-label="this page: a lightly damped swing">
+x'' + 2\beta x' + \omega_0^2 x = 0 @@ β: the fade rate
+x = e^{-\beta t} u:\ \ u'' = -(\omega_0^2 - \beta^2)\,u @@ the middle terms cancel
+Q = \tfrac{\omega_0}{2\beta}:\ \ \text{energy lost each swing} \approx \tfrac{2\pi}{Q} @@ energy fades as e^(−2βt)
+\htmlClass{new}{\text{period longer by a share} \approx \tfrac{1}{8Q^2}} @@ nearby line (13k4)
+  </pre>
+  <p data-pid="e835e5">From here on, Q is the swing’s <i>keeping number</i>: 2π times the energy it holds over the energy it loses in one swing. Randy’s pendulum, period 2 s, has Q near 8000, so damping itself stretches its period by about two parts in a thousand million. What spoils a clock is the drive that makes up the loss. A nudge Δv given where the bob is a distance x from the bottom shifts the timing, found from the angle of the swing with 21m3’s slopes backwards.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a nudge off the bottom">
+x = C\cos\psi,\ \ v = -\omega C \sin\psi @@ ψ: the angle of the swing
+\delta t = \tfrac{1}{\omega}\,\tfrac{\partial \psi}{\partial v}\,\Delta v = -\tfrac{x\,\Delta v}{\omega^2 C^2} @@ 
+x = 0:\ \delta t = 0 @@ a nudge at the bottom changes only the size
+\htmlClass{new}{\tfrac{\delta T}{T} \approx \tfrac{s}{2Q}} @@ loss made up at a share s of C off the bottom
+  </pre>
+  <p data-pid="35191f">Keeping-number technique: <b>a lightly damped swing is a fading growth e^(−βt) times a steady swing at √(ω₀² − β²); its keeping number Q = ω₀/(2β) is 2π times the energy held over the energy lost each swing; damping stretches the period only by about 1/(8Q²), but the drive that makes up the loss shifts the timing unless it acts at the bottom of the swing, by a share of the period about s/(2Q) when it acts at a share s of the swing off the bottom.</b> So a high Q makes a clock forgiving of its drive.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·phys2.7.1</span><span class="ph understand">understand</span>Why does a nudge at the bottom of a swing change its size and not its timing, and why does a high keeping number make a clock forgiving of its drive?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24phys28">
+  <h2 class="sthead"><span class="stno">24phys28</span>A Free Pendulum and a Slave</h2>
+  <p data-pid="157399">An observatory clock of the 1920s kept two pendulums. The free one swung in a sealed tank pumped down to a small share of the air, with a rod that barely grows with warmth, and did no work at all: it turned no wheels. Every half minute it took one nudge, from a small arm that dropped onto it near the bottom of its swing and rolled off. The slave, an ordinary clock pendulum, did all the counting and drove the dials, and its own count released the arm.</p>
+  <p data-pid="ddd611">After each nudge the free pendulum sent a signal back. If the slave’s count was running behind it, the slave’s next swing was quickened a little; if not, nothing happened. So the slave was set to lose a little, and was pulled back into step every half minute. The slave’s errors never build up; the free pendulum’s are what is left (not yet revisited).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the free pendulum’s errors, period 2 s, Q = 110 000, swing 2°">
+\text{loss in 30 s} = 15 \times \tfrac{2\pi}{Q} \approx 8.6 \times 10^{-4} @@ of its energy: the nudge’s size
+\tfrac{\Delta T}{T} = \tfrac{A^2}{16}:\ \ \delta\tfrac{\Delta T}{T} = \tfrac{A^2}{8}\,\tfrac{\delta A}{A} @@ 24phys4’s wide-swing slowing
+\text{nudge steady to } 10^{-4}:\ \tfrac{\delta A}{A} = 5 \times 10^{-5} @@ A² goes with the energy
+\htmlClass{new}{1.5 \times 10^{-4} \times 5 \times 10^{-5} \times 86\,400 \approx 0.7 \text{ ms a day}} @@ A = 0.035 rad
+  </pre>
+  <p data-pid="fe0f15">An arm dropped through the same height gives very nearly the same nudge every time, far steadier than a spring that runs down; the swing dips and recovers in the same way every half minute, so that dip is set right once; and a nudge near the bottom, on a swing of high Q, barely moves the timing (footing 7). Such clocks kept a few thousandths of a second a day, about a second a year, until quartz clocks passed them in the 1940s (not yet revisited).</p>
+  <p data-pid="db4364">Free-and-slave technique: <b>let one pendulum of high Q swing free of all work in steady low pressure and warmth, nudged at long, even intervals near the bottom of its swing by a drop of fixed height, and let a second pendulum do the counting, pulled back into step by a signal after each nudge; the slave’s errors are wiped out every interval, and the free pendulum’s rate changes only by the wide-swing share A²/8 times the share of change in its swing, which a steady nudge keeps tiny.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·phys2.8.1</span><span class="ph understand">understand</span>In a clock with a free pendulum and a slave, why do the slave’s errors not build up, and what sets how steady the free pendulum stays?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24phys29">
+  <h2 class="sthead"><span class="stno">24phys29</span>A Pulse Read by the First Throw</h2>
+  <p data-pid="66816e">Claire wants the charge in a short pulse of current, over in a hundredth of a second. She uses a moving-coil meter (9meas6) made slow on purpose: a heavy coil on a weak spring, swinging once in about ten seconds. The coil is pushed in proportion to the current, G times i, and its spring pulls back cθ. The push does work at G i θ′, so the energy’s slope gives the statement.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a pulse, then a free swing">
+I\theta'' + c\,\theta = G\,i(t) @@ energy’s slope over θ′
+\theta'(0^+) = \tfrac{G}{I}\int i\,dt = \tfrac{G\,Q}{I} @@ the pulse ends before θ moves (16phys)
+\theta_{\max} = \tfrac{\theta'(0^+)}{\omega_n} = \tfrac{G\,Q}{\sqrt{c\,I}} @@ 24h2, ω_n = √(c/I)
+\htmlClass{new}{\theta_{\max} \propto Q} @@ the first throw counts the charge
+  </pre>
+  <p data-pid="c160c9">Claire sets the scale with a known charge: a 1.00 μF capacitor charged to 40.0 V holds 40.0 μC (17phys13), and discharged through the coil it throws the spot 80 mm along the scale. Any later throw reads the charge at 0.500 μC per millimetre. The first throw is a little short because the swing fades over its first quarter; the ratio of two throws the same way gives the fade, and the correction.</p>
+  <p data-pid="eceb57">From here on, a loop’s <i>flux</i> is the field across it times its area, and a coil of N turns makes a voltage N times the rate the flux changes, as 17meas6’s magnet meter uses. Pull a small coil out of a field and the charge through the circuit, resistance R, is an area of current: N times the change of flux over R, however fast the pull.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a search coil in a magnet’s gap">
+Q = \int \tfrac{N\Phi'}{R}\,dt = \tfrac{N\,\Delta\Phi}{R} @@ area is a change
+N = 100,\ a = 1.00 \text{ cm}^2,\ R = 50.0\ \Omega @@ 
+\text{throw } 80 \text{ mm}:\ Q = 40.0\ \mu\text{C} @@ the scale from the capacitor
+\htmlClass{new}{B = \tfrac{Q R}{N a} = \tfrac{40 \times 10^{-6} \times 50}{100 \times 10^{-4}} = 0.20 \text{ T}} @@ 
+  </pre>
+  <p data-pid="02606a">Throw technique: <b>a slow coil meter given a pulse much shorter than its swing takes a turn rate in proportion to the pulse’s charge, so its first throw is in proportion to the charge, set to scale by a known capacitor’s discharge and corrected for the fade of the first quarter swing; a search coil of N turns pulled out of a field sends a charge N ΔΦ/R, so the throw reads the field.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·phys2.9.1</span><span class="ph understand">understand</span>Why is the first throw of a slow coil meter in proportion to the charge of a short pulse, whatever the pulse’s shape?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24phys210">
+  <h2 class="sthead"><span class="stno">24phys210</span>A Power Station Swings Against the Grid</h2>
+  <p data-pid="aca5a4">A two-pole generator turns at exactly 50 turns a second, in step with the grid. Its rotor runs a little ahead of the grid by an angle δ, and the power it sends grows with that angle: Pmax sin δ, a rule that a later rung’s turning arrows explain. The turbine puts in Pm. Any gap between power in and out speeds or slows the rotor: the rate of change of its moving energy, I ω_s δ″, is Pm less the power sent.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Pmax = 1000 MW, Pm = 500 MW, M = Iω_s = 15.9 MJ·s">
+M\,\delta'' = P_m - P_{\max}\sin\delta @@ a pendulum with a steady push
+\sin\delta_0 = \tfrac{500}{1000}:\ \delta_0 = 30^\circ @@ the resting angle
+\delta'' \approx -\tfrac{P_{\max}\cos\delta_0}{M}\,(\delta - \delta_0) @@ nearby line (13k4)
+\htmlClass{new}{\omega = \sqrt{866/15.9} \approx 7.4:\ \text{about } 1.2 \text{ Hz}} @@ the rotor’s swing
+  </pre>
+  <p data-pid="fa2fe0">A short circuit on the line drops the power sent to nearly nothing, and the rotor speeds ahead. Breakers clear it, and the power sent returns. Multiply the statement by δ′ and take areas, as for 24phys2’s energy: the rotor’s extra moving energy is the area between Pm and the power sent. It comes back to step only if the area it can pay back past clearing is at least the area gained during the short circuit. From here on, the angle at which the two areas are just equal is the <i>last clearing angle</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: equal areas">
+P_m(\delta_c - \delta_0) = \int_{\delta_c}^{\pi - \delta_0} (P_{\max}\sin\delta - P_m)\,d\delta @@ gained = paid back
+\cos\delta_c = (\pi - 2\delta_0)\sin\delta_0 - \cos\delta_0 @@ 
+= 1.047 \times 0.5 - 0.866 = 0.181:\ \delta_c \approx 79.6^\circ @@ 
+\htmlClass{new}{t_c = \sqrt{\tfrac{2M(\delta_c - \delta_0)}{P_m}} = \sqrt{\tfrac{2 \times 15.9 \times 0.865}{500}} \approx 0.23 \text{ s}} @@ δ″ = Pm/M while shorted
+  </pre>
+  <p data-pid="4c39f9">Equal-area technique: <b>a generator’s angle ahead of the grid obeys M δ″ = Pm − Pmax sin δ, a pendulum with a steady push, swinging about sin δ₀ = Pm/Pmax at about √(Pmax cos δ₀/M); after a short circuit it returns to step only if the area between Pm and the power sent, gained before clearing, is no more than the area it can pay back after, which gives the last clearing angle and, from δ″ = Pm/M while the power is cut, the last clearing time.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·phys2.10.1</span><span class="ph understand">understand</span>Why must the area gained before a short circuit is cleared be matched by an area paid back afterwards, and what does that give the breaker?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24phys211">
+  <h2 class="sthead"><span class="stno">24phys211</span>Moves to Watch Out For</h2>
+  <p data-pid="6ed3f4">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{period up } 2\% \Rightarrow \text{mass up } 2\%\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the period goes as the root of the mass: the mass is up twice the share (24phys21)
+\text{stick of length } L \text{ swings like a string of } L\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; its matching length is I/(md), two thirds of L from an end (24phys22)
+\text{bubble starts at buoyancy over gas mass}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it must move water too: half the displaced water is carried, so 2g (24phys24)
+\text{damping is what spoils a good clock}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; damping stretches the period by 1/(8Q²); the drive off the bottom does the harm (24phys27)
+\text{throw read before the pulse ends}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the throw counts the charge only if the pulse is over before the coil moves (24phys29)
+\text{clear when the rotor reaches } 90^\circ\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the last clearing angle comes from equal areas, about 80° here, and later is too late (24phys210)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·phys2.11.1</span><span class="ph understand">understand</span>Which move above treats a swing’s period as if it grew in proportion to its mass, and what is the right share?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">24·phys2.12.1</span><span class="tagq">do</span>Choose a rigid body and a pivot, find its spin sum about its balance point, and find the pivot distance that makes its period shortest, and the period there.</div>
+  <div class="chq"><span class="chid">24·phys2.12.2</span><span class="tagq">make</span>Make up a jar, a neck and a ball, predict the bobbing period for a gas of known squeeze ratio, and check that reading the period back gives the ratio again.</div>
+  <div class="chq"><span class="chid">24·phys2.12.3</span><span class="tagq">converse</span>A swing whose period is the same for all sizes has a push back in proportion to the displacement. Decide whether a swing whose period depends on its size must have a push that is not in proportion, and give a reason.</div>
+  <div class="chq"><span class="chid">24·phys2.12.4</span><span class="tagq">edge</span>Say what happens to the light-damping account as the fade rate approaches the turn rate, and what the swing does at and past that edge.</div>
+  <div class="chq"><span class="chid">24·phys2.12.5</span><span class="tagq">open</span>A free pendulum is limited by how steadily it is nudged and by the air and warmth around it. Say what you would change first to make a pendulum clock still steadier, and how you would test whether it helped.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r24nav5.html">← 24·nav5 · how does air drag bend a flight path?</a><a href="r24phys3.html">24·phys3 · how does light fade and spread over many bounces? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="446eb9">Timing a swing to weigh is the principle of the <b>vibrating mass balance</b>; the disc is a <b>quartz crystal microbalance</b> and its mass rule the <b>Sauerbrey equation</b>. A rigid body swinging on a pivot is a <b>compound pendulum</b> or <b>physical pendulum</b>; the matching length is the <b>length of the equivalent simple pendulum</b>, its far end the <b>centre of oscillation</b>, and the sweet spot the <b>centre of percussion</b>; I = I_G + md² is the <b>parallel axis</b> rule. The squeeze ratio is the <b>heat capacity ratio</b> or <b>adiabatic index</b> γ; the bobbing ball is <b>Rüchardt’s experiment</b> and the two pressures the <b>Clément-Desormes experiment</b>. The carried mass is the <b>added mass</b> or <b>virtual mass</b>. The bubble’s ringing is the <b>Minnaert resonance</b>, the fall-in the <b>Rayleigh collapse</b> and its time the <b>Rayleigh collapse time</b>, and the tearing of water at low pressure <b>cavitation</b>. The keeping number is the <b>quality factor</b> Q, and the rule that a nudge at the bottom does not change the timing <b>Airy’s condition</b>; the timing shift from the drive is the <b>escapement error</b>, and the wide-swing slowing the <b>circular error</b>. The free and slave pair is the <b>Shortt-Synchronome clock</b>, with a <b>free pendulum</b>, a <b>slave clock</b>, a <b>gravity arm</b> and a <b>hit-and-miss synchroniser</b>; such clocks are <b>precision pendulum clocks</b>. The slow coil meter is a <b>ballistic galvanometer</b>, its first throw the <b>ballistic throw</b>, the fade the <b>logarithmic decrement</b>, and the small coil a <b>search coil</b> or <b>flip coil</b>; a coil’s voltage from changing flux is <b>Faraday’s law of induction</b>. The rotor’s statement is the <b>swing equation</b>, δ the <b>rotor angle</b> or <b>power angle</b>, M the <b>inertia constant</b> times its scale, the area rule the <b>equal area criterion</b>, and the last clearing angle and time the <b>critical clearing angle</b> and <b>critical clearing time</b>; staying in step after a short circuit is <b>transient stability</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="cc0b58">Christiaan Huygens found the centre of oscillation of a swinging body in his Horologium Oscillatorium of 1673, and Henry Kater used two matching pivots to measure gravity in 1817. Eduard Rüchardt published the bobbing ball in 1929; Nicolas Clément and Charles Desormes made the two-pressure measurement in 1819. George Gabriel Stokes and others worked out added mass in the nineteenth century. Lord Rayleigh found the collapse time in 1917, and Marcel Minnaert explained the bubble’s pitch in 1933. George Biddell Airy analysed how a drive disturbs a pendulum in 1826. William Hamilton Shortt designed the free pendulum clock with the Synchronome Company of Frank Hope-Jones in 1921. Ballistic galvanometers were in use from the middle of the nineteenth century. The equal area criterion for power stations was worked out in the 1920s and 1930s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

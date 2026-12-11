@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>22·stat3 · How Do You Judge a Batch by Testing a Few?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r22stat2.html">← 22·stat2 why are some boxes always empty?</a><a href="r22stat4.html">next: 22·stat4 how do you watch a process for trouble? →</a></p>
+  <div class="tags"><span class="tag vcls">quality control</span><span class="tag stat">22·stat3 · statistics</span></div>
+  <h1>How Do You Judge a Batch by Testing a Few?</h1>
+  <p data-pid="b01f46">How do you judge a batch by testing a few? A crate of ten thousand washers arrives, and nobody will gauge them all. A pallet of rice bags must hold what the labels say, and opening every bag would leave nothing to sell. A wafer of chips comes off the line, and each chip runs a little faster or slower than its neighbours. This page takes a sample, counts the bad ones, and reads the count with 22stat1’s rare count to find the chance that a good lot passes and a bad lot fails; then it chooses a plan from two promises, saves testing with a second sample, works the rule for packed goods by weight, and predicts the spread of chips from the count of atoms under each switch.</p>
+  <p class="gesture" data-pid="57fbe7">Write the rule down before the sample is drawn: how many to test, how many bad ones may pass. Then the chance of passing is a function of the lot’s true share of bad ones, and you can read it for any share, good or bad. Where the thing is a measurement, not a count, the mean and spread of the sample play the same part, with a margin for the sample’s own scatter.</p>
+</header>
+
+<section class="class step" data-step="22stat31">
+  <h2 class="sthead"><span class="stno">22stat31</span>One Sample, One Number Allowed</h2>
+  <p data-pid="90d0b4">Claire buys washers in crates of 10 000. Her rule: draw 50 at random (6stat1), gauge them, and accept the crate if at most 1 is out of size; otherwise send it back. Whether a crate passes depends on luck as well as on its true share p of bad washers.</p>
+  <p data-pid="076f52">The count of bad washers in the sample is a binomial count (4·stat). With 50 draws and a small p it is close to a rare count with λ = 50p (22stat1), and the chance of passing is the chance of 0 or 1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the chance a crate passes">
+P(\text{pass}) = e^{-\lambda}(1 + \lambda),\ \lambda = 50p @@ zero or one bad (22stat1)
+p = 1\%:\ e^{-0.5}(1.5) \approx 0.91 @@ 
+p = 2\%:\ e^{-1}(2) \approx 0.74 @@ 
+p = 5\%:\ e^{-2.5}(3.5) \approx 0.29 @@ 
+\htmlClass{new}{p = 8\%:\ e^{-4}(5) \approx 0.09} @@ 
+  </pre>
+  <p data-pid="943e21">So a crate with one washer in a hundred bad still fails nearly one time in ten, and a crate with one in twenty bad still passes nearly three times in ten. From here on, the <i>pass curve</i> of a plan is its chance of passing a lot, as a function of the lot’s true share of bad items. No plan short of testing everything makes it a clean step.</p>
+  <p data-pid="b847a9">Pass-curve technique: <b>a sampling plan draws n items at random and accepts the lot if at most c are bad; its chance of passing a lot with true share p is the binomial chance of c or fewer, close to e^(−np)(1 + np + ⋯ + (np)ᶜ/c!) when p is small, and that function of p, the pass curve, says how often good lots fail and bad lots pass.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·stat3.1.1</span><span class="ph understand">understand</span>What does a plan’s pass curve show, and why can no plan that tests only a sample make it a clean step?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22stat32">
+  <h2 class="sthead"><span class="stno">22stat32</span>Choosing the Plan From Two Promises</h2>
+  <p data-pid="9d84d9">Claire’s supplier asks for a promise: crates with 1% bad should pass at least 95 times in 100. Claire wants her own: crates with 5% bad should pass at most 10 times in 100. She looks for the smallest n and c that keep both.</p>
+  <p data-pid="b68243">For each c, the second promise sets the least n, since a larger sample catches more; then she checks the first promise at that n.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the smallest plan that keeps both">
+c = 1:\ n = 78,\ \text{pass at } 1\% \approx 0.82 @@ too harsh on good crates
+c = 2:\ n = 107,\ \text{pass at } 1\% \approx 0.91 @@ still too harsh
+c = 3:\ n = 134,\ \text{pass at } 1\% \approx 0.95 @@ both kept
+\htmlClass{new}{\text{plan: } 134 \text{ drawn, } 3 \text{ allowed}} @@ 
+  </pre>
+  <p data-pid="6158b0">From here on, the <i>good-lot level</i> is the share of bad items a lot may have and still be meant to pass, here 1%, and the <i>bad-lot level</i> the share at which it is meant to fail, here 5%. The chance a good lot fails is the supplier’s risk; the chance a bad lot passes is the buyer’s. The closer the two levels, the larger the sample both risks need.</p>
+  <p data-pid="124986">Two-promise technique: <b>to choose a plan, fix a good-lot level with the supplier’s risk and a bad-lot level with the buyer’s risk; for each accept number c find the smallest n whose pass curve is low enough at the bad-lot level, and take the first c whose n also passes good lots often enough.</b> The size of the crate hardly matters once it is many times the sample.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·stat3.2.1</span><span class="ph understand">understand</span>Why does bringing the good-lot level and the bad-lot level closer together force a larger sample?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22stat33">
+  <h2 class="sthead"><span class="stno">22stat33</span>A Second Sample When the First Is Unclear</h2>
+  <p data-pid="6f6ffb">Jean inspects crates of the same washers with a two-step plan. Draw 50. None bad: accept. Three or more bad: reject. One or two: draw 50 more, and accept if the total over both is at most 3.</p>
+  <p data-pid="389286">A crate passes at once with 0, or after a second sample: with 1 at first, if the second holds at most 2; with 2 at first, if it holds at most 1. The cases do not overlap, so their chances add.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the two-step plan at 1% bad">
+\lambda = 0.5 \text{ per } 50:\ P(0) = 0.607 @@ accept at once
+P(1) = 0.303,\ \text{then } P(\le 2) = 0.986 @@ 
+P(2) = 0.076,\ \text{then } P(\le 1) = 0.910 @@ 
+\text{pass} = 0.607 + 0.299 + 0.069 \approx 0.97 @@ 
+\htmlClass{new}{\text{drawn on average: } 50 + 50(0.379) \approx 69} @@ 
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: two-step against one step">
+\text{one step, } 100 \text{ drawn, } 3 \text{ allowed} @@ 
+1\%:\ 0.98,\quad 5\%:\ 0.27 @@ nearly the same pass curve
+\text{two-step at } 5\%:\ 0.27,\ 73 \text{ drawn on average} @@ 
+\htmlClass{new}{\text{same protection, about } 30\% \text{ fewer tested}} @@ 
+  </pre>
+  <p data-pid="cffad5">From here on, the <i>average drawn</i> of a plan is the expected number of items it tests, as a function of the lot’s share of bad items. Clear lots, very good or very bad, stop after the first sample.</p>
+  <p data-pid="082830">Two-step technique: <b>a two-step plan draws a first sample and accepts, rejects or draws a second by fixed counts, deciding on the total; its pass chance is the sum over the first count’s cases of that case’s chance times the second sample’s chance of staying within the allowance, and it matches a one-step plan’s protection while testing fewer on average, because clear lots stop early.</b> 15stat36 counted a two-stage plan’s chances and average the same way; taken one item at a time, the plan becomes the one named in the cellar.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·stat3.3.1</span><span class="ph understand">understand</span>Why does a two-step plan test fewer items on average than a one-step plan with the same pass curve?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22stat34">
+  <h2 class="sthead"><span class="stno">22stat34</span>Packs That Must Hold What They Say</h2>
+  <p data-pid="72bac6">Terry packs rice in bags marked 500 g with a small e beside the weight. That mark is a promise kept by a rule of three parts. The mean of a batch must be at least 500 g. Only a few bags may fall short by more than the allowed shortfall, which for this size is 15 g. And no bag may fall short by twice that.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the lines for a 500 g bag">
+\text{allowed shortfall: } 15 \text{ g} @@ set by the bag’s size
+\text{first line: } 500 - 15 = 485 \text{ g} @@ few bags below
+\htmlClass{new}{\text{second line: } 500 - 30 = 470 \text{ g}} @@ no bag below
+  </pre>
+  <p data-pid="000fc9">An inspector checks a batch of 1000 bags by sample, in two steps as in footing 3: weigh 50, accept with up to 2 below the first line, reject with 5 or more; between, weigh 50 more and accept with up to 6 in all. For the mean, the sample’s mean x̄ must clear 500 g less a margin for its own scatter: the spread of a mean of 50 is the bags’ spread s over the root of 50 (21meas13), and the printed margin is about 2.7 of those.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s sample of 50">
+\bar{x} = 501.2 \text{ g},\ s = 4.0 \text{ g} @@ 
+\text{margin} = 0.379\,s \approx 1.5 \text{ g} @@ 2.68 × s/√50
+501.2 \ge 500 - 1.5 @@ mean passes
+\htmlClass{new}{1 \text{ bag below } 485,\ \text{none below } 470} @@ counts pass
+  </pre>
+  <p data-pid="e82010">Why 2.68 and not some other number belongs to the spread of a mean found from a small sample, carried by rung 30. The packer’s side follows from the bell table (15stat7): to keep at most 2.5% below 485 g, the filler’s mean must sit 1.96 spreads above it. With a spread of 6 g that is 496.8 g, below 500, so the mean rule decides; with a spread of 9 g it is 502.6 g, so a loose filler must overfill every bag to pass.</p>
+  <p data-pid="227406">Packed-goods technique: <b>a batch of packs marked by weight passes when its mean is at least the marked amount, judged by a sample mean that must clear it less a printed margin for the sample’s scatter; when a sample shows no more than a set number of packs short by more than the allowed shortfall; and when no pack is short by twice that; a filler with a wide spread must aim higher to keep the short packs few.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·stat3.4.1</span><span class="ph understand">understand</span>Why must a packer with a wider spread aim above the marked amount, even though the rule only asks for the mean to reach it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22stat35">
+  <h2 class="sthead"><span class="stno">22stat35</span>Atoms Under the Switch</h2>
+  <p data-pid="349de2">Mike designs chips whose switches are tiny patches of silicon. A few foreign atoms are scattered into each patch to set the voltage at which the switch turns on. In his smallest switch the patch holds, on average, 100 of them.</p>
+  <p data-pid="34c3d8">Each site in the patch holds a foreign atom with a tiny chance, apart from the others, so the count in one patch is a rare count (22stat1), and its variance equals its mean (22stat3). Two switches drawn side by side never hold quite the same number.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the count in one patch">
+\text{mean } 100 \Rightarrow \text{spread } \sqrt{100} = 10 @@ 22stat3
+\text{share of the mean: } \tfrac{10}{100} = 10\% @@ 
+\text{area} \div 4:\ \text{mean } 25,\ \text{spread } 5 @@ 
+\htmlClass{new}{\text{share } 20\%: \text{ half the side, twice the scatter}} @@ 
+  </pre>
+  <p data-pid="6dec89">The part of the switch-on voltage set by those atoms scatters by the same share. Two switches meant to match differ by a count whose spread is √2 times one patch’s, since squares of unrelated spreads add (10meas5). From here on, the <i>count scatter</i> is the spread that comes from counting a few atoms, one over the square root of the mean count as a share.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two switches meant to match">
+\text{spread of the difference} = \sqrt{10^2 + 10^2} @@ 10meas5
+\htmlClass{new}{\approx 14 \text{ atoms}} @@ 
+  </pre>
+  <p data-pid="8596fc">Count-scatter technique: <b>when a property is set by a count of things each placed apart with a small chance, the count is a rare count, so its spread is the square root of its mean count and its share of scatter is one over that root; making the patch smaller lowers the mean count and raises the share of scatter as one over the square root of the area, and two patches meant to match differ by √2 times one patch’s spread.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·stat3.5.1</span><span class="ph understand">understand</span>Why does making a patch smaller raise the share of scatter in a property set by a count of atoms in it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22stat36">
+  <h2 class="sthead"><span class="stno">22stat36</span>Sorting Chips Into Speed Classes</h2>
+  <p data-pid="6c5645">Jean tests every chip on a wafer before it is cut up, and finds the fastest clock each will run at. Across many wafers the speeds are bell-shaped, mean 3.0 GHz, spread 0.2 GHz, from all the small scatters inside each chip. Rather than throw away the slower ones, she sorts them into classes and sells each class under its own speed.</p>
+  <p data-pid="879302">Each class’s share is an area under the bell between two lines, found by turning each line into spreads from the mean and reading 15stat7’s table.</p>
+  <pre class="lines" data-k="ember" data-label="this page: shares in each speed class">
+3.2 \text{ and up:}\ \text{beyond } +1:\ 15.9\% @@ top class
+3.0 \text{ to } 3.2:\ 0 \text{ to } +1:\ 34.1\% @@ 
+2.8 \text{ to } 3.0:\ -1 \text{ to } 0:\ 34.1\% @@ 
+2.6 \text{ to } 2.8:\ -2 \text{ to } -1:\ 13.6\% @@ 
+\htmlClass{new}{\text{below } 2.6:\ 2.3\%} @@ not sold
+  </pre>
+  <p data-pid="a6c5e8">From here on, a <i>speed class</i> is a band of tested speed sold under one label. Shrinking the spread moves chips from the tails into the middle classes; moving the mean up moves every class up. Where a part can be adjusted after testing, as a resistor is trimmed by burning away a little of it, the test is followed by a correction that pulls it into its band.</p>
+  <p data-pid="6b063e">Speed-class technique: <b>test every part, sort it into bands by its measured value, and predict the share in each band from the bell’s mean and spread by reading the area between the band’s two lines in spreads from the mean; a smaller spread fills the middle bands, a higher mean shifts every band.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·stat3.6.1</span><span class="ph understand">understand</span>How are the shares of parts in each class predicted, and what does shrinking the spread do to them?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22stat37">
+  <h2 class="sthead"><span class="stno">22stat37</span>Moves to Watch Out For</h2>
+  <p data-pid="9001b5">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{none bad in the sample, so none in the lot}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a lot with a small share bad often shows none; read the pass curve (22stat31)
+\text{a bigger crate needs a bigger sample}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the risks depend on n and c, hardly on the crate once it is many times n (22stat32)
+\text{test } 10\% \text{ of every lot}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a fixed share gives a different pass curve for every lot size; fix n and c (22stat32)
+\text{two-step plan, so twice the testing}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; clear lots stop after the first sample: fewer on average (22stat33)
+\text{mean } 500 \text{ g, so the rule is met}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the short packs must also be few and none twice short (22stat34)
+\text{patch a quarter the size, scatter four times}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the share of scatter grows as one over the root of the count: twice (22stat35)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·stat3.7.1</span><span class="ph understand">understand</span>Which move above reads a sample with no bad items as proof that the lot has none, and what should be read instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">22·stat3.8.1</span><span class="tagq">do</span>Choose a good-lot level, a bad-lot level and two risks, and find the smallest one-step plan that keeps both promises; then draw its pass curve at several shares.</div>
+  <div class="chq"><span class="chid">22·stat3.8.2</span><span class="tagq">make</span>Make up a two-step plan of your own, find its pass chance and average drawn at a good share and a bad share, and find a one-step plan with nearly the same pass curve.</div>
+  <div class="chq"><span class="chid">22·stat3.8.3</span><span class="tagq">converse</span>A plan with a larger sample separates good lots from bad ones more sharply. Decide whether a plan that separates them more sharply must use a larger sample, and give a reason.</div>
+  <div class="chq"><span class="chid">22·stat3.8.4</span><span class="tagq">edge</span>Say what happens to a plan’s pass curve when the sample is a large share of the lot, so that the draws are no longer nearly apart, and which earlier count then replaces the binomial.</div>
+  <div class="chq"><span class="chid">22·stat3.8.5</span><span class="tagq">open</span>As switches shrink toward a handful of atoms, the count scatter grows past any margin. Say what a designer might do besides making patches larger, and what you would measure first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r22stat2.html">← 22·stat2 · why are some boxes always empty?</a><a href="r22stat4.html">22·stat4 · how do you watch a process for trouble? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="bbe463">Judging a lot from a sample is <b>acceptance sampling</b>; the rule of n drawn and c allowed is a <b>single sampling plan</b> with <b>acceptance number</b> c; the pass curve is the <b>operating characteristic curve</b> (OC curve). The good-lot level is the <b>acceptable quality limit</b> (AQL), the bad-lot level the <b>lot tolerance percent defective</b> (LTPD) or <b>rejectable quality level</b>, the supplier’s risk the <b>producer’s risk</b> (α) and the buyer’s the <b>consumer’s risk</b> (β). The two-step plan is <b>double sampling</b>, and the average drawn the <b>average sample number</b> (ASN); taken one item at a time it becomes <b>sequential sampling</b>. The small e is the <b>estimated sign</b> (℮), the allowed shortfall the <b>tolerable negative error</b> (TNE), the two lines <b>T1</b> and <b>T2</b>, and the whole the <b>average system</b> of packing. The scatter from counting foreign atoms is <b>random dopant fluctuation</b>, part of <b>process variation</b>; the switch-on voltage is the <b>threshold voltage</b>, and the rule that mismatch falls as one over the root of the area is <b>Pelgrom’s law</b>. Testing chips before cutting is <b>wafer testing</b>, sorting them by speed is <b>product binning</b>, a speed class a <b>bin</b>, and burning away a little of a part to adjust it <b>laser trimming</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="219b49">Harold Dodge and Harry Romig worked out sampling plans, double sampling and the average sample number at Bell Telephone Laboratories in the late 1920s, and published their tables in 1941. Abraham Wald’s sequential sampling followed in the 1940s. Sampling plans indexed by the acceptable quality limit are now set out in the standard ISO 2859-1. The estimated sign and the average system were set by a European directive of 1976 for packs from 5 g to 10 kg. Robert Keyes pointed out in 1975 that the count of dopant atoms in a small transistor would scatter its threshold voltage, and Marcel Pelgrom and colleagues gave the area rule for mismatch in 1989. Selling chips in speed classes became standard for computer processors in the 1990s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

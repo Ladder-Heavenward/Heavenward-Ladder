@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>23·elec2 · How Does a Gadget Read a Pointer, a Tag or a Digit?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r23elec.html">← 23·elec what new frequencies does a bent response make?</a><a href="r23math.html">next: 23·math how can one table turn a list into another? →</a></p>
+  <div class="tags"><span class="tag vcls">electronics</span><span class="tag elec">23·elec2 · electrical engineering</span></div>
+  <h1>How Does a Gadget Read a Pointer, a Tag or a Digit?</h1>
+  <p data-pid="0b7e15">How does a gadget read a pointer, a tag or a digit? A pen on an old screen, a finger on a phone, a ball under a hand, a library book’s tag, a line of digits on a cheque, the letters on a number plate and a washer on a belt are each read by a machine with no person in the loop. The tricks are few: turn time into place, weigh neighbouring readings, power a tag from the reader’s own field and let many tags answer at random, shape strokes so that each gives its own signal, and let through only the rays that make size independent of distance. This page reads them with 18meas1’s quarter-offset tracks, 22j2’s chance of exactly one, 13a’s slopes, 4k13’s choosing and 23phys6’s lens equation.</p>
+  <p class="gesture" data-pid="011837">Ask what the machine can measure cheaply: a time, a small change of coupling, a count, a voltage from moving ink, a ray’s height. Then design the thing to be read so that this one measurement settles the answer, with room for the errors the machine will make.</p>
+</header>
+
+<section class="class step" data-step="23elec21">
+  <h2 class="sthead"><span class="stno">23elec21</span>Timing the Scanning Spot</h2>
+  <p data-pid="e8be5f">Terry’s old terminal draws its picture with one bright spot, line by line from the top, 250 lines fifty times a second, each line left to right. His light pen holds a light cell at its tip. When the spot passes under the tip the cell flashes, and that stops a counter started at the top of the frame. The time alone says where the pen is.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s pen, simplified">
+\text{frame } \tfrac{1}{50} \text{ s} = 20\,000\ \mu\text{s} @@ 
+\text{line } \tfrac{20\,000}{250} = 80\ \mu\text{s} @@ 
+6470 = 80 \times 80 + 70 @@ flash at 6470 µs
+\htmlClass{new}{\text{line } 80,\ \tfrac{70}{80} = \tfrac{7}{8} \text{ across}} @@ 
+  </pre>
+  <p data-pid="7413ac">Each line also spends some microseconds returning to the left, so the remainder is measured from where the visible part starts. To tell 320 places along a line the counter must tick every quarter of a microsecond. The pen sees only lit places, so to point at a dark patch the screen flashes a bright pattern for one frame.</p>
+  <p data-pid="798f34">Scan-timing technique: <b>a screen drawn spot by spot in a fixed order turns time into place; a pen that sees the spot pass stops a counter started at the top of the frame, the whole number of line times gives the line and the remainder over the line time gives the place along it; the pen is as fine as the counter’s tick over the line time, and it can point only where the screen is lit.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·elec2.1.1</span><span class="ph understand">understand</span>How does the time at which a pen sees the scanning spot give both its line and its place along the line?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23elec22">
+  <h2 class="sthead"><span class="stno">23elec22</span>A Finger Between Crossed Wires</h2>
+  <p data-pid="617dad">Under the glass of Joy’s phone run two layers of clear electrodes, rows and columns, 5 mm apart. Each crossing passes a little charge from a row to a column, and a finger near it draws some of that field away and lowers it. With one row driven, the drop on each column falls off evenly either side of the finger.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s finger along one row">
+\text{drops at columns } 5, 6, 7:\ 3,\ 9,\ 6 @@ 
+x = \tfrac{5 \cdot 3 + 6 \cdot 9 + 7 \cdot 6}{3 + 9 + 6} = \tfrac{111}{18} @@ positions weighted by drops
+\htmlClass{new}{x \approx 6.17 \text{ columns} \approx 30.8 \text{ mm}} @@ finer than the spacing
+  </pre>
+  <p data-pid="90c902">The weighted average works because the drop is spread evenly about the finger: a finger exactly on a column gives equal drops either side. The phone drives the rows one at a time and listens on every column, so each crossing is read on its own and two fingers make two separate bumps. Older screens with one sheet read the current drawn from its four corners, and the share from each side gives the place.</p>
+  <p data-pid="4c46ed">Crossing-share technique: <b>a finger near crossed electrodes lowers the coupling at the crossings near it by amounts that fall off evenly with distance; its place is the average of the electrode positions weighted by those drops, read finer than the spacing; driving the rows one at a time and listening on the columns reads every crossing, so several fingers are found at once.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·elec2.2.1</span><span class="ph understand">understand</span>Why does the average of electrode positions weighted by the drops find a finger more finely than the electrodes are spaced?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23elec23">
+  <h2 class="sthead"><span class="stno">23elec23</span>A Ball and Two Rollers</h2>
+  <p data-pid="1cb802">Mike’s old mouse has a rubber ball underneath. The ball presses on two rollers at right angles, one for across and one for up and down. Each roller turns a wheel with 36 slots, read by two light gates a quarter of a slot apart, so 18meas1’s four states give both the step and its direction.</p>
+  <pre class="lines" data-k="ember" data-label="this page: counts per millimetre">
+36 \times 4 = 144 \text{ counts a turn} @@ four changes a slot
+\text{roller } 4 \text{ mm across: } 4\pi \approx 12.6 \text{ mm a turn} @@ 
+\htmlClass{new}{\tfrac{144}{12.6} \approx 11.5 \text{ counts per mm}} @@ of ball surface
+  </pre>
+  <p data-pid="fc4cec">The pointer moves by the counts times a gain the user chooses, often larger for fast moves. A trackball is the same mouse upside down: the hand turns the ball. A camera mouse has no ball: it photographs the desk many hundreds of times a second and finds the shift that best lines up each picture with the last.</p>
+  <p data-pid="d31843">Two-roller technique: <b>a ball turned by the hand or the desk drives two rollers at right angles, each read by a slotted wheel with two gates a quarter slot apart, so every count is a known step along one direction, with its sign; the pointer moves by counts times a gain; a camera mouse finds instead the shift that best lines up each picture of the desk with the one before.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·elec2.3.1</span><span class="ph understand">understand</span>How do two rollers and quarter-offset gates turn a rolling ball into signed steps along two directions?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23elec24">
+  <h2 class="sthead"><span class="stno">23elec24</span>A Tag Powered by the Reader’s Coil</h2>
+  <p data-pid="2a29bb">Evita’s library puts a tag in every book: a flat coil and a chip, no battery. The desk reader drives its own coil with a swinging current at 13.56 MHz. The swinging field makes a voltage in the tag’s coil, and a diode and capacitor (21elec3) turn that into steady power for the chip.</p>
+  <p data-pid="646bf1">The tag answers by switching a small load across its coil on and off. That changes how much it draws from the field, and the reader sees its own coil’s current wobble in the pattern of the tag’s number. Once past a few times the size of the reader’s coil, the field falls as the cube of the distance; the tag’s voltage follows the field and its power the square of that.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why the desk reader’s reach is short">
+\text{field} \propto \tfrac{1}{r^3},\ \ \text{tag power} \propto \tfrac{1}{r^6} @@ 
+\text{reader power} \times 2:\ \text{range} \times 2^{1/6} @@ 
+\htmlClass{new}{2^{1/6} \approx 1.12} @@ twice the power, 12% more reach
+  </pre>
+  <p data-pid="fa4419">Coil-tag technique: <b>a tag with no battery takes its power from the swinging field of the reader’s coil, through its own coil, a diode and a capacitor, and answers by switching a load that the reader feels as a change in its own current; beyond a few coil sizes the field falls as the cube of the distance and the tag’s power as the sixth power, so more reader power buys very little reach.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·elec2.4.1</span><span class="ph understand">understand</span>Why does doubling a coil reader’s power add so little to the distance at which a tag can be read?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23elec25">
+  <h2 class="sthead"><span class="stno">23elec25</span>A Tag Lit by Radio Waves</h2>
+  <p data-pid="c5d9e9">Randy’s warehouse reads tags on pallets as they pass a door, several metres from the reader. These tags use a small aerial at about 868 MHz, a wavelength of 0.345 m, and the reader’s radio wave spreads out over a growing sphere, so the power the tag catches falls as the square of the distance. The tag needs about 50 µW to wake.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s door">
+P_{tag} = P\,G\Big(\tfrac{\lambda}{4\pi r}\Big)^2 @@ sent power P, aerial gains G
+r = \tfrac{\lambda}{4\pi}\sqrt{\tfrac{P\,G}{P_{tag}}} @@ where it just wakes
+= 0.0275 \times \sqrt{\tfrac{3.3 \times 1.6}{0.00005}} @@ 
+\htmlClass{new}{\approx 0.0275 \times 325 \approx 9 \text{ m}} @@ 
+  </pre>
+  <p data-pid="5dc4d5">Range goes as the square root of the reader’s power: twice the power, about 41% more reach. The tag answers by switching its aerial between reflecting and not, so the reader hears a faint echo that falls as the fourth power of the distance; readers hear it well, so the reach is usually set by waking the tag.</p>
+  <p data-pid="cb8950">Radio-tag technique: <b>a tag with an aerial catches a share of a radio wave that falls as the square of the distance, so the distance at which it just wakes is λ/(4π) times the root of the sent power and gains over the power it needs; it answers by switching its reflection, an echo falling as the fourth power, and its reach is usually set by waking.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·elec2.5.1</span><span class="ph understand">understand</span>Why does the reach of a radio-lit tag grow as the square root of the reader’s power, and what usually sets it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23elec26">
+  <h2 class="sthead"><span class="stno">23elec26</span>Many Tags Answering in Random Slots</h2>
+  <p data-pid="def02c">Evita sets a stack of books on the desk reader, and every tag wakes at once. If all answered together the reader would hear a jumble. So the reader calls a frame of L slots, and each unread tag picks one slot at random. A slot with exactly one answer is read; empty slots and clashes are wasted.</p>
+  <pre class="lines" data-k="ember" data-label="this page: sixty-four tags, sixty-four slots">
+n \cdot \tfrac{1}{L}\big(1 - \tfrac{1}{L}\big)^{n-1} @@ chance a slot has exactly one
+n = L = 64:\ \big(\tfrac{63}{64}\big)^{63} \approx 0.371 @@ 
+\lambda = \tfrac{n}{L}:\ \lambda e^{-\lambda} @@ many tags (22j2)
+\htmlClass{new}{\lambda = 1:\ \tfrac{1}{e} \approx 0.37} @@ the best share
+  </pre>
+  <p data-pid="5e1cba">The share λe^(−λ) is largest at one tag per slot, so the reader wants a frame as long as the number of tags, which it does not know. It estimates it: a share e^(−λ) of slots stays empty, so λ is minus the log of the empty share. Each tag read is told to stay quiet, and the next frame is set to the tags still left.</p>
+  <p data-pid="e252c1">Random-slot technique: <b>let each unread tag answer in a slot picked at random from a frame of L; with λ tags per slot, a share λe^(−λ) of slots holds exactly one answer and is read, best at one tag per slot, about 37%; so set the frame to the estimated number of tags, found from the empty share e^(−λ), silence each tag read, and repeat.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·elec2.6.1</span><span class="ph understand">understand</span>Why is a frame of random slots read best when it has about as many slots as tags, and how does the reader estimate the tags?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23elec27">
+  <h2 class="sthead"><span class="stno">23elec27</span>Digits Shaped for a Read Head</h2>
+  <p data-pid="bd6890">Claire’s cheques carry a line of digits printed in ink with iron oxide in it. In the bank’s sorter a magnet first magnetises the ink, then the paper passes a read head at a steady speed. The head gives a voltage only while the magnetic ink under its gap is changing, in step with how fast it changes. At steady speed that is the slope (13a) of the amount of ink across the character.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two made-up digits, ink by column">
+\text{A: ink } 1, 1, 3, 3, 1, 1 @@ 
+\text{A signal: } {+1}, 0, {+2}, 0, {-2}, 0, {-1} @@ each column less the one before
+\text{B: ink } 3, 1, 1, 1, 1, 3 @@ 
+\htmlClass{new}{\text{B signal: } {+3}, {-2}, 0, 0, 0, {+2}, {-3}} @@ a different pattern
+  </pre>
+  <p data-pid="4de464">The real type has fourteen characters, ten digits and four signs, whose stroke widths were chosen on a fine grid so that their slope patterns differ strongly. The sorter compares each signal with the fourteen stored patterns and takes the nearest. Only the ink is magnetic, so a signature or a stamp written over the digits does not disturb the reading.</p>
+  <p data-pid="7d7fc3">Read-head technique: <b>a read head over moving magnetised ink gives a voltage in step with how fast the ink under it changes, so at steady speed the signal is the slope of the amount of ink across the character; give each character stroke widths whose slope patterns differ strongly, and read each by the stored pattern its signal is nearest.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·elec2.7.1</span><span class="ph understand">understand</span>Why is the signal from a read head the slope of the amount of ink, and how does that guide the shapes of the characters?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23elec28">
+  <h2 class="sthead"><span class="stno">23elec28</span>Digits Written as Gaps</h2>
+  <p data-pid="85b816">Jean’s cheques, from another country, use a different magnetic type. Each character is drawn as seven upright bars, and what carries the character is the six gaps between them, each either narrow or wide, with exactly two wide. The read head sees seven pulses, and the times between them give the gaps.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two wide of six">
+\binom{6}{2} = 15 \text{ characters} @@ which two gaps are wide (4k13)
+\text{ten digits and five signs} @@ 
+\text{one gap misread: } 1 \text{ or } 3 \text{ wide} @@ not a character
+\htmlClass{new}{\text{any two characters differ in } \ge 2 \text{ gaps}} @@ 
+  </pre>
+  <p data-pid="ef4497">Every character has the same width, so the reader knows where each one ends. A single misread gap leaves one or three wide gaps, which is no character, so the error is caught instead of read as a wrong digit.</p>
+  <p data-pid="e4b0a2">Fixed-count technique: <b>write each character as a row of gaps, narrow or wide, with exactly k of n wide; there are C(n, k) characters, all the same width, any two differ in at least two gaps, and a single misread gap changes the count of wide gaps and is caught.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·elec2.8.1</span><span class="ph understand">understand</span>Why does a type with a fixed number of wide gaps catch any single misread gap?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23elec29">
+  <h2 class="sthead"><span class="stno">23elec29</span>Letters a Stray Mark Cannot Change</h2>
+  <p data-pid="308d90">Sarah designs the letters for number plates that cameras read on the road. Dirt, a sticker or a stray mark can add a stroke to a letter but rarely takes one away. On a display of seven bars, adding one bar turns several digits into others. From here on, the <i>add-distance</i> from one shape to another is the fewest strokes that must be added to turn the first into the second.</p>
+  <pre class="lines" data-k="ember" data-label="this page: seven-bar digits, one bar added">
+1 \to 7,\quad 3 \to 9,\quad 5 \to 6 @@ add-distance 1
+5 \to 9,\quad 6 \to 8,\quad 9 \to 8,\quad 0 \to 8 @@ add-distance 1
+\htmlClass{new}{7 \to 3:\ 2,\quad 8 \to \text{anything: none}} @@ adding cannot reach
+  </pre>
+  <p data-pid="d884ae">A turn is possible only when all the strokes of the first shape lie in the second; the add-distance is the count of extra strokes. So a face for plates gives each letter its own curves and widths, so that no letter sits inside another with one or two strokes more: P’s bowl does not meet the stem where R’s does, and the zero is narrower than the O. The same differences help the camera tell letters apart.</p>
+  <p data-pid="bf445b">Add-distance technique: <b>when marks can only be added, one shape can become another only if all its strokes lie in the other, and the add-distance is the count of extra strokes; design shapes so that no shape lies inside another with only one or two strokes more, and give look-alike letters different widths or curves.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·elec2.9.1</span><span class="ph understand">understand</span>Why does it matter, when marks can only be added, whether one shape’s strokes all lie inside another’s?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23elec210">
+  <h2 class="sthead"><span class="stno">23elec210</span>A Lens That Does Not Shrink Far Things</h2>
+  <p data-pid="6b3ac7">Terry’s factory camera measures washers on a belt, and some sit higher than others. Through an ordinary lens an image is v/u times the size of the thing (23phys6), so a washer 10 mm nearer, at 190 mm instead of 200, looks about 5% wider, and is wrongly rejected.</p>
+  <p data-pid="b29b16">So the lens maker puts a small hole, a stop, at the lens’s focal point behind it. A ray reaches that point only if it was travelling parallel to the axis before the lens. The ray that sets where a point of the washer lands therefore leaves it parallel to the axis, at the washer’s own height h, whatever its distance.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why distance drops out">
+\text{ray in at height } h, \text{ parallel to the axis} @@ 
+\text{through the focus, } f \text{ behind the lens} @@ 
+\text{at the sensor, } d \text{ behind: } h\,\tfrac{d - f}{f} @@ similar triangles
+\htmlClass{new}{\text{no } u:\ \text{the same size at every distance}} @@ 
+  </pre>
+  <p data-pid="c164d8">A washer out of focus blurs, but its blur is centred on the same place, so its measured width holds. The cost is that the front lens must be as wide as the thing it looks at. Move the stop beyond the focal point and the rays converge towards a point in front of the lens: nearer things look smaller, and the camera sees the top and the sides of a can at once.</p>
+  <p data-pid="2cabb6">Focal-stop technique: <b>put a small stop at the focal point behind a lens, so only rays that travelled parallel to the axis before the lens reach the sensor; each point then lands at a height set by its own height alone, h(d − f)/f, not by its distance, so equal things look equal at any distance; the front lens must be as wide as the field it sees.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·elec2.10.1</span><span class="ph understand">understand</span>Why does a stop at the focal point behind a lens make the image size independent of distance?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23elec211">
+  <h2 class="sthead"><span class="stno">23elec211</span>Moves to Watch Out For</h2>
+  <p data-pid="19cd18">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{pen time} \div \text{line time, ignoring the return}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the place is off by the return time; measure the remainder from where the visible line starts (23elec21)
+\text{finger at the column with the biggest drop}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; that is only to the nearest column; weigh the neighbours too (23elec22)
+\text{reader power} \times 2,\ \text{coil tag range} \times 2\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; tag power falls as the sixth power: about 12% more (23elec24)
+\text{more slots than tags is always better}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; empty slots are wasted; the best share comes at one tag per slot (23elec26)
+\text{read-head signal follows the ink amount}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; it follows the slope of the ink amount: steady ink gives nothing (23elec27)
+\text{focal stop, so the lens can be small}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the front lens must be as wide as the field it sees (23elec210)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·elec2.11.1</span><span class="ph understand">understand</span>Which move above expects a reader’s reach to grow in step with its power, and how does the fall-off of the field change that?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">23·elec2.12.1</span><span class="tagq">do</span>Choose a scanned screen’s lines, frames a second and dots a line, and find how fine a light pen’s counter must tick and what place a given flash time gives.</div>
+  <div class="chq"><span class="chid">23·elec2.12.2</span><span class="tagq">make</span>Make up a type for a read head with a few characters, write each as ink amounts by column, find their signals, and check that no two signals are close.</div>
+  <div class="chq"><span class="chid">23·elec2.12.3</span><span class="tagq">converse</span>A fixed number of wide gaps catches any single misread gap. Decide whether every type that catches any single misread gap must have a fixed number of wide gaps, and give a reason.</div>
+  <div class="chq"><span class="chid">23·elec2.12.4</span><span class="tagq">edge</span>Say what happens to random-slot reading when the frame is far too short for the tags, and how the reader can tell from the slots it hears.</div>
+  <div class="chq"><span class="chid">23·elec2.12.5</span><span class="tagq">open</span>A finger’s place is found by weighing drops at neighbouring crossings. Say what would limit finding two fingers that are very close together, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r23elec.html">← 23·elec · what new frequencies does a bent response make?</a><a href="r23math.html">23·math · how can one table turn a list into another? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="cbdf0b">The scanning spot draws a <b>raster scan</b> on a <b>cathode-ray tube</b>, the return to the left is <b>flyback</b> or <b>retrace</b>, and the pen is a <b>light pen</b>; a pen on a pad of wires is a <b>graphics tablet</b> stylus. Crossed electrodes make a <b>projected capacitive</b> touch screen read by <b>mutual capacitance</b>, the weighted average is <b>centroid interpolation</b>, the electrodes are usually <b>indium tin oxide</b>, and the one-sheet kind is <b>surface capacitive</b>. The ball mouse turns <b>rotary encoders</b> with <b>quadrature</b> outputs; the gain is <b>pointer speed</b>, larger for fast moves <b>pointer acceleration</b>; counts per inch are <b>CPI</b> or <b>DPI</b>; the camera mouse is an <b>optical mouse</b> that tracks by <b>image correlation</b>; the upside-down mouse is a <b>trackball</b>. Tags are <b>radio-frequency identification</b> (RFID), batteryless ones <b>passive tags</b>; the coil kind uses <b>inductive coupling</b> in the <b>near field</b> at 13.56 MHz and answers by <b>load modulation</b>, the family that includes <b>near-field communication</b>; the radio kind is <b>UHF RFID</b>, answering by <b>backscatter</b>, and its range follows the <b>Friis transmission equation</b>, the sent power and gain together being the <b>EIRP</b>. Random slots are <b>framed slotted ALOHA</b>, the reader’s frame setting the <b>Q algorithm</b> of the <b>EPC Gen2</b> standard, and the whole <b>anti-collision</b>. Magnetic digits are <b>magnetic ink character recognition</b> (MICR); the slope-shaped type is <b>E-13B</b> and the gap type <b>CMC-7</b>; reading by the nearest stored pattern is <b>template matching</b>; a fixed count of wide gaps is a <b>constant-weight code</b>, here a <b>two-out-of-six code</b>. The plate face is <b>FE-Schrift</b>; the seven bars are a <b>seven-segment display</b>, and a distance that counts only added strokes is an <b>asymmetric distance</b>, cousin of the <b>Hamming distance</b>. The focal-stop lens is an <b>object-space telecentric lens</b>, the stop an <b>aperture stop</b>, the ray through its centre the <b>chief ray</b>; the stop beyond the focus gives a <b>hypercentric</b> or <b>pericentric lens</b>; both serve <b>machine vision</b> gauging.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="253a7d">A light pen was built for the Whirlwind computer at MIT around 1955, and Ivan Sutherland drew with one in his Sketchpad program of 1963. E. A. Johnson described a capacitive touch screen in 1965. Douglas Engelbart and Bill English built the first mouse in 1964 and showed it in 1968, and Richard Lyon built an optical mouse with a light-sensing chip in 1980. Mario Cardullo patented a passive radio tag with memory in 1973. Norman Abramson’s ALOHA network sent packets at random in 1971, and Lawrence Roberts proposed slots in 1972; the EPC Gen2 standard came in 2004. The E-13B type was adopted for cheques in the United States in the late 1950s, and the CMC-7 type was developed in France in the 1960s. Karlgeorg Hoefer designed FE-Schrift, used on German number plates from 2000.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

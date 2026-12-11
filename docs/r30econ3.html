@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30·econ3 · How Does an Insurer Know It Will Not Run Dry?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r30econ2.html">← 30·econ2 how do you price an option down a tree of chances?</a><a href="r30econ4.html">next: 30·econ4 what happens when many simple players meet? →</a></p>
+  <div class="tags"><span class="tag vcls">accounting and finance</span><span class="tag econ">30·econ3 · economics</span></div>
+  <h1>How Does an Insurer Know It Will Not Run Dry?</h1>
+  <p data-pid="2a3e0b">How does an insurer know it will not run dry? 8econ64 found a year’s loss as an average, and 15econ74 set money aside for promises that come due by the calendar. Claims do not keep a calendar: they arrive at random, in random sizes, while premiums flow in steadily. This page finds the whole chance pattern of a year’s claims, bounds the chance that the surplus ever falls below nothing, weighs one client’s record against the whole book, follows drivers through discount classes and bridges through stages of wear as chains, and asks which risk numbers are fit to set money aside by.</p>
+  <p class="gesture" data-pid="29956d">Treat the year as a random sum and the surplus as a game tilted toward the insurer: averages and chance functions give the sum, a fair game gives the bound. Treat a record or a condition as a state in a chain: the chance grid and its settled list say where things go. And judge a risk number by whether it ever charges two separate risks more than the sum of their charges.</p>
+</header>
+
+<section class="class step" data-step="30econ31">
+  <h2 class="sthead"><span class="stno">30econ31</span>A Year’s Claims, Added Up</h2>
+  <p data-pid="c04aad">Evita runs a small mutual that insures the bicycles of a town’s couriers. Claims come as rare arrivals (30o1), 2 a year on average, so the count N in a year has the rare-count chances e^{−λ}λ^k/k! with λ = 2. Each claim, in thousands, is 1 with chance 0.5, 2 with chance 0.3 and 3 with chance 0.2, independent of the count and of the other claims. She wants the year’s total S: its average, its spread, and the chance of every value.</p>
+  <pre class="lines" data-k="ember" data-label="this page: average and spread of the year’s total">
+E\,X = 1.7,\ \ E\,X^2 = 3.5 @@ one claim
+E\,S = E\,N \cdot E\,X = 3.4 @@ split by the count (30f3), averages add (30g1)
+\mathrm{Var}\,S = E\,N\,\mathrm{Var}\,X + \mathrm{Var}\,N\,(E\,X)^2 @@ spreads add given the count (30g3)
+\htmlClass{new}{= \lambda\,E\,X^2 = 7,\ \text{width } 2.65} @@ Var N = λ for a rare count
+  </pre>
+  <p data-pid="be99e1">An average and a width do not set a reserve: the total is lumpy and leans to the right. The chance function (30i) carries everything. Given N = n, S is a sum of n independent claims, so its chance function is G_X(s)ⁿ (30i3); averaging over n gives G_S(s) = e^{λ(G_X(s) − 1)}. Its slope is G_S′ = λ G_X′ G_S, and matching the terms in each power of s on the two sides (30i1) gives each chance from the ones below it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: each chance from the ones below">
+f_0 = e^{-2} = 0.1353 @@ no claims at all
+f_k = \tfrac{\lambda}{k}\textstyle\sum_{j=1}^{k} j\,x_j\,f_{k-j} @@ match the powers of s
+f_1 = 0.1353,\ \ f_2 = 0.1489,\ \ f_3 = 0.1579 @@ 
+\htmlClass{new}{P(S \le 11) = 0.992} @@ a reserve of 11 covers 99 years in 100
+  </pre>
+  <p data-pid="5c31c6">Year-total technique: <b>when a year’s claims come in a count N independent of their sizes X, the total has average E N · E X and spread E N Var X + Var N (E X)²; for a rare-arrival count of average λ the spread is λ E X², the chance function is e^{λ(G_X(s) − 1)}, and for sizes in whole units the chance f_k of a total k is λ/k times the sum over j of j x_j f_{k−j}, starting from f_0 = e^{−λ(1 − x_0)}.</b> The recursion needs sizes in whole units, so claims of any size are first rounded to a grid. A reserve set from the width alone, two widths above the average, would be 8.7; the total stays at or below 8 only about 95 years in 100.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·econ3.1.1</span><span class="ph understand">understand</span>How are the average, the spread and the full chances of a year’s total claims found from the chances of the count and of each claim’s size?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30econ32">
+  <h2 class="sthead"><span class="stno">30econ32</span>Will the Surplus Ever Run Dry?</h2>
+  <p data-pid="15d5f5">Evita charges 20% above the average claims, so premiums flow in at c = 1.2 × 3.4 = 4.08 thousand a year, and she starts with a surplus u. At each year end the surplus is u plus the premiums so far less the claims so far. 30k4’s fair coin ruins a gambler sooner or later; Evita’s game is tilted in her favour, and she asks how small the chance is that her surplus ever falls below 0.</p>
+  <p data-pid="b03762">From here on, the <i>safety exponent</i> R is the number above 0 at which a year’s claims less premium make e^{R(S − c)} average exactly 1. For a rare-arrival count, E e^{RS} = e^{λ(M_X(R) − 1)}: footing 1’s chance function at s = M_X(R), where M_X is one claim’s average-function (30j2).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the safety exponent">
+\lambda\,(M_X(R) - 1) = cR @@ e^{R(S − c)} averages 1
+2\,(0.5e^{R} + 0.3e^{2R} + 0.2e^{3R} - 1) = 4.08R @@ Evita’s numbers
+\htmlClass{new}{R = 0.169} @@ found by trial
+  </pre>
+  <p data-pid="c3518c">Why it bounds ruin: e^{−RU_n} is a fair game (30k1), since each year multiplies it by e^{R(S − c)}, independent of the past, with average 1. Stop at T, the first year below 0, or at year n, whichever comes first: a bounded stopping technique, so the average stays e^{−Ru} (30k2). On the paths that fall below 0 by year n the stopped value is above 1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: from a fair game to a bound">
+E\,e^{-RU_{\min(T, n)}} = e^{-Ru} @@ stopping-keeps (30k2)
+U_T < 0 \Rightarrow e^{-RU_T} > 1 @@ below 0 at ruin
+P(T \le n) \le e^{-Ru} @@ the other paths add at least 0
+\htmlClass{new}{u = 20:\ 0.034,\ \ u = 27.3:\ 0.01} @@ let n grow (30b3)
+  </pre>
+  <p data-pid="0bee2f">Safety-exponent technique: <b>if a surplus grows by a steady premium c a year and falls by independent yearly claims S, and R > 0 makes e^{R(S − c)} average 1, the chance that the surplus ever falls below 0 from a start u is at most e^{−Ru}; for a rare-arrival count R solves λ(M_X(R) − 1) = cR, and each extra ln 2 / R of surplus halves the bound.</b> R exists only when the premium beats the average claims; with no loading there is no R, and like 30k4’s fair coin the surplus is ruined in the long run. Watched at every moment rather than at year ends, the same R bounds the chance, and claims of exponential size with average μ give exactly e^{−Ru}/(1 + θ), with R = θ/((1 + θ)μ) for a loading θ; fair games watched at every moment wait for rung 33 (33d).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·econ3.2.1</span><span class="ph understand">understand</span>How does the safety exponent bound the chance that a surplus ever falls below zero, and why does the bound need a premium above the average claims?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30econ33">
+  <h2 class="sthead"><span class="stno">30econ33</span>One Client’s Record Against the Whole Book</h2>
+  <p data-pid="512b77">Claire’s insurer covers a book of bakeries against breakdowns. One bakery has claimed 16 thousand a year on average over 4 years; the whole book averages 10. Charging it 16 punishes a run of bad luck; charging it 10 ignores a real difference. She needs a weight between the two.</p>
+  <p data-pid="f4c2e3">From here on, the <i>wobble within</i> s² is the average, over the book, of a client’s year-to-year spread about its own true average μ, and the <i>spread between</i> a is the spread of the true averages μ across the book about the book’s m. 30stat1 split squares into a within part and a between part, and 30stat2 gave their averages, so both are estimated from the book’s records. Here s² = 36 and a = 4.</p>
+  <p data-pid="bf2a87">Charge z x̄ + (1 − z) m. Its miss from μ is z(x̄ − μ) + (1 − z)(m − μ); the two parts are independent, with spreads s²/n (30q1) and a, so the average square miss is z² s²/n + (1 − z)² a. It is least where its slope in z is 0 (14).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the weight">
+z^2\,\tfrac{s^2}{n} + (1 - z)^2\,a @@ average square miss
+z = \tfrac{a}{a + s^2/n} = \tfrac{n}{n + s^2/a} @@ slope 0 (14)
+k = \tfrac{36}{4} = 9,\ \ z = \tfrac{4}{13} = 0.31 @@ 
+\htmlClass{new}{0.31 \times 16 + 0.69 \times 10 = 11.85} @@ the premium
+  </pre>
+  <p data-pid="2e9f4e">Trust-weight technique: <b>set a client’s premium as z times its own average plus 1 − z times the book’s, with z = n/(n + k) for n years of record and k the wobble within over the spread between; z grows toward 1 as the record lengthens, and grows faster when clients differ much and wobble little.</b> It is 30u3’s bell update with the book as the belief before: sureness adds, n/s² from the record and 1/a from the book. After 36 years of record the bakery’s own average would carry a weight of 0.8.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·econ3.3.1</span><span class="ph understand">understand</span>How is the weight between a client’s own record and the whole book chosen, and what makes it grow toward one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30econ34">
+  <h2 class="sthead"><span class="stno">30econ34</span>Discount Classes as a Chain</h2>
+  <p data-pid="a5268d">Jean’s car insurer sorts drivers into four classes, paying 100, 80, 65 and 55 a year. A year without a claim moves a driver up one class, to a top of 55; a year with a claim moves her down two, to a floor of 100. A driver has a claim year with chance 0.1, the same every year.</p>
+  <p data-pid="2442e1">The class is a chain (30p1): next year’s class depends only on this year’s and on whether a claim comes. Column j of the chance grid lists where class j goes. A new driver starts in the first class.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the chance grid, claim chance 0.1">
+P = \begin{pmatrix} 0.1 & 0.1 & 0.1 & 0 \\ 0.9 & 0 & 0 & 0.1 \\ 0 & 0.9 & 0 & 0 \\ 0 & 0 & 0.9 & 0.9 \end{pmatrix} @@ columns add to 1
+x_3 = (0.1,\ 0.09,\ 0.081,\ 0.729) @@ a new driver, three years on
+\pi = (0.021,\ 0.098,\ 0.088,\ 0.793) @@ the settled list (30p2)
+\htmlClass{new}{\text{average premium } 59.3} @@ premiums weighted by π
+  </pre>
+  <p data-pid="8e702e">A careful driver with claim chance 0.05 settles at an average of 57.0, a careless one with 0.2 at 64.8. Four times the claims bring 14% more premium: the scale tells drivers apart only weakly. And the book’s premiums must be set from the settled average, not from the 100 a new driver pays.</p>
+  <p data-pid="8ff873">Class-chain technique: <b>a no-claims scale is a chain whose states are its classes; build the chance grid from the move rules and the claim chance, find the settled list, and read off the long-run share in each class, the average premium, and how far premiums differ between drivers with different claim chances.</b> A driver at the top who has a small loss compares it with the extra premiums a claim would bring: 25 the next year and 10 the year after. Losses under 35 go unclaimed, so the insurer’s claim records understate how often losses happen.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·econ3.4.1</span><span class="ph understand">understand</span>How is a no-claims scale read as a chain, and what does its settled list say about premiums and about how well the scale separates drivers?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30econ35">
+  <h2 class="sthead"><span class="stno">30econ35</span>Bridges That Wear by Stages</h2>
+  <p data-pid="89c77b">Randy looks after a town’s footbridges and rates each in condition states from 1, good, to 5, unsafe to use. From years of inspection records, a bridge in states 1 to 4 stays put in a year with chance 0.8 and drops one state with chance 0.2; state 5 stays until it is repaired. A new bridge starts in state 1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a new bridge, year by year">
+x_n = P^n x_0 @@ the chance grid (30p1)
+x_5 = (0.328,\ 0.410,\ 0.205,\ 0.051,\ 0.007) @@ 
+\text{average state after 5 years: } 2.0 @@ each state times its chance
+\htmlClass{new}{P(\text{state} \ge 4):\ 0.099,\ \text{then } 0.148} @@ years 6 and 7
+  </pre>
+  <p data-pid="6c471e">Randy’s rule is to strengthen a bridge before its chance of being in state 4 or worse passes 1 in 10, so the work on each new bridge goes in the plan for year 6. The average state passes 3 only in year 11. A stay in each of states 1 to 4 ends each year with chance 0.2, so it lasts 5 years on average, and state 5 comes after 20 years on average. Planning by the average state would leave many bridges in states 4 and 5 for years.</p>
+  <p data-pid="572468">A repair is a move of its own: a repaired bridge goes back to state 1. Put into the grid, it removes the trap at state 5, and the settled list (30p2) gives the long-run share of the town’s bridges in each state, and so the work needed each year.</p>
+  <p data-pid="29e6e3">Wear-chain technique: <b>give an asset a few condition states and a yearly chance grid read from inspection records; the chance list after n years is Pⁿ times the start, its states weighted by their chances give the average state, and the year to act is the first year a chosen chance of a poor state is passed; adding repair moves to the grid gives the long-run share in each state and the work needed each year.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·econ3.5.1</span><span class="ph understand">understand</span>How do powers of a yearly chance grid give an asset’s expected condition, and why plan work by the chance of a poor state rather than by the average state?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30econ36">
+  <h2 class="sthead"><span class="stno">30econ36</span>A Risk Number That Rewards Spreading</h2>
+  <p data-pid="53e9eb">Sarah’s insurer covers two warehouses far apart. Each burns in a year with chance 0.8%, independently of the other, and a fire costs 100. 30econ5 set money aside by a loss line: the loss passed with chance only 1%.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one warehouse, then two">
+\text{one: } P(\text{loss} > 0) = 0.008 < 0.01 @@ its line is 0
+\text{two: } 1 - 0.992^2 = 0.0159 > 0.01 @@ at least one fire (30l2)
+\text{line for the pair } = 100 > 0 + 0 @@ more than its parts
+\htmlClass{new}{\text{tail averages: } 80 \text{ each},\ 100.6 \text{ for both}} @@ 100.6 is below 160
+  </pre>
+  <p data-pid="035deb">From here on, the <i>tail average</i> at 1% is the average loss over the worst 1% of cases, a case counted in part where needed. For one warehouse the worst 1% is the 0.8% that burn and 0.2% that do not, so 80. For the pair, 0.0064% of years lose 200 and the next 0.9936% lose 100, so about 100.6. The loss line punished spreading: two separate risks needed money where each alone needed none. A risk number for setting money aside should pass four tests: adding cash k lowers it by k; a position that never loses more scores no higher; doubling a position doubles it; and two positions together score at most the sum of their scores. The loss line fails the last.</p>
+  <p data-pid="954613">The tail average passes it. It is the largest average loss over any set of cases with chance 1%. Take the pair’s own worst 1%: the pair’s average loss there is the first warehouse’s average loss there plus the second’s, and each is at most that warehouse’s largest such average.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why the tail average passes">
+TA(X + Y) = E[X + Y \mid A^*] @@ A* the pair’s worst 1%
+= E[X \mid A^*] + E[Y \mid A^*] @@ averages add (30g1)
+\htmlClass{new}{\le TA(X) + TA(Y)} @@ each part at most its own largest
+  </pre>
+  <p data-pid="9bf0d5">Spreading-test technique: <b>a risk number that sets money aside should fall by k when cash k is added, score a position that never loses more no higher, scale with the position, and never charge two positions together more than the sum of their charges; a loss line passed with a stated chance can fail the last test, and the tail average over the worst share of cases passes all four.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·econ3.6.1</span><span class="ph understand">understand</span>Which four tests should a risk number used to set money aside pass, and why does a loss line passed with a stated chance fail one that the tail average passes?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30econ37">
+  <h2 class="sthead"><span class="stno">30econ37</span>Weighting the Worst Outcomes More</h2>
+  <p data-pid="06be02">Sarah wants a risk number that weighs bad outcomes more the worse they are, not only the worst share with one flat weight. She lists ten equally likely outcomes for a year’s loss on a small book, in thousands: 0 six times, then 1, 2, 5 and 20.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four numbers from one list">
+\text{average: } 2.8 @@ 
+\text{tail average, worst 2 of 10: } 12.5 @@ footing 6
+\text{weights } 1, 2, \dots, 10 \text{ over } 55:\ 4.87 @@ rising toward the worst
+\htmlClass{new}{\tfrac{1}{0.1}\ln\big(\tfrac{1}{10}\textstyle\sum e^{0.1L}\big) = 5.52} @@ the exponential charge
+  </pre>
+  <p data-pid="693901">From here on, a <i>rising-weight charge</i> sorts the outcomes from best to worst and takes a weighted average whose weights never fall toward the worst end. Every such charge passes footing 6’s four tests. The tail average is the case of equal weights on the worst share and none elsewhere; the loss line puts all its weight on one place, not rising, and fails. The same charge can be written by bending the chances: each loss level is weighted by a bent function of the chance of reaching it, bent so that the far tail counts for more.</p>
+  <p data-pid="f21cb4">The exponential charge (1/θ) ln E e^{θL} passes three tests but not scaling: doubling the book raises it from 5.52 to 18.88, more than double, since a larger book is charged for its larger swings. As θ falls to 0 it heads to the average (30j2). It ties back to footing 2: Evita’s premium rate is exactly her yearly claims’ exponential charge at θ = R, since (1/R) ln E e^{RS} = λ(M_X(R) − 1)/R = 4.08.</p>
+  <p data-pid="9451c9">From here on, an <i>acceptable set</i> is the set of positions a supervisor will allow. Each risk number here is the least cash that, added to a position, brings it into its set; for the tail average, the set holds the positions whose worst 1% averages no loss.</p>
+  <p data-pid="c05c2d">Tail-weight technique: <b>build a risk number as a weighted average of the sorted outcomes with weights that rise toward the worst, or by bending the chances of the worst outcomes upward, and it passes all four spreading tests; the exponential charge (1/θ) ln E e^{θL} passes all but scaling; and each such number is the least cash that makes a position acceptable.</b> With outcomes on a whole line in place of a list, the weights become a curve over the sorted outcomes and the sums become 30c’s totals.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·econ3.7.1</span><span class="ph understand">understand</span>How is a risk number built that weighs worse outcomes more, and which of the four spreading tests does the exponential charge fail?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30econ38">
+  <h2 class="sthead"><span class="stno">30econ38</span>Moves to Watch Out For</h2>
+  <p data-pid="19b317">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\mathrm{Var}\,S = \lambda\,\mathrm{Var}\,X\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the count’s own spread adds λ(E X)², so the total’s spread is λ E X² (30econ31)
+\text{premium} = \text{average claims, no loading}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; with no loading there is no safety exponent, and the surplus is ruined in the long run (30econ32)
+\text{charge each client its own average}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a short record is mostly wobble; weight it by n/(n + k) against the book (30econ33)
+\text{set premiums from the new driver’s class}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; most drivers settle in the top classes; use the settled list’s average (30econ34)
+\text{plan work when the average state reaches } 3\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; by then many bridges are in a poor state; act on the chance of a poor state (30econ35)
+\text{line of a pair} \le \text{sum of their lines}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a loss line can charge two separate risks more than their sum; the tail average cannot (30econ36)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·econ3.8.1</span><span class="ph understand">understand</span>Which move above sets a premium with no loading, and what does the safety exponent say happens to the surplus then?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">30·econ3.9.1</span><span class="tagq">do</span>Choose a rare-arrival claim count and claim sizes in whole units, compute the chances of the year’s total by the recursion, and find the smallest reserve that the total passes only in a rare year of your choosing.</div>
+  <div class="chq"><span class="chid">30·econ3.9.2</span><span class="tagq">make</span>Make up a no-claims scale with move rules of your own, find its settled list for a careful and a careless driver, and say how well it tells them apart.</div>
+  <div class="chq"><span class="chid">30·econ3.9.3</span><span class="tagq">converse</span>Every rising-weight charge passes the four spreading tests. Decide whether every risk number that passes the four tests is a rising-weight charge, and give a reason or a counterexample.</div>
+  <div class="chq"><span class="chid">30·econ3.9.4</span><span class="tagq">edge</span>Let the premium loading shrink toward nothing. Say what happens to the safety exponent and to the ruin bound, and why.</div>
+  <div class="chq"><span class="chid">30·econ3.9.5</span><span class="tagq">open</span>Real claims sometimes come in clusters, as when one storm damages many insured things at once. Say what you would measure, and over what records, to decide whether independent claims are a safe model for a book.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r30econ2.html">← 30·econ2 · how do you price an option down a tree of chances?</a><a href="r30econ4.html">30·econ4 · what happens when many simple players meet? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="f41a68">A year’s total with a rare-arrival count is the <b>compound Poisson distribution</b> of the <b>collective risk model</b>, and the chance-by-chance recursion is the <b>Panjer recursion</b>. The surplus model is the <b>Cramér-Lundberg model</b> of <b>ruin theory</b>; the chance of ever falling below 0 is the <b>probability of ruin</b>, the loading the <b>safety loading</b>, the safety exponent the <b>adjustment coefficient</b> or <b>Lundberg exponent</b>, and the bound the <b>Lundberg inequality</b>. The trust weight is <b>Bühlmann credibility</b>, z the <b>credibility factor</b>, the wobble within the <b>expected value of the process variance</b> and the spread between the <b>variance of the hypothetical means</b>. A no-claims scale is a <b>bonus-malus system</b> or <b>no-claims discount</b>, and leaving small losses unclaimed is the <b>hunger for bonus</b>. Condition states with a yearly chance grid are a <b>Markov deterioration model</b>, used in <b>bridge management systems</b>. The loss line is <b>value at risk</b> (VaR), the tail average <b>expected shortfall</b> (also <b>conditional value at risk</b> or <b>tail value at risk</b>); the four tests are <b>translation invariance</b>, <b>monotonicity</b>, <b>positive homogeneity</b> and <b>subadditivity</b>, and a number passing all four is a <b>coherent risk measure</b>. A rising-weight charge is a <b>spectral risk measure</b>, its weights the <b>risk aversion function</b>; bending the chances gives a <b>distortion risk measure</b>; the exponential charge is the <b>entropic risk measure</b>, the <b>exponential premium principle</b> in insurance, a <b>convex risk measure</b>; and the acceptable set is the <b>acceptance set</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="702d30">Filip Lundberg set out the surplus model and its bound in his thesis of 1903, and Harald Cramér put it on a firm footing in the 1930s. Harry Panjer published his recursion in 1981. Hans Bühlmann gave the credibility weight in 1967, after American actuaries such as Albert Whitney had argued for credibility weights from 1918. Philippe Artzner, Freddy Delbaen, Jean-Marc Eber and David Heath set out the four tests in 1999; Carlo Acerbi and Dirk Tasche studied expected shortfall in 2002, and Acerbi spectral measures the same year. Shaun Wang proposed distortion measures for premiums in 1996, and Hans Föllmer and Alexander Schied studied convex risk measures in 2002.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

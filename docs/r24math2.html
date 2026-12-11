@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>24·math2 · How Do You Solve a Linear Rate Equation by Hand?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r24math.html">← 24·math how do you approximate a hard equation by series?</a><a href="r24math3.html">next: 24·math3 how does a simple map turn wild? →</a></p>
+  <div class="tags"><span class="tag vcls">analysis and calculus</span><span class="tag math">24·math2 · mathematics</span></div>
+  <h1>How Do You Solve a Linear Rate Equation by Hand?</h1>
+  <p data-pid="8a5599">How do you solve a linear rate equation by hand? Rung 24 solved the straight statements of the first order with a multiplying factor, and those of the second order with constant numbers in front by trying growths. Many straight statements are neither: their numbers in front change with the input, or they are pushed, or their rate looks back in time. This page gets a second solution from a first, finds the cross of two solutions without solving anything, solves a pushed statement by letting the constants move, tries a power when each slope comes with its own power of the input, pins a solution between a floor and a ceiling, steps a statement that looks back one delay at a time, and writes one slope for the line and for the whole numbers at once.</p>
+  <p class="gesture" data-pid="05e21c">Guess a form, let the constants vary, or step through intervals. Each move turns the statement into one this rung already solves: a first-order statement, 24h3’s trial equation, or a plain area. Then check the answer by putting it back.</p>
+</header>
+
+<section class="class step" data-step="24math21">
+  <h2 class="sthead"><span class="stno">24math21</span>A Second Solution From a First</h2>
+  <p data-pid="f3d70e">For n = 1, the statement of the planets’ shapes is (1 − x²)y″ − 2xy′ + 2y = 0, and it has the polynomial solution y₁ = x (24n2). Its other solution was left as a sum that reaches only to x = ±1. Try y = v·x and ask what v must do.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the planets’ statement, second solution">
+y = vx:\ \ y' = v'x + v,\ \ y'' = v''x + 2v' @@ the product technique (13)
+(1 - x^2)(v''x + 2v') - 2x(v'x + v) + 2vx = 0 @@ put in
+x(1 - x^2)v'' + (2 - 4x^2)v' = 0 @@ the terms in v cancel, since x solves it
+v' = \tfrac{1}{x^2(1 - x^2)} = \tfrac1{x^2} + \tfrac{1}{1 - x^2} @@ first order in v′ (24f); pieces (24j1)
+\htmlClass{new}{y_2 = \tfrac x2\ln\tfrac{1 + x}{1 - x} - 1} @@ v = −1/x + ½ ln((1 + x)/(1 − x))
+  </pre>
+  <p data-pid="2a967a">Its sum, −1 + x² + x⁴/3 + x⁶/5 + ⋯, is 24n2’s other sum, and the logarithm shows why that sum stops at ±1: the solution itself runs off there. Second-from-first technique: <b>if y₁ solves y″ + Py′ + Qy = 0, put y = v·y₁; the terms in v cancel, v′ obeys the first-order statement (y₁²v′)′ + Py₁²v′ = 0, so v′ = e^(−∫P)/y₁², and y₁ times the area of v′ is a second solution.</b></p>
+<div class="eqline c6" data-tex="y_1v'' + (2y_1' + Py_1)\,v' = 0"></div>
+  <p data-pid="76c8a9">24h3’s double root is the same move: for y″ − 2ry′ + r²y = 0 with y₁ = e^(rx), e^(−∫P) is e^(2rx), so v′ = 1, v = x, and xe^(rx) appears (24h3).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·math2.1.1</span><span class="ph understand">understand</span>Given one solution of a second-order straight statement, how does writing the unknown as a moving multiple of it give a second, and why do the terms without a slope of the multiple cancel?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24math22">
+  <h2 class="sthead"><span class="stno">24math22</span>The Cross of Two Solutions</h2>
+  <p data-pid="8f8e6d">For the planets’ pair just found, form y₁y₂′ − y₁′y₂. It comes out as 1/(1 − x²), and it could have been found without solving anything. From here on, the <i>cross</i> of two functions is W = y₁y₂′ − y₁′y₂.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the planets’ pair">
+y_2' = \tfrac12\ln\tfrac{1 + x}{1 - x} + \tfrac{x}{1 - x^2} @@ slope of ln (17), chain (13e)
+\htmlClass{new}{W = xy_2' - y_2 = \tfrac{x^2}{1 - x^2} + 1 = \tfrac{1}{1 - x^2}} @@ the logarithms cancel
+  </pre>
+  <p data-pid="ea7245">Cross-decay technique: <b>if y₁ and y₂ solve y″ + Py′ + Qy = 0 on an interval, their cross obeys W′ = −PW, so W = W(x₀)e^(−∫P): it is either 0 everywhere on the interval or 0 nowhere.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: why the cross decays">
+W' = y_1y_2'' - y_1''y_2 @@ the y₁′y₂′ terms cancel
+= y_1(-Py_2' - Qy_2) - (-Py_1' - Qy_1)y_2 @@ the statement, twice
+= -PW @@ the Q terms cancel; then 24a3
+\htmlClass{new}{P = -\tfrac{2x}{1 - x^2}:\ \ W = \tfrac{C}{1 - x^2}} @@ the planets’ pair, with C = 1
+  </pre>
+  <p data-pid="75e365">A cross that is 0 nowhere means neither solution is a fixed multiple of the other. Then a height and a slope at x₀ pick exactly one mix C₁y₁ + C₂y₂ by the elimination of rung 5, since W(x₀) is the number that elimination divides by. That every solution is such a mix is 24d carried over to pairs of functions, which 24n2 holds in trust; the cross is the part this rung can prove.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·math2.2.1</span><span class="ph understand">understand</span>What is the cross of two solutions, what statement does it obey, and why must it be zero everywhere or nowhere?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24math23">
+  <h2 class="sthead"><span class="stno">24math23</span>Letting the Constants Move</h2>
+  <p data-pid="0b47d7">Mike pushes Joy on a swing once each swing, exactly in time. In units where the swing’s own pace is 1, y″ + y = cos x. The swings without a push are C₁cos x + C₂sin x (24h2). Let the constants move, y = c₁(x)cos x + c₂(x)sin x, and ask one extra thing of them: c₁′cos x + c₂′sin x = 0, so that y′ holds no slopes of the c’s.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the swing pushed in time">
+c_1'\cos x + c_2'\sin x = 0 @@ the extra condition
+-c_1'\sin x + c_2'\cos x = \cos x @@ the statement, then
+c_1' = -\sin x\cos x,\ \ c_2' = \cos^2 x @@ elimination (5); the cross is 1
+c_1 = \tfrac12\cos^2 x,\ \ c_2 = \tfrac x2 + \tfrac14\sin 2x @@ areas (21n2)
+\htmlClass{new}{y = \tfrac12\cos x + \tfrac x2\sin x} @@ cos² + sin² = 1
+  </pre>
+  <p data-pid="9bfa08">The ½ cos x is a swing without a push; the rest, (x/2)sin x, grows by the same amount each swing. A push in time with a swing builds it without end: the growing term that 24·math had to remove from a series (24math1). Moving-constants technique: <b>for y″ + Py′ + Qy = f, with two solutions y₁ and y₂ of the statement without the push and their cross W, the pushed statement is solved by y = c₁y₁ + c₂y₂ with c₁′ = −y₂f/W and c₂′ = y₁f/W.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: the moving constants in general">
+c_1'y_1 + c_2'y_2 = 0 @@ the extra condition
+c_1'y_1' + c_2'y_2' = f @@ the statement, once the condition holds
+\htmlClass{new}{c_1' = -\tfrac{y_2f}{W},\ \ c_2' = \tfrac{y_1f}{W}} @@ elimination (5); W is never 0 (24math22)
+  </pre>
+  <p data-pid="01cd28">The extra condition is a choice, and it is allowed: two moving constants give room for two conditions, and this one keeps second slopes of the c’s out of y″. Unlike a guessed form it works for any push f, and 24g’s multiplying factor is its first-order case.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·math2.3.1</span><span class="ph understand">understand</span>How does letting the constants of the solution without a push move solve a pushed statement, and why is the extra condition on their slopes allowed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24math24">
+  <h2 class="sthead"><span class="stno">24math24</span>Each Slope With Its Own Power</h2>
+  <p data-pid="b829b3">Steam runs through a thick steel pipe with inner radius 1 cm at 60 °C and outer radius 3 cm at 20 °C. In steady state the heat leaving through every ring round the axis is the same, so r times the slope of T is constant: (rT′)′ = 0, that is r²T″ + rT′ = 0. Each slope comes with its own power of r.</p>
+  <p data-pid="c57b8f">24n3’s starting power meets this with p and q constant, and the sum stops at its first term. Power-trial technique: <b>for x²y″ + bxy′ + cy = 0 on x > 0, try y = xˢ; it works exactly when s(s − 1) + bs + c = 0. Two real roots give every solution as C₁x^(s₁) + C₂x^(s₂); a double root s gives C₁xˢ + C₂xˢ ln x. Putting x = eᵗ turns the statement into 24h3’s, with constant numbers in front.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: why x = eᵗ works">
+xy' = \dot y,\ \ x^2y'' = \ddot y - \dot y @@ dots are slopes in t (13e)
+\ddot y + (b - 1)\dot y + cy = 0 @@ constant numbers in front
+r^2 + (b - 1)r + c = s(s - 1) + bs + c @@ the same trial equation
+\htmlClass{new}{e^{st} = x^s,\ \ te^{st} = x^s\ln x} @@ 24h3’s solutions, back in x
+  </pre>
+  <p data-pid="fcd9aa">For the pipe, s² = 0, a double root, so T = A + B ln r.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the pipe wall">
+T = A + B\ln r,\ \ T(1) = 60,\ \ T(3) = 20 @@ r in cm, T in °C
+A = 60,\ \ B = -\tfrac{40}{\ln 3} \approx -36.4 @@ 
+\htmlClass{new}{T(2) = 60 - 40\tfrac{\ln 2}{\ln 3} \approx 34.8} @@ not the midway 40
+  </pre>
+  <p data-pid="5bb471">The same pipe, pressed from inside, swells outward by u(r) with r²u″ + ru′ − u = 0: s² = 1, so u = Ar + B/r. When the trial equation has no real root, the answer waits for 26·cb24, as 24h3’s does.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·math2.4.1</span><span class="ph understand">understand</span>When each slope in a statement comes with a matching power of the input, what form do you try, and how does a change of input turn the statement into one with constant numbers in front?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24math25">
+  <h2 class="sthead"><span class="stno">24math25</span>Pinning a Solution Between a Floor and a Ceiling</h2>
+  <p data-pid="365df9">Terry drops a light ball from a high balcony. Its drag grows with the square of its speed, so in units of its final steady speed and a matching time, y′ = 1 − y², y(0) = 0. 24f gives a formula; pinning gives quick bounds without one, and works where no formula exists. From here on, a <i>floor</i> of y′ = F(x, y) is a function v with v′ ≤ F(x, v), and a <i>ceiling</i> is a function w with w′ ≥ F(x, w).</p>
+  <p data-pid="5897a7">Pinning technique: <b>if F is tame (24d1), v is a floor and w a ceiling on an interval, and v ≤ y ≤ w at its start, then v ≤ y ≤ w on the whole interval.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: why the ceiling holds">
+d = y - w,\ \ d' \le F(x, y) - F(x, w) \le L|d| @@ w a ceiling; F tame with constant L
+d > 0 \text{ on } (a, b),\ \ d(a) = 0 @@ suppose y climbs above w
+(e^{-Lx}d)' \le 0 \text{ on } (a, b) @@ the multiplying factor (24g1)
+\htmlClass{new}{d \le 0 \text{ there: no crossing}} @@ it starts at 0 and cannot climb
+  </pre>
+  <p data-pid="bf44fb">For the ball, 0 is a floor and t a ceiling. A ceiling on y is a floor on the slope 1 − y², so it gives a new floor; that floor gives a new ceiling, and the pair closes in. For a curved F, a touching line on one side and a chord on the other close in faster, each step about squaring the gap, as 24·math’s straight chain does (24math6).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the ball, pinned and pinned again">
+0 \le y \le t @@ 1 ≥ 1 − t²: t is a ceiling
+y \ge t - \tfrac{t^3}{3} @@ y ≤ t, so y′ ≥ 1 − t²
+y \le t - \tfrac{t^3}{3} + \tfrac{2t^5}{15} - \tfrac{t^7}{63} @@ the new floor, squared, in 1 − y²
+\htmlClass{new}{0.667 \le y(1) \le 0.784} @@ 24f’s formula gives 0.762
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·math2.5.1</span><span class="ph understand">understand</span>What are a floor and a ceiling of a statement on rates, why does a tame statement keep its solution between them, and how is the pair tightened?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24math26">
+  <h2 class="sthead"><span class="stno">24math26</span>A Rate That Looks Back</h2>
+  <p data-pid="b8c377">Evita sets a shower whose water takes a second to reach her from the tap. She turns the tap at a rate set by how far the water she feels, which left the tap a second ago, is from what she likes. With y the gap and t in seconds, y′(t) = −y(t − 1). To start, the statement needs the whole last second, not one value: say y = 1 on [−1, 0].</p>
+  <p data-pid="e1952a">Step-by-delay technique: <b>for a statement whose rate at t uses the state at t − τ, give the state on a whole first interval of length τ; on each next interval the delayed term is already known, so the statement is a plain area, and the solution is built one interval at a time.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: the shower, a second at a time">
+[0, 1]:\ \ y' = -1,\ \ y = 1 - t @@ the last second was 1
+[1, 2]:\ \ y' = -(2 - t) @@ y(t − 1) = 1 − (t − 1)
+y = \tfrac{t^2}{2} - 2t + \tfrac32 @@ y(1) = 0; the area (16c)
+\htmlClass{new}{y(2) = -\tfrac12} @@ the gap passes 0 and goes on
+  </pre>
+  <p data-pid="e710c0">Without the lag, y′ = −y heads to 0 and never passes it (24h1). With the lag, the correction keeps coming after the gap has closed, and the water swings from too hot to too cold. Each step also smooths: y′ jumps at t = 0, y″ jumps at t = 1, and so on. For y′ = −ky(t − τ) the swings die away exactly when kτ < π/2; the proof tries growths whose rates are not real, and 26·cb24 carries it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·math2.6.1</span><span class="ph understand">understand</span>What does a statement whose rate looks back need as a start, and how is it solved one delay at a time?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24math27">
+  <h2 class="sthead"><span class="stno">24math27</span>One Slope for Every Clock</h2>
+  <p data-pid="16a6a7">Claire’s savings earn 12% a year, added each month; Joy’s earn 12% a year, added at every instant. Claire’s obey (y(t + h) − y(t))/h = 0.12y(t) with h = 1/12, and Joy’s obey y′ = 0.12y. After a year Claire has 1.01¹² ≈ 1.1268 times her start and Joy e^0.12 ≈ 1.1275 times hers: 24k1’s forward walk against its limit (24k1).</p>
+  <p data-pid="e5eec7">From here on, a <i>clock</i> is a set of times: the whole line, the whole numbers, steps of h, or a mix of stretches and separate times. At a time t the <i>next time</i> σ(t) is the first time of the clock after t, or t itself where the clock has no gap, and the <i>gap</i> is μ(t) = σ(t) − t. Next-time slope technique: <b>define the slope y^Δ on a clock as (y(σ(t)) − y(t))/μ(t) where μ(t) > 0 and as the ordinary slope where μ(t) = 0; then one rule covers every clock: products obey (fg)^Δ = f^Δg + f(σ)g^Δ, and y^Δ = ry from y = 1 is solved by multiplying 1 + rμ across every gap and e^(r times the length) across every stretch.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: one rule, three clocks">
+(fg)(\sigma) - fg = (f(\sigma) - f)\,g + f(\sigma)(g(\sigma) - g) @@ divide by μ
+\text{line: } \mu = 0,\ \ f(\sigma) = f @@ the product technique (13)
+\text{steps of } h:\ \ y = (1 + rh)^{t/h} @@ 24k1’s forward walk
+\htmlClass{new}{\text{mixed: } y = (1 + r\mu)^m e^{r\ell}} @@ m gaps of size μ; ℓ the stretches’ total length
+  </pre>
+  <p data-pid="36676d">A colony of beetles that grows through each summer and breeds all at once at the end of it lives on a mixed clock, and its law is one statement, not a growth and a difference glued by hand. One proof on a general clock gives the result for the line and for steps at once.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·math2.7.1</span><span class="ph understand">understand</span>How does a slope defined through the next time on a clock give ordinary slopes on the line and differences on the whole numbers by one rule, and what does the growth function become on a clock with gaps?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24math28">
+  <h2 class="sthead"><span class="stno">24math28</span>Moves to Watch Out For</h2>
+  <p data-pid="4df4e7">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{one solution } y_1, \text{ so the second is } xy_1\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; that holds only for a double root with constant numbers in front; in general v′ = e^{−∫P}/y₁² (24math21)
+\text{the cross is 0 here and not 0 there}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the cross is a fixed multiple of e^{−∫P}: zero everywhere or nowhere (24math22)
+\text{moving constants, with no extra condition}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; without it y″ brings in second slopes of the c’s; the condition is the room two constants give (24math23)
+x^2y'' + xy' = 0:\ \ y = C_1 + C_2x\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a double root s = 0 gives 1 and ln x (24math24)
+\text{a floor only at the start}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a floor must satisfy v′ ≤ F(x, v) along the whole interval (24math25)
+y'(t) = -y(t - 1),\ y(0) = 1 \text{ fixes } y\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a statement that looks back needs the whole first interval (24math26)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·math2.8.1</span><span class="ph understand">understand</span>Which move above treats a statement that looks back as if one starting value were enough, and what does it need instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">24·math2.9.1</span><span class="tagq">do</span>Find the second solution of a second-order straight statement whose first solution is a polynomial, and check the pair by its cross.</div>
+  <div class="chq"><span class="chid">24·math2.9.2</span><span class="tagq">make</span>Make a statement in which each slope has its own power and whose trial equation has a double root. Find the second solution by the moving multiple and again by the change of input.</div>
+  <div class="chq"><span class="chid">24·math2.9.3</span><span class="tagq">converse</span>If the cross of two functions is zero everywhere, must one be a fixed multiple of the other? Answer for two solutions of a second-order straight statement, and for functions that solve nothing in particular.</div>
+  <div class="chq"><span class="chid">24·math2.9.4</span><span class="tagq">edge</span>Run the step-by-delay method on a statement that looks back as the delay shrinks toward zero, and say what statement the steps approach and what happens to the jumps in the slopes.</div>
+  <div class="chq"><span class="chid">24·math2.9.5</span><span class="tagq">open</span>For statements whose delay itself depends on the state, which starts fix one future is still being worked out. Choose such a statement, try the step-by-delay method, and say where it breaks.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r24math.html">← 24·math · how do you approximate a hard equation by series?</a><a href="r24math3.html">24·math3 · how does a simple map turn wild? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="97a219">Getting a second solution as v·y₁ is <b>reduction of order</b>. The cross is the <b>Wronskian</b>, and the cross-decay technique is <b>Abel’s identity</b> (also Liouville’s formula). Letting the constants move is <b>variation of parameters</b> (variation of constants). A statement in which each slope has its own power is a <b>Cauchy-Euler</b> or <b>equidimensional equation</b>, and the trial equation its <b>indicial equation</b>; the pipe’s profile is the logarithmic <b>radial conduction</b> profile, and the swelling pipe <b>Lamé’s thick-walled cylinder</b>. Floors and ceilings are <b>lower and upper solutions</b> (subsolutions and supersolutions); pinning is the <b>comparison principle</b>, and tightening by touching lines and chords is <b>Chaplygin’s method</b>. A statement that looks back is a <b>delay differential equation</b>, solved by the <b>method of steps</b>; the shower is a classic example of delayed feedback. A clock is a <b>time scale</b>, the next time the <b>forward jump operator</b>, the gap the <b>graininess</b>, and the slope y^Δ the <b>delta derivative</b> of <b>time-scale calculus</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="9cb678">Leonhard Euler and Joseph-Louis Lagrange let the constants vary in the 1700s; Lagrange set the method out in the 1770s. Józef Hoene-Wroński studied the cross in 1812, and Thomas Muir named it after him in 1882. Niels Henrik Abel found the cross-decay rule in 1827, and Joseph Liouville extended it. Reduction of order goes back to Jean d’Alembert in the 1700s. Euler solved the statements with matching powers. Gabriel Lamé solved the thick pipe under pressure in the 1830s. Sergey Chaplygin gave his floors, ceilings and tightening in about 1919. Richard Bellman and Kenneth Cooke wrote the standard book on statements that look back in 1963. Stefan Hilger introduced time scales in his thesis of 1988.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

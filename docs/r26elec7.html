@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>26·elec7 · How Is a Filter Built From Coils and Capacitors?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r26elec6.html">← 26·elec6 what limits a real amplifier?</a><a href="r26elec8.html">next: 26·elec8 how far can you turn up the gain? →</a></p>
+  <div class="tags"><span class="tag vcls">circuits</span><span class="tag elec">26·elec7 · electrical engineering</span></div>
+  <h1>How Is a Filter Built From Coils and Capacitors?</h1>
+  <p data-pid="b8c8c0">How is a filter built from coils and capacitors? A radio cuts the hiss its link adds. A loudspeaker sends the low notes to one driver and the high notes to another. A transmitter keeps its multiples off other people’s bands. A chip too small for any coil still filters as if it held a row of them. Each starts from a wanted answer at every pace and ends with real parts: a coil and a store of charge in a divider, a ladder of identical sections, a box read off a ratio of polynomials, or amplifiers that copy a coil. This page builds them with 26phys2’s impedances, 26phys3’s row rule, 26elec3’s power that arrives, 25e3’s partial fractions, 8math7’s whole-part-and-flip recipe and 26then3’s feedback.</p>
+  <p class="gesture" data-pid="98105a">Write every part as its impedance at the pace in hand, so a filter is arithmetic with complex numbers. Ask for the answer you want, as a size and a turn at every pace, and then find parts that give it. Where a coil cannot be had, make an amplifier pretend to be one.</p>
+</header>
+
+<section class="class step" data-step="26elec71">
+  <h2 class="sthead"><span class="stno">26elec71</span>Boost the Top Before the Hiss, Cut It After</h2>
+  <p data-pid="e61377">Mike listens to music on an FM radio. The radio link adds a faint hiss, and the hiss is strongest at the top of the band, where music is weakest. So the station boosts the high notes before sending, and Mike’s radio cuts them by the same amount after. The cut is a resistor R and a store C in a row, with the output taken across the store. The same current runs through both (26phys3), so the store keeps its share of the voltage.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the cut and the boost">
+H_{\text{cut}} = \tfrac{Z_C}{R + Z_C} = \tfrac{1}{1 + i\omega\tau} @@ τ = RC; Z_C = 1/(iωC)
+H_{\text{boost}} = 1 + i\omega\tau @@ the station’s boost
+\htmlClass{new}{H_{\text{boost}}\,H_{\text{cut}} = 1} @@ the music comes back flat
+  </pre>
+  <p data-pid="5c9403">In the Americas τ is 75 µs. The cut starts to bite at the pace where ωτ = 1, near 2.1 kHz. At 15 kHz the hiss, which met only the cut, comes out at a seventh of its size, about 17 dB down (17elec21’s twenty times the log).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the hiss at the top of the band">
+\omega\tau = 2\pi \times 15\,000 \times 75 \times 10^{-6} \approx 7.07 @@ 
+|H_{\text{cut}}| = \tfrac{1}{\sqrt{1 + 7.07^2}} \approx \tfrac{1}{7.14} @@ the size of a quotient (25c)
+\htmlClass{new}{20\log_{10} 7.14 \approx 17 \text{ dB less hiss}} @@ 
+  </pre>
+  <p data-pid="c431cc">Records and tape do the same. The cost is that loud high notes, boosted, can overload the link, so stations hold them down. From here on, the <i>boost</i> and the <i>cut</i> are the matched pair.</p>
+  <p data-pid="ef235e">Boost-and-cut technique: <b>before a link that adds noise strongest at the top of the band, multiply the signal by 1 + iωτ, and after it by 1/(1 + iωτ), a resistor and a store with τ = RC; the two multiply to 1, so the signal returns flat, while the noise meets only the cut and is lowered by the cut’s size at each pace; the price is less room in the link for loud high notes.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·elec7.1.1</span><span class="ph understand">understand</span>Why do a boost before a noisy link and the matching cut after it return the signal unchanged while lowering the noise, and what does the boost cost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26elec72">
+  <h2 class="sthead"><span class="stno">26elec72</span>Two Halves That Add Back to Flat</h2>
+  <p data-pid="36bf72">Randy builds a speaker with a large driver for low notes and a small one for high notes, crossing at 2 kHz. From here on, a <i>crossover</i> is a pair of filters, a low-pass to one driver and a high-pass to the other, whose outputs should add back to the input. Write x for s over the crossing pace, with s = iω (24i’s letter at a swing).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the plainest pair">
+\tfrac{1}{1 + x} + \tfrac{x}{1 + x} = 1 @@ flat, exactly
+\text{high-pass an octave below: } \big|\tfrac{i/2}{1 + i/2}\big| @@ x = i/2
+\htmlClass{new}{\approx 0.45,\ \text{only } 7 \text{ dB down}} @@ too much low note to the small driver
+  </pre>
+  <p data-pid="86a205">The plain pair sums flat but cuts only 6 dB for each halving of pace. Randy wants a steeper cut. He takes B(x) = x² + √2 x + 1, a two-part section that is 3 dB down at the crossing, and puts two in a row on each side.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two sections in a row each side">
+\text{low} = \tfrac{1}{B(x)^2},\quad \text{high} = \tfrac{x^4}{B(x)^2} @@ 
+B(x)\,B(-x) = (x^2 + 1)^2 - 2x^2 = x^4 + 1 @@ a difference of squares
+\text{low} + \text{high} = \tfrac{1 + x^4}{B(x)^2} = \tfrac{B(-x)}{B(x)} @@ 
+\htmlClass{new}{x = iu:\ B(-iu) = \overline{B(iu)},\ \text{size } 1} @@ a number and its flip have one size (25c)
+  </pre>
+  <p data-pid="07578a">So the sum keeps every size and only turns. At the crossing, x = i, B(i) = √2 i, and each half is −1/2: half the voltage, 6 dB down, and in step, so they add to a whole. An octave away the far side is 25 dB down. The drivers themselves must also be flat and lined up in time, or the sum is spoiled.</p>
+  <p data-pid="2e4f72">Crossover technique: <b>split a signal into a low-pass and a high-pass whose sum has size 1 at every pace; one plain section each side sums flat but cuts gently, while two equal sections x² + √2 x + 1 in a row each side cut steeply and sum to B(−x)/B(x), which has size 1 everywhere, each half being half the voltage and in step at the crossing.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·elec7.2.1</span><span class="ph understand">understand</span>Why does a steep low-pass and high-pass pair made of two equal sections each side add back to the same size at every pace, and what is each half worth at the crossing?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26elec73">
+  <h2 class="sthead"><span class="stno">26elec73</span>Identical Sections Matched End to End</h2>
+  <p data-pid="6678a9">Jean’s radio transmitter makes faint multiples of its pace (23elec), and they must be kept off other bands. Between the transmitter and its 50 Ω cable she puts a ladder of identical sections. Each section is a coil L/2, a store C across the line, and another coil L/2.</p>
+  <p data-pid="2bbed0">From here on, a section’s <i>matching end</i> is the impedance Z that, put on its far end, is seen again at its near end. Then a row of sections, ended in Z, looks like Z at every joint. With Z₁ = iωL along the line and Z₂ = 1/(iωC) across it, side by side flips adding as for resistors:</p>
+  <pre class="lines" data-k="ember" data-label="this page: the matching end">
+Z = \tfrac{Z_1}{2} + \Big(\tfrac{1}{Z_2} + \tfrac{1}{Z_1/2 + Z}\Big)^{-1} @@ seen again at the near end
+Z^2 = \tfrac{Z_1^2}{4} + Z_1 Z_2 @@ clear the fractions
+= \tfrac{L}{C} - \tfrac{\omega^2 L^2}{4} @@ Z₁Z₂ = L/C, a constant
+\htmlClass{new}{Z = R_0\sqrt{1 - \omega^2/\omega_c^2}} @@ R₀ = √(L/C), ω_c = 2/√(LC)
+  </pre>
+  <p data-pid="9067cc">Below ω_c the matching end is a real resistance, so power is taken and passes on. Above ω_c it is the root of a negative, pure up or down, and a pure up or down impedance takes no power on average (26elec3): the swing dies section by section. For 50 Ω and a cut-off of 30 MHz:</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s parts">
+L = \tfrac{2R_0}{\omega_c} = \tfrac{100}{2\pi \times 3 \times 10^7} \approx 0.53\ \mu\text{H} @@ 
+\htmlClass{new}{C = \tfrac{2}{R_0\,\omega_c} \approx 212 \text{ pF}} @@ 
+  </pre>
+  <p data-pid="d423a6">Matching-section technique: <b>build a low-pass as a row of identical sections, each with Z₁ along the line and Z₂ across it, and end it in the matching end Z, with Z² = Z₁²/4 + Z₁Z₂; when Z₁Z₂ is a constant R₀², as for coils along and stores across, Z = R₀√(1 − ω²/ω_c²) is real and passes power below ω_c = 2/√(LC), and is pure up or down and passes none above it.</b> The cost is that Z sags toward 0 near ω_c, so a fixed 50 Ω load fits badly there, and the edge is gentle.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·elec7.3.1</span><span class="ph understand">understand</span>What is the matching end of a ladder section, and why does a section pass power where its matching end is real and stop it where it is not?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26elec74">
+  <h2 class="sthead"><span class="stno">26elec74</span>A Notch Just Past the Edge</h2>
+  <p data-pid="40ba48">Jean’s nearest unwanted multiple lies just above the cut-off, where plain sections cut too gently. She wants a section that blocks one pace there completely, yet keeps the same matching end so it joins the others. She scales the line part by m, between 0 and 1, and asks what the cross part must be.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the same matching end, new parts">
+Z_1^{\prime} = m Z_1,\quad Z_2^{\prime} = \tfrac{Z_2}{m} + \tfrac{1 - m^2}{4m} Z_1 @@ the try
+\tfrac{Z_1^{\prime 2}}{4} + Z_1^{\prime} Z_2^{\prime} = \tfrac{m^2 Z_1^2}{4} + Z_1 Z_2 + \tfrac{(1 - m^2) Z_1^2}{4} @@ 
+\htmlClass{new}{= \tfrac{Z_1^2}{4} + Z_1 Z_2} @@ unchanged, for every m
+  </pre>
+  <p data-pid="326ac4">The cross part is now a store mC in a row with a coil (1 − m²)L/(4m). At the pace where those two cancel (26phys4), the cross part is a short, and nothing reaches the output.</p>
+  <pre class="lines" data-k="ember" data-label="this page: where the notch falls">
+\omega_\infty = \tfrac{1}{\sqrt{mC \cdot (1 - m^2)L/(4m)}} = \tfrac{\omega_c}{\sqrt{1 - m^2}} @@ 
+\htmlClass{new}{m = 0.6:\ \omega_\infty = 1.25\,\omega_c,\ 37.5 \text{ MHz}} @@ 
+  </pre>
+  <p data-pid="353650">Jean’s finished filter has plain sections in the middle, for a deep cut far out, one notch section for the multiple near the edge, and a half notch section at each end with m about 0.6, whose matching end stays near 50 Ω across most of the pass band, so the cable and transmitter see a steady load. The working for the ends is longer and of the same kind.</p>
+  <p data-pid="d37ac4">Notch-section technique: <b>a section with line part mZ₁ and cross part Z₂/m + (1 − m²)Z₁/(4m) has the same matching end as the plain section for every m, so it joins a row of them; its cross part is a store and coil in a row that short the line at ω_c/√(1 − m²), just past the edge, and half sections with m near 0.6 at the ends hold the matching end near R₀ across most of the pass band.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·elec7.4.1</span><span class="ph understand">understand</span>How can a section be changed so it blocks one pace just past the edge yet still joins a row of plain sections, and what do the half sections at the ends do?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26elec75">
+  <h2 class="sthead"><span class="stno">26elec75</span>A Box Read Off a Ratio of Polynomials</h2>
+  <p data-pid="a997f3">Claire needs a box of coils and stores that is a short at two paces and an open at a pace between, for testing a tuner. In scaled units (ohms and radians a second set to 1), she writes the wanted impedance with s for iω. Its zeros sit at s = ±i, ±i√3, its poles at 0, ±i√2 and far out: along the upright, a zero and a pole take turns. A box of coils and stores alone always has its zeros and poles taking turns like this, and only such a ratio can be built from them.</p>
+<div class="eqline c6" data-tex="Z(s) = \tfrac{(s^2 + 1)(s^2 + 3)}{s\,(s^2 + 2)}"></div>
+  <p data-pid="a10e9e">First road: split by partial fractions (25e3, after dividing out the whole part). Each piece is one part or one coil and store side by side.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the split, read as parts in a row">
+Z = s + \tfrac{3/2}{s} + \tfrac{s/2}{s^2 + 2} @@ 
+s:\ \text{coil } 1;\quad \tfrac{3/2}{s}:\ \text{store } \tfrac{2}{3} @@ sL and 1/(sC)
+\htmlClass{new}{\tfrac{s/2}{s^2 + 2}:\ \text{store } 2 \text{ beside coil } \tfrac14} @@ its flip is 2s + 4/s
+  </pre>
+  <p data-pid="fdcf16">Second road: 8math7’s whole-part-and-flip recipe, with polynomials. Take the whole part as a part along the line, flip the rest, take its whole part as a part across the line, and so on.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the recipe, read as a ladder">
+Z = s + \cfrac{1}{\tfrac{s}{2} + \cfrac{1}{4s + \cfrac{1}{s/6}}} @@ 
+\htmlClass{new}{\text{coil } 1,\ \text{store } \tfrac12,\ \text{coil } 4,\ \text{store } \tfrac16} @@ along, across, along, across
+  </pre>
+  <p data-pid="e5ef9a">Box-building technique: <b>a box of coils and stores alone has an impedance whose zeros and poles lie on the upright and take turns; any such ratio is built either by partial fractions, each piece a single part or a coil and store side by side, all in a row, or by the whole-part-and-flip recipe, each whole part a part along and across a ladder in turn; both roads use the fewest parts.</b> Real values follow by dividing every part by the pace scale, then multiplying coils and dividing stores by the resistance scale.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·elec7.5.1</span><span class="ph understand">understand</span>How do partial fractions and the whole-part-and-flip recipe each turn a wanted impedance into real parts, and what must the wanted impedance look like for either to work?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26elec76">
+  <h2 class="sthead"><span class="stno">26elec76</span>An Amplifier That Pretends to Be a Coil</h2>
+  <p data-pid="2b6724">Terry builds a tone control with a band at 63 Hz. The band wants a coil of several henries, which would be heavy, costly and would pick up hum. Instead he uses a box of two amplifiers that turns any impedance over: put Z on its far end and the near end shows r²/Z, for a fixed resistance r.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a store turned over">
+Z_{\text{near}} = \tfrac{r^2}{Z} = r^2 \cdot i\omega C @@ Z = 1/(iωC)
+= i\omega\,(r^2 C) @@ the impedance of a coil
+\htmlClass{new}{r = 10 \text{ k}\Omega,\ C = 100 \text{ nF}:\ L = 10 \text{ H}} @@ 
+  </pre>
+  <p data-pid="1c096f">From here on, the <i>turner</i> is this box. To read circuits like it, take each amplifier with feedback to its limit (26then3): its two inputs then sit at the same voltage and draw no current, and its output gives whatever voltage and current that needs. Those two rules alone solve the circuit.</p>
+  <p data-pid="7ac37c">An amplifier can also make a store look larger. A store C across an amplifier that multiplies by −A sees the voltage V at one end and −AV at the other, so it passes (1 + A) times the current: from the input it looks like (1 + A)C. Turning over once more, the same tricks make a part whose impedance falls as one over the pace squared, used in other filters.</p>
+<div class="eqline c6" data-tex="I = i\omega C\,(V + AV) = i\omega\,(1 + A)C\,V"></div>
+  <p data-pid="9a7d3f">Turner technique: <b>an amplifier circuit that shows r²/Z when Z is put on its far end turns a store C into a coil of r²C; amplifiers with feedback are read by two limiting rules, inputs at one voltage drawing no current and the output giving whatever is needed, and a store across an amplifier of gain −A looks (1 + A) times larger.</b> The made coil is good only below the amplifiers’ own limits, and has one end tied to the common line.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·elec7.6.1</span><span class="ph understand">understand</span>How does an amplifier circuit that turns an impedance over make a store behave as a coil, and what two rules are used to read circuits built from amplifiers with feedback?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26elec77">
+  <h2 class="sthead"><span class="stno">26elec77</span>Copying a Ladder With Integrators</h2>
+  <p data-pid="9dbb52">Evita needs a sharp low-pass on a chip, where no coil can be made. She copies a ladder instead: a source resistance 1, coil 1, store 2 across, coil 1, load 1, in scaled units. An amplifier with a resistor R in and a store C in its feedback adds up its input over time: by footing 6’s rules, the current V/R all flows into the store.</p>
+<div class="eqline c6" data-tex="V_{\text{out}} = -\tfrac{1}{sRC}\,V_{\text{in}}"></div>
+  <p data-pid="3df5f8">The ladder’s own laws say each coil’s current adds up the voltage across it, and the store’s voltage adds up the current into it. Each is an integrator fed by its neighbours’ outputs.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the ladder as three integrators">
+I_1 = \tfrac{1}{sL_1}\big(V_{\text{in}} - R_s I_1 - V_2\big) @@ the first coil
+V_2 = \tfrac{1}{sC_2}\big(I_1 - I_3\big) @@ the store
+\htmlClass{new}{I_3 = \tfrac{1}{sL_3}\big(V_2 - R_L I_3\big)} @@ the last coil
+  </pre>
+  <p data-pid="d82caa">Each output goes forward to the next integrator and back to the one before: the signals leap over one another. A ladder ended in matched resistances passes the most it can at its best paces, so a small drift of any part either way can only lower the output there: the copy keeps that calm, which a chain of separate sections lacks.</p>
+  <p data-pid="00025c">Leapfrog technique: <b>copy a coil and store ladder by making each coil current and store voltage the output of an integrator, an amplifier with a store in its feedback, fed by the outputs of its two neighbours with the signs of the ladder’s laws, the end resistances as feedback round the end integrators; the copy keeps the matched ladder’s calm under small part errors.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·elec7.7.1</span><span class="ph understand">understand</span>How is a ladder of coils and stores copied with integrators, and why is a copied matched ladder less upset by part errors than a chain of separate sections?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26elec78">
+  <h2 class="sthead"><span class="stno">26elec78</span>Moves to Watch Out For</h2>
+  <p data-pid="d7306c">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the boost cuts the hiss in the link}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the hiss enters after the boost; only the cut lowers it (26elec71)
+\tfrac{1}{1+x} + \tfrac{x}{1+x} = 1, \text{ so the best pair}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it sums flat but cuts only 6 dB an octave (26elec72)
+\text{each half } 3 \text{ dB down at the crossing}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; two sections a side: each half is 6 dB down and in step (26elec72)
+Z = R_0\sqrt{1 - \omega^2/\omega_c^2} \text{ passes above } \omega_c\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; above the edge Z is pure up or down and takes no power (26elec73)
+\text{a coil in every cross part, any size}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; keep the matching end: use the m rule for the parts (26elec74)
+L = C / r^2\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; turned over, iωC times r²: L = r²C (26elec76)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·elec7.8.1</span><span class="ph understand">understand</span>Which move above treats the boost before a noisy link as if it lowered the noise, and where is the noise really lowered?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">26·elec7.9.1</span><span class="tagq">do</span>Choose a time τ for a boost and cut pair and a top pace for the band, and find in decibels how much the noise at the top is lowered and how much the loudest top note is raised before the link.</div>
+  <div class="chq"><span class="chid">26·elec7.9.2</span><span class="tagq">make</span>Make up a ratio of polynomials in s whose zeros and poles lie on the upright and take turns, and build it both by partial fractions and by the whole-part-and-flip recipe; check that both use the same number of parts.</div>
+  <div class="chq"><span class="chid">26·elec7.9.3</span><span class="tagq">converse</span>A box of coils and stores has its zeros and poles taking turns on the upright. Decide whether every ratio whose zeros and poles take turns on the upright can be built, and say what else, if anything, it must satisfy.</div>
+  <div class="chq"><span class="chid">26·elec7.9.4</span><span class="tagq">edge</span>Say what happens to a ladder section’s matching end exactly at the cut-off pace, and what a load fixed at the low-pace value sees as the pace nears it.</div>
+  <div class="chq"><span class="chid">26·elec7.9.5</span><span class="tagq">open</span>An amplifier can copy a coil or a whole ladder. Say what would limit such copies at very high paces, and what you would measure first to find the limit.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r26elec6.html">← 26·elec6 · what limits a real amplifier?</a><a href="r26elec8.html">26·elec8 · how far can you turn up the gain? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="f166f4">The boost and cut are <b>pre-emphasis</b> and <b>de-emphasis</b>; τ is the <b>time constant</b>, 75 µs in the Americas and 50 µs in Europe for FM, and the record form is <b>RIAA equalization</b>. The crossover is an <b>audio crossover</b>; x² + √2 x + 1 is the second-order <b>Butterworth filter</b>, two in a row a fourth-order <b>Linkwitz-Riley filter</b>, and a sum of size 1 at every pace an <b>all-pass</b> response. The matching end is the <b>image impedance</b>, the plain section a <b>constant k filter</b> and its R₀ the <b>nominal impedance</b>, the notch section an <b>m-derived filter</b>, the notch a <b>pole of attenuation</b>, the whole an <b>image-parameter filter</b> or <b>composite image filter</b>; a section scaled to 1 Ω and 1 radian a second is a <b>prototype filter</b>, and a network that makes a load look like a steady resistance is a <b>Zobel network</b>. Building a box from its impedance is <b>network synthesis</b>; the split is the <b>Foster form</b>, the ladder the <b>Cauer form</b>, the taking of turns <b>Foster’s reactance</b> result, and the impedances that can be built at all are the <b>positive-real functions</b>; <b>Bartlett’s bisection</b> and <b>Belevitch’s</b> results belong to the same subject and are not worked here. The turner is a <b>gyrator</b>, the made coil a <b>simulated inductor</b>, the part falling as one over the pace squared a <b>frequency-dependent negative resistor</b> (FDNR), the larger-looking store a <b>capacitance multiplier</b> by the <b>Miller effect</b>, and the two limiting rules the <b>nullator</b> (inputs) and <b>norator</b> (output), together a <b>nullor</b>. The copied ladder is a <b>leapfrog filter</b>, an <b>active ladder</b> or <b>state-variable ladder simulation</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="56859e">George Campbell designed the constant k filter in the 1910s, and Otto Zobel the m-derived filter and the composite image filter in 1923. Ronald Foster published the reactance result in 1924, and Wilhelm Cauer the ladder by continued fractions in 1926. Stephen Butterworth described his filter in 1930. Bernard Tellegen proposed the gyrator in 1948. Leonard Bruton described the FDNR in 1969, and Andreas Antoniou the amplifier circuit most used for simulated inductors around the same time. F. E. J. Girling and E. F. Good described the leapfrog filter in 1970, and Henry Orchard explained in 1966 why a matched ladder is calm under part errors. Siegfried Linkwitz and Russ Riley published their crossover in 1976.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

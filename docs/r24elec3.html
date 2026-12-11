@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>24·elec3 · How Does a Generator Stay in Step With the Grid?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r24econ3.html">← 24·econ3 can players learn their way to an equilibrium?</a><a href="r24elec4.html">next: 24·elec4 how do you tune a controller by experiment? →</a></p>
+  <div class="tags"><span class="tag vcls">power and grids</span><span class="tag elec">24·elec3 · electrical engineering</span></div>
+  <h1>How Does a Generator Stay in Step With the Grid?</h1>
+  <p data-pid="4a9db7">How does a generator stay in step with the grid? Every big generator on a grid turns in lockstep with all the others, fifty turns a second or a fixed fraction of that, and the frequency of the whole grid is the common speed of their spinning. When a kettle is switched on somewhere, every machine slows by a hair. When a station trips off, they all slow at once. This page reads that lockstep with rung twenty-four’s statements on rates. It starts with the spinning balls that held an engine’s speed, follows how machines with sloping speed settings share a load, how a machine is brought into step and closed onto the grid, how far it can be shaken by a fault and still come back, and how the grid holds its frequency in the first seconds after a loss and brings it back to exactly fifty over the following minutes.</p>
+  <p class="gesture" data-pid="47623a">Treat the spinning machines as one store of spin energy. Power in less power out sets how fast the speed changes, so a mismatch shows first as a change in frequency. Answer it in layers: the stored spin buys seconds, each governor’s droop shares the gap in proportion to its slope, blocks of load are dropped if the fall runs too far, and a slow summing control puts the frequency and the flows between areas back where they were scheduled.</p>
+</header>
+
+<section class="class step" data-step="24elec31">
+  <h2 class="sthead"><span class="stno">24elec31</span>Spinning Balls That Hold an Engine’s Speed</h2>
+  <p data-pid="e597a5">Mike restores an old mill engine. On top of it sits a spindle turned by the engine, with two heavy balls on arms hinged at its top. As the engine speeds up, the balls swing out and rise; as it slows, they fall. A sleeve on the spindle rises with them and, through a lever, closes the steam valve.</p>
+  <p data-pid="412686">Each ball goes round a circle of radius r = L sin θ at the spindle’s rate ω, so it needs a pull of ω²r per unit of mass toward the spindle (21phys), and the arm’s pull must give it while also holding up the ball’s weight.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the height of the balls">
+T\sin\theta = m\,\omega^2 L\sin\theta,\ \ T\cos\theta = m g @@ across and up
+\cos\theta = \tfrac{g}{\omega^2 L} @@ divide
+\htmlClass{new}{h = L\cos\theta = \tfrac{g}{\omega^2}} @@ below the hinge, whatever L
+\omega = 2\pi:\ h = 0.248 \text{ m};\ \ 5\% \text{ faster}:\ 0.225 \text{ m} @@ one turn a second
+  </pre>
+  <p data-pid="330335">The balls stand out only once ω² > g/L, and then each share of speed gained lowers h by twice that share. The valve opens in proportion to how far the sleeve has fallen, so this is 24elec3’s heater by the gap: more load needs more steam, which needs the balls lower, which needs a lower speed. The engine settles a little slower under heavy load. From here on, that fall of settled speed from no load to full load, as a share of the speed, is the governor’s <i>droop</i>.</p>
+  <p data-pid="ba18ce">Flyball technique: <b>balls on hinged arms turning at ω hang a height g/ω² below the hinge, whatever the arms’ length, once ω² > g/L, so a share of speed gained lowers them by twice that share; working the valve from their height gives control in proportion to the speed gap, so the engine settles at a speed that falls with load: the droop.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·elec3.1.1</span><span class="ph understand">understand</span>Why do the balls of a speed governor hang at a height set only by the speed, and why does a valve worked from that height let the speed fall under load?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24elec32">
+  <h2 class="sthead"><span class="stno">24elec32</span>Sharing a Load by the Slope of Speed</h2>
+  <p data-pid="5531bb">Two generators feed one grid: a 300 MW machine and a 600 MW machine, each governed with a droop of 5%. A droop of 5% means that a fall in frequency of 5%, 2.5 Hz on a 50 Hz grid, would raise the machine’s output by its whole rating. The machines are in lockstep, so both see the same frequency. Then 90 MW more load comes on.</p>
+  <pre class="lines" data-k="ember" data-label="this page: who takes the extra">
+\Delta P_i = -\tfrac{P_{\text{rated},i}}{R_i}\,\tfrac{\Delta f}{f_0} @@ each machine’s line
+90 = \Big(\tfrac{300}{0.05} + \tfrac{600}{0.05}\Big)\,\tfrac{-\Delta f}{50} @@ together they cover the load
+\Delta f = -50 \times \tfrac{90}{18\,000} = -0.25 \text{ Hz} @@ 
+\htmlClass{new}{30 \text{ MW and } 60 \text{ MW}} @@ in proportion to rating over droop
+  </pre>
+  <p data-pid="2732fe">Nobody tells either machine how much to take. Each reads the same frequency and moves along its own line. With equal droops, machines share in proportion to their ratings; a machine with a smaller droop takes a larger part. With no droop at all, two machines would each try to hold the speed exactly and fight over the load.</p>
+  <p data-pid="36e5bd">Droop-sharing technique: <b>machines in lockstep see one frequency, and each governor moves its output by its rating over its droop times the share by which the frequency has fallen; so a change in load lowers the frequency by the change over the sum of those slopes, and each machine takes its slope’s part of it.</b> The frequency stays low until something resets the lines, which is footing 6.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·elec3.2.1</span><span class="ph understand">understand</span>How do machines with sloping speed settings share a change in load without being told, and what sets each one’s part?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24elec33">
+  <h2 class="sthead"><span class="stno">24elec33</span>Bringing a Generator Into Step</h2>
+  <p data-pid="3aeff9">Jean runs up a generator at a small water plant. Before she closes the switch that joins it to the grid, four things must match: the size of the voltage, its frequency, the order in which the three phases peak, and the angle between her machine’s wave and the grid’s. Close the switch out of step and the two pull each other into line with a heavy surge.</p>
+  <p data-pid="1cee95">Across each open contact of the switch she has a lamp. It sees the difference of two near sines, which 21k3 turns into a product: a wave at the average frequency inside a slow outline.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the lamps">
+\sin 2\pi f_1 t - \sin 2\pi f_2 t @@ the voltage across a lamp
+= 2\cos\big(\pi (f_1 + f_2) t\big)\,\sin\big(\pi (f_1 - f_2) t\big) @@ difference into product (21k3)
+\text{bright and dark } |f_1 - f_2| \text{ times a second} @@ dark when in step
+\htmlClass{new}{\text{dark every } 5 \text{ s}:\ |f_1 - f_2| = 0.2 \text{ Hz}} @@ 
+  </pre>
+  <p data-pid="7cc309">From here on, the <i>step drift</i> is |f₁ − f₂|, how often the two waves come back into step. If the three lamps go dark together, the phase order is right; if they go dark one after another, two phases are swapped. Lamps give the size of the drift but not which machine is faster. A meter whose pointer turns once per drift cycle, one way when her machine is fast and the other way when slow, gives the sign. She sets her machine slightly fast, so it picks up load at once, and closes as the pointer passes the top, in step.</p>
+  <p data-pid="002c94">The same matching protects people. A home generator wired straight into a house can feed back through the supply line, putting voltage on wires that line workers believe are dead, so it is joined only through a switch that first parts the house from the line.</p>
+  <p data-pid="850d5f">In-step technique: <b>before closing a generator onto the grid, match voltage, frequency, phase order and phase angle; a lamp across each open contact sees the difference of two near sines, so it brightens and darkens at the step drift |f₁ − f₂| and is dark in step; lamps dark together show the order right; a pointer turning once per drift cycle gives the sign, and the switch is closed with the drift slow, the machine a touch fast, at zero angle.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·elec3.3.1</span><span class="ph understand">understand</span>How do lamps across an open switch show the drift between two waves and the phase order, and what do they fail to show?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24elec34">
+  <h2 class="sthead"><span class="stno">24elec34</span>Staying in Step After a Fault</h2>
+  <p data-pid="65270f">Claire runs a generator feeding the grid. Its rotor runs a fixed angle δ ahead of the grid’s wave. From here on, that is its <i>lead angle</i>. The power it sends is P_max sin δ, a fact of the machine and the line whose reason rung 26’s turning numbers carry. The turbine puts in P_m. The rotor’s spin energy grows at P_m less the power sent, and near steady speed that makes Mδ″ = P_m − P_max sin δ, with M fixed for the machine.</p>
+  <pre class="lines" data-k="ember" data-label="this page: areas from the swing">
+M\delta'' = P_m - P_e(\delta) @@ power in less power out
+\tfrac{d}{dt}\big(\tfrac12 M\delta'^2\big) = (P_m - P_e)\,\delta' @@ multiply by δ′ (13)
+\htmlClass{new}{\tfrac12 M\delta'^2 = \int_{\delta_0}^{\delta} (P_m - P_e)\,d\delta} @@ the speed gap is 0 again where the area is 0
+  </pre>
+  <p data-pid="a68811">Her machine runs at P_m = ½P_max, so δ₀ = 30°. A fault next to it drops the power it can send to nothing until a breaker clears it; then the full line returns. While faulted the rotor gains speed and angle. After clearing, the power sent exceeds P_m and brakes it. It comes back only if the braking area, up to the angle 180° − δ₀ beyond which power sent falls below P_m again, can match the gaining area.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the last angle to clear at">
+P_m(\delta_c - \delta_0) = \int_{\delta_c}^{\pi - \delta_0} (P_{\max}\sin\delta - P_m)\,d\delta @@ gain equals brake
+\cos\delta_c = (\pi - 2\delta_0)\sin\delta_0 - \cos\delta_0 @@ 
+= 2.094 \times 0.5 - 0.866 = 0.181:\ \delta_c \approx 79.6^\circ @@ 
+\delta = \delta_0 + \tfrac{P_m t^2}{2M}:\ \ t_c = \sqrt{\tfrac{2M(\delta_c - \delta_0)}{P_m}} @@ faulted, it gains steadily
+\htmlClass{new}{M = 0.0255:\ t_c \approx 0.30 \text{ s}} @@ clear within this
+  </pre>
+  <p data-pid="43ada5">Equal-area technique: <b>a rotor’s speed gap squared grows by the area between power in and power sent, taken over its angle, so after a fault it swings back into step only if the braking area beyond the clearing angle can equal the gaining area before it; the largest clearing angle sets the time within which breakers must clear the fault.</b> Faster breakers and more spin energy both buy margin.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·elec3.4.1</span><span class="ph understand">understand</span>How does matching the gaining and braking areas decide whether a generator comes back into step after a fault, and what sets how fast the fault must be cleared?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24elec35">
+  <h2 class="sthead"><span class="stno">24elec35</span>The First Seconds After a Station Trips</h2>
+  <p data-pid="b1f7fe">A grid serving 30 GW suddenly loses a 1.5 GW station: a share 0.05 of its load is no longer supplied. Every machine still running gives up spin energy to cover the gap, so they all slow together. From here on, the grid’s <i>spin store</i> H is its spin energy at full speed divided by its rating, in seconds; here H = 5 s. Writing x for the share by which the frequency has fallen below 50 Hz, the store says 2H x′ = −0.05 at first.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the first fall, and where droop holds it">
+\text{fall rate} = \tfrac{0.05 \times 50}{2 \times 5} = 0.25 \text{ Hz a second} @@ before any governor moves
+2H\,x' = -0.05 - 21\,x @@ droops of 5% give 20; load eases by 1
+\htmlClass{new}{x \to -\tfrac{0.05}{21}:\ 49.88 \text{ Hz},\ \tau = \tfrac{10}{21} \text{ s}} @@ shift to rest (24h1)
+  </pre>
+  <p data-pid="d6dc4e">Real governors take seconds, so the dip goes deeper first. And they can give only the reserve kept spare. Say the loss is 0.15 of load and the spare is only 0.10. Once the spare is used up, only the easing of load is left, so the frequency heads toward 2.5 Hz low, far below what machines can bear. So blocks of load are dropped at set frequencies.</p>
+  <pre class="lines" data-k="ember" data-label="this page: when the first block goes">
+2H\,x' = -0.15 + 0.10 - x @@ spare used up
+x = -0.05\,\big(1 - e^{-t/10}\big) @@ shift to rest, roughly
+49.0 \text{ Hz}: \ x = -0.02:\ \ t = 10\ln\tfrac{1}{0.6} \approx 5.1 \text{ s} @@ logs (17h)
+\htmlClass{new}{\text{drop } 0.05 \text{ of load: balance restored}} @@ next block at a lower step
+  </pre>
+  <p data-pid="65806a">Ride-through technique: <b>after a sudden loss, every machine gives up spin energy, so the frequency first falls at the loss share times the frequency over 2H; governors with droop then hold it where the loss equals the sum of their slopes and the load’s easing times the fall, over about 2H over that sum; if the spare runs out first, blocks of load are dropped at set falling frequencies until supply and load balance again.</b> The spare kept ready, and the speed with which it answers, are bought by the grid’s operator as a service.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·elec3.5.1</span><span class="ph understand">understand</span>What sets how fast the frequency first falls after a station trips, what holds it, and why are blocks of load dropped at set frequencies?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24elec36">
+  <h2 class="sthead"><span class="stno">24elec36</span>Bringing the Frequency Back</h2>
+  <p data-pid="fbcea2">Droop leaves the frequency low (footing 2), and it leaves the wrong area paying. Two equal areas are joined by a line on which flows are scheduled. Each has a response of 1000 MW for each hertz of fall, from its governors and its load. Area 2 loses 200 MW of supply. The frequency falls until the two responses cover it, and area 1’s share flows over the line to area 2.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the error each area reads">
+\Delta f = -\tfrac{200}{1000 + 1000} = -0.1 \text{ Hz} @@ both respond
+\text{area 1 sends } 100 \text{ MW more over the line} @@ 
+E_1 = +100 + 1000 \times (-0.1) = 0 @@ error: extra sent plus response times fall
+\htmlClass{new}{E_2 = -100 + 1000 \times (-0.1) = -200} @@ exactly area 2’s loss
+  </pre>
+  <p data-pid="c8dfb6">From here on, an area’s <i>area error</i> is the power it sends over its lines above schedule, plus its response times the frequency’s change. It points at the area where the loss happened, and by how much. Each area’s control centre then raises its machines’ settings at a rate in proportion to its own error, adding up the error over minutes as 24elec4’s summing heater adds up the gap.</p>
+  <pre class="lines" data-k="ember" data-label="this page: where the summing control rests">
+P_{\text{set},i}' = -\kappa\,E_i @@ each area, on its own error
+\text{at rest: } E_1 = 0,\ E_2 = 0 @@ 24elec4
+\text{extra sent: } \Delta P_1 = -\Delta P_2 @@ one line
+\htmlClass{new}{\Delta f = 0,\ \ \Delta P_1 = \Delta P_2 = 0} @@ back to 50 Hz and to schedule
+  </pre>
+  <p data-pid="3b8da9">Area-error technique: <b>each area forms its area error, the power it sends above schedule plus its response times the change in frequency, which is the size of any loss inside that area and nothing for losses elsewhere; each area adds up its own error over time and moves its machines’ settings to cancel it, and the only resting place is the scheduled flows at the scheduled frequency.</b> Whether the two summing controls settle calmly is a question about several statements at once, held in trust for a later rung.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·elec3.6.1</span><span class="ph understand">understand</span>Why does each area’s error point at the area where a loss happened, and why can summing control rest only at the scheduled frequency and flows?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24elec37">
+  <h2 class="sthead"><span class="stno">24elec37</span>Moves to Watch Out For</h2>
+  <p data-pid="0b03b1">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{longer arms, higher balls at the same speed}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the height below the hinge is g/ω², whatever the arms (24elec31)
+\text{two machines share a new load equally}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; each takes rating over droop as its part (24elec32)
+\text{lamps steady, so close at once}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; lamps dark one after another mean phases swapped; close when all are dark together (24elec33)
+\text{the rotor stopped gaining, so it is safe}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it comes back only if the braking area matches the gain (24elec34)
+\text{droop holds the frequency, so no more is needed}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it holds it low; only summing control brings it back (24elec36)
+\text{a frequency fall means every area should raise}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the area error points at the area with the loss (24elec36)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·elec3.7.1</span><span class="ph understand">understand</span>Which move above leaves the grid’s frequency short after a loss, and what control brings it back?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">24·elec3.8.1</span><span class="tagq">do</span>Choose a speed and arm length for a flyball governor, find the height of the balls, and find by what share the height falls for a small share of speed gained.</div>
+  <div class="chq"><span class="chid">24·elec3.8.2</span><span class="tagq">make</span>Make up three machines with different ratings and droops, choose a change in load, and find the change in frequency and each machine’s part.</div>
+  <div class="chq"><span class="chid">24·elec3.8.3</span><span class="tagq">converse</span>A generator that can be cleared within the critical time comes back into step. Decide whether one that comes back into step after a fault must have been cleared within that time, and give a reason.</div>
+  <div class="chq"><span class="chid">24·elec3.8.4</span><span class="tagq">edge</span>Say what the governor’s height formula gives as the speed falls toward the least speed at which the balls stand out, and what a droop of nothing would make of load sharing.</div>
+  <div class="chq"><span class="chid">24·elec3.8.5</span><span class="tagq">open</span>Grids with more power from sources with no spinning store have less spin energy. Say what you would add or measure to keep the first fall of frequency slow enough, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r24econ3.html">← 24·econ3 · can players learn their way to an equilibrium?</a><a href="r24elec4.html">24·elec4 · how do you tune a controller by experiment? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="971b8f">The spinning balls are a <b>centrifugal governor</b> or <b>flyball governor</b>, its sloping speed setting <b>speed droop</b> or <b>droop speed control</b>, and sharing by it <b>droop sharing</b>; a governor with no droop is <b>isochronous</b>. Bringing into step is <b>synchronization</b>, the lamps the <b>dark lamp method</b> of <b>synchronizing lamps</b>, the pointer meter a <b>synchroscope</b>, the step drift the <b>slip frequency</b>, the matching <b>phase sequence</b>, joining machines <b>parallel generation</b>, and feeding a dead line <b>backfeeding</b>, prevented by a <b>transfer switch</b>. The lead angle is the <b>load angle</b>, <b>power angle</b> or <b>rotor angle</b>; the rotor’s rate statement is the <b>swing equation</b>; the area test is the <b>equal-area criterion</b> for <b>transient stability</b>, and the last angle and time are the <b>critical clearing angle</b> and <b>critical clearing time</b>. The spin store is the <b>inertia constant</b> H, the spin given up at once <b>inertial response</b>, the first fall the <b>rate of change of frequency</b> (RoCoF), the governors’ answer <b>primary frequency control</b>, the spare <b>operating reserve</b> or <b>spinning reserve</b>, bought as <b>ancillary services</b>, and dropping blocks <b>under-frequency load shedding</b>. The area error is the <b>area control error</b> (ACE), the response the <b>frequency bias</b>, the scheme <b>tie-line bias control</b>, and summing control <b>automatic generation control</b> (AGC) or <b>secondary frequency control</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="3d7533">Christiaan Huygens described a pendulum governor for clocks in the 1600s, and flyball governors regulated windmill stones before James Watt fitted one to his steam engine around 1788. James Clerk Maxwell analysed governors in “On Governors” in 1868. Synchronizing lamps and synchroscopes came into use with parallel alternating current generation from the 1890s. The equal-area criterion was worked out for power system stability in the 1920s and 1930s. Automatic generation control spread from the 1930s, and tie-line bias control, with the area control error, was set out by Nathan Cohn in the 1950s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

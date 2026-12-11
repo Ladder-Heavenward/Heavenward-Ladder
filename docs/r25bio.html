@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>25·bio · How Does a Protein Speed Up a Change or Fall Apart?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r25now.html">← 25·now which numbers never escape?</a><a href="r25chem3.html">next: 25·chem3 which solid falls first when many can? →</a></p>
+  <div class="tags"><span class="tag vcls">cells</span><span class="tag bio">25·bio · biology</span></div>
+  <h1>How Does a Protein Speed Up a Change or Fall Apart?</h1>
+  <p data-pid="8a197e">How does a protein speed up a change or fall apart? An enzyme that cuts proteins speeds its change by a factor of many millions, yet 10bio’s rate law says only how fast it goes once it holds its substrate, not why holding helps. This page reads the speed-up off a cycle of four balances, each with 25chem’s ratio at rest, and finds that what matters is how tightly the enzyme holds the halfway state of the change. It designs a catalyst from that idea, follows one family of protein cutters arrow by arrow, shows how such an enzyme is kept switched off until a single cut, finds the part that does the work by tagging it, and then turns to the protein itself: how a curve of a signal against an unfolding agent gives the protein’s hold on its folded shape in plain water.</p>
+  <p class="gesture" data-pid="fad4f2">Draw the change as a climb over a hill. Whatever lowers the top of the hill against the start speeds the change, and by 25chem4 every 5.7 kJ per mole lowered is a factor of ten at 25 °C. An enzyme lowers it by holding the halfway state tighter than the substrate. And a folded protein is one side of a balance too: read the balance at each strength of the unfolding agent, and run its energy back to none.</p>
+</header>
+
+<section class="class step" data-step="25bio1">
+  <h2 class="sthead"><span class="stno">25bio1</span>Holding the Halfway State</h2>
+  <p data-pid="b9de20">Sarah measures a protein cutter that speeds its change about a hundred million times, while holding its substrate only loosely, with a holding level near a thousandth of a mole per litre. How can loose holding give so large a speed-up?</p>
+  <p data-pid="8c51d3">From here on, the <i>halfway state</i> is the arrangement at the top of the hill between the start and the product, and a change’s rate is taken to be the amount in the halfway state times a fixed rate of crossing the top, with the halfway state in balance with what it came from (25chem1). Draw four balances round a cycle: the substrate alone climbs to its halfway state, the enzyme holds the substrate, the held substrate climbs, and the enzyme holds the halfway state directly.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four balances round a cycle">
+[S^\ddagger] = K_u[S],\ \ [ES^\ddagger] = K_c[ES] @@ climbs, alone and held
+K_S = \dfrac{[E][S]}{[ES]},\ \ K_T = \dfrac{[E][S^\ddagger]}{[ES^\ddagger]} @@ holding levels (17bio101)
+K_T = K_S\,\dfrac{K_u}{K_c} @@ put the climbs in
+\htmlClass{new}{\dfrac{K_c}{K_u} = \dfrac{K_S}{K_T}} @@ the speed-up
+  </pre>
+  <p data-pid="3d9d79">For Sarah’s enzyme, a speed-up of 10⁸ with K_S = 10⁻³ needs K_T = 10⁻¹¹ mole per litre: the halfway state is held a hundred million times tighter than the substrate, an extra 8 × 5.7 ≈ 46 kJ per mole of hold (25chem4). An enzyme that held the substrate as tightly would only sink it into a hole and leave the hill as high as before.</p>
+  <p data-pid="70a0a1">Halfway-hold technique: <b>round the cycle of four balances, the speed-up of the held change over the change alone equals the substrate’s holding level over the halfway state’s, K_S/K_T; a catalyst speeds a change by holding its halfway state more tightly than its start, and each 5.7 kJ per mole of extra hold is a factor of ten at 25 °C.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">25·bio.1.1</span><span class="ph understand">understand</span>Why does the speed-up of a held change equal the ratio of the two holding levels, and why would holding the substrate tightly not help?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="25bio2">
+  <h2 class="sthead"><span class="stno">25bio2</span>A Catalyst Made to Fit a Look-Alike</h2>
+  <p data-pid="e15142">Mike wants a catalyst for splitting an ester, a change no enzyme he has will do. Its halfway state has a four-armed carbon carrying a charged oxygen. That state lasts no time at all, but a phosphonate, with a phosphorus in place of the carbon, has the same shape and charge and is stable.</p>
+  <p data-pid="c443aa">An animal’s defences make binding proteins, antibodies (10bio25), against a foreign molecule offered to them. Offered the look-alike, a mouse makes many; Mike keeps those that hold it tightest. Each was chosen for holding the halfway state’s shape, so by footing 1 it should speed the change.</p>
+  <pre class="lines" data-k="ember" data-label="this page: estimating Mike’s speed-up">
+K_S = 10^{-4},\ \ K_{\text{look-alike}} = 10^{-8} @@ measured holding levels
+\text{speed-up} \le \dfrac{K_S}{K_{\text{look-alike}}} = 10^4 @@ footing 1 with the look-alike
+\text{measured: about } 10^3 @@ the look-alike fits better than the real thing
+\htmlClass{new}{\text{enzymes: } 10^{8} \text{ and more}} @@ built to do far more than hold
+  </pre>
+  <p data-pid="060961">Look-alike technique: <b>to make a catalyst, find a stable molecule shaped and charged like the change’s halfway state, select binding proteins that hold it tightly, and estimate the speed-up as the substrate’s holding level over the look-alike’s; the real speed-up falls short by as much as the look-alike differs from the halfway state.</b> Such made catalysts reach a thousand to a million; enzymes, which also place their acids, bases and water exactly, go far beyond.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">25·bio.2.1</span><span class="ph understand">understand</span>How is a catalyst designed from a stable look-alike of a change’s halfway state, and why does its speed-up fall short of the estimate?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="25bio3">
+  <h2 class="sthead"><span class="stno">25bio3</span>Arrows Through a Relay of Three</h2>
+  <p data-pid="ad4173">Joy follows a family of protein cutters in which the same three building blocks always sit together in the pocket: an acid, a ring that takes and gives hydrogen ions, and an OH group on a serine. 2chem15 let an atom give a spare pair to one with room for it. From here on, a <i>pair arrow</i> runs from a pair of electrons to the place it goes, so a chain of arrows is a change, step by step.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one cut, four steps">
+\text{ring takes serine’s H; serine’s O gives a pair to C} @@ the acid holds the ring in place
+\text{C has four arms; its O carries the charge} @@ the first halfway state
+\text{C to N bond breaks; ring gives H to N} @@ one piece leaves; the rest stays bonded
+\text{water’s O gives a pair to C; ring takes its H} @@ a second four-armed state
+\htmlClass{new}{\text{C to serine’s O breaks: enzyme free}} @@ the second piece leaves
+  </pre>
+  <p data-pid="82a607">In both halfway states the carbon has four arms and its oxygen carries a negative charge, pointing into a small hollow lined with two NH groups of the protein’s backbone. They hold that charged oxygen, and they barely hold the flat, uncharged oxygen of the substrate. From here on, that hollow is the <i>charge pocket</i>. It is footing 1 built in atoms: tight hold on the halfway state, loose hold on the start.</p>
+  <p data-pid="9e0898">Relay technique: <b>in this family of cutters the ring takes the serine’s hydrogen so its oxygen can give a pair to the bond’s carbon, the four-armed halfway state is held by the charge pocket, the bond breaks leaving the first piece bonded to the serine, and water repeats the steps to free the enzyme; the charge pocket speeds both halves by holding the charged halfway state.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">25·bio.3.1</span><span class="ph understand">understand</span>How does the relay of three building blocks cut a bond in two halves, and why does the charge pocket hold the halfway state and not the substrate?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="25bio4">
+  <h2 class="sthead"><span class="stno">25bio4</span>A Burst, Then a Steady Rate</h2>
+  <p data-pid="70c3b7">Evita gives one of these cutters a look-alike substrate whose first piece turns yellow when freed. Yellow appears in a quick burst, then rises at a steady slower rate. The burst’s size equals the amount of enzyme in the tube.</p>
+  <p data-pid="2df671">Footing 3 explains it. With plenty of substrate, each enzyme quickly frees its first piece and is left holding the rest, bonded to its serine; then it waits for the slow second half. Write k₂ for the fast step, k₃ for the slow one, and A for the held enzymes, out of E₀ in all.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the yellow, step by step">
+A\prime = k_2(E_0 - A) - k_3 A @@ filled fast, emptied slowly
+A = \dfrac{k_2 E_0}{k_2 + k_3}\big(1 - e^{-(k_2 + k_3)t}\big) @@ shift to rest (24h1)
+\text{yellow}\prime = k_2(E_0 - A) \to \dfrac{k_2 k_3}{k_2 + k_3}E_0 @@ the steady rate
+\htmlClass{new}{\text{burst} = \Big(\dfrac{k_2}{k_2 + k_3}\Big)^2 E_0 \approx E_0} @@ when k₂ is far above k₃
+  </pre>
+  <p data-pid="ab77c6">Burst technique: <b>when a held enzyme frees its first product fast and is freed itself slowly, the first product appears in a burst as large as the working enzyme, then at the steady rate of the slow step; the burst proves a held stage exists and counts the working enzymes.</b> Enzyme made but folded wrong gives no burst, so the burst counts only those that work.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">25·bio.4.1</span><span class="ph understand">understand</span>Why does a burst followed by a steady rate show that the enzyme holds part of its substrate, and what does the burst’s size count?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="25bio5">
+  <h2 class="sthead"><span class="stno">25bio5</span>Kept Switched Off Until One Cut</h2>
+  <p data-pid="18f976">Randy reads that a cell makes this cutter as a longer, idle chain, so that it cannot cut the cell’s own proteins. Outside, a different cutter clips one bond near the front, between the 15th and 16th building blocks, and the enzyme switches on.</p>
+  <p data-pid="3a66fd">The clip makes a new front end, with a positive charge. It folds inward and pairs with a negative acid inside the protein, and that pairing pulls one backbone NH into place, completing the charge pocket, and opens the hollow that holds the substrate. The idle chain can still hold a substrate weakly; what it lacks is footing 1’s tight hold on the halfway state.</p>
+  <pre class="lines" data-k="ember" data-label="this page: idle chain and working enzyme">
+\text{idle: relay of three in place, pocket not formed} @@ holds the start, not the top
+\text{one clip: new end pairs with an inner acid} @@ a fold moves
+\htmlClass{new}{\text{charge pocket formed: speed-up switched on}} @@ by K_S/K_T (footing 1)
+  </pre>
+  <p data-pid="509632">When a working enzyme can clip its own idle chains, each one switched on switches on others, and the working amount grows as 24l’s logistic curve, slowly, then fast, then to all. Switch-on technique: <b>an enzyme made as an idle chain is switched on by one cut that lets a fold move into place, building the pocket that holds the halfway state; the idle chain has the working parts but not the arrangement that lowers the hill.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">25·bio.5.1</span><span class="ph understand">understand</span>How does a single cut switch an idle enzyme on, and what does the idle chain lack that the working enzyme has?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="25bio6">
+  <h2 class="sthead"><span class="stno">25bio6</span>A Look-Alike That Tags One Building Block</h2>
+  <p data-pid="3a4077">Terry wants to prove which building block in the pocket does the work. He uses a substrate look-alike that this cutter favours, with a reactive end attached. It sits in the pocket like a substrate, and its reactive end then bonds for good to the nearest building block, the ring of the relay. The enzyme dies.</p>
+  <p data-pid="7ce5a9">Three checks show the tag went to the pocket, not to any part it happened to meet. The same reactive end without the look-alike part leaves the enzyme alone. A real substrate, crowding the pocket, slows the tagging. And the rate of loss levels off as more look-alike is added, at a top rate reached half way at the look-alike’s holding level, 17bio102’s mark of a blocker that must sit before it locks.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s checks">
+\text{reactive end alone: no loss} @@ the look-alike part guides it
+\text{substrate added: slower loss} @@ they compete for the pocket
+\text{rate} = \dfrac{k_{\text{top}}\,x}{K + x} @@ levels off (17bio102)
+\htmlClass{new}{\text{cut the chain, read the tagged piece}} @@ one building block named (5chem42)
+  </pre>
+  <p data-pid="ee7db8">Tag technique: <b>to find the working part of a pocket, give a look-alike of the substrate carrying a reactive end; if the enzyme dies, the tagging is blocked by real substrate and levels off with more look-alike, and a plain reactive end does nothing, then the look-alike sat in the pocket first, and the building block it tagged, found by cutting and reading the chain, lies in the pocket.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">25·bio.6.1</span><span class="ph understand">understand</span>How does a reactive look-alike of a substrate name the working part of a pocket, and which checks show it sat in the pocket first?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="25bio7">
+  <h2 class="sthead"><span class="stno">25bio7</span>A Sigmoid Turned Into a Ratio at Rest</h2>
+  <p data-pid="138fe9">Claire watches a protein’s glow as she adds urea, which unfolds proteins. Folded, it glows at 100; unfolded, at 20. Between 4 and 6 moles per litre of urea the glow falls along an S. 17bio103 read a melting point off such an S; here every point of the S is read.</p>
+  <p data-pid="5ce6f0">If the protein is only ever folded or unfolded, with nothing between, each reading is a mix: the folded share glows at 100 and the unfolded share at 20. From here on, the <i>unfolding ratio</i> K is unfolded over folded at rest, 25chem1’s ratio. The glow then gives K at each strength.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s readings">
+y = \dfrac{y_F + y_U K}{1 + K} @@ a mix of two kinds
+K = \dfrac{y_F - y}{y - y_U} @@ solved for K
+4.0:\ y = 90.6,\ K = \tfrac{9.4}{70.6} \approx 0.133 @@ moles per litre of urea
+5.0:\ y = 60,\ K = 1 @@ half unfolded
+\htmlClass{new}{6.0:\ y = 29.4,\ K = \tfrac{70.6}{9.4} \approx 7.5} @@ mostly unfolded
+  </pre>
+  <p data-pid="56d7e0">Two-kinds technique: <b>if a protein is only folded or unfolded, a signal that reads y_F folded and y_U unfolded gives the unfolding ratio K = (y_F − y)/(y − y_U) at each point of the S; it is trusted only in the middle, where both kinds are present, and only if the S comes back on removing the agent and two different signals give the same K.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">25·bio.7.1</span><span class="ph understand">understand</span>How does a two-kind mix turn each reading of an unfolding curve into a ratio at rest, and when can that reading be trusted?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="25bio8">
+  <h2 class="sthead"><span class="stno">25bio8</span>Run Back to Plain Water</h2>
+  <p data-pid="0e46db">Claire wants the protein’s hold on its folded shape in plain water, where it is so firmly folded that the S reads nothing. 25chem4 turns each K into an energy. Across the middle of the S those energies fall in a straight line with urea, and the line can be run back.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s line">
+\Delta G = -RT\ln K @@ the rest energy (25chem4)
+RT \approx 2.48 \text{ kJ/mol at } 25\,^\circ\text{C} @@ 
+4.0:\ 5.0,\ \ 5.0:\ 0,\ \ 6.0:\ -5.0 @@ kJ per mole
+\Delta G = \Delta G_w - m\,c,\ \ m = 5 \text{ kJ/mol per mol/L} @@ a best line (13stat2)
+\htmlClass{new}{\Delta G_w = 5 \times 5.0 = 25 \text{ kJ/mol}} @@ at c = 0: the hold in plain water
+  </pre>
+  <p data-pid="11279f">The slope m says how much new surface the urea meets as the protein opens, and the midpoint c = ΔG_w/m is where the hold is used up. The run back is long, from 4 down to 0, so a small error in the slope moves the answer a lot; a second agent run back to the same value is a check. 17bio104’s V of rates against urea reads the same hold from speeds instead.</p>
+  <p data-pid="77d746">Run-back technique: <b>turn each ratio from the middle of the S into an energy, −RT ln K, fit a straight line of energy against the agent’s strength, and run it back to none for the protein’s hold on its folded shape in plain water; its slope says how much the protein opens, and the midpoint is the hold over the slope.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">25·bio.8.1</span><span class="ph understand">understand</span>How is a protein’s hold on its folded shape in plain water found from an unfolding curve, and what makes the answer uncertain?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="25bio9">
+  <h2 class="sthead"><span class="stno">25bio9</span>Moves to Watch Out For</h2>
+  <p data-pid="ede54b">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{hold the substrate tighter, go faster}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the speed-up is K_S over K_T; tighter hold on the start deepens the hole and leaves the hill (25bio1)
+\text{look-alike held at } K,\ \text{so speed-up } = K_S/K\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; that is a ceiling; the look-alike is not the halfway state (25bio2)
+\text{the charge pocket holds the substrate’s oxygen}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it holds the charged oxygen of the four-armed halfway state (25bio3)
+\text{the idle chain lacks the relay of three}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the relay is there; the charge pocket is not yet formed (25bio5)
+\text{read } K \text{ from the flat ends of the S}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; only the middle, where both kinds are present, gives K well (25bio7)
+\text{run the line back before checking two kinds only}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; check reversibility and two signals first, or K means nothing (25bio7)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">25·bio.9.1</span><span class="ph understand">understand</span>Which move above expects an enzyme to go faster by holding its substrate more tightly, and what does the cycle of four balances say instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">25·bio.10.1</span><span class="tagq">do</span>Find the extra hold, in kilojoules per mole, that an enzyme must have on a halfway state over its substrate to give a speed-up of a stated size at room temperature, and say how it changes if the speed-up is squared.</div>
+  <div class="chq"><span class="chid">25·bio.10.2</span><span class="tagq">make</span>Make a set of readings of a signal against an unfolding agent for a protein of your choosing, turn them into energies, run the line back, and say how far an error in one reading moves the answer.</div>
+  <div class="chq"><span class="chid">25·bio.10.3</span><span class="tagq">converse</span>Holding the halfway state more tightly than the substrate speeds a change. Decide whether every catalyst must hold the halfway state more tightly than the substrate.</div>
+  <div class="chq"><span class="chid">25·bio.10.4</span><span class="tagq">edge</span>Say what an unfolding curve looks like when a protein passes through a stable middle state, and what the two-kinds reading then gives for K.</div>
+  <div class="chq"><span class="chid">25·bio.10.5</span><span class="tagq">open</span>Made catalysts chosen for holding a look-alike stay far slower than enzymes. Say which further features you would design into a pocket to close the gap, and how you would test which one matters most.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r25now.html">← 25·now · which numbers never escape?</a><a href="r25chem3.html">25·chem3 · which solid falls first when many can? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="829dbc">The halfway state is the <b>transition state</b>, and the model of rate as its amount times a crossing rate is <b>transition state theory</b>; the cycle of four balances is a <b>thermodynamic cycle</b>, and the idea that catalysts bind the transition state tightly is <b>transition state stabilization</b>. The look-alike is a <b>transition state analog</b>, and a catalytic antibody an <b>abzyme</b>; a made catalyst of other kinds is a <b>synzyme</b>. The family of cutters are <b>serine proteases</b>, such as <b>chymotrypsin</b> and <b>trypsin</b>; the relay is the <b>catalytic triad</b> of aspartate, histidine and serine, the pair arrow the <b>curved arrow</b> of <b>arrow pushing</b>, the four-armed state the <b>tetrahedral intermediate</b>, the held stage the <b>acyl-enzyme intermediate</b>, and the charge pocket the <b>oxyanion hole</b>. The burst is <b>burst kinetics</b> or <b>pre-steady-state kinetics</b>, and counting enzymes by it is <b>active site titration</b>. The idle chain is a <b>zymogen</b>, chymotrypsinogen for chymotrypsin, and its switching on <b>zymogen activation</b>; a cutter switching on its own idle chains is <b>autoactivation</b>. The tagging look-alike is an <b>affinity label</b>, TPCK for chymotrypsin. Unfolding read as two kinds is <b>equilibrium unfolding</b> under the <b>two-state model</b>; urea and guanidinium chloride are <b>denaturants</b>, the line run back the <b>linear extrapolation method</b>, its slope the <b>m-value</b>, and the hold in water the <b>free energy of unfolding</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="46e7a6">Linus Pauling proposed in 1946 and 1948 that enzymes work by binding the transition state more tightly than the substrate; Henry Eyring gave transition state theory in 1935. William Jencks suggested in 1969 that antibodies raised against a transition state analog might catalyse; Richard Lerner and Peter Schultz each reported catalytic antibodies in 1986. B. S. Hartley and B. A. Kilby saw the burst in 1954. The catalytic triad was found from the structure of chymotrypsin by David Blow and colleagues in 1969, and Robert Henderson described the oxyanion hole in 1970. Gertrude Schoellmann and Elliott Shaw tagged chymotrypsin’s histidine with TPCK in 1963. Charles Tanford studied unfolding by denaturants in the 1960s, and Robert Greene and Nick Pace set out the linear extrapolation in 1974.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

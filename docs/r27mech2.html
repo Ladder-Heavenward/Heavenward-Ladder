@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>27·mech2 · How Do Linked Bars, Cables and Needles Place a Point in Space?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r27mech.html">← 27·mech how does a machine keep its balance?</a><a href="r27nav2.html">next: 27·nav2 what can a satellite picture measure? →</a></p>
+  <div class="tags"><span class="tag vcls">mechanisms and linkages</span><span class="tag mech">27·mech2 · mechanical engineering</span></div>
+  <h1>How Do Linked Bars, Cables and Needles Place a Point in Space?</h1>
+  <p data-pid="7544ce">How do linked bars, cables and needles place a point in space? A printer’s head, a cart on rollers, a camera hung over a field, a platform on six legs and a carver’s needle are each put where they are wanted by a few lengths and turns. The trick in every case is to choose a machine whose lengths are easy to work out from the place, and then to ask where that working breaks down. This page writes motors and wheels as 27d’s grids, places a point by three distances with 27nav2’s sphere differences, balances a hanging camera with 27l’s elimination, reads legs and turns with 27k1’s lengths and 27o’s turns, solves linkages a piece at a time and finds pivots for four places with 27e’s determinants, chooses couplings by 21auto2’s halving plane, calibrates an arm with 27o2’s axis, reads an arm’s weak directions with 27f6, and steadies a picture with 9phys47’s smear.</p>
+  <p class="gesture" data-pid="5931d3">Pick the lengths so that the place gives them directly: a distance from an anchor, a leg from a base point, a belt as a sum of two motions. Then the hard question is the other way round, from lengths back to place, and the weak spots are where that way round loses a direction. Write the small motions as a grid, and its determinant and its stretches say where the machine is strong and where it locks.</p>
+</header>
+
+<section class="class step" data-step="27mech21">
+  <h2 class="sthead"><span class="stno">27mech21</span>Belts and Wheels as Sums and Differences</h2>
+  <p data-pid="26e42f">Terry’s printer moves its head with two fixed motors, A and B, and two long belts that cross behind the head. Turn A alone and the head runs off at a slant; turn B alone and it runs at the other slant. For a head moved x across and y back, belt A must pay out x + y and belt B x − y. So the motors make sums and differences, and the head’s motion is half of each.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the crossed-belt grid">
+\begin{pmatrix} a \\ b \end{pmatrix} = \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}\begin{pmatrix} x \\ y \end{pmatrix} @@ belts from head
+\begin{pmatrix} x \\ y \end{pmatrix} = \tfrac12\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}\begin{pmatrix} a \\ b \end{pmatrix} @@ the undoing (27d3)
+x = 30,\ y = 10:\ a = 40,\ b = 20 \text{ mm} @@ 
+\htmlClass{new}{\text{pulley } 40 \text{ mm a turn: A one turn, B half}} @@ 
+  </pre>
+  <p data-pid="b0139f">A plain frame with one motor for each direction has the grid with ones down its middle; the crossed belts trade that for light moving parts. Jean’s cart in a warehouse runs on four wheels whose rim rollers sit at 45°, so each wheel pushes partly forward and partly sideways. With the cart moving forward at u, left at v and turning at ω, and k the half wheelbase plus the half track, the four rim speeds are these.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four roller wheels, three motions">
+w_1 = u - v - k\omega,\ \ w_2 = u + v + k\omega @@ front left, front right
+w_3 = u + v - k\omega,\ \ w_4 = u - v + k\omega @@ rear left, rear right
+u = \tfrac{w_1 + w_2 + w_3 + w_4}{4},\ \ v = \tfrac{-w_1 + w_2 + w_3 - w_4}{4} @@ back from wheels
+\htmlClass{new}{w_1 + w_2 - w_3 - w_4 = 0} @@ what rolling forces
+  </pre>
+  <p data-pid="eff76b">Three motions go to four wheel speeds, so the grid reaches only a space of dimension three inside the four (27c2). Wheel readings that break the last line mean a wheel is slipping. From here on, a <i>drive grid</i> is the grid from a machine’s motions to its motor turns. Drive-grid technique: <b>write each motor’s turn as a sum of the machine’s motions, a drive grid; to move, multiply the wanted motion by the grid; to read the motion from the motors, undo it; and when there are more motors than motions, true readings lie in the space the grid reaches, so a reading outside it shows slip.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·mech2.1.1</span><span class="ph understand">understand</span>Why does a machine with more driven wheels than ways to move give a check on its own readings, and what does a failed check mean?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27mech22">
+  <h2 class="sthead"><span class="stno">27mech22</span>A Point by Three Distances</h2>
+  <p data-pid="20865f">Claire copies a plaster head into stone. She sets three marks on the plaster and three matching marks on the block. Her copying frame hangs from the three marks; a needle on a jointed arm is slid until it touches a point of the head and locked. Moved to the block, the frame shows where to drill, and how deep: until the needle touches again.</p>
+  <p data-pid="359b7d">What the frame keeps is the point’s three distances from the marks. Take the marks at (0, 0, 0), (40, 0, 0) and (0, 40, 0) cm. Taking one sphere from another cancels the squares (27nav2) and leaves two flat conditions; one sphere then gives two answers, one on each side of the marks’ plane.</p>
+  <pre class="lines" data-k="ember" data-label="this page: distances squared 725, 1525, 725">
+r_1^2 - r_2^2 = 80x - 1600 = -800 @@ x = 10
+r_1^2 - r_3^2 = 80y - 1600 = 0 @@ y = 20
+z^2 = 725 - 100 - 400 = 225 @@ 
+\htmlClass{new}{(10, 20, \pm 15)} @@ the near side: +15
+  </pre>
+  <p data-pid="9fe5fc">To copy at a larger size, scale every distance and the marks alike, as 21mech52’s frame scales a drawing. A carving in low relief keeps across and up and squeezes the depth by a share s, the grid with 1, 1 and s down its middle (27d1). A whittler’s flat-plane figure leaves each face a flat knife cut, so the solid is pinned down by the corners where the planes meet.</p>
+  <p data-pid="ea2a9f">From here on, a <i>three-mark frame</i> is one fixed by three marks on the model and the same three on the copy. Three-mark technique: <b>three marks not in a line fix a frame, and a point is copied by its three distances from them; the differences of the distances squared give two flat conditions, and the third distance picks two mirror points, of which the side of the marks the carving stands on is kept; scaling every distance scales the copy, and squeezing one direction makes a relief.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·mech2.2.1</span><span class="ph understand">understand</span>Why do three distances from three marks place a point only up to a mirror image, and how is the right one of the two chosen?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27mech23">
+  <h2 class="sthead"><span class="stno">27mech23</span>A Camera Hung on Cables</h2>
+  <p data-pid="d002f5">Mike flies a camera over a playing field on four cables from the tops of four masts, 30 m high, at the corners of a field 100 m by 60 m. Each cable runs to a winch. To put the camera at a place, each winch pays out exactly the distance from its mast top to that place (27k1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: camera at (30, 20, 10) m">
+|(0,0,30) - (30,20,10)| = \sqrt{1700} \approx 41.2 @@ mast 1
+\text{masts } 2, 3, 4:\ 75.5,\ 83.1,\ 53.9 @@ 
+\htmlClass{new}{\text{each length straight from the place}} @@ 
+  </pre>
+  <p data-pid="dd466f">Cables only pull. The camera hangs still when the pulls along the cables’ directions, each a pull t times a unit vector toward its mast, add to the weight turned upward, with every t at least 0. With three cables that is three conditions in three pulls, solved by elimination (27l).</p>
+  <pre class="lines" data-k="ember" data-label="this page: masts 1, 2 and 4, per 100 N of weight">
+t_1 \mathbf{u}_1 + t_2 \mathbf{u}_2 + t_4 \mathbf{u}_4 = (0, 0, 100) @@ 
+(30, 20, 10):\ t = 75.6,\ 113.2,\ 89.8 \text{ N} @@ all pull
+\htmlClass{new}{(-10, 20, 10):\ t_2 = -56.8} @@ a cable would have to push
+  </pre>
+  <p data-pid="a63892">The second place lies outside the triangle of the three mast feet, and there no set of pulls holds it. From here on, the <i>hanging region</i> is the set of places where every pull comes out at least 0. Cable-hang technique: <b>each winch length is the distance from its anchor to the load, so placing is direct; the load hangs only where its weight is a mix of the cable directions with no negative share, which for anchors above the load at one height means its plan place lies inside the shape of the anchors’ feet; a fourth cable leaves one free share, used to keep every cable taut.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·mech2.3.1</span><span class="ph understand">understand</span>Why can a load hung on cables only reach places where its weight is a mix of cable directions with no negative share, and what happens at the edge of that region?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27mech24">
+  <h2 class="sthead"><span class="stno">27mech24</span>Six Legs Under a Platform</h2>
+  <p data-pid="a4d3f3">Evita’s driving trainer sits on a platform with six legs that lengthen and shorten. Each leg runs from a pin on the floor to a pin on the platform. To tilt and lift the platform to a pose, a turn R and a shift p, the platform pin b goes to p + Rb, and the leg must reach from the floor pin a to there.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one leg, a = (1, 0, 0), b = (0.5, 0, 0) m">
+L = |\,\mathbf{p} + R\,\mathbf{b} - \mathbf{a}\,| @@ 
+\mathbf{p} = (0, 0, 1),\ R = I:\ L = \sqrt{1.25} \approx 1.118 @@ level
+R \text{ a quarter turn about up}:\ R\mathbf{b} = (0, 0.5, 0) @@ 27o3
+\htmlClass{new}{L = |(-1, 0.5, 1)| = 1.5 \text{ m}} @@ 
+  </pre>
+  <p data-pid="756aa6">So the six lengths come straight from the pose. The other way is hard: six lengths can fit many poses, and finding one means solving six squared conditions together; it is done by stepping from a nearby known pose, which rung 28 carries. A delta robot is kinder: parallelograms keep its little platform level, so only its place is unknown, and each arm’s far end lies on a sphere about its elbow, so three spheres and 27nav2 find it. Two arms that meet at a pen, the five-bar, place the pen where two circles meet (18d4).</p>
+  <p data-pid="429e54">From here on, a <i>side-by-side machine</i> is one whose legs all join the base to the moving part directly. Leg-length technique: <b>for a side-by-side machine, each leg’s length is |p + Rb − a| for the wanted turn R and shift p, so the lengths follow at once from the pose; the pose from the lengths is the hard way, with many answers, unless the build fixes the turn, as parallelograms do, when spheres or circles about the elbows give the place.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·mech2.4.1</span><span class="ph understand">understand</span>Why are a side-by-side machine’s leg lengths easy to find from a pose, while the pose is hard to find from the lengths?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27mech25">
+  <h2 class="sthead"><span class="stno">27mech25</span>Solving a Linkage One Group at a Time</h2>
+  <p data-pid="a17a7b">Randy’s six-bar loop works a folding table. Count how free a loop of bars in a plane is. Each bar has three ways to move, across, up and turn; the ground has none; each pin takes two away. From here on, a bar loop’s <i>free count</i> is 3(n − 1) − 2j for n bars, the ground among them, and j pins.</p>
+  <pre class="lines" data-k="ember" data-label="this page: free counts">
+\text{four bars, four pins}: 3 \cdot 3 - 2 \cdot 4 = 1 @@ one crank drives it
+\text{six bars, seven pins}: 3 \cdot 5 - 2 \cdot 7 = 1 @@ 
+\htmlClass{new}{\text{two bars, three pins}: 3 \cdot 2 - 2 \cdot 3 = 0} @@ a group that cannot move alone
+  </pre>
+  <p data-pid="e9371a">So cut the loop into the driving crank and groups whose free count is 0. A two-bar group has two outer pins already placed and one middle pin, which sits where two circles meet. Taking one circle from the other leaves a straight line (27nav2), and the line meets a circle at two points: the two ways the group can be put together.</p>
+  <pre class="lines" data-k="ember" data-label="this page: outer pins (0, 3) and (4, 0), bars 4 and 3">
+x^2 + (y - 3)^2 = 16,\ \ (x - 4)^2 + y^2 = 9 @@ 
+\text{take one from the other}: 4x - 3y = 7 @@ 
+25y^2 - 54y - 63 = 0 @@ 
+\htmlClass{new}{(4, 3) \text{ or } (1.12, -0.84)} @@ keep the one nearest the last place
+  </pre>
+  <p data-pid="f0c11f">Group-by-group technique: <b>split a linkage into its driver and groups of free count 0, ordered so each group’s outer pins are already placed; solve each two-bar group where two circles meet, by the straight line their difference leaves, and keep the answer nearest the last; a group whose pins cannot be found one at a time must be solved all together.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·mech2.5.1</span><span class="ph understand">understand</span>Why does splitting a linkage into groups that cannot move on their own let it be solved one group at a time, and why does each two-bar group give two answers?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27mech26">
+  <h2 class="sthead"><span class="stno">27mech26</span>Four Places, One Circle</h2>
+  <p data-pid="51b067">Joy wants a lid carried through four chosen places, not three. 21mech59 put a pivot at the centre of the circle through a point’s three places. Four places of a point are usually not on one circle. Four points lie on one circle exactly when this determinant is 0 (27e4), since a circle is a mix of x² + y², x, y and 1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: rows x² + y², x, y, 1">
+(0,0),\ (4,2),\ (8,0),\ (4,-8):\ \det = 0 @@ one circle, centre (4, −3)
+(0,0),\ (4,2),\ (8,0),\ (6,1):\ \det = -80 @@ no circle
+  </pre>
+  <p data-pid="cceda6">Choose a point c of the lid. In place j it sits at R_j c + d_j. Its distance squared from the start is the same in every place, since a turn keeps lengths (27o1), so taking the first row from the others clears it (27l1). What is left has entries straight in c, three across, so the determinant is a polynomial of degree three in the point’s two numbers.</p>
+<div class="eqline c6" data-tex="\{\,c : \det(c) = 0\,\} \text{ is a curve of degree three}"></div>
+  <p data-pid="d0fcb0">From here on, a <i>circle point</i> is a point of the body whose four places lie on one circle. Four-place technique: <b>a body point’s four places lie on one circle exactly when the determinant with rows x² + y², x, y, 1 is 0; that picks out a curve of degree three of circle points, each with a pivot at its circle’s centre, and any two of them make a four-bar through all four places.</b> Five places leave at most four circle points, where two such curves cross.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·mech2.6.1</span><span class="ph understand">understand</span>Why do four places of a moving body’s point usually not lie on one circle, and what picks out the points whose four places do?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27mech27">
+  <h2 class="sthead"><span class="stno">27mech27</span>Choosing a Coupling by Its Misalignment</h2>
+  <p data-pid="9d3bed">Sarah joins a motor to a pump, and the two shafts never line up exactly. 21auto21 found that one cross joint wobbles the speed, 21auto22 cancelled it with two, and 21auto23 kept the speed even by holding the drive on the plane that halves the bend. A forked joint with a tongue in a groove does the same by a different build: it too keeps its driving faces on the halving plane.</p>
+  <p data-pid="4618af">The misalignment comes in kinds: an angle between the shafts, a parallel offset, an end gap that grows and shrinks, and twisting jolts. One flexing point takes an angle. An offset needs two flexing points with a middle piece between, each bending by the offset over the middle length (21j). A middle piece 20 mm long with an offset of 0.2 mm bends each end by 0.01, about 0.6°.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>coupling</th><th>takes</th><th>note</th></tr>
+    <tr><td>jaw, with rubber spider</td><td>small angle and offset</td><td>soaks jolts</td></tr>
+    <tr><td>slotted beam</td><td>small angle and offset</td><td>no play, for fine readers</td></tr>
+    <tr><td>rubber disc</td><td>a few degrees</td><td>quiet, soaks jolts</td></tr>
+    <tr><td>three discs and links</td><td>large offset</td><td>even speed, offset may change</td></tr>
+    <tr><td>face teeth</td><td>none</td><td>locates and locks exactly</td></tr>
+    <tr><td>steel springs in oil</td><td>twisting jolts</td><td>damps twisting swings</td></tr>
+  </table></div>
+  <p data-pid="8c532c">Coupling technique: <b>a joint passes even speed when its driving parts lie on the plane that halves the bend; otherwise choose a coupling by the misalignment it must take: one flexing point for an angle, two with a middle piece for an offset, sliding or flexing for an end gap, springs with damping for twisting jolts, and face teeth where nothing may move.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·mech2.7.1</span><span class="ph understand">understand</span>Why does a parallel offset between shafts need two flexing points, when an angle needs only one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27mech28">
+  <h2 class="sthead"><span class="stno">27mech28</span>Finding Where the Camera Sits on the Arm</h2>
+  <p data-pid="3b7feb">Sarah’s arm carries a camera on its wrist, but nobody measured exactly where. Call the unknown move from hand to camera X. She moves the hand by a known move A, read from the joints, and the camera, watching a fixed printed card, sees the card move, which gives its own move B. Doing A then X must equal doing X then B.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the sameness">
+A X = X B @@ moves as turn and shift
+R_A R_X = R_X R_B @@ the turn part
+\text{axis of } A = R_X\,(\text{axis of } B) @@ 27o2
+\htmlClass{new}{(R_A - I)\,\mathbf{t}_X = R_X \mathbf{t}_B - \mathbf{t}_A} @@ the shift part
+  </pre>
+  <p data-pid="d655f2">Two hand moves with axes not in line give two axes and, by the cross product (27k3), a third, so R_X is the grid that sends B’s three to A’s three. Then the shift is straight: but R_A − I loses its own axis direction (27c1), so each move fixes only two of the three numbers, and two moves are needed, solved by elimination (27l). With many noisy moves, rung 31 finds the closest fit.</p>
+  <p data-pid="846ba4">The arm’s own bar lengths drift from the drawing too. A two-bar arm’s hand sits at a(cos θ₁, sin θ₁) + b(cos(θ₁ + θ₂), sin(θ₁ + θ₂)), which is straight in a and b. At θ₁ = 0, θ₂ = 90° it is (a, b); measured at (0.503, 0.398) m, the bars are 0.503 and 0.398, not the drawn 0.5 and 0.4. From here on, <i>calibration</i> is finding a machine’s true numbers from measured places. Calibration technique: <b>for an unknown mount X, move the hand by known moves A, read the matching moves B, and solve AX = XB: the axes give the turn, two moves with axes not in line being needed, and then the shift is straight; for bar lengths, every measured place is straight in the lengths, so a few places give them by elimination.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·mech2.8.1</span><span class="ph understand">understand</span>Why does one hand move not fix where a camera is mounted, and why do two moves whose axes are not in line fix it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27mech29">
+  <h2 class="sthead"><span class="stno">27mech29</span>Where an Arm Moves Easily and Where It Locks</h2>
+  <p data-pid="5732c0">Joy’s arm has bars 0.5 m and 0.4 m, at shoulder angle 0 and elbow angle 90°. A small turn δ of a joint swings the hand at right angles to the line from that joint to the hand, by that distance times δ (21j). So the two joints’ small moves are the columns of a grid J.</p>
+  <pre class="lines" data-k="ember" data-label="this page: elbow (0.5, 0), hand (0.5, 0.4)">
+J = \begin{pmatrix} -0.4 & -0.4 \\ 0.5 & 0 \end{pmatrix} @@ columns: shoulder, elbow
+\det J = 0.2,\ \ JJ^{\mathsf T} = \begin{pmatrix} 0.32 & -0.2 \\ -0.2 & 0.25 \end{pmatrix} @@ 
+\text{stretches of } JJ^{\mathsf T}:\ 0.488,\ 0.082 @@ trace 0.57, det 0.04 (27n1)
+\htmlClass{new}{\text{half-axes } 0.70 \text{ and } 0.29} @@ their square roots
+  </pre>
+  <p data-pid="df1d86">Joint moves of size 1 send the hand round an oval. Its area is π times |det J| (27e3), and its half-axes are the square roots of the stretches of JJᵀ, which are those of JᵀJ (27f6); 0.70 times 0.29 is 0.2 again. Long axis over short, 2.4 here, is 27j’s magnifier: small joint errors grow that much more one way than the other. Stretch the arm straight and both columns point across the arm, det J = 0, and the oval flattens to a line: the hand cannot move along the arm at all. Rung 28 carries such grids for any arm, and rung 31 why the oval’s axes always stand square.</p>
+  <p data-pid="5b93c3">From here on, the <i>ease oval</i> is where joint moves of size 1 take the hand. Ease-oval technique: <b>the columns of J are the hand’s moves for small turns of each joint; the ease oval has half-axes the square roots of the stretches of JJᵀ, along their directions, and area π|det J|; the hand moves easily along the long axis, poorly along the short, and not at all where det J = 0.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·mech2.9.1</span><span class="ph understand">understand</span>What do the determinant and the stretches of an arm’s small-move grid say about where its hand moves easily and where it locks?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27mech210">
+  <h2 class="sthead"><span class="stno">27mech210</span>A Steady Picture From a Shaking Hand</h2>
+  <p data-pid="acee2d">Evita takes a picture at dusk with a 200 mm lens. Her hand turns the camera by a small angle θ during the exposure, and the picture slides on the sensor by f tan θ, about fθ (9phys47). A blur of about 0.03 mm on a full-size sensor is the most allowed. The old rule says hold the time below 1 over f seconds, f in mm; for a smaller sensor, use f times the shrink ratio (9phys49).</p>
+  <pre class="lines" data-k="ember" data-label="this page: a slow, steady hand turn ω">
+\text{blur} \approx f\,\omega\,t \le 0.03 \text{ mm} @@ 
+\omega = 0.03 \text{ rad/s}:\ t \le \tfrac{1}{f} @@ the rule
+f = 200:\ t \le \tfrac{1}{200} \text{ s} @@ 
+\htmlClass{new}{\text{four stops}: 2^4 \times \tfrac{1}{200} \approx \tfrac{1}{12} \text{ s}} @@ stops are factors of two
+  </pre>
+  <p data-pid="db2ed6">A small spinning sensor reads the turn rate. Over each short step the camera shifts a lens group, or the sensor itself, by f times the turn just made, the other way, so the picture stays put. The gain is told in stops: a stabiliser worth n stops allows 2ⁿ times the time, so n = log₂ of the ratio of times (17). It cannot freeze a moving subject, whose smear is its own.</p>
+  <p data-pid="d690f7">Video can be steadied after the fact. Find each frame’s shift from the last by matching features, add them up to get the camera’s path, smooth the path by averaging each frame with its neighbours, and move each frame by the smoothed path less the true one, cropping the ragged edges.</p>
+  <pre class="lines" data-k="ember" data-label="this page: path 0, 4, −2, 6, 1, 5 pixels">
+\text{frame } 4:\ \tfrac{-2 + 6 + 1}{3} \approx 1.7 @@ mean of three
+\htmlClass{new}{\text{move by } 1.7 - 6 = -4.3} @@ 
+  </pre>
+  <p data-pid="b95b81">Steadying technique: <b>a turn θ of the camera slides the picture by about fθ, so the safe time goes as one over f; a stabiliser reads the turn rate and shifts a lens or the sensor by f times the turn the other way, gaining n stops when it allows 2ⁿ times the time; after the fact, the frames’ shifts are added into a path, the path averaged over neighbours, and each frame moved by the difference and cropped.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·mech2.10.1</span><span class="ph understand">understand</span>Why does the safe hand-held time fall as the focal length grows, and how is a stabiliser’s gain counted in stops?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27mech211">
+  <h2 class="sthead"><span class="stno">27mech211</span>Moves to Watch Out For</h2>
+  <p data-pid="360f54">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{turn one crossed-belt motor to move across}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; one motor alone moves the head at a slant; across needs both, a sum (27mech21)
+\text{four wheel readings averaged, no check}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; true readings keep front sum equal to rear sum; a miss means slip (27mech21)
+\text{a pull below } 0 \text{, so wind that winch harder}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a cable cannot push; the place lies outside the hanging region (27mech23)
+\text{six leg lengths fix one pose}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the same lengths can fit many poses; the way back is the hard way (27mech24)
+\text{any point of the lid gives a four-place pivot}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only circle points, on a curve of degree three (27mech26)
+\text{one rubber disc for a parallel offset}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; an offset needs two flexing points with a middle piece (27mech27)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·mech2.11.1</span><span class="ph understand">understand</span>Which move above treats the hard way round, from lengths back to place, as if it gave one answer, and what would you do instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">27·mech2.12.1</span><span class="tagq">do</span>Choose a two-bar arm and a pose, build its small-move grid, and find the long and short half-axes of its ease oval and the ratio between them.</div>
+  <div class="chq"><span class="chid">27·mech2.12.2</span><span class="tagq">make</span>Make up three anchors above a floor and a load hung below them, find the three pulls, and move the load until one pull reaches zero; say where that edge lies.</div>
+  <div class="chq"><span class="chid">27·mech2.12.3</span><span class="tagq">converse</span>If every pull in a hanging load comes out positive, the load hangs. Decide whether a load that hangs still must have every pull positive, and give a reason.</div>
+  <div class="chq"><span class="chid">27·mech2.12.4</span><span class="tagq">edge</span>Say what happens to the ease oval and to the joint speeds needed for a steady hand speed as an arm is stretched toward straight.</div>
+  <div class="chq"><span class="chid">27·mech2.12.5</span><span class="tagq">open</span>Six leg lengths of a side-by-side platform can fit many poses. Say how you would tell, while it runs, which pose it is in, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r27mech.html">← 27·mech · how does a machine keep its balance?</a><a href="r27nav2.html">27·nav2 · what can a satellite picture measure? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="11124a">Crossed belts are <b>CoreXY</b>; one motor per direction is a <b>Cartesian gantry</b>; the roller wheel is the <b>Mecanum wheel</b>, and the drive grid the machine’s <b>kinematics</b>, its undoing the <b>inverse kinematics</b>. The copying frame is a <b>pointing machine</b>; low relief is <b>relief carving</b>; knife carving is <b>whittling</b>, with <b>caricature carving</b> and the <b>Scandinavian flat-plane style</b>. The camera on cables is a <b>cable-suspended camera system</b> (sold as Skycam and Spydercam), and the hanging region its <b>wrench-feasible workspace</b>. A side-by-side machine is a <b>parallel robot</b>: the six-leg one a <b>Stewart platform</b> or <b>Gough-Stewart platform</b>, the level-platform one a <b>delta robot</b>, the two-arm one a <b>five-bar linkage</b>; lengths from pose is the <b>inverse kinematics</b>, pose from lengths the <b>forward kinematics</b>. The free count is the <b>Chebychev-Grübler-Kutzbach criterion</b> for <b>degrees of freedom</b>; a group of free count 0 is an <b>Assur group</b>, the two-bar one a <b>dyad</b>; the two ways to put a group together are <b>assembly modes</b>. Circle points lie on the <b>circle-point curve</b>, their centres on the <b>centre-point curve</b>, and the five-place points are <b>Burmester points</b>, all of <b>Burmester theory</b>. Even-speed joints are <b>constant-velocity joints</b>; the forked one is the <b>Tracta joint</b>. The couplings in the table are the <b>jaw coupling</b>, the <b>beam coupling</b>, the <b>rag joint</b> or <b>Giubo</b>, the <b>Schmidt coupling</b>, the <b>Hirth joint</b> and the <b>Geislinger coupling</b>. Finding the camera mount is the <b>hand-eye calibration problem</b>; finding true bar lengths is <b>robot calibration</b>. The small-move grid is the <b>Jacobian</b>, the ease oval the <b>manipulability ellipsoid</b>, its square roots of stretches the <b>singular values</b>, |det J| the <b>manipulability measure</b>, and the locked poses <b>singularities</b>. Steadying is <b>image stabilization</b>: <b>optical</b> when a lens group moves, <b>in-body</b> when the sensor moves, <b>digital</b> or <b>video stabilization</b> after the fact; the spinning sensor is a <b>gyroscope</b>, and the old rule the <b>reciprocal rule</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="9c1baf">Pafnuty Chebyshev counted the freedom of linkages in 1869 and Martin Grübler in 1883. Ludwig Burmester set out the theory of positions in his book on kinematics of 1888. Leonid Assur described his groups in 1914. Eric Gough built a six-leg tyre-testing rig in 1954, and D. Stewart described a six-leg flight trainer in 1965. Reymond Clavel designed the delta robot in the 1980s. Bengt Ilon invented the Mecanum wheel in Sweden in 1973. Garrett Brown developed the Skycam in the 1980s. Ilan Moyer described CoreXY in 2012. Jean-Albert Grégoire and Pierre Fenaille made the Tracta joint in the 1920s, and Albert Hirth the toothed face joint in the same years. Y. C. Shiu and S. Ahmad, and R. Tsai and R. Lenz, set out AX = XB in 1989. Tsuneo Yoshikawa defined the manipulability measure in 1985. Pointing machines for copying sculpture came into wide use around 1800. Axel Petersson, the Döderhultarn, made the flat-plane style famous in Sweden. Nikon and Canon sold the first stabilised cameras and lenses in 1994 and 1995.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

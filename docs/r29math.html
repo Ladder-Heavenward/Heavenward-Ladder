@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>29·math · How Are New Solids Cut From Old Ones?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r29elec.html">← 29·elec how do you steer a system to rest?</a><a href="r29math10.html">next: 29·math10 how do you solve a triangle drawn on a ball? →</a></p>
+  <div class="tags"><span class="tag vcls">geometry</span><span class="tag math">29·math · mathematics</span></div>
+  <h1>How Are New Solids Cut From Old Ones?</h1>
+  <p data-pid="419fc9">How are new solids cut from old ones? 21math43 found only five regular solids, every face one regular polygon and every corner alike. Saw off their corners, cut along their edges, swap their faces for corners, raise pyramids on their faces, glue pieces together or push their face planes outward, and dozens more appear, each with regular faces. This page names a solid by the faces round one corner and counts it with 29f4’s V − E + F = 2, cuts the regular solids into new ones, writes the cuts as letters, makes the same solids from mirrors on a ball with 29b3’s excess, glues regular faces together and checks them with 29m1’s cosine technique, and pushes faces out to stars.</p>
+  <p class="gesture" data-pid="9d7afd">Name a solid by one corner, then count it whole: the shortfalls of all its corners add to 4π. Every cut, swap or glue sends the counts of corners, edges and faces to fixed sums of the old counts, so recount after every move and check that V − E + F is still 2.</p>
+</header>
+
+<section class="class step" data-step="29math1">
+  <h2 class="sthead"><span class="stno">29math1</span>Naming a Solid by One Corner</h2>
+  <p data-pid="f06ec9">Jean is stitching a ball from leather panels. At every corner where seams meet there is one pentagon and two hexagons, all regular. Before she cuts any leather she wants to know how many of each to cut.</p>
+  <p data-pid="4f2d97">From here on, a solid’s <i>corner name</i> is the list of the polygons met going once round a corner, each written as its number of sides: Jean’s ball is 5.6.6. A regular solid of 21math43, with q faces of p sides at every corner, is written {p, q}; the cube is {4, 3}, with corner name 4.4.4. A regular polygon of p sides has angles π − 2π/p (18f). At a corner of a solid the angles add to less than 2π (21math43); from here on, the gap is the corner’s <i>shortfall</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the shortfalls add to 4π">
+\textstyle\sum \text{face angles} = \sum (p - 2)\pi @@ each face, cut by diagonals
+= (2E - 2F)\pi @@ each edge has two faces
+\text{total shortfall} = 2\pi V - (2E - 2F)\pi @@ 
+= 2\pi (V - E + F) @@ 
+\htmlClass{new}{= 4\pi} @@ no holes: χ = 2 (29f4)
+  </pre>
+  <p data-pid="2524f8">Diagonals that cut a face into triangles add one edge and one face each, so they leave V − E + F alone, and 29f4 applies. The 4π is 29f1’s total bend of the sphere, gathered at the corners. Jean’s ball now counts itself.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s ball">
+2\pi - \tfrac{3\pi}{5} - 2 \cdot \tfrac{2\pi}{3} = \tfrac{\pi}{15} @@ one corner’s shortfall
+V = 4\pi \div \tfrac{\pi}{15} = 60 @@ corners
+E = \tfrac{3 \cdot 60}{2} = 90 @@ three edges at each corner
+\tfrac{60}{5} = 12 \text{ pentagons},\ \tfrac{2 \cdot 60}{6} = 20 \text{ hexagons} @@ 
+\htmlClass{new}{60 - 90 + 32 = 2} @@ the check
+  </pre>
+  <p data-pid="ac83f7">Corner-name technique: <b>when every corner of a solid has the same corner name, the number of corners is 4π over one corner’s shortfall; a polygon of p sides that appears k times in the name gives kV/p faces, and a name of m polygons gives mV/2 edges.</b> For {p, q}, pF = 2E = qV, and V − E + F = 2 gives the edges directly.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a regular solid from its name">
+\tfrac{2E}{q} - E + \tfrac{2E}{p} = 2 @@ divide by 2E
+\tfrac1p + \tfrac1q = \tfrac12 + \tfrac1E @@ 
+\{4, 3\}:\ \tfrac7{12} - \tfrac12 = \tfrac1{12},\ E = 12 @@ the cube
+\htmlClass{new}{\{3, 5\}:\ \tfrac8{15} - \tfrac12 = \tfrac1{30},\ E = 30} @@ V = 12, F = 20
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·math.1.1</span><span class="ph understand">understand</span>How does the name of one corner give the numbers of corners, edges and faces of a solid whose corners are all alike, and why do the shortfalls of the corners add to the same total for every such solid without holes?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29math2">
+  <h2 class="sthead"><span class="stno">29math2</span>Cutting the Corners Off</h2>
+  <p data-pid="4087ff">Mike saws the eight corners off a wooden cube of edge 1. He wants every new face regular: eight triangles where the corners were, and six octagons left of the old squares. He cuts each corner back the same length x along its three edges.</p>
+  <pre class="lines" data-k="ember" data-label="this page: how deep to cut">
+\text{triangle side} = x\sqrt2 @@ right-triangle (18a4)
+\text{octagon side} = 1 - 2x @@ 
+x\sqrt2 = 1 - 2x @@ equal sides
+\htmlClass{new}{x = \tfrac{1}{2 + \sqrt2} \approx 0.293} @@ 21strc2’s corner cut
+  </pre>
+  <p data-pid="6f1397">The new corner name is 3.8.8: shortfall 2π − π/3 − 3π/2 = π/6, so 24 corners, 36 edges and 8 + 6 = 14 faces. Cut the icosahedron the same way, a third of each edge from each end: each triangle becomes a regular hexagon, each corner a regular pentagon, and the name is 5.6.6. That is Jean’s ball (29math1).</p>
+  <p data-pid="3a1ea2">From here on, a solid is <i>even-cornered</i> when all its faces are regular polygons and some move of the solid onto itself carries any corner to any other. Cut-corner technique: <b>cut every corner of a regular solid {p, q} back by one length, chosen so each old face becomes a regular polygon of 2p sides; the result is even-cornered, with corner name q.2p.2p, 2E corners, 3E edges and F + V faces.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: the counts after a cut">
+V^{\prime} = qV = 2E @@ q new corners per old corner
+E^{\prime} = E + qV = 3E @@ old edges, plus the new rims
+F^{\prime} = F + V @@ old faces, plus one per corner
+\htmlClass{new}{\{4, 3\}:\ 24,\ 36,\ 14} @@ Mike’s cube
+  </pre>
+  <p data-pid="dbc71f">Two endless families are even-cornered too. A prism, two regular n-sided faces joined by squares, has name n.4.4; an antiprism, the top turned half a side and joined by triangles, has name n.3.3.3. Both have shortfall 2π/n, so 2n corners. Beyond these and the regular five there are exactly thirteen convex even-cornered solids; each name passes the shortfall test, and the proof that no other name closes up is reported here, not run.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two families, one shortfall">
+n.4.4:\ 2\pi - \pi - \tfrac{(n - 2)\pi}{n} = \tfrac{2\pi}{n} @@ the prism
+n.3.3.3:\ 2\pi - \pi - \tfrac{(n - 2)\pi}{n} = \tfrac{2\pi}{n} @@ the antiprism
+\htmlClass{new}{V = 4\pi \div \tfrac{2\pi}{n} = 2n} @@ for every n
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·math.2.1</span><span class="ph understand">understand</span>How deep must the corners of a regular solid be cut for every face to come out regular, and how do the counts of corners, edges and faces change?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29math3">
+  <h2 class="sthead"><span class="stno">29math3</span>Moves That Make Solids From Solids</h2>
+  <p data-pid="c1be05">Randy’s ten-sided die has ten equal kite faces. Two corners have five kites round them and ten corners have three. Put a dot at the centre of each face of an antiprism with two pentagons and ten triangles, join dots across every edge, and the die appears.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the die and the antiprism">
+\text{antiprism } 5.3.3.3:\ V = 10,\ E = 20,\ F = 12 @@ shortfall 2π/5 (29math2)
+\text{die}:\ V = 12,\ E = 20,\ F = 10 @@ 
+\htmlClass{new}{V \leftrightarrow F,\ \ E \text{ kept}} @@ faces and corners swap
+  </pre>
+  <p data-pid="44b10d">From here on, the <i>swap solid</i> of a solid has a corner at the centre of each face, joined across each edge. Each corner where q faces meet becomes a face of q sides, so the cube and the octahedron swap, the dodecahedron and the icosahedron swap, and the four-faced solid swaps with itself. The swap of a prism is two pyramids base to base, a <i>double pyramid</i>; the swap of an antiprism is Randy’s kind of die.</p>
+  <p data-pid="e0ce9f">Other moves cut or build on every edge and face at once. Each turns the seed’s V, E and F into fixed sums of them, the same whatever the seed.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>move</th><th>what it does</th><th>V′</th><th>E′</th><th>F′</th></tr>
+    <tr><th>swap</th><td>a corner for each face</td><td>F</td><td>E</td><td>V</td></tr>
+    <tr><th>cut to midpoints</th><td>cut corners down to the edge midpoints</td><td>E</td><td>2E</td><td>F + V</td></tr>
+    <tr><th>cut corners</th><td>as in 29math2</td><td>2E</td><td>3E</td><td>F + V</td></tr>
+    <tr><th>raise pyramids</th><td>a low pyramid on every face</td><td>V + F</td><td>3E</td><td>2E</td></tr>
+    <tr><th>cut edges</th><td>a hexagon in place of each edge</td><td>V + 2E</td><td>4E</td><td>F + E</td></tr>
+    <tr><th>pull apart</th><td>faces moved out, gaps filled by squares and corner faces</td><td>2E</td><td>4E</td><td>V + E + F</td></tr>
+    <tr><th>twist apart</th><td>faces moved out and turned, gaps filled by triangles</td><td>2E</td><td>5E</td><td>F + V + 2E</td></tr>
+    <tr><th>cut deep</th><td>cut corners, then edges, every face even-sided</td><td>4E</td><td>6E</td><td>V + E + F</td></tr>
+  </table></div>
+  <p data-pid="b34fe3">Moves technique: <b>each move on a solid sends its corners, edges and faces to fixed sums of the old counts, the same for every seed; recount after each move and check V − E + F = 2; the swap trades corners for faces and keeps edges, and doing it twice gives back the seed.</b> Pull apart the cube and its faces move out, joined by twelve squares at the old edges and eight triangles at the old corners: 24 corners, 48 edges, 26 faces, corner name 3.4.4.4.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one seed, three moves">
+\text{cube}:\ 8,\ 12,\ 6 @@ 
+\text{cut to midpoints}:\ 12,\ 24,\ 14 @@ name 3.4.3.4
+\text{twist apart}:\ 24,\ 60,\ 38 @@ name 3.3.3.3.4
+\htmlClass{new}{\text{cut deep}:\ 48,\ 72,\ 26} @@ name 4.6.8; 48 − 72 + 26 = 2
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·math.3.1</span><span class="ph understand">understand</span>What does the swap solid trade and what does it keep, and why does each move on a solid change the counts of corners, edges and faces by the same rule whatever the seed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29math4">
+  <h2 class="sthead"><span class="stno">29math4</span>A Solid Spelled in Letters</h2>
+  <p data-pid="3793a9">Claire makes paper lampshades and writes each design as letters on its pattern. “kC” is a cube with a low pyramid raised on every face; “tkC” is that, with its corners then cut off. She reads the letters right to left, the seed first.</p>
+  <p data-pid="2dc0b6">From here on, a <i>solid word</i> is a seed letter with move letters written in front of it, done right to left. The seeds are T, C, O, D and I for the five regular solids, and P and A with a number for prisms and antiprisms. The moves of 29math3 are d (swap), a (cut to midpoints), t (cut corners), k (raise pyramids), c (cut edges), e (pull apart), s (twist apart) and b (cut deep).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s lampshade">
+C:\ 8,\ 12,\ 6 @@ the seed
+kC:\ 8 + 6,\ 3 \cdot 12,\ 2 \cdot 12 = 14,\ 36,\ 24 @@ pyramids raised
+tkC:\ 72,\ 108,\ 14 + 24 = 38 @@ corners cut
+\htmlClass{new}{72 - 108 + 38 = 2} @@ the check
+  </pre>
+  <p data-pid="fa6b7a">Solid-word technique: <b>each move multiplies the edges by a fixed factor, d by 1, a by 2, k and t by 3, c and e by 4, s by 5 and b by 6, so a word’s edges are the seed’s times the product of its factors; and words that build the same solid may be swapped, as raising pyramids is the swap of cutting corners of the swap, k = dtd, and a swap twice does nothing, dd = nothing.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: words that agree">
+dkC = d(dtd)C = t(dC) = tO @@ dd does nothing
+dkC:\ 24,\ 36,\ 14 @@ the swap of kC
+tO:\ 2 \cdot 12,\ 3 \cdot 12,\ 8 + 6 = 24,\ 36,\ 14 @@ agrees
+\htmlClass{new}{tI:\ 90 = 3 \times 30 \text{ edges}} @@ Jean’s ball (29math1)
+  </pre>
+  <p data-pid="2761f4">The word fixes the counts and the corner shapes, not the exact lengths: a low pyramid and a tall one both give kC. Order matters: tk and kt are different solids, since tkC has 72 corners and ktC has 24 + 14 = 38.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·math.4.1</span><span class="ph understand">understand</span>How does a word of move letters on a seed fix the counts of a solid, and when may two words be swapped for each other?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29math5">
+  <h2 class="sthead"><span class="stno">29math5</span>Mirrors in a Triangle on a Ball</h2>
+  <p data-pid="eae17a">Randy builds a kaleidoscope from three mirrors that meet at one point, set so that the angles between them are π/2, π/3 and π/5. Looking in, he sees one small triangle repeated over a whole ball of directions. He drops a bead into the triangle and sees a solid’s corners.</p>
+  <p data-pid="6658bd">Each pair of mirrors cuts the ball round their meeting point in a lune (29b2), and all three cut a triangle with angles π/2, π/3 and π/5. Its area is its excess (29b3), so the copies seen in the mirrors can be counted.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s kaleidoscope">
+\tfrac{\pi}{2} + \tfrac{\pi}{3} + \tfrac{\pi}{5} - \pi = \tfrac{\pi}{30} @@ excess (29b3), unit ball
+4\pi \div \tfrac{\pi}{30} = 120 @@ copies
+\text{bead at the } \tfrac{\pi}{5} \text{ corner}:\ \tfrac{120}{10} = 12 @@ the icosahedron
+\text{at the } \tfrac{\pi}{3} \text{ corner}:\ \tfrac{120}{6} = 20 @@ the dodecahedron
+\text{at the right angle}:\ \tfrac{120}{4} = 30 @@ cut to midpoints, 3.5.3.5
+\htmlClass{new}{\text{inside, off all three}:\ 120} @@ cut deep, 4.6.10
+  </pre>
+  <p data-pid="f43509">A bead at a corner of angle π/n is shared by 2n triangles, so it shows 120/2n times; a bead on a side away from the corners shows 60 times, and one inside shows 120. Each flip is a distance-keeper (20e), so every image of the bead sees the same corner, and the solid is even-cornered.</p>
+  <p data-pid="805f71">From here on, a <i>mirror chart</i> draws the three mirrors as three dots, joins two dots by a line marked p when their angle is π/p (with 3 left unmarked, and no line for π/2), and rings each dot whose mirror the bead is off. Mirror technique: <b>choose a triangle on the ball with angles π/p, π/q, π/r whose copies tile it, the angle sets (2, 3, 3), (2, 3, 4), (2, 3, 5) and (2, 2, n); flip one point in the three mirrors again and again; the images are the corners of an even-cornered solid, which one fixed by the ringed dots.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: rings and moves, for the dots p, q">
+\text{end ringed}:\ \{p, q\} @@ the regular solid
+\text{middle ringed}:\ \text{cut to midpoints} @@ 
+\text{end and middle}:\ \text{cut corners} @@ bead on a side
+\text{both ends}:\ \text{pull apart} @@ 
+\htmlClass{new}{\text{all three}:\ \text{cut deep}} @@ keep every other image: twist apart
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·math.5.1</span><span class="ph understand">understand</span>How do three mirrors meeting at a point make an even-cornered solid, how many copies of their triangle cover the ball, and how do the ringed dots name the solid?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29math6">
+  <h2 class="sthead"><span class="stno">29math6</span>Gluing and Sawing Regular Faces</h2>
+  <p data-pid="ddbe59">Terry has a kit of plastic regular triangles, squares and pentagons, all with one edge length, that clip together edge to edge. He builds a cube and clips a square pyramid of four triangles onto its top. Is the result still convex, or does it fold in at the join?</p>
+  <p data-pid="155443">The angle between two faces along an edge is read on a small ball round a corner. The faces there cut a triangle on the ball whose sides are the face angles, and the angle between two faces is the triangle’s angle between them, found by 29m1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: angles between faces">
+\cos \tfrac{\pi}{3} = \cos \tfrac{\pi}{2} \cos \tfrac{\pi}{3} + \sin \tfrac{\pi}{2} \sin \tfrac{\pi}{3} \cos\theta @@ square, triangle, triangle
+\cos\theta = \tfrac{1}{\sqrt3},\ \theta \approx 54.74^\circ @@ pyramid: square to triangle
+54.74^\circ + 90^\circ = 144.74^\circ < 180^\circ @@ convex at the join
+\text{four faces}: \cos\theta = \tfrac13,\ 70.53^\circ @@ three triangles
+\text{eight faces}: \cos\theta = -\tfrac13,\ 109.47^\circ @@ four triangles
+\htmlClass{new}{70.53^\circ + 109.47^\circ = 180^\circ} @@ faces merge
+  </pre>
+  <p data-pid="439ae8">A four-faced solid clipped onto the eight-faced one is a failure: across each glued edge two triangles lie in one plane and make a rhombus, not a regular face. Angle-sum technique: <b>across every edge where pieces are glued, add the angles between faces on the two sides; the solid stays convex when each sum is less than π, and a sum of exactly π merges two faces into one.</b></p>
+  <p data-pid="cad4e0">From here on, the pieces are the <i>pyramid</i>, the <i>cup</i> (a regular polygon of n sides on top, one of 2n below, joined by squares and triangles) and the <i>dome cup</i> (a pentagon on top, a ten-sided polygon below, joined by triangles and pentagons). The moves are to stretch (put a prism between two pieces), to twist-stretch (put an antiprism between), to add (glue a piece on a face), to saw (cut a piece off) and to turn (turn a cup a part turn before gluing it back).</p>
+  <p data-pid="f603aa">Cut-and-glue technique: <b>build a convex solid with regular faces by gluing pyramids, cups and dome cups onto prisms, antiprisms and each other, or by sawing them off even-cornered solids, check each glued edge by the angle sum, and name the solid by its pieces and moves.</b> Beyond the regular, even-cornered, prism and antiprism families there are exactly 92 such solids. A few, such as the all-triangle solid with twelve faces, come from no other solid by gluing or sawing. All of them pass 29math1’s count. One, the pulled-apart cube of 29math3 with one cup turned an eighth turn, has corner name 3.4.4.4 at every corner and still is not even-cornered.</p>
+  <p data-pid="87c3c0">Solids whose faces are all equilateral triangles have 3F = 2E, so V = 2 + F/2 and F is even. Exactly eight are convex: F = 4, 6, 8, 10, 12, 14, 16 and 20. The double pyramids on a triangle and on a pentagon are two of them.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·math.6.1</span><span class="ph understand">understand</span>How is the angle between two faces of a solid found from the face angles at a corner, and how does it decide whether a solid glued from regular pieces stays convex?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29math7">
+  <h2 class="sthead"><span class="stno">29math7</span>Planes Pushed Out to Stars</h2>
+  <p data-pid="034844">Sarah makes an eight-pointed star ornament. She starts from the eight-faced solid and raises on every face a small four-faced pyramid whose three new faces lie exactly in the planes of three other faces of the solid, extended. The star is two four-faced solids pushed through each other, and its eight points are the corners of a cube.</p>
+  <p data-pid="126336">In the plane of one face, the six faces that are neither it nor parallel to it cut six lines (27math1). Three are the face’s own edges. The other three pass through the face’s corners, each parallel to the opposite edge, and make a triangle twice the size, turned the other way, with the face’s corners at the midpoints of its sides. Its three corner cells are where faces of the pyramids raised on other faces lie in this plane, so the big triangle is a face of one of Sarah’s four-faced solids.</p>
+  <p data-pid="a3258b">From here on, a face’s <i>star chart</i> is the pattern of lines where the other face planes cut its plane, and its <i>cells</i> are the regions they bound. Star-chart technique: <b>extend the face planes of a solid until they meet again, draw the star chart on one face plane, and choose cells, the same choice on every face and respecting the solid’s moves; each choice that closes up builds a star solid.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: what the charts give">
+\text{eight faces}:\ 1 \text{ star} @@ two four-faced solids
+\text{twelve faces}:\ 3 \text{ stars} @@ five-pointed star faces
+\htmlClass{new}{\text{twenty faces}:\ 59} @@ the solid itself among them, under fixed rules
+  </pre>
+  <p data-pid="50d6a3">Extend each pentagon of the dodecahedron until its edges meet, and each face becomes a five-pointed star, written 5/2 (join every second corner of a pentagon). Five of them meet at each of twelve points: the star solid {5/2, 5}. It and three more, {5, 5/2}, {5/2, 3} and {3, 5/2}, are the only regular star solids. They break 29math1’s count: {5/2, 5} has 12 corners, 30 edges and 12 faces, and 12 − 30 + 12 = −6, because its faces pass through each other and it is not a cut sphere.</p>
+  <p data-pid="cd57e6">Sarah’s star sits inside a cube, its eight points the cube’s corners, one four-faced solid on every other corner (21math43). A dodecahedron holds five cubes, each with its eight corners among the dodecahedron’s twenty; together they make five cubes passed through each other. Put Sarah’s two four-faced solids in each cube and there are ten.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·math.7.1</span><span class="ph understand">understand</span>How does the pattern of lines that the other face planes cut on one face plane build the star solids, and why does the count of corners, edges and faces fail for a regular star solid?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29math8">
+  <h2 class="sthead"><span class="stno">29math8</span>Moves to Watch Out For</h2>
+  <p data-pid="bd0e4e">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{shortfalls add to } 2\pi\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the shortfalls of a solid without holes add to 4π, the total bend of a sphere (29math1)
+\text{same name at every corner, so even-cornered}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the pulled-apart cube with one cup turned has one name everywhere, yet no move carries every corner to every other (29math6)
+\text{the swap solid has the same corners}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the swap trades corners for faces and keeps only the edges (29math3)
+tkC = ktC\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; moves are done right to left, and the two orders give different counts (29math4)
+\text{cut corners to the midpoints for regular faces}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; cutting to the midpoints swallows the old edges; regular faces of twice the sides need the shallower cut (29math2)
+\text{every star solid has } V - E + F = 2\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; faces that pass through each other do not cut a sphere, and the count fails (29math7)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·math.8.1</span><span class="ph understand">understand</span>Which move above trusts a single corner to speak for a whole solid, and what would show it wrong?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">29·math.9.1</span><span class="tagq">do</span>Choose an even-cornered solid from its corner name, find its numbers of corners, edges and faces of each kind from the shortfall, and check them against V − E + F.</div>
+  <div class="chq"><span class="chid">29·math.9.2</span><span class="tagq">make</span>Make a solid word of three moves on a regular seed, work out its counts by the table of moves, and describe what the solid looks like.</div>
+  <div class="chq"><span class="chid">29·math.9.3</span><span class="tagq">converse</span>Every solid with regular faces and all corners alike has one corner name everywhere. Decide whether a convex solid with regular faces and one corner name everywhere must be even-cornered, and give a reason or an example.</div>
+  <div class="chq"><span class="chid">29·math.9.4</span><span class="tagq">edge</span>Find what the corner-name count gives for a name whose shortfall is zero, and say what the polygons then make instead of a solid.</div>
+  <div class="chq"><span class="chid">29·math.9.5</span><span class="tagq">open</span>Nobody knows whether every convex solid can be cut along some of its edges and unfolded flat in one piece without overlap. Choose a solid from this page, find such an unfolding, and say what you would need to show for every solid.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r29elec.html">← 29·elec · how do you steer a system to rest?</a><a href="r29math10.html">29·math10 · how do you solve a triangle drawn on a ball? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="3f8d0e">The corner name is the <b>vertex configuration</b> (or vertex figure notation) and {p, q} the <b>Schläfli symbol</b>; the shortfall is the <b>angular defect</b>, and the 4π total is <b>Descartes’ total angular defect</b>, the flat-faced case of the <b>Gauss-Bonnet</b> formula; V − E + F = 2 is <b>Euler’s polyhedron formula</b>. Even-cornered solids are <b>uniform polyhedra</b> (here the convex ones), and the thirteen beyond the prisms and antiprisms are the <b>Archimedean solids</b>; Mike’s cube is the <b>truncated cube</b>, Jean’s ball the <b>truncated icosahedron</b>, and cutting corners is <b>truncation</b>. The swap solid is the <b>dual polyhedron</b>; the double pyramid is a <b>bipyramid</b> and Randy’s die a <b>pentagonal trapezohedron</b>. The moves are <b>rectification</b> (ambo), <b>truncation</b>, the <b>Kleetope</b> (kis), the <b>chamfer</b>, <b>cantellation</b> (expansion), the <b>snub</b> and <b>omnitruncation</b> (bevel); the pulled-apart cube is the <b>rhombicuboctahedron</b>, its twisted form the <b>snub cube</b>, and the cut-deep cube the <b>truncated cuboctahedron</b>. Solid words are <b>Conway polyhedron notation</b>. The kaleidoscope is the <b>Wythoff construction</b>, its triangle a <b>Schwarz triangle</b> (a Möbius triangle when the angles are π/p, π/q, π/r), and the mirror chart a <b>Coxeter-Dynkin diagram</b>. The glued solids are the <b>Johnson solids</b>; the cup is a <b>cupola</b> and the dome cup a <b>rotunda</b>; stretch, twist-stretch, add, saw and turn are <b>elongate</b>, <b>gyroelongate</b>, <b>augment</b>, <b>diminish</b> and <b>gyrate</b>; the angle between faces is the <b>dihedral angle</b>; the cube with a turned cup is the <b>elongated square gyrobicupola</b> (pseudo-rhombicuboctahedron), and those built from no other belong with the <b>snub disphenoid</b> to the <b>sphenocorona</b> family. All-triangle solids are <b>deltahedra</b>. Pushing face planes out is <b>stellation</b> and the star chart a <b>stellation diagram</b>; Sarah’s star is the <b>stella octangula</b>, the four regular star solids the <b>Kepler-Poinsot polyhedra</b> (small stellated dodecahedron, great dodecahedron, great stellated dodecahedron, great icosahedron), the 59 the <b>fifty-nine icosahedra</b> under <b>Miller’s rules</b>, and the nested cubes and four-faced solids the <b>compound of five cubes</b> and the <b>compound of ten tetrahedra</b>. The unsolved unfolding question is <b>Dürer’s unfolding problem</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="75760a">René Descartes wrote down the total shortfall about 1630 in a manuscript published long after; Leonhard Euler gave V − E + F = 2 in 1758. Archimedes described the thirteen solids in a lost work reported by Pappus of Alexandria about 340; Johannes Kepler found them again, with the prisms and antiprisms and two star solids, in Harmonices Mundi (1619), and named the stella octangula. Louis Poinsot found the other two regular star solids in 1809, and Augustin-Louis Cauchy proved there are no more in 1813. Ludwig Schläfli introduced his symbol in work of the 1850s published in 1901. Hermann Schwarz listed his triangles in 1873; Willem Abraham Wythoff described the mirror construction in 1918; H. S. M. Coxeter drew the charts in the 1930s. Norman Johnson listed the 92 solids in 1966 and Victor Zalgaller proved the list complete in 1969. Hans Freudenthal and B. L. van der Waerden showed in 1947 that there are eight convex deltahedra. Coxeter, Patrick Du Val, H. T. Flather and J. F. Petrie published The Fifty-Nine Icosahedra in 1938. John Conway devised the letters, set out with Heidi Burgiel and Chaim Goodman-Strauss in The Symmetries of Things (2008), and George Hart extended them. The unfolding question is named for Albrecht Dürer’s nets of 1525.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

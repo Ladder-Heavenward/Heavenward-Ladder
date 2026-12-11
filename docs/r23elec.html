@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>23·elec · What New Frequencies Does a Bent Response Make?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r23econ3.html">← 23·econ3 why can a fair-looking bet shrink your money?</a><a href="r23elec2.html">next: 23·elec2 how does a gadget read a pointer, a tag or a digit? →</a></p>
+  <div class="tags"><span class="tag vcls">signals and control</span><span class="tag elec">23·elec · electrical engineering</span></div>
+  <h1>What New Frequencies Does a Bent Response Make?</h1>
+  <p data-pid="6f5c31">What new frequencies does a bent response make? An amplifier driven hard, a charger gulping current at the peaks of the mains, the ear listening to two loud tones, a diode hidden in a wall and a crystal struck by laser light all answer a pure tone with tones that were not there. Match the response near its resting point by a polynomial (23a), feed in a sine, and 21k’s identities sort out every new frequency: multiples of one tone, and sums and differences of two. This page reads them with 21elec1’s heating values, 21phys7’s mixing, 21meas11’s decibels against a milliwatt and 21elec8’s load lines.</p>
+  <p class="gesture" data-pid="6f5d1f">Write the response as a straight part plus a small squared part plus a small cubed part. Feed in a sine and turn every power of a cosine back into cosines of multiples. Then ask where each new tone lands, how fast it grows with the input, and whether it can be filtered off, cancelled, put to use or listened for.</p>
+</header>
+
+<section class="class step" data-step="23elec1">
+  <h2 class="sthead"><span class="stno">23elec1</span>A Bent Response Makes Multiples</h2>
+  <p data-pid="5a0a33">Randy turns his guitar amplifier up until it sounds rough. Near its resting point, output against input is a gentle curve, and 23a1’s match writes it as a straight term with small squared and cubed terms. He plays one pure note. From here on, the k-th <i>multiple</i> of a tone at frequency f is the tone at kf.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one tone through the curve">
+y = a_1x + a_2x^2 + a_3x^3,\quad x = A\cos\theta @@ θ = 2πft
+x^2 = \tfrac{A^2}{2}(1 + \cos 2\theta) @@ half arcs (21k2)
+x^3 = \tfrac{A^3}{4}(3\cos\theta + \cos 3\theta) @@ products into sums (21k3), twice
+\htmlClass{new}{\text{2nd: } \tfrac{a_2A^2}{2},\ \ \text{3rd: } \tfrac{a_3A^3}{4}} @@ sizes of the new multiples
+  </pre>
+  <p data-pid="781f18">The squared term also lifts the average by a₂A²/2, which is how 21elec3’s diode rectifies. The second multiple grows as the square of the input and the third as the cube, so halving the input cuts them to a quarter and an eighth. A curve that is the same turned upside down, y(−x) = −y(x), has no squared term, so it makes only odd multiples.</p>
+  <p data-pid="2cf7e1">Bent-response technique: <b>a response matched near its resting point by a₁x + a₂x² + a₃x³ turns a pure tone at f into tones at f, 2f and 3f and a shift of the average; the squared term gives the shift and the second multiple, growing as the square of the input, and the cubed term gives the third multiple, growing as the cube; a curve the same when turned upside down makes only odd multiples.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·elec.1.1</span><span class="ph understand">understand</span>Why does the squared part of a curved response make the second multiple and the cubed part the third, and why do they grow at different rates?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23elec2">
+  <h2 class="sthead"><span class="stno">23elec2</span>Distortion as One Number</h2>
+  <p data-pid="cd73a6">Jean checks the mains in an office full of chargers. They draw current in short gulps at the peaks of each cycle, and those gulps through the wiring bend the voltage. Her analyser (21meas11) gives the heating value of each multiple: 230 V at the first, 9.2 V at the third, 6.9 V at the fifth, 4.6 V at the seventh.</p>
+  <p data-pid="080ea4">Two different multiples multiply to a sum of two cosines (21k3), and each averages to zero over a cycle. So when the whole wave is squared and averaged (21elec1), only the squares of the parts survive: heating values of different multiples add as squares. From here on, the <i>distortion share</i> is the heating value of all the multiples above the first, over the first’s.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s mains">
+\text{share} = \tfrac{\sqrt{V_2^2 + V_3^2 + \cdots}}{V_1} @@ 
+= \sqrt{0.04^2 + 0.03^2 + 0.02^2} @@ 9.2, 6.9 and 4.6 over 230
+= \sqrt{0.0029} \approx 0.054 @@ about 5.4%
+\htmlClass{new}{V = 230\sqrt{1.0029} \approx 230.3 \text{ V}} @@ the whole heating value
+  </pre>
+  <p data-pid="d0b95c">The voltage is bent only a little, but the chargers’ own current can carry more in its multiples than in its first. Grid rules set a limit of a few percent on the voltage’s share.</p>
+  <p data-pid="abcb93">Distortion-share technique: <b>the heating values of different multiples add as squares, because the product of two different multiples averages to zero over a cycle; so the whole heating value is the square root of the sum of their squares, and the distortion share is the root of the sum of the squares of the multiples above the first, over the first.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·elec.2.1</span><span class="ph understand">understand</span>Why do the heating values of different multiples add as squares and not as plain sums?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23elec3">
+  <h2 class="sthead"><span class="stno">23elec3</span>Multiples That Pile Up in the Shared Return</h2>
+  <p data-pid="5853e5">Jean’s building takes three phases, a third of a cycle apart (14auto3), each feeding a third of the offices. The three live wires share one return wire back to the supply. From here on, that is the <i>shared return</i>. Each phase draws 100 A at the first multiple and 70 A at the third.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three phases in the shared return">
+\cos\theta + \cos(\theta - \tfrac{2\pi}{3}) + \cos(\theta + \tfrac{2\pi}{3}) @@ the first multiples
+= \cos\theta + 2\cos\theta\cos\tfrac{2\pi}{3} = 0 @@ sums into products (21k3)
+\cos 3(\theta \pm \tfrac{2\pi}{3}) = \cos(3\theta \pm 2\pi) = \cos 3\theta @@ the thirds are in step
+\htmlClass{new}{3 \times 70 = 210 \text{ A}} @@ in the shared return
+  </pre>
+  <p data-pid="e5133b">The k-th multiple is shifted by k thirds of a cycle from phase to phase, so it cancels unless k is a multiple of three. The shared return, often no thicker than a live wire, carries 210 A while each live wire’s first multiple is 100 A, and it heats.</p>
+  <p data-pid="e80779">Balancing the offices across the phases cancels the first multiples but not the thirds. The remedies are a larger return wire, a transformer winding that lets the thirds circulate inside it, and a filter that measures the current and feeds in the opposite of its multiples.</p>
+  <p data-pid="9e0c7d">Shared-return technique: <b>in three phases a third of a cycle apart, balanced loads cancel the first multiple and every multiple not divisible by three in the shared return, but multiples of three are in step in all three phases and add, to three times one phase’s; balancing does nothing for them, so they are met by a larger return wire, a winding that traps them, or a filter that injects their opposite.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·elec.3.1</span><span class="ph understand">understand</span>Why do the multiples that are divisible by three add in a shared return while the others cancel?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23elec4">
+  <h2 class="sthead"><span class="stno">23elec4</span>Two Tones Through a Nearly Straight Amplifier</h2>
+  <p data-pid="de4bc2">Randy’s radio is tuned to a weak station at 99.6 MHz. Two strong stations at 100.0 and 100.4 MHz reach the same amplifier, whose curve has a small cubed term. Feed two tones into footing 1’s curve and every product of cosines becomes sums and differences.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what two tones make">
+x = A(\cos\alpha + \cos\beta) @@ two tones
+x^2 \to 2\alpha,\ 2\beta,\ \alpha \pm \beta @@ far from the band
+x^3 \ni \tfrac{3A^3}{4}\cos(2\alpha - \beta) @@ from 3cos²α cos β
+\htmlClass{new}{2(100.0) - 100.4 = 99.6 \text{ MHz}} @@ on top of the weak station
+  </pre>
+  <p data-pid="9408c9">Products at twice a tone less the other land close beside the two tones, inside the band, where no filter can take them off. They grow as the cube of the input, three decibels for each decibel, while the wanted tones grow one for one. Carry both straight lines on, in decibels, and they meet. From here on, that meeting point is the <i>intercept</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the intercept from one reading">
+\text{tones } 0 \text{ dBm},\ \text{product } -60 \text{ dBm} @@ a gap of 60 dB
+\text{the gap closes } 3 - 1 = 2 \text{ dB per dB} @@ 
+\htmlClass{new}{\text{intercept} = 0 + \tfrac{60}{2} = +30 \text{ dBm}} @@ 
+\text{input } 10 \text{ dB less: gap } 80 \text{ dB} @@ 
+  </pre>
+  <p data-pid="03350c">Two-tone technique: <b>through a slightly bent response, tones at f₁ and f₂ make tones at their sums and differences; the squared term gives f₁ ± f₂ and the doubles, far away, but the cubed term gives 2f₁ − f₂ and 2f₂ − f₁, close beside the tones and impossible to filter; these grow three decibels per decibel of input, so the gap below the wanted tones closes two decibels per decibel, and the intercept is the output plus half the gap.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·elec.4.1</span><span class="ph understand">understand</span>Why can the products at twice one tone less the other not be filtered away, and how does one reading give the intercept?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23elec5">
+  <h2 class="sthead"><span class="stno">23elec5</span>Tones the Ear Adds</h2>
+  <p data-pid="7fd593">Claire and Terry play two recorders loudly, on notes of 400 and 500 Hz, an exact major third in the ratio 4 : 5. Both hear a faint low tone at 100 Hz that neither is playing, and with care a second at 300 Hz. The ear itself, inside, is a slightly bent response, and so is any amplifier played loud: footing 4’s products appear.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the third in tune, and not">
+f_2 - f_1 = 100,\quad 2f_1 - f_2 = 300 @@ in tune
+100 = \tfrac{400}{4} = \tfrac{500}{5} @@ it fits the chord
+f_2 = 505:\ f_2 - f_1 = 105 @@ top tone 1% sharp
+\htmlClass{new}{\tfrac{105}{100}:\ \text{the low tone moves } 5\%} @@ the mistuning magnified
+  </pre>
+  <p data-pid="e89efa">For an interval tuned to a ratio of small whole numbers, the difference tone is a whole-number share of both notes, and it sounds as part of the chord. Mistune the top note by a few hertz and the difference tone moves by the same few hertz, which is a far larger share of its low frequency. Players tune the interval until the low tone sits where it should. Close tones beat (21meas74); tones far apart make difference tones instead.</p>
+  <p data-pid="97e12f">Difference-tone technique: <b>two loud tones at f₁ and f₂ meeting a bent response, an amplifier or the ear itself, make heard tones at f₂ − f₁ and 2f₁ − f₂; for an interval tuned to the ratio p : q the difference tone is f₁(q − p)/p and fits the chord, and a mistuning of either note moves the difference tone by the same number of hertz, a far larger share of its frequency, so tuning by the difference tone shows the mistuning magnified.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·elec.5.1</span><span class="ph understand">understand</span>Why does a difference tone show a mistuned interval more plainly than the two notes themselves?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23elec6">
+  <h2 class="sthead"><span class="stno">23elec6</span>Listening for a Hidden Junction</h2>
+  <p data-pid="4a4d02">Mike is renovating an old house and wants to know whether any electronic board was plastered into a wall before he cuts into it. A junction detector sends a pure radio tone at the wall and listens at twice and three times its frequency. Plaster, wood and clean metal answer only at the tone itself: their responses are straight.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what each reply means">
+\text{junction: one way only} \to a_2 \text{ large} @@ a strong second multiple
+\text{rusty joint: } y(-x) = -y(x) \to a_2 = 0 @@ a strong third multiple
+\htmlClass{new}{\text{field} \times 2:\ \text{2nd} \times 4,\ \text{3rd} \times 8} @@ footing 1
+  </pre>
+  <p data-pid="334ae6">A semiconductor junction, such as 21elec3’s diode, passes current one way far more readily than the other, a lopsided curve, so its strongest new reply is the second multiple. A corroded joint between two pieces of metal acts like two junctions back to back, the same curve turned upside down, so it makes odd multiples and its strongest new reply is the third. Raising the sent field and checking that each reply grows by its square or its cube tells a true reply from a stray radio signal.</p>
+  <p data-pid="f1a93a">Junction-finding technique: <b>send a pure tone and listen at twice and three times it; a reply at twice means a lopsided response, a semiconductor junction, and a stronger reply at three times means a response the same when turned upside down, as at a corroded metal joint; true replies grow as the square and the cube of the sent field, which tells them from stray signals.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·elec.6.1</span><span class="ph understand">understand</span>Why does a lopsided response answer most strongly at twice the sent tone, and a response the same upside down at three times?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23elec7">
+  <h2 class="sthead"><span class="stno">23elec7</span>A Curve That Slopes Backwards</h2>
+  <p data-pid="77a975">Sarah tests a tunnel diode. Its current rises with voltage, then falls as the voltage rises further, then rises again. She draws its curve as three straight pieces and lays 21elec8’s load line across it: a supply V_s in series with a resistor R gives I = (V_s − V)/R.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s diode, I in mA, V in volts">
+I = 10V \ \ (V \le 0.1) @@ rising
+I = 1.3 - 3V \ \ (0.1 \text{ to } 0.4) @@ falling: like −333 Ω
+I = 19V - 7.5 \ \ (V \ge 0.4) @@ rising again
+V_s = 0.55,\ R = 500:\ I = 1.1 - 2V @@ 
+\htmlClass{new}{\text{crossings at } 0.092,\ 0.2,\ 0.41 \text{ V}} @@ three
+V_s = 0.36,\ R = 200:\ \text{one crossing at } 0.25 \text{ V} @@ on the falling piece
+  </pre>
+  <p data-pid="c5e970">On the falling piece a small rise of voltage gives less current: a resistance below zero, which feeds energy into a swing instead of taking it out. With 500 Ω, larger than the 333 Ω of the falling slope, the line crosses three times; the middle crossing is unsteady, since any small push grows, and the circuit sits at one of the outer two, a switch that remembers. With 200 Ω, smaller, it crosses once, on the falling piece, and rests there.</p>
+  <p data-pid="06e633">Resting on the falling piece, the diode joined to a coil and capacitor pays back their losses if those are smaller than its 333 Ω can supply, and the ringing grows into a steady swing. This is the most bent response on the page, used for what its bend does.</p>
+  <p data-pid="db1329">Falling-slope technique: <b>where a device’s curve falls, a small rise of voltage gives less current, a resistance below zero that feeds energy into swings; a load line from a supply through a resistor R crosses such a curve three times when R is larger than the size of the falling slope, the outer crossings steady and the middle not, which makes a switch with memory, and once, on the falling stretch, when R is smaller, where the device can keep a tuned circuit ringing.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·elec.7.1</span><span class="ph understand">understand</span>Why does a load line cross a curve with a falling stretch three times for a large resistor and once for a small one, and which crossings are steady?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23elec8">
+  <h2 class="sthead"><span class="stno">23elec8</span>Doubling the Frequency of Light</h2>
+  <p data-pid="5275b5">Evita sends an infrared laser beam of wavelength 1064 nm through a small crystal, and green light of 532 nm comes out. The light’s field pushes on the crystal’s bound charges, whose response is nearly straight but, in a crystal that is lopsided, has a small squared term. Footing 1 says what that makes: the second multiple, at twice the frequency and half the wavelength.</p>
+  <p data-pid="3f0739">Green light is made all along the crystal, each bit in step with the infrared there. The infrared travels at the speed set by its index n₁ (23phys1), the green at the speed set by its index n₂, and the two differ. From here on, the <i>step length</i> is the distance in which the green already made falls half a cycle behind the green being made.</p>
+  <pre class="lines" data-k="ember" data-label="this page: how far the two stay in step">
+\text{made: } 2 \cdot \tfrac{2\pi n_1 z}{\lambda},\quad \text{free: } \tfrac{2\pi n_2 z}{\lambda/2} @@ phases at depth z
+\text{slip} = \tfrac{4\pi (n_2 - n_1) z}{\lambda} @@ 
+\text{slip} = \pi \text{ at } z = \tfrac{\lambda}{4(n_2 - n_1)} @@ the step length
+\htmlClass{new}{n_2 - n_1 = 0.03:\ \tfrac{1.064}{0.12} \approx 9\ \mu\text{m}} @@ a typical gap
+  </pre>
+  <p data-pid="cdea4e">Past one step length, new green cancels the old, so a thick crystal gives no more than a thin one. Two cures: in a crystal with two indices for two directions of the field, choose the angle at which the green’s index equals the infrared’s; or flip the crystal’s lopsidedness every step length, so each slab’s green is turned over and adds. Kept in step, the green’s field grows with the length and its power as the square. Rung 33’s wave equation carries the full account, and with it the same squared term run backwards, which splits one colour into two, and a cubed term that makes the index rise with brightness, so that a strong beam focuses itself.</p>
+  <p data-pid="219e65">Doubled-light technique: <b>a crystal whose bound charges respond with a small squared term turns light of frequency f into light at 2f; the new light adds up only while it stays in step with the light that drives it, for a step length λ/(4(n₂ − n₁)) set by the indices at the two colours; it is kept in step by choosing a direction in which the two indices match, or by flipping the crystal’s lopsidedness every step length.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·elec.8.1</span><span class="ph understand">understand</span>Why does a crystal make no more doubled light past a certain thickness, and what two ways keep the new light in step?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23elec9">
+  <h2 class="sthead"><span class="stno">23elec9</span>Moves to Watch Out For</h2>
+  <p data-pid="cbd779">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{input halved, so the third multiple halved}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it grows as the cube of the input: halved input, an eighth (23elec1)
+\text{share} = \tfrac{V_3 + V_5 + V_7}{V_1}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; different multiples add as squares: take the root of the sum of squares (23elec2)
+\text{balanced phases, so the shared return is idle}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; multiples of three are in step in every phase and add (23elec3)
+\text{filter off the } 2f_1 - f_2 \text{ product}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it lies beside the wanted tones, inside the band; lower the input or raise the intercept (23elec4)
+\text{a strong reply at } 3f, \text{ so a semiconductor}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; a junction’s mark is twice the tone; three times points to a corroded joint (23elec6)
+\text{a thicker crystal, so more green}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only while the light stays in step; past the step length new light cancels the old (23elec8)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·elec.9.1</span><span class="ph understand">understand</span>Which move above expects balancing the phases to empty the shared return, and which multiples does it forget?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">23·elec.10.1</span><span class="tagq">do</span>Choose a curve with small squared and cubed terms and an input size, find the sizes of the first three multiples, and find the distortion share.</div>
+  <div class="chq"><span class="chid">23·elec.10.2</span><span class="tagq">make</span>Make up the currents of three phases, each with its own sizes of the first, third and fifth multiples, and find what flows in the shared return when the first multiples are balanced and when they are not.</div>
+  <div class="chq"><span class="chid">23·elec.10.3</span><span class="tagq">converse</span>A response the same when turned upside down makes only odd multiples. Decide whether a response that makes only odd multiples, for every input size, must be the same when turned upside down, and give a reason.</div>
+  <div class="chq"><span class="chid">23·elec.10.4</span><span class="tagq">edge</span>Say what the straight lines of the two-tone technique predict when the input is near the intercept, and why the real amplifier does not follow them there.</div>
+  <div class="chq"><span class="chid">23·elec.10.5</span><span class="tagq">open</span>Light can be doubled in frequency and doubled again. Say what would limit doing it many times in a row, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r23econ3.html">← 23·econ3 · why can a fair-looking bet shrink your money?</a><a href="r23elec2.html">23·elec2 · how does a gadget read a pointer, a tag or a digit? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="5b9021">The multiples are <b>harmonics</b>, the first the <b>fundamental</b>, and the shift of the average a <b>DC offset</b>; a response the same when turned upside down is an <b>odd-symmetric</b> or <b>half-wave symmetric</b> nonlinearity, which makes only <b>odd harmonics</b>. The distortion share is the <b>total harmonic distortion</b> (THD), and the field of keeping the mains clean is <b>electric power quality</b>. The shared return is the <b>neutral conductor</b>; multiples of three are <b>triplen harmonics</b>; the winding that traps them is a <b>delta winding</b>; the filter that injects their opposite is an <b>active power filter</b>, and sharing offices across phases is <b>load balancing</b>. Sum and difference products are <b>intermodulation</b>, those at 2f₁ − f₂ <b>third-order intermodulation products</b>, the test a <b>two-tone test</b>, and the intercept the <b>third-order intercept point</b> (IP3 or OIP3); dBm is decibels against a milliwatt. Tones the ear adds are <b>combination tones</b>: the <b>difference tone</b>, also <b>Tartini’s tone</b> or <b>terzo suono</b>, and the <b>cubic difference tone</b> at 2f₁ − f₂. The junction detector is a <b>nonlinear junction detector</b>, and a corroded joint’s third multiple the <b>rusty bolt effect</b>. A falling curve has <b>negative differential resistance</b>; the diode is a <b>tunnel diode</b> or <b>Esaki diode</b>, its top and bottom the <b>peak</b> and <b>valley</b>; the switch with memory is <b>bistable</b>, and the ringing circuit a <b>negative-resistance oscillator</b>. Doubling light is <b>second-harmonic generation</b> or <b>frequency doubling</b>, the squared term the <b>second-order susceptibility</b> χ⁽²⁾, a lopsided crystal <b>noncentrosymmetric</b>; staying in step is <b>phase matching</b>, the step length the <b>coherence length</b>, the angle cure <b>birefringent phase matching</b>, and the flipping cure <b>quasi-phase-matching</b> by <b>periodic poling</b>, as in <b>periodically poled lithium niobate</b>. The squared term run backwards is the <b>optical parametric amplifier</b> and <b>oscillator</b>; the brightness-dependent index is the <b>optical Kerr effect</b>, giving <b>self-focusing</b>, measured by the <b>B integral</b> and the <b>Z-scan</b>; the cubed term also gives <b>two-photon absorption</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="dc0327">Giuseppe Tartini said he heard difference tones on the violin in 1714 and described them in 1754; Georg Andreas Sorge published them in 1745 and Jean-Baptiste Romieu in 1751. Hermann von Helmholtz explained them by a bent response of the ear and found summation tones in 1856. Leo Esaki made the tunnel diode in 1957 and shared the Nobel Prize in Physics in 1973. Peter Franken, Alan Hill, Wilbur Peters and Gabriel Weinreich doubled the red light of a ruby laser in quartz in 1961. Joseph Giordmaine, and Paul Maker with his colleagues, matched the indices by angle in 1962, the year John Armstrong, Nicolaas Bloembergen, Jacques Ducuing and Peter Pershan proposed flipping the crystal; Bloembergen shared the Nobel Prize in Physics in 1981. Charles Bovill developed the nonlinear junction detector in the 1970s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

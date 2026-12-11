@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>24·chem2 · How Far Can a Reactant Get Before It Is Used Up?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r24chem.html">← 24·chem what holds steady in the middle of a reaction?</a><a href="r24chem3.html">next: 24·chem3 why does a flame spread at the speed it does? →</a></p>
+  <div class="tags"><span class="tag vcls">reactions and quantities</span><span class="tag chem">24·chem2 · chemistry</span></div>
+  <h1>How Far Can a Reactant Get Before It Is Used Up?</h1>
+  <p data-pid="a911c5">How far can a reactant get before it is used up? A gas that soaks into a porous grain of catalyst, or into a thin film of liquid, spreads inward and is eaten as it goes. If it is eaten slowly it reaches the middle, and the whole grain works. If it is eaten fast it dies out in a thin skin, and the middle sits idle. This page measures how fast a vapour spreads, slows the spreading down for the winding pores of a solid, treats each side of a surface as a resistance to crossing, and then sets spreading against reaction. That balance is 24h3’s statement with two growths, and its answer is one number that says how deep the reactant gets. It reads each with 17chem137’s steady flow through a wall, 21chem85’s wander constant, 17mech4’s flow number, 17chem71’s exponential law and 24f’s separated variables.</p>
+  <p class="gesture" data-pid="56665c">Spreading moves a substance down its slope at a rate in proportion to the slope. Reaction removes it at a rate in proportion to how much is there. Put both in one statement and the second slope comes out in proportion to the amount itself, so the amount grows or dies as an exponential with a fixed length. Compare that length with the size of the grain or film: the ratio of the two is the whole story.</p>
+</header>
+
+<section class="class step" data-step="24chem21">
+  <h2 class="sthead"><span class="stno">24chem21</span>A Falling Liquid Times a Vapour’s Spread</h2>
+  <p data-pid="4567c5">Jean wants the spreading constant of alcohol vapour in air. She half fills a narrow glass tube with alcohol at 25 °C and lets a gentle stream of air sweep across its open top. Vapour leaves the liquid, spreads up the still air in the tube and is carried away at the top. Over a day and more the liquid level falls, and she reads it with a lens.</p>
+  <p data-pid="3166c0">Air does not dissolve in the liquid, so the air in the tube must stand still on the whole. For that, the gas as a whole drifts slowly upward, carrying vapour with it, while the air spreads downward against the drift at the same rate. So the vapour’s flow N is its spreading down the slope (17chem137) plus its share y of the drift.</p>
+  <pre class="lines" data-k="ember" data-label="this page: vapour rising through still air">
+N = -cD\,y^{\prime} + yN @@ spreading, plus a share of the drift
+N\,dz = -cD\,\tfrac{dy}{1 - y} @@ separated (24f1)
+N z = cD \ln \tfrac{1 - y_{\text{top}}}{1 - y_{\text{liq}}} @@ N the same at every height
+\htmlClass{new}{z^2 - z_0^2 = \tfrac{2cD}{c_{\text{liq}}} \ln \tfrac{1}{1 - y_{\text{liq}}}\ t} @@ the level falls as N carries liquid off
+  </pre>
+  <p data-pid="695c2c">Here c is the gas’s moles per cubic metre, c_liq the liquid’s, z the depth of the liquid below the lip and y the vapour’s share of the gas. Alcohol’s vapour pressure at 25 °C is 7.9 kPa, a share 0.078 of the air’s 101.3 kPa. In 30 hours Jean’s level falls from 20 mm to 30 mm below the lip.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s tube">
+c = \tfrac{101\,300}{8.314 \times 298} \approx 40.9,\ \ c_{\text{liq}} \approx 17\,150 @@ moles per m³
+\ln \tfrac{1}{0.922} \approx 0.0812 @@ 
+D = \tfrac{(0.030^2 - 0.020^2) \times 17\,150}{2 \times 40.9 \times 0.0812 \times 108\,000} @@ 
+\htmlClass{new}{D \approx 1.2 \times 10^{-5}\ \text{m}^2/\text{s}} @@ 
+  </pre>
+  <p data-pid="fe0dcf">From here on, the <i>log mean</i> of two numbers a and b is (a − b)/ln(a/b). The log term equals the share difference over the log mean of the air’s shares at the two ends, here 0.078 over 0.961. Leaving out the drift would read D four percent high; for a liquid near its boiling point the error is large. Drift technique: <b>when one gas spreads through another that stands still, the whole gas drifts toward where the first is taken away, so the flow is the spreading constant times the share difference over the length, divided by the log mean of the still gas’s shares; a liquid falling in a narrow tube as its vapour leaves gives the depth squared growing in proportion to time, and the slope of that line gives the spreading constant.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·chem2.1.1</span><span class="ph understand">understand</span>Why does a vapour leaving a liquid through a still gas flow faster than spreading alone would carry it, and how does a falling level give its spreading constant?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24chem22">
+  <h2 class="sthead"><span class="stno">24chem22</span>Spreading Slowed by Winding Pores</h2>
+  <p data-pid="2ae8fe">Terry’s catalyst is a grain of fired alumina riddled with pores. A gas inside it can move only through the open space, and the pores wind, so the path from the skin to a point inside is longer than the straight line. From here on, the <i>open share</i> ε is the share of the grain’s volume that is pore, and the <i>path stretch</i> τ is how many times longer the winding path is than the straight one.</p>
+  <p data-pid="12c703">Three things slow the spreading. Only the share ε of any slice is open. Along a path τ times longer, the same drop in concentration is spread thinner, so the slope is smaller by τ. And a molecule that follows the winding path advances along the straight line only one τ-th as fast as it travels. So τ enters twice. Pores also pinch and widen; the pinches choke the flow by a further factor δ, from here on the <i>pinch factor</i>, below 1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s alumina grain">
+D_{\text{eff}} = D\,\tfrac{\varepsilon\,\delta}{\tau^2} @@ open share, pinch factor, stretch twice
+\varepsilon = 0.4,\ \ \delta = 0.8,\ \ \tau = 1.7 @@ 
+\tfrac{0.4 \times 0.8}{2.89} \approx 0.11 @@ 
+\htmlClass{new}{\text{gas in the pores: } 1.0 \times 10^{-5} \to 1.1 \times 10^{-6}} @@ m²/s
+  </pre>
+  <p data-pid="4d48d3">For a grain soaked in water the free value comes from 21chem85’s drag on a sphere. A small molecule about 0.3 nm in radius, in water at 25 °C:</p>
+  <pre class="lines" data-k="ember" data-label="this page: a small molecule in water">
+D = \tfrac{kT}{6\pi\mu r} @@ 21chem85, written with the radius
+= \tfrac{1.38 \times 10^{-23} \times 298}{6\pi \times 0.89 \times 10^{-3} \times 0.3 \times 10^{-9}} @@ 
+\approx 8.2 \times 10^{-10} @@ free, m²/s
+\htmlClass{new}{\text{in the grain: } \approx 9 \times 10^{-11}} @@ times 0.11
+  </pre>
+  <p data-pid="23117a">Porous-solid technique: <b>a substance spreads through a porous solid with the free spreading constant times the open share times the pinch factor, over the path stretch squared; the free value for a molecule in a liquid is kT over 6π times the liquid’s viscosity times its radius.</b> When fluid flows through a bed, uneven paths smear a substance along the flow far more than spreading alone; that smearing is handled the same way, with its own constant in place of D.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·chem2.2.1</span><span class="ph understand">understand</span>Why does the stretch of a winding path slow spreading by its square, and what else besides the open share slows it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24chem23">
+  <h2 class="sthead"><span class="stno">24chem23</span>Two Films at a Surface</h2>
+  <p data-pid="d9b211">Randy washes ammonia out of air with water in a tower, and Claire puts oxygen into water in a tank. Both cross a surface between gas and liquid. On each side lies a thin still film, as at 17chem134’s dissolving face, and the substance must spread across both. At the surface itself the two sides sit at balance: the gas share there is m times the liquid share (17chem2’s gas held in proportion).</p>
+  <p data-pid="d7aa2e">From here on, a side’s <i>pass coefficient</i> k is the flow per square metre for each unit of share difference across it. The flows across the two films are equal, so their resistances, one over k, add as 17mech43’s layers do. The liquid side’s resistance counts m times, since a share difference in the liquid is worth m times as much in gas terms.</p>
+  <pre class="lines" data-k="ember" data-label="this page: gas side 0.2, liquid side 2, mol per m² each second">
+\tfrac{1}{K} = \tfrac{1}{k_{\text{gas}}} + \tfrac{m}{k_{\text{liq}}} @@ resistances in a row
+\text{ammonia, } m \approx 1:\ 5 + 0.5 @@ the gas film holds 91%
+\text{oxygen, } m \approx 43\,000:\ 5 + 21\,500 @@ 
+\htmlClass{new}{\text{oxygen: the liquid film holds all}} @@ stir the water, not the air
+  </pre>
+  <p data-pid="19088e">A pass coefficient is read from a chart of numbers with no unit, as 17mech4 read drag. From here on, the <i>pass number</i> is kL/D and the <i>spread number</i> is the viscosity over the density times D, μ/(ρD). For a sphere the pass number is 2 in still fluid and grows with the root of 17mech4’s flow number. A raindrop 1 mm across falls at about 4 m/s.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a falling raindrop evaporating">
+Re = \tfrac{4 \times 0.001}{1.5 \times 10^{-5}} \approx 267,\ \ \text{spread number} \approx 0.6 @@ air
+kL/D = 2 + 0.6\,Re^{1/2}\,(0.6)^{1/3} \approx 10.3 @@ the sphere chart
+\htmlClass{new}{k \approx \tfrac{10.3 \times 2.5 \times 10^{-5}}{0.001} \approx 0.26\ \text{m/s}} @@ 
+  </pre>
+  <p data-pid="4792a7">Heat crosses the same films by the same spreading, so a heat chart read with the spread number in place of its heat partner gives the pass number: one measurement serves both. Along a whole tower or reactor, the flow speed times its length over the smearing constant says whether it acts like a pipe in which each parcel keeps to itself, when large, or a stirred pot, when small; rung 26 carries the two kinds. Two-film technique: <b>a substance crossing from gas to liquid passes two thin films in a row, so the overall resistance is one over the gas side’s pass coefficient plus the balance ratio over the liquid side’s; the side with the larger share of the resistance controls, and each coefficient is read from a chart of the pass number against the flow number and the spread number.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·chem2.3.1</span><span class="ph understand">understand</span>How do the two films at a surface between gas and liquid combine, and how do you tell which one controls?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24chem24">
+  <h2 class="sthead"><span class="stno">24chem24</span>A Grain That Works Only Near Its Skin</h2>
+  <p data-pid="9779bb">Back to Terry’s alumina, now soaked with a metal that turns a gas into a product at a rate k times its concentration in each cubic metre of grain. Take a flat slab of grain, 2L thick, with the gas at c_s at both faces. In a thin slice, spreading brings in the slope’s change and reaction takes out kc. Steady, they balance.</p>
+  <pre class="lines" data-k="ember" data-label="this page: spreading against reaction">
+D_{\text{eff}}\,c^{\prime\prime} = k\,c @@ in and out of a thin slice
+c^{\prime\prime} = r^2 c,\ \ r = \sqrt{k / D_{\text{eff}}} @@ 24h3, roots ±r
+c = A e^{rx} + B e^{-rx};\ \ \text{even about the middle: } A = B @@ 
+\htmlClass{new}{c = c_s\,\tfrac{e^{rx} + e^{-rx}}{e^{rL} + e^{-rL}}} @@ x from the middle
+  </pre>
+  <p data-pid="eaaed7">From here on, the <i>depth number</i> φ is rL, the half-thickness over the length on which the reactant dies by a factor e. The grain’s <i>working share</i> is what it really makes over what it would make if the whole of it saw c_s. What it makes is what spreads in at the faces.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the working share">
+\eta = \tfrac{D_{\text{eff}}\,c^{\prime}(L)}{k\,c_s\,L} = \tfrac{1}{\varphi}\cdot\tfrac{e^{\varphi} - e^{-\varphi}}{e^{\varphi} + e^{-\varphi}} @@ 
+L = 1.5\text{ mm},\ k = 4/\text{s},\ D_{\text{eff}} = 10^{-6}:\ \varphi = 3 @@ 
+\eta = \tfrac{1}{3}\cdot\tfrac{20.09 - 0.05}{20.09 + 0.05} \approx 0.33 @@ a third of the grain works
+\htmlClass{new}{\text{half as thick: } \varphi = 1.5,\ \eta \approx 0.60} @@ 
+  </pre>
+  <p data-pid="6c322f">For small φ the fraction of e’s is nearly φ, so the share is nearly 1: the reactant reaches the middle. For large φ the fraction is nearly 1, so the share is 1/φ: only a skin of depth 1/r works. A hotter grain raises k by 17chem71’s law and so pushes φ up; the rate then rises only as the root of k. Depth-number technique: <b>in a grain where a reactant spreads with D and is eaten at k times its concentration, the concentration dies inward as sums of e^(±x√(k/D)); the depth number φ = L√(k/D) decides the working share, (1/φ)(e^φ − e^(−φ))/(e^φ + e^(−φ)) for a slab, near 1 when φ is small and 1/φ when it is large; shrink the grain or open its pores until φ is about 1 or less.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·chem2.4.1</span><span class="ph understand">understand</span>What does the depth number compare, and why does a large one mean only the skin of the grain works?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24chem25">
+  <h2 class="sthead"><span class="stno">24chem25</span>A Reaction Inside the Liquid Film</h2>
+  <p data-pid="24004b">Claire’s plant washes carbon dioxide out of a gas with a solution of caustic soda. The carbon dioxide dissolves at the surface and reacts as it spreads into the liquid film, of depth δ, before it reaches the bulk, where it is all used up. With plenty of caustic soda the reaction takes it at k times its concentration.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the film, with reaction">
+c^{\prime\prime} = r^2 c,\ \ c(0) = c_i,\ \ c(\delta) = 0 @@ surface to bulk
+c = c_i\,\tfrac{e^{r(\delta - x)} - e^{-r(\delta - x)}}{e^{r\delta} - e^{-r\delta}} @@ 24h3
+\text{flow in} = D c_i\,r\,\tfrac{e^{r\delta} + e^{-r\delta}}{e^{r\delta} - e^{-r\delta}} @@ the slope at the surface
+\htmlClass{new}{\text{no reaction: } D c_i / \delta} @@ the plain film
+  </pre>
+  <p data-pid="93b0d8">From here on, the <i>film number</i> is rδ, the film’s depth over the reactant’s dying length, and the <i>speed-up</i> is the flow with reaction over the flow without. Since the plain film’s pass coefficient is D/δ, the film number is also √(kD) over that coefficient, which can be found without knowing δ.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the speed-up">
+E = \text{Ha}\,\tfrac{e^{\text{Ha}} + e^{-\text{Ha}}}{e^{\text{Ha}} - e^{-\text{Ha}}},\ \ \text{Ha} = r\delta @@ 
+\text{Ha} = 0.1:\ E \approx 1.003 @@ the film is crossed first
+\text{Ha} = 3:\ E \approx 3.02 @@ nearly Ha
+\htmlClass{new}{\text{Ha} = \tfrac{\sqrt{10^{4} \times 1.8 \times 10^{-9}}}{10^{-4}} \approx 42} @@ Claire’s wash: forty-fold
+  </pre>
+  <p data-pid="678bb2">Below a film number of about 0.3 the reaction happens in the bulk, so a tank with much liquid is wanted. Above about 3 it is over inside the film, so surface area matters and the liquid’s volume does not, and a packed tower with a large wetted surface is wanted. Film-number technique: <b>a gas that reacts as it spreads into a liquid film of depth δ dies as sums of e^(±x√(k/D)); the film number rδ = √(kD)/k_L decides whether the reaction speeds up absorption, and by Ha(e^Ha + e^(−Ha))/(e^Ha − e^(−Ha)), about 1 below 0.3 and about Ha above 3, so a slow reaction calls for liquid volume and a fast one for surface.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·chem2.5.1</span><span class="ph understand">understand</span>What does the film number compare, and how does it decide whether a contactor needs much liquid or much surface?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24chem26">
+  <h2 class="sthead"><span class="stno">24chem26</span>Moves to Watch Out For</h2>
+  <p data-pid="187e9d">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+N = cD\,\tfrac{\Delta y}{z} \text{ for an evaporating liquid}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the whole gas drifts; divide by the log mean of the still gas’s shares (24chem21)
+D_{\text{eff}} = D\,\varepsilon \text{ for a porous grain}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the path stretch enters squared, and the pinches choke it too (24chem22)
+\text{stir the air to put oxygen into water}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the liquid film holds nearly all the resistance; stir the water (24chem23)
+\text{a hotter grain, so the rate rises with } k\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; at a large depth number the rate rises only as the root of k, since less of the grain works (24chem24)
+\text{bigger grains, so more catalyst at work}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the depth number grows with size and the working share falls toward one over it (24chem24)
+\text{a fast reaction, so a big tank of liquid}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; above a film number of 3 it ends in the film; surface counts, not volume (24chem25)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·chem2.6.1</span><span class="ph understand">understand</span>Which move above treats a large grain as if all of it worked, and what number shows how much of it does?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">24·chem2.7.1</span><span class="tagq">do</span>Choose a grain thickness, a rate constant and a spreading constant for a flat slab, find the depth number and the working share, and find the thickness at which the share would be one half.</div>
+  <div class="chq"><span class="chid">24·chem2.7.2</span><span class="tagq">make</span>Make up the readings of a narrow-tube measurement of a vapour’s spreading constant, with and without the drift term, and show how large the error from leaving it out becomes as the liquid nears its boiling point.</div>
+  <div class="chq"><span class="chid">24·chem2.7.3</span><span class="tagq">converse</span>A grain with a working share near one has a small depth number. Decide whether a small working share always means the reaction is fast, and give a reason.</div>
+  <div class="chq"><span class="chid">24·chem2.7.4</span><span class="tagq">edge</span>Say what the working share of a slab and the speed-up of a film tend to as their numbers go to zero and as they grow without bound, and what each limit means for the design.</div>
+  <div class="chq"><span class="chid">24·chem2.7.5</span><span class="tagq">open</span>The depth number assumes a reaction in proportion to the concentration. Say what you would expect for a reaction that slows as its product builds up, and how you would test it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r24chem.html">← 24·chem · what holds steady in the middle of a reaction?</a><a href="r24chem3.html">24·chem3 · why does a flame spread at the speed it does? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="6c7d98">The spreading constant is the <b>mass diffusivity</b>, spreading down a slope <b>molecular diffusion</b> by <b>Fick’s law</b>, and smearing by uneven flow <b>dispersive mass transfer</b> or <b>dispersion</b>. The narrow tube is a <b>Stefan tube</b>, the drift <b>Stefan flow</b> or bulk flow, and the log mean the <b>logarithmic mean</b> of the stagnant gas’s mole fractions. The open share is the <b>porosity</b>, the path stretch the <b>tortuosity</b>, the pinch factor the <b>constrictivity</b>, and the slowed constant the <b>effective diffusivity</b>; some books fold τ² into one <b>tortuosity factor</b>. The free value from drag on a sphere is the <b>Stokes-Einstein equation</b>. The two films are the <b>two-film theory</b>, the pass coefficients <b>mass-transfer coefficients</b> and K the <b>overall coefficient</b>; the pass number is the <b>Sherwood number</b>, the spread number the <b>Schmidt number</b>, the sphere chart the <b>Ranz-Marshall correlation</b>, and reading heat charts for mass the <b>Chilton-Colburn analogy</b>. Flow speed times length over the smearing constant is the <b>Bodenstein number</b>, a <b>Péclet number</b> for mass. The depth number is the <b>Thiele modulus</b> and the working share the <b>effectiveness factor</b>; the fraction of e’s is the <b>hyperbolic tangent</b>, tanh. The film number is the <b>Hatta number</b>, Ha, and the speed-up the <b>enhancement factor</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="21e4f3">Adolf Fick stated his law of diffusion in 1855. Josef Stefan worked out evaporation through a still gas in the early 1870s. Walter Lewis and Walter Whitman put forward the two-film theory in 1924. Ernest Thiele published his modulus for catalyst pellets in 1939, and Yakov Zeldovich found the same result independently the same year. Shirôji Hatta gave his number for absorption with reaction in the early 1930s. Thomas Chilton and Allan Colburn published their analogy in 1934, and William Ranz and William Marshall their drop correlation in 1952.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

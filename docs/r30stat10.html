@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30·stat10 · How Can a Small Sample Speak for the Whole?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r30phys8.html">← 30·phys8 how far does smoke rise and spread?</a><a href="r30stat11.html">next: 30·stat11 how does the chance of a response rise with the dose? →</a></p>
+  <div class="tags"><span class="tag vcls">sampling and surveys</span><span class="tag stat">30·stat10 · statistics</span></div>
+  <h1>How Can a Small Sample Speak for the Whole?</h1>
+  <p data-pid="130055">How can a small sample speak for the whole? An auditor checking a firm’s books cannot open every invoice, yet must say with stated confidence that the accounts are not wrong by more than a set amount. She samples pounds, not invoices, so the large items are sure to be seen; when no error turns up she can still bound how large the total error might be; when some turn up she weights each by the share of its item that was wrong. How large a sample she needs depends on how far she already trusts the firm’s own checks, and how often a head office should check a branch depends on how often a check misses. This page reads each with 6stat7’s draws in proportion to size, 22j’s rare counts, 30f2’s independent chances, 30q5’s sample sizes and 7econ44’s inspector.</p>
+  <p class="gesture" data-pid="abb72b">Let the money choose the sample, so each pound has the same chance and a large item many chances. Then ask: if the error were this large, how likely is a sample this clean? Find the largest error for which that chance is still above the risk you will accept, and that is the bound. Every other choice, the sample size, the trust in the firm’s checks, how often to look, is set to keep that risk where it was agreed.</p>
+</header>
+
+<section class="class step" data-step="30stat101">
+  <h2 class="sthead"><span class="stno">30stat101</span>Picking Pounds, Not Invoices</h2>
+  <p data-pid="fafdeb">Claire audits a firm’s sales ledger: 4000 invoices, booked at £5 000 000 in all, from a few pounds to £120 000 each. Picking 100 invoices fairly would mostly pick small ones, and could miss the few large ones where a large error could hide. So she picks pounds instead. She lines the invoices up end to end as a row of five million pounds, and takes every 50 000th pound from a starting point drawn at random.</p>
+  <pre class="lines" data-k="ember" data-label="this page: picking every k-th pound">
+k = \tfrac{5\,000\,000}{100} = 50\,000 @@ the interval
+\text{start } 23\,170:\ 23\,170,\ 73\,170,\ 123\,170, \ldots @@ 
+\text{an invoice of } \pounds 500:\ \text{chance } \tfrac{500}{50\,000} = 1\% @@ 
+\htmlClass{new}{\text{an invoice of } \pounds 120\,000:\ \text{always picked}} @@ more than one interval long
+  </pre>
+  <p data-pid="1fe908">Each invoice holding a picked pound is checked. An invoice’s chance is its size over k, as in 6stat7’s draws in proportion to size, and any invoice at least k long is sure to hold a picked pound. Those are checked in full and set aside. From here on, the <i>interval</i> k is the book total over the sample size.</p>
+  <p data-pid="d2114f">Pound-sampling technique: <b>to sample a ledger for error in money, treat it as a row of single pounds and pick every k-th pound from a random start, with k the book total over the sample size; each item is checked when a picked pound falls in it, so its chance is its size over k, and every item at least k in size is sure to be checked.</b> Items booked at zero or below hold no pounds, and are tested apart.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat10.1.1</span><span class="ph understand">understand</span>Why does sampling single units of money make large items sure to be checked, and what is each item’s chance of being picked?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat102">
+  <h2 class="sthead"><span class="stno">30stat102</span>No Errors Found: How Large Could the Total Be?</h2>
+  <p data-pid="724fa3">Claire checks all 100 invoices and finds none wrong. That does not mean the ledger is right. Suppose a share p of the pounds were wrong. Each picked pound misses them with chance 1 − p, so a clean sample has chance (1 − p) to the 100, close to e^(−100p) when p is small (22j1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: a clean sample of 100">
+P(\text{clean}) \approx e^{-np} @@ 22j1
+e^{-np} = 0.05:\ np = \ln 20 \approx 3.00 @@ a 5% risk
+p \times \text{total} = \tfrac{3.00}{n} \times \text{total} = 3.00\,k @@ 
+\htmlClass{new}{3.00 \times 50\,000 = \pounds 150\,000} @@ the bound
+  </pre>
+  <p data-pid="cc9e84">From here on, the <i>bound</i> is the largest total error for which a sample this clean still has a chance of at least the accepted risk. Claire’s firm allows the accounts to be wrong by up to £250 000, so a clean sample clears them. Turned round, as 30q5 turned a margin into a count of people: to bound by T, take n = 3.00 times the total over T.</p>
+  <p data-pid="1061c8">Clean-sample technique: <b>if a sample of n pounds finds no error, the chance of that when a share p of pounds are wrong is about e^(−np), so at a risk of 5% the share can be no larger than 3.00/n, and the total error no larger than 3.00 times the interval; to bound the error by T at that risk, the sample needs 3.00 times the book total over T pounds.</b> At a risk of 10% the 3.00 becomes ln 10, about 2.30.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat10.2.1</span><span class="ph understand">understand</span>When a sample finds no errors, how is a bound on the total error still found, and how does the accepted risk set it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat103">
+  <h2 class="sthead"><span class="stno">30stat103</span>Errors Found: Weighted by Their Share</h2>
+  <p data-pid="700b40">In another year two of Claire’s 100 invoices are wrong. One booked at £10 000 should be £8000; one booked at £2000 should be £1000. Each picked pound stands for a whole interval of £50 000. From here on, an item’s <i>taint</i> is the share of it that is wrong: what is booked less what is right, over what is booked.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two taints">
+\tfrac{10\,000 - 8000}{10\,000} = 0.2;\quad \tfrac{2000 - 1000}{2000} = 0.5 @@ taints
+(0.5 + 0.2) \times 50\,000 = \pounds 35\,000 @@ the likely error
+\text{bound} = k\,(3.00 + 1.74 t_1 + 1.56 t_2) @@ largest taint first
+= 50\,000 \times (3.00 + 0.87 + 0.31) @@ 
+\htmlClass{new}{\approx \pounds 209\,000} @@ under £250 000: cleared
+  </pre>
+  <p data-pid="6bbb83">Where do 1.74 and 1.56 come from? By 22j2 a rare count of average λ shows at most one hit with chance e^(−λ)(1 + λ), and that falls to 0.05 at λ = 4.74; at most two, at 6.30. Each error found raises the bound’s factor by the next step, 4.74 − 3.00 and 6.30 − 4.74, and the steps shrink, so the largest taint gets the largest step. An item of k or more was checked in full, so its error is added as it is, not scaled up.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the factors at a 5% risk">
+e^{-\lambda} = 0.05:\ \lambda = 3.00 @@ no hits
+e^{-\lambda}(1 + \lambda) = 0.05:\ \lambda = 4.74 @@ at most one
+\htmlClass{new}{e^{-\lambda}(1 + \lambda + \tfrac{\lambda^2}{2}) = 0.05:\ \lambda = 6.30} @@ at most two
+  </pre>
+  <p data-pid="8d0863">Taint technique: <b>for each item found wrong, find its taint, the share of it that is wrong; the likely total error is the sum of the taints times the interval, and the bound is the interval times the clean-sample factor plus each taint, largest first, times the next rise in the rare-count factor for one more hit; items of at least the interval add their actual error unscaled.</b> The ledger is cleared if the bound is below the error allowed.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat10.3.1</span><span class="ph understand">understand</span>How is each error found scaled up to the whole, and why does the largest share go with the largest step of the factor?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat104">
+  <h2 class="sthead"><span class="stno">30stat104</span>Three Risks Multiplied</h2>
+  <p data-pid="e59abb">Before sampling, Claire tests the firm’s own checks: who approves an invoice, whether totals are matched each month. They catch most errors. From here on, the <i>slip chance</i> is the chance an error large enough to matter arises, the <i>missed by the firm</i> chance is that the firm’s checks let it through, and the <i>missed by me</i> chance is that her sample does. Treated as independent (30f2), the chance the accounts end up wrong unseen is their product.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the sample she still needs">
+\text{risk} = \text{slip} \times \text{firm} \times \text{me} @@ 
+0.05 = 1 \times 0.5 \times \text{me}:\ \text{me} = 0.1 @@ slip taken as sure
+e^{-\lambda} = 0.1:\ \lambda = \ln 10 \approx 2.30 @@ 
+\htmlClass{new}{n = \tfrac{2.30 \times 5\,000\,000}{250\,000} = 46} @@ against 60 at 3.00
+  </pre>
+  <p data-pid="8d4a2d">Trusting the firm’s checks halfway lets her accept twice the risk of missing, which cuts the sample by a quarter. Trusting them without testing them would be the same arithmetic on a guess. The product holds only as far as the three are independent; a firm whose checks are weak is often also one where slips are common.</p>
+  <p data-pid="857337">Three-risk technique: <b>the chance that an error large enough to matter is left unseen is the chance it arises times the chance the firm’s own checks miss it times the chance the sample misses it; to hold the whole at an agreed level, divide by the first two to find the miss chance the sample may have, take its rare-count factor, and size the sample from it.</b> The first two are judged and tested before the third is set.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat10.4.1</span><span class="ph understand">understand</span>How do the chances of an error arising and of the firm’s checks missing it set how large a sample must be?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat105">
+  <h2 class="sthead"><span class="stno">30stat105</span>How Often to Check When a Check Can Miss</h2>
+  <p data-pid="bd2d72">A head office has many branches, each asked to count its stock in full each month. A branch could skip the count and save about £2000 of staff time; if the head office checks and finds out, the branch loses £20 000 from its bonus. 7econ44’s inspector checks with chance the saving over the penalty, 0.1. But a check is itself a sample, and misses with the chance set in footing 4, here 0.1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: checking when a check misses">
+p \times (1 - 0.1) \times 20\,000 \ge 2000 @@ skipping must not pay
+p \ge \tfrac{2000}{0.9 \times 20\,000} \approx 0.11 @@ up from 0.1
+q \times 0.9 \times 30\,000 = 1500 @@ checking must just pay
+\htmlClass{new}{q \approx 0.056} @@ the branches’ skip chance
+  </pre>
+  <p data-pid="db94ce">The second line is the head office’s side: a check costs £1500 and finding a skipped count saves it £30 000. In the stable mix each side’s chance is set by the other side’s numbers. A check that misses more raises both the check chance needed and the skip chance that remains; a bigger penalty lowers only the checking.</p>
+  <p data-pid="bfe7ba">Missing-check technique: <b>when a check catches only with chance 1 − m, the check chance that makes skipping not pay is the saving over (1 − m) times the penalty, and in the stable mix the skip chance is the cost of a check over (1 − m) times what a catch earns the checker; so a check that misses more needs to be made more often and still leaves more skipping, while a bigger penalty buys fewer checks, not less skipping.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat10.5.1</span><span class="ph understand">understand</span>When a check can miss, how does that change the check chance needed and the chance that skipping remains?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat106">
+  <h2 class="sthead"><span class="stno">30stat106</span>Moves to Watch Out For</h2>
+  <p data-pid="ea5dd9">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{every 40th invoice, so a fair sample}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a fair sample of items can miss the few large ones; pick pounds (30stat101)
+\text{none found, so no error}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a clean sample still allows up to 3.00 intervals at a 5% risk (30stat102)
+\text{error found} = \text{error in the whole}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; each picked pound stands for an interval; scale the taint by k (30stat103)
+\text{taints taken smallest first}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the steps of the factor shrink; the largest taint takes the largest step (30stat103)
+\text{trust the firm, then test its checks}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; test the checks first; only then may the sample’s miss chance be raised (30stat104)
+\text{a bigger penalty, so less skipping}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it buys fewer checks; the skip chance is set by the checker’s numbers (30stat105)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat10.6.1</span><span class="ph understand">understand</span>Which move above reads a sample with no errors as proof of none, and what does such a sample actually allow?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">30·stat10.7.1</span><span class="tagq">do</span>Choose a ledger total, an error allowed and a risk, size a sample of single units of money, and find the bound when the sample finds no errors and when it finds a few.</div>
+  <div class="chq"><span class="chid">30·stat10.7.2</span><span class="tagq">make</span>Make up a small ledger with a few large items and many small ones, pick a sample by units of money from a random start, and check that every item at least an interval long is picked.</div>
+  <div class="chq"><span class="chid">30·stat10.7.3</span><span class="tagq">converse</span>A large item is sure to be picked when units of money are sampled. Decide whether a sure pick means its error is measured as well as a small item’s, and give a reason.</div>
+  <div class="chq"><span class="chid">30·stat10.7.4</span><span class="tagq">edge</span>Say what happens to sampling by units of money when many items are booked far below their true value, or at zero, and why the method sees them poorly.</div>
+  <div class="chq"><span class="chid">30·stat10.7.5</span><span class="tagq">open</span>The product of three risks treats them as independent. Say how you would test whether the chance of an error arising and the chance a firm’s checks miss it move together, and what you would look for first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r30phys8.html">← 30·phys8 · how far does smoke rise and spread?</a><a href="r30stat11.html">30·stat11 · how does the chance of a response rise with the dose? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="82df2d">Picking pounds is <b>monetary-unit sampling</b> (MUS), also <b>dollar-unit sampling</b> or <b>probability-proportional-to-size sampling</b>; the interval is the <b>sampling interval</b>, items of at least the interval the <b>top stratum</b> or <b>individually significant items</b>, and picking every k-th unit <b>systematic sampling</b>. The error allowed is <b>tolerable misstatement</b>, the bound the <b>upper misstatement limit</b> or <b>upper error limit</b>, 3.00 times the interval the <b>basic precision</b>, the likely error the <b>projected misstatement</b>, and the extra from the shrinking steps the <b>incremental allowance</b>; the factors are <b>reliability factors</b> or <b>confidence factors</b>, read from the Poisson distribution, and the whole bound the <b>Stringer bound</b>. The taint is the <b>tainting</b> or <b>taint percentage</b>. The product of three risks is the <b>audit risk model</b>: <b>audit risk</b> = <b>inherent risk</b> × <b>control risk</b> × <b>detection risk</b>; the slip chance is inherent risk, the firm’s miss chance control risk, and the sample’s miss chance detection risk. The game of footing 5 is the <b>inspection game</b> or <b>audit game</b>, a game with a <b>mixed-strategy equilibrium</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="d7db5f">Kenneth Stringer developed the bound for sampling by units of money at the accounting firm Deloitte, Haskins and Sells in the early 1960s, and sampling by units of money spread through auditing in the 1970s. The audit risk model was set out in American auditing standards in 1983. Inspection games were studied from the 1960s, and later applied to audits.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

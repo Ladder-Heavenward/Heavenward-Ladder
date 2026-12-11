@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>29·elec · How Do You Steer a System to Rest?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r29econ.html">← 29·econ what is interest worth between the stars?</a><a href="r29math.html">next: 29·math how are new solids cut from old ones? →</a></p>
+  <div class="tags"><span class="tag vcls">signals and control</span><span class="tag elec">29·elec · electrical engineering</span></div>
+  <h1>How Do You Steer a System to Rest?</h1>
+  <p data-pid="dde1d3">How do you steer a system to rest? 24elec held a room near its set point with a push in proportion to the gap; 24elec44 planned a move as full push, coast and full push back. This page brings any system written as x′ = Ax + Bu, a list of quantities and their rates (27i), to rest: fastest, by full push and full brake switched on a curve, and why that is best; whether each direction of the list can be reached and seen at all, and how much; by a row of gains that puts the system’s own rates where they are wanted, with a twin that estimates what is not measured; in a fixed number of readings; by hard switching onto a line; by cancelling the curved part of a law; and when some of the equations are plain constraints with no rate at all. It uses 27i’s pictures, 27g’s own polynomial, 27l5’s reach, 28g’s multipliers, 29g’s best-path equation and 29l1’s exponential of a grid.</p>
+  <p class="gesture" data-pid="3b3b2c">Write the state as a list and its law as a grid. Ask first whether the push can reach every direction and the sensor see every direction; then choose the push as a row of gains, a hard switch or a schedule, so that the list has nowhere to go but rest.</p>
+</header>
+
+<section class="class step" data-step="29elec1">
+  <h2 class="sthead"><span class="stno">29elec1</span>Full Push, Then Full Brake</h2>
+  <p data-pid="125a93">Joy moves a camera trolley along a straight rail and wants it stopped at the mark, x = 0, as soon as possible. Its motor gives a push u that can be anything from full forward to full back, scaled to |u| ≤ 1. So x′ = v and v′ = u. 24elec44 had a top speed and coasted; here there is none.</p>
+  <p data-pid="d98711">In 27i’s picture of x and v, a full push holds u fixed, and v dv = u dx, so every path is a parabola. Two of those parabolas run into the mark: braking from the left, and braking from the right.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the trolley’s picture">
+u = -1:\ \tfrac{v^2}{2} = -x + c @@ parabolas
+\text{into the mark: } x = -\tfrac{1}{2} v\,|v| @@ the switching curve
+u = -1 \text{ above it},\ u = +1 \text{ below} @@ 
+\htmlClass{new}{\text{from rest at } x_0:\ \text{time } 2\sqrt{x_0}} @@ push half way, brake half way
+  </pre>
+  <p data-pid="d04cb4">From here on, the <i>switching curve</i> is the pair of braking parabolas that end at the mark. The trolley pushes full toward the curve, meets it, and brakes full along it to rest, with one switch. Started from rest four units away, it takes four units of time.</p>
+  <p data-pid="2516c4">Push-and-brake technique: <b>to bring x′ = v, v′ = u with |u| ≤ 1 to rest at 0 fastest, push full one way until the state meets the switching curve x = −v|v|/2, then push full the other way along it; there is at most one switch, and from rest at x₀ the time is 2√x₀.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·elec.1.1</span><span class="ph understand">understand</span>Why are the paths of a full push parabolas in the picture of place and speed, and why is one switch enough?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29elec2">
+  <h2 class="sthead"><span class="stno">29elec2</span>The Best Schedule by Shadow Prices</h2>
+  <p data-pid="1277be">Joy wants to know that nothing beats footing 1. 28g priced a constraint by a multiplier; 29g found the best path from one equation. Here each rate equation must hold at every instant, so each gets its own price at every instant, p₁(t) for x′ = v and p₂(t) for v′ = u. From here on, these prices are the <i>shadow prices</i>, and the sum below, cost rate plus prices times rates, is the <i>schedule sum</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the fastest stop, by prices">
+S = 1 + p_1 v + p_2 u @@ time costs 1 a second
+p_1{}^{\prime} = -\partial S/\partial x = 0 @@ p₁ stays fixed
+p_2{}^{\prime} = -\partial S/\partial v = -p_1 @@ p₂ = a − p₁t, a line
+\htmlClass{new}{u \text{ makes } S \text{ least: } u = -\operatorname{sign} p_2} @@ full one way or the other
+  </pre>
+  <p data-pid="68f237">The rule is: the state follows its rates, each price falls at the rate the schedule sum rises with its own quantity, and at every instant the push is the one, among those allowed, that makes the schedule sum least. Since S is straight in u, the least is at an end, full push. And p₂ is a straight line in time, so it changes sign at most once: one switch, as in footing 1.</p>
+  <p data-pid="917afd">When the push is free and the sum is curved in u, the least is where its slope in u is 0, and the rule gives back 29g’s best-path equation; 24elec2’s on-off thermostat is the bounded kind.</p>
+  <p data-pid="933d1a">Shadow-price technique: <b>to choose a push over time that makes a total cost least, give each rate equation a price at every instant, form the schedule sum of cost rate plus prices times rates, let each price fall at the rate the sum rises with its own quantity, and choose at each instant the allowed push that makes the sum least; when the sum is straight in a bounded push, the best push sits at its limits and switches where a price changes sign.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·elec.2.1</span><span class="ph understand">understand</span>Why does a schedule sum that is straight in a bounded push give a push that is always at one limit or the other?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29elec3">
+  <h2 class="sthead"><span class="stno">29elec3</span>Which Directions the Push Can Reach</h2>
+  <p data-pid="6b577e">Claire has two tanks, one draining at rate 1 and one at rate 2, and a single pump that feeds both equally. Can she bring the two levels to any pair she likes? The levels obey x′ = Ax + Bu. The push enters along B; A carries it on to AB, then A²B, and by 27g3 every higher power is a mix of the first n. So by 27l5 every direction can be reached when B, AB, … , Aⁿ⁻¹B build the whole space.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two tanks, one pump">
+A = \begin{pmatrix} -1 & 0 \\ 0 & -2 \end{pmatrix},\ B = \begin{pmatrix} 1 \\ 1 \end{pmatrix} @@ 
+\det\begin{pmatrix} 1 & -1 \\ 1 & -2 \end{pmatrix} = -1 \ne 0 @@ B and AB: all reachable
+\text{equal drains: } AB = -B @@ only equal levels
+  </pre>
+  <p data-pid="c9220a">Reachable is yes or no; how hard each direction is comes from a grid. From here on, the <i>reach grid</i> W adds up, over all time, how strongly the push shows in each pair of directions; e to the tA is 23e’s power sum of tA, as in 29l1. The least push energy, the total of u², that brings the state to x from rest is xᵀW⁻¹x, so a small stretch of W marks a costly direction.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the tanks’ reach grid">
+W = \int_0^\infty e^{tA} B B^{\mathsf T} e^{tA^{\mathsf T}}\,dt @@ 
+= \int_0^\infty \begin{pmatrix} e^{-2t} & e^{-3t} \\ e^{-3t} & e^{-4t} \end{pmatrix} dt @@ 
+= \begin{pmatrix} 1/2 & 1/3 \\ 1/3 & 1/4 \end{pmatrix} @@ 
+\htmlClass{new}{\text{stretches} \approx 0.73,\ 0.019} @@ one direction is costly
+  </pre>
+  <p data-pid="14913d">Reach technique: <b>the state of x′ = Ax + Bu can be brought anywhere exactly when B, AB, … , Aⁿ⁻¹B build the whole space; how hard each direction is comes from the reach grid W, the total over time of e to the tA times BBᵀ times its side-turn, since bringing the state to x costs push energy xᵀW⁻¹x, large along a small stretch of W.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·elec.3.1</span><span class="ph understand">understand</span>Why do the push and its images under the grid decide what can be reached, and what more does the reach grid tell?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29elec4">
+  <h2 class="sthead"><span class="stno">29elec4</span>What the Sensor Can See, and What to Strip</h2>
+  <p data-pid="ff8746">Randy measures only the level of the first of the same two tanks, y = Cx with C = (1, 0). Seeing is the mirror of reaching. A direction x is unseen when Cx, CAx, … , CAⁿ⁻¹x are all 0, since then the output stays 0 for ever from that start. A <i>see grid</i>, the total over time of e to the tAᵀ times CᵀC times e to the tA, tells how strongly each direction shows.</p>
+  <p data-pid="71cb0b">The reachable directions form a space that A keeps, and so do the unseen ones (27f4). In a basis built from those spaces, the state splits into four parts: reached and seen, reached and unseen, seen and unreached, neither. From here on, the output’s <i>answer to the push</i> is 24i’s ratio Y(s)/U(s), which is C(sI − A)⁻¹B; only the reached and seen part appears in it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one tank seen, one not">
+C(sI - A)^{-1}B = \tfrac{1}{s + 1} + \tfrac{0}{s + 2} @@ 
+C = (1, 0),\ CA = (-1, 0) @@ never shows the second
+\htmlClass{new}{\text{strip it: } x_1{}^{\prime} = -x_1 + u,\ y = x_1} @@ same answer, one quantity
+  </pre>
+  <p data-pid="20b63b">The second tank is reached but never seen, so it can be left out without changing what the output does. A model with every unreached or unseen part stripped is the smallest that gives the same answer to the push; its size is the number of its own rates that survive in the answer.</p>
+  <p data-pid="6847a1">See-and-strip technique: <b>a direction is unseen when C, CA, … , CAⁿ⁻¹ all give it 0; the reached and the unseen directions are spaces kept by A, so the state splits into four parts, reached or not, seen or not, and only the reached and seen part shows in the answer to the push C(sI − A)⁻¹B; stripping the other three gives the smallest model with the same answer.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·elec.4.1</span><span class="ph understand">understand</span>Why does a part of the state that is reached but never seen leave no mark on the answer to the push, and what does stripping it keep?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29elec5">
+  <h2 class="sthead"><span class="stno">29elec5</span>Putting the Own Rates Where You Want Them</h2>
+  <p data-pid="6978de">Mike drives the trolley of footing 1 to rest with a push that may be any size, read from both place and speed: u = −k₁x − k₂v. From here on, the stretches of the loop’s grid A − BK are its <i>own rates</i>; by 27i1 the state is a mix of e to the λt along each, so all must be below 0. He wants both at −2.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the trolley with a row of gains">
+A - BK = \begin{pmatrix} 0 & 1 \\ -k_1 & -k_2 \end{pmatrix} @@ 
+\det(\lambda I - A + BK) = \lambda^2 + k_2 \lambda + k_1 @@ 
+(\lambda + 2)^2 = \lambda^2 + 4\lambda + 4 @@ the rates wanted
+\htmlClass{new}{k_1 = 4,\ k_2 = 4} @@ 
+  </pre>
+  <p data-pid="5984c1">For a longer list, matching coefficients is slow. 27g3 gives a short way: with q the polynomial whose roots are the rates wanted, and the columns B, AB, … made into one grid, the row of gains is the last row of that grid’s undoing times q(A). The grid can be undone exactly when footing 3 says all is reachable; a part that cannot be reached keeps its own rates whatever the gains.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the same gains, the short way">
+K = \begin{pmatrix} 0 & 1 \end{pmatrix} \begin{pmatrix} B & AB \end{pmatrix}^{-1} q(A) @@ 
+q(A) = A^2 + 4A + 4I = \begin{pmatrix} 4 & 4 \\ 0 & 4 \end{pmatrix} @@ A² = 0
+\htmlClass{new}{K = \begin{pmatrix} 1 & 0 \end{pmatrix} q(A) = \begin{pmatrix} 4 & 4 \end{pmatrix}} @@ 
+  </pre>
+  <p data-pid="a9bdf0">Rate-placing technique: <b>with a push u = −Kx read from the whole state, the loop’s own rates are the stretches of A − BK, and when every direction is reachable they can be put anywhere, by matching the coefficients of det(λI − A + BK) to a chosen polynomial q, or at once by K = (0 … 0 1)(B AB … Aⁿ⁻¹B)⁻¹ q(A).</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·elec.5.1</span><span class="ph understand">understand</span>Why must every direction be reachable before a row of gains can put all the own rates where they are wanted?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29elec6">
+  <h2 class="sthead"><span class="stno">29elec6</span>A Twin That Estimates the Rest</h2>
+  <p data-pid="3a7021">Mike’s trolley has a place sensor but no speed sensor. So the controller runs a twin: a copy of the law, driven by the same push, and pulled toward the measured place by a gain L on its miss.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the twin and its error">
+\hat x{}^{\prime} = A\hat x + Bu + L(y - C\hat x) @@ the twin
+e = x - \hat x:\ e^{\prime} = (A - LC)\,e @@ the push drops out
+A - LC = \begin{pmatrix} -l_1 & 1 \\ -l_2 & 0 \end{pmatrix} @@ C = (1, 0)
+\htmlClass{new}{(\lambda + 4)^2:\ l_1 = 8,\ l_2 = 16} @@ twin twice as quick
+  </pre>
+  <p data-pid="e2b8e6">The error has its own grid A − LC, whose rates can be put anywhere when every direction can be seen (footing 4), by footing 5 turned on its side. The twin is set quicker than the loop, so its estimate is good before the loop leans on it. From here on, this is the <i>estimating twin</i>.</p>
+  <p data-pid="8cc676">Then the push uses the estimate, u = −Kx̂. Written in x and e, the whole grid is in blocks with 0 below the middle, so by 27m4 its rates are those of A − BK together with those of A − LC: the gains and the twin can be chosen apart.</p>
+  <p data-pid="9c1795">Estimating-twin technique: <b>to use a state that is only partly measured, run a twin x̂′ = Ax̂ + Bu + L(y − Cx̂); its error obeys e′ = (A − LC)e, whose rates can be placed when every direction is seen; with the push −Kx̂, the loop’s rates are those of A − BK and of A − LC together, so each is chosen on its own.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·elec.6.1</span><span class="ph understand">understand</span>Why does the push drop out of the twin’s error, and why can the gains and the twin be chosen apart?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29elec7">
+  <h2 class="sthead"><span class="stno">29elec7</span>At Rest in a Fixed Number of Readings</h2>
+  <p data-pid="6291ae">Sarah’s controller for the trolley reads the state once a second and holds the push until the next reading. 24elec6 found that a reading-by-reading loop multiplies the gap by a − g each time; choosing g = a would clear it in one reading. With a list of two, the readings obey x_{k+1} = Fx_k + Gu_k.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the trolley read once a second">
+F = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix},\ G = \begin{pmatrix} 1/2 \\ 1 \end{pmatrix} @@ 
+q(\lambda) = \lambda^2:\ K = \begin{pmatrix} 1 & 3/2 \end{pmatrix} @@ footing 5’s short way
+F - GK = \begin{pmatrix} 1/2 & 1/4 \\ -1 & -1/2 \end{pmatrix} @@ middle sum 0, det 0
+\htmlClass{new}{(F - GK)^2 = 0} @@ at rest after two readings
+  </pre>
+  <p data-pid="d20a93">All own rates at 0 makes the loop’s grid one whose square is 0, so by 27g5 the state is exactly at rest after two readings, from any start. The price is size: the push needed grows fast as the reading time shrinks, and between readings the trolley may still sway. From here on, a loop whose grid has every rate at 0 is a <i>clear-in-n loop</i>.</p>
+  <p data-pid="228d21">Clear-in-n technique: <b>for a system read every T seconds, x_{k+1} = Fx_k + Gu_k, choose K so that every stretch of F − GK is 0; then (F − GK)ⁿ = 0 and the state is exactly at rest after n readings from any start, at the cost of large pushes when T is short.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·elec.7.1</span><span class="ph understand">understand</span>Why does putting every own rate of a reading-by-reading loop at zero bring the state to rest in as many readings as it has quantities?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29elec8">
+  <h2 class="sthead"><span class="stno">29elec8</span>Switching Hard Onto a Line</h2>
+  <p data-pid="474f24">Evita’s trolley carries loads of unknown weight, and friction pushes on it by some d(t) she does not know, only that |d| ≤ D. She picks a line in the picture, s = v + cx with c above 0. On it, x′ = −cx, so the trolley slides into the mark as e to the −ct, whatever d does. From here on, s = 0 is the <i>sliding line</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: forcing the state onto the line">
+u = -c\,v - M \operatorname{sign} s,\ M > D @@ 
+s^{\prime} = v^{\prime} + c\,v = -M \operatorname{sign} s + d @@ 
+\big(\tfrac{1}{2}s^2\big)^{\prime} = s\,s^{\prime} \le -(M - D)\,|s| @@ falls at a steady rate
+\htmlClass{new}{\text{reaching time} \le \tfrac{|s_0|}{M - D}} @@ 
+  </pre>
+  <p data-pid="063bfe">Half the square of s falls whenever s is not 0, and |s| itself falls at least at the rate M − D, so the state reaches the line in a known time and is then held on it, since any step off brings a full push back. A real switch is not instant, so the state rattles across the line; a thin band in which the push is made in proportion to s smooths the rattle and keeps the state near the line.</p>
+  <p data-pid="faf91b">Sliding technique: <b>choose a line s = 0 on which the system goes to rest by itself, and switch the push hard by the sign of s with a size beyond every unknown push; then half of s² falls, the state reaches the line within |s₀| over the margin, and stays on it whatever the unknown push does within its bound.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·elec.8.1</span><span class="ph understand">understand</span>Why does a hard switch by the sign of the distance from the line bring the state to the line in a known time, whatever the unknown push within its bound?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29elec9">
+  <h2 class="sthead"><span class="stno">29elec9</span>Cancelling the Curve, One Step at a Time</h2>
+  <p data-pid="a491f2">Terry’s robot arm swings on one joint. Gravity pulls it by a term in sin θ, so its law is curved: ml²θ″ + mgl sin θ = u. He makes the motor supply that term itself, plus a new push w, and what is left is footing 5’s trolley, whose gains are already known.</p>
+  <pre class="lines" data-k="ember" data-label="this page: cancelling gravity at the joint">
+u = mgl\sin\theta + ml^2\,w @@ 
+\Rightarrow\ \theta^{\prime\prime} = w @@ a straight law
+\htmlClass{new}{w = -4(\theta - \theta^{*}) - 4\,\theta^{\prime}} @@ footing 5’s gains
+  </pre>
+  <p data-pid="3f9d36">The cancelling is only as good as the model: a wrong mass leaves part of the curve in place. When the push cannot reach the curved term directly, the stabilising law is built one rate at a time. For x₁′ = f(x₁) + x₂, x₂′ = u, first ask what x₂ would have to be to calm x₁, then steer x₂ to that.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one step back">
+\alpha(x_1) = -f(x_1) - k_1 x_1 @@ x₂ wanted
+z = x_2 - \alpha,\ u = \alpha^{\prime} - x_1 - k_2 z @@ 
+V = \tfrac{1}{2}x_1^2 + \tfrac{1}{2}z^2 @@ 
+\htmlClass{new}{V^{\prime} = -k_1 x_1^2 - k_2 z^2 < 0} @@ both fall to 0
+  </pre>
+  <p data-pid="b70d30">From here on, this is the <i>step-back</i> law. Cancel-and-step technique: <b>when the push enters with the curved terms, make it supply their negative plus a new push, leaving a straight law to steer by footing 5; when the curved terms sit one rate before the push, choose the value the middle quantity should take to calm the first, and steer the miss from that value to 0, checking that half the sum of the squares falls.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·elec.9.1</span><span class="ph understand">understand</span>Why does cancelling a curved term leave a law that a row of gains can steer, and what is lost if the model is wrong?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29elec10">
+  <h2 class="sthead"><span class="stno">29elec10</span>Rates Tied to Plain Constraints</h2>
+  <p data-pid="108072">Jean writes a pendulum on a rod in x and y, the pull λ of the rod per unit of mass and length unknown. Two laws have rates, but the third, the rod’s length, has none, and λ has no rate at all. She differentiates the constraint until λ is fixed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the pendulum on a rod">
+x^{\prime\prime} = -\lambda x,\ y^{\prime\prime} = -\lambda y - g @@ 
+x^2 + y^2 = L^2 @@ no rate
+\text{once: } x x^{\prime} + y y^{\prime} = 0 @@ 
+\text{twice: } \lambda L^2 = x^{\prime 2} + y^{\prime 2} - g\,y @@ λ found
+\htmlClass{new}{\text{three times: a rate for } \lambda} @@ index 3
+  </pre>
+  <p data-pid="48a4df">From here on, the <i>index</i> is the number of times the constraints must be differentiated before every unknown has a rate. A circuit’s current law at a node, written beside the capacitors’ rates, needs one: index 1, and easy. The pendulum needs three, and harder. Stepping the differentiated system by 24k lets the rod slowly stretch, since only the rates of the constraint were kept; so after each step the state is pulled back onto x² + y² = L².</p>
+  <p data-pid="14f621">Index technique: <b>for rate equations tied to plain constraints, differentiate the constraints until every unknown has a rate; the number of times needed is the index, 1 for a circuit’s node laws and 3 for a pendulum on a rod in x and y; step the result, and pull the state back onto the constraints after each step, since the differentiated system keeps only their rates.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·elec.10.1</span><span class="ph understand">understand</span>What does the number of times a constraint must be differentiated say about a system, and why does a stepped solution drift off the constraint?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29elec11">
+  <h2 class="sthead"><span class="stno">29elec11</span>Moves to Watch Out For</h2>
+  <p data-pid="d1ca94">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{push full, coast, then brake, with no speed limit}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; with no top speed, coasting only wastes time: one switch (29elec1)
+\text{best push where } \partial S/\partial u = 0 \text{ for bounded } u\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a straight schedule sum is least at a limit of the push (29elec2)
+\text{gains placing every rate, part unreachable}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; test the reach first: an unreachable part keeps its rates (29elec5)
+\text{a model with an unseen part is the smallest}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; strip every unreached or unseen part (29elec4)
+\text{twin slower than the loop it feeds}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; set the twin quicker, so the estimate is good first (29elec6)
+\text{sliding push no larger than the unknown push}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the margin M − D must be above 0 to reach the line (29elec8)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·elec.11.1</span><span class="ph understand">understand</span>Which move above tries to place every own rate before testing what the push can reach, and what happens to the part it cannot reach?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">29·elec.12.1</span><span class="tagq">do</span>Choose a system of two quantities and a single push, test whether it can be brought anywhere, and if so find the row of gains that puts both own rates at a value you choose.</div>
+  <div class="chq"><span class="chid">29·elec.12.2</span><span class="tagq">make</span>Make up a system of two quantities that is reached but not fully seen, find its answer to the push, and strip it to the smallest model with the same answer.</div>
+  <div class="chq"><span class="chid">29·elec.12.3</span><span class="tagq">converse</span>A clear-in-n loop has every own rate at zero. Decide whether a loop that is exactly at rest after a fixed number of readings from every start must have every own rate at zero, and give a reason.</div>
+  <div class="chq"><span class="chid">29·elec.12.4</span><span class="tagq">edge</span>Say what happens to the fastest stop with a bounded push as the bound grows without limit, and to the sliding law as the margin over the unknown push shrinks to nothing.</div>
+  <div class="chq"><span class="chid">29·elec.12.5</span><span class="tagq">open</span>Say how you would bring to rest, fastest, a system of three quantities in a row with one bounded push, how many switches you would expect, and what you would check first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r29econ.html">← 29·econ · what is interest worth between the stars?</a><a href="r29math.html">29·math · how are new solids cut from old ones? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="27497f">The trolley’s law is the <b>double integrator</b>; the fastest stop is <b>time-optimal control</b>, full push one way or the other <b>bang-bang control</b>, and the switching curve the <b>switching curve</b>. The shadow prices are the <b>costate</b>, the schedule sum the <b>Hamiltonian</b>, and the rule <b>Pontryagin’s maximum principle</b>, here in its least form. Reachable is <b>controllable</b>, with the <b>Kalman rank condition</b> on the <b>controllability matrix</b>; the reach grid is the <b>controllability Gramian</b>, and the see grid the <b>observability Gramian</b>; seen is <b>observable</b>. The four-part split is the <b>Kalman decomposition</b>, the answer to the push the <b>transfer function</b>, its own rates its <b>poles</b>, and the smallest model a <b>minimal realization</b>. Placing the own rates by a row of gains is <b>pole placement</b> by <b>full state feedback</b>, and the short way <b>Ackermann’s formula</b>; the estimating twin is a <b>Luenberger observer</b>, and choosing gains and twin apart the <b>separation principle</b>. The clear-in-n loop is <b>dead-beat control</b>. Switching hard onto a line is <b>sliding mode control</b>, a kind of <b>variable structure control</b>; the line is the <b>sliding surface</b>, the rattle <b>chattering</b> and the band a <b>boundary layer</b>; reaching in finite time from a curved surface is <b>terminal</b> sliding, and adding a total of the gap <b>integral</b> sliding. Cancelling the curve is <b>feedback linearization</b>, for robot arms <b>computed torque control</b>; the step-back law is <b>backstepping</b>, for systems in <b>strict-feedback form</b>, and half the sum of squares a <b>Lyapunov function</b>. Rate equations tied to constraints are <b>differential-algebraic equations</b>, the index their <b>differentiation index</b>, and pulling back onto the constraint <b>projection</b> or <b>constraint stabilization</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="1b1330">Donald Bushaw worked out the time-optimal switching of the double integrator in 1952. Lev Pontryagin and his students Vladimir Boltyanskii, Revaz Gamkrelidze and Evgenii Mishchenko set out the maximum principle in 1956, in a book of 1962. Rudolf Kalman gave the rank test and the reach of a system around 1960 and the four-part split in 1962, with Elmer Gilbert in 1963. David Luenberger described the estimating twin in 1964, and Jürgen Ackermann his formula in 1972. Dead-beat sampled control was set out in the 1950s. Sliding control grew from work by Stanislav Emelyanov and Vadim Utkin from the late 1950s. Feedback linearization was shaped by Alberto Isidori, Arthur Krener and others around 1980, and backstepping by Petar Kokotović and his colleagues around 1990. William Gear began the stepping of constrained rate equations in 1971.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

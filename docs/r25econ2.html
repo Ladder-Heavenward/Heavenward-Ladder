@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>25·econ2 · Why Do Some Economies Keep Growing and Others Stall?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r25chem5.html">← 25·chem5 how do you make mostly one hand of a molecule?</a><a href="r25math.html">next: 25·math what happens when you turn a circle inside out? →</a></p>
+  <div class="tags"><span class="tag vcls">growth and development</span><span class="tag econ">25·econ2 · economics</span></div>
+  <h1>Why Do Some Economies Keep Growing and Others Stall?</h1>
+  <p data-pid="c14a3f">Why do some economies keep growing and others stall? 25econ2 found a resting point for machines per worker, and 25econ3 showed that saving more lifts the level once and then growth fades. This page asks what happens when the returns do not fall: growth then never fades, and skills and ideas can carry it. It tests models against a few steady facts, follows workers from farms to towns, finds a second resting point that falls apart and traps an economy below it, and multiplies small gaps in skill into large gaps in output. Then it turns to finite stores: how long reserves last when use grows, how rents from a store can keep spending level for ever, why a fit of world population ran off to a date, why an energy industry can eat its own output, and why the worth today of damage that lasts centuries swings with the rate chosen.</p>
+  <p class="gesture" data-pid="efa983">Write the rate statement, find where the rate is zero, and read each resting point by the sign of the slope there (24m1). If the rate is a fixed share of the amount, growth is steady and never fades; if the share rises with the amount, the solution runs off in finite time (24e2). For a store that is used up, add up the use, or discount it, with an area (16i) or a geometric sum (15i).</p>
+</header>
+
+<section class="class step" data-step="25econ21">
+  <h2 class="sthead"><span class="stno">25econ21</span>Growth That Never Fades</h2>
+  <p data-pid="14d852">Sarah plans for a country that saves 24% of its output each year, needs 3 units of machines for each unit of yearly output, and loses 5% of its machines a year to wear. 25econ1’s output had each extra machine add less. Here she assumes it adds the same: output is machines over 3.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s plan">
+Y = \tfrac{K}{3},\ \ K' = 0.24\,Y - 0.05\,K @@ saving buys machines
+K' = (0.08 - 0.05)K = 0.03\,K @@ 
+\htmlClass{new}{K,\ Y \text{ grow } 3\% \text{ a year, for ever}} @@ the own-rate technique (24a3)
+s = 0.30:\ \ 0.10 - 0.05 = 5\% @@ more saving, faster growth
+  </pre>
+  <p data-pid="615fed">From here on, an economy has <i>straight returns</i> when output is a fixed multiple A of machines, Y = AK, where machines are read broadly to include skills and buildings. One over A is the machines needed per unit of yearly output.</p>
+  <p data-pid="9afe6c">Straight-returns technique: <b>with Y = AK, a saving share s and wear δ, machines and output both grow at the steady rate sA − δ, less n per worker if workers grow at n; saving more raises the growth rate for good, and there is no resting point and no catching up.</b> It is 25econ2’s statement with α = 1, the edge of 25econ.7.2: k′ = (sA − δ − n)k has no resting point but 0.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">25·econ2.1.1</span><span class="ph understand">understand</span>With straight returns, why does saving more raise the growth rate for good rather than lifting the level once?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="25econ22">
+  <h2 class="sthead"><span class="stno">25econ22</span>Skills and Ideas That Feed Themselves</h2>
+  <p data-pid="4e3e90">Randy spends a fifth of his working time on training, and each year of full-time training adds 5% to his skill. Skill is a stock that grows at a rate set by the time put in, not by how much of it there already is in diminishing steps.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a country of Randys">
+h' = B(1 - u)\,h,\ \ B = 0.05,\ u = 0.8 @@ u the share of time at work
+\tfrac{h'}{h} = 0.05 \times 0.2 = 1\% @@ skill grows steadily
+Y = K^{\alpha}(u h L)^{1 - \alpha} @@ 25econ1’s output with skilled workers
+\htmlClass{new}{\text{output per worker grows } 1\% \text{ on the steady path}} @@ K/L grows with h
+  </pre>
+  <p data-pid="db1f2a">Skills technique: <b>if skill grows at a rate proportional to the time spent on learning and to the skill already held, output per worker grows for good at that rate, B(1 − u), however machines behave, because skill is a stock whose returns do not fall.</b></p>
+  <p data-pid="54998a">Ideas grow by steps. In a trade, new better designs arrive like 22j’s rare events, λ a year on average, and each one multiplies quality by γ, replacing the last. After t years the number of steps averages λt, so the log of quality grows by λ ln γ a year. With λ = 0.5 and γ = 1.04, that is about 2% a year.</p>
+<div class="eqline c6" data-tex="\text{growth} = \lambda \ln \gamma \approx 0.5 \times 0.039"></div>
+  <p data-pid="1f644e">Quality-steps technique: <b>when better designs arrive at an average rate λ and each multiplies quality by γ, average growth is λ ln γ; anything that raises the reward to a design, such as a longer stretch before the next step replaces it, raises λ and growth.</b> Each new design ends the profit of the one before it, so the firm that leads today is the one the next step displaces.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">25·econ2.2.1</span><span class="ph understand">understand</span>Why does a stock of skill or ideas whose growth depends on the effort put into it give growth that never fades, and what sets the average rate of growth by quality steps?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="25econ23">
+  <h2 class="sthead"><span class="stno">25econ23</span>Testing a Model Against the Steady Facts</h2>
+  <p data-pid="a649b6">Joy has a table of long-run figures for several rich economies over a century. She reads off a short list of facts that hold, roughly, in all of them, to test any growth model against.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>steady fact</th><th>25econ’s model</th><th>with know-how growing</th><th>straight returns</th></tr>
+    <tr><th>output per worker grows steadily</th><td>no: it stops</td><td>yes</td><td>yes</td></tr>
+    <tr><th>machines over output steady</th><td>yes, at rest</td><td>yes</td><td>yes, 1/A</td></tr>
+    <tr><th>return on machines steady</th><td>yes, at rest</td><td>yes</td><td>yes, A − δ</td></tr>
+    <tr><th>shares of income steady</th><td>yes</td><td>yes</td><td>no: all to machines</td></tr>
+    <tr><th>growth differs between countries</th><td>only on the way</td><td>only on the way</td><td>yes, for good</td></tr>
+  </table></div>
+  <p data-pid="0bc7b8">Steady-facts technique: <b>test a growth model against the steady facts: output per worker and machines per worker grow at steady rates, machines over output and the return on machines stay level, the shares of income stay level, and growth rates differ widely between countries; a model that fails one must say why.</b> 25econ’s model passes the facts only by adding know-how that grows from outside, the part 25econ6 left over; straight returns pass most, but only if “machines” includes the skills that earn the workers’ share.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why the ratio is level">
+\tfrac{K}{Y} = \tfrac{1}{A} @@ straight returns: fixed
+\text{steady path: } \tfrac{K'}{K} = \tfrac{Y'}{Y} = g @@ with know-how growing
+\htmlClass{new}{\tfrac{K}{Y} = \tfrac{s}{\delta + n + g}} @@ K′ = sY − δK, per worker
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">25·econ2.3.1</span><span class="ph understand">understand</span>Which steady facts must a growth model meet, and which ones does each kind of model pass or fail?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="25econ24">
+  <h2 class="sthead"><span class="stno">25econ24</span>Moving to Town for a Chance at a Job</h2>
+  <p data-pid="b1a9c3">Terry earns 100 a day on a farm. Town jobs pay 150, set by law, but there are only 600 of them, and whoever is in town has the same chance of one. Terry moves while the expected town wage, 150 times the chance of a job, is above 100.</p>
+  <pre class="lines" data-k="ember" data-label="this page: how many come to town">
+100 = 150 \times \tfrac{600}{L_u} @@ moving stops when the two are equal
+L_u = 900:\ \ 300 \text{ without work} @@ a third of the town
+600 \to 660 \text{ jobs}:\ \ L_u = 990 @@ sixty more jobs
+\htmlClass{new}{\text{without work: } 300 \to 330} @@ ninety came for sixty jobs
+  </pre>
+  <p data-pid="df4c15">Expected-wage technique: <b>workers move to town until the country wage equals the town wage times the chance of a town job, 5stat3’s expected value; so the share of the town without work is one less the country wage over the town wage, and each new town job draws more than one mover while the town wage stays above the country wage.</b> The expected wage, not the wage, is what is equal at rest.</p>
+  <p data-pid="aa1bb0">Where farms hold more workers than they need, a worker who leaves costs no farm output. From here on, those workers are <i>spare farm labour</i>. A town that pays a little above farm earnings can hire them without raising its wage, and if it puts its profits into more machines, town jobs grow on their own until the spare labour is used up; only then do wages start to rise.</p>
+  <p data-pid="23e797">Spare-labour technique: <b>while farms hold workers who add nothing, town firms hire at a fixed wage and reinvested profits grow town work steadily without raising wages; the turn comes when the spare labour is used up, and from then on growth must raise wages.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">25·econ2.4.1</span><span class="ph understand">understand</span>Why do workers keep moving to town even when many there are without work, and why can new town jobs leave more people without work?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="25econ25">
+  <h2 class="sthead"><span class="stno">25econ25</span>Two Resting Points and a Threshold</h2>
+  <p data-pid="21fb7f">Jean studies a poor region where output per worker rises slowly at first, since a little equipment does little alone, then fast, then slowly again: f(k) = 2k²/(1 + k²). Households save a quarter of output, and wear plus new workers take 20% of machines a year.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s region">
+k' = 0.25 \cdot \tfrac{2k^2}{1 + k^2} - 0.2\,k @@ 25econ2’s statement
+k' = 0:\ k = 0 \text{ or } k^2 - 2.5k + 1 = 0 @@ 
+k = 0,\ \ 0.5,\ \ 2 @@ three resting points
+F'(0.5) = +0.12,\ \ F'(2) = -0.12,\ \ F'(0) = -0.2 @@ the slope at each
+\htmlClass{new}{0 \text{ and } 2 \text{ hold};\ 0.5 \text{ falls apart}} @@ sign of slope (24m1)
+  </pre>
+  <p data-pid="c14b6b">From here on, the resting point that falls apart is the <i>threshold</i>. A region that starts below 0.5 slides to 0; one that starts above climbs to 2. A one-off gift of machines that lifts the region past 0.5 sets it climbing on its own; a smaller gift is lost to wear.</p>
+  <p data-pid="8d81aa">Threshold technique: <b>when output per worker first rises faster than in proportion to machines and then slower, the saving curve can cross the wear line three times; the middle crossing falls apart and is a threshold, so an economy below it slides back and one above it climbs to the upper resting point, and help that does not carry it past the threshold is used up.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">25·econ2.5.1</span><span class="ph understand">understand</span>Why does a resting point that falls apart act as a threshold, and why must one-off help carry an economy past it to make a lasting difference?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="25econ26">
+  <h2 class="sthead"><span class="stno">25econ26</span>As Strong as the Weakest Task</h2>
+  <p data-pid="ce79bd">Claire’s workshop makes clocks in 20 steps, and a clock is worth selling only if every step is done right. In her workshop each step goes right 99 times in 100; in a rival’s, 95.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two workshops">
+0.99^{20} \approx 0.82 @@ Claire’s share of good clocks
+0.95^{20} \approx 0.36 @@ the rival’s
+\htmlClass{new}{\text{a gap of } 4 \text{ in } 100 \text{ per step} \to \text{about } 2.3 \text{ times}} @@ the gap is multiplied, not added
+  </pre>
+  <p data-pid="8939b3">Weakest-task technique: <b>when output needs every one of n tasks done right, and each goes right with chance q, output is proportional to qⁿ; so small gaps in skill per task grow into large gaps in output, more so the more tasks there are, and a better worker adds most where the other tasks are already done well.</b> So skilled workers gather with skilled workers, and economies with many careful steps pull further ahead.</p>
+<div class="eqline c6" data-tex="\tfrac{\partial^2}{\partial q_i\,\partial q_j}\,(q_1 q_2 \cdots q_n) &gt; 0"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">25·econ2.6.1</span><span class="ph understand">understand</span>Why does output that needs every task done right turn small gaps in skill per task into large gaps in output?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="25econ27">
+  <h2 class="sthead"><span class="stno">25econ27</span>How Long Will the Reserves Last?</h2>
+  <p data-pid="c19f27">Mike reads that a mine holds 50 years of ore at today’s output. But output grows 2% a year. How long will the ore last?</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s mine">
+\int_0^T P e^{gt}\,dt = R @@ growing output adds up to the reserve
+\tfrac{P}{g}\big(e^{gT} - 1\big) = R @@ 
+T = \tfrac{1}{g}\ln\big(1 + g\tfrac{R}{P}\big) @@ take logs (17d2)
+\htmlClass{new}{g = 0.02,\ \tfrac RP = 50:\ \ T = \tfrac{\ln 2}{0.02} \approx 35 \text{ years}} @@ not 50
+g = 0.05:\ \ T = \tfrac{\ln 3.5}{0.05} \approx 25 \text{ years} @@ 
+  </pre>
+  <p data-pid="5d7d31">From here on, the <i>years at today’s rate</i> of a store are its reserves R over its yearly output P.</p>
+  <p data-pid="8f99cf">Growing-use technique: <b>a store of R used at a rate P that grows at g lasts ln(1 + gR/P)/g, shorter than R/P, and the longer R/P is, the more growth cuts it; doubling the reserves adds only about ln 2/g years once gR/P is large.</b> In practice the years at today’s rate of many stores have stayed level for decades, because reserves are counted again as prices and methods change; the technique gives the life of the reserves as counted now.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">25·econ2.7.1</span><span class="ph understand">understand</span>Why does growing output shorten the life of a reserve below its years at today’s rate, and why does doubling a large reserve add so little?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="25econ28">
+  <h2 class="sthead"><span class="stno">25econ28</span>Spending a Finite Store and Staying Level</h2>
+  <p data-pid="c0c00a">Evita’s island has an ore deposit and nothing else to sell abroad. Output needs machines K and ore drawn each year R: Y = F(K, R). Ore left in the ground is worth keeping only if its price rises as fast as money in machines would earn, F_K; otherwise its owner sells now. That gives the ore’s price rule.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the ore’s price rule">
+p = F_R @@ the ore’s worth in output
+\tfrac{p'}{p} = F_K @@ holding pays as well as machines
+  </pre>
+  <p data-pid="df7b4d">Evita proposes a rule: put every unit of the ore’s rent into machines, K′ = pR. Then spending, C = Y − K′, never changes, though the ore runs down.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why spending stays level">
+C = F(K, R) - K' @@ what is left to spend
+C' = F_K K' + F_R R' - (p'R + pR') @@ chain and product techniques (13c, 13e)
+= F_K K' - p'R @@ F_R = p: the R′ terms cancel
+= F_K\,pR - F_K\,pR @@ K′ = pR and p′ = F_K p
+\htmlClass{new}{C' = 0} @@ spending stays level
+  </pre>
+  <p data-pid="3de370">Reinvested-rent technique: <b>if the price of a finite store rises at the return on machines, investing every unit of its rent in machines keeps spending level for ever; for output K^α R^β the level can be held only when machines’ share α exceeds the store’s share β, since then machines can stand in for the ore fast enough.</b> A country that spends its rent instead of investing it is running down its wealth, however its output looks.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">25·econ2.8.1</span><span class="ph understand">understand</span>Why does investing every unit of a finite store’s rent in machines keep spending level, and what must the price of the store do for the proof to work?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="25econ29">
+  <h2 class="sthead"><span class="stno">25econ29</span>Growth Faster Than Any Steady Rate</h2>
+  <p data-pid="206cc5">The world held about 1 thousand million people around 1804, 2 thousand million in 1927, 3 in 1960 and 4 in 1974. Each doubling came faster than the last, which a steady rate would not do (17j2). Sarah plots one over the population against the year.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one over the population">
+\tfrac{1}{N}:\ 1,\ 0.5,\ 0.33,\ 0.25 @@ per thousand million
+\text{slope} = \tfrac{0.5 - 0.25}{1974 - 1927} \approx 0.0053 @@ nearly a straight line
+N = \tfrac{C}{T - t},\ \ C \approx 188,\ \ T \approx 2021 @@ where the line reaches 0
+N' = \tfrac{N^2}{C}:\ \ \tfrac{N'}{N} = \tfrac{N}{C} @@ the growth rate rises with N
+\htmlClass{new}{1960:\ \tfrac{188}{61} \approx 3.1} @@ close to the count
+  </pre>
+  <p data-pid="98831b">From here on, growth is <i>runaway growth</i> when its rate is proportional to the size itself, N′ = N²/C. It is 24e2’s run-off: the solution reaches every size before the date T and does not exist past it.</p>
+  <p data-pid="70b736">Runaway technique: <b>if a quantity’s growth rate rises in proportion to its size, then N = C/(T − t): one over it falls in a straight line, which a plot shows at once, and the solution runs off at the date T where the line meets 0; such a fit can describe a stretch of the past but must break before T.</b> One reading is that more people find more ideas, which let more people live. World population growth peaked at about 2% a year in the late 1960s and has fallen since, so the fit broke: it gives about 8.5 thousand million for 1999, against about 6 counted.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">25·econ2.9.1</span><span class="ph understand">understand</span>Why does one over a quantity fall in a straight line when its growth rate is proportional to its size, and why must such a fit break before its date?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="25econ210">
+  <h2 class="sthead"><span class="stno">25econ210</span>An Energy Industry That Eats Its Own Output</h2>
+  <p data-pid="85f173">Randy’s firm makes solar panels. Each panel takes as much energy to make as it gives back in two years. If the industry grows very fast, most panels running are paying for the panels being made.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the industry’s energy">
+\text{capacity } C,\ \ C' = gC @@ new panels a year
+\text{spent making them: } \tau\,gC @@ τ years of output each
+\text{net} = C - \tau g C = C(1 - g\tau) @@ 
+\htmlClass{new}{\tau = 2:\ \text{net} > 0 \text{ only while } g < 50\%} @@ a year
+g = 40\%:\ \text{net} = 0.2\,C @@ four fifths fed back in
+  </pre>
+  <p data-pid="0d4e37">From here on, the <i>energy payback time</i> τ is the time a plant takes to give back the energy used to make it.</p>
+  <p data-pid="2b33c1">Self-feeding technique: <b>an energy industry growing at rate g, whose plants each pay back their making energy in τ years, delivers a share 1 − gτ of its output to others; it uses more than it makes when g exceeds 1/τ, so 1/τ is the fastest growth it can feed from its own output.</b> The fast early growth of a new energy industry is therefore paid for, in energy, by older sources.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">25·econ2.10.1</span><span class="ph understand">understand</span>Why does an energy industry that grows faster than one over its payback time use more energy than it delivers?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="25econ211">
+  <h2 class="sthead"><span class="stno">25econ211</span>Pricing Damage That Lasts Centuries</h2>
+  <p data-pid="1520f2">Jean prices one extra tonne of carbon dioxide put into the air. It does a damage D a year, growing with the economy at g, for a long time. Its worth today is the sum of every year’s damage discounted at a rate r (15econ2), added up as 16i’s area out to forever.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one tonne, two rates">
+\int_0^{200} D\,e^{-(r - g)t}\,dt = D\,\tfrac{1 - e^{-200(r - g)}}{r - g} @@ 200 years
+r - g = 0.5\%:\ \ \approx 126\,D @@ 
+r - g = 5\%:\ \ \approx 20\,D @@ 
+\htmlClass{new}{\text{for ever: } \tfrac{D}{r - g} = 200\,D \text{ against } 20\,D} @@ tenfold (16i)
+  </pre>
+  <p data-pid="709a3c">Long-damage technique: <b>damage spread far into the future is worth today D/(r − g) when it grows at g and is discounted at r; when r − g is small the far years dominate, so the answer swings by ten times or more between rates that look close.</b> One common rule sets r = ρ + ηg: ρ for impatience alone, η for how much less an extra unit is worth to people who are richer. Choosing ρ and η is a judgement about later generations, not a measurement.</p>
+  <p data-pid="02e3fc">Gains that come at once, such as less smoke in a town or lower fuel bills, are hardly changed by the rate, since a near year is barely discounted. Counting them beside the far damage narrows the swing.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">25·econ2.11.1</span><span class="ph understand">understand</span>Why does the worth today of damage spread over centuries swing so widely with the discount rate, and which choices set that rate?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="25econ212">
+  <h2 class="sthead"><span class="stno">25econ212</span>Moves to Watch Out For</h2>
+  <p data-pid="79db1b">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{straight returns: saving lifts the level once}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; with Y = AK it raises the growth rate for good (25econ21)
+\text{town wage above country wage, so everyone in town works}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the expected wage is what equals the country wage (25econ24)
+\text{a small gift of machines always helps for good}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; below the threshold it is worn away (25econ25)
+\text{fifty years at today’s rate, so fifty years}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; growing use gives ln(1 + gR/P)/g (25econ27)
+\text{a fast-growing energy industry adds energy}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; past 1/τ it uses more than it makes (25econ210)
+\text{two close discount rates give close prices}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; when r − g is small the far years dominate (25econ211)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">25·econ2.12.1</span><span class="ph understand">understand</span>Which move above reads a store’s years at today’s rate as its lifetime, and what correction does growing use need?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">25·econ2.13.1</span><span class="tagq">do</span>Choose a saving share, wear and machines per unit of output for an economy with straight returns, find its growth rate, and find the saving share that would double it.</div>
+  <div class="chq"><span class="chid">25·econ2.13.2</span><span class="tagq">make</span>Make an output curve that rises slowly, then fast, then slowly, choose saving and wear so that it has a threshold, and find the smallest one-off gift that lets the economy climb on its own.</div>
+  <div class="chq"><span class="chid">25·econ2.13.3</span><span class="tagq">converse</span>Investing all the rent with the store’s price rising at the return on machines keeps spending level. Say whether level spending forces every unit of rent to be invested, and what else would have to hold.</div>
+  <div class="chq"><span class="chid">25·econ2.13.4</span><span class="tagq">edge</span>Find what the growing-use technique gives as the growth of use heads to zero, and check that it agrees with the years at today’s rate.</div>
+  <div class="chq"><span class="chid">25·econ2.13.5</span><span class="tagq">open</span>Economists still disagree on how much weight later generations’ losses should carry beside today’s. Say what each choice of impatience and of the richer-are-less-helped share would mean for pricing damage that lasts centuries, and what evidence, if any, could settle it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r25chem5.html">← 25·chem5 · how do you make mostly one hand of a molecule?</a><a href="r25math.html">25·math · what happens when you turn a circle inside out? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="887c8e">Straight returns is the <b>AK model</b>, and growth s/v − δ with v the machines per unit of output is the <b>Harrod-Domar model</b>, v the <b>capital-output ratio</b>; growth from inside the model is <b>endogenous growth</b>. The skills model is the <b>Uzawa-Lucas model</b> of <b>human capital</b>, and quality steps the <b>Aghion-Howitt model</b> of <b>creative destruction</b>, or <b>Schumpeterian growth</b>. The steady facts are <b>Kaldor’s facts</b>, the <b>stylised facts</b> of growth. The expected-wage rule is the <b>Harris-Todaro model</b>, and more jobs drawing more movers the <b>Todaro paradox</b>; spare farm labour is <b>surplus labour</b> in the <b>Lewis model</b>, and the turn the <b>Lewis turning point</b>. Two holding resting points with a threshold make a <b>poverty trap</b>, and help that carries past it a <b>big push</b>. The weakest-task rule is the <b>O-ring theory</b> of <b>weak-link production</b>, and skilled working with skilled <b>assortative matching</b>. Years at today’s rate is the <b>reserves-to-production ratio</b>. The ore’s price rule is <b>Hotelling’s rule</b>, the ore’s price its <b>scarcity rent</b>, and the reinvested-rent technique <b>Hartwick’s rule</b>; spending held level is <b>weak sustainability</b>. Runaway growth is <b>hyperbolic growth</b>, and its date the <b>doomsday equation</b>. The self-feeding limit is <b>energy cannibalism</b>, and τ the <b>energy payback time</b>. The worth today of a tonne’s damage is the <b>social cost of carbon</b>, r = ρ + ηg the <b>Ramsey rule</b>, ρ the <b>pure rate of time preference</b>, η the <b>elasticity of marginal utility</b>, and gains at once <b>co-benefits</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="6919b1">Roy Harrod in 1939 and Evsey Domar in 1946 gave the machines-per-output growth rule. Nicholas Kaldor listed the steady facts in 1957 and 1961. Hirofumi Uzawa in 1965 and Robert Lucas in 1988 built the skills model; Paul Romer in 1986 and Sergio Rebelo in 1991 set out straight returns; Philippe Aghion and Peter Howitt published quality steps in 1992, after Joseph Schumpeter’s phrase of 1942. W. Arthur Lewis described spare farm labour in 1954; John Harris and Michael Todaro gave the expected-wage rule in 1970. Paul Rosenstein-Rodan argued for a big push in 1943. Michael Kremer published the weakest-task rule in 1993, and the same year linked population size to ideas. Harold Hotelling gave the price rule for a finite store in 1931; John Hartwick gave the reinvested-rent rule in 1977, and Robert Solow in 1974 found when spending can be held level. Heinz von Foerster, Patricia Mora and Lawrence Amiot published the runaway fit in 1960, with a date in November 2026. Frank Ramsey gave the discount rule in 1928. The review led by Nicholas Stern in 2006 used a very low impatience, and William Nordhaus, using higher rates, found a far lower worth for a tonne.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

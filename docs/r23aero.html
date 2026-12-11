@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>23·aero · What Happens Near the Speed of Sound?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r23econ.html">← 23·econ can a trap be escaped by playing it again?</a><a href="r23comp.html">next: 23·comp how does a machine take slopes and areas? →</a></p>
+  <div class="tags"><span class="tag vcls">jet aircraft</span><span class="tag aero">23·aero · aircraft</span></div>
+  <h1>What Happens Near the Speed of Sound?</h1>
+  <p data-pid="49f7c9">What happens near the speed of sound? An airliner cruises at about 0.85 of the speed of sound, not 0.95, though its engines could push it faster; a business jet built for speed creeps up to about 0.92; Concorde flew at twice the speed of sound, and only over the sea. This page finds the flying speed at which the air over the top of a wing first reaches the speed of sound, why drag climbs steeply a little beyond it, and how a flat-topped wing puts that climb off. It follows the air across a shock wave, draws the cone that a craft faster than sound trails, smooths the cross-section of a whole aircraft along its length, and follows the boom down to the ground. It uses 14nav32’s Mach number, 17aero46’s stopping-pressure factor, 16aero6’s sweep, 17space33’s narrow-then-wide rule, 20phys3’s bending, 21b’s sines and 23h2’s binomial sum.</p>
+  <p class="gesture" data-pid="27cb94">Measure every speed against the local speed of sound. The air over a wing goes faster than the wing, so it reaches sound first, and from faster than sound it can slow only through a thin jump, a shock, which costs drag. Once the craft itself passes sound, its pressure waves cannot run ahead, so they pile onto a cone that sweeps the ground. Every design move on this page keeps that jump weak, late or spread out.</p>
+</header>
+
+<section class="class step" data-step="23aero1">
+  <h2 class="sthead"><span class="stno">23aero1</span>Where the Air Over the Wing First Reaches Sound</h2>
+  <p data-pid="398c00">Sarah flies an airliner whose wing section, tested slowly in a wind tunnel, has its lowest pressure on the top surface a little behind the front edge, where the air runs fastest. From here on, the <i>pressure figure</i> at a point is its pressure less the open air’s, over ½ρv² of the open air: 0 where the air is undisturbed, negative where it is sucked. Her section’s lowest figure is −0.43 at low speed.</p>
+  <p data-pid="1c9f4e">The speed of sound a has a² = γp/ρ (17space33), so ½ρv² = ½γpM², which is 0.7pM² in air. Air brought to rest from Mach M gains pressure by 17aero46’s factor (1 + 0.2M²)^3.5; from M = 1 that factor is 1.2^3.5 ≈ 1.89, the nozzle’s 1.89. Along the top surface, before any shock, the air keeps the open air’s stopping pressure, so the pressure at the place where it just reaches sound is fixed.</p>
+  <pre class="lines" data-k="ember" data-label="any flight Mach number M, in air">
+\tfrac{p^*}{p} = \Big(\tfrac{1 + 0.2M^2}{1.2}\Big)^{3.5} @@ stopping pressures agree
+\htmlClass{new}{C^* = \tfrac{p^*/p - 1}{0.7M^2}} @@ the figure that means sound
+  </pre>
+  <p data-pid="57360a">Speed squeezes the air, and the squeeze deepens every pressure figure on the wing. For a thin section at a small angle, the low-speed figure is divided by √(1 − M²); that is taken as given here, and rung 33 shows where it comes from. The binomial sum (23h2) reads the factor as 1 + M²/2 + 3M⁴/8 + ⋯: small at low speed, growing fast toward 1.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>flight Mach number</th><th>figure that means sound</th><th>section’s lowest figure</th></tr>
+    <tr><th>0.70</th><td>−0.78</td><td>−0.60</td></tr>
+    <tr><th>0.72</th><td>−0.70</td><td>−0.62</td></tr>
+    <tr><th>0.74</th><td>−0.63</td><td>−0.64</td></tr>
+    <tr><th>0.76</th><td>−0.56</td><td>−0.66</td></tr>
+  </table></div>
+  <p data-pid="2c94f9">Between 0.72 and 0.74 the section’s figure catches the figure that means sound; on the straight line between rows (12aero43), at about 0.74. From here on, that flight Mach number is the section’s <i>sound-reaching speed</i>. Swept back 25°, the wing feels only the part of the speed square to its front edge (16aero6), which raises it toward 0.74/cos 25° ≈ 0.81, an upper estimate. Sound-reaching technique: <b>the air over a wing first reaches the speed of sound at the flight Mach number where the section’s deepest pressure figure, its low-speed value divided by √(1 − M²), equals the figure that means sound, ((1 + 0.2M²)/1.2)^3.5 less one, over 0.7M²; deeper suction from more thickness, more curve or more lift lowers that speed, and sweep raises it about as one over the cosine of the sweep.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·aero.1.1</span><span class="ph understand">understand</span>What decides the flight speed at which the air over a wing first reaches the speed of sound, and why do thickness, lift and sweep move it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23aero2">
+  <h2 class="sthead"><span class="stno">23aero2</span>Why Drag Climbs Past It</h2>
+  <p data-pid="ef72b6">Sarah’s airliner flies on past its sound-reaching speed without harm at first. A pocket of air faster than sound sits on the wing’s top, closed at its back by a shock, a jump in pressure across a layer far thinner than a hair (footing 4). Fly faster and the pocket grows and the shock strengthens. It costs drag twice over: the jump itself wastes energy, and the sharp rise in pressure behind it pushes against the slow air next to the skin, which thickens and, past a local Mach number of about 1.3, breaks away.</p>
+  <p data-pid="8ce0e1">So the drag figure stays nearly flat past the sound-reaching speed and then climbs steeply (17aero2’s steep rise). From here on, the flight Mach number at which the drag figure starts its steep climb is the <i>drag-rise speed</i>. Designers estimate it from three numbers of the wing, its sweep Λ, its thickness over its chord t/c and its lift figure C_L, with a factor κ for how good the section is.</p>
+  <pre class="lines" data-k="ember" data-label="any swept wing: Korn’s estimate">
+M_{dd} \approx \tfrac{\kappa}{\cos\Lambda} - \tfrac{t/c}{\cos^2\Lambda} - \tfrac{C_L}{10\cos^3\Lambda} @@ 
+\kappa \approx 0.87 \text{ for an older section} @@ 
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: Λ = 25°, t/c = 0.11, C_L = 0.5">
+\tfrac{0.87}{0.906} - \tfrac{0.11}{0.821} - \tfrac{0.5}{7.44} @@ cos 25° ≈ 0.906
+\htmlClass{new}{M_{dd} \approx 0.96 - 0.13 - 0.07 \approx 0.76} @@ 
+  </pre>
+  <p data-pid="6d6820">The whole of a transport wing designer’s trade sits in that line. More sweep raises it, at the cost of top lift and tips that stall first (16aero6); a thinner wing raises it but holds less fuel and needs heavier spar caps (16aero32); less lift on each square metre raises it but needs a bigger wing. Past drag rise the shock also creeps back, the wing’s lift moves back with it, and the nose tucks down, which 20aero’s speed trim catches; and the broken-away air shakes the tail, which sets the highest Mach number a jet may fly. Drag-rise technique: <b>past the sound-reaching speed a shock closes a pocket of air faster than sound on the wing; as it strengthens it adds drag of its own and, past a local Mach number near 1.3, breaks the flow from the skin, so drag climbs steeply a little beyond the sound-reaching speed; the drag-rise speed is about κ/cos Λ − (t/c)/cos²Λ − C_L/(10 cos³Λ), a trade between sweep, thickness and lift.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·aero.2.1</span><span class="ph understand">understand</span>Why does drag climb steeply a little past the speed at which the air first reaches sound, and which three features of a wing trade against each other to put it off?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23aero3">
+  <h2 class="sthead"><span class="stno">23aero3</span>A Wing With a Flat Top</h2>
+  <p data-pid="055c4c">Jean flies a long-range airliner of the 1990s with flat-topped wing sections. An older section curves strongly over its top, so the air there speeds to a sharp peak and its pocket faster than sound ends in a strong shock. A flat-topped section keeps the top nearly flat, so the pocket runs at a nearly even speed only a little faster than sound and ends in a weak shock. The lift lost on top is made up by curving the rear of the section down, so that the back part is pushed up from below.</p>
+  <p data-pid="0cfede">In Korn’s line the flat top raises κ from about 0.87 to about 0.95. The gain can be spent as speed, or as thickness at the old speed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: footing 2’s wing, κ = 0.95">
+\tfrac{0.95}{0.906} - 0.13 - 0.07 \approx 0.85 @@ same sweep, thickness and lift
+\text{or keep } 0.76:\ \tfrac{t}{c} \approx 0.18 @@ in place of 0.11
+\htmlClass{new}{\Delta M_{dd} \approx \tfrac{0.08}{\cos\Lambda}} @@ the flat top’s gain
+  </pre>
+  <p data-pid="0c39c2">A thicker wing is lighter for its strength, holds more fuel, and can be made longer for less drag from lift (14aero2). Airliners since the 1980s take part of the gain each way, flying a little faster on a thicker, less swept wing. The down-curved rear has a price: a strong nose-down turning effect that the tail must hold, and a thin trailing edge that is hard to build stiff. Flat-top technique: <b>a section with a nearly flat top and a down-curved rear keeps its pocket faster than sound at a nearly even speed, closed by a weak shock, so it raises the drag-rise speed for the same thickness and lift, by about 0.08 in Korn’s estimate; the gain is spent as speed, thickness or less sweep, and paid for by a nose-down turning effect.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·aero.3.1</span><span class="ph understand">understand</span>How does a flat-topped wing section keep its shock weak, and in what ways can a designer spend the gain?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23aero4">
+  <h2 class="sthead"><span class="stno">23aero4</span>A Jump Across a Thin Layer</h2>
+  <p data-pid="78aec9">On Jean’s wing top the air reaches about 1.2 times the speed of sound and then must slow below it. It cannot do so smoothly: it slows in a shock, a few molecule paths thick. Across the shock, the mass flowing, the momentum and the energy are all kept (14phys), and solving those three together, a long piece of algebra taken as given here, gives the jump for a shock square to the flow, in air.</p>
+  <pre class="lines" data-k="ember" data-label="air at Mach M₁ meeting a square-on shock">
+\tfrac{p_2}{p_1} = \tfrac{7M_1^2 - 1}{6} @@ the pressure jump
+\htmlClass{new}{M_2^2 = \tfrac{M_1^2 + 5}{7M_1^2 - 1}} @@ below 1 whenever M₁ is above 1
+  </pre>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>Mach number before</th><th>pressure jump</th><th>Mach number after</th><th>stopping pressure kept</th></tr>
+    <tr><th>1.2</th><td>1.51</td><td>0.84</td><td>0.993</td></tr>
+    <tr><th>1.3</th><td>1.81</td><td>0.79</td><td>0.979</td></tr>
+    <tr><th>2.0</th><td>4.50</td><td>0.58</td><td>0.72</td></tr>
+  </table></div>
+  <p data-pid="232871">The stopping pressure kept measures the loss: it is what 17aero46’s inlet could still recover. A weak shock keeps nearly all of it, and the loss grows about as the cube of how far M₁ is above 1, so a strong shock loses much. That is why the flat top’s weak shock pays (footing 3), and why Concorde’s engine intakes slowed the air from twice the speed of sound with movable ramps, through several slanting weak shocks and a last weak square one, instead of one strong shock. A slanting shock acts as a square-on shock for the part of the speed square to it, as a swept wing does (16aero6). Shock technique: <b>air slows from faster than sound to slower only through a shock, a jump thinner than a hair across which mass, momentum and energy are kept; for a square-on shock in air the pressure rises by (7M₁² − 1)/6 and the air leaves slower than sound; a weak shock keeps nearly all the stopping pressure and a strong one loses much, so designers slow air in several weak shocks, and a slanting shock acts as a square-on one for the part of the speed across it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·aero.4.1</span><span class="ph understand">understand</span>What is kept across a shock, and why does slowing air through several weak shocks lose less than slowing it through one strong one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23aero5">
+  <h2 class="sthead"><span class="stno">23aero5</span>The Cone Behind a Craft Faster Than Sound</h2>
+  <p data-pid="14c5e6">Concorde cruised at about twice the speed of sound. Every part of it sends out pressure that spreads at the speed of sound, but each new disturbance starts ahead of the last. A time t after the nose passed a point, the nose has gone on a distance vt, while what it sent from that point has spread only as a sphere of radius at. Every such sphere touches one cone, with its tip at the nose.</p>
+  <pre class="lines" data-k="ember" data-label="any speed v above the speed of sound a">
+\sin\mu = \tfrac{a\,t}{v\,t} = \tfrac1M @@ the cone’s half angle (21b)
+M = 2:\ \mu = 30^\circ @@ 
+\htmlClass{new}{M = 1.15:\ \mu \approx 60^\circ} @@ wider as M falls toward 1
+  </pre>
+  <p data-pid="7ec6e6">Air ahead of the cone has no warning of the craft. Below the speed of sound pressure runs ahead and the air moves aside smoothly; above it the air learns of the craft only at the cone, where the waves crowd into a bow shock ahead of the nose and a tail shock behind. A front edge swept back inside the cone still meets the air as if slower than sound across that edge (16aero6), which is why Concorde’s slender delta wing lay mostly inside its cone. Cone technique: <b>a craft faster than sound outruns its own pressure waves, which pile onto a cone with half angle μ where sin μ = 1/M; nothing ahead of the cone is disturbed, the waves gather into a bow shock and a tail shock, and a front edge swept back inside the cone meets the air as if slower than sound across that edge.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·aero.5.1</span><span class="ph understand">understand</span>Why do the pressure waves of a craft faster than sound pile onto a cone, and how does the Mach number set the cone’s angle?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23aero6">
+  <h2 class="sthead"><span class="stno">23aero6</span>Smoothing the Area Along the Length</h2>
+  <p data-pid="c60412">Mike flies a business jet that cruises just below the speed of sound. Near Mach 1 the air cannot slip round each part sideways as it does at low speed; it gets past the craft mainly by squeezing, and 17space33 says that near M = 1 a small change of area forces a large change of speed. So what matters is how the total cross-section of the craft, fuselage, wings, engine pods and tail cut square across together at each station x along its length, rises and falls. From here on, that total is the <i>area curve</i> S(x).</p>
+  <p data-pid="60e4ba">Near Mach 1 a smooth body of revolution with the same area curve has nearly the same wave drag as the craft. A sudden rise in S, where the wing joins the fuselage, gives a strong shock; a smooth, long, low curve gives a weak one. For the smoothest curve of a given largest area and length, the wave drag grows as the square of their ratio; the full link between the bends of S and the drag is a double area that rung 33 carries.</p>
+  <pre class="lines" data-k="ember" data-label="any slender craft: largest section S_max, length L">
+D_{\text{wave}} \propto q\,\Big(\tfrac{S_{\max}}{L}\Big)^2 @@ smoothest area curve
+\htmlClass{new}{\text{twice as long: a quarter of the wave drag}} @@ same largest section
+  </pre>
+  <p data-pid="a0b2ce">So designers smooth the curve: they narrow the fuselage where the wing is thickest, the waist that gave the rule its picture, and add bodies behind the wing’s thickest part to fill the dip where the wing thins. One airliner of the early 1960s carried two such pods on top of each wing; on today’s airliners the fairings over the flap tracks and the engine pylons do the same job. Faster than sound the cuts are taken slanting, along the cone of footing 5, which is why Concorde and later craft built to be fast and quiet have long slender noses. Area-rule technique: <b>near and above the speed of sound a craft’s wave drag depends mainly on its area curve, the total cross-section cut square across, or slanting along the cone faster than sound, at each station along its length; make that curve smooth, long and low, by narrowing the fuselage where the wing is thickest and filling dips with fairings and pods; for the smoothest curve the wave drag grows as the square of the largest area over the length.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·aero.6.1</span><span class="ph understand">understand</span>Why does wave drag near the speed of sound depend on the cross-section along the length more than on the shape of each part, and how is the area curve smoothed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23aero7">
+  <h2 class="sthead"><span class="stno">23aero7</span>The Boom on the Ground</h2>
+  <p data-pid="2103e3">Concorde cruised at about twice the speed of sound, some 17 km up. Its cone reached the ground and swept along it at the craft’s own speed, over a band tens of kilometres wide. Its bow and tail shocks arrived as a sudden rise in pressure, a steady fall to below the air’s, and a sudden return: the shape of the letter N. People heard two bangs a fraction of a second apart. The jump was near 90 Pa, about a thousandth of the air’s pressure, enough to startle and to rattle windows.</p>
+  <p data-pid="87aac6">The boom can miss the ground. Sound runs faster in warmer air, as the square root of the absolute temperature (14nav32), and the air warms toward the ground. Along each ray, 20phys3’s bending keeps the run over the length divided by the speed: for a ray leaving the cone that is sin μ over a, which is 1/v. So the ray turns level, and goes no lower, where the local speed of sound reaches the craft’s speed v.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 11 km up at −56.5 °C, ground at 15 °C">
+\tfrac{a_{\text{ground}}}{a_{\text{high}}} = \sqrt{\tfrac{288}{216.6}} \approx 1.15 @@ a as √T (14nav32)
+\htmlClass{new}{\text{below Mach } 1.15 \text{ there, no boom below}} @@ in still air
+  </pre>
+  <p data-pid="19e402">A boom weakens with the height it is made at, and its N can be reshaped. On a long, slender craft whose area curve is spread with care (footing 6), the separate shocks from nose, wing and tail do not merge on the way down, so the ground hears a soft thump instead of two bangs. NASA’s X-59 research craft was built to test exactly that. Many countries forbid civil flight faster than sound over land, which is why Concorde went faster than sound only over the sea. Boom technique: <b>a craft faster than sound drags its cone along the ground at its own speed, and its bow and tail shocks arrive as an N of pressure, two bangs; the cone reaches the ground only if the craft’s speed is above the speed of sound at the ground, since each ray turns level where the local speed of sound reaches the craft’s; height weakens the boom, and spreading the area along a long, slender craft keeps its shocks apart, turning the bangs into a thump.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·aero.7.1</span><span class="ph understand">understand</span>Why does a boom sweep the ground under a craft faster than sound, and when does it fail to reach the ground at all?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23aero8">
+  <h2 class="sthead"><span class="stno">23aero8</span>Moves to Watch Out For</h2>
+  <p data-pid="1bbe0a">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{flying below } M = 1, \text{ so no shock}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the air over the top runs faster and reaches sound first (23aero1)
+\text{more lift costs nothing at cruise}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; legal, but each tenth of lift figure takes about a hundredth off the drag-rise speed (23aero2)
+\text{one strong shock slows an intake best}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a strong shock loses much stopping pressure; several weak ones keep more (23aero4)
+\sin\mu = M\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the sphere’s radius over the distance flown gives sin μ = 1/M (23aero5)
+\text{every part streamlined, so little wave drag}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; near Mach 1 the whole area curve counts, not each part (23aero6)
+\text{faster than sound, so a boom below}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; below the ground’s speed of sound the rays turn level first (23aero7)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·aero.8.1</span><span class="ph understand">understand</span>Which move above judges a craft’s wave drag part by part, and what must be smooth instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">23·aero.9.1</span><span class="tagq">do</span>Choose a wing section’s lowest pressure figure at low speed, find the flight Mach number at which its air first reaches sound, and see how sweep moves it.</div>
+  <div class="chq"><span class="chid">23·aero.9.2</span><span class="tagq">make</span>Make up a craft’s cross-section areas along its length with a sudden rise where the wing joins, and reshape the fuselage so that the total rises and falls smoothly.</div>
+  <div class="chq"><span class="chid">23·aero.9.3</span><span class="tagq">converse</span>A craft whose boom reaches the ground is flying faster than sound. Decide whether a craft flying faster than sound always makes a boom that reaches the ground, and give a reason.</div>
+  <div class="chq"><span class="chid">23·aero.9.4</span><span class="tagq">edge</span>Say what happens to the cone’s angle and to the jump across a square-on shock as the Mach number comes down toward one.</div>
+  <div class="chq"><span class="chid">23·aero.9.5</span><span class="tagq">open</span>Quiet flight faster than sound over land needs a boom low enough that people accept it. Say what you would measure to judge whether a shaped craft’s thump is acceptable, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r23econ.html">← 23·econ · can a trap be escaped by playing it again?</a><a href="r23comp.html">23·comp · how does a machine take slopes and areas? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="b7093f">The pressure figure is the <b>pressure coefficient</b> C_p, and the figure that means sound the <b>critical pressure coefficient</b> C_p*. The sound-reaching speed is the <b>critical Mach number</b>, and dividing by √(1 − M²) the <b>Prandtl-Glauert rule</b>, a <b>compressibility correction</b>. Flight with pockets faster than sound on a craft slower than sound is <b>transonic</b>. The drag-rise speed is the <b>drag divergence Mach number</b>, the drag of the shocks <b>wave drag</b>, the breaking away <b>shock-induced separation</b>, the shaking <b>buffet</b>, and the nose-down tuck <b>Mach tuck</b>; footing 2’s line is the <b>Korn equation</b>, with κ its <b>technology factor</b>. The flat-topped section is a <b>supercritical airfoil</b>, and its down-curved rear <b>aft camber</b> or <b>rear loading</b>. A square-on shock is a <b>normal shock</b>, a slanting one an <b>oblique shock</b>, and the stopping pressure kept the <b>stagnation pressure recovery</b>. The cone is the <b>Mach cone</b>, μ the <b>Mach angle</b>, and the shock ahead of the nose the <b>bow shock</b>. Smoothing the area curve is the <b>area rule</b> (the <b>transonic</b> and <b>supersonic area rule</b>), the smoothest body the <b>Sears-Haack body</b>, the waist a <b>coke-bottle</b> fuselage, and the pods <b>anti-shock bodies</b> or <b>Küchemann carrots</b>. The boom is a <b>sonic boom</b>, its shape an <b>N-wave</b>, its band the <b>boom carpet</b>, the speed below which it misses the ground the <b>Mach cutoff</b>, and the thump the aim of <b>low-boom</b> shaping.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="50753f">Ernst Mach and Peter Salcher photographed shock waves in air in 1887, and Jakob Ackeret named the Mach number in 1929. Hermann Glauert published the rule for the squeeze in 1928. Adolf Busemann proposed sweeping wings back for high speed in 1935. The Bell X-1 research aircraft first flew faster than sound in level flight on 14 October 1947. Richard Whitcomb found the area rule in wind tunnels at the Langley laboratory of NACA in 1952, and the supercritical airfoil in the 1960s; NASA flew it on a test aircraft in the early 1970s. Dietrich Küchemann proposed the bodies that fill the area curve. The Convair 990 airliner carried such pods from 1961. Concorde first flew in 1969 and carried passengers from 1976 to 2003. The United States forbade civil flight faster than sound over its land in 1973. NASA’s X-59 first flew in 2025.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

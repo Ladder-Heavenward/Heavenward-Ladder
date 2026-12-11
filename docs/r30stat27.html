@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30·stat27 · Which Bump Did It Come From?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r30stat26.html">← 30·stat26 why should each group’s estimate lean toward the others?</a><a href="r30stat28.html">next: 30·stat28 how much surprise is in a source? →</a></p>
+  <div class="tags"><span class="tag vcls">estimation</span><span class="tag stat">30·stat27 · statistics</span></div>
+  <h1>Which Bump Did It Come From?</h1>
+  <p data-pid="0fd3e8">Which bump did it come from? Fish of two ages share one lake, and a heap of measured lengths shows two bumps that overlap. If each fish carried its age, fitting two bells would be 30r3 twice over. The label is missing, and so the likelihood is a sum inside every logarithm. This page fits such a model by guessing the missing labels and refitting in turns; fills gaps in a table so that the doubt of the filling still shows; and meets other rules for fitting a knob when the likelihood is awkward or unknown: equal gaps on the chance scale, the least chi-squared over binned counts, several averages pushed jointly toward zero with weights, simulated averages, and the best multiplier for a miss.</p>
+  <p class="gesture" data-pid="bc8341">When part of the data is hidden, guess it from the model, refit as if the guess were seen, and repeat: each round can only raise the likelihood. When the likelihood itself is the trouble, pick another yardstick of fit: gaps, counts, or averages that should be zero, and weight each piece by how sure it is.</p>
+</header>
+
+<section class="class step" data-step="30stat271">
+  <h2 class="sthead"><span class="stno">30stat271</span>Guess the Labels, Refit, Repeat</h2>
+  <p data-pid="00bc3c">Randy measures eight fish from one lake: 9, 10, 12, 13, 17, 18, 20 and 21 cm. He believes they come from two ages, each a bell of spread width 2 cm, with unknown middles and an unknown share from the first. He starts from middles 12 and 16 and a share of a half. For each fish, 30u1’s belief update gives the chance that it came from the first bump.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one round for the 13 cm fish">
+\tfrac{\tfrac12 e^{-(13 - 12)^2/8}}{\tfrac12 e^{-(13 - 12)^2/8} + \tfrac12 e^{-(13 - 16)^2/8}} @@ turned around (30f3)
+= \tfrac{0.883}{0.883 + 0.325} \approx 0.73 @@ from the first bump
+\mu_1 = \tfrac{\sum r_i x_i}{\sum r_i} = 10.95,\ \ \mu_2 = 18.41 @@ averages weighted by r
+\htmlClass{new}{\ell:\ -12.51 \to -8.18 \to \ldots \to -8.00} @@ settles at 11.0 and 19.0
+  </pre>
+  <p data-pid="14fc01">Each round has two halves. From here on, the <i>guess half</i> gives each reading its chance r of belonging to each bump, by the belief update under the current settings, and the <i>refit half</i> finds the most likely settings (30r3) as if each reading belonged to each bump in share r: weighted averages, weighted spreads and the average r for the share.</p>
+  <p data-pid="e36fc7">Why the likelihood never falls: write the sum over the hidden label as an average over the guess half’s chances q, and use that ln bends down (17b), so the ln of an average is at least the average of the ln (14g).</p>
+  <pre class="lines" data-k="ember" data-label="this page: one round cannot lose">
+\ell(\theta) - \ell(\theta_0) = \ln \textstyle\sum_z q(z)\,\tfrac{f(x, z;\, \theta)}{f(x, z;\, \theta_0)} @@ q(z) = f(z | x; θ₀)
+\ge \textstyle\sum_z q(z) \ln \tfrac{f(x, z;\, \theta)}{f(x, z;\, \theta_0)} @@ ln bends down
+\htmlClass{new}{\ge 0 \text{ for the refit } \theta} @@ it maximises the right side
+  </pre>
+  <p data-pid="9c5533">Guess-and-refit technique: <b>when part of each record is hidden, alternate a guess half, which gives each hidden value its chance under the current settings by the belief update, and a refit half, which finds the most likely settings with each reading weighted by those chances; the likelihood never falls from round to round, and the rounds settle at a top, which may be a lower top than the highest, so start from several places.</b> If a bump’s spread is left free, the likelihood can grow without end as one bump shrinks onto a single reading; footing 3 meets a rule that does not.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat27.1.1</span><span class="ph understand">understand</span>Why does each round of guessing the hidden labels and refitting never lower the likelihood, and why should the rounds be started from several places?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat272">
+  <h2 class="sthead"><span class="stno">30stat272</span>Filling Gaps So the Doubt Still Shows</h2>
+  <p data-pid="83dbb4">Joy surveys ten farms for grain yield and field area. Three farms give their area but not their yield. Dropping them throws away their areas and leans the answer if non-answering farms differ (30v2). Filling each gap with the yield the fitted line (13stat2) predicts from area keeps every farm, but every filled value sits exactly on the line, so the yields look less scattered than they are and the answer looks surer than it is.</p>
+  <p data-pid="73fd77">Instead fill each gap with the line’s prediction plus a random miss of the size the line leaves (13stat4), drawn by the computer as a coin (30v4). Do it five times, finish the whole job on each filled table, and combine.</p>
+  <pre class="lines" data-k="ember" data-label="this page: five filled tables">
+\text{averages: } 4.1,\ 4.3,\ 4.0,\ 4.2,\ 4.4 @@ t a hectare
+\bar W = 0.040,\ \ B = \tfrac{0.10}{4} = 0.025 @@ within each, between them
+T = \bar W + \big(1 + \tfrac15\big) B = 0.070 @@ the total spread
+\htmlClass{new}{4.2 \pm 1.96\sqrt{0.070} = 4.2 \pm 0.52} @@ about 95%
+  </pre>
+  <p data-pid="6f85ea">From here on, gaps are <i>blind</i> if whether a value is missing has nothing to do with any value, <i>explained</i> if it depends only on values that were seen, like area here, and <i>hidden-cause</i> if it depends on the missing value itself, as when low yields go unreported. Filling from the other columns is fair for blind and explained gaps; no filling can repair hidden-cause gaps without a model of why values go missing.</p>
+  <p data-pid="f34acf">Many-fillings technique: <b>fill each gap with a draw from what the other columns predict, including a random miss of the size the fit leaves, several times over; finish the analysis on each filled table; combine by averaging the answers, and take as the spread the average spread within plus (1 + 1/M) times the spread between the M answers; this is fair when missingness depends only on seen values.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat27.2.1</span><span class="ph understand">understand</span>Why does filling each gap once with a predicted value make an answer look surer than it is, and how do several random fillings put the doubt back?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat273">
+  <h2 class="sthead"><span class="stno">30stat273</span>Equal Gaps on the Chance Scale</h2>
+  <p data-pid="afe595">Sarah waits for a bus that comes every θ minutes, arriving at a random moment, so each wait is spread evenly over 0 to θ. Five waits: 2, 4, 5, 7 and 9 minutes. 30r.4.2 found that the most likely θ is the largest wait, 9, though every bus she ever caught must have come a little before its full gap. Is there a fairer rule?</p>
+  <p data-pid="9fb52b">From here on, a reading’s <i>chance-scale place</i> is F(x), the chance of a reading at or below x, the total of the density up to x (30m1). If θ is right, the sorted readings’ places scatter evenly over 0 to 1 and cut it into n + 1 gaps of about equal size. Choose θ to make the gaps as even as possible, by making their product greatest.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the bus gap">
+F(x) = x/\theta:\ \text{gaps } \tfrac{2}{\theta}, \tfrac{2}{\theta}, \tfrac{1}{\theta}, \tfrac{2}{\theta}, \tfrac{2}{\theta},\ 1 - \tfrac{9}{\theta} @@ six gaps
+\ln \text{product} = \text{const} - 5\ln\theta + \ln(\theta - 9) - \ln\theta @@ 
+-\tfrac{6}{\theta} + \tfrac{1}{\theta - 9} = 0 @@ slope 0 (14f)
+\htmlClass{new}{\theta = \tfrac{6 \times 9}{5} = 10.8 \text{ min}} @@ not 9
+  </pre>
+  <p data-pid="d961b0">The product of gaps is the likelihood’s cousin: for smooth families, gaps are close to the density times the spacing, so for large samples the two rules agree. Where the likelihood has no top or a top at an edge, the gaps still give an answer, because every gap is at most 1.</p>
+  <p data-pid="3061a2">Even-gaps technique: <b>place the sorted readings on the chance scale by F(x; θ), with 0 and 1 at the ends, and choose θ to make the product of the n + 1 gaps greatest, so that the places are as evenly spread as possible; it agrees with the most likely setting for large smooth samples and still works where the likelihood grows without end or tops at an edge.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat27.3.1</span><span class="ph understand">understand</span>Why should a good setting spread the sorted readings evenly on the chance scale, and when does the even-gaps rule work where the likelihood fails?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat274">
+  <h2 class="sthead"><span class="stno">30stat274</span>The Least Chi-Squared Over Binned Counts</h2>
+  <p data-pid="779d48">Evita counts snapdragons in a field: 40 red, 30 pink and 30 white. A simple model says that with one share p of a red-making form, the colours come in shares p², 2p(1 − p) and (1 − p)². 30s4 judged a fixed model by chi-squared, the sum over cells of the squared gap between seen and expected counts, over the expected count. Here the model has a knob, so turn it to make chi-squared least.</p>
+  <pre class="lines" data-k="ember" data-label="this page: chi-squared as p turns">
+p = 0.50:\ \text{expected } 25,\ 50,\ 25;\ \chi^2 = 18.0 @@ 
+p = 0.55:\ 30.3,\ 49.5,\ 20.2;\ \chi^2 = 15.5 @@ 
+p = 0.58:\ 33.6,\ 48.7,\ 17.6;\ \chi^2 = 17.1 @@ 
+\htmlClass{new}{\text{least near } p = 0.545:\ \chi^2 \approx 15.5} @@ most likely: 0.55
+  </pre>
+  <p data-pid="2c413c">The least chi-squared and the most likely setting nearly agree, and for large counts they agree closely. The least value does a second job: it tests the model, with one fewer cell for each knob turned. Here three cells, less one for the total and one for the knob, leave one, and 15.5 is far past 30s4’s line of 3.841. The guess of p is the best this model can do, and the model does not fit: these flowers are not in those shares.</p>
+  <p data-pid="fcbb27">Least-chi technique: <b>for counts in cells from a model with knobs, choose the knobs to make chi-squared, the sum of squared gaps between seen and expected counts over the expected counts, least; for large counts this agrees with the most likely setting, and the least value tests the model against the chi-squared line with one fewer cell counted for each knob.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat27.4.1</span><span class="ph understand">understand</span>How is a knob chosen by the least chi-squared over binned counts, and what second job does the least value do?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat275">
+  <h2 class="sthead"><span class="stno">30stat275</span>Several Averages Pushed Toward Zero</h2>
+  <p data-pid="e38bb3">Terry wants the rate λ of arrivals at a kiosk. On one day he counts 5 arrivals an hour on average over 4 hours; on another he times 10 waits, averaging 0.25 hours. Matching an average to the model gives a knob, as 30r’s cellar notes: counts say λ = 5 (22stat), waits say 1/λ = 0.25, so λ = 4. Two averages that should both be zero, k̄ − λ and w̄ − 1/λ, cannot both be zero at once.</p>
+  <p data-pid="75e074">Push them jointly toward zero: least of each squared, weighted by one over its spread. The spread of a count’s average is λ/4 (22stat, 30q1), and of the wait average 1/(10λ²) (30o1, 30q1), both found at a first rough guess, 4.5.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the weighted total">
+\tfrac{(5 - \lambda)^2}{1.125} + \tfrac{(0.25 - 1/\lambda)^2}{0.00494} @@ weights at λ = 4.5
+\lambda = 4:\ 0.89;\ \ 4.6:\ 0.36;\ \ 5:\ 0.51 @@ 
+\htmlClass{new}{\text{least near } \lambda = 4.64} @@ leftover 0.36
+  </pre>
+  <p data-pid="18b784">The surer average pulls harder. The leftover total, 0.36, tests whether the two sources agree: with one more average than knobs it is read against chi-squared with one cell, and 0.36 is far below 3.841. When an average from the model has no sum to write, the computer runs the model at each setting with the same drawn coins each time (30v4), and the simulated average stands in; S runs add a share 1/S to the spread. When two averages are linked, the weights need a grid with cross terms, carried by rung 31.</p>
+  <p data-pid="1f85a1">Weighted-averages technique: <b>when several sample averages should be zero at the true setting, choose the setting that makes the sum of their squares, each weighted by one over its spread, least; the surer averages pull harder, the leftover sum tests whether they agree, and an average the model cannot give by a sum may be replaced by a simulated one at each setting, drawn with the same coins each time.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat27.5.1</span><span class="ph understand">understand</span>How are several averages that should all be zero combined into one choice of setting, and what does the leftover sum test?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat276">
+  <h2 class="sthead"><span class="stno">30stat276</span>The Best Multiplier for a Miss</h2>
+  <p data-pid="d52cdf">Mike times deliveries. Time is θ times distance plus a miss whose spread grows with distance, σ²(x) = c x². Any multiplier z(x) of the miss gives an average that should be zero, and so a guess.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one condition, many guesses">
+\textstyle\sum z(x_i)\,(y_i - \theta x_i) = 0 @@ 
+\hat\theta = \tfrac{\sum z_i y_i}{\sum z_i x_i} @@ 
+z = 1:\ \tfrac{\sum y}{\sum x};\ \ z = x:\ \text{best line (13stat2)} @@ 
+\mathrm{Var}\,\hat\theta = \tfrac{\sum z_i^2 \sigma_i^2}{(\sum z_i x_i)^2} @@ independent misses (30g3)
+  </pre>
+  <p data-pid="e9bd66">Which multiplier gives the smallest spread? Split z x as (zσ)(x/σ) and use the dot-bound (18b), in as many entries as readings.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the bound">
+\big(\textstyle\sum z_i x_i\big)^2 \le \sum z_i^2 \sigma_i^2 \cdot \sum \tfrac{x_i^2}{\sigma_i^2} @@ dot-bound (18b)
+\mathrm{Var}\,\hat\theta \ge 1 \big/ \textstyle\sum \tfrac{x_i^2}{\sigma_i^2} @@ 
+\htmlClass{new}{\text{equal when } z \propto x/\sigma^2 = \tfrac{1}{c\,x}} @@ the average of y/x
+  </pre>
+  <p data-pid="d3c53b">Best-multiplier technique: <b>when a miss should average zero given x, any multiplier z(x) gives a guess, with spread Σ z²σ² over (Σ z x)²; the least spread comes from z in proportion to the slope of the model in the knob over the miss’s spread, here x/σ²(x), so readings with large misses count less.</b> For Mike that is the average of the ratios of time to distance, not the best line.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat27.6.1</span><span class="ph understand">understand</span>When a miss should average zero, why does the choice of multiplier change the spread of the guess, and which multiplier gives the least?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat277">
+  <h2 class="sthead"><span class="stno">30stat277</span>Moves to Watch Out For</h2>
+  <p data-pid="bc0f2e">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the rounds settled, so the highest top}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; they settle at a top, maybe a lower one; start from several places (30stat271)
+\text{fill each gap once with the prediction}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it keeps every row, but hides the doubt; fill several times with random misses (30stat272)
+\text{low values go unreported, so fill from the rest}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; hidden-cause gaps need a model of why values go missing (30stat272)
+\text{the most likely setting is always fine}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it may grow without end or top at an edge; equal gaps still work (30stat273)
+\text{least chi-squared, so the model fits}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the least value can still be past the line; test it with one fewer cell a knob (30stat274)
+\text{every average weighted the same}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it gives a guess, but the surer averages should pull harder (30stat275)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat27.7.1</span><span class="ph understand">understand</span>Which move above takes the settling of the guess-and-refit rounds as proof of the highest top, and what should be done instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">30·stat27.8.1</span><span class="tagq">do</span>Choose readings from two overlapping bells, run two rounds of guessing the labels and refitting by hand, and check that the likelihood rose each round.</div>
+  <div class="chq"><span class="chid">30·stat27.8.2</span><span class="tagq">make</span>Make a small table with gaps that are explained by a seen column, fill it several times, and combine the answers with the spread within and between.</div>
+  <div class="chq"><span class="chid">30·stat27.8.3</span><span class="tagq">converse</span>The even-gaps rule and the most likely setting agree for large smooth samples. Decide whether two rules that agree for large samples must agree for small ones, and give an example.</div>
+  <div class="chq"><span class="chid">30·stat27.8.4</span><span class="tagq">edge</span>Find what the many-fillings spread gives as the number of fillings grows without end, and what it gives when the fillings all agree.</div>
+  <div class="chq"><span class="chid">30·stat27.8.5</span><span class="tagq">open</span>Hidden-cause gaps cannot be repaired from the data alone. Say what extra knowledge or design would let you judge how far such gaps lean an answer, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r30stat26.html">← 30·stat26 · why should each group’s estimate lean toward the others?</a><a href="r30stat28.html">30·stat28 · how much surprise is in a source? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="c74320">Guess and refit is the <b>expectation-maximization</b> (EM) algorithm, with an <b>E-step</b> and an <b>M-step</b>; the two bells are a <b>Gaussian mixture model</b>, the chances r the <b>responsibilities</b>, and the hidden label a <b>latent variable</b>. Filling gaps is <b>imputation</b>; filling with the prediction alone is <b>regression imputation</b>, with a random miss <b>stochastic regression imputation</b>, and several times over <b>multiple imputation</b>, combined by <b>Rubin’s rules</b>. Blind gaps are <b>missing completely at random</b> (MCAR), explained gaps <b>missing at random</b> (MAR), and hidden-cause gaps <b>missing not at random</b> (MNAR). Equal gaps on the chance scale is <b>maximum spacing estimation</b>, and F the <b>cumulative distribution function</b>. The least chi-squared is <b>minimum chi-square estimation</b>. Several averages weighted toward zero is the <b>generalized method of moments</b> (GMM), its averages <b>moment conditions</b>, the leftover sum <b>Hansen’s J test</b> of <b>overidentifying restrictions</b>, and the simulated version the <b>method of simulated moments</b>. The best multiplier is the <b>optimal instrument</b>, and here it gives <b>weighted least squares</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="c6a9b4">Karl Pearson fitted a mixture of two bells to crab measurements by matching averages in 1894. Arthur Dempster, Nan Laird and Donald Rubin named and proved the EM algorithm in general in 1977, drawing together earlier cases. Rubin proposed multiple imputation in the 1970s and set it out in a book in 1987, and named the kinds of missingness in 1976. Russell Cheng and Nik Amin, and separately Bo Ranneby, proposed maximum spacing estimation in 1983 and 1984. Jerzy Neyman and others developed minimum chi-square estimation in the 1940s. Lars Peter Hansen set out the generalized method of moments in 1982, and Daniel McFadden, and Ariel Pakes and David Pollard, the method of simulated moments in 1989. Takeshi Amemiya and Gary Chamberlain worked out optimal instruments in the 1970s and 1980s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

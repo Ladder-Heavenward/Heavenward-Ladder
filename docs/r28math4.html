@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>28·math4 · What Rules Hold Among Partial Slopes?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r28math3.html">← 28·math3 what do orbits of plane maps draw?</a><a href="r28mech2.html">next: 28·mech2 how does heat leave through fins and glow? →</a></p>
+  <div class="tags"><span class="tag vcls">analysis and calculus</span><span class="tag math">28·math4 · mathematics</span></div>
+  <h1>What Rules Hold Among Partial Slopes?</h1>
+  <p data-pid="9626da">What rules hold among partial slopes? A sealed vessel of water warmed by a degree, air squeezed with no heat let in, a real gas in a bottle, a pottery paying for its kilns and its potters, carts held by springs, a stretched rubber sheet, the land between two contour lines and a carved block known only by its photographs: each is answered by a rule that partial slopes obey, without solving anything from scratch. Rung 28 built partial slopes, their chains and their swapped orders. This page multiplies three slopes round a ring, turns a step that is no one’s step into one by a factor, measures how far a real gas sits from the ideal, splits an output among its inputs, takes slopes by a whole vector and by a whole grid, slices a region along level curves, and bounds a volume by its three shadows.</p>
+  <p class="gesture" data-pid="5f0292">Write the quantities as functions of several knobs, hold the right knob still, and let the chain technique, the swapped order and the implicit slope do the work. Where a whole vector or grid is the input, work entry by entry once, then keep the rule.</p>
+</header>
+
+<section class="class step" data-step="28math41">
+  <h2 class="sthead"><span class="stno">28math41</span>Two Slopes That Stand In for a Third</h2>
+  <p data-pid="47b18d">Evita fills a steel vessel to the brim with water at 20 °C and seals it. Warm it by a degree, with the volume held: how much does the pressure climb? That slope is hard to measure. Tables give two easy ones: how much water swells when warmed at a fixed pressure, and how much it shrinks when squeezed at a fixed temperature.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a sealed vessel of water">
+\alpha = \tfrac1V\big(\tfrac{\partial V}{\partial T}\big)_P \approx 2.07 \times 10^{-4} @@ per K, measured
+\kappa = -\tfrac1V\big(\tfrac{\partial V}{\partial P}\big)_T \approx 4.59 \times 10^{-10} @@ per Pa, measured
+\big(\tfrac{\partial P}{\partial T}\big)_V = \tfrac{\alpha}{\kappa} \approx 4.5 \times 10^5 @@ Pa per K
+\htmlClass{new}{\text{about four and a half atmospheres a degree}} @@ from two easy slopes
+  </pre>
+  <p data-pid="499548">Why: pressure, volume and temperature are tied by one equation F(P, V, T) = 0. 28f’s implicit-slope technique gives each partial slope, with the third quantity held, as minus a ratio of partial slopes of F. Multiply the three round the ring and every slope of F cancels.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the ring of three">
+\big(\tfrac{\partial P}{\partial T}\big)_V = -\tfrac{F_T}{F_P} @@ V held (28f2)
+\big(\tfrac{\partial T}{\partial V}\big)_P = -\tfrac{F_V}{F_T},\ \ \big(\tfrac{\partial V}{\partial P}\big)_T = -\tfrac{F_P}{F_V} @@ P held, then T held
+\htmlClass{new}{\text{product} = (-1)^3 = -1} @@ every slope of F cancels
+P = \tfrac{RT}{V}:\ \tfrac RV \cdot \tfrac PR \cdot \big({-\tfrac{RT}{P^2}}\big) = -1 @@ check on the ideal gas
+  </pre>
+  <p data-pid="e273ba">Three-slopes technique: <b>when three quantities are tied by one equation, the three partial slopes taken round the ring, each with the remaining quantity held still, multiply to −1; so a slope that is hard to measure equals minus the ratio of two that are easy.</b> It is not 1, as cancelling the marks would suggest, because each slope holds a different quantity still.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·math4.1.1</span><span class="ph understand">understand</span>When three quantities are tied by one equation, what do the three partial slopes taken round the ring multiply to, and why is it not one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28math42">
+  <h2 class="sthead"><span class="stno">28math42</span>A Factor That Makes a Step Exact</h2>
+  <p data-pid="51a21d">Mike squeezes a mole of air slowly in a cylinder whose walls pass no heat. Each small step takes in no heat, so C_V dT + (RT/V) dV = 0, 28then1’s step set to 0. How does the temperature go with the volume?</p>
+  <p data-pid="3b7b3a">From here on, M dx + N dy = 0 is a <i>level equation</i> when M dx + N dy is the step of some φ; its solutions are then the level curves φ = constant. 28then1 gives the test M_y = N_x, and 28p2 finds φ when it passes. Here M_V = 0 and N_T = R/V, so it fails. Try a factor μ that depends on T alone.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the factor, then the curves">
+(\mu M)_V = (\mu N)_T \iff \mu^{\prime}N = \mu\,(M_V - N_T) @@ the test, with μ(T)
+\tfrac{\mu^{\prime}}{\mu} = \tfrac{0 - R/V}{RT/V} = -\tfrac1T @@ T alone: it works
+\mu = \tfrac1T,\ \ \varphi = C_V\ln T + R\ln V @@ undo the slopes (17a)
+T\,V^{R/C_V} = \text{constant} @@ the level curves
+\htmlClass{new}{C_V = 2.5R:\ \text{halve } V,\ T \times 2^{0.4} \approx 1.32} @@ 300 K becomes 396 K
+  </pre>
+  <p data-pid="6c84a1">Level-equation technique: <b>M dx + N dy = 0 is solved by the level curves of φ when φ_x = M and φ_y = N, which needs M_y = N_x: undo M along x, then fix the part that depends on y alone from N. When the test fails but (M_y − N_x)/N depends on x alone, multiplying by e to the total of that ratio along x makes it pass; when (N_x − M_y)/M depends on y alone, a factor in y does.</b> The factor 1/T found here is 28then1’s entropy, now found rather than guessed, and the level curves are 19·mech’s squeezes with no heat let in.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·math4.2.1</span><span class="ph understand">understand</span>When is a step equation solved by level curves, and when can a factor depending on one letter alone make it so?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28math43">
+  <h2 class="sthead"><span class="stno">28math43</span>How Far a Real Gas Sits From the Ideal</h2>
+  <p data-pid="166a3b">Jean keeps a mole of carbon dioxide in a bottle of one litre at 300 K. Tables give the ideal gas’s energy and entropy. How far are the real ones from them? Take a road: let the gas spread at 300 K out to a huge volume, where it acts as an ideal gas, then come back as an ideal gas. Only the gas law is needed, here 15·chem’s corrected law P = RT/(V − b) − a/V², with P_T for the slope of P along T at fixed V.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one mole in one litre at 300 K">
+U - U^{\circ} = \textstyle\int_\infty^V \big(T P_T - P\big)\,dV^{\prime} @@ expansion energy (28then2)
+= \textstyle\int_\infty^V \tfrac{a}{V^{\prime 2}}\,dV^{\prime} = -\tfrac aV \approx -364\ \text{J} @@ a = 0.364
+H - H^{\circ} = (U - U^{\circ}) + PV - RT \approx -617\ \text{J} @@ H = U + PV
+S - S^{\circ} = \textstyle\int_\infty^V \big(P_T - \tfrac{R}{V^{\prime}}\big)\,dV^{\prime} @@ cross relation (28then2)
+\htmlClass{new}{= R\ln\tfrac{V - b}{V} \approx -0.36\ \text{J/K}} @@ b = 4.27 × 10⁻⁵ m³
+  </pre>
+  <p data-pid="8acf5d">From here on, the <i>departure</i> of a state quantity is its real value less the ideal gas’s at the same temperature and volume, written with ° for the ideal. The total from ∞ is the limit of totals from a far volume as that volume grows without bound (22); it settles because the real law and the ideal law agree more and more closely as the gas spreads.</p>
+  <p data-pid="d2b0b6">Departure technique: <b>a real gas’s energy or entropy is the ideal gas’s value at the same temperature and volume plus a departure: the total, from an infinite volume down to the real one, of T(∂P/∂T)_V − P for the energy and of (∂P/∂T)_V − R/V for the entropy; adding PV − RT to the energy’s departure gives the enthalpy’s.</b> The real gas holds less energy, because its molecules pull on one another, and less entropy, because they have less room. Tables of real gases are built this way, with better gas laws.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·math4.3.1</span><span class="ph understand">understand</span>What is the departure of a real gas’s energy or entropy, and which total over volume gives it from the gas law alone?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28math44">
+  <h2 class="sthead"><span class="stno">28math44</span>Paying Every Input Uses Up the Output</h2>
+  <p data-pid="846d0c">Claire’s pottery makes Y = 3K^(1/3)L^(2/3) pots a week from K hours of kiln and L hours of potters. Double both and the pots double. She pays each input its worth of one more (28econ2), at a price of 1 a pot. Does anything stay over?</p>
+  <pre class="lines" data-k="ember" data-label="this page: kilns and potters">
+K = 8,\ L = 27:\ Y = 3 \cdot 2 \cdot 9 = 54 @@ the week’s pots
+K\,Y_K = 8 \cdot \tfrac94 = 18 = \tfrac Y3 @@ Y_K = K^(−2/3)L^(2/3)
+L\,Y_L = 27 \cdot \tfrac43 = 36 = \tfrac{2Y}{3} @@ Y_L = 2K^(1/3)L^(−1/3)
+\htmlClass{new}{18 + 36 = 54:\ \text{nothing left over}} @@ the output is used up
+  </pre>
+  <p data-pid="f51f7f">From here on, f <i>scales with power k</i> when multiplying every input by t, for every t above 0, multiplies the output by t^k. A polynomial does exactly when every term has total power k: x² + 3xy scales with power 2, x² + y does not.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why">
+f(tx_1, \dots, tx_n) = t^k f(x) @@ for every t above 0
+\textstyle\sum x_i\,f_i(tx) = k\,t^{k-1} f(x) @@ slope along t, roads add (28c)
+\htmlClass{new}{\textstyle\sum x_i\,\tfrac{\partial f}{\partial x_i} = k f} @@ t = 1
+  </pre>
+  <p data-pid="15d042">Scaling technique: <b>if multiplying every input by t multiplies a function by t^k, then the sum of each input times its partial slope is k times the function; so with k = 1, paying every input its partial slope uses up the output exactly, with k below 1 something is left over, and with k above 1 the payments run short.</b> Each partial slope then scales with power k − 1, so each input’s share depends only on the ratios of the inputs: a third goes to the kilns at every size.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·math4.4.1</span><span class="ph understand">understand</span>If a function scales with some power when every input is multiplied, what does the sum of each input times its partial slope equal, and what does that say about paying inputs?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28math45">
+  <h2 class="sthead"><span class="stno">28math45</span>Slopes by a Whole Vector</h2>
+  <p data-pid="2d6d59">Terry holds two carts on a track between two walls by three equal springs, wall to cart, cart to cart, cart to wall, each of stiffness 100 N per m. A steady push of 10 N acts on the first cart. With x the list of the carts’ moves, the springs’ energy less the push’s work is E = ½xᵀKx − fᵀx. The carts rest where every partial slope of E is 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two carts, three springs">
+K = 100\begin{pmatrix} 2 & -1 \\ -1 & 2 \end{pmatrix},\ \ f = (10, 0) @@ stiffness grid, push
+\tfrac{\partial}{\partial x_i}\textstyle\sum_{j,k} x_jK_{jk}x_k = (Kx)_i + (K^{\mathsf T}x)_i @@ entry by entry, once
+\nabla E = Kx - f = 0 @@ K equals its side-turn
+\htmlClass{new}{x = K^{-1}f = \big(\tfrac{1}{15},\ \tfrac{1}{30}\big)\ \text{m}} @@ K⁻¹ = (1/300)(2, 1; 1, 2)
+  </pre>
+  <p data-pid="e53b5f">From here on, the <i>slope by a vector</i> of a number E(x) is the column ∇E whose entry i is ∂E/∂xᵢ, 28g’s uphill vector; laid as a row it is 28b’s slope grid of E. Choosing one of the two and keeping to it is the layout, and every rule below is written for the column.</p>
+  <p data-pid="92033c">Whole-vector technique: <b>work out the slope of a number by a vector entry by entry once, then keep the rules: ∇(aᵀx) = a, ∇(xᵀAx) = (A + Aᵀ)x, which is 2Ax when A equals its side-turn, and the chain technique as a product of slope grids (28c2); setting the slope to 0 turns a least-energy question into straight equations.</b> So the best fit to Ax = b by squared misses, where ∇|Ax − b|² = 2Aᵀ(Ax − b), solves AᵀAx = Aᵀb.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·math4.5.1</span><span class="ph understand">understand</span>How is the slope of a number by a whole vector found, and what rule gives the slope of a quadratic form?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28math46">
+  <h2 class="sthead"><span class="stno">28math46</span>Slopes by a Whole Grid</h2>
+  <p data-pid="539b8a">Sarah stretches a square of rubber sheet by the straight map with grid A, rows (2, 1) and (0, 1.5), so every area grows by det A = 3 (28k1). How fast does that factor change as each entry of A is nudged?</p>
+  <pre class="lines" data-k="ember" data-label="this page: nudging the stretch">
+\det A = a_{i1}C_{i1} + a_{i2}C_{i2} @@ along row i (27m2)
+C_{ij} \text{ holds no entry of row } i:\ \tfrac{\partial \det A}{\partial a_{ij}} = C_{ij} @@ one knob at a time (28a)
+C = \begin{pmatrix} 1.5 & 0 \\ -1 & 2 \end{pmatrix} @@ the stand-ins
+\htmlClass{new}{a_{11}: 2 \to 2.01 \Rightarrow \det A: 3 \to 3.015} @@ slope 1.5
+  </pre>
+  <p data-pid="44a8a8">From here on, the <i>slope by a grid</i> of a number f(A) is the grid whose entry in row i, column j is ∂f/∂aᵢⱼ. 27g2’s grid of stand-ins is C turned on its side, and it times A is det A times I, so C = det A · (A⁻¹)ᵀ.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the rules">
+\tfrac{\partial \det A}{\partial A} = \det A\,(A^{-1})^{\mathsf T} @@ the stand-ins
+\tfrac{\partial \ln\det A}{\partial A} = (A^{-1})^{\mathsf T} @@ chain technique
+= \begin{pmatrix} 0.5 & 0 \\ -1/3 & 2/3 \end{pmatrix} @@ for this sheet
+\htmlClass{new}{s(AB) = \textstyle\sum a_{ij}b_{ji} \Rightarrow \tfrac{\partial s(AB)}{\partial A} = B^{\mathsf T}} @@ s the middle sum (27n4)
+  </pre>
+  <p data-pid="69496c">Whole-grid technique: <b>the slope of det A by the grid A is det A times (A⁻¹)ᵀ, so the slope of ln det A is (A⁻¹)ᵀ; the slope of the middle sum of AB by A is Bᵀ; and a number such as xᵀAx, rewritten as the middle sum of A x xᵀ, has slope x xᵀ by A.</b> The shear entry of this sheet has slope 0: sliding the top edge sideways changes no area.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·math4.6.1</span><span class="ph understand">understand</span>What is the slope of a determinant by its whole grid, and how does rewriting a number as a middle sum give slopes by a grid?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28math47">
+  <h2 class="sthead"><span class="stno">28math47</span>Land Between Contour Lines</h2>
+  <p data-pid="53c1f6">Randy’s map shows a round hill with height h = 100 − r²/100 metres at r metres from the top, and a contour line every 10 m. How much land lies between two neighbouring contour lines?</p>
+  <pre class="lines" data-k="ember" data-label="this page: the round hill">
+|\nabla h| = \tfrac{r}{50} @@ the uphill vector (28g1)
+\text{contour at height } t:\ \text{a circle of length } 2\pi r @@ r fixed by t
+\textstyle\oint \tfrac{ds}{|\nabla h|} = 2\pi r \cdot \tfrac{50}{r} = 100\pi @@ the same at every height
+\htmlClass{new}{1000\pi \approx 3142\ \text{m}^2 \text{ between each pair}} @@ times the 10 m step
+  </pre>
+  <p data-pid="53418f">Why: near a point, contours a height dt apart lie dt/|∇h| apart on the ground, because height climbs fastest across them, at the rate |∇h| (28g1). A patch ds along a contour and one step across it has area ds · dt/|∇h|. Totalling those patches is 28k’s change of variables, with the height t and the length s along the contour as the new measures. Check: the land inside height t is πr² = 100π(100 − t).</p>
+  <p data-pid="b87325">Slicing technique: <b>to total g over a region, slice it along the level curves of a smoothly sloped f whose uphill vector is never 0 there: the total of g|∇f| over the region equals the total over t of the line total of g along the level curve f = t; with g = 1/|∇f|, the area is the total over t of the line total of 1/|∇f|.</b> With f the distance from a point, |∇f| = 1, and the area of a disc is the total of 2πr, 28o2’s round slabs.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·math4.7.1</span><span class="ph understand">understand</span>How does slicing a region along the level curves of a function turn a total over the region into totals along curves, and where does the size of the uphill vector come in?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28math48">
+  <h2 class="sthead"><span class="stno">28math48</span>A Solid Bounded by Its Three Shadows</h2>
+  <p data-pid="539b35">Mike carves a block of wood and photographs it from straight above, from the front and from the side. The three shadows have areas 12, 15 and 20 cm². Without measuring the block, its volume is at most √(12 · 15 · 20) = 60 cm³, and a box 3 by 5 by 4 cm with faces along the camera directions has exactly those shadows and that volume.</p>
+  <p data-pid="e23f03">From here on, a solid’s <i>shadow</i> on a coordinate plane is the set of points of the plane straight below some point of the solid. Write f(y, z), g(x, z), h(x, y) for the functions that are 1 on each shadow and 0 off it. 18b’s product bound holds for totals too, (∫uv)² ≤ ∫u² ∫v², by the same proof, since ∫(u − tv)² is never below 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two uses of the product bound">
+V \le \textstyle\iiint f(y,z)\,g(x,z)\,h(x,y) @@ each point of the solid has all three
+\textstyle\int g\,h\,dx \le G(z)^{1/2}H(y)^{1/2} @@ G, H: totals of g, h along x
+V \le \textstyle\iint f\,G^{1/2}H^{1/2} \le A_1^{1/2}\big(\iint G\,H\big)^{1/2} @@ the bound again, over y, z
+\htmlClass{new}{V^2 \le A_1A_2A_3} @@ total of G is A₂, of H is A₃
+  </pre>
+  <p data-pid="2da68e">Three-shadows technique: <b>the volume of a solid is at most the square root of the product of its three shadow areas, with equality for a box whose faces lie along the axes.</b> Every line along an axis that meets the solid crosses its surface at least twice, and no patch of surface casts a shadow larger than itself, so each shadow is at most half the surface area S, and V is at most (S/2) to the power 3/2. For a ball of radius 1 that reads 4.19 against 5.57.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·math4.8.1</span><span class="ph understand">understand</span>How do a solid’s three shadow areas bound its volume, and which solids reach the bound?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28math49">
+  <h2 class="sthead"><span class="stno">28math49</span>Moves to Watch Out For</h2>
+  <p data-pid="eb12c6">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\big(\tfrac{\partial x}{\partial y}\big)_z\big(\tfrac{\partial y}{\partial z}\big)_x\big(\tfrac{\partial z}{\partial x}\big)_y = 1\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; each slope holds a different quantity still, so the product is −1 (28math41)
+M_y \ne N_x, \text{ so no level curves}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a factor in one letter alone may make it pass (28math42)
+\text{real energy} = \text{ideal energy}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; near enough only when the gas is spread thin; the departure says by how much (28math43)
+\text{pay every input its slope, and profit is left}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; with scaling of power one, nothing is left over (28math44)
+\nabla(x^{\mathsf T}Ax) = 2Ax\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only when A equals its side-turn; in general (A + Aᵀ)x (28math45)
+\tfrac{\partial \det A}{\partial A} = \det A \cdot A^{-1}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the undoing must be turned on its side: (A⁻¹)ᵀ (28math46)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·math4.9.1</span><span class="ph understand">understand</span>Which move above forgets to turn a grid on its side, and how does the expansion along a row show where the side-turn comes from?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">28·math4.10.1</span><span class="tagq">do</span>Find the pressure climb per degree for a sealed liquid of your choice from its swelling and squeezing figures, and say which figure matters more.</div>
+  <div class="chq"><span class="chid">28·math4.10.2</span><span class="tagq">make</span>Make a step equation that fails the level test but is mended by a factor in one letter alone, and draw its level curves.</div>
+  <div class="chq"><span class="chid">28·math4.10.3</span><span class="tagq">converse</span>Scaling with power k gives the sum of inputs times partial slopes equal to k times the function. Decide whether a smooth function with that sum property at every point must scale with power k.</div>
+  <div class="chq"><span class="chid">28·math4.10.4</span><span class="tagq">edge</span>Let the solid be a ball, then a long thin rod along an axis, then a rod along a diagonal, and compare each volume with the three-shadows bound.</div>
+  <div class="chq"><span class="chid">28·math4.10.5</span><span class="tagq">open</span>For square grids whose entries are all plus one or minus one, nobody knows whether a grid reaching the largest possible determinant exists in every size that is a multiple of four. Say how slopes of the determinant by its entries could guide a search, and why they cannot settle the question.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r28math3.html">← 28·math3 · what do orbits of plane maps draw?</a><a href="r28mech2.html">28·mech2 · how does heat leave through fins and glow? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="e0e0e6">The three-slopes technique is the <b>triple product rule</b>, also the <b>cyclic relation</b> or <b>Euler’s chain relation</b>; α is the <b>thermal expansion coefficient</b> and κ the <b>isothermal compressibility</b>. A level equation is an <b>exact differential equation</b>, φ its <b>potential function</b>, and μ an <b>integrating factor</b>; the level curves of the no-heat squeeze are <b>adiabats</b>, T V^(γ − 1) constant. A departure is a <b>departure function</b> or <b>residual property</b>, measured from the <b>ideal gas reference state</b>; the corrected law is the <b>van der Waals equation</b>. A function that scales with power k is <b>homogeneous of degree k</b>, a polynomial of that kind a <b>homogeneous polynomial</b>, and the scaling technique is <b>Euler’s rule for homogeneous functions</b>; output used up by its inputs’ payments is <b>product exhaustion</b> under <b>constant returns to scale</b>, and Claire’s rule is a <b>Cobb-Douglas</b> function. Slopes by a vector or a grid are <b>matrix calculus</b>; the column and row choices are <b>denominator layout</b> and <b>numerator layout</b>; the slope of det A is <b>Jacobi’s formula</b>, C the <b>cofactor matrix</b> and its side-turn the <b>adjugate</b>; rewriting as a middle sum is the <b>trace trick</b>; AᵀAx = Aᵀb are the <b>normal equations</b>. The slicing technique is the <b>coarea formula</b>, slicing along <b>level sets</b>. The three-shadows technique is the <b>Loomis-Whitney inequality</b>, its last step a weak <b>isoperimetric inequality</b>, and the product bound for totals the <b>Cauchy-Schwarz inequality</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="6890f3">Leonhard Euler used the scaling rule in his calculus of 1755, and Philip Wicksteed read it as payments using up output in 1894; Charles Cobb and Paul Douglas fitted their rule in 1928. Alexis Clairaut and Euler used integrating factors in the 1730s and 1740s. Johannes van der Waals gave the corrected law in 1873, and James Clerk Maxwell the cross relations in 1871. Carl Jacobi gave the slope of a determinant in 1841. Herbert Federer proved the slicing formula in its general form in 1959. Lynn Loomis and Hassler Whitney published the three-shadows bound in 1949.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>28·phys6 · How Does Flow Go Round an Obstacle?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r28phys5.html">← 28·phys5 how do coils measure and shape a field?</a><a href="r28phys7.html">next: 28·phys7 which heat quantities hang together? →</a></p>
+  <div class="tags"><span class="tag vcls">fluids</span><span class="tag phys">28·phys6 · physics</span></div>
+  <h1>How Does Flow Go Round an Obstacle?</h1>
+  <p data-pid="5c4bdd">How does flow go round an obstacle? 28phys3 found that a fluid with no friction keeps its circulation, so a flow started from rest has no swirl anywhere. 28p’s cross slopes then say such a flow is uphill from a function, and 28l’s spread says what that function must obey. This page builds flows from four pieces, a stream, a source, a sink and a swirl, and reads the speeds and pressures round a round post; puts a round post into any flow by one line of rung 26’s complex functions; finds how fast a ring of swirl travels; shows that the swirl-free flow has the least energy and the slow sticky flow the least rubbing; and sees why the first wobble to grow in a channel runs straight across the stream.</p>
+  <p class="gesture" data-pid="9d5ece">No swirl and no spread: then the flow is the slope of one function and the turning of another, and both obey a straight condition, so flows add. Build the flow from pieces, find the line that the fluid does not cross, and put a wall there. Pressure then follows the speed by 28phys1’s stream technique, and energy, rubbing and growth are compared by splitting a flow into its swirl-free part and the rest.</p>
+</header>
+
+<section class="class step" data-step="28phys61">
+  <h2 class="sthead"><span class="stno">28phys61</span>Two Functions for a Flow With No Swirl</h2>
+  <p data-pid="9100be">Jean watches a broad river run evenly at 1.5 m/s past the round nose of a long pier 2 m wide. The water started from rest long ago upstream, so by 28phys3 it carries no swirl. Take the flow as flat: the same at every depth, with velocity (P, Q) in the plane.</p>
+  <p data-pid="bb142c">No swirl is Py = Qx, so by 28p2 the flow is uphill from a function φ. Fixed density means no spread: the flux out of every small rectangle is 0 (28l), so Px + Qy = 0. Turn the velocity a quarter turn, to (−Q, P): its swirl is Px + Qy = 0, so it too is uphill from a function, ψ. From here on, φ is the flow’s <i>height function</i> and ψ its <i>flow-count function</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the two functions">
+P = \varphi_x,\ \ Q = \varphi_y @@ no swirl (28p2)
+P = \psi_y,\ \ Q = -\psi_x @@ no spread
+\varphi_{xx} + \varphi_{yy} = 0,\ \ \psi_{xx} + \psi_{yy} = 0 @@ both straight conditions
+\int_A^B (P\,dy - Q\,dx) = \psi(B) - \psi(A) @@ flow across a path from A to B
+\htmlClass{new}{\nabla\psi \cdot (P, Q) = 0} @@ the fluid runs along the level lines of ψ
+  </pre>
+  <p data-pid="1d484e">So the level lines of ψ are the stream lines, and the difference of ψ between two of them is the water passing between them per metre of depth. No water crosses a stream line, so any stream line can be made a wall. The conditions are straight, so flows add. Four pieces: a stream at U, a source sending out m square metres a second per metre of depth, a sink, its opposite, and 28phys3’s drain spin of circulation Γ.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the pieces, and Jean’s pier">
+\text{stream: } \varphi = Ux,\ \ \psi = Uy @@ 
+\text{source: } \varphi = \tfrac{m}{2\pi}\ln r,\ \ \psi = \tfrac{m}{2\pi}\theta @@ speed m/(2πr) outward
+\text{swirl: } \varphi = \tfrac{\Gamma}{2\pi}\theta,\ \ \psi = -\tfrac{\Gamma}{2\pi}\ln r @@ speed Γ/(2πr) round
+\text{stream + source: still at } r = \tfrac{m}{2\pi U} @@ upstream of the source
+\htmlClass{new}{\text{width} = \tfrac mU:\ \ m = 2 \times 1.5 = 3\ \text{m}^2\text{/s}} @@ the pier’s outline, still point 0.32 m ahead
+  </pre>
+  <p data-pid="2ca47e">Two-function technique: <b>a flat flow of fixed density with no swirl has a height function φ, whose slopes are the velocity, and a flow-count function ψ, whose level lines are the stream lines and whose difference between two of them is the flow passing between; both obey φxx + φyy = 0, so flows of streams, sources, sinks and swirls add, and any stream line may be made a wall.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·phys6.1.1</span><span class="ph understand">understand</span>What do the two functions of a swirl-free flow each tell you, and why can flows built from simple pieces be added?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28phys62">
+  <h2 class="sthead"><span class="stno">28phys62</span>Speeds and Pressures Round a Round Post</h2>
+  <p data-pid="0e8145">Upstream, the same river passes a round bridge post of radius a = 0.5 m. Put a source and an equal sink very close together on the stream’s line, and grow their strength as they close up: their pair, added to the stream, gives a stream line that is a circle. Its height function is φ = U(r + a²/r) cos θ, and the speed out of the circle r = a is 0, so the circle can be the post.</p>
+  <pre class="lines" data-k="ember" data-label="this page: round the post">
+\varphi = U\Big(r + \tfrac{a^2}{r}\Big)\cos\theta @@ stream plus the close pair
+\varphi_r = U\Big(1 - \tfrac{a^2}{r^2}\Big)\cos\theta = 0 \text{ at } r = a @@ nothing crosses the post
+\tfrac1r\varphi_\theta = -2U\sin\theta \text{ at } r = a @@ speed along the post
+p - p_\infty = \tfrac12\rho U^2(1 - 4\sin^2\theta) @@ the stream technique (28phys1)
+\htmlClass{new}{\text{front: } {+}1125\ \text{Pa};\ \ \text{sides: } {-}3375\ \text{Pa}} @@ ρ = 1000, U = 1.5
+  </pre>
+  <p data-pid="f28626">The water stops at the front and back of the post, and runs at twice the stream’s speed past its sides, where the pressure is lowest. The pressures at front and back are the same, and so are those on the two sides, so this flow puts no net push on the post at all. A real post feels a push because a thin sticky layer at its surface leaves the post behind the sides and the pressure at the back never recovers.</p>
+  <p data-pid="ae497a">Add a swirl of circulation Γ round the post: the speed along it becomes −2U sin θ + Γ/(2πa), so the two still points move round to where sin θ = Γ/(4πaU), and the water runs faster on one side than the other. The lopsided pressure that follows, and the sideways push it gives, are carried by 29mech.</p>
+  <p data-pid="682607">Round-post technique: <b>a stream U with a close source and sink pair gives φ = U(r + a²/r) cos θ, whose circle r = a is a stream line; the speed on it is 2U sin θ, the pressure ½ρU²(1 − 4 sin² θ) above the far pressure, still points at front and back and the lowest pressure at the sides, with no net push; an added swirl moves the still points round to sin θ = Γ/(4πaU).</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·phys6.2.1</span><span class="ph understand">understand</span>How are the speed and pressure round a round post found from a swirl-free flow, and why does that flow put no net push on the post?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28phys63">
+  <h2 class="sthead"><span class="stno">28phys63</span>Putting a Round Post Into Any Flow</h2>
+  <p data-pid="74188c">The two functions of footing 1 obey φx = ψy and φy = −ψx, which is 26d’s two-ways condition. So f = φ + iψ, a function of z = x + iy, has a complex slope, and f′ = P − iQ. From here on, f is the flow’s <i>joined function</i>. The pieces become Uz, (m/2π) log z and −(iΓ/2π) log z, and footing 2’s post is U(z + a²/z).</p>
+  <p data-pid="b20423">Sarah’s post of radius a = 0.5 m stands in still water 1.5 m from an upright pipe, pierced with holes from bed to surface, that pours out m square metres a second per metre of depth. Without the post the flow is f(z) = (m/2π) log(z − b). Here is a way to add the post to any flow whose trouble points all lie outside it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the post added">
+w(z) = f(z) + \overline{f\big(a^2/\bar z\big)} @@ add the flipped flow
+|z| = a:\ \ a^2/\bar z = z \Rightarrow w = f + \bar f = 2\,\text{Re}\,f @@ real on the circle
+\psi = \text{Im}\,w = 0 \text{ on } |z| = a @@ the circle is a stream line
+f = Uz:\ \ w = U\Big(z + \tfrac{a^2}{z}\Big) @@ footing 2 again
+f = \tfrac{m}{2\pi}\log(z - b): @@ Sarah’s pipe
+w = \tfrac{m}{2\pi}\Big[\log(z - b) + \log\Big(z - \tfrac{a^2}{b}\Big) - \log z\Big] @@ up to a constant
+\htmlClass{new}{z = ia:\ |w'| = \tfrac{1.2\,m}{2\pi} \approx 0.19\,m} @@ without the post 0.10 m
+  </pre>
+  <p data-pid="a0fe5b">The flip of a²/z̄ is 25f2’s inside-out map scaled to the post: it swaps the inside of the circle and the outside and keeps the circle. So the new term has its trouble points inside the post, where there is no water, and it fades to a constant far away, so the far flow is unchanged. For the pipe, the post acts as a second pipe at a²/b, 0.17 m from its centre, and a sink of the same strength at the centre. At the top of the post the water runs nearly twice as fast as the pipe alone would drive it.</p>
+  <p data-pid="2bad5e">Circle technique: <b>if a flat swirl-free flow has joined function f with every trouble point outside the circle |z| = a, then w(z) = f(z) + the flip of f(a²/z̄) is the flow with a round post of radius a added: on the circle w is real, so the circle is a stream line, the added term’s trouble points lie inside the post, and far away the flow is unchanged.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·phys6.3.1</span><span class="ph understand">understand</span>Why does adding the flipped flow evaluated at the inside-out point put a round post into a flow, and what conditions must the flow meet?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28phys64">
+  <h2 class="sthead"><span class="stno">28phys64</span>How Fast a Ring of Swirl Travels</h2>
+  <p data-pid="4a5928">Mike fills a cardboard box with stage fog and taps its back. Rings of fog leave the round hole in the front and glide across the room, keeping their shape. Each is a ring of swirl: the air turns round a thin core bent into a circle. Its circulation is kept (28phys3), and the rest of the ring carries each piece of the core along.</p>
+  <p data-pid="2194e7">Start with two straight swirls, opposite ways, 2R apart: a slice through the ring. Each moves the other at 28phys3’s speed Γ/(2πr) with r = 2R, so the pair travels at Γ/(4πR). Bent into a ring, the near parts of the core push harder, and the sum, by 28phys51’s piece-by-piece rule with swirl in place of current, adds a term growing with the log of the ring’s radius over its core’s. That sum is taken as given here.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s ring">
+\text{straight pair: } U = \tfrac{\Gamma}{2\pi(2R)} = \tfrac{\Gamma}{4\pi R} @@ 
+\text{ring: } U = \tfrac{\Gamma}{4\pi R}\Big(\ln\tfrac{8R}{a} - \tfrac14\Big) @@ thin core of even swirl
+R = 0.05,\ a = 0.005,\ \Gamma = 0.1 @@ 
+U = \tfrac{0.1}{0.628}\,(4.38 - 0.25) @@ 
+\htmlClass{new}{U \approx 0.66\ \text{m/s}} @@ a thinner core goes faster
+  </pre>
+  <p data-pid="d0fb53">A fat ring whose core fills a whole ball is the other extreme. Inside a ball of radius a, let the swirl grow in proportion to the distance s from the axis, (15U/(2a²)) s. Then the flow outside the ball is exactly the swirl-free flow past a ball, and the ball travels at U, carrying its air with it. Adding the swirl over the half disc on one side of the axis gives its circulation.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the swirling ball">
+\Gamma = \tfrac{15U}{2a^2}\iint s\,dA = \tfrac{15U}{2a^2}\cdot\tfrac{2a^3}{3} @@ over the half disc (28o)
+= 5Ua \Rightarrow U = \tfrac{\Gamma}{5a} @@ 
+\htmlClass{new}{a = 0.05,\ \Gamma = 0.1:\ U = 0.4\ \text{m/s}} @@ slower than the thin ring
+  </pre>
+  <p data-pid="c9d28c">The ball’s swirl over distance from the axis is the same everywhere inside it. That is what a closed eddy settles to when stickiness is very small: in a steady flat eddy the swirl becomes even across it, and in a round one the swirl over distance from the axis does (not yet revisited). Ring technique: <b>a ring of swirl of circulation Γ, radius R and thin core a travels along its axis at about (Γ/(4πR))(ln(8R/a) − ¼), faster for a thinner core, while a ball of radius a whose swirl grows with distance from the axis travels at Γ/(5a); in both the circulation is kept, so a ring that widens slows.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·phys6.4.1</span><span class="ph understand">understand</span>What sets the speed of a ring of swirl, and how does a thin-cored ring compare with a ball whose swirl fills it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28phys65">
+  <h2 class="sthead"><span class="stno">28phys65</span>The Least Energy and the Least Rubbing</h2>
+  <p data-pid="c7a671">Evita starts a round post of radius a moving at U through a still pond. The water starts from rest, so by 28phys3 its flow is swirl-free: φ = −Ua² cos θ/r round the moving post. Its moving energy, by 28l’s spread technique on φ∇φ, is a total round the post’s surface alone.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the water’s energy">
+\text{spread of } \varphi\nabla\varphi = |\nabla\varphi|^2 @@ φ obeys footing 1’s condition
+E = \tfrac12\rho\iint|\nabla\varphi|^2 = -\tfrac12\rho\oint_{r = a}\varphi\,\varphi_r\,a\,d\theta @@ spread technique (28l)
+= \tfrac12\rho\,U^2a^2\int_0^{2\pi}\cos^2\theta\,d\theta @@ φ = −Ua cos θ, φ_r = U cos θ
+\htmlClass{new}{E = \tfrac12(\rho\pi a^2)U^2} @@ carried mass: all the displaced water
+  </pre>
+  <p data-pid="e76e13">24phys24 found a ball carries half its displaced water and held its reason in trust for rung 28: the same total round a ball’s surface gives the half. Why does the water take this flow? Among all the flows with no spread that match the post’s motion at its surface, the swirl-free one has the least moving energy. Split any such flow as ∇φ + w, with no spread in w and w running along the surface.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why swirl-free is least">
+|v|^2 = |\nabla\varphi|^2 + 2\nabla\varphi\cdot w + |w|^2 @@ 
+\nabla\varphi\cdot w = \text{spread of } (\varphi w) @@ w has no spread
+\iint \text{spread of } (\varphi w) = \oint \varphi\,w\cdot n = 0 @@ w runs along the walls
+\htmlClass{new}{E(v) = E(\nabla\varphi) + \tfrac12\rho\iint|w|^2} @@ never less
+  </pre>
+  <p data-pid="b22b68">In thick slow honey the flow obeys a different least. Among all flows with no spread and the same speeds at the walls, the slow sticky flow makes the least heat by rubbing; its proof is the same split, with rubbing measured by how fast the flow stretches each small piece, and is carried by rung 33. Least-flow technique: <b>a swirl-free flow has less moving energy than any other flow with no spread that matches it at the walls, since the other differs by a part w whose cross term totals to 0; the energy round a moving round post is ½ρπa²U², so it carries all its displaced water; a slow sticky flow, likewise, makes the least heat by rubbing.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·phys6.5.1</span><span class="ph understand">understand</span>Why does the swirl-free flow have less energy than any other flow matching the same walls, and what does the slow sticky flow make least instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28phys66">
+  <h2 class="sthead"><span class="stno">28phys66</span>The Wobble That Runs Straight Across Grows First</h2>
+  <p data-pid="cdea33">Terry runs water between two wide flat glass plates and raises the speed. The smooth flow begins to wobble, and the first wobbles to grow are waves whose crests run straight across the stream, not slanted. From here on, a wobble whose crests run square to the stream is a <i>flat wobble</i>, and one whose crests are turned at θ from that is a <i>slanted wobble</i>. The number Re = ρvL/μ of 17mech4 measures the speed against the stickiness.</p>
+  <p data-pid="870f85">A slanted wobble is stretched only by the stream’s part across its crests, U cos θ; the part along its crests carries it sideways and changes nothing in it. So a slanted wobble at Re behaves like a flat wobble at Re cos θ. If a slanted wobble grows at Re, a flat one already grows at the lower Re cos θ: as the speed rises, a flat wobble always grows first.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s channel">
+\text{slanted at } \theta,\ \text{Re} \ \sim\ \text{flat at Re}\cos\theta @@ only the part across the crests
+\text{flat wobble first grows at } 5772 @@ half-height and centre speed
+\htmlClass{new}{\theta = 60^\circ:\ \tfrac{5772}{\cos 60^\circ} = 11\,544} @@ twice the speed
+  </pre>
+  <p data-pid="39f8e9">Finding the 5772 itself needs the full sums for small wobbles in a sticky flow, carried by rung 33. Real channels often turn rough near an Re of 1000 to 2000, through wobbles too large for those sums to follow (not yet revisited). Flat-wobble technique: <b>in a steady flow between parallel walls a wobble slanted at θ to the square-across direction feels only the stream’s part U cos θ, so it behaves like a flat wobble at Re cos θ; hence among small wobbles a flat one is always the first to grow as the speed rises.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·phys6.6.1</span><span class="ph understand">understand</span>Why does a slanted wobble behave like a flat wobble at a lower Re, and what does that say about which wobble grows first?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28phys67">
+  <h2 class="sthead"><span class="stno">28phys67</span>Moves to Watch Out For</h2>
+  <p data-pid="e95814">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\psi_B - \psi_A \text{ is the speed between}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it is the flow passing between the two stream lines per metre of depth (28phys61)
+\text{the swirl-free stream pushes the post downstream}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; front and back pressures match, so it gives no net push (28phys62)
+w = f(z) + f\big(a^2/z\big)\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the flip is needed to make w real on the circle (28phys63)
+\text{a fatter ring of the same circulation is faster}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a thicker core goes slower; the swirling ball slowest (28phys64)
+\text{in honey the flow takes the least energy}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; slow sticky flow makes the least heat by rubbing, not the least energy (28phys65)
+\text{slanted wobbles grow first: they see more}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; they feel only U cos θ, so a flat one grows first (28phys66)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·phys6.7.1</span><span class="ph understand">understand</span>Which move above leaves out the flip when putting a round post into a flow, and what goes wrong on the circle without it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">28·phys6.8.1</span><span class="tagq">do</span>Build a flow from a stream and a swirl round a round post, find where its still points sit for a chosen circulation, and say what happens once the swirl is too strong for them to stay on the post.</div>
+  <div class="chq"><span class="chid">28·phys6.8.2</span><span class="tagq">make</span>Make a flow of your own from sources, sinks and swirls whose stream lines include a closed curve, and say what shape of obstacle it describes.</div>
+  <div class="chq"><span class="chid">28·phys6.8.3</span><span class="tagq">converse</span>A flow with no swirl and no spread has a joined function with a complex slope. Say whether every function with a complex slope describes such a flow, and what flow the function z² describes.</div>
+  <div class="chq"><span class="chid">28·phys6.8.4</span><span class="tagq">edge</span>Say what happens to the speed of a thin ring of swirl as its core is made thinner and thinner for the same radius and circulation, and why a real ring cannot follow that.</div>
+  <div class="chq"><span class="chid">28·phys6.8.5</span><span class="tagq">open</span>Real flows between walls often turn rough well below the speed at which any small wobble grows. Say what you think carries them there, and what measurement would show it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r28phys5.html">← 28·phys5 · how do coils measure and shape a field?</a><a href="r28phys7.html">28·phys7 · which heat quantities hang together? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="14cd6c">A swirl-free flow is a <b>potential flow</b> or <b>irrotational flow</b>; the height function is the <b>velocity potential</b>, the flow-count function the <b>stream function</b>, and the condition they obey <b>Laplace’s equation</b>. The pieces are the <b>uniform flow</b>, <b>source</b>, <b>sink</b> and <b>point vortex</b>; stream and source make a <b>Rankine half-body</b>, and the close pair a <b>doublet</b>. That a swirl-free flow puts no push on a body is <b>d’Alembert’s paradox</b>, and the sticky layer that breaks it the <b>boundary layer</b> and its <b>separation</b>; the sideways push of an added swirl is the <b>Kutta-Joukowski</b> lift and the <b>Magnus effect</b>. The joined function is the <b>complex potential</b>, and adding the flipped flow the <b>Milne-Thomson circle</b> result; the image pipe and centre sink are an <b>image system</b>. A ring of swirl is a <b>vortex ring</b>, and the swirling ball <b>Hill’s spherical vortex</b>; the even swirl in closed eddies is the <b>Prandtl-Batchelor</b> result. The least energy is <b>Kelvin’s minimum energy</b> result, the least rubbing <b>Helmholtz’s minimum dissipation</b> result, the slow sticky flow <b>Stokes flow</b> or <b>creeping flow</b>, and the carried mass the <b>added mass</b>. The flat wobble growing first is <b>Squire’s</b> result; the flat wobbles are <b>Tollmien-Schlichting waves</b>, and 5772 the <b>critical Reynolds number</b> of <b>plane Poiseuille flow</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="b64aa3">Leonhard Euler and Joseph-Louis Lagrange used the velocity potential in the 1750s and after, and Lagrange introduced the stream function in 1781. Jean le Rond d’Alembert found his paradox in 1752. William Rankine built bodies from sources and sinks in the 1860s. Louis Milne-Thomson gave the circle result in 1940. Hermann von Helmholtz studied vortex motion in 1858, and Lord Kelvin found the speed of a thin vortex ring in 1867 as well as the least-energy result; Helmholtz gave the least-dissipation result in 1868. Micaiah Hill described his spherical vortex in 1894. Ludwig Prandtl stated the even swirl in closed eddies in 1904, and George Batchelor proved it in 1956. Herbert Squire published his result in 1933. Steven Orszag computed 5772 in 1971.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

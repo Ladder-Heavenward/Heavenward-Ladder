@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>28·econ5 · Should You Spend Now or Later?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r28econ4.html">← 28·econ4 what does a budget reveal about taste?</a><a href="r28logi2.html">next: 28·logi2 how does a search close in on the best point? →</a></p>
+  <div class="tags"><span class="tag vcls">labour and households</span><span class="tag econ">28·econ5 · economics</span></div>
+  <h1>Should You Spend Now or Later?</h1>
+  <p data-pid="0e5d77">Should you spend now or later? A student deciding whether to borrow against next year’s pay, two owners of a farm deciding how much to plant, a worker handed a windfall, a country deciding how many machines to keep, and a state deciding whether to tax interest all weigh now against later. This page treats this year and next as two goods, with the interest rate setting their price ratio, so 28econ1’s touching point and rung 28’s gradients that line up (28g2) do the work. It finds the best plan for two years, shows that a firm should invest by the market rate whatever its owners want, spends evenly over a lifetime, follows young and old living side by side, finds a planner’s path for growth, and shows why a steady tax on interest grows with time. It counts later money now as 15econ2 did.</p>
+  <p class="gesture" data-pid="6c7c92">Put every payment on the same day by counting it now, and the many years become one budget line. Then set the worth of one more unit now equal to the worth of one more later, scaled by patience and by one plus the rate. Where production, generations or taxes enter, ask what plays the part of the rate, and whether the plan settles to a rest.</p>
+</header>
+
+<section class="class step" data-step="28econ51">
+  <h2 class="sthead"><span class="stno">28econ51</span>This Year and Next as Two Goods</h2>
+  <p data-pid="685132">Claire earns 50 this year and will earn 60.5 next year. She can borrow or lend at 10%. A dollar now trades for 1.1 next year, so a unit of next year’s spending costs 1/1.1 of a unit now: the interest rate sets the price ratio of the two goods. Her budget line holds every plan whose worth now (15econ2) is the worth now of her pay.</p>
+  <pre class="lines" data-k="ember" data-label="this page: worth ln c₁ + 0.75 ln c₂">
+c_1 + \tfrac{c_2}{1.1} = 50 + \tfrac{60.5}{1.1} = 105 @@ the lifetime budget
+c_1 = \tfrac{105}{1.75} = 60,\ \ \tfrac{c_2}{1.1} = 45 @@ 28econ1’s shares, 1 to 0.75
+\htmlClass{new}{\text{borrows } 10,\ \ c_2 = 60.5 - 11 = 49.5} @@ 
+  </pre>
+  <p data-pid="fe3437">From here on, the <i>patience weight</i> β is the worth set on next year’s satisfaction against this year’s: Claire’s is 0.75. At the touching point she would swap next year for now at the price 1 + r.</p>
+  <pre class="lines" data-k="ember" data-label="this page: any worth u(c₁) + βu(c₂)">
+u\prime(c_1) = \lambda,\ \ \beta u\prime(c_2) = \tfrac{\lambda}{1 + r} @@ lined up (28g2)
+\htmlClass{new}{u\prime(c_1) = \beta(1 + r)\,u\prime(c_2)} @@ 
+  </pre>
+  <p data-pid="50b443">Now-or-later technique: <b>with this year and next as two goods and 1 + r as the price of a unit now in units next year, the best plan spends the worth now of all its pay and sets the worth of one more unit now equal to β(1 + r) times the worth of one more next year; since that worth only falls, spending rises over time when β(1 + r) is above 1 and falls when it is below.</b> Claire’s β(1 + r) is 0.825, and her spending falls from 60 to 49.5.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·econ5.1.1</span><span class="ph understand">understand</span>How does the interest rate act as a price between this year and next, and what does the best plan set equal at the touching point?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28econ52">
+  <h2 class="sthead"><span class="stno">28econ52</span>Invest by the Market Rate, Whatever the Owners Want</h2>
+  <p data-pid="a1490e">Joy and Mike own a farm with 100 of seed and cash this year. Planting I of it brings 20√I next year, and the rest is theirs now. Money can be borrowed or lent at 25%. Joy is patient and Mike is not. Without borrowing or lending they would quarrel: Mike wants to plant less and eat more now.</p>
+  <p data-pid="f8aa09">With a market, each plan has a worth now, and a larger worth now moves every owner’s budget line outward (28econ51), whatever her patience. So both want the plan of greatest worth now.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the plan’s worth now">
+100 - I + \tfrac{20\sqrt I}{1.25} @@ kept now plus harvest counted now
+-1 + \tfrac{10}{1.25\sqrt I} = 0 \Rightarrow \sqrt I = 8 @@ slope 0 (14a)
+\htmlClass{new}{I = 64:\ 36 + \tfrac{160}{1.25} = 164} @@ I = 36 or 100 gives 160
+\tfrac{10}{\sqrt{64}} = 1.25 @@ the last dollar planted returns 1 + r
+  </pre>
+  <p data-pid="ce45ba">Each owner then takes her half, 82 now, and borrows or lends along her own budget line to her own touching point: Joy lends, Mike borrows. The farm’s choice and the owners’ choices come apart.</p>
+  <p data-pid="e53a91">Separation technique: <b>when money can be borrowed and lent at one rate r, a firm should invest until the last unit invested returns 1 + r, the plan of greatest worth now, whatever its owners’ patience; each owner then borrows or lends along a budget line through that worth to her own best plan.</b> It is 15econ6’s own rate set against the going rate, unit by unit. When borrowing costs more than lending, the separation fails and patience matters again.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·econ5.2.1</span><span class="ph understand">understand</span>Why should a firm’s investment be set by the market rate and not by its owners’ patience, and how do the owners then reach their own plans?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28econ53">
+  <h2 class="sthead"><span class="stno">28econ53</span>Spending Evenly Over a Lifetime</h2>
+  <p data-pid="7248e5">Sarah has 40 working years ahead, a rate of 5%, and patience with β(1 + r) = 1. 28econ51’s line, year by year, says the worth of one more unit is the same in every year; since that worth only falls, spending is the same in every year.</p>
+  <pre class="lines" data-k="ember" data-label="this page: β(1 + r) = 1">
+u\prime(c_t) = \beta(1 + r)\,u\prime(c_{t+1}) = u\prime(c_{t+1}) @@ 
+c_t = c_{t+1} @@ u′ only falls, so it is one-to-one
+\htmlClass{new}{c = \tfrac{rW}{1 - (1 + r)^{-T}}} @@ 15econ3’s even payment
+  </pre>
+  <p data-pid="bd201b">From here on, <i>lasting income</i> is that even payment: what wealth and all future pay, counted now as W, would support each year for T years. A windfall of 10 000 raises lasting income only by the even payment it buys; a raise of 1 000 a year for all 40 years raises it by 1 000.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a windfall against a raise">
+\tfrac{0.05 \times 10\,000}{1 - 1.05^{-40}} \approx 583 @@ a year more, from the windfall
+\htmlClass{new}{\text{raise of } 1\,000 \text{ a year: } 1\,000 \text{ more}} @@ 
+  </pre>
+  <p data-pid="46361a">Lasting-income technique: <b>with β(1 + r) = 1 the best plan spends the same each year, the even payment whose worth now equals wealth plus the worth now of all future pay; so spending answers a lasting change in pay in full and a one-off windfall only by the even payment it buys.</b> Measured households spend more of a windfall soon after it comes than this plan says, which models where borrowing is limited try to explain (not yet revisited).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·econ5.3.1</span><span class="ph understand">understand</span>Why does a shopper whose patience exactly offsets the rate spend the same every year, and how does that make a windfall differ from a lasting raise?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28econ54">
+  <h2 class="sthead"><span class="stno">28econ54</span>Young and Old Side by Side</h2>
+  <p data-pid="9a9afc">Each generation lives two spans. Young, it works for a wage w and saves; old, it lives on its savings with interest. Young and old live side by side, and the savings of today’s young are the machines tomorrow’s young work with. Output per worker is k^⅓ (25econ1), machines wear out in one span, and every generation has as many workers as the last.</p>
+  <pre class="lines" data-k="ember" data-label="this page: worth ln c₁ + 0.6 ln c₂">
+s = \tfrac{0.6}{1.6}\,w = \tfrac38 w @@ 28econ51’s shares; the second is saved
+w = \tfrac23 k^{1/3} @@ pay is two thirds of output (25econ1)
+k_{t+1} = \tfrac38 \times \tfrac23\,k_t^{1/3} = \tfrac14 k_t^{1/3} @@ 
+\htmlClass{new}{k^* = \tfrac18,\ \ 1 + r = \tfrac13 k^{*-2/3} = \tfrac43} @@ the rest
+  </pre>
+  <p data-pid="6ab2a3">The rest holds: the slope of ¼k^⅓ at k* = ⅛ is 1/12 times 4, a third, below 1, so it is a resting place that holds (24m1). 25econ3 saved a fixed share; here saving comes from each generation’s own two-span plan.</p>
+  <p data-pid="fabd1d">The market need not keep the right number of machines. Steady spending per worker, k^⅓ − k, is greatest where the slope of output is 1, that is where the return r is 0, the growth of the workforce. Here r is a third, so there are fewer machines than that. But with more patience the steady r can fall below the growth of the workforce: then there are too many machines, and a transfer from each young generation to each old one, kept up forever, makes every generation better off.</p>
+  <p data-pid="30a76b">Two-generation technique: <b>when each generation works young and lives on its savings old, the savings of the young are the next span’s machines, so machines follow k_{t+1} = s(w(k_t)), with s set by each generation’s own plan; the rest this reaches can hold more machines than the most steady spending needs, when its return is below the growth of the workforce, and then a transfer from each young generation to each old one makes every generation better off.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·econ5.4.1</span><span class="ph understand">understand</span>How do the savings of the young become the machines of the next span, and when can such an economy hold too many machines?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28econ55">
+  <h2 class="sthead"><span class="stno">28econ55</span>A Planner’s Path for Growth</h2>
+  <p data-pid="e308de">A planner picks a whole path of spending for an economy, weighting year t by β^t, with output f(k) = k^⅓ per worker, a share δ = 6% of the machines wearing out each year, and machines k_{t+1} = f(k_t) + (1 − δ)k_t − c_t. Each year’s limit gets a multiplier μ_t of its own (28econ2), and every c_t and k_{t+1} is a knob (28a2).</p>
+  <pre class="lines" data-k="ember" data-label="this page: one limit a year">
+\beta^tu\prime(c_t) = \mu_t @@ slope in c_t
+\mu_t = \mu_{t+1}\,\big(1 + f\prime(k_{t+1}) - \delta\big) @@ slope in k_{t+1}
+\htmlClass{new}{u\prime(c_t) = \beta\,(1 + f\prime - \delta)\,u\prime(c_{t+1})} @@ f′ at k_{t+1}
+  </pre>
+  <p data-pid="4f3f4f">It is 28econ51’s line with the machines’ own return, net of wear, in place of the market rate. At a rest spending is steady, so β(1 + f′(k*) − δ) = 1. Take β = 1/1.04.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the rest">
+f\prime(k^*) = 0.04 + 0.06 = 0.10 @@ impatience plus wear
+\tfrac13 k^{-2/3} = 0.1 \Rightarrow k^* = (\tfrac{10}{3})^{3/2} \approx 6.1 @@ 
+\text{most steady spending: } f\prime = \delta,\ k \approx 13.1 @@ slope of f(k) − δk is 0
+\htmlClass{new}{\text{impatience keeps fewer machines}} @@ 
+  </pre>
+  <p data-pid="8efc53">Near the rest the pair of machines and spending moves as in 27i’s pictures, and the rest turns out to be a saddle (27i2): from each start one level of spending leads to the rest, and every other runs away from it. The planner picks that one. The same path in unbroken time is carried by rung 29’s best-path equation (29g1).</p>
+  <p data-pid="27c188">Planner’s-path technique: <b>a planner who weights year t by β^t sets the worth of one more unit spent now equal to β times one plus the machines’ return net of wear, times the worth of one more next year; at the rest f′(k*) = 1/β − 1 + δ, so impatience keeps fewer machines than the most steady spending would need, and from each start one path of spending leads to the rest.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·econ5.5.1</span><span class="ph understand">understand</span>What does a planner who weights later years less set equal from one year to the next, and why does impatience keep fewer machines at the rest?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28econ56">
+  <h2 class="sthead"><span class="stno">28econ56</span>A Tax on Interest Grows With Time</h2>
+  <p data-pid="ce48bc">Terry saves 1 now to spend in t years. Interest is 10%, and a tax takes half of it each year, so his saving grows at 5%. Set what an untaxed saver would get against what he gets.</p>
+  <pre class="lines" data-k="ember" data-label="this page: untaxed over taxed, t years on">
+t = 1:\ \tfrac{1.1}{1.05} \approx 1.05 @@ like a 5% tax on that spending
+t = 10:\ \big(\tfrac{1.1}{1.05}\big)^{10} \approx 1.59 @@ 
+\htmlClass{new}{t = 30:\ \big(\tfrac{1.1}{1.05}\big)^{30} \approx 4.04} @@ like a tax of about 304%
+  </pre>
+  <p data-pid="3661e0">So one steady tax on interest acts as a tax on later spending whose rate grows without bound as the date gets later. 28econ25 gave the rule for taxes that raise a set sum with least harm: each taxed good shrinks by the same share, and more is taxed on goods that go with free time. Spending in year 30 and in year 31 of a long steady life are alike in every way that rule weighs, yet the tax on interest takes much more from the later one.</p>
+  <p data-pid="21d9c4">So in a model where tastes, pay and the economy all settle to a steady rest, the best tax on interest in the long run is zero: the sum is better raised from pay or from spending. The planner’s full argument needs the best-path equation of rung 29; the compounding is the heart of it.</p>
+  <p data-pid="9fa5d7">Change one premise and the result fails. If spending when old goes with free time, since the old work less, 28econ25’s rule asks for a higher tax on later spending, which is what a tax on interest is. Models with two-span lives (28econ54) or limits on borrowing often find a best tax on interest above zero (not yet revisited).</p>
+  <p data-pid="b4e52a">Compounding-wedge technique: <b>a steady tax at rate τ on interest at rate r acts as a tax on spending t years ahead of ((1 + r)/(1 + (1 − τ)r))^t − 1, which grows without bound with t; so in a model that settles to a steady rest the best long-run tax on interest is zero, and the result fails when later spending goes with free time or when the model does not settle.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·econ5.6.1</span><span class="ph understand">understand</span>Why does a steady tax on interest act like a tax on later spending that grows with the date, and which premise of the long-run result can make it fail?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28econ57">
+  <h2 class="sthead"><span class="stno">28econ57</span>Moves to Watch Out For</h2>
+  <p data-pid="3fcf12">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{spend pay in the year it comes}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; spend the worth now of all pay at the touching point (28econ51)
+\text{impatient owners should invest less}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; invest to the market rate; owners then borrow or lend (28econ52)
+\text{spend a windfall like a raise}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a windfall buys only its even payment (28econ53)
+\text{markets always keep the right number of machines}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; two-span lives can hold too many (28econ54)
+\text{the most machines is best}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; impatience keeps fewer than the most steady spending needs (28econ55)
+\text{a small tax on interest is a small tax}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; it compounds into a growing tax on later spending (28econ56)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·econ5.7.1</span><span class="ph understand">understand</span>Which move above forgets that later money must be counted now, and which footing counts it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">28·econ5.8.1</span><span class="tagq">do</span>Choose pay for each of two years, a rate and a patience weight, find the best plan, and say whether the shopper borrows or lends.</div>
+  <div class="chq"><span class="chid">28·econ5.8.2</span><span class="tagq">make</span>Make an investment frontier between now and next year for a firm with two owners of different patience, and show on one picture that both want the same investment.</div>
+  <div class="chq"><span class="chid">28·econ5.8.3</span><span class="tagq">converse</span>When patience times one plus the rate is exactly one, spending is the same every year. Say whether spending the same every year forces that product to be one, and what else could give steady spending.</div>
+  <div class="chq"><span class="chid">28·econ5.8.4</span><span class="tagq">edge</span>Find what the separation technique says when borrowing costs more than lending, and draw the budget line the owners then face.</div>
+  <div class="chq"><span class="chid">28·econ5.8.5</span><span class="tagq">open</span>Whether the best long-run tax on interest is zero is still argued. Say which premises of the long-run result seem most open to test, and what records might test them.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r28econ4.html">← 28·econ4 · what does a budget reveal about taste?</a><a href="r28logi2.html">28·logi2 · how does a search close in on the best point? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="a8e940">Choosing between now and later is <b>intertemporal choice</b>, the two-year picture the <b>Fisher diagram</b> of the <b>two-period model</b>; β is the <b>discount factor</b>, and the line u′(c₁) = β(1 + r)u′(c₂) the <b>Euler equation</b> of consumption, its spreading of spending <b>consumption smoothing</b>. The separation technique is <b>Fisher separation</b>, named for Fisher, and the plan of greatest worth now maximises <b>net present value</b>. Lasting income is <b>permanent income</b>, from the <b>permanent income hypothesis</b>, close kin of the <b>life-cycle hypothesis</b>; the even payment is an <b>annuity</b>, and the share of a windfall spent at once the <b>marginal propensity to consume</b>. Young and old side by side make the <b>overlapping generations model</b>; too many machines is <b>dynamic inefficiency</b>, and the most steady spending the <b>golden rule</b> of saving. The planner’s path is the <b>Ramsey-Cass-Koopmans model</b>, its rest the <b>modified golden rule</b>, and the one path to the rest the <b>saddle path</b>. The tax result is the <b>Chamley-Judd result</b> of <b>optimal capital income taxation</b>; the wedge that grows with the date is the <b>intertemporal wedge</b>, and taxing more what goes with free time is the <b>Corlett-Hague rule</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="a9b7eb">Irving Fisher drew the two-year choice and the separation of investing from spending in The Rate of Interest in 1907 and The Theory of Interest in 1930. Frank Ramsey found the planner’s saving rule in 1928; David Cass and Tjalling Koopmans gave the growth model its modern form in 1965. Edmund Phelps named the golden rule of saving in 1961. Franco Modigliani and Richard Brumberg proposed the life-cycle hypothesis in 1954, and Milton Friedman the permanent income hypothesis in 1957; Robert Hall derived its random walk of spending in 1978. Maurice Allais in 1947 and Paul Samuelson in 1958 set out overlapping generations, and Peter Diamond added machines and showed too many could be kept in 1965. Kenneth Judd in 1985 and Christophe Chamley in 1986 published the zero long-run tax on capital income. Juan Carlos Conesa, Sagiri Kitao and Dirk Krueger found a positive best tax in a life-cycle model in 2009, and Ludwig Straub and Iván Werning showed in 2020 that the original result can fail even in its own models.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

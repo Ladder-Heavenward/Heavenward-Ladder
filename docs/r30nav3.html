@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30·nav3 · How Does a Search Map Update as You Look?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r30nav2.html">← 30·nav2 how unlikely is unlikely enough?</a><a href="r30nav4.html">next: 30·nav4 how should a map shade its numbers? →</a></p>
+  <div class="tags"><span class="tag vcls">sea navigation</span><span class="tag nav">30·nav3 · navigation</span></div>
+  <h1>How Does a Search Map Update as You Look?</h1>
+  <p data-pid="85b81c">How does a search map update as you look? A boat searching for a drifting dinghy lays its strips by 22nav3, but the strips never see perfectly, and the dinghy may be in any of several places. A robot mower building a map of a garden faces the same question in another form: each reading of its range beam is a look that may or may not mean something is there. This page finds the chance that a search finds what it seeks, updates a map of chances after a search that finds nothing, and keeps a map of filled and empty cells by adding a fixed amount for each look, in the log of the odds.</p>
+  <p class="gesture" data-pid="5973b3">Each look is evidence, and 30l3’s odds-update turns evidence into new odds: multiply the odds by how much likelier the look is if the thing is there than if it is not. In logs that product becomes a sum, so every look adds its own fixed amount. Ask first whether the cells share one object, so that their chances must add to 1, or are separate questions.</p>
+</header>
+
+<section class="class step" data-step="30nav31">
+  <h2 class="sthead"><span class="stno">30nav31</span>Why Covering the Area Once Is Not Enough</h2>
+  <p data-pid="9bb130">Terry searches 100 km² of sea for a dinghy that slipped its mooring. Her boat sees a strip 1 km wide, its sweep width (22nav31), and she runs 100 km of track. From here on, the <i>coverage</i> is the area swept over the area searched: here 1. With perfect strips laid side by side, coverage 1 would sweep every point once. But wind and waves push her off her lines, and strips overlap in places and leave gaps in others.</p>
+  <p data-pid="92133a">Take the worst case for neatness: cut the track into n short pieces, each placed anywhere in the area at random, independently. Each piece sweeps a share c/n of the area, so it misses the dinghy with chance 1 − c/n, and all of them miss together with the product.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s search">
+c = \tfrac{W\,L}{A} = \tfrac{1 \times 100}{100} = 1 @@ the coverage
+P(\text{all miss}) = \big(1 - \tfrac{c}{n}\big)^n @@ independent pieces (30l2)
+\to e^{-c} \text{ as } n \text{ grows} @@ closing in on e (17e3)
+c = 1:\ 1 - e^{-1} \approx 0.632 @@ not 1
+\htmlClass{new}{c = 2:\ 1 - e^{-2} \approx 0.865} @@ a second hour adds only 0.233
+  </pre>
+  <p data-pid="a40edc">The same law comes from 30o1: in a search of random pieces, finds would arrive as a rare-arrival stream of rate W v/A, where v is the boat’s speed, so the chance of no find by time t is e^(−W v t/A) = e^(−c).</p>
+  <p data-pid="dcce0c">Random-search technique: <b>the coverage of a search is its sweep width times its track length over the area; with the track laid at random, the chance of finding is 1 − e^(−c), and with perfect strips it is c up to 1; real searches fall between, every extra hour finds less than the one before, and an area searched once at coverage 1 may still hold the object with chance about e^(−1).</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·nav3.1.1</span><span class="ph understand">understand</span>Why does a search at coverage one not find the object for certain, and why does each extra hour of searching find less than the one before?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30nav32">
+  <h2 class="sthead"><span class="stno">30nav32</span>A Map of Chances After an Empty Search</h2>
+  <p data-pid="910ee6">The dinghy drifted from its mooring, and Terry splits the sea into four cells by how likely it is to lie in each: 0.4 in cell A, 0.3 in B, 0.2 in C, 0.1 in D. From here on, that list is the <i>search map</i>. She searches A at coverage 1, so if the dinghy is there she finds it with chance about 0.632. She finds nothing.</p>
+  <pre class="lines" data-k="ember" data-label="this page: after an empty search of A">
+P(\text{none found}) = 1 - 0.4 \times 0.632 = 0.747 @@ whole-chance (30f3)
+A:\ \tfrac{0.4 \times 0.368}{0.747} \approx 0.197 @@ turn-around (30f3)
+B:\ \tfrac{0.3}{0.747} \approx 0.402,\ \ C \approx 0.268,\ \ D \approx 0.134 @@ raised by the same factor
+\htmlClass{new}{0.197 + 0.402 + 0.268 + 0.134 \approx 1} @@ the dinghy is somewhere
+  </pre>
+  <p data-pid="77c2aa">A was the likeliest cell and is now third. The empty search did not rule it out; it lowered it, and the chance it lost went to every other cell in proportion. B is now the best cell to search next: the best next search is the one with the greatest chance of finding per hour, the cell’s chance times the chance of finding it there, over the hours it takes.</p>
+  <p data-pid="a8058a">Empty-search technique: <b>when a search of cell i, which finds the object there with chance qᵢ, finds nothing, the cell’s chance becomes pᵢ(1 − qᵢ)/(1 − pᵢqᵢ) and every other cell’s pⱼ/(1 − pᵢqᵢ); search next where the chance of finding per hour, pq over the time, is greatest, and update again after each empty search.</b> A cell is never set to 0 by a search that could miss.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·nav3.2.1</span><span class="ph understand">understand</span>How does a search that finds nothing change the chance of the cell searched and of every other cell, and how does that choose the next search?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30nav33">
+  <h2 class="sthead"><span class="stno">30nav33</span>Each Cell Its Own Question, in the Log of the Odds</h2>
+  <p data-pid="8be47d">Jean’s robot mower builds a map of her garden as a grid of cells, each 20 cm square. For each cell it asks one question: is something there? Unlike Terry’s map, these questions are separate: a filled cell says nothing about how many others are filled, and the chances need not add to 1.</p>
+  <p data-pid="f1f5b6">From here on, a cell’s <i>log-odds</i> is ℓ = ln(p/(1 − p)), so even odds are 0, likely is above 0 and unlikely below. The mower’s range beam either reports a hit in a cell or passes through it. A hit comes 7 times in 10 from a filled cell and 2 times in 10 from an empty one; a pass comes 3 times in 10 and 8 times in 10. 30l3 multiplies the odds by the ratio for each reading, so the log-odds add its log.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one cell of Jean’s map">
+\text{hit: } \ln\tfrac{0.7}{0.2} = \ln 3.5 \approx +1.25 @@ odds-update (30l3), in logs (17e)
+\text{pass: } \ln\tfrac{0.3}{0.8} = \ln 0.375 \approx -0.98 @@ 
+\ell = 0 + 3(1.25) - 0.98 \approx 2.78 @@ from even, three hits and a pass
+\htmlClass{new}{p = \tfrac{1}{1 + e^{-2.78}} \approx 0.94} @@ back to a chance
+  </pre>
+  <p data-pid="d6519e">Each reading adds a fixed amount, so a cell costs one number and one addition per look. Jean also caps ℓ between −3.5 and +3.5, so a chair that is moved can be unlearned in a few readings. Terry’s map can be kept in logs too, but not as a plain sum: an empty search adds ln(1 − q) to the searched cell’s log-chance, and then every cell must take away the same ln(1 − pq), because the cells share one dinghy.</p>
+  <p data-pid="cba4ae">Log-odds technique: <b>for a cell whose question is separate from every other cell’s, keep ℓ = ln(p/(1 − p)), start it at the log of the odds before any reading, add ln(P(reading | filled)/P(reading | empty)) for each reading, cap it so the map can change its mind, and read the chance back as 1/(1 + e^(−ℓ)); for cells that share one object, as on a search map, the logs must be rescaled after every look.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·nav3.3.1</span><span class="ph understand">understand</span>Why can the log-odds of a separate cell be kept by adding a fixed amount for each reading, and why does a map whose cells share one object need more than that?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30nav34">
+  <h2 class="sthead"><span class="stno">30nav34</span>One Beam, Many Cells</h2>
+  <p data-pid="437e00">Jean’s mower sends one beam forward and it reports something at 2.3 m. That single reading speaks about every cell along the beam: the cells nearer than 2.2 m let it through, so they are likely empty; the cell from 2.2 m to 2.4 m sent it back, so it is likely filled; the cells beyond were never reached, so the reading says nothing about them.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one reading of 2.3 m, cells of 0.2 m">
+\text{cells } 1 \text{ to } 11:\ \ell \mathrel{+}= -0.98 @@ the beam passed through
+\text{cell } 12:\ \ell \mathrel{+}= +1.25 @@ the beam came back from here
+\text{cells beyond } 12:\ \text{unchanged} @@ never reached
+\htmlClass{new}{12 \text{ additions for one reading}} @@ one per cell the beam crossed
+  </pre>
+  <p data-pid="a51291">From here on, the rule that says how one reading changes each cell is the beam’s <i>cell rule</i>. Adding its amounts assumes the readings are independent once the garden is known. Two readings of the same chair from the same spot are not: the same shadow, the same shine. Counting them as two pieces of evidence makes the map too sure, which is one more reason for small amounts and a cap.</p>
+  <p data-pid="2399f4">Cell-rule technique: <b>for a range reading, add the pass amount to every cell the beam crossed before the reported distance, the hit amount to the cell at that distance, and nothing to the cells beyond; the sum treats readings as independent once the map is known, so readings repeated from one place should be counted with care, and the amounts kept small and capped.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·nav3.4.1</span><span class="ph understand">understand</span>How does one range reading change the cells along its beam, and why do readings taken again from the same place overstate what is known?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30nav35">
+  <h2 class="sthead"><span class="stno">30nav35</span>Moves to Watch Out For</h2>
+  <p data-pid="343089">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{coverage one, so it is surely found}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; random strips at coverage one find it with chance about 0.63 (30nav31)
+\text{twice the hours, twice the chance}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the chance is 1 − e^(−c), and each hour adds less (30nav31)
+\text{empty search: the cell is ruled out}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it is lowered by the factor (1 − q), never to 0 (30nav32)
+\text{empty search: other cells unchanged}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; they rise by the same factor so the chances still add to 1 (30nav32)
+\text{search-map cells: just add log-odds}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; cells sharing one object must be rescaled after each look (30nav33)
+\text{the same view, counted ten times}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; readings from one place are not independent; the map grows too sure (30nav34)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·nav3.5.1</span><span class="ph understand">understand</span>Which move above forgets that the cells of a search map share one object, and what must be done after each look to put it right?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">30·nav3.6.1</span><span class="tagq">do</span>Update a search map of three cells through two empty searches of different cells, and check that the chances still add to one.</div>
+  <div class="chq"><span class="chid">30·nav3.6.2</span><span class="tagq">make</span>Make a cell rule for a beam that widens with distance, so that it crosses several cells side by side at the far end, and say how the amounts should change.</div>
+  <div class="chq"><span class="chid">30·nav3.6.3</span><span class="tagq">converse</span>A search that finds nothing lowers the searched cell. Say whether a search that finds nothing can ever raise the searched cell, and what that would require of the search.</div>
+  <div class="chq"><span class="chid">30·nav3.6.4</span><span class="tagq">edge</span>Find what happens to the search map when the chance of finding in a searched cell is one, and what happens to a log-odds cell whose cap is removed after many hits.</div>
+  <div class="chq"><span class="chid">30·nav3.6.5</span><span class="tagq">open</span>When the object drifts while the search goes on, the map must move as well as update. How best to share a fixed number of search hours among drifting cells is still worked on. Propose a rule and say what it would need to show.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r30nav2.html">← 30·nav2 · how unlikely is unlikely enough?</a><a href="r30nav4.html">30·nav4 · how should a map shade its numbers? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="8cebdd">The coverage is the <b>coverage factor</b>, the chance of finding the <b>probability of detection</b> (POD), and 1 − e^(−c) the <b>random search formula</b> or <b>exponential detection function</b>; perfect strips give the <b>definite range law</b>. A search map is a <b>probability map</b>, a cell’s chance the <b>probability of containment</b> (POC), and their product the <b>probability of success</b> (POS); updating it after an empty search is <b>Bayesian search theory</b>, and sharing hours among cells is <b>optimal search</b>. A grid of separate filled-or-empty cells is an <b>occupancy grid</b>, kept in <b>log-odds</b> or the <b>logit</b>; the cell rule is the <b>inverse sensor model</b>, and the cap a <b>clamping</b> bound.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="55f801">Bernard Koopman worked out sweep width, coverage and the random search formula in the 1940s and published them in Search and Screening in 1946. Lawrence Stone set out the theory of optimal search in a book of 1975, and his methods helped find the wreck of the SS Central America and its gold in 1988. Hans Moravec and Alberto Elfes introduced occupancy grids for robots in 1985, and the log-odds form became standard through the work of Sebastian Thrun and others in the 1990s and 2000s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

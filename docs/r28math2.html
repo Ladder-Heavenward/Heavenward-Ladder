@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>28·math2 · How Do You Turn a Hard Optimisation Into a Bowl?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r28math.html">← 28·math how can straight lines and circles sweep a surface?</a><a href="r28math3.html">next: 28·math3 what do orbits of plane maps draw? →</a></p>
+  <div class="tags"><span class="tag vcls">analysis and calculus</span><span class="tag math">28·math2 · mathematics</span></div>
+  <h1>How Do You Turn a Hard Optimisation Into a Bowl?</h1>
+  <p data-pid="b725e4">How do you turn a hard optimisation into a bowl? 28h1 showed that in a bowl every level point is the lowest of all, and 28h3 that a bowl’s prices reach the best value. Most real costs are not bowls: a bin’s sheet metal is a sum of products, a fee has a corner, a limit curves. This page turns them into bowls, or into a run of bowls: logs that straighten products of powers, a swap of a variable for its slope, a dual problem built from it that gives floors, a curve that touches the cost from above and is easy to minimise, and a small bowl with flat limits solved again at every step.</p>
+  <p class="gesture" data-pid="2e9fa4">Change the problem, not the method. Take logs, swap for slopes, or put a touching bowl over the cost; then 28h1’s bowls and 28h2’s floors do the rest.</p>
+</header>
+
+<section class="class step" data-step="28math21">
+  <h2 class="sthead"><span class="stno">28math21</span>Logs Straighten Products of Powers</h2>
+  <p data-pid="f12631">Sarah folds a bin with no lid from sheet metal. It must hold 32 litres, a box x by y by z in decimetres, and the sheet is dear. The sheet is the base xy and four sides, 2xz + 2yz. Each piece is a number times a product of powers, and the limit xyz = 32 is one too.</p>
+  <p data-pid="6455b2">Write each length as e to a new letter. Each product of powers becomes e to the first degree in the new letters, and e to the first degree bends up along every line, so it is a bowl; a sum of bowls is a bowl, straight from 28h1’s chords. The limit becomes flat.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the bin in logs">
+x = e^a,\ \ y = e^b,\ \ z = e^c @@ 
+e^{a+b} + 2e^{a+c} + 2e^{b+c} @@ a bowl in a, b, c
+a + b + c = \ln 32 @@ log of a product (17c1): flat
+\htmlClass{new}{\text{a bowl over a flat}} @@ every level point is best (28h1)
+  </pre>
+  <p data-pid="422fef">Small cases need no search. Since ln bends down (17b3), 15math3’s average technique gives the weighted average of positive numbers at least their weighted product. Choose the weights so the letters gather into the limit’s product.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the bin by weights of a third">
+\tfrac13(3xy) + \tfrac13(6xz) + \tfrac13(6yz) @@ the sheet
+\ge (3xy \cdot 6xz \cdot 6yz)^{1/3} = (108\,(xyz)^2)^{1/3} @@ average at least product
+= (108 \cdot 1024)^{1/3} = 48 @@ xyz = 32
+\htmlClass{new}{xy = 2xz = 2yz:\ \ 4 \times 4 \times 2} @@ equal only when the parts are equal
+  </pre>
+  <p data-pid="93ae52">From here on, a <i>power sum</i> is a sum of positive numbers times products of powers of positive letters, the powers any fractions. Log-bowl technique: <b>to make a power sum least under limits that are power sums at most 1 or products of powers equal to 1, write every letter as e to a new letter: each term becomes e to the first degree, a bowl, and the problem becomes a bowl over a region whose level points are best; in small cases, the weighted average of the terms at least their weighted product gives the least value and where it is reached.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·math2.1.1</span><span class="ph understand">understand</span>Why does writing every letter as e to a new letter turn a power sum into a bowl, and how do weighted averages and products settle small cases?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28math22">
+  <h2 class="sthead"><span class="stno">28math22</span>Swapping a Variable for Its Slope</h2>
+  <p data-pid="07dbbe">Claire’s bakery can bake q hundred loaves a day at a cost of q², in some unit of money; the cost bends up. At a price p for each hundred, she bakes where her cost’s slope equals the price, and her best profit is a function of the price alone.</p>
+  <pre class="lines" data-k="ember" data-label="this page: profit as a function of price">
+\pi(p) = \max_q\,(pq - q^2) @@ 
+p - 2q = 0:\ \ q = \tfrac p2 @@ slope of cost = price
+\pi(p) = \tfrac{p^2}{2} - \tfrac{p^2}{4} = \tfrac{p^2}{4} @@ 
+\htmlClass{new}{\pi^{\prime}(p) = \tfrac p2 = q} @@ the slope gives back the amount
+  </pre>
+  <p data-pid="79702d">Doing it again, from the profit back, gives the cost: the most of pq − p²/4 over p is at p = 2q, and it is q². So the cost and the profit carry the same facts, one indexed by the amount and the other by its slope.</p>
+  <p data-pid="51b98e">From here on, the <i>slope swap</i> of a bowl f whose slope keeps rising is g(p) = p·x − f(x), read at the x where f′(x) = p. Slope-swap technique: <b>for a bowl f whose slope keeps rising, the slope swap g(p) = p·x − f(x), at the x with f′(x) = p, has slope g′(p) = x, is itself a bowl, and its own slope swap is f again.</b> With several inputs, p is the uphill vector and p·x a dot product.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why the slope is x">
+g(p) = p\,x(p) - f(x(p)) @@ x(p) undoes f′ (28e2)
+g^{\prime}(p) = x + p\,x^{\prime} - f^{\prime}(x)\,x^{\prime} @@ product and chain (13)
+\htmlClass{new}{= x + p\,x^{\prime} - p\,x^{\prime} = x} @@ f′(x) = p
+  </pre>
+  <p data-pid="d88646">28then4’s free energy is this swap: F = U − TS trades the entropy S for its slope partner, the temperature T, so that the easy knob carries the facts. A later rung’s mechanics swaps a velocity for a momentum the same way.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·math2.2.1</span><span class="ph understand">understand</span>What does the slope swap trade for what, and why does doing it twice give back the first function?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28math23">
+  <h2 class="sthead"><span class="stno">28math23</span>A Swap for Corners, and the Dual Problem</h2>
+  <p data-pid="c47405">Mike books a delivery slot. A drift x from the agreed time costs |x|: a corner at 0, no slope there, so the slope swap fails. Take the largest gap instead of the slope condition.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the swap of |x|">
+f^*(y) = \max_x\,(xy - |x|) @@ 
+|y| \le 1:\ \ xy - |x| \le 0,\ \text{reached at } x = 0 @@ 
+|y| > 1:\ \ \text{no ceiling} @@ x large, same sign as y
+\htmlClass{new}{f^*(y) = 0 \text{ on } [-1, 1]} @@ a bowl with walls
+  </pre>
+  <p data-pid="a84f8f">From here on, the <i>gap swap</i> of any f is f*(y), the most of xy − f(x) over x. For a smooth bowl it is the slope swap. It is a bowl even when f is not, since it is the most of straight functions of y. Straight from the definition, f(x) + f*(y) is at least xy, for every x and y.</p>
+  <p data-pid="6c6ed6">Mike also wants to be near hour 3, the driver’s best time, at a cost (x − 3)²/2. To make f + g least, every y gives a floor, built from the two gap swaps alone, the way 28h2’s prices did.</p>
+  <pre class="lines" data-k="ember" data-label="this page: floors from the swaps">
+f(x) \ge xy - f^*(y),\ \ g(x) \ge -xy - g^*(-y) @@ the gap inequality, twice
+\htmlClass{new}{f(x) + g(x) \ge -f^*(y) - g^*(-y)} @@ the xy terms cancel
+g^*(-y) = \tfrac{y^2}{2} - 3y @@ a slope swap
+\max_{|y| \le 1}\,(3y - \tfrac{y^2}{2}) = 2.5 @@ at y = 1
+\min_x\,(|x| + \tfrac{(x - 3)^2}{2}) = 2.5 @@ at x = 2: no gap
+  </pre>
+  <p data-pid="9fc409">Gap-swap technique: <b>the gap swap f*(y) = max(xy − f(x)) is a bowl for any f, f(x) + f*(y) ≥ xy always, and so for any y, −f*(y) − g*(−y) is a floor under the least of f + g; the best floor is the dual problem, and when f and g are bowls with no breaks and their regions overlap well, the best floor reaches the least value.</b> That last part is held in trust.</p>
+  <p data-pid="64e29d">For a bowl f under bowl limits g ≤ 0, 28h2’s floor can be written with the level condition as a limit: make f(x) + λg(x) largest over pairs with ∇f + λ∇g = 0 and λ ≥ 0.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·math2.3.1</span><span class="ph understand">understand</span>Why is the gap swap a bowl even for a function with corners, and how does it give a floor under the least of a sum?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28math24">
+  <h2 class="sthead"><span class="stno">28math24</span>A Touching Curve Above the Cost</h2>
+  <p data-pid="86f5da">Joy picks a meeting point on a straight road for friends at 0, 1 and 5 km, making the total distance least. 28logi1 says the answer is the middle friend. A rule that uses only averages gets there too, and works where no middle exists.</p>
+  <p data-pid="22d705">The root bends down, so it lies below its tangent line (14d2, 28h1 turned over). With d the current distance to a friend, each distance lies under a parabola that touches it at the current point. The parabolas’ sum is least at a weighted average, each friend weighted by 1/d.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one round, and the next">
+|x - a| \le \tfrac d2 + \tfrac{(x - a)^2}{2d},\ \ d = |x_k - a| @@ equal at x = xₖ
+x_{k+1} = \tfrac{\sum a/d}{\sum 1/d} @@ least of the parabolas
+3 \to 2.25 \to 1.63 \to 1.23 \to 1.05 @@ the meeting point
+\htmlClass{new}{7 \to 6.25 \to 5.63 \to 5.23 \to 5.05} @@ the total falls each round
+  </pre>
+  <p data-pid="7ec558">From here on, a <i>touching ceiling</i> at xₖ is a function that lies on or above the cost everywhere and equals it at xₖ. Touching-ceiling technique: <b>replace the cost by a touching ceiling at the current point, make the ceiling least, and repeat; the cost never rises, since f(xₖ₊₁) ≤ ceiling(xₖ₊₁) ≤ ceiling(xₖ) = f(xₖ).</b> Choose ceilings that are bowls with an easy bottom.</p>
+  <p data-pid="0aeecb">28logi4’s reweighting is this rule in the plane. And when every second slope is at most L, 28n3 gives the ceiling f(xₖ) + f′(xₖ)(x − xₖ) + L(x − xₖ)²/2; its bottom is a downhill step of size 1/L, inside 28q2’s safe range.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·math2.4.1</span><span class="ph understand">understand</span>Why can the cost never rise when a touching ceiling is made least at each round, and what makes a ceiling a good one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28math25">
+  <h2 class="sthead"><span class="stno">28math25</span>A Small Bowl With Flat Limits, Again and Again</h2>
+  <p data-pid="577957">Randy must site Gomez’s kennel inside a round yard of radius 1, in tens of metres, as near as possible to the gate post at (2, 1). The cost (x − 2)² + (y − 1)² is a bowl; the limit x² + y² ≤ 1 curves. At each step he replaces the limit by its flat tangent piece (28m3) and the cost by a bowl of degree 2 using the price found last time, and solves that small problem.</p>
+  <pre class="lines" data-k="ember" data-label="this page: each small problem from the last point">
+\min\ \nabla f\cdot d + \tfrac12\, d^{\mathsf T}(2 + 2\lambda)\,d @@ cost and limit hugged together
+g + \nabla g\cdot d \le 0 @@ the limit made flat
+(1, 0) \to (1, 1) \to (1, 0.5) \to (0.9, 0.45) @@ λ = 1, 1, 1.2
+\htmlClass{new}{\to (0.894,\ 0.447),\ \ \lambda \approx 1.236} @@ true best: (2, 1)/√5
+  </pre>
+  <p data-pid="f8af38">Each small problem has one question first: which limits are tight. Guess a set, solve with those limits as equations by 28g2, then check. A price that comes out below 0 says that limit should be let go (28h2 needs λ ≥ 0); a limit broken by the answer joins the set. In the first step the free bottom broke the flat limit, so it joined.</p>
+  <p data-pid="83a1b2">From here on, a <i>tight set</i> is the list of limits held as equations in a small problem. Small-bowl technique: <b>to make a smooth cost least under curved limits, at each step replace the limits by their flat tangent pieces and the cost by a bowl of degree 2 that uses the second slopes of cost plus price times limits, solve that small problem by guessing its tight set, dropping limits with negative prices and adding broken ones, and step to its answer; repeat with the new prices.</b></p>
+  <p data-pid="c3b1c2">Near the answer the steps double the correct places, like 13m’s tangent step. Making the cost flat as well, inside a box that limits the step, turns each small problem into one of 18logi’s plans at a corner.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·math2.5.1</span><span class="ph understand">understand</span>What is replaced by what in each small problem, and how does the tight set get corrected from one small problem to the next?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28math26">
+  <h2 class="sthead"><span class="stno">28math26</span>Moves to Watch Out For</h2>
+  <p data-pid="6076a5">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a power sum is a bowl in its letters}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only after each letter is written as e to a new letter (28math21)
+\text{slope swap of a function with a corner}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; no slope at the corner; take the gap swap instead (28math23)
+f(x) + f^*(y) \le xy\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the gap inequality runs the other way, from the definition (28math23)
+\text{a touching curve below the cost}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; it must lie above, or the cost can rise (28math24)
+\text{hold every limit tight in the small problem}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a limit with a negative price is let go (28math25)
+\text{use the cost’s second slopes alone}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it runs, but the curved limits’ second slopes times the prices belong in the bowl (28math25)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·math2.6.1</span><span class="ph understand">understand</span>Which move above puts a touching curve on the wrong side of the cost, and why does that side matter?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">28·math2.7.1</span><span class="tagq">do</span>Find the least of a power sum of your own in several letters under one product limit, by weighted averages and products, and check it by the log bowl.</div>
+  <div class="chq"><span class="chid">28·math2.7.2</span><span class="tagq">make</span>Make a touching ceiling of your own for a cost that has corners, and run it for a few rounds from a start of your choice.</div>
+  <div class="chq"><span class="chid">28·math2.7.3</span><span class="tagq">converse</span>A bowl whose slope keeps rising has a slope swap whose slope swap is the bowl again. Say whether a function whose gap swap, done twice, gives it back must be a bowl.</div>
+  <div class="chq"><span class="chid">28·math2.7.4</span><span class="tagq">edge</span>Find the gap swap of a straight function, and of a function that is zero on an interval and has no ceiling outside it, and say what the two answers show about the swap.</div>
+  <div class="chq"><span class="chid">28·math2.7.5</span><span class="tagq">open</span>For costs that are not bowls, a run of small bowls can stop at a point that is not the lowest. Choose such a cost, say how you would hunt for a lower point, and what you would have to show to be sure none exists.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r28math.html">← 28·math · how can straight lines and circles sweep a surface?</a><a href="r28math3.html">28·math3 · what do orbits of plane maps draw? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="1d4efe">A power sum is a <b>posynomial</b>, and a product of powers with a positive number in front a <b>monomial</b>; making one least is <b>geometric programming</b>, the logs give its <b>convex form</b>, and weighted average at least weighted product is the <b>weighted AM-GM inequality</b>. The slope swap is the <b>Legendre transformation</b>; the profit as a function of price is the <b>profit function</b>, and its slope giving back the amount is a result named for <b>Harold Hotelling</b>, from 1932. The gap swap is the <b>convex conjugate</b> or <b>Legendre-Fenchel transformation</b>, the gap inequality <b>Fenchel’s inequality</b> or <b>Young’s inequality</b>, and the best floor <b>Fenchel duality</b>; the pairs with a slope limit give <b>Wolfe duality</b>. The touching ceiling method is the <b>MM algorithm</b>, majorise then minimise, and the ceiling a <b>majorizer</b>; the meeting-point rule is <b>Weiszfeld’s algorithm</b>. The small bowl again and again is <b>sequential quadratic programming</b>, the tight set the <b>active set</b>, its handling an <b>active-set method</b>, and the flat-cost version inside a box <b>successive linear programming</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="3c7e7c">Adrien-Marie Legendre introduced his transformation in 1787. William Henry Young gave the inequality for swapped pairs in 1912, and Werner Fenchel the conjugate and its duality in 1949. Philip Wolfe gave his dual in 1961. Clarence Zener began geometric programming around 1961, and Richard Duffin, Elmor Peterson and Zener wrote its book in 1967. Endre Weiszfeld published his rule in 1937. The MM name was set by Kenneth Lange, David Hunter and Ilsoon Yang in 2000, after work by Jan de Leeuw in the 1970s. Robert Wilson proposed sequential quadratic programming in 1963, and Shih-Ping Han and Michael Powell made it practical in 1977 and 1978. Griffith and Stewart used successive linear programming in 1961.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

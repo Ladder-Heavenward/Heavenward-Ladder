@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>24·strc2 · How Do Long Thin Members Bend, Buckle and Lean?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r24stat2.html">← 24·stat2 what does surviving so far say about surviving longer?</a><a href="r24concl.html">next: 24·∎ the rung’s conclusion →</a></p>
+  <div class="tags"><span class="tag vcls">columns and buckling</span><span class="tag strc">24·strc2 · structural engineering</span></div>
+  <h1>How Do Long Thin Members Bend, Buckle and Lean?</h1>
+  <p data-pid="1a4726">How do long thin members bend, buckle and lean? 24strc found the one load at which a straight post can bow, π²EI/L², for a post that weighs nothing, bends a little, keeps its stretch law and stands on rock. This page takes those four away one at a time. It shapes a tower so its own weight stresses every level alike, sets a bar on supports so its ends stay level, finds the tallest rod that stands under its own weight, lowers the bowing load where the steel starts to give, follows a strip bent far, watches a thin tube flatten and kink, lays a beam on a springy bed, adds the sag that shear makes, iterates a pile against soil that softens, and finds the height at which a tower on soft ground leans over by itself.</p>
+  <p class="gesture" data-pid="e6a358">Write the balance of a slice, and you have a rate statement of rung 24: solve it, or put a guessed answer back and check. Where the material or the shape changes as the member bends, replace the fixed stiffness by the stiffness at the working point, and look for the top of the load the member can carry. Where the ground gives, it is one more spring, and stability is a race between a push that grows with the lean and a spring that answers it.</p>
+</header>
+
+<section class="class step" data-step="24strc21">
+  <h2 class="sthead"><span class="stno">24strc21</span>A Tower Equally Stressed at Every Level</h2>
+  <p data-pid="9e8f0e">Joy designs a stone tower that carries a lantern at its top. Stone is safe to a pressure σ, and at each level the stone must carry the lantern and all the stone above. If every level is pressed to exactly σ, no stone is wasted. How must the cross section grow downward?</p>
+  <pre class="lines" data-k="ember" data-label="this page: a slice at depth x">
+\sigma A(x) = P + \textstyle\int_0^x \rho g\,A(u)\,du @@ the slice carries all above
+\sigma A\prime = \rho g\,A @@ slope of both sides (16b)
+A(x) = \tfrac{P}{\sigma}\,e^{\rho g x/\sigma} @@ the own-rate technique (24a3)
+\sigma = 2 \text{ MPa},\ \rho g = 26 \text{ kN/m}^3:\ \tfrac{\sigma}{\rho g} \approx 77 \text{ m} @@ the tower’s scale length
+\htmlClass{new}{\text{area doubles every } 0.69 \times 77 \approx 53 \text{ m}} @@ ln 2 scale lengths
+  </pre>
+  <p data-pid="287e24">It is 23bio2’s air again: there each layer held up the layers above and the pressure grew by the factor e for each scale height; here the area does. The same balance shapes a dam whose wall must hold water as well as itself, and a hanging rope of equal stress, which narrows upward instead.</p>
+  <p data-pid="0a6dcc">Equal-stress technique: <b>a member that carries its own weight at one allowed stress σ everywhere has a cross section that grows by the factor e for each length σ/(ρg) toward its support, A = A₀e^{ρgx/σ}, because each slice’s extra area must carry the weight of the slice.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·strc2.1.1</span><span class="ph understand">understand</span>Why does a member stressed equally at every level under its own weight grow by a fixed factor for each fixed length?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24strc22">
+  <h2 class="sthead"><span class="stno">24strc22</span>Where to Hold a Bar So Its Ends Stay Level</h2>
+  <p data-pid="841fcc">Claire keeps a steel length gauge, a bar whose end faces mark its length. Laid on two supports it sags under its own weight, and its end faces tilt. Where should the supports go so that both end faces stand upright?</p>
+  <p data-pid="808848">Measure x from the middle, with supports at ±a on a bar of length L carrying w per metre. By symmetry the bar is level at the middle, and by 16strc25 the change in slope out to the end is the area under M/EI. So the ends are level when the bending moment has no area over the half bar.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the half bar, middle to end">
+\text{overhang: } M = -\tfrac{w}{2}\big(\tfrac{L}{2} - x\big)^2 @@ the bar beyond, hanging
+\textstyle\int_0^{L/2} -\tfrac{w}{2}\big(\tfrac{L}{2} - x\big)^2 dx = -\tfrac{wL^3}{48} @@ the hanging part’s area
+\text{support push } \tfrac{wL}{2}:\ \textstyle\int_0^{a} \tfrac{wL}{2}(a - x)\,dx = \tfrac{wLa^2}{4} @@ it acts inside the support
+\tfrac{wLa^2}{4} = \tfrac{wL^3}{48}\ \Rightarrow\ a = \tfrac{L}{2\sqrt3} @@ no area, no tilt
+\htmlClass{new}{\text{supports } \tfrac{L}{\sqrt3} \approx 0.577\,L \text{ apart}} @@ whatever the bar’s stiffness
+  </pre>
+  <p data-pid="2eacde">Level-ends technique: <b>a uniform bar on two supports has upright end faces when the supports are L/√3 apart, about 0.577 of its length, centred; the spacing follows from asking the bending moment to have no area between the middle and the end, and does not depend on the bar’s stiffness or weight.</b> Asking instead that the bar’s length along its middle line change least gives a slightly closer spacing, about 0.559 of the length.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·strc2.2.1</span><span class="ph understand">understand</span>Why does a uniform bar have upright end faces only for one spacing of its supports, and why does that spacing not depend on its stiffness?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24strc23">
+  <h2 class="sthead"><span class="stno">24strc23</span>The Tallest Rod That Stands Under Its Own Weight</h2>
+  <p data-pid="c9cf6e">Mike stands steel rods upright in a clamp at the floor and adds length. A short rod stands; a long one bows over under nothing but itself. 24strc3’s flagpole bowed under a top load π²EI/(4L²). Here the weight is spread up the rod, and lower parts push less on the bow than a top load would.</p>
+  <pre class="lines" data-k="ember" data-label="this page: weight against stiffness">
+qL = c\,\dfrac{EI}{L^2} @@ q: weight per metre
+c = \tfrac{\pi^2}{4} \approx 2.47 \text{ (top load)},\ \ c \approx 7.84 \text{ (spread)} @@ spread weight bows less
+L = \Big(\dfrac{7.84\,EI}{q}\Big)^{1/3},\ \ \tfrac{I}{A} = \tfrac{r^2}{4} @@ a solid round rod (24strc5)
+L = \Big(\dfrac{7.84\,E\,r^2}{4\rho g}\Big)^{1/3} @@ q = ρgA
+\htmlClass{new}{r = 5 \text{ mm steel}:\ L \approx 5.0 \text{ m}} @@ E = 200 GPa, ρg = 77 kN/m³
+  </pre>
+  <p data-pid="3f2a68">The statement for a spread weight has a coefficient that changes along the rod, and 24n’s power sums solve it to give 7.84; this page takes the number as found. The shape of the answer needs only the balance: L³ grows with EI/q, so the height grows as the radius to the power 2/3. Twice the radius stands 1.59 times as tall, and a thicker rod is never in proportion to its height.</p>
+  <p data-pid="be28f6">Own-weight technique: <b>a uniform upright rod clamped at its foot bows under its own weight once its length reaches (7.84 EI/q)^{1/3}, q its weight per metre; for a solid round rod the tallest height grows as its radius to the 2/3, so tall slender things must thicken faster than they grow.</b> Trees taper, which lets them stand taller than a uniform rod of their foot’s radius, and they stand well short of the limit.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·strc2.3.1</span><span class="ph understand">understand</span>Why does the tallest rod that stands under its own weight grow more slowly than its radius, and what sets the height?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24strc24">
+  <h2 class="sthead"><span class="stno">24strc24</span>A Stocky Post That Bows Where the Metal Gives</h2>
+  <p data-pid="6a6d2d">Sarah tests aluminium posts of slenderness 60, length over √(I/A). 24strc’s bowing stress π²E/λ² comes to 192 MPa, but the metal’s stretch curve has already bent over well below that: its stiffness at a given stress is its slope there, less than E. The post bows sooner.</p>
+  <p data-pid="c06365">From here on, the <i>working stiffness</i> E_t is the slope of the stress against stretch-share curve at the working stress (13a). A post about to bow is still being pressed harder, so every fibre is on the rising curve, and its bending is answered by E_t, not E. Take a model curve whose slope falls in a straight line from E to 0 as the stress rises to a top σ_y.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s posts">
+\sigma = \sigma_y\big(1 - e^{-E\varepsilon/\sigma_y}\big) @@ a model curve
+E_t = \dfrac{d\sigma}{d\varepsilon} = E\Big(1 - \dfrac{\sigma}{\sigma_y}\Big) @@ its slope (13a)
+\sigma = \dfrac{\pi^2 E_t}{\lambda^2} = \sigma_E\Big(1 - \dfrac{\sigma}{\sigma_y}\Big) @@ σ_E = π²E/λ²
+\sigma = \dfrac{\sigma_E\,\sigma_y}{\sigma_E + \sigma_y} @@ solve for σ
+\htmlClass{new}{\sigma_E = 192,\ \sigma_y = 300:\ \sigma \approx 117 \text{ MPa}} @@ E = 70 GPa: 40% below
+  </pre>
+  <p data-pid="8184ea">Working-stiffness technique: <b>a post short enough that its bowing stress reaches the bent part of the metal’s curve bows at π²E_t/λ², with E_t the curve’s slope at that stress; solve the two together, since the slope depends on the stress.</b> Using the full E there overstates the load. A bowing post unloads one face, which springs back at E, so a slightly higher load is possible in principle; tests land near the working-stiffness load, because a real post starts to bow as soon as it reaches it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·strc2.4.1</span><span class="ph understand">understand</span>Why does a stocky post bow below the load the full stiffness gives, and which stiffness takes its place?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24strc25">
+  <h2 class="sthead"><span class="stno">24strc25</span>A Strip Bent Far: the Pendulum Again</h2>
+  <p data-pid="c7bfc7">Terry presses the ends of a thin spring-steel strip together until it bows into a deep arc. 24strc’s statement used y″ for the bend, true only for small bows. For a deep one, take θ, the angle of the strip at distance s along it: the bend is θ′, and the load P at offset y bends it with Py.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the deep bow">
+EI\,\theta\prime = -P\,y @@ stiffness answers the bending
+EI\,\theta\prime\prime = -P\,\sin\theta @@ slope again: y′ = sin θ along the strip
+\theta\prime\prime = -n^2 \sin\theta,\ \ n^2 = P/EI @@ the pendulum’s statement (24phys3)
+L = \tfrac{\pi}{n}\Big(1 + \tfrac{A^2}{16}\Big) @@ a wide swing runs slow (24phys4)
+\htmlClass{new}{P = P_E\Big(1 + \tfrac{A^2}{16}\Big)^2} @@ A: the end angle, in radians
+  </pre>
+  <p data-pid="208948">The strip’s length is half a swing of a pendulum released at the end angle A. A wide swing takes longer by a share A²/16, so the strip needs a higher load to fill the same length. At an end angle of half a radian, nearly thirty degrees, the load is only 3% above the bowing load; at one radian 13%, against 14% from the exact swing time. Past bowing, the load rises only slowly while the bow grows large.</p>
+  <p data-pid="c9214a">Deep-bow technique: <b>a thin strip bent far obeys EIθ″ = −P sin θ, a pendulum’s statement in distance along the strip, so its length is half a swing at the end angle A; the load needed rises above the bowing load by about a share A²/8 for small A, slowly, so a bowed strip carries little more as it bends far.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·strc2.5.1</span><span class="ph understand">understand</span>Why does a thin strip bent far obey the pendulum’s statement, and what does that say about the load as the bow grows?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24strc26">
+  <h2 class="sthead"><span class="stno">24strc26</span>A Bent Tube Flattens, Then Kinks</h2>
+  <p data-pid="891e82">Evita bends a thin steel tube of radius r = 50 mm and wall t = 1 mm. As it curves, the pulled and pushed walls both lean toward the middle line, and the round section flattens. A flatter section has a smaller bending sum, so the tube grows less stiff the more it bends.</p>
+  <p data-pid="1b5586">From here on, the <i>flattening</i> ζ is the share of the radius by which the section has squashed. For a thin metal tube bent to curvature κ, ζ is about 0.91κ²r⁴/t², and the bending sum of the flattened ring is about πr³t(1 − 3ζ/2). So the moment the tube carries rises with κ, and then falls.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the most a tube will carry">
+M = E\pi r^3 t\,\kappa\big(1 - 1.37\,\kappa^2 r^4/t^2\big) @@ 3/2 of 0.91
+\dfrac{dM}{d\kappa} = 0:\ 1 = 4.1\,\kappa^2 r^4/t^2 @@ the top (14a)
+\kappa^* \approx 0.49\,t/r^2,\ \ \zeta^* = \tfrac{2}{9} @@ flattened by two ninths
+\kappa^* \approx 2.0 \times 10^{-4} \text{ per mm} @@ a bend of radius 5 m
+\htmlClass{new}{M^* = \tfrac{2}{3}E\pi r^3 t\,\kappa^* \approx 10 \text{ kN m}} @@ two thirds of the round tube’s
+  </pre>
+  <p data-pid="5e6c96">Past the top, more bend carries less moment, so any spot that bends a little more grows weaker and takes all the bending: the tube kinks there, like a drinking straw. Flattening technique: <b>a thin tube bent to curvature κ flattens by about 0.91κ²r⁴/t², which lowers its bending sum, so its moment rises to a top of two thirds of the round tube’s at κ ≈ 0.49t/r², flattened by two ninths, and then falls, so the bend gathers in one kink.</b> Thin walls often wrinkle on the pushed side before that top.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·strc2.6.1</span><span class="ph understand">understand</span>Why does a thin tube carry a greatest bending moment, and why does it kink in one place once that moment is passed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24strc27">
+  <h2 class="sthead"><span class="stno">24strc27</span>A Beam on a Springy Bed</h2>
+  <p data-pid="133cb8">A rail on ballast is a beam on a bed of springs: where it sinks by y, the bed pushes up ky per metre. Randy asks how far a wheel load of 100 kN spreads along the rail. Away from the wheel the rail carries no load but the bed’s push, so 16strc24’s sag statement, sloped twice more, becomes a statement of the fourth order.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the statement and a guess put back">
+EI\,y\prime\prime\prime\prime + k\,y = 0 @@ stiffness against the bed
+y = C e^{-\beta x}(\cos\beta x + \sin\beta x) @@ a guess, flat under the wheel
+y\prime\prime\prime\prime = -4\beta^4\,y @@ four slopes (13)
+\htmlClass{new}{\beta^4 = \dfrac{k}{4EI},\ \ C = \dfrac{P\beta}{2k}} @@ it solves; half the load each side
+  </pre>
+  <p data-pid="9ce1c7">Rung 25’s numbers off the line find this solution directly; here it is put back and checked (24f2). The length 1/β sets how far the load spreads: the rail sinks most under the wheel, rises through zero at 3π/(4β), and lifts slightly beyond, before the wave dies away.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s rail">
+EI = 6.4 \text{ MN m}^2,\ k = 30 \text{ MN/m}^2 @@ a heavy rail on firm ballast
+\beta = (30/25.6)^{1/4} \approx 1.04 \text{ per m} @@ spread length about 0.96 m
+y_0 = \tfrac{P\beta}{2k} \approx 1.7 \text{ mm},\ \ M_0 = \tfrac{P}{4\beta} \approx 24 \text{ kN m} @@ under the wheel
+\htmlClass{new}{y = 0 \text{ at } \tfrac{3\pi}{4\beta} \approx 2.3 \text{ m}} @@ then a small lift
+  </pre>
+  <p data-pid="cfce77">Spring-bed technique: <b>a long beam of stiffness EI on a bed of stiffness k under a point load P sinks as (Pβ/2k)e^{−βx}(cos βx + sin βx), with β = (k/4EI)^{1/4}: the load spreads over a few lengths 1/β, the beam lifts beyond 3π/(4β), and its greatest moment is P/(4β).</b> A stiffer rail spreads the load further and sinks less, but only as the fourth root.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·strc2.7.1</span><span class="ph understand">understand</span>How far does a point load on a beam on a springy bed spread, and what single length sets it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24strc28">
+  <h2 class="sthead"><span class="stno">24strc28</span>Shear Adds to the Sag</h2>
+  <p data-pid="ddb3ff">Jean compares a slender steel beam with a deep timber one, each on two supports with a load at mid-span. 16strc24 counted only bending. But each slice of a beam also slides a little against its neighbour under the shear force, and the slides add up to more sag.</p>
+  <p data-pid="b7c019">From here on, the <i>sliding stiffness</i> G is the shear stress over the slant it makes, as E is the pull over the stretch share. Under the shear force P/2 each half slants by P/(2κGA), κ about 5/6 for a rectangle, so the middle drops that slant times L/2.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the two sags">
+\text{bending: } \tfrac{PL^3}{48EI},\ \ \text{shear: } \tfrac{PL}{4\kappa GA} @@ added
+\dfrac{\text{shear}}{\text{bending}} = \dfrac{12EI}{\kappa G A L^2} = 1.2\,\dfrac{E}{G}\Big(\dfrac{h}{L}\Big)^2 @@ I/A = h²/12
+\text{steel}, E/G \approx 2.6,\ h/L = \tfrac{1}{10}:\ 3\% @@ shear negligible
+\text{timber}, E/G \approx 16,\ h/L = \tfrac{1}{10}:\ 19\% @@ wood slides easily
+\htmlClass{new}{\text{timber},\ h/L = \tfrac14:\ 120\%} @@ more than the bending
+  </pre>
+  <p data-pid="63b133">Shear-sag technique: <b>a beam also sags by the slant its shear force gives each slice, V/(κGA), added along the span; against the bending sag its share is about 1.2(E/G)(h/L)², so it matters for deep beams and for materials that slide easily, such as timber and sandwich panels, and not for slender steel.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·strc2.8.1</span><span class="ph understand">understand</span>When does the sliding of slices under shear add a share of sag worth counting, and what decides that share?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24strc29">
+  <h2 class="sthead"><span class="stno">24strc29</span>A Pile Against Soil That Softens</h2>
+  <p data-pid="beace8">A steel pile stands in sand, and a pier pushes its head sideways with H = 100 kN. The soil is a bed of springs as in 24strc27, but it softens: its push per metre of pile is p = p_u tanh(k₀y/p_u), stiff at first and never above p_u. Take k₀ = 20 MN/m², p_u = 100 kN/m and EI = 50 MN m².</p>
+  <p data-pid="679a53">For a long pile with a free head the springy-bed answer is y₀ = 2Hβ/k at the head. Guess the stiffness k, find the head’s sideways move, read the soil’s true push there from its curve, and take push over move as the next k. Feed each guess back, as in 24c3.</p>
+  <pre class="lines" data-k="ember" data-label="this page: guesses fed back">
+k = 20:\ \beta = 0.562,\ y_0 = 5.6 \text{ mm},\ p/y_0 = 14.4 @@ MN/m², per m, mm
+k = 14.4:\ y_0 = 7.2 \text{ mm},\ p/y_0 = 12.4 @@ the soil is softer there
+k = 12.4:\ y_0 = 8.0 \text{ mm},\ p/y_0 = 11.5 @@ 
+k = 11.5:\ y_0 = 8.5 \text{ mm} @@ steps shrinking
+\htmlClass{new}{y_0 \to 9.3 \text{ mm},\ k \to 10.3} @@ two thirds more than straight springs
+  </pre>
+  <p data-pid="af8cc0">Soft-spring technique: <b>to load a member on a bed that softens, give the bed a stiffness, solve the springy-bed statement, read each spring’s true push at the move found, take push over move as the new stiffness, and repeat until the moves settle.</b> Here one stiffness serves the whole pile, read at its head; the full method gives every depth its own curve and stiffness, and a computer repeats the loop. Near p_u the steps shrink slowly, and past it no answer settles: the soil has given way.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·strc2.9.1</span><span class="ph understand">understand</span>How is a member on a bed that softens solved by repeated guesses, and what does it mean when the guesses do not settle?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24strc210">
+  <h2 class="sthead"><span class="stno">24strc210</span>The Height at Which a Tower Leans Over by Itself</h2>
+  <p data-pid="c4e8a9">A tower of weight W, its balance point at height h, stands on a round footing of radius R on soft clay. Tip it by a small angle θ and its weight turns it further with Wh θ. The ground under the low side sinks more and pushes back, as a turning spring of stiffness K. The lean holds only while K beats Wh.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a tower on soft ground">
+K = k_s \textstyle\int s^2\,dA = k_s\,\tfrac{\pi R^4}{4} @@ the plan’s spread (24strc4)
+\text{stands while } W h < K @@ the spring beats the push
+\theta = \dfrac{\theta_0}{1 - Wh/K} @@ a built-in lean θ₀, grown
+W = 140 \text{ MN},\ h = 22 \text{ m},\ R = 10 \text{ m},\ k_s = 0.5 \text{ MN/m}^3 @@ 
+\htmlClass{new}{Wh/K \approx 0.78:\ \text{lean} \times 4.6} @@ standing, but near the edge
+  </pre>
+  <p data-pid="ee22d6">The lean grows by itself long before the weight’s upright line leaves the footing, which is 16strc47’s far plainer limit. Like 24strc’s post, the tower has a load at which a small lean no longer comes back, and any lean built in is magnified as it nears that load. Soft clay that creeps lowers K over the years, so a tower can drift toward its limit.</p>
+  <p data-pid="5f7ba9">Leaning technique: <b>a tall tower on yielding ground is an upside-down pendulum on a turning spring: it is stable while its weight times the height of its balance point is less than the ground’s turning stiffness, k_s times the footing’s spread πR⁴/4 for a round one, and a built-in lean is magnified by 1/(1 − Wh/K).</b> Widening the footing raises K as the fourth power of its radius.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·strc2.10.1</span><span class="ph understand">understand</span>Why does a tower on soft ground lean over by itself above a certain height, and why does that happen before its weight line leaves the footing?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24strc211">
+  <h2 class="sthead"><span class="stno">24strc211</span>Moves to Watch Out For</h2>
+  <p data-pid="308f7a">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a uniform tower is the lightest that stands}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it wastes stone at the top; the equal-stress shape grows downward by a factor per length (24strc21)
+\text{put the supports at the quarter points}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the ends stay level only at L/√3 apart (24strc22)
+\text{twice the radius, twice the height}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the tallest rod grows as the radius to the 2/3 (24strc23)
+\text{use the full } E \text{ for a stocky post}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; near the bent part of the curve the slope there sets the load (24strc24)
+\text{a bowed strip carries twice the load when bent far}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the load rises only by about A²/8 (24strc25)
+\text{a tower falls only when its weight line leaves the base}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; on soft ground it leans over long before, once Wh passes K (24strc210)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·strc2.11.1</span><span class="ph understand">understand</span>Which move above trusts the full stiffness of the metal for a post that bows where the metal has begun to give, and what replaces it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">24·strc2.12.1</span><span class="tagq">do</span>Find the spacing of two supports that makes a uniform bar sag equally at its middle and at its ends, and compare it with the spacing that keeps the end faces upright.</div>
+  <div class="chq"><span class="chid">24·strc2.12.2</span><span class="tagq">make</span>Make a table of the bowing stress against slenderness from the model curve of the working-stiffness footing, and mark where it meets the full-stiffness curve and where it meets the top stress.</div>
+  <div class="chq"><span class="chid">24·strc2.12.3</span><span class="tagq">converse</span>A tower whose weight times its height is below the ground’s turning stiffness stands. Decide whether a tower that stands must satisfy that, once a built-in lean and the footing’s edge are counted.</div>
+  <div class="chq"><span class="chid">24·strc2.12.4</span><span class="tagq">edge</span>Follow the springy-bed answer as the bed’s stiffness goes to nothing, and say what the beam does then and why the formula fails.</div>
+  <div class="chq"><span class="chid">24·strc2.12.5</span><span class="tagq">open</span>The tallest a uniform rod can stand is known, but the tallest a tapered one can stand for a given weight of material depends on the taper. Say how you would search for the best taper and what you would have to show to be sure it is best.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r24stat2.html">← 24·stat2 · what does surviving so far say about surviving longer?</a><a href="r24concl.html">24·∎ · the rung’s conclusion →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="1f6997">The equal-stress tower is the <b>profile of equal resistance</b> or <b>solid of uniform strength</b>. The level-ends spacing is the <b>Airy points</b>, and the spacing of least change in length the <b>Bessel points</b>. Bowing under its own weight is <b>self-buckling</b>, and 7.84 comes from <b>Bessel functions</b>. The working stiffness is the <b>tangent modulus</b>, its load the <b>tangent modulus load</b>, and the load allowing for the face that springs back the <b>reduced modulus</b> or <b>double modulus</b> load; λ is the <b>slenderness ratio</b>, and the model curve one of many <b>stress-strain curve</b> fits. The deep bow is the <b>elastica</b>, and its growth past bowing <b>post-buckling</b>. The flattening of a bent tube is the <b>Brazier effect</b>, and its top the <b>Brazier moment</b>. A beam on springs is a <b>beam on elastic foundation</b> or <b>Winkler foundation</b>, k the <b>modulus of subgrade reaction</b>, 1/β the <b>characteristic length</b>. Adding the shear sag gives the <b>Timoshenko beam</b> (also <b>Timoshenko-Ehrenfest</b>), G the <b>shear modulus</b> and κ the <b>shear coefficient</b>. The softening soil springs are <b>p-y curves</b>, and the loop the <b>p-y method</b>. The leaning limit is the <b>leaning instability</b> of an <b>inclined tower</b>, a kind of <b>soil buckling</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="527627">George Biddell Airy gave the level-ends spacing in 1846, and Friedrich Bessel the other in 1839. Alfred George Greenhill found the tallest self-supporting rod in 1881, asking how tall a tree can grow. Friedrich Engesser proposed the tangent modulus in 1889 and the double modulus in 1895, after a challenge from Félix Jasinski and Armand Considère; Francis Shanley settled which load a real post reaches in 1947. Leonhard Euler and Jacob Bernoulli worked out the elastica in the 1690s to 1744. L. G. Brazier described the flattening of bent tubes in 1927. Emil Winkler set out the bed of springs in 1867, and Stephen Timoshenko, with Paul Ehrenfest, added shear in 1921 and 1922. Hudson Matlock and Lymon Reese developed p-y curves for offshore piles from 1960 to 1974. Edmund Hambly explained the lean of the tower of Pisa as a leaning instability in 1985, and an international committee led by John Burland stabilised it from 1990 to 2001 by drawing soil from under its high side.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

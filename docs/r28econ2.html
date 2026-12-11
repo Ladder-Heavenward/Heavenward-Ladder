@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>28·econ2 · How Should Prices and Plans Be Set at the Margin?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r28comp2.html">← 28·comp2 how is a 3d model stored and simplified?</a><a href="r28econ3.html">next: 28·econ3 where do two traders stop swapping? →</a></p>
+  <div class="tags"><span class="tag vcls">firms and production</span><span class="tag econ">28·econ2 · economics</span></div>
+  <h1>How Should Prices and Plans Be Set at the Margin?</h1>
+  <p data-pid="8c9252">How should prices and plans be set at the margin? A bakery deciding whether to hire one more baker, a town choosing which way to cut its emissions, a ferry pricing two kinds of ticket to pay for its boat, and a fund selling a large block of shares over a day all face one question: what does the last unit gain, and what does it cost? This page sets the gain of the last unit equal to its cost, under a constraint when there is one, using rung 28’s partial slopes (28a2), gradients that line up (28g2) and the multiplier as the worth of one more unit (28econ2). It finds the demand for workers and machines, the cheapest way to a cut in emissions, prices that cover a fixed cost, the bias a profit cap gives, taxes that fall where they harm least, the gain from a subsidy between two sellers, a hump fitted to data, and a schedule for selling.</p>
+  <p class="gesture" data-pid="80013a">Write what the last unit adds and what it costs, and set them equal. When a limit binds, add the limit’s multiplier to the cost, and read the multiplier as the worth of loosening the limit by one. Then check the answer is a best point and not only a flat one, and say what the premises were.</p>
+</header>
+
+<section class="class step" data-step="28econ21">
+  <h2 class="sthead"><span class="stno">28econ21</span>Hiring Until the Last Worker Pays</h2>
+  <p data-pid="6fe5cb">Joy’s bakery sells loaves at 2 dollars each, as many as it makes. With L bakers on a shift it makes 12√L loaves an hour, so each extra baker adds less than the one before. A baker costs 3 dollars an hour. 14econ61’s employer had a fixed worth for each worker; here the worth falls as the team grows.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one input">
+\text{worth of one more} = 2 \times \tfrac{6}{\sqrt L} = \tfrac{12}{\sqrt L} @@ price times the slope of output (rung 13)
+\tfrac{12}{\sqrt L} = 3 \Rightarrow L = 16 @@ worth meets wage
+\htmlClass{new}{L = \tfrac{144}{w^2}:\ \ w = 4 \Rightarrow L = 9} @@ the demand for bakers
+  </pre>
+  <p data-pid="fd778c">From here on, the <i>worth of one more</i> of an input is the price of the output times the partial slope of output in that input (28a2). With ovens counted too, output 4K^¼L^¼ from K oven hours and L baker hours, price 8 and each input at 2 dollars an hour, the bakery sets each input’s worth equal to its cost at once.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two inputs">
+8K^{-3/4}L^{1/4} = 2,\ \ 8K^{1/4}L^{-3/4} = 2 @@ one sameness per partial slope
+\tfrac{L}{K} = 1 \Rightarrow 8K^{-1/2} = 2 @@ divide the two
+\htmlClass{new}{K = L = 16,\ \ 16 \text{ loaves an hour}} @@ 
+  </pre>
+  <p data-pid="4f4169">Input-worth technique: <b>a firm that takes the prices hires each input until the output’s price times that input’s partial slope of output equals the input’s price; read as the amount hired against the input’s price, that sameness is the demand for the input. A firm that sets its own price uses the slope of its revenue, 13econ5, in place of the price.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·econ2.1.1</span><span class="ph understand">understand</span>What is the worth of one more of an input, and how does setting it equal to the input’s price give the demand for that input?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28econ22">
+  <h2 class="sthead"><span class="stno">28econ22</span>Cutting Emissions, Cheapest Tonne First</h2>
+  <p data-pid="68b213">Mike’s town must cut 10 thousand tonnes of emissions a year. Its engineers list measures, each with the tonnes it cuts and its cost per tonne. Some cost less than nothing: better lights save more than they cost.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>measure</th><th>thousand tonnes</th><th>dollars a tonne</th></tr>
+    <tr><th>lights</th><td>2</td><td>−20</td></tr>
+    <tr><th>insulation</th><td>3</td><td>−5</td></tr>
+    <tr><th>heat pumps</th><td>4</td><td>30</td></tr>
+    <tr><th>solar roofs</th><td>5</td><td>60</td></tr>
+    <tr><th>new buses</th><td>3</td><td>110</td></tr>
+  </table></div>
+  <p data-pid="00a34b">Sort the measures by cost per tonne and lay them end to end: a staircase, each step as wide as its tonnes and as high as its cost. Walk along it to the target. The height where the walk stops is the cost of the last tonne.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the town’s 10 thousand tonnes">
+2 \times (-20) + 3 \times (-5) + 4 \times 30 @@ the first three steps, 9 thousand
++\ 1 \times 60 = 125 \text{ thousand dollars} @@ one thousand tonnes of solar
+\text{two firms: } C_1 = x_1^2,\ \ C_2 = 2x_2^2,\ \ x_1 + x_2 = 9 @@ smooth costs
+2x_1 = 4x_2 = \lambda \Rightarrow x_1 = 6,\ x_2 = 3,\ \lambda = 12 @@ the gradients line up (28g2)
+\htmlClass{new}{\text{cost } 54,\ \text{not } 60.75 \text{ for equal cuts}} @@ 
+  </pre>
+  <p data-pid="6ae6a1">Last-tonne technique: <b>to reach a cut at least cost, take the measures in order of cost per tonne, cheapest first, until the cut is reached; with smooth costs, the least total is where every source’s cost of one more tonne is the same, and that common cost is the multiplier, the worth of the target loosened by one tonne (28econ2).</b> So a charge of that much per tonne, faced by every source, makes each choose its share of the cheapest plan without being told.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·econ2.2.1</span><span class="ph understand">understand</span>Why does the cheapest way to a fixed cut make the cost of one more tonne the same everywhere, and what does that common cost mean?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28econ23">
+  <h2 class="sthead"><span class="stno">28econ23</span>Covering a Fixed Cost With the Least Harm</h2>
+  <p data-pid="21d77d">Evita runs a ferry with two kinds of passenger: commuters, who flinch little at the fare, and day trippers, who flinch a lot (18econ1). Each crossing costs 2 dollars a passenger to carry, and the boat itself a fixed sum a year. Fares at 2 cannot pay for the boat, 14econ63’s trouble; this footing carries that question.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what each fare does">
+\tfrac{\partial W}{\partial p_i} = (p_i - c)\,q_i\prime @@ buyers’ gain plus profit
+\tfrac{\partial \pi}{\partial p_i} = q_i + (p_i - c)\,q_i\prime @@ profit alone
+(p_i - c)\,q_i\prime = \lambda\,[q_i + (p_i - c)\,q_i\prime] @@ lined up on profit = fixed cost (28g2)
+\htmlClass{new}{\tfrac{p_i - c}{p_i} = \tfrac{k}{|\varepsilon_i|},\ \ k = \tfrac{\lambda}{\lambda - 1}} @@ one k for every fare
+  </pre>
+  <p data-pid="175d06">Inverse-flinch technique: <b>to cover a fixed cost with the least loss of buyers’ gain plus profit, set each price’s markup over the cost of one more, as a share of the price, in proportion to one over the size of its buyers’ elasticity; one number k, between 0 and 1, serves every price, and the fixed cost fixes it.</b> At k = 0 every price is the cost of one more; at k = 1 it is the lone seller’s markup.</p>
+  <pre class="lines" data-k="ember" data-label="this page: commuters and day trippers, k = ½">
+|\varepsilon| = 2:\ \tfrac{p - 2}{p} = \tfrac14,\ \ p \approx 2.67 @@ commuters
+\htmlClass{new}{|\varepsilon| = 4:\ \tfrac{p - 2}{p} = \tfrac18,\ \ p \approx 2.29} @@ day trippers
+  </pre>
+  <p data-pid="afc51d">The commuters pay more not because they cost more but because a fare rise loses fewer of their trips; the trips lost are the harm, and the technique puts the markup where least is lost. Whether that is fair is a separate question the technique does not answer.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·econ2.3.1</span><span class="ph understand">understand</span>Why does the fare that covers a fixed cost with least harm put the larger markup on the buyers who flinch least?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28econ24">
+  <h2 class="sthead"><span class="stno">28econ24</span>A Profit Cap Rewards Building More</h2>
+  <p data-pid="df0446">Terry’s water company may earn no more than a share s on the money tied up in its pipes and plant, K; its workers cost w an hour and money costs it r a year, with s above r. 16econ37 said such a cap rewards building more. The multiplier shows why, and by how much.</p>
+  <pre class="lines" data-k="ember" data-label="this page: profit under the cap">
+\pi = R(K, L) - wL - rK @@ what the company maximises
+R - wL - sK = 0 @@ the cap, binding
+R_L - w = \lambda(R_L - w) \Rightarrow R_L = w @@ lined up (28g2), λ ≠ 1
+R_K - r = \lambda(R_K - s) @@ 
+\htmlClass{new}{R_K = r - \tfrac{\lambda}{1 - \lambda}(s - r)} @@ below r when 0 < λ < 1
+  </pre>
+  <p data-pid="dd5cf0">Take as a premise that the multiplier lies between 0 and 1, as it does when the cap binds and profit would rise if the cap were loosened. Then the last unit of plant earns less than it costs: the company keeps building past the point a firm without the cap would stop, because each unit of plant also raises the profit the cap allows.</p>
+  <pre class="lines" data-k="ember" data-label="this page: r = 0.08, s = 0.10, λ = ½">
+R_K = 0.08 - 1 \times 0.02 = 0.06 @@ the last unit of plant earns 6 in a hundred
+\htmlClass{new}{\tfrac{R_K}{R_L} = \tfrac{0.06}{w},\ \text{not } \tfrac{0.08}{w}} @@ plant chosen as if cheaper
+  </pre>
+  <p data-pid="f95a0e">Plant-bias technique: <b>a firm whose profit is capped at a share s of its plant, with s above the cost of money r, chooses its inputs as if plant cost less than r, by the multiplier’s share of s − r, so it uses more plant for each unit of work than the cheapest way to make its output.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·econ2.4.1</span><span class="ph understand">understand</span>Why does a cap on the rate of profit lead a firm to use more plant than the cheapest way of making its output?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28econ25">
+  <h2 class="sthead"><span class="stno">28econ25</span>Taxing What Goes With Leisure</h2>
+  <p data-pid="da771a">A state must raise a set sum by taxing two goods: concert tickets, used in free time, and bus fares, mostly used getting to work. It cannot tax free time itself. Every tax moves what people buy, and the moves are the harm: buyers lose more than the state takes in.</p>
+  <pre class="lines" data-k="ember" data-label="this page: small taxes t, prices near 1">
+S_{ik} = \tfrac{\partial h_i}{\partial p_k} = S_{ki} @@ the switch of 28econ3; mixed slopes agree (28d2)
+\text{harm} \approx -\tfrac12 \textstyle\sum t_it_kS_{ik} @@ the hug of degree 2 (28n1)
+\textstyle\sum_k S_{ik}t_k = -\theta\,x_i @@ least harm for the sum raised (28g2)
+  </pre>
+  <p data-pid="7fd8a3">Equal-shrink technique: <b>small taxes raise a set sum with least harm when the switch they cause, at the same satisfaction, shrinks every taxed good by the same share.</b> Write ε for each switch as a share, so that, with prices near 1, the last line reads for each good and the two taxes are found by ratios of determinants (27m3). Raising every price and the wage together by one share changes no switch, so each good’s three ε add to 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two goods, free time untaxed (0)">
+\varepsilon_{11}t_1 + \varepsilon_{12}t_2 = -\theta @@ 
+\varepsilon_{21}t_1 + \varepsilon_{22}t_2 = -\theta @@ 
+\varepsilon_{i1} + \varepsilon_{i2} + \varepsilon_{i0} = 0 @@ all prices scaled together
+\htmlClass{new}{t_1 - t_2 = \tfrac{\theta}{D}\,(\varepsilon_{20} - \varepsilon_{10})} @@ D the determinant, above 0
+  </pre>
+  <p data-pid="68beb1">Goes-with-leisure technique: <b>when free time cannot be taxed, tax at the higher rate the good that falls more when free time gets dearer, the good used with free time, and at the lower rate the good used with work.</b> A tax on what goes with free time is a tax on free time by the back door, the one tax the state cannot levy directly.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·econ2.5.1</span><span class="ph understand">understand</span>When free time cannot be taxed, which goods should carry the higher tax, and why does that make up for the missing tax?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28econ26">
+  <h2 class="sthead"><span class="stno">28econ26</span>A Subsidy Between Two Sellers</h2>
+  <p data-pid="6c8bbd">Two shipyards, one in each of two countries, are the only makers of large ferries and sell them only in a third country. Each chooses how many to build against the other, as 14econ22’s two springs did. The price is a − Q for Q ferries, each costs c to build, and a − c = 12. Randy asks whether his country gains by paying its yard s for each ferry.</p>
+  <pre class="lines" data-k="ember" data-label="this page: home yard 1, foreign yard 2">
+q_1 = \tfrac{12 + 2s}{3},\ \ q_2 = \tfrac{12 - s}{3} @@ the stuck pair (14econ23)
+\text{home gain} = (P - c)\,q_1 = \tfrac{(12 - s)(12 + 2s)}{9} @@ profit less the subsidy paid
+\text{slope } 0:\ 12 - 4s = 0,\ \ s = 3 @@ 
+\htmlClass{new}{\text{home } 18 \text{ not } 16;\ \text{foreign } 9 \text{ not } 16} @@ buyers get 9 ferries, not 8
+  </pre>
+  <p data-pid="fc1acf">The subsidy works by a promise: the home yard will build more, whatever the other does, and the foreign yard’s best answer is to build fewer. Home gains 2, the foreign yard loses 7, and buyers in the third country gain from the lower price.</p>
+  <p data-pid="645c3f">Shifting-subsidy technique: <b>between two sellers choosing amounts against each other, a subsidy to one moves the stuck pair toward it, and its country gains when the profit shifted from the rival exceeds the subsidy paid; the best subsidy makes the home seller build what it would as the leader who moves first.</b></p>
+  <p data-pid="bb0fff">The gain is fragile. If both countries subsidise, both lose to the buyers. And if the sellers name prices instead of amounts (14econ25), the same reasoning calls for a tax, not a subsidy, so a country must know how its sellers compete before it acts.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·econ2.6.1</span><span class="ph understand">understand</span>How can a subsidy to one of two sellers raise its country’s gain, and what two changes can undo that gain?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28econ27">
+  <h2 class="sthead"><span class="stno">28econ27</span>A Hump of Inequality Against Income</h2>
+  <p data-pid="0bbafd">An economist suggested that as a country grows richer, the share of income going to its richest tenth first rises, as people move from farms to better paid town work, then falls. Sarah has invented data for one imagined country over five stages of growth, x the stage of income on a log scale, y the top tenth’s share in hundredths.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s data, u = x − 3">
+u = -2, -1, 0, 1, 2;\ \ y = 31, 35, 38, 37, 29 @@ 
+y \approx b_0 + b_1u + b_2u^2 @@ a hump, if b₂ < 0
+5b_0 + 10b_2 = 170,\ \ 10b_1 = -2 @@ partial slopes of the squared misses 0 (28a2)
+10b_0 + 34b_2 = 312 @@ 
+\htmlClass{new}{y \approx 38 - 0.2u - 2u^2} @@ top at u = −0.05
+  </pre>
+  <p data-pid="5530df">Hump-fit technique: <b>to fit a hump to data, add the squared misses from b₀ + b₁x + b₂x², set its three partial slopes to 0, and solve the three samenesses; a b₂ below 0 is a hump, with its top at x = −b₁/(2b₂).</b> It is 13stat2’s best line with one more term.</p>
+  <p data-pid="45b76f">A fitted hump is a description, not a law. Many countries since the idea was put forward have not followed it, and a hump across many countries at one time is not the same as one country’s path over time. The same hump has also been fitted to pollution against income, with mixed results (not yet revisited).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·econ2.7.1</span><span class="ph understand">understand</span>How is a hump fitted to data by squared misses, and why does a fitted hump not show that every country follows it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28econ28">
+  <h2 class="sthead"><span class="stno">28econ28</span>Selling a Large Block Over a Day</h2>
+  <p data-pid="6149bf">Claire must sell a large block of shares for her fund within a day. Selling fast pushes the price down; selling slowly leaves her holding shares whose price wanders. Her work is judged against the day’s average price, each trade weighted by its size.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the weighted average price">
+100 \text{ at } 10,\ \ 300 \text{ at } 11,\ \ 100 \text{ at } 12 @@ the day’s trades
+\htmlClass{new}{\tfrac{1000 + 3300 + 1200}{500} = 11} @@ the benchmark
+  </pre>
+  <p data-pid="f0ff54">Take as premises that selling n shares in a period of length τ costs ηn²/τ by pushing the price, and that holding x shares for the period adds a spread (8stat1) of σ²x²τ to what she will get. She minimises cost plus κ times spread, κ her dislike of risk. Write q = κσ²τ²/η.</p>
+  <pre class="lines" data-k="ember" data-label="this page: X shares, two periods, x left after the first">
+\tfrac{\eta}{\tau}\,[(X - x)^2 + x^2] + \kappa\sigma^2\tau x^2 @@ cost plus κ times spread
+-2(X - x) + 2x + 2qx = 0 @@ slope 0, times τ over η
+\htmlClass{new}{x = \tfrac{X}{2 + q}} @@ q = 1: two thirds sold first
+x_{k+1} = (2 + q)\,x_k - x_{k-1} @@ many periods; the step grid (27n3)
+  </pre>
+  <p data-pid="84fc43">Selling-schedule technique: <b>to sell a block over a set time, minimise the cost of pushing the price plus a weight times the spread of what is still held; with no weight the best schedule sells evenly, and the larger the weight the more is sold early, the holdings following the step grid whose stretches are a number and its reciprocal.</b> Judged against the day’s weighted average price, a seller who trades in step with the day’s volume comes close to it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·econ2.8.1</span><span class="ph understand">understand</span>What two costs does a schedule for selling a large block balance, and how does a greater dislike of risk change the schedule?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28econ29">
+  <h2 class="sthead"><span class="stno">28econ29</span>Moves to Watch Out For</h2>
+  <p data-pid="8a363f">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{hire while each worker earns the average}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; hire until the last worker’s worth meets the wage (28econ21)
+\text{cut equally at every source}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; least cost makes every source’s last tonne cost the same (28econ22)
+\text{the same markup on every fare}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the markup share goes with one over the flinch (28econ23)
+\text{a profit cap gives the cheapest plant}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the cap makes plant look cheaper than it is (28econ24)
+\text{one tax rate on every good is best}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; with free time untaxed, tax more what goes with it (28econ25)
+\text{a subsidy always helps its country}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it fails if both subsidise or if sellers name prices (28econ26)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·econ2.9.1</span><span class="ph understand">understand</span>Which move above ignores that the last unit matters, not the average, and which footing sets the last unit right?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">28·econ2.10.1</span><span class="tagq">do</span>Find the demand for one input of a firm that takes prices, for an output rule of your choice with falling returns, and check that it falls as the input’s price rises.</div>
+  <div class="chq"><span class="chid">28·econ2.10.2</span><span class="tagq">make</span>Make a staircase of measures for a cut of your own, find the cost of the last unit, and show that a charge of that much per unit picks the same measures.</div>
+  <div class="chq"><span class="chid">28·econ2.10.3</span><span class="tagq">converse</span>Least cost makes every source’s cost of one more unit the same. Say whether equal costs of one more unit at every source must give the least cost, and what premise about the costs is needed.</div>
+  <div class="chq"><span class="chid">28·econ2.10.4</span><span class="tagq">edge</span>Find what the inverse-flinch technique says for a group of buyers who do not flinch at all, and say why the technique cannot be used as it stands there.</div>
+  <div class="chq"><span class="chid">28·econ2.10.5</span><span class="tagq">open</span>Whether incomes become more or less equal as countries grow is still argued. Say what data would test it, and why one country over time and many countries at one time can disagree.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r28comp2.html">← 28·comp2 · how is a 3d model stored and simplified?</a><a href="r28econ3.html">28·econ3 · where do two traders stop swapping? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="472762">The worth of one more is the <b>marginal revenue product</b>, price times the <b>marginal product</b> being the <b>value of the marginal product</b>; the input’s demand is <b>factor demand</b>, and the output rule 4K^¼L^¼ a <b>Cobb-Douglas</b> function. The staircase is a <b>marginal abatement cost curve</b>, and equal costs of the last tonne the <b>equimarginal principle</b>; the charge per tonne is a <b>Pigouvian tax</b> or <b>carbon price</b>. The inverse-flinch technique is <b>Ramsey pricing</b>, also <b>Ramsey-Boiteux pricing</b> or the <b>inverse elasticity rule</b>; k is the <b>Ramsey number</b>. The plant bias is the <b>Averch-Johnson effect</b> under <b>rate-of-return regulation</b>. The equal-shrink rule is the <b>Ramsey rule</b> of optimal taxation, the harm <b>excess burden</b> or <b>deadweight loss</b>, and taxing what goes with free time the <b>Corlett-Hague rule</b>. The shifting subsidy is the <b>Brander-Spencer model</b> of <b>strategic trade policy</b>. The hump is the <b>Kuznets curve</b>, and with pollution the <b>environmental Kuznets curve</b>. The selling schedule is the <b>Almgren-Chriss model</b> of <b>optimal execution</b>, the push <b>market impact</b>, and the benchmark the <b>volume-weighted average price</b>, VWAP.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="50ce1a">John Bates Clark set out pay by marginal product in 1899. Frank Ramsey gave the inverse rule for taxes in 1927, and Marcel Boiteux applied it to a public firm with a fixed cost in 1956. Harvey Averch and Leland Johnson published the plant bias in 1962. W. J. Corlett and D. C. Hague published their rule in 1953. James Brander and Barbara Spencer published the export subsidy model in 1985, and Jonathan Eaton and Gene Grossman showed in 1986 that with prices the answer turns to a tax. Simon Kuznets proposed the hump in 1955; Gene Grossman and Alan Krueger fitted it to pollution in 1991. Robert Almgren and Neil Chriss published their schedule in 2000. Abatement cost curves were made widely known by a consulting firm’s study in 2007.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

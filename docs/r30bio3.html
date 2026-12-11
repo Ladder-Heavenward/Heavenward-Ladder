@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30·bio3 · Is It Signal or Noise?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r30bio2.html">← 30·bio2 can noise help you hear?</a><a href="r30bio4.html">next: 30·bio4 how far back is the common ancestor? →</a></p>
+  <div class="tags"><span class="tag vcls">lab and field methods</span><span class="tag bio">30·bio3 · biology</span></div>
+  <h1>Is It Signal or Noise?</h1>
+  <p data-pid="9ad6be">Is it signal or noise? A recording of one channel in a cell’s skin flicks between open and shut at random, and still its average current is fixed by two rates. A choice can be pictured as evidence wandering between two bars, and the height of the bars trades speed for accuracy. A faint detail in a picture is real only when it stands several noise widths clear of its background. A microscope can place one glowing molecule far finer than its blur, shrink its glowing spot with a dark-centred doughnut of light, and confine the glow to its focus. And two stains in one picture can be tested for sitting together. This page reads each with 30o’s waits, 30k’s fair games, 30q1’s spread of an average and 30g’s co-spread.</p>
+  <p class="gesture" data-pid="157b3d">Name the noise first: waits that forget, counts of rare events, landing points drawn from a blur. Then find the average and spread of what you measure, and ask how many spread widths separate the signal from what chance alone would give.</p>
+</header>
+
+<section class="class step" data-step="30bio31">
+  <h2 class="sthead"><span class="stno">30bio31</span>A Channel That Opens and Shuts</h2>
+  <p data-pid="07d1df">Jean presses a fine glass tube against a cell until its rim seals to the cell’s skin, so tightly that the current through one channel in the patch can be seen: 2 pA when it is open, nothing when shut. From here on, an <i>open time</i> is one stretch from opening to shutting. Her open times average 4 ms and her shut times 12 ms. If an open channel shuts as a rare event at a fixed rate α, open times are waits that forget (30m2, 30o1), and the best guess of α is one over their average (30r4).</p>
+  <pre class="lines" data-k="ember" data-label="this page: two rates from two averages">
+P(\text{open time} > t) = e^{-\alpha t} @@ a forgetting wait
+\hat\alpha = \tfrac{1}{4 \text{ ms}} = 250 \text{ a second} @@ the shutting rate
+\htmlClass{new}{\hat\beta = \tfrac{1}{12 \text{ ms}} \approx 83 \text{ a second}} @@ the opening rate
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: the open share and the average current">
+\tfrac{\beta}{\alpha + \beta} = \tfrac{83}{333} \approx 0.25 @@ the two-state chain (30o3)
+2 \text{ pA} \times 0.25 = 0.5 \text{ pA} @@ one channel, on average
+\htmlClass{new}{1000 \text{ channels}: 0.5 \text{ nA}} @@ averages add (30g1)
+  </pre>
+  <p data-pid="bf24dd">A check on the model: the log of the share of open times longer than t, against t, should be a straight line with slope −α. Two straight pieces with different slopes say the channel has two open states, each with its own rate.</p>
+  <p data-pid="103f4c">Channel technique: <b>a channel that shuts and opens at fixed rates α and β has forgetting open and shut times, so the best guesses of the rates are one over the average open and shut times; it is open a share β/(α + β) of the time, and its average current is that share times its open current, summed over the channels; a straight log plot of the open times tests the model, and a bend shows more than one open state.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·bio3.1.1</span><span class="ph understand">understand</span>How do the averages of a channel’s open and shut times give its two rates, and how do the rates give its average current?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30bio32">
+  <h2 class="sthead"><span class="stno">30bio32</span>Evidence Walking Between Two Bars</h2>
+  <p data-pid="445b9a">Randy models a monkey judging which way a cloud of dots drifts. Each moment the evidence steps +1 with chance p = 0.55 or −1 with chance q = 0.45, from 0, until it reaches a bar at +a, a right answer, or −a, a wrong one. 30k4 found the reaching chance for a fair walk. For this walk, r = q/p raised to the position is a fair game, so stopping keeps its average (30k2); the walk stops with chance 1 (30n4).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the chance of the right bar">
+E\big(r^{X_{n+1}} \mid \text{now}\big) = r^{X_n}\big(p\,\tfrac{q}{p} + q\,\tfrac{p}{q}\big) = r^{X_n} @@ fair
+P\,r^{a} + (1 - P)\,r^{-a} = r^0 = 1 @@ stopping keeps
+\htmlClass{new}{P = \tfrac{1}{1 + r^{a}}} @@ right more often as a grows
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: the average time to a bar">
+X_n - n(p - q) \text{ is fair} @@ 
+aP - a(1 - P) = (p - q)\,E\,T @@ stopping keeps
+\htmlClass{new}{E\,T = \tfrac{a(2P - 1)}{p - q}} @@ 
+  </pre>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>bar a</th><th>share right</th><th>average steps</th></tr>
+    <tr><th>5</th><td>0.73</td><td>23</td></tr>
+    <tr><th>10</th><td>0.88</td><td>76</td></tr>
+    <tr><th>20</th><td>0.98</td><td>193</td></tr>
+  </table></div>
+  <p data-pid="cac7f1">Raising the bars buys accuracy with time: the share right climbs toward 1 while the time grows nearly in proportion to a. Fitting the share right and the spread of choice times together gives the drift and the bars. In the monkey, cells in one area of the brain ramp up while the dots are shown, and the eyes move when the cells reach a fixed level, much as the walk reaches a bar.</p>
+  <p data-pid="f13353">Bar technique: <b>picture a two-way choice as evidence stepping up with chance p and down with chance q from midway until it reaches a bar at +a or −a; (q/p) to the position is a fair game, so the right bar is reached with chance 1/(1 + (q/p)^a), and the steps less their drift are a fair game, so the average time is a(2P − 1)/(p − q); higher bars trade speed for accuracy.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·bio3.2.1</span><span class="ph understand">understand</span>How does a fair game give the chance of reaching the right bar and the average time to a bar, and why do higher bars trade speed for accuracy?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30bio33">
+  <h2 class="sthead"><span class="stno">30bio33</span>A Detail Seen Against the Noise</h2>
+  <p data-pid="8d81f6">Claire photographs a test slide of known make: a disc 50 pixels in area, 3% brighter than its background, which gives 100 photons a pixel. Photon counts are counts of rare events, so their spread equals their mean (27bio2’s wobble ratio of 1). From here on, a detail’s <i>contrast-to-noise</i> is its difference from the background over the spread width of that difference.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the disc against the noise">
+\text{a pixel}: \tfrac{3}{\sqrt{100}} = 0.3 @@ lost in the noise
+\text{the disc}: \tfrac{0.03 \times 100 \times 50}{\sqrt{100 \times 50}} \approx 2.1 @@ totals over its area (30q1)
+C\sqrt{nA} \ge 5 \Rightarrow n \ge \tfrac{25}{0.03^2 \times 50} \approx 560 @@ photons a pixel
+\htmlClass{new}{\text{about } 5.6 \text{ times the light}} @@ 
+  </pre>
+  <p data-pid="8cc676">Why about five widths? A picture holds a great many places where a false detail could show. The bell (30j) puts about 3 chances in ten million beyond five widths, so a picture of a million places has almost no false details; beyond two widths it has tens of thousands. Imaging the test slide at many sizes and contrasts shows the smallest detail seen at each contrast, and checks the camera and its settings.</p>
+  <p data-pid="23662a">Contrast-to-noise technique: <b>for a detail of contrast C over A pixels of n counts each, the difference is CnA and its noise √(nA), so its contrast-to-noise is C√(nA); a detail is reliably seen when that reaches about five, so halving the contrast needs four times the light or four times the area; a test object of known make checks what an instrument can show.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·bio3.3.1</span><span class="ph understand">understand</span>Why is a faint detail’s contrast against noise its contrast times the square root of its counted light, and why is about five noise widths asked for?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30bio34">
+  <h2 class="sthead"><span class="stno">30bio34</span>Placing One Molecule Finer Than the Blur</h2>
+  <p data-pid="f04180">Sarah photographs one glowing molecule. Its image is a blur of spread width about 100 nm, set by 21bio5’s finest-detail limit. But each photon lands at a point drawn from the blur, so the blur’s centre is placed by the average of the landing points, with spread width the blur’s over the square root of the count (30q1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: placing the centre">
+\sigma_{\text{place}} = \tfrac{s}{\sqrt N} @@ the spread of an average
+N = 400:\ \tfrac{100}{20} = 5 \text{ nm} @@ 
+\htmlClass{new}{N = 10\,000:\ 1 \text{ nm}} @@ a hundred times finer than the blur
+  </pre>
+  <p data-pid="d10a67">This works only if neighbouring molecules are not glowing at once. So most are switched dark, a few at random switched on in each frame, each placed, and the picture built from many thousands of frames. Placing can be finer still by probing with the dark middle of a ring of light, where each photon from a molecule near the middle says more about where it is.</p>
+  <p data-pid="a5c347">Placing technique: <b>a lone glowing molecule is placed by the average of its photons’ landing points, to the blur’s spread width over the square root of the number of photons, far finer than the blur; neighbours must glow at different times, so molecules are switched on a few at a time and the picture is built frame by frame.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·bio3.4.1</span><span class="ph understand">understand</span>Why can a single glowing molecule be placed far more finely than the blur of its image, and what must be true of its neighbours?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30bio35">
+  <h2 class="sthead"><span class="stno">30bio35</span>A Doughnut That Shrinks the Glowing Spot</h2>
+  <p data-pid="c56fb3">Mike’s microscope lights a spot of bell shape, spread width s, and every molecule in it is ready to glow. Then a ring of red light, dark at its middle, forces ready molecules to give up their energy without glowing. A molecule escapes the forcing for its whole wait with chance e^(−I/I_s), where I is the ring’s strength there and I_s the strength that forces about two in three (30o1). Near its dark middle the ring’s strength grows as the square of the distance: I_D x²/(2s²).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the spot that is left glowing">
+e^{-x^2/2s^2} \times e^{-I_D x^2/(2s^2 I_s)} @@ ready, and not forced
+= e^{-x^2(1 + I_D/I_s)/2s^2} @@ still a bell
+\htmlClass{new}{s^\prime = \tfrac{s}{\sqrt{1 + I_D/I_s}}} @@ 
+s = 100 \text{ nm},\ I_D/I_s = 99:\ s^\prime = 10 \text{ nm} @@ 
+  </pre>
+  <p data-pid="32a45a">The light sets no limit in principle; the molecules’ endurance does, since a strong ring wears them out. A dark state that lasts far longer than the glow needs a far weaker ring. Two lenses facing each other, both focused on one point, sharpen the spot along the depth in the same way that one lens sharpens it across.</p>
+  <p data-pid="0fd4bf">Doughnut technique: <b>a ring of light dark at its middle stops molecules glowing everywhere but near the middle; if escape goes as e^(−I/I_s) and the ring grows as the square of the distance, the glowing spot stays a bell with its width divided by √(1 + I_D/I_s), so a stronger ring gives a smaller spot, limited by how much light the molecules survive.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·bio3.5.1</span><span class="ph understand">understand</span>Why does a ring of light with a dark middle shrink the glowing spot, and what sets how small the spot can be made?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30bio36">
+  <h2 class="sthead"><span class="stno">30bio36</span>Glow Only at the Focus</h2>
+  <p data-pid="36521c">Joy wants a sharp picture from deep inside a thick plant stem. A focused beam carries the same power P through every slice across it; at a distance z from the focus its area is A₀(1 + z²/z₀²). If a molecule glows in proportion to the strength, every slice gives the same total glow and the whole cone of light shines. If it needs two photons at once, it glows as the square of the strength.</p>
+  <pre class="lines" data-k="ember" data-label="this page: glow slice by slice">
+\text{one photon}: \textstyle\int I\,dA = P @@ every slice the same
+\text{two photons}: \textstyle\int I^2\,dA \propto \tfrac{P^2}{A(z)} \propto \tfrac{1}{1 + z^2/z_0^2} @@ 
+\tfrac{1}{\pi z_0}\textstyle\int_{-z_0}^{z_0} \tfrac{dz}{1 + z^2/z_0^2} = \tfrac12 @@ half within z₀
+\htmlClass{new}{\text{within } 3z_0: \tfrac{2}{\pi}\arctan 3 \approx 0.80} @@ 
+  </pre>
+  <p data-pid="8a92f1">So the glow comes from the focus alone, and no pinhole is needed to throw out light from other depths; the red light used scatters less, and reaches deeper. The other way to cut one slice is a pinhole in front of the detector that passes only light from the focus. To see several depths at once, the light is split to several cameras focused at different depths.</p>
+  <p data-pid="c253f9">Two-photon technique: <b>a focused beam carries the same power through every slice, so a glow in proportion to the strength comes equally from every depth, while a glow as the square of the strength goes as one over the beam’s area, falling as 1/(1 + z²/z₀²); half of it comes from within z₀ of the focus, which cuts one thin slice out of a thick sample without a pinhole.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·bio3.6.1</span><span class="ph understand">understand</span>Why does a glow that goes as the square of the strength come from the focus alone, while a glow in proportion to the strength comes from every depth?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30bio37">
+  <h2 class="sthead"><span class="stno">30bio37</span>Do Two Stains Sit Together?</h2>
+  <p data-pid="a8f8e6">Terry stains two proteins in a cell, one red and one green, and asks whether they sit in the same places. He reads eight pixels, background taken off.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>pixel</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr>
+    <tr><th>red</th><td>8</td><td>6</td><td>4</td><td>2</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+    <tr><th>green</th><td>2</td><td>4</td><td>6</td><td>8</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: does brightness go together?">
+\bar R = \bar G = 2.5 @@ 
+\textstyle\sum(R - \bar R)(G - \bar G) = 30 @@ 
+\textstyle\sum(R - \bar R)^2 = \sum(G - \bar G)^2 = 70 @@ 
+\htmlClass{new}{r = \tfrac{30}{70} \approx 0.43} @@ the co-spread over the widths (30g)
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: does each stain lie where the other is?">
+M_R = \tfrac{\text{red where green is present}}{\text{all the red}} = \tfrac{20}{20} = 1 @@ 
+\htmlClass{new}{M_G = \tfrac{20}{20} = 1} @@ complete overlap
+  </pre>
+  <p data-pid="635397">The two numbers answer different questions. Every stain lies where the other is, yet r is only 0.43, because their brightnesses run opposite ways; with green half the red everywhere, r would be 1. The empty pixels raise r too, so r depends on how much background is kept. To learn what r chance gives, shuffle blocks of one channel (30stat3) and recompute.</p>
+  <p data-pid="0413aa">Overlap technique: <b>to ask whether two stains sit together, find the co-spread of their pixel brightnesses over the product of their widths, which asks whether brightness goes together; and separately the share of each stain’s total lying in pixels where the other is present, which asks whether they share places, whatever their brightness; test r against shuffled blocks of one channel.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·bio3.7.1</span><span class="ph understand">understand</span>What different questions do the brightness correlation and the overlap shares of two stains answer, and how can a correlation be checked against chance?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30bio38">
+  <h2 class="sthead"><span class="stno">30bio38</span>Moves to Watch Out For</h2>
+  <p data-pid="d1c7d3">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{shutting rate} = \text{average open time}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the rate is one over the average open time (30bio31)
+\text{higher bars: right and fast}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; higher bars raise the share right and lengthen the average time (30bio32)
+\text{one pixel’s contrast decides}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the detail’s contrast-to-noise grows with the square root of its area and light (30bio33)
+\text{placed no finer than the blur}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; an average of N landing points is good to the blur over √N (30bio34)
+\text{two-photon glow: every slice the same}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the square of the strength falls as one over the beam’s area away from the focus (30bio36)
+r \text{ small, so the stains sit apart}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; r asks whether brightness goes together; the overlap shares ask whether they share places (30bio37)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·bio3.8.1</span><span class="ph understand">understand</span>Which move above reads a small brightness correlation as proof that two stains sit apart, and which number answers that question instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">30·bio3.9.1</span><span class="tagq">do</span>Choose a channel’s average open and shut times and its open current, and find its two rates, its open share and the average current of a patch of many such channels.</div>
+  <div class="chq"><span class="chid">30·bio3.9.2</span><span class="tagq">make</span>Make up a walk between two bars with a slight drift, and find the bar height that gives a chosen share right, and the average time it costs.</div>
+  <div class="chq"><span class="chid">30·bio3.9.3</span><span class="tagq">converse</span>Two stains that share every place have overlap shares of one. Decide whether two stains with a brightness correlation near one must share every place, and give a reason or an example.</div>
+  <div class="chq"><span class="chid">30·bio3.9.4</span><span class="tagq">edge</span>Say what the placing rule gives as the number of photons grows without end, and what else would then limit how finely a molecule is placed.</div>
+  <div class="chq"><span class="chid">30·bio3.9.5</span><span class="tagq">open</span>Shut times often fit no single forgetting wait. Say what you would measure to decide how many shut states a channel has.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r30bio2.html">← 30·bio2 · can noise help you hear?</a><a href="r30bio4.html">30·bio4 · how far back is the common ancestor? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="9f3a73">Sealing a glass tube to a cell is the <b>patch clamp</b>, the seal a <b>gigaseal</b>, and the recording a <b>single-channel recording</b>; the open times are <b>dwell times</b>, exponentially distributed, and the open share the <b>open probability</b>, from a two-state <b>Markov model</b>. The walk between bars is the <b>drift-diffusion model</b>, its bars the <b>decision boundaries</b>, and the trade the <b>speed-accuracy tradeoff</b>; the right-bar chance is the <b>gambler’s ruin</b> with a drift, and the time from the second fair game <b>Wald’s identity</b>. Contrast-to-noise is the <b>contrast-to-noise ratio</b> (CNR), the rule of five the <b>Rose criterion</b>, the test slide an <b>imaging phantom</b>, and its chart a <b>contrast-detail curve</b>; counted-light noise is <b>shot noise</b>. Placing single molecules is <b>single-molecule localization microscopy</b>, with <b>PALM</b> and <b>STORM</b> its switching kinds, and probing with a dark middle <b>MINFLUX</b>. The doughnut is <b>STED microscopy</b> (stimulated emission depletion), I_s the <b>saturation intensity</b>, the long dark state <b>GSD</b> (ground state depletion), and two facing lenses <b>4Pi microscopy</b>; together these are <b>super-resolution microscopy</b>. Glow from two photons is <b>two-photon excitation microscopy</b>, cutting one slice <b>optical sectioning</b>, the pinhole way <b>confocal microscopy</b>, and several cameras at several depths <b>multifocal plane microscopy</b>. The brightness test is <b>Pearson’s correlation coefficient</b>, the overlap shares <b>Manders’ coefficients</b>, the study <b>colocalization</b>, and the block shuffle the <b>Costes randomization</b> test.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="b070e7">Erwin Neher and Bert Sakmann recorded single channels in 1976 and shared a Nobel Prize in 1991. Abraham Wald set out stopping a walk at a bar in 1947, and Roger Ratcliff the drift-diffusion model of choices in 1978; Jamie Roitman and Michael Shadlen recorded cells ramping to a level in 2002. Albert Rose gave the rule of five in 1948. Russell Thompson, Daniel Larson and Watt Webb gave the placing precision in 2002; Eric Betzig and Xiaowei Zhuang’s groups published switching methods in 2006, and MINFLUX followed in 2017. Stefan Hell and Jan Wichmann proposed the doughnut in 1994; Betzig, Hell and William Moerner shared the Nobel Prize in Chemistry in 2014. Maria Göppert-Mayer predicted two-photon glow in 1931, and Winfried Denk, James Strickler and Watt Webb built the microscope in 1990; Marvin Minsky patented the confocal microscope in 1957. Erik Manders gave the overlap shares in 1993, and Sylvain Costes the shuffle test in 2004.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

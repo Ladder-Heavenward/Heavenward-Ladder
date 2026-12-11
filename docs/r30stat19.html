@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30·stat19 · How Do You Know a Test Measures Anything?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r30stat18.html">← 30·stat18 how far can ranks and shuffles take a test?</a><a href="r30stat20.html">next: 30·stat20 where does a wandering step end up? →</a></p>
+  <div class="tags"><span class="tag vcls">estimation</span><span class="tag stat">30·stat19 · statistics</span></div>
+  <h1>How Do You Know a Test Measures Anything?</h1>
+  <p data-pid="76fed5">How do you know a test measures anything? A quiz gives every pupil a score, and the scores differ. That alone does not show that they differ because the pupils do. This page checks each question against the rest, measures how much of a score’s spread is not noise, splits that spread into parts due to pupils, questions and markers, asks whether two scales measure different things, lays out what a test should and should not agree with, reads which skills a sheet of answers lacks, and sets a pass mark from judges’ chances. It spends 8stat1’s spread, 8stat4’s correlation, 30g’s averages and spreads of sums, 30stat1’s squares split and 30stat2’s averages of its parts, 11stat24’s agreement beyond chance and 11stat25’s single number for agreement.</p>
+  <p class="gesture" data-pid="0a4c20">Treat a score as skill plus noise. Every check asks the same thing a different way: do the parts that should agree, agree, and do the parts that should differ, differ? Questions should agree with the rest of the test, markers with each other, a test with other measures of the same skill, and not too well with measures of other skills.</p>
+</header>
+
+<section class="class step" data-step="30stat191">
+  <h2 class="sthead"><span class="stno">30stat191</span>Which Questions Earn Their Place</h2>
+  <p data-pid="65a40c">Terry sets a five-question quiz on fractions to ten pupils. Each answer is right, 1, or wrong, 0. Before he trusts the totals, he checks each question against the rest.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>pupil</th><th>q1</th><th>q2</th><th>q3</th><th>q4</th><th>q5</th><th>total</th></tr>
+    <tr><th>1</th><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>4</td></tr>
+    <tr><th>2</th><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>4</td></tr>
+    <tr><th>3</th><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>4</td></tr>
+    <tr><th>4</th><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>3</td></tr>
+    <tr><th>5</th><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>3</td></tr>
+    <tr><th>6</th><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>3</td></tr>
+    <tr><th>7</th><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>3</td></tr>
+    <tr><th>8</th><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>2</td></tr>
+    <tr><th>9</th><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+    <tr><th>10</th><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+  </table></div>
+  <p data-pid="7c7067">Three numbers for each question. The share who got it right says how easy it is. The share right among the top three scorers, less the share among the bottom three, says whether it tells strong from weak. And its correlation with the total (8stat4) says the same using everyone.</p>
+  <pre class="lines" data-k="ember" data-label="this page: five questions checked">
+\text{shares right: } 0.8,\ 0.6,\ 0.6,\ 0.4,\ 0.4 @@ 
+\text{top less bottom: } \tfrac23,\ \tfrac23,\ 1,\ \tfrac23,\ -\tfrac13 @@ 
+\text{with the total: } 0.84,\ 0.42,\ 0.80,\ 0.53,\ -0.23 @@ 
+\htmlClass{new}{\text{q5: the weak do better; mend it or drop it}} @@ 
+  </pre>
+  <p data-pid="a51852">Each question is part of the total, so its correlation with the total is lifted by itself. A fairer check correlates each question with the total of the others; question 5’s falls to −0.57. A question everyone gets right, or everyone wrong, has no spread and tells no one from anyone.</p>
+  <p data-pid="37e75f">Question-check technique: <b>for each question find the share who answer it right, the share right among the top scorers less the share among the bottom scorers, and its correlation with the total of the other questions; keep questions that tell strong from weak, and mend or drop those whose gap or correlation is near zero or below it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat19.1.1</span><span class="ph understand">understand</span>Why is each question correlated with the total of the other questions and not with the whole total, and what does a negative gap between top and bottom scorers say?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat192">
+  <h2 class="sthead"><span class="stno">30stat192</span>How Much of the Spread Is Not Noise?</h2>
+  <p data-pid="56fcb4">Terry wants one number for the whole quiz: the share of the totals’ spread due to real differences between pupils, from here on the quiz’s <i>steadiness</i>. If the questions measure one skill, their scores move together, and the spread of the total is far more than the spreads of the questions added up, because their cross terms are positive (30g).</p>
+  <pre class="lines" data-k="ember" data-label="this page: spreads of the list (8stat1)">
+\text{questions: } 0.16 + 0.24 + 0.24 + 0.24 + 0.24 = 1.12 @@ each p(1 − p)
+\text{total: } 1.16 @@ barely more
+\tfrac{5}{4}\Big(1 - \tfrac{1.12}{1.16}\Big) \approx 0.04 @@ all five
+\htmlClass{new}{\tfrac{4}{3}\Big(1 - \tfrac{0.88}{1.64}\Big) \approx 0.62} @@ without q5
+  </pre>
+  <p data-pid="6ec511">If the questions were unrelated, the total’s spread would equal their sum, and the number would be 0. The factor k/(k − 1) scales it so that questions that all measure one skill equally give 1 when there is no noise. The number is also the average of what every way of splitting the questions into two halves and comparing the halves would give, so it does not hang on one chosen split. For right-or-wrong questions each spread is the share right times the share wrong.</p>
+  <p data-pid="0b1363">Steadiness technique: <b>with k questions, estimate the share of the total’s spread that is not noise as k/(k − 1) times one less the sum of the questions’ spreads over the total’s spread; for right-or-wrong questions each spread is p(1 − p); the number averages over every way of halving the test, and dropping a question that does not move with the others can raise it.</b> It assumes the questions measure one skill; a high value does not show that they do, and a long test can score high on a weak tie.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat19.2.1</span><span class="ph understand">understand</span>Why does the spread of the total exceed the sum of the questions’ spreads when the questions measure one skill, and how does the steadiness number use that?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat193">
+  <h2 class="sthead"><span class="stno">30stat193</span>Pupils, Questions and Markers</h2>
+  <p data-pid="892a71">Joy has five essays each marked out of 15 by the same three markers. The scores differ because essays differ, because some markers are harsher, and for no reason anyone can name. 30stat4 split a table of mixes by fields; the same three-way split works here, essays by markers.</p>
+  <pre class="lines" data-k="ember" data-label="this page: essays down, markers across">
+8,7,9\quad 7,10,10\quad 9,10,11\quad 11,11,11\quad 10,12,14 @@ one row per essay
+\text{essays: } 30 / 4 = 7.5 @@ squares per direction
+\text{markers: } 10 / 2 = 5 @@ 
+\text{rest: } 8 / 8 = 1 @@ leftover
+  </pre>
+  <p data-pid="018f7b">As 30stat2 found the average of B, the same expanding gives each line’s average: the rest averages the noise spread, the essay line the noise plus three times the essays’ own spread, the marker line the noise plus five times the markers’ own spread. Solve for the three parts.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three spreads, and the share">
+\sigma^2_e = 1,\ \ \sigma^2_p = \tfrac{7.5 - 1}{3} \approx 2.17,\ \ \sigma^2_m = \tfrac{5 - 1}{5} = 0.8 @@ 
+\text{one marker, ranking: } \tfrac{2.17}{2.17 + 1} \approx 0.68 @@ 11stat25’s single number
+\text{against a fixed mark: } \tfrac{2.17}{2.17 + (1 + 0.8)/n} @@ harshness counts too
+\htmlClass{new}{\ge 0.8 \iff n \ge 3.3:\ \text{four markers}} @@ 
+  </pre>
+  <p data-pid="b96f52">To rank essays, a harsh marker who marks every essay hurts no one, so only the noise counts and two markers reach 0.8. To pass or fail against a fixed mark, harshness counts too, and four are needed.</p>
+  <p data-pid="70153c">Spread-parts technique: <b>lay scores out by person and by each source of error, split the squares, and solve the averages of the lines for each source’s own spread; the dependable share is the persons’ spread over itself plus the error spreads that matter, each divided by how many times it is averaged, and solving it for a target says how many markers or questions are needed.</b> For ranking, only errors that differ from person to person matter; for a fixed mark, every source does.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat19.3.1</span><span class="ph understand">understand</span>Why do harsh markers matter when scores are set against a fixed mark but not when they are only used to rank, and how does the split say how many markers are needed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat194">
+  <h2 class="sthead"><span class="stno">30stat194</span>Do Two Scales Measure Different Things?</h2>
+  <p data-pid="f894f8">Evita builds two short scales from three questions each: one for liking maths, one for worry about maths. Each question has a loading, from here on its tie to the skill or trait it is meant to measure, read as a correlation. Finding loadings when the trait cannot be seen directly is carried by rung 38; here they are given.</p>
+  <pre class="lines" data-k="ember" data-label="this page: average squared tie">
+\text{liking: } \tfrac{0.8^2 + 0.7^2 + 0.6^2}{3} = \tfrac{1.49}{3} \approx 0.50 @@ 
+\text{worry: } \tfrac{0.9^2 + 0.8^2 + 0.7^2}{3} = \tfrac{1.94}{3} \approx 0.65 @@ 
+\text{scales correlate } 0.6:\ 0.6^2 = 0.36 @@ below both
+\htmlClass{new}{\text{distinct}} @@ 
+  </pre>
+  <p data-pid="3ed6de">A squared correlation is a share of spread (13stat4). So the average squared tie is the share of each question’s spread that its own trait accounts for. If the two traits shared more with each other than each shares with its own questions, the scales could not be told apart. Had they correlated 0.75, the 0.56 would pass liking’s 0.50, and the two scales would be one.</p>
+  <p data-pid="9da508">Shared-share technique: <b>average the squared ties of a scale’s questions to get the share of their spread the trait accounts for; two scales measure different things only if each scale’s average exceeds the squared correlation between the two traits; an average below one half says the questions hold more noise than trait.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat19.4.1</span><span class="ph understand">understand</span>Why must each scale’s average squared tie exceed the squared correlation between the two traits before the scales count as measuring different things?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat195">
+  <h2 class="sthead"><span class="stno">30stat195</span>Several Traits, Several Ways</h2>
+  <p data-pid="b5c718">Sarah measures two skills, spelling and arithmetic, two ways each: a written test and the teacher’s rating. That gives four columns and six correlations, which she lays out by kind.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four measures, six correlations">
+\text{same skill, two ways: } 0.70,\ 0.65 @@ should be high
+\text{two skills, written: } 0.40 @@ 
+\text{two skills, rated: } 0.55 @@ the rating leans
+\text{two skills, two ways: } 0.20,\ 0.25 @@ should be lowest
+\htmlClass{new}{0.70,\ 0.65 > 0.55 > 0.40 > 0.25,\ 0.20} @@ the order a real skill gives
+  </pre>
+  <p data-pid="2b027d">Same skill measured two ways should agree most. Different skills by different ways should agree least. Different skills by the same way sit between; when that number is large, as the ratings’ 0.55 is, the way of measuring is speaking, here a teacher who rates a pupil good at everything.</p>
+  <p data-pid="09a49c">Other evidence asks other things. Does the test agree with something that comes later, such as marks a year on? Does it add to what an older test already says? How much a new test adds beyond an old one is the gain in the share of later marks accounted for, worked out with two columns at once, which 31stat1 carries. Whether a test looks right to those who sit it, and whether it holds outside the room where it was tried, matter too, but looking right is not evidence that it measures.</p>
+  <p data-pid="37a0cb">Grid-of-ways technique: <b>measure several traits each several ways and lay out the correlations; same trait, different way should be highest, different trait, different way lowest, and different trait, same way in between, a large value there showing that the way of measuring is speaking; then ask whether the test agrees with what it should foretell and adds to what older tests already say.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat19.5.1</span><span class="ph understand">understand</span>In a grid of traits each measured several ways, which correlations should be highest and lowest, and what does a high correlation between different traits measured the same way say?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat196">
+  <h2 class="sthead"><span class="stno">30stat196</span>Which Skills Does a Sheet Lack?</h2>
+  <p data-pid="124948">Claire teaches three skills: A, adding fractions with one bottom; then, built on A, B, finding a common bottom, and C, simplifying. B and C each need A but not each other. Her four questions need: q1 A; q2 A and B; q3 A and C; q4 all three. From here on, the table of which question needs which skill is the <i>needs table</i>.</p>
+  <p data-pid="01e0ff">Because B and C need A, a pupil can hold only five sets of skills, not eight: none, A, A and B, A and C, all three. Each gives one expected sheet: a question is right exactly when every skill it needs is held.</p>
+  <pre class="lines" data-k="ember" data-label="this page: five allowed sheets">
+\{\}\!:\ 0000\quad \{A\}\!:\ 1000 @@ 
+\{A,B\}\!:\ 1100\quad \{A,C\}\!:\ 1010 @@ 
+\{A,B,C\}\!:\ 1111 @@ 
+\text{a pupil’s sheet } 1001:\ \text{1 off } 1000,\ \text{2 off } 1111 @@ count disagreements
+\htmlClass{new}{\text{holds A; q4 right by a guess}} @@ the nearest allowed sheet
+  </pre>
+  <p data-pid="4657ef">A sheet that is far from every allowed sheet says the order of the skills, or the needs table, is wrong, or that the pupil guessed or slipped a lot. Ties, a sheet equally near two allowed ones, call for more questions that tell those two apart.</p>
+  <p data-pid="40045a">Needs-table technique: <b>write which question needs which skill and which skill needs which, list the sets of skills the order allows and the sheet each set gives, a question right exactly when all its skills are held, and match each pupil’s sheet to the nearest allowed sheet by the count of disagreements.</b> Many sheets far from every allowed one tell against the order or the table, not against the pupils.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat19.6.1</span><span class="ph understand">understand</span>How does an order among skills cut down the answer sheets a pupil can give, and what does a sheet far from every allowed one say?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat197">
+  <h2 class="sthead"><span class="stno">30stat197</span>Where Should the Pass Mark Sit?</h2>
+  <p data-pid="d02fa4">Randy must set the pass mark for a five-question test of first-year woodwork theory. Three judges picture a candidate who is just good enough, and each says, for each question, the chance that such a candidate answers it right.</p>
+  <pre class="lines" data-k="ember" data-label="this page: judges’ chances">
+\text{judge 1: } 0.9 + 0.8 + 0.6 + 0.5 + 0.2 = 3.0 @@ 
+\text{judge 2: } 0.8 + 0.8 + 0.5 + 0.4 + 0.3 = 2.8 @@ 
+\text{judge 3: } 0.9 + 0.7 + 0.7 + 0.6 + 0.3 = 3.2 @@ 
+\htmlClass{new}{\text{pass mark} = 3.0 \text{ of } 5} @@ the judges’ average
+  </pre>
+  <p data-pid="d15eef">Each judge’s sum is the average score of a just-good-enough candidate, because the average of a sum is the sum of the averages (30g1). The spread of the judges’ sums says how firm the mark is; judges who disagree widely talk, look at how real candidates did, and judge again.</p>
+  <p data-pid="f4c913">A second way orders the questions from easiest to hardest by how many in a trial got each right, and each judge places a bookmark at the first question a just-good-enough candidate would get right less than two times in three. Turning a bookmark into a score through each question’s curve of chance against skill is carried by rung 38.</p>
+  <p data-pid="e0689b">Judged-mark technique: <b>set a pass mark by having judges state, for each question, the chance that a just-good-enough candidate answers it right, and add the chances, since that candidate’s average score is the sum of them; average over judges, and use their spread to say how firm the mark is.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat19.7.1</span><span class="ph understand">understand</span>Why is the sum of the judged chances the average score of a just-good-enough candidate, and what does the spread among judges tell?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat198">
+  <h2 class="sthead"><span class="stno">30stat198</span>Moves to Watch Out For</h2>
+  <p data-pid="b0433d">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{high correlation with the total, so a good question}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it is part of the total; correlate with the rest (30stat191)
+\text{steadiness high, so one skill}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; many questions on a weak tie score high too (30stat192)
+\text{harsh markers ignored for a pass mark}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; against a fixed mark harshness counts; add its spread (30stat193)
+\text{two scales correlate, so they measure one thing}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; compare each scale’s average squared tie with the squared correlation (30stat194)
+\text{test looks right to pupils, so it measures}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; looking right is not evidence; ask what it agrees with (30stat195)
+\text{nearest sheet first, needs table after}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the allowed sheets come from the needs table and the order (30stat196)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat19.8.1</span><span class="ph understand">understand</span>Which move above judges a question by its tie to a total that contains it, and what should it be tied to instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">30·stat19.9.1</span><span class="tagq">do</span>Give a short quiz of your own to a few people, find each question’s share right, its gap between top and bottom scorers and the steadiness of the whole, and say which question you would mend.</div>
+  <div class="chq"><span class="chid">30·stat19.9.2</span><span class="tagq">make</span>Make up a table of scores by persons and markers in which ranking is dependable with one marker but a fixed pass mark is not, and say why.</div>
+  <div class="chq"><span class="chid">30·stat19.9.3</span><span class="tagq">converse</span>Questions that measure one skill give a high steadiness. Decide whether a high steadiness shows that the questions measure one skill, and give a reason.</div>
+  <div class="chq"><span class="chid">30·stat19.9.4</span><span class="tagq">edge</span>Say what the steadiness number does when every question is answered the same way by everyone, and what the needs table gives when no skill needs another.</div>
+  <div class="chq"><span class="chid">30·stat19.9.5</span><span class="tagq">open</span>A grid of traits and ways of measuring shows what a test agrees with. Say what evidence would show that a test measures a skill and not just a habit of answering, and what you would try first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r30stat18.html">← 30·stat18 · how far can ranks and shuffles take a test?</a><a href="r30stat20.html">30·stat20 · where does a wandering step end up? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="9fe7c5">Checking questions is <b>item analysis</b>: the share right is the <b>difficulty index</b> (p-value of the item), the top-less-bottom gap the <b>discrimination index</b>, and the correlation with the rest the <b>corrected item-total correlation</b>, a <b>point-biserial correlation</b>. Steadiness is <b>reliability</b>; the number is <b>Cronbach’s alpha</b>, and for right-or-wrong questions <b>Kuder-Richardson Formula 20</b> (KR-20); comparing two halves is <b>split-half reliability</b>, stepped up by the <b>Spearman-Brown prediction formula</b>. Splitting the spread into persons, questions and markers is <b>generalizability theory</b>: the parts are <b>variance components</b>, the dependable share for ranking the <b>generalizability coefficient</b> and for a fixed mark the <b>dependability</b> or phi coefficient, and planning how many markers a <b>decision study</b>. A tie is a <b>factor loading</b>, the average squared tie the <b>average variance extracted</b>, and its comparison with the squared correlation the <b>Fornell-Larcker criterion</b> for <b>discriminant validity</b>. The grid is the <b>multitrait-multimethod matrix</b>; high same-trait values are <b>convergent validity</b>, a large same-method value <b>method variance</b> or a <b>halo effect</b>; foretelling later results is <b>predictive validity</b>, adding to older tests <b>incremental validity</b>, looking right <b>face validity</b>, and holding outside the test room <b>ecological validity</b>. The needs table is a <b>Q-matrix</b> and the method the <b>attribute hierarchy method</b>, one of the <b>cognitive diagnosis models</b>. Judged chances added give the <b>Angoff method</b>, the ordered booklet the <b>bookmark method</b>, both <b>standard-setting studies</b>; the candidate pictured is the <b>minimally competent candidate</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="97c495">G. Frederic Kuder and Marion Richardson published KR-20 in 1937, and Lee Cronbach alpha in 1951. Charles Spearman and William Brown gave the stepping-up formula in 1910. Cronbach, Goldine Gleser, Harinder Nanda and Nageswari Rajaratnam set out generalizability theory in 1972. Claes Fornell and David Larcker proposed their criterion in 1981. Donald Campbell and Donald Fiske published the multitrait-multimethod matrix in 1959. Kikumi Tatsuoka built the Q-matrix approach in the 1980s, and Jacqueline Leighton, Mark Gierl and Stephen Hunka the attribute hierarchy method in 2004. William Angoff described his method in 1971, and the bookmark method came from Daniel Lewis and colleagues in 1996.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

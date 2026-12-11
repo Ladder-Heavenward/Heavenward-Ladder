@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>23·math · How Can One Table Turn a List Into Another?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r23elec2.html">← 23·elec2 how does a gadget read a pointer, a tag or a digit?</a><a href="r23math2.html">next: 23·math2 how do you squeeze more from a few terms? →</a></p>
+  <div class="tags"><span class="tag vcls">combinatorics and counting</span><span class="tag math">23·math · mathematics</span></div>
+  <h1>How Can One Table Turn a List Into Another?</h1>
+  <p data-pid="47c977">How can one table turn a list into another? A list of counts often hides a simpler list behind it: the differences of a list of stacked oranges, the counts of guests who keep their own coats, the counts of ways to sort books into boxes. A fixed triangular table turns the simple list into the counted one, and a second table turns it back. Storing functions (23j) do the same work by multiplying, substituting and turning a function inside out. This page builds the tables with 4k12’s choosing table, 15g’s sums, 22e6’s swapped sums, 13c’s and 13e’s slopes of products and chains, and 23j’s storing functions.</p>
+  <p class="gesture" data-pid="755125">Find the simpler list, find the table that builds the counted list from it, and find the table that undoes it. Write conditions as ones and noughts so that sums can be swapped freely, and when a table is hard to see, look at the storing functions of its columns instead.</p>
+</header>
+
+<section class="class step" data-step="23math1">
+  <h2 class="sthead"><span class="stno">23math1</span>Conditions Written as Ones and Noughts</h2>
+  <p data-pid="9868bd">Mike learns a language on a course of n days. Each day j he learns one new word and then revises every word learned so far, the words k from 1 to j. He wants the total number of revisions. Counted day by day, it is a sum over j of a sum over k up to j.</p>
+  <p data-pid="29fa43">From here on, a <i>truth bracket</i> [P] is 1 when the statement P holds and 0 when it does not. Then the limits of a sum can move inside it as a factor, and the sum runs over everything.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s revisions, swapped">
+\textstyle\sum_{j=1}^{n}\sum_{k=1}^{j} 1 = \sum_{j}\sum_{k} [1 \le k \le j \le n] @@ limits into one bracket
+= \textstyle\sum_{k}\sum_{j} [1 \le k \le j \le n] @@ swap: finitely many terms
+\htmlClass{new}{= \textstyle\sum_{k=1}^{n} (n - k + 1)} @@ word k is revised on days k to n
+  </pre>
+  <p data-pid="c70129">The bracket turns logic into arithmetic: an and is a product, a not is one less the bracket, and an or is a sum less the product, since both may hold. Counting is summing a bracket: the number of divisors of n is the sum over d of [d divides n] (4j).</p>
+<div class="eqline c6" data-tex="[P \wedge Q] = [P][Q],\quad [\neg P] = 1 - [P]"></div>
+<div class="eqline c6" data-tex="[P \vee Q] = [P] + [Q] - [P][Q]"></div>
+  <p data-pid="89a08b">Truth-bracket technique: <b>write [P] for 1 when P holds and 0 when not; move every condition on a sum into one bracket, so the sum runs over all values; swap the order of a double sum freely when the terms are finitely many, or when the swap-sums technique (22e6) allows; then read the new limits off the bracket; ands multiply and nots subtract from one.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·math.1.1</span><span class="ph understand">understand</span>How does a truth bracket let the limits of a double sum be read off again after the order is swapped?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23math2">
+  <h2 class="sthead"><span class="stno">23math2</span>The Polynomial Behind a List</h2>
+  <p data-pid="dd7c50">Jean stacks oranges in square layers: one on top, then four, nine, sixteen. The totals for 0, 1, 2, 3, 4, 5 layers are 0, 1, 5, 14, 30, 55. 21comp3’s difference technique says the differences of a polynomial of degree d are the same at the d-th row. Here the third row is constant, so the totals come from a polynomial of degree three. Which one?</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s difference table">
+u:\ 0,\ 1,\ 5,\ 14,\ 30,\ 55 @@ the totals
+\Delta u:\ 1,\ 4,\ 9,\ 16,\ 25 @@ each less the one before
+\Delta^2 u:\ 3,\ 5,\ 7,\ 9 @@ 
+\Delta^3 u:\ 2,\ 2,\ 2 @@ constant: degree three
+  </pre>
+  <p data-pid="f31f6c">From here on, the <i>shift</i> E moves a list one place along, so Eu at k is the entry at k + 1. A shift is the entry plus its difference, E = 1 + Δ, and shifting and differencing can be done in either order. So k shifts multiply out like a power of a sum (4k15), and the left edge of the table rebuilds every entry.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the left edge rebuilds the list">
+u_k = E^k u_0 = (1 + \Delta)^k u_0 @@ 
+= \textstyle\sum_{j} \binom{k}{j} \Delta^j u_0 @@ the choosing table (4k12)
+u_k = k + 3\binom{k}{2} + 2\binom{k}{3} @@ edge 0, 1, 3, 2
+\htmlClass{new}{= \tfrac{k(k+1)(2k+1)}{6}} @@ multiplied out; k = 4 gives 30
+  </pre>
+  <p data-pid="98bcf0">Forward-difference technique: <b>if a list has its d-th differences constant, then u_k = Σ C(k, j) Δʲu₀ over j from 0 to d, where Δʲu₀ is the first entry of the j-th row of the difference table; so the left edge of the table alone gives the polynomial behind the list.</b> The formula fits any list at its first d + 1 entries; it is the polynomial behind the list only when the rows really do end in a constant.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·math.2.1</span><span class="ph understand">understand</span>Why does the left edge of a difference table hold everything needed to rebuild the list?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23math3">
+  <h2 class="sthead"><span class="stno">23math3</span>Sums by Falling Powers</h2>
+  <p data-pid="4adc5b">Claire stacks tins in triangular layers: one on top, then three, six, ten. Layer j holds j(j + 1)/2 tins, and she wants the total for n layers. Areas under xʲ are easy because the slope of xʲ⁺¹ is (j + 1)xʲ. Sums want a power that behaves the same way under differences.</p>
+  <p data-pid="9b3f27">From here on, the <i>falling power</i> k to the j, written with a bar under the j, is the product of j factors k(k − 1)(k − 2) and so on, each one less than the last. Its difference drops the power by one, as a slope does.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the difference of a falling power">
+k^{\underline{j}} = k(k-1)\cdots(k-j+1) @@ j factors
+(k+1)^{\underline{j}} - k^{\underline{j}} = k^{\underline{j-1}}\big((k+1) - (k-j+1)\big) @@ the shared factors out
+= j\,k^{\underline{j-1}} @@ like the slope of x to the j
+\htmlClass{new}{\textstyle\sum_{k=0}^{n-1} k^{\underline{j}} = \tfrac{n^{\underline{j+1}}}{j+1}} @@ the collapse (15g2)
+  </pre>
+  <p data-pid="de2384">Layer j holds (j + 1) to the falling 2, over 2. So Claire’s total is a sum of one falling power, and the collapse gives it at once. An ordinary power is first written in falling powers: k² is k to the falling 2 plus k, and footing 5 finds the numbers for every power.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s tins">
+\textstyle\sum_{j=1}^{n} \tfrac{(j+1)^{\underline{2}}}{2} = \sum_{m=0}^{n+1} \tfrac{m^{\underline{2}}}{2} @@ m = j + 1; the terms for m of 0 and 1 are 0
+= \tfrac{(n+2)^{\underline{3}}}{6} = \tfrac{n(n+1)(n+2)}{6} @@ 
+\htmlClass{new}{n = 4:\ \tfrac{4 \cdot 5 \cdot 6}{6} = 20} @@ 1 + 3 + 6 + 10
+  </pre>
+  <p data-pid="2a38e2">Falling-power technique: <b>the difference of k to the falling j is j times k to the falling j − 1, so the sum of k to the falling j over k from 0 to n − 1 is n to the falling j + 1, over j + 1; to sum a polynomial, write it in falling powers and sum each, as areas are found from powers.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·math.3.1</span><span class="ph understand">understand</span>Why do falling powers sum as easily as ordinary powers give areas, and what must be done to an ordinary power first?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23math4">
+  <h2 class="sthead"><span class="stno">23math4</span>The Choosing Table and Its Signed Twin</h2>
+  <p data-pid="756e0f">Randy runs a cloakroom. n guests hand in coats, and the coats come back at random. In how many ways does no guest get their own coat? Every return of coats picks some guests who get their own, and the rest, k of them, all get a wrong one. So the n! returns are sorted by k.</p>
+<div class="eqline c6" data-tex="n! = \textstyle\sum_{k} \binom{n}{k} D_k"></div>
+  <p data-pid="167d35">Here D_k counts the returns of k coats with none right, and the choosing number picks which k guests they are. The list of factorials is the choosing table times the list D. To get D, undo the table. Its undoing is the same table with signs that alternate, because the two together give a truth bracket (footing 1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the table undone">
+\textstyle\sum_{k} (-1)^{n-k}\binom{n}{k}\binom{k}{j} @@ 
+= \binom{n}{j}\textstyle\sum_{k} (-1)^{n-k}\binom{n-j}{k-j} @@ choose j of n, then the rest
+= \binom{n}{j}(1 - 1)^{n-j} = [n = j] @@ 4k15, and 0 to the 0 is 1
+\htmlClass{new}{D_n = \textstyle\sum_{k} (-1)^{n-k}\binom{n}{k}\,k!} @@ undone
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: four coats">
+D_4 = 24 - 4 \cdot 6 + 6 \cdot 2 - 4 \cdot 1 + 1 @@ 
+\htmlClass{new}{= 9} @@ of the 24 returns
+  </pre>
+  <p data-pid="e318ec">From here on, the <i>choosing transform</i> of a list a is the list b with b_n = Σ C(n, k) a_k. Footing 2 was one: the list is the choosing transform of the left edge of its difference table, and the undoing rebuilds the edge from the list. Choosing-transform technique: <b>b_n = Σ C(n, k) a_k is undone by a_n = Σ (−1)ⁿ⁻ᵏ C(n, k) b_k, since the signed choosing table times the plain one is the truth bracket [n = j]; so a count sorted by a choice of k out of n can be unsorted, and the left edge of a difference table is read straight from the list.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·math.4.1</span><span class="ph understand">understand</span>Why is the choosing table undone by the same table with alternating signs?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23math5">
+  <h2 class="sthead"><span class="stno">23math5</span>Sorting Into Boxes, and Back</h2>
+  <p data-pid="5cfb01">Evita packs n different books into boxes that all look alike, none left empty. From here on, a <i>box count</i> S(n, k) is the number of ways to split n different things into k alike boxes, none empty; 4math62 placed it in its table of twelve. Each new book either goes alone into a new box or joins one of the k boxes already there, which gives a row step.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the box counts">
+S(n,k) = S(n-1,k-1) + k\,S(n-1,k) @@ alone, or into one of k boxes
+n = 3:\ 1,\ 3,\ 1;\quad n = 4:\ 1,\ 7,\ 6,\ 1 @@ k from 1
+  </pre>
+  <p data-pid="acae1b">Now colour the n books with x colours, xⁿ ways (4k9). Sort each colouring by which books share a colour: that splits them into some k boxes, and the k boxes then take k different colours, x to the falling k ways. So the box counts turn falling powers into ordinary powers.</p>
+  <pre class="lines" data-k="ember" data-label="this page: powers into falling powers">
+x^n = \textstyle\sum_{k} S(n,k)\,x^{\underline{k}} @@ counted two ways (5math33)
+k^3 = k^{\underline{3}} + 3k^{\underline{2}} + k^{\underline{1}} @@ row 3
+\htmlClass{new}{\textstyle\sum_{k=0}^{n-1} k^3 = \tfrac{n^{\underline{4}}}{4} + n^{\underline{3}} + \tfrac{n^{\underline{2}}}{2}} @@ by footing 3
+  </pre>
+  <p data-pid="3b01fe">The way back multiplies out the falling power: x to the falling 3 is x³ − 3x² + 2x. Those signed numbers make a second triangle, the undoing of the first. Box-count technique: <b>the box counts S(n, k) turn falling powers into powers, xⁿ = Σ S(n, k) x to the falling k, and the numbers got by multiplying out x to the falling n turn powers back into falling powers; the two triangles undo each other, so b_n = Σ S(n, k) a_k is undone by the signed table.</b> Summing the box counts of row n counts every split into boxes: 1, 2, 5, 15 for one to four books.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·math.5.1</span><span class="ph understand">understand</span>Why does colouring things with a number of colours show that the box counts turn falling powers into powers?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23math6">
+  <h2 class="sthead"><span class="stno">23math6</span>Undoing a Sum Over Divisors</h2>
+  <p data-pid="a7e12b">Sarah cuts a cake into twelve equal slices and writes each share k/12, for k from 1 to 12, in lowest terms. Each lowest-terms share has a denominator d that divides 12, and for each such d the numerators are the numbers up to d that share no factor with d. From here on, the <i>lowest-terms count</i> of d is how many numbers from 1 to d share no factor with d.</p>
+<div class="eqline c6" data-tex="12 = \textstyle\sum_{d \mid 12} (\text{lowest-terms count of } d)"></div>
+  <p data-pid="96e750">So the list n is the sum over divisors of the lowest-terms counts. To undo a sum over divisors, give each number a sign. From here on, the <i>divisor sign</i> of n is 0 if some square above 1 divides n, and otherwise plus or minus 1 as n is a product of an even or an odd number of different primes. Over the divisors of any n above 1, the signs cancel.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why the signs cancel, and the undoing">
+n = p_1^{e_1}\cdots p_r^{e_r}:\ \textstyle\sum_{d \mid n} \mu(d) = (1 - 1)^r @@ only sets of the primes count
+\textstyle\sum_{d \mid n} \mu(d) = [n = 1] @@ a truth bracket again
+b_n = \textstyle\sum_{d \mid n} a_d \ \Rightarrow\ a_n = \sum_{d \mid n} \mu(\tfrac{n}{d})\,b_d @@ swap the sums (23math1)
+\htmlClass{new}{12 - 6 - 4 + 2 = 4} @@ the shares 1, 5, 7, 11 of 12
+  </pre>
+  <p data-pid="7522b5">Divisor-sign technique: <b>if b_n is the sum of a_d over the divisors d of n, then a_n is the sum of μ(n/d) b_d over the same divisors, where the divisor sign μ is 0 at numbers with a square factor and ±1 by the count of their primes; it works because the signs over the divisors of n add to the truth bracket [n = 1].</b> It is the choosing transform’s undoing with divisors in place of choices.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·math.6.1</span><span class="ph understand">understand</span>Why do the divisor signs over all the divisors of a number add to nothing except at one, and how does that undo a sum over divisors?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23math7">
+  <h2 class="sthead"><span class="stno">23math7</span>Bags Built From Kinds</h2>
+  <p data-pid="2f47a8">Terry’s post office sells stamps of value 1 in one design and stamps of value 2 in two designs, as many of each as he likes. In how many ways can he make up a postage of n, the order of stamps not mattering? Each design of value k gives a geometric sum in xᵏ, and 23j3 multiplies them.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s stamps">
+\tfrac{1}{1 - x}\cdot\tfrac{1}{(1 - x^2)^2} @@ one design of 1, two of 2
+= (1 + x + x^2 + \cdots)(1 + 2x^2 + 3x^4 + \cdots) @@ 23h2 with power −2
+\htmlClass{new}{1,\ 1,\ 3,\ 3,\ 6,\ \ldots} @@ postage 0 to 4
+  </pre>
+  <p data-pid="b0671a">From here on, the <i>bag transform</i> takes a list a, with a_k kinds of value k, to the list b of bags of each total value. It is not a fixed table: doubling the kinds does not double the bags. It is undone one value at a time: b₁ gives a₁; divide the storing function by the factors found so far, and the next coefficient gives the next count of kinds.</p>
+  <p data-pid="6eb66f">Bag-transform technique: <b>if there are a_k kinds of thing of value k, with as many of each as wanted, the storing function of the counts of bags by total value is the product over k of 1/(1 − xᵏ) to the power a_k; a_k = 1 for every k counts the ways to split a number into parts, and the kinds are recovered from the bags one value at a time.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·math.7.1</span><span class="ph understand">understand</span>Why is the storing function of bags a product, one factor for each kind, and how are the kinds recovered from the bags?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23math8">
+  <h2 class="sthead"><span class="stno">23math8</span>Every Slope of a Product</h2>
+  <p data-pid="fbcc53">Joy rolls out dough. Its width w and length l both change as she rolls, and its area is A = wl. 13c’s product technique gives the first slope. Take the slope again and the middle term comes twice, once from each factor.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the dough’s area">
+A' = w'l + wl' @@ the product technique (13c)
+A'' = w''l + 2w'l' + wl'' @@ 
+\htmlClass{new}{A''' = w'''l + 3w''l' + 3w'l'' + wl'''} @@ the choosing table’s row 3
+  </pre>
+  <p data-pid="9f7d77">Each slope sends one more slope to either factor, just as each new factor of a + b sends one more power to a or to b. So the same induction as 4k15’s power of a sum, with the same row step, proves the general rule.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a coefficient by the rule">
+(fg)^{(n)} = \textstyle\sum_{k} \binom{n}{k} f^{(k)} g^{(n-k)} @@ 
+f = x^2,\ g = e^x:\ (fg)^{(n)}(0) = \binom{n}{2} \cdot 2 @@ only k = 2 lives at 0
+\htmlClass{new}{\text{coefficient of } x^n \text{ in } x^2e^x = \tfrac{n(n-1)}{n!}} @@ 23e3: divide by n!
+  </pre>
+  <p data-pid="0d78ed">Product-slopes technique: <b>the n-th slope of a product fg is the sum over k of C(n, k) times the k-th slope of f times the (n − k)-th slope of g, proved by the induction that proves the power of a sum.</b> It gives coefficients of products (23a1) without multiplying sums out.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·math.8.1</span><span class="ph understand">understand</span>Why does the n-th slope of a product use the same numbers as a sum raised to the n-th power?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23math9">
+  <h2 class="sthead"><span class="stno">23math9</span>Every Slope of a Chain</h2>
+  <p data-pid="aa4e26">Sarah’s sourdough grows so that its size is e to the power g(t), where g is a smooth function of time. The chain technique (13e) gives the first slope. Each further slope either falls on the factor e to the g, which brings down another g′, or on one of the slopes of g already there, which raises it by one.</p>
+  <pre class="lines" data-k="ember" data-label="this page: slopes of e to the g">
+(e^{g})' = g'\,e^{g} @@ 
+(e^{g})'' = (g'' + g'^2)\,e^{g} @@ 
+\htmlClass{new}{(e^{g})''' = (g''' + 3g'g'' + g'^3)\,e^{g}} @@ 
+  </pre>
+  <p data-pid="99f10a">Label the three slopes 1, 2 and 3. The term g′′′ keeps all three together; 3g′g′′ splits them as one alone and two together, in three ways; g′³ splits them all apart. Every term is a way to split the slopes into groups, and a group of size j brings the j-th slope of g. With f in place of the exponential, the number of groups says which slope of f is taken.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the rule for any chain">
+(f \circ g)''' = f'''(g)\,g'^3 + 3f''(g)\,g'g'' + f'(g)\,g''' @@ groups 3, 2, 1
+n = 4:\ 1 + 7 + 6 + 1 = 15 \text{ terms} @@ the box counts of row 4 (23math5)
+  </pre>
+  <p data-pid="09a4a7">Chain-slopes technique: <b>the n-th slope of f(g(x)) is a sum with one term for each way to split n labelled slopes into groups; a split into k groups of sizes j₁, …, j_k gives f to the k-th slope at g, times the j-th slope of g for each group.</b> The terms in all number the box counts of row n added up.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·math.9.1</span><span class="ph understand">understand</span>Why does each way of splitting the slopes into groups give one term of the slope of a chain?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23math10">
+  <h2 class="sthead"><span class="stno">23math10</span>A Triangle From Two Storing Functions</h2>
+  <p data-pid="07b5d0">Terry lays a path n units long with square slabs of length 1 and long slabs of length 2. Sort the layouts by k, the number of long slabs: they are the ways to choose which k of the n − k pieces are long. Each column of that triangle has a storing function, and every column is the one before it multiplied by the same thing.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s columns">
+\text{column } k:\ \textstyle\sum_n \binom{n-k}{k} x^n = \tfrac{x^{2k}}{(1-x)^{k+1}} @@ 23h2 with power −(k + 1)
+= \tfrac{1}{1-x}\Big(\tfrac{x^2}{1-x}\Big)^{k} @@ g times f to the k
+  </pre>
+  <p data-pid="0288af">From here on, a <i>storing triangle</i> is a triangle whose column k has storing function g(x)f(x)ᵏ, with f(0) = 0. Multiply the triangle by a list with storing function A: each column k is weighted by a_k, so the new list stores g times A at f. Row sums are the case where every a_k is 1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: every layout, by one multiplication">
+\textstyle\sum_k g f^k a_k = g(x)\,A\big(f(x)\big) @@ 
+A = \tfrac{1}{1-x}:\ \tfrac{g}{1-f} = \tfrac{1/(1-x)}{1 - x^2/(1-x)} @@ every a_k is 1
+\htmlClass{new}{= \tfrac{1}{1 - x - x^2}} @@ the rabbit counts (23j2)
+  </pre>
+  <p data-pid="b5439a">Storing-triangle technique: <b>a triangle whose column k stores g fᵏ turns a list stored by A into the list stored by g(x)A(f(x)); its row sums store g/(1 − f), and rows with alternating signs store g/(1 + f).</b> The choosing table is the storing triangle with g = 1/(1 − x) and f = x/(1 − x), so the choosing transform of footing 4 stores A(x/(1 − x)) over 1 − x.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·math.10.1</span><span class="ph understand">understand</span>How does one multiplication of storing functions give every row sum of a triangle whose columns follow one pattern?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23math11">
+  <h2 class="sthead"><span class="stno">23math11</span>Turning a Storing Function Inside Out</h2>
+  <p data-pid="c640d9">Mike’s club sets up a calling tree. Mike rings some members in a set order, each of them rings some others in a set order, and so on. Let T(x) store the number of tree shapes with n people. A tree is one person with a row of smaller trees below, each row stored by a geometric sum.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s trees">
+T = x\big(1 + T + T^2 + \cdots\big) = \tfrac{x}{1 - T} @@ one person, then a row of trees
+x = T(1 - T) @@ x as a function of T
+\text{so } T \text{ is the inverse of } y = t - t^2 @@ 
+  </pre>
+  <p data-pid="9614f6">An inverse can be found coefficient by coefficient: put T = x + c₂x² + c₃x³ + ⋯ into T − T² = x and match powers, which gives c₂ = 1, c₃ = 2, and so on. That is slow. A shortcut reads each coefficient of the inverse as one coefficient of a power of a known function.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the shortcut">
+y = \tfrac{t}{\varphi(t)}:\ [x^n]\,T = \tfrac{1}{n}\,[t^{n-1}]\,\varphi(t)^n @@ T inverts y
+\varphi = \tfrac{1}{1-t}:\ \tfrac{1}{n}\,[t^{n-1}]\,(1-t)^{-n} = \tfrac{1}{n}\binom{2n-2}{n-1} @@ 23h2
+\htmlClass{new}{n = 1, 2, 3, 4, 5:\ 1,\ 1,\ 2,\ 5,\ 14} @@ four people: five shapes
+  </pre>
+  <p data-pid="fd93d2">Here [xⁿ] means the coefficient of xⁿ. Why the shortcut holds needs areas taken round a loop in the plane of complex numbers, which a later rung carries; on this rung it is checked by matching coefficients. Inside-out technique: <b>if y = t/φ(t) with φ(0) not 0, its inverse t = T(y) has coefficients [yⁿ]T = (1/n)[tⁿ⁻¹]φ(t)ⁿ; so a list whose storing function obeys T = x φ(T) is read off a power of φ, without solving for T.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·math.11.1</span><span class="ph understand">understand</span>When a storing function obeys an equation that gives the input in terms of the function, how does the inside-out technique read its coefficients?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23math12">
+  <h2 class="sthead"><span class="stno">23math12</span>Powers That Stand for Numbers</h2>
+  <p data-pid="90eb4e">Randy stacks cubes of sides 0, 1, 2 and so on up to n − 1 and wants the total volume, the sum of k³. 15g found it by hand. A trick finds every such sum at once: pretend a list of numbers is the list of powers of one symbol B, work with B as if it were a number, and at the end lower each Bᵏ back to the k-th number of the list.</p>
+  <p data-pid="029156">From here on, the <i>lowering</i> of a polynomial in B replaces each Bᵏ, after multiplying out, by the number Bₖ. Choose the numbers so that lowering (B + 1)ⁿ gives the same as lowering Bⁿ for every n from 2 on, with B₀ = 1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the numbers B, from the rule">
+n = 2:\ B_2 + 2B_1 + 1 = B_2 @@ so B₁ = −½
+n = 3:\ 3B_2 + 3B_1 + 1 = 0 @@ so B₂ = ⅙
+n = 4:\ 4B_3 + 6B_2 + 4B_1 + 1 = 0 @@ so B₃ = 0
+  </pre>
+  <p data-pid="4028a0">Lowering is a sum of multiples of the Bₖ, so it adds and takes out constant factors. The rule says that lowering p(B + 1) − p(B) gives p′(0) for every polynomial p: check it on each power. Take p(x) as the sum of (x + k)ᵐ⁺¹ for k from 0 to n − 1: its step collapses (15g2) to (x + n)ᵐ⁺¹ − xᵐ⁺¹, and p′(0) is m + 1 times the sum wanted.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s cubes">
+\textstyle\sum_{k=0}^{n-1} k^m = \tfrac{(n + B)^{m+1} - B^{m+1}}{m+1} @@ lowered after multiplying out
+m = 3:\ \tfrac{n^4 + 4n^3B_1 + 6n^2B_2 + 4nB_3}{4} @@ 
+\htmlClass{new}{= \tfrac{n^4 - 2n^3 + n^2}{4} = \Big(\tfrac{n(n-1)}{2}\Big)^2} @@ 15g’s sum of cubes
+  </pre>
+  <p data-pid="247e0b">Lowered-power technique: <b>to prove an identity for a list, write its k-th number as Bᵏ, compute with B as a number, multiply out, and lower each Bᵏ back; this is sound because lowering adds and takes out constants, so any step that is a sum of multiples of powers survives it; with B chosen so that (B + 1)ⁿ and Bⁿ lower alike from n = 2 on, the sum of kᵐ for k below n is (n + B)ᵐ⁺¹ − Bᵐ⁺¹, lowered, over m + 1.</b> Lowering must come last: B² lowers to B₂, not to B₁ squared.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·math.12.1</span><span class="ph understand">understand</span>Why is it sound to treat the numbers of a list as powers of one symbol, and why must the lowering come only after multiplying out?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23math13">
+  <h2 class="sthead"><span class="stno">23math13</span>Moves to Watch Out For</h2>
+  <p data-pid="cbd1b8">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+[P \vee Q] = [P] + [Q]\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; when both hold that counts two; take away the product [P][Q] (23math1)
+\Delta k^2 = 2k,\ \text{so}\ \textstyle\sum_{k \lt n} 2k = n^2\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; ordinary powers do not drop cleanly: the difference of k² is 2k + 1; use falling powers (23math3)
+\textstyle\sum_{k=0}^{n} k^{\underline{j}} = \tfrac{n^{\underline{j+1}}}{j+1}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the collapse stops one short: the sum to n − 1 gives n to the falling j + 1 (23math3)
+b_n = \textstyle\sum \binom{n}{k} a_k \Rightarrow a_n = \sum \binom{n}{k} b_k\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the undoing carries alternating signs (23math4)
+(fg)'' = f''g + f g''\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the middle term 2f′g′ is missing: row 2 of the choosing table (23math8)
+B^2 \text{ lowers to } B_1^{\,2} = \tfrac14\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; lowering comes after multiplying out: B² lowers to B₂ = ⅙ (23math12)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·math.13.1</span><span class="ph understand">understand</span>Which move above undoes a choosing transform with the same table, and what must be added to undo it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">23·math.14.1</span><span class="tagq">do</span>Take a list that a polynomial of degree four produces, build its difference table, and rebuild the polynomial from the left edge alone; then find the sum of its first entries by falling powers and check the two answers agree.</div>
+  <div class="chq"><span class="chid">23·math.14.2</span><span class="tagq">make</span>Make up a triangle by choosing two storing functions of your own, write its first rows, and find its row sums both by adding and by one multiplication of storing functions.</div>
+  <div class="chq"><span class="chid">23·math.14.3</span><span class="tagq">converse</span>The choosing transform of a list of whole numbers is a list of whole numbers. Decide whether a list whose choosing transform is all whole numbers must itself be all whole numbers, and give a reason.</div>
+  <div class="chq"><span class="chid">23·math.14.4</span><span class="tagq">edge</span>The lowered-power trick fails if lowering is done before multiplying out. Say exactly which property of lowering a polynomial a product of two lowered things would need, and show by a small case that it does not have it.</div>
+  <div class="chq"><span class="chid">23·math.14.5</span><span class="tagq">open</span>Some triangles of whole numbers are undone by triangles of whole numbers, and some are not. Say what you would test first, about the storing functions of the columns, to predict which, and try it on a triangle of your own.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r23elec2.html">← 23·elec2 · how does a gadget read a pointer, a tag or a digit?</a><a href="r23math2.html">23·math2 · how do you squeeze more from a few terms? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="c0e27f">The truth bracket is the <b>Iverson bracket</b>. The difference table is a <b>table of finite differences</b>, Δ the <b>forward difference</b> operator and E the <b>shift operator</b>; rebuilding from the left edge is <b>Newton’s forward difference formula</b> or the <b>Gregory-Newton formula</b>. Falling powers are <b>falling factorials</b>, and summing by them is <b>summation calculus</b> or the <b>calculus of finite differences</b>. The choosing transform is the <b>binomial transform</b>, and its undoing <b>binomial inversion</b>; coats with none right are <b>derangements</b>, and the cloakroom is the <b>problème des rencontres</b>. Box counts are <b>Stirling numbers of the second kind</b>, the signed numbers from multiplying out a falling power are <b>Stirling numbers of the first kind</b>, transforming a list by them is the <b>Stirling transform</b>, and the row sums of box counts are <b>Bell numbers</b>. The lowest-terms count is <b>Euler’s totient function</b> φ, the divisor sign is the <b>Möbius function</b> μ, and the undoing is <b>Möbius inversion</b>. The bag transform is the <b>Euler transform</b>, and the splits of a number into parts are <b>integer partitions</b>. The product-slopes technique is the <b>general Leibniz rule</b>, and the chain-slopes technique is <b>Faà di Bruno’s formula</b>, whose sums over splits use <b>Bell polynomials</b>. A storing triangle is a <b>Riordan array</b>, written (g, f). The inside-out technique is the <b>Lagrange inversion formula</b>, finding an inverse by matching coefficients is <b>reversion of series</b>, and the counts of calling trees are the <b>Catalan numbers</b>, counting <b>ordered trees</b>. Working with powers that stand for numbers is <b>umbral calculus</b>, the lowering is the <b>umbral evaluation</b>, the numbers B are the <b>Bernoulli numbers</b> with B a <b>Bernoulli umbra</b>, the sum of powers is <b>Faulhaber’s formula</b>, and lists that behave like powers in this way are <b>Sheffer sequences</b>, the simplest kind being <b>Appell sequences</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="73c445">Kenneth Iverson wrote the bracket in his programming language APL, in his book of 1962, and Donald Knuth urged it on mathematicians in 1992. James Gregory found the forward difference formula in 1670 and Isaac Newton published it in 1687; Brook Taylor wrote on finite differences in 1715, and George Boole’s book on them appeared in 1860. Pierre Rémond de Montmort posed and solved the problem of the coats, in the form of a card game, in 1708 and 1713, with Nicolaus Bernoulli. James Stirling set out his two tables in 1730. Leonhard Euler counted the lowest-terms shares in 1763 and multiplied sums to count partitions in his book of 1748; August Ferdinand Möbius gave the divisor signs in 1832. Gottfried Leibniz gave the rule for slopes of a product in 1695; Louis Arbogast gave the rule for chains in 1800, and Francesco Faà di Bruno published it again in 1855 and 1857. Joseph-Louis Lagrange gave the inside-out formula in 1770, and Hans Heinrich Bürmann widened it in 1796. Louis Shapiro, Seyoum Getu, Wen-Jin Woan and Leon Woodson named storing triangles after John Riordan in 1991. Seki Takakazu in 1712 and Jacob Bernoulli in 1713 found the numbers B for sums of powers. John Blissard worked with powers that stand for numbers in 1861, James Joseph Sylvester called the method umbral, and Gian-Carlo Rota and Steven Roman made it sound in the 1970s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

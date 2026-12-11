@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30·stat17 · After the Squares Split, Which Groups Differ?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r30stat16.html">← 30·stat16 can you trust a trial’s verdict?</a><a href="r30stat18.html">next: 30·stat18 how far can ranks and shuffles take a test? →</a></p>
+  <div class="tags"><span class="tag vcls">testing</span><span class="tag stat">30·stat17 · statistics</span></div>
+  <h1>After the Squares Split, Which Groups Differ?</h1>
+  <p data-pid="9f6337">After the squares split, which groups differ? 30stat found that three mixes of fertiliser stand further apart than the scatter accounts for, and stopped there: the ratio says the averages are not all equal, not which pairs differ. This page finds the pairs with one bar built for all of them at once, checks that the groups scatter alike before the bar is trusted, tests a table with one reading per cell for mixes and fields that boost each other, uses repeated readings to ask whether a straight line fits at all, and reports how large a difference is as well as how sure. It spends 30stat1’s squares split, 30stat2’s ratio F, 30stat3’s table held in trust, 30stat4’s blocks and 30stat5’s plots needed.</p>
+  <p class="gesture" data-pid="7bd7bb">Keep the within-groups scatter as the yardstick. Measure each pair, each spread, each leftover pattern and each misfit against it, with a bar that allows for how many things were looked at. Then say the size in units of the scatter, because a difference can be sure and still be too small to matter.</p>
+</header>
+
+<section class="class step" data-step="30stat171">
+  <h2 class="sthead"><span class="stno">30stat171</span>Which Pairs Differ?</h2>
+  <p data-pid="0236f8">Back to the wheat of 30stat1: mixes A, B and C on five plots each, averages 21, 25 and 23 kg, within-groups scatter 2.5 per direction. F was 8, so the averages are not all equal. Sarah wants to know which mix beats which. Three tests of pairs at 0.05 each would raise a false alarm with chance up to 0.15 (30stat6). So she uses one bar for all three pairs.</p>
+  <p data-pid="c0c3fd">If every mix is truly alike, the largest gap between any two group averages is the one most likely to cross a bar. So the bar is set from the chance pattern of the largest gap, the range of the averages, measured in widths of one average. That pattern is held in trust here, as F was in 30stat3; its table gives 3.77 for three groups and twelve directions within.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one bar for three pairs">
+\text{width of one average} = \sqrt{2.5/5} \approx 0.707 @@ within scatter over plots a mix
+\text{bar} = 3.77 \times 0.707 \approx 2.67 \text{ kg} @@ the range table
+B - A = 4 > 2.67 @@ differ
+C - A = 2,\ \ B - C = 2 < 2.67 @@ not shown
+\htmlClass{new}{\text{only B beats A}} @@ false alarm at most 0.05 over all three
+  </pre>
+  <p data-pid="839e97">Other bars answer other questions. Comparing each new mix with one old mix only, and never the new ones with each other, has fewer pairs and so a lower bar. Splitting the 0.05 equally among the three pairs (30f1) gives a bar of 2.78 kg. The widest bar, 2.79 kg here, covers every comparison one could think up afterwards, such as A against the average of B and C. A stepwise bar that loosens as the groups being compared get closer together finds more pairs and pays with more false alarms.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four bars, same wheat">
+\text{range bar: } 2.67 @@ every pair
+\text{split } 0.05/3:\ 2.78 \times 1 = 2.78 @@ difference width 1 kg
+\htmlClass{new}{\text{any comparison: } \sqrt{2 \times 3.89} \times 1 \approx 2.79} @@ F’s table (30stat3)
+  </pre>
+  <p data-pid="fdfa37">Range-bar technique: <b>after a squares split, call two groups different when the gap between their averages exceeds the range table’s entry times the width of one average, the root of the within-groups scatter per direction over the readings per group; one bar for every pair keeps the chance of any false alarm at the level chosen, and a bar for fewer comparisons may be lower, for every comparison thought up afterwards higher.</b> The general question of testing many claims at once is carried by the infinity series at ∞b.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat17.1.1</span><span class="ph understand">understand</span>Why is one bar for every pair built from the largest gap among the group averages, and why does a bar meant for fewer comparisons sit lower?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat172">
+  <h2 class="sthead"><span class="stno">30stat172</span>Do the Groups Scatter Alike?</h2>
+  <p data-pid="e7e93d">The bar and F both divide by one pooled scatter, so they assume every group scatters alike. Jean checks three lathes that cut rods to 10 mm. Each cuts five rods. All three average 10 mm, so F on the lengths is 0, yet the rods tell a different story.</p>
+  <pre class="lines" data-k="ember" data-label="this page: rod lengths, mm">
+\text{lathe A: } 10,\ 11,\ 9,\ 10,\ 10 @@ spread 0.5
+\text{lathe B: } 8,\ 12,\ 10,\ 9,\ 11 @@ spread 2.5
+\text{lathe C: } 6,\ 14,\ 10,\ 7,\ 13 @@ spread 12.5
+\htmlClass{new}{\tfrac{12.5}{0.5} = 25} @@ the spread ratio, C over A
+  </pre>
+  <p data-pid="e88297">For two groups, divide one sample spread (30q2) by the other. If both groups are bell-shaped with one true spread, the ratio has F’s pattern (30stat3) with four and four directions, and the table puts its top 5% above 6.39. A ratio of 25 says lathe C scatters more than lathe A.</p>
+  <p data-pid="daa9fd">That ratio trusts the bell badly: one wild rod can make it. A sturdier check turns each reading into its distance from its own group’s average and runs 30stat1’s squares split on the distances. If the spreads are equal, the average distances should be equal too.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the split on distances">
+A:\ 0,1,1,0,0\quad B:\ 2,2,0,1,1\quad C:\ 4,4,0,3,3 @@ distance from 10
+\text{averages } 0.4,\ 1.2,\ 2.8 @@ 
+B = 14.93,\ \ W = 14.8 @@ the squares split
+\htmlClass{new}{F = \tfrac{14.93/2}{14.8/12} \approx 6.05 > 3.89} @@ the spreads differ
+  </pre>
+  <p data-pid="ac797b">Distances from each group’s median, as in 8stat44, make the check sturdier still. A third check compares the logarithms of the sample spreads; it is the sharpest when the readings are truly bell-shaped and the most easily fooled when they are not.</p>
+  <p data-pid="b839f9">Equal-spread technique: <b>before pooling the scatter, check that the groups scatter alike: for two groups by the ratio of sample spreads against F’s table, which trusts the bell; for any number of groups, more sturdily, by a squares split on each reading’s distance from its group’s average or median, where a large F says the spreads differ.</b> When they differ, the pooled bar of the last footing is not to be trusted as it stands.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat17.2.1</span><span class="ph understand">understand</span>Why does a squares split run on each reading’s distance from its group’s middle test whether the groups scatter alike?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat173">
+  <h2 class="sthead"><span class="stno">30stat173</span>One Reading per Cell</h2>
+  <p data-pid="8598a2">Randy lays three mixes across three fields, one plot for each mix in each field, as in 30stat4. Each cell holds a single reading, so the scatter must be read from what is left after the field and mix effects are taken away. That leftover is honest only if the two effects add: a better field adds the same kilograms under every mix.</p>
+  <pre class="lines" data-k="ember" data-label="this page: wheat, kg, fields down, mixes across">
+\text{field 1: } 20,\ 17,\ 17 @@ average 18
+\text{field 2: } 17,\ 21,\ 22 @@ average 20
+\text{field 3: } 17,\ 22,\ 27 @@ average 22
+\text{mixes average } 18,\ 20,\ 22;\ \text{all } 20 @@ effects −2, 0, 2 both ways
+  </pre>
+  <p data-pid="a16b46">The leftovers, reading less overall average less field effect less mix effect, are 4, −1, −3 in the first row, −1, 1, 0 in the second and −3, 0, 3 in the third. They are large in the corners and follow the sign of field effect times mix effect: the good field gains most from the good mix. So fit just that one pattern, the product of the two effects, and see how much of the leftover it takes.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one direction for the product">
+\textstyle\sum a_i b_j y_{ij} = 80 - 68 - 68 + 108 = 52 @@ only corners count
+\tfrac{52^2}{(\sum a_i^2)(\sum b_j^2)} = \tfrac{2704}{8 \times 8} = 42.25 @@ the product’s share
+\text{leftover } 46 = 42.25 + 3.75 @@ four directions: one and three
+\htmlClass{new}{F = \tfrac{42.25}{3.75/3} = 33.8 > 10.13} @@ the effects do not add
+  </pre>
+  <p data-pid="b19146">When they do not add, they often multiply, and rung 17’s logarithms turn multiplying into adding: the same split on the logarithms of the readings may pass.</p>
+  <p data-pid="b2bd82">Product-pattern technique: <b>in a two-way table with one reading per cell, the effects add only if the leftovers show no pattern; fit the one pattern of row effect times column effect, whose share of the leftover is (Σ aᵢbⱼyᵢⱼ)² over (Σaᵢ²)(Σbⱼ²), and test it with one direction against the rest of the leftover by F.</b> A large F says the leftover is not scatter alone, so it cannot serve as the yardstick until the scale is changed.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat17.3.1</span><span class="ph understand">understand</span>With one reading per cell, why must the row and column effects add before the leftover can measure the scatter, and how does the product pattern test it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat174">
+  <h2 class="sthead"><span class="stno">30stat174</span>Repeats Show Whether a Line Fits</h2>
+  <p data-pid="b51bfb">Mike feeds young hedge plants 0, 1, 2 or 3 scoops of fertiliser, two pots at each, and measures the growth in centimetres. 13stat2’s best line through the eight points has some misses. Are they scatter, or is the line the wrong shape?</p>
+  <pre class="lines" data-k="ember" data-label="this page: growth, cm">
+0:\ 2.5,\ 3.5\quad 1:\ 7.5,\ 8.5 @@ averages 3, 8
+2:\ 10.5,\ 11.5\quad 3:\ 11.5,\ 12.5 @@ averages 11, 12
+\hat y = 4 + 3x:\ 4,\ 7,\ 10,\ 13 @@ the best line (13stat2)
+\text{misses squared, added} = 10 @@ 
+  </pre>
+  <p data-pid="f5c94d">Two pots given the same scoops differ by chance alone, whatever shape the true curve has. So split the misses: the scatter of each pot about its own pair’s average, and the distance of each pair’s average from the line, counted once for each pot. The split is 30stat1’s, with each feeding level a group.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the misses split">
+\text{repeats: } 4 \times (0.5^2 + 0.5^2) = 2 @@ eight pots less four levels: 4 directions
+\text{misfit: } 2(1^2 + 1^2 + 1^2 + 1^2) = 8 @@ four levels less two for the line: 2
+10 = 8 + 2 @@ 
+\htmlClass{new}{F = \tfrac{8/2}{2/4} = 8 > 6.94} @@ the line is the wrong shape
+  </pre>
+  <p data-pid="f2a318">The averages rise fast and then level off; the line runs below them in the middle and above them at the ends. Without repeats the misses could not be split, and scatter and wrong shape would look the same.</p>
+  <p data-pid="4bcf46">Misfit technique: <b>with repeated readings at the same input, split the line’s squared misses into the scatter of the repeats about their own averages, which holds whatever the true shape, and the misfit of those averages from the line; compare the misfit per direction with the repeats per direction by F, and read a large ratio as the wrong shape, not as noise.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat17.4.1</span><span class="ph understand">understand</span>Why do repeated readings at the same input let the misses of a line be split, and what does each part measure?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat175">
+  <h2 class="sthead"><span class="stno">30stat175</span>How Large, Not Just How Sure</h2>
+  <p data-pid="282db4">The surprise chance says how sure a difference is, not how large. Claire reads two reports. In one, mix B beats mix A by 4 kg on five plots each. In the other, a new seed beats the old by a few grams a plot over ten thousand plots each, and the report says “highly significant”.</p>
+  <p data-pid="d12b6f">Measure each difference in widths of the within-groups scatter, as 8stat6 measured one reading in widths of its list. From here on, the <i>size in widths</i> of a difference is the gap between two averages over the root of the pooled within-groups scatter.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two sizes">
+\tfrac{25 - 21}{\sqrt{2.5}} \approx 2.53 @@ mix B against A: huge
+\text{seed: size } 0.05,\ n = 10\,000 \text{ each} @@ tiny
+z = 0.05\sqrt{10\,000/2} \approx 3.54 @@ the bell test (30s2)
+\htmlClass{new}{\text{sure, and small}} @@ 
+  </pre>
+  <p data-pid="7573dc">For many groups, the share of all the squares that lies between the groups says how much of the scatter the grouping accounts for. For the wheat it is 40 out of 70.</p>
+<div class="eqline c6" data-tex="\tfrac{B}{Q} = \tfrac{40}{70} \approx 0.57"></div>
+  <p data-pid="2558a0">The same size plans the next trial. 30stat5 wrote the plots needed as 15.7σ²/d², which is 15.7 over the size in widths, squared. A size of a half needs about 63 plots a group; a size of a fifth about 393.</p>
+  <p data-pid="cf3d34">Size technique: <b>report a difference in widths of the within-groups scatter, the gap between averages over the root of the pooled scatter, and the grouping’s reach as the share of all the squares that lies between the groups; neither grows with the number of readings, as the surprise chance does, and the plots needed for a given power go as one over the size squared.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat17.5.1</span><span class="ph understand">understand</span>Why can a difference be very sure and still be small, and what does measuring it in widths of the scatter add to the surprise chance?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat176">
+  <h2 class="sthead"><span class="stno">30stat176</span>Moves to Watch Out For</h2>
+  <p data-pid="5a49ac">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+F \text{ large, so test every pair at } 0.05\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; many tests raise many chances of a false alarm; one bar covers every pair (30stat171)
+\text{the widest bar, to be safe, for pairs only}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it covers every comparison, so it misses real pairs; the range bar fits pairs (30stat171)
+\text{averages equal, so the lathes are alike}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; their spreads can differ; split the distances from each middle (30stat172)
+\text{one reading a cell, leftover as scatter, no check}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; test the product pattern first: if effects do not add the leftover is not scatter (30stat173)
+\text{line misses large, so more scatter}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; with repeats, split misfit from scatter: the line may be the wrong shape (30stat174)
+\text{highly significant, so a large gain}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; sure is not large; report the size in widths (30stat175)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat17.6.1</span><span class="ph understand">understand</span>Which move above reads how sure a difference is as if it said how large, and what should be reported beside the surprise chance?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">30·stat17.7.1</span><span class="tagq">do</span>Choose four groups of readings, run the squares split, find the range bar for every pair, and say which pairs differ and what share of the squares lies between the groups.</div>
+  <div class="chq"><span class="chid">30·stat17.7.2</span><span class="tagq">make</span>Make up a two-way table with one reading per cell in which the effects multiply, show that the product pattern takes most of the leftover, then take logarithms and show that it no longer does.</div>
+  <div class="chq"><span class="chid">30·stat17.7.3</span><span class="tagq">converse</span>Groups that scatter alike give a small F on the distances from their middles. Decide whether a small F on the distances shows that the groups scatter alike, and give a reason.</div>
+  <div class="chq"><span class="chid">30·stat17.7.4</span><span class="tagq">edge</span>Say what becomes of the misfit test when every input is read only once, and what becomes of the range bar when there are only two groups.</div>
+  <div class="chq"><span class="chid">30·stat17.7.5</span><span class="tagq">open</span>Different bars for many pairs trade false alarms against missed differences. Say how you would choose among them before a trial, and what you would want to know about the question first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r30stat16.html">← 30·stat16 · can you trust a trial’s verdict?</a><a href="r30stat18.html">30·stat18 · how far can ranks and shuffles take a test? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="7c7be5">The range bar is <b>Tukey’s range test</b>, or Tukey’s honestly significant difference (HSD), and its table that of the <b>studentized range distribution</b>; comparing each group with one control is <b>Dunnett’s test</b>, the bar for every comparison thought up afterwards <b>Scheffé’s method</b>, the equal split of 0.05 the <b>Bonferroni correction</b>, and the loosening stepwise bar <b>Duncan’s new multiple range test</b>. Together they are <b>post hoc tests</b> or <b>multiple comparisons</b>. The spread ratio is the <b>F-test of equality of variances</b>; the split on distances from the average is <b>Levene’s test</b>, from the median the <b>Brown-Forsythe test</b>, and the check on logarithms of the spreads <b>Bartlett’s test</b>. Equal spreads are <b>homoscedasticity</b>. The product pattern is <b>Tukey’s test of additivity</b>, or Tukey’s one degree of freedom for non-additivity; effects that boost each other show <b>interaction</b>. The split of the misses is the <b>lack-of-fit sum of squares</b> against the <b>pure error</b> of the repeats. The size in widths is an <b>effect size</b>, here <b>Cohen’s d</b>, the <b>standardized mean difference</b>; the share between groups is <b>eta-squared</b>, η². Sizes of 0.2, 0.5 and 0.8 are often called small, medium and large.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="2a3801">John Tukey published his range test in 1949 and his one degree of freedom for non-additivity in 1949 too. Henry Scheffé gave his method in 1953, Charles Dunnett his in 1955, and David Duncan his multiple range test in 1955. Carlo Bonferroni’s inequality is from 1936. Howard Levene published his test in 1960, and Morton Brown and Alan Forsythe the median form in 1974; Maurice Bartlett gave his in 1937. Jacob Cohen set out d and the small, medium and large labels in his book on power analysis in 1969 (later edition 1988). Ronald Fisher used the lack-of-fit split in his books on field trials in the 1920s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

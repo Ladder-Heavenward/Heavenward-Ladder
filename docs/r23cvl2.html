@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>23·cvl2 · How Hard Does Soil Push on a Wall?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r23comp.html">← 23·comp how does a machine take slopes and areas?</a><a href="r23econ2.html">next: 23·econ2 how much does a bond’s price move when rates move? →</a></p>
+  <div class="tags"><span class="tag vcls">soils and foundations</span><span class="tag cvl">23·cvl2 · civil engineering</span></div>
+  <h1>How Hard Does Soil Push on a Wall?</h1>
+  <p data-pid="84f659">How hard does soil push on a wall? A garden wall holding back a bank, a row of steel sheets holding the side of a trench, and a footing pressing a house into the ground all lean on soil, and soil holds by the grip of grain on grain. 23·cvl found where soil fails: where the stress circle touches the grip line. This page uses that one fact again and again. It finds the push of soil on a wall from the circle and from the hardest-pushing wedge, checks a wall for sliding, tipping and pressing too hard, finds what the ground under a footing can bear, sets the depth of a sheet wall and the length of a nail, spreads a footing’s load down into the ground and counts it on a chart, cuts a slip circle into slices, lets a block slide in a shake, turns blows, a cone and a twisted vane into soil strength, and reads a pile’s strength from a hammer blow. It uses 15·cvl’s push in strips and turning effects, 23·cvl’s grip and grain push, 13’s and 14’s slopes, 16’s areas and 23’s endless sums.</p>
+  <p class="gesture" data-pid="c895b0">Find the push across a cut and the grip it allows, then balance. For a wall, ask what push brings the soil behind it to the grip line, and find the wedge that needs the most holding. For a footing, spread the load down and ask whether the soil under it reaches the grip line first. Where the ground is tested, turn what was felt, a blow count, a cone’s push, a twist, into grip by the shape of the tool. Every answer ends in a factor of safety: the grip available over the grip used.</p>
+</header>
+
+<section class="class step" data-step="23cvl21">
+  <h2 class="sthead"><span class="stno">23cvl21</span>The Push on a Wall That Gives a Little</h2>
+  <p data-pid="cec700">Mike builds a wall 3 m high to hold back a bank of dry sand, grip angle φ = 30°, weighing 18 kN a cubic metre. At a depth z behind the wall, the soil is squeezed downward by the weight above it, γz. Sideways, the wall pushes back. If the wall leans out a little, the sideways push falls, and the stress circle of 23cvl3 grows until it touches the grip line (23cvl4). Then the soil is on the point of sliding, and the sideways push can fall no further.</p>
+  <pre class="lines" data-k="ember" data-label="the circle touches when">
+\tfrac12(\sigma_1 - \sigma_3) = \tfrac12(\sigma_1 + \sigma_3)\sin\varphi @@ radius = centre × sin φ (23cvl4)
+\sigma_3 = \sigma_1\,\dfrac{1 - \sin\varphi}{1 + \sin\varphi} @@ sideways over downward
+\varphi = 30°:\ \ \dfrac{1 - 0.5}{1 + 0.5} = \tfrac13 @@ 
+  </pre>
+  <p data-pid="2f889c">From here on, the <i>give-way factor</i> K_a is that ratio: the sideways push over the downward push when the wall has given a little. The sideways push grows in a straight line with depth, as water’s did on 15cvl’s dam, so the whole push is the area of a triangle and acts a third of the way up (15cvl4).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s wall, a metre of its length">
+\text{push at the foot} = \tfrac13 \times 18 \times 3 = 18 \text{ kPa} @@ 
+P = \tfrac12 \times 18 \times 3 = 27 \text{ kN} @@ the triangle’s area
+\htmlClass{new}{\text{acting } 1 \text{ m above the foot}} @@ a third of the height
+  </pre>
+  <p data-pid="e542c0">Pushed the other way, the wall into the soil, the sideways push becomes the larger one, and the ratio turns upside down. From here on, the <i>push-back factor</i> K_p is (1 + sin φ)/(1 − sin φ), 3 for this sand: soil resists being pushed nine times as hard as it pushes when let go. A wall that does not move at all feels something between, about 1 − sin φ.</p>
+  <p data-pid="d47d27">Give-way technique: <b>behind a wall that gives a little, the sideways push at each depth is K_a = (1 − sin φ)/(1 + sin φ) times the downward grain push, so for dry soil the whole push is ½K_aγH², a third of the way up; soil pushed by the wall resists up to K_p = 1/K_a times the downward push.</b> Under water, only the grain push takes the factor (23cvl2), and the water’s own push is added in full.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·cvl2.1.1</span><span class="ph understand">understand</span>Why does a wall that gives a little feel a sideways push smaller than the weight above, and why is soil pushed into far stronger than soil let go?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23cvl22">
+  <h2 class="sthead"><span class="stno">23cvl22</span>The Wedge That Pushes Hardest</h2>
+  <p data-pid="65f521">Mike’s neighbour asks the same question another way. If the wall gave way, a wedge of sand would slide down a flat cut from the foot of the wall up to the surface. Which cut? Try a cut at angle θ to the level. The wedge weighs ½γH² over tan θ. Three forces hold it: its weight, the wall’s push P, level for a smooth wall, and the soil’s push on the cut, which leans φ from square to the cut when the wedge is about to slide (23cvl1).</p>
+  <pre class="lines" data-k="ember" data-label="a wedge cut at θ">
+W = \dfrac{\tfrac12 \gamma H^2}{\tan\theta} @@ a triangle of soil
+P = W\tan(\theta - \varphi) @@ closing the triangle of forces
+P(\theta) = \tfrac12\gamma H^2\,\dfrac{\tan(\theta - \varphi)}{\tan\theta} @@ 
+  </pre>
+  <p data-pid="0cde7b">Each cut asks for a different push. The wall must hold every wedge, so the push it feels is the greatest. The top is where the slope of P is zero (14a1). Setting the slope to zero and using 21d4’s doubles gives sin 2θ = sin(2θ − 2φ), so the hardest wedge is cut at 45° + φ/2.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s bank, φ = 30°">
+\theta = 50°:\ 81 \times 0.305 \approx 24.7 \text{ kN} @@ 
+\theta = 70°:\ 81 \times 0.305 \approx 24.7 \text{ kN} @@ 
+\htmlClass{new}{\theta = 60°:\ 81 \times \tfrac13 = 27 \text{ kN}} @@ the greatest, as footing 1 found
+  </pre>
+  <p data-pid="051019">The wedge gives the same answer as the circle for a smooth upright wall and level ground. Its strength is that it still works when the wall is rough, leans, or holds a sloping bank: the forces change, the search for the hardest wedge does not, and the factor it gives is read from a table.</p>
+  <p data-pid="73ad26">Hardest-wedge technique: <b>to find the push on a wall, try every flat cut from its foot, balance each wedge’s weight against the wall’s push and the soil’s push leaning φ from square to the cut, and take the greatest push found; for a smooth upright wall and level ground the greatest is at 45° + φ/2 and gives back K_a.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·cvl2.2.1</span><span class="ph understand">understand</span>Why must a wall be designed for the wedge that needs the most holding, and how is that wedge found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23cvl23">
+  <h2 class="sthead"><span class="stno">23cvl23</span>Will the Wall Slide, Tip or Press Too Hard?</h2>
+  <p data-pid="da3331">Mike makes his wall of concrete, 3 m high and 1.5 m thick, weighing 24 kN a cubic metre, so 108 kN for each metre of length. Footing 1’s push is 27 kN, a metre above the base. The checks are the dam’s (15cvl7, 15cvl8), with soil in place of water, and one more.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s wall, a metre of it">
+\text{slide: } \dfrac{0.55 \times 108}{27} \approx 2.2 @@ base grip 0.55
+\text{tip: } \dfrac{108 \times 0.75}{27 \times 1} = 3.0 @@ turning effects about the toe
+x = \dfrac{81 - 27}{108} = 0.5 \text{ m} @@ where the base pushes, from the toe
+  </pre>
+  <p data-pid="84b6ab">The one more: the base must not press the soil under it too hard. The ground pushes back on the base with a push that changes in a straight line across it, and its total and turning effect must match the wall’s. From here on, the <i>offset</i> e is how far that push acts from the middle of the base. If e is within a sixth of the width, the whole base presses; beyond, the heel lifts.</p>
+  <pre class="lines" data-k="ember" data-label="the pressure under the base">
+q = \dfrac{V}{B}\Big(1 \pm \dfrac{6e}{B}\Big) @@ toe and heel
+e = 0.75 - 0.5 = 0.25 = \tfrac{B}{6} @@ just at the edge
+\htmlClass{new}{q = 144 \text{ at the toe},\ 0 \text{ at the heel}} @@ kPa
+  </pre>
+  <p data-pid="ef27a9">Wall technique: <b>a wall that holds back soil must beat the soil’s push in grip along its base and in turning effect about its toe, each by a margin; and its weight and the push together must land within the middle third of the base, so that the whole base presses, with the greatest pressure, at the toe, within what the ground can bear.</b> Footing 4 finds what the ground can bear.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·cvl2.3.1</span><span class="ph understand">understand</span>What three checks must a wall holding back soil pass, and why should the push on its base land in the middle third?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23cvl24">
+  <h2 class="sthead"><span class="stno">23cvl24</span>What the Ground Under a Footing Can Bear</h2>
+  <p data-pid="87ac6b">Claire’s house stands on a strip footing 1.5 m wide, 1 m down in the same sand. Pressed too hard, the soil under a footing pushes a wedge down and shoves soil out sideways and up beside it, along curved slip lines. Three things resist that: the soil’s grip with no push at all, the weight of the soil beside the footing that the shoved soil must lift, and the weight of the shoved soil itself. From here on, a soil’s <i>stickiness</i> c is the grip it has across a cut with no push, as 23·cvl’s clay standing question hinted; sand has none.</p>
+  <pre class="lines" data-k="ember" data-label="the three parts">
+q_{\text{ult}} = c\,N_c + \gamma D\,N_q + \tfrac12\gamma B\,N_\gamma @@ 
+\varphi = 30°:\ N_c = 37.2,\ N_q = 22.5,\ N_\gamma = 19.7 @@ from the table
+  </pre>
+  <p data-pid="7e5f4b">Each factor depends on φ alone. Why they take the values they do comes from tracing the slip lines, a pattern of straight lines and a log spiral, through soil on the point of failing everywhere; that needs rung 33’s rates in space, and here the factors are read from a table.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s footing">
+18 \times 1 \times 22.5 = 405 @@ the soil beside it
+\tfrac12 \times 18 \times 1.5 \times 19.7 \approx 266 @@ the soil below it
+q_{\text{ult}} \approx 671 \text{ kPa} @@ 
+\htmlClass{new}{\text{allowed} \approx 671 / 3 \approx 224 \text{ kPa}} @@ a factor of three
+  </pre>
+  <p data-pid="10d4a8">Deeper footings bear more because more soil must be lifted; wider ones, because more is shoved. If the water table rises to the footing, the grain push falls (23cvl2), and the soil’s weight in each term is its weight less water’s, cutting the answer nearly in half. Mike’s wall base, at 144 kPa, is within this.</p>
+  <p data-pid="a2c907">Bearing technique: <b>the pressure that makes a long footing push the soil out from under it is the stickiness times N_c, plus the weight of soil beside it to its depth times N_q, plus half the soil’s weight times the width times N_γ, the three factors growing fast with φ; the allowed pressure is that over a factor of safety, about three.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·cvl2.4.1</span><span class="ph understand">understand</span>What three things resist the soil being shoved out from under a footing, and why does a rising water table lower what it can bear?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23cvl25">
+  <h2 class="sthead"><span class="stno">23cvl25</span>Holding a Cut With Steel Sheets and Nails</h2>
+  <p data-pid="9c8cc3">Jean digs a trench 3 m deep in the same sand and holds one side with a row of steel sheets driven in to a depth d below the floor. Behind, sand gives way and pushes over the whole length H + d (footing 1). In front, below the floor, the sheets push into sand that pushes back up to K_p (footing 1). Taking turning effects about the foot of the sheets, each push is a triangle, its area acting a third of the way up.</p>
+  <pre class="lines" data-k="ember" data-label="turning effects about the foot">
+\tfrac16 K_p\gamma d^3 = \tfrac16 K_a\gamma (H + d)^3 @@ each triangle times a third of its height
+\dfrac{d}{H + d} = \Big(\dfrac{K_a}{K_p}\Big)^{1/3} = \Big(\tfrac19\Big)^{1/3} \approx 0.48 @@ 
+d \approx 0.93\,H \approx 2.8 \text{ m} @@ 
+\htmlClass{new}{\text{driven} \approx 1.2 \times 2.8 \approx 3.4 \text{ m}} @@ a fifth more, as is usual
+  </pre>
+  <p data-pid="291971">The fifth more pays for the short reverse push near the foot that this simple balance leaves out. Deeper cuts get an anchor tied back into the soil near the top, which cuts the depth needed.</p>
+  <p data-pid="626e71">Terry holds a steeper cut another way: he drills holes into it, sets steel bars in grout, and faces it. Each bar must not pull out of the soil behind the slip surface. The grip of soil on grout is a pull a square metre, so the hold is that grip times the hole’s surface beyond the slip, π times the hole’s width times that length.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s nails">
+60 \times 2 = 120 \text{ kN} @@ pull a nail, with a safety factor 2
+\pi \times 0.1 \times L \times 100 = 31.4\,L @@ grip 100 kPa, hole 0.1 m
+\htmlClass{new}{L \approx 3.8 \text{ m beyond the slip}} @@ 
+  </pre>
+  <p data-pid="7c56e8">A wall of soil built up in layers with flat strips laid in it works the same way: each strip grips on both faces, so its hold is twice its width times its length beyond the slip, times the downward grain push on it, times the grip ratio of strip on soil.</p>
+  <p data-pid="bc8979">Held-cut technique: <b>a sheet wall standing free must go deep enough that the turning effect of the push-back in front, about its foot, beats the give-way push behind, with a margin; and a nail, anchor or strip must reach far enough beyond the slip surface that the grip along its surface there beats its pull, with a margin.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·cvl2.5.1</span><span class="ph understand">understand</span>How is the depth a free-standing sheet wall needs found from two triangles of push, and what sets how long a nail must be?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23cvl26">
+  <h2 class="sthead"><span class="stno">23cvl26</span>A Footing’s Load Spreading Down</h2>
+  <p data-pid="931fc3">Sarah plans a square footing 2 m by 2 m carrying 800 kN, so 200 kPa under it. How much of that reaches a soft layer 4 m down? A rough rule spreads the load at a slope of one across for every two down, on each side, so at depth z it covers a square of side B + z.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one in two">
+\Delta\sigma = \dfrac{Q}{(B + z)(L + z)} @@ the spread rule
+z = 4:\ \dfrac{800}{6 \times 6} \approx 22 \text{ kPa} @@ 
+  </pre>
+  <p data-pid="20941c">A finer answer treats the ground as one springy solid. For a load Q at a point on its surface, the downward push at depth z and a distance r to the side is the formula below. Finding the formula needs rung 33; here it is checked: the push on any level plane must add up to Q. The plane is cut into thin rings of area 2πr dr, and putting u = 1 + r²/z² (16h2) turns the endless area (16i) into one we know.</p>
+  <pre class="lines" data-k="ember" data-label="the point-load formula, checked">
+\Delta\sigma = \dfrac{3Q}{2\pi z^2}\Big(1 + \dfrac{r^2}{z^2}\Big)^{-5/2} @@ a point load
+\int_0^\infty \Delta\sigma\, 2\pi r\,dr = \tfrac32 Q\int_1^\infty u^{-5/2}\,du @@ 
+= \tfrac32 Q \times \tfrac23 = Q @@ all of it
+\htmlClass{new}{z = 4,\ r = 0:\ \dfrac{2400}{2\pi \times 16} \approx 24 \text{ kPa}} @@ the two agree far down
+  </pre>
+  <p data-pid="e5efb9">Joining the points where the push is a tenth of the footing’s pressure draws a bulb, from here on the <i>pressure bulb</i>, reaching about twice the width down under a square footing and further under a long strip. Below it the footing hardly matters. Pushes add, so a second footing of 800 kN, 3 m away, adds its own share.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a neighbour 3 m away">
+24 \times (1 + \tfrac{9}{16})^{-5/2} \approx 24 \times 0.33 \approx 8 @@ its share, kPa
+\htmlClass{new}{24 + 8 = 32 \text{ kPa}} @@ the bulbs overlap
+  </pre>
+  <p data-pid="d3e486">Spreading technique: <b>a footing’s load spreads as it goes down, so the push it adds falls with depth; roughly, it covers a widening area, one across for every two down; more finely, a point load adds 3Q/(2πz²) times (1 + r²/z²) to the power −5/2, which over every level plane adds back to Q; pushes from footings close together add, so their bulbs reach deeper together than apart.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·cvl2.6.1</span><span class="ph understand">understand</span>How does a footing’s added push fall with depth, and why must footings close together be checked together?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23cvl27">
+  <h2 class="sthead"><span class="stno">23cvl27</span>Counting Cells on a Chart</h2>
+  <p data-pid="67600c">Evita’s footing is an L shape, and the point-load formula would need a hard area sum. She uses a chart instead. First she finds the push under the middle of a loaded circle of radius R, pressure q, by adding footing 6’s rings out to R.</p>
+  <pre class="lines" data-k="ember" data-label="under the middle of a loaded circle">
+\Delta\sigma = \tfrac32 q\int_1^{1 + R^2/z^2} u^{-5/2}\,du @@ footing 6, up to R
+= q\Big(1 - \big(1 + R^2/z^2\big)^{-3/2}\Big) @@ 
+\dfrac{R}{z} = \sqrt{(1 - s)^{-2/3} - 1} @@ radius for a share s
+  </pre>
+  <p data-pid="db1e7c">Shares of 0.1, 0.2, up to 0.9 give radii of 0.27, 0.40, 0.52, 0.64, 0.77, 0.92, 1.11, 1.39 and 1.91 times z. Drawn as rings and cut by twenty spokes, they make 200 cells, and by the evenness of a circle each cell adds the same push, a two hundredth of q, to the point under the centre.</p>
+  <p data-pid="a975f0">Evita draws her footing to a scale on which z, the depth she cares about, is the chart’s unit length, lays it on the chart with the point she wants over the centre, and counts the cells the footing covers, halves counted as halves.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s footing, 3 m down">
+\text{cells covered} \approx 46 @@ drawn so 3 m is the unit
+\Delta\sigma = 46 \times 0.005 \times 150 @@ q = 150 kPa
+\htmlClass{new}{\Delta\sigma \approx 35 \text{ kPa}} @@ 
+  </pre>
+  <p data-pid="2b537e">Counted-cells technique: <b>rings whose radii put a tenth of a loaded circle’s push under its centre in each band, cut by equal spokes, make cells that each add the same share of the pressure; draw a footing of any shape to a scale on which the depth is the chart’s unit, put the point over the centre, and the push there is the cells covered times that share times the pressure.</b> A new depth needs a new drawing, not a new chart.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·cvl2.7.1</span><span class="ph understand">understand</span>Why does every cell of the chart add the same push, and why must the footing be redrawn for each depth?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23cvl28">
+  <h2 class="sthead"><span class="stno">23cvl28</span>Slices of a Slip Circle</h2>
+  <p data-pid="5b7faa">23cvl1 let a slope slide on a flat plane. Real slopes in clay often slip on a curve, a slice of a cylinder. Randy draws a trial circle through a cutting and cuts the soil above it into upright slices, each of weight W, whose base leans at α to the level. Taking turning effects about the circle’s centre, each slice’s weight turns it by W sin α times the radius, and the base grips by c times its length l plus the push across it times tan φ (23cvl4).</p>
+  <pre class="lines" data-k="ember" data-label="the slip circle, a metre of it">
+F = \dfrac{\sum (c\,l + W\cos\alpha\tan\varphi)}{\sum W\sin\alpha} @@ the radius cancels
+c = 10 \text{ kPa},\ \varphi = 25° @@ Randy’s soil
+  </pre>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>slice</th><th>W, kN</th><th>α</th><th>l, m</th><th>grip, kN</th><th>pull, kN</th></tr>
+    <tr><td>1</td><td>120</td><td>−10°</td><td>3.05</td><td>85.6</td><td>−20.8</td></tr>
+    <tr><td>2</td><td>300</td><td>10°</td><td>3.05</td><td>168.2</td><td>52.1</td></tr>
+    <tr><td>3</td><td>360</td><td>30°</td><td>3.46</td><td>180.0</td><td>180.0</td></tr>
+    <tr><td>4</td><td>200</td><td>50°</td><td>4.67</td><td>106.6</td><td>153.2</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: the trial circle">
+F = \dfrac{540.4}{364.5} \approx 1.48 @@ 
+\htmlClass{new}{\text{try other circles; keep the least}} @@ 
+  </pre>
+  <p data-pid="0d1e20">The slice at the toe leans back and helps. Water in the slope takes away grain push under each base (23cvl2), cutting the grip term. The method is rough because it leaves out the push of slice on slice; finer methods put it back and find F by trying values until both sides agree.</p>
+  <p data-pid="f1fcde">Slices technique: <b>cut the soil above a trial slip circle into upright slices, add each base’s grip, stickiness times length plus the push across it times tan φ, and divide by the sum of each weight times the sine of its base’s lean; try many circles, and the least ratio is the slope’s factor of safety.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·cvl2.8.1</span><span class="ph understand">understand</span>Why does the radius drop out of the slip-circle ratio, and why must many circles be tried?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23cvl29">
+  <h2 class="sthead"><span class="stno">23cvl29</span>A Block That Slides in a Shake</h2>
+  <p data-pid="d098ba">In a shake the ground under a slope swings back and forth. A slope with a margin of safety can take some sideways pull before it slides. From here on, its <i>yield shove</i> a_y is the ground’s sideways acceleration at which it just begins to slide. Below it, the slope rides with the ground. Above it, the ground runs ahead and the soil block lags, but only while the shove lasts, and then the grip brings it to rest again.</p>
+  <p data-pid="150f4e">Joy models a slope with a yield shove of 0.1g, hit by one burst of 0.3g lasting half a second. During the burst, the ground gains on the block at 0.2g. After it, the ground runs on steadily and the grip speeds the block up at 0.1g until it catches the ground. The speed is the area under the acceleration (16b), and the slip is the area under the speed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one burst">
+v = 0.2 \times 9.81 \times 0.5 \approx 0.98 \text{ m/s} @@ gained in the burst
+\tfrac12 \times 1.96 \times 0.5^2 \approx 0.25 \text{ m} @@ slipped in the burst
+\dfrac{0.98^2}{2 \times 0.981} \approx 0.49 \text{ m} @@ slipped while catching up
+\htmlClass{new}{\text{slip} \approx 0.74 \text{ m}} @@ 
+  </pre>
+  <p data-pid="c51431">A real record of a shake is a ragged curve. The same two areas are found piece by piece over every stretch where the shove is above the yield, and the slips add. The answer is not whether the slope fails, but how far it moves, which is what a road or a dam on it can stand or not.</p>
+  <p data-pid="8e9a7e">Sliding-block technique: <b>a slope moves in a shake only while the ground’s acceleration is above its yield shove; the slip is the area under the extra acceleration, taken twice, from the moment the shove passes the yield until the block’s speed matches the ground’s again, added over every such stretch.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·cvl2.9.1</span><span class="ph understand">understand</span>Why does a slope in a shake slip by a set distance and stop, and what is measured to find it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23cvl210">
+  <h2 class="sthead"><span class="stno">23cvl210</span>Counting Blows and Pushing a Cone</h2>
+  <p data-pid="dd896f">Randy must know the ground under a bridge before it is designed. In a borehole, a hammer of 63.5 kg falls 760 mm onto rods that drive a split tube into the bottom. After a first 150 mm to seat it, the blows to drive the next 300 mm are counted. From here on, that count N is the <i>blow count</i>. A denser sand takes more blows.</p>
+  <p data-pid="639201">Hammers differ in how much of their fall reaches the rods, so counts are scaled to a standard of 60 per cent. And the same sand gives more blows deeper down, where the grain push above it is larger, so counts are also scaled to a grain push of 100 kPa.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a count at 5 m">
+N = 12,\ \text{hammer passes } 45\% @@ 
+N_{60} = 12 \times \tfrac{45}{60} = 9 @@ scaled to the standard
+\htmlClass{new}{N_{1,60} = 9 \times \sqrt{\tfrac{100}{50}} \approx 12.7} @@ grain push 50 kPa
+  </pre>
+  <p data-pid="c79e63">A cone pushed steadily into the ground measures its resistance q_c the whole way down, with no blows. In clay, the resistance less the total downward push there, over a factor near 15 found by trial against other tests, gives the clay’s stickiness when it is loaded too fast for water to leave. A pit dug and looked at shows the layers directly, but only near the surface.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a clay layer">
+c_u = \dfrac{q_c - \sigma_v}{N_k} = \dfrac{1200 - 100}{15} @@ kPa
+\htmlClass{new}{c_u \approx 73 \text{ kPa}} @@ 
+  </pre>
+  <p data-pid="3e6bce">Blow-count technique: <b>a count of blows to drive a standard tube a set distance, or a cone’s steady resistance, is a ratio, not a strength; scale a blow count by the share of the hammer’s fall that reaches the rods and by the square root of a standard grain push over the actual one before comparing, and turn a cone’s resistance in clay into stickiness by taking off the push of the soil above and dividing by a factor found by trial.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·cvl2.10.1</span><span class="ph understand">understand</span>Why must a blow count be scaled for the hammer and for the depth before two counts are compared?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23cvl211">
+  <h2 class="sthead"><span class="stno">23cvl211</span>Twisting a Vane in Clay</h2>
+  <p data-pid="2d7dcb">Terry pushes a vane into soft clay at the bottom of a borehole: four thin blades in a cross, 65 mm across and 130 mm tall. He twists it until the clay shears round a cylinder the blades sweep, and reads the greatest twist, 40 N m. The clay grips the cylinder with its stickiness c_u on every bit of its surface, on its side and on both ends.</p>
+  <pre class="lines" data-k="ember" data-label="the twist the cylinder resists">
+\text{side: } c_u\,\pi D H \times \tfrac{D}{2} @@ all at radius D/2
+\text{each end: } \int_0^{D/2} c_u\,2\pi r \cdot r\,dr = \dfrac{\pi c_u D^3}{12} @@ rings of radius r (16c)
+T = \pi c_u D^2\Big(\dfrac{H}{2} + \dfrac{D}{6}\Big) @@ side and two ends
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s vane">
+\pi \times 0.065^2 \times (0.065 + 0.0108) \approx 0.00101 @@ m³
+\htmlClass{new}{c_u = 40 / 0.00101 \approx 40 \text{ kPa}} @@ 
+  </pre>
+  <p data-pid="c3d145">Twisted on after the peak, the clay’s grip falls; the ratio of the two says how much a clay loses when stirred. The test works only in clay soft enough to push into, and fast enough that water cannot leave.</p>
+  <p data-pid="15ac13">Vane technique: <b>a vane twisted in clay shears it round the cylinder its blades sweep, and the greatest twist equals the stickiness times π D²(H/2 + D/6), the side’s grip at its radius plus each end’s grip summed ring by ring; so the stickiness is the twist over that number, fixed by the vane’s size.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·cvl2.11.1</span><span class="ph understand">understand</span>Why does the end of a vane’s cylinder resist less twist, for its area, than its side does?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23cvl212">
+  <h2 class="sthead"><span class="stno">23cvl212</span>What a Hammer Blow Says About a Pile</h2>
+  <p data-pid="d0fec8">Mike watches a concrete pile driven by a 20 kN weight dropped 1.5 m. Near the end, each blow drives it 10 mm. The blow brings energy, the weight times its fall, 30 kJ. If all of it went into pushing the pile through soil of resistance R over the set s, then R times s would be 30 kJ. But some energy goes into bouncing and squeezing, so a formula adds to the set a length that stands for those losses.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two old formulas">
+R = \dfrac{Wh}{s + c} = \dfrac{30}{0.010 + 0.025} \approx 857 \text{ kN} @@ c = 25 mm for a drop hammer
+\text{safe} = 857 / 6 \approx 143 \text{ kN} @@ a factor of six
+R = \dfrac{\eta W h}{s + \tfrac12 s_e},\ \ s_e = \sqrt{\dfrac{2\eta W h L}{AE}} @@ the second, with η = 0.8
+  </pre>
+  <p data-pid="b6dc62">The second formula’s extra length is half the pile’s own springy squeeze s_e, with the pile 15 m long, 0.09 m² in area, of stiffness 30 GPa.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the second formula">
+s_e = \sqrt{\dfrac{2 \times 24\,000 \times 15}{0.09 \times 30 \times 10^9}} \approx 16 \text{ mm} @@ 
+\htmlClass{new}{R \approx \dfrac{24\,000}{0.010 + 0.008} \approx 1.3 \text{ MN}} @@ safe at a third, 440 kN
+  </pre>
+  <p data-pid="a26602">The two disagree by half, which is why each comes with its own large safety factor and why piles are now checked by loading one, or by measuring the wave a blow sends down it. In clay, a pile driven fast reads weak and gains strength over the following weeks.</p>
+  <p data-pid="92979a">Driving technique: <b>a pile’s resistance is about the energy a blow delivers over the set it causes, made smaller by adding to the set a length for the energy lost; each formula is rough and carries a large factor of safety, and the set counted at the end of driving stands for the pile’s strength only in soil that does not change after driving.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·cvl2.12.1</span><span class="ph understand">understand</span>Why does a pile formula add a length to the set, and why do such formulas carry large safety factors?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23cvl213">
+  <h2 class="sthead"><span class="stno">23cvl213</span>Moves to Watch Out For</h2>
+  <p data-pid="403a3e">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{wall push} = \gamma H \times H\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the push is K_a times the downward push, a triangle: ½K_aγH² (23cvl21)
+\text{push at the wall’s mid-height}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a triangle’s push acts a third of the way up (23cvl21)
+\text{one wedge tried, so the push is known}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the wall feels the hardest-pushing wedge; search all cuts (23cvl22)
+\text{safe to slide and tip, so the wall is done}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the push must also land in the middle third, under what the ground bears (23cvl23)
+\text{one slip circle tried, } F = 1.5\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; try many circles; the least ratio is the slope’s (23cvl28)
+\text{two blow counts compared raw}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works only if hammer and depth match; scale both first (23cvl210)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·cvl2.13.1</span><span class="ph understand">understand</span>Which move above designs a wall for one wedge of soil, and which wedge must it be designed for?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">23·cvl2.14.1</span><span class="tagq">do</span>Choose a wall height, a soil weight and a grip angle, find the push on a smooth upright wall by the circle and by the hardest wedge, and check that they agree.</div>
+  <div class="chq"><span class="chid">23·cvl2.14.2</span><span class="tagq">make</span>Make up a slope, cut a trial circle into slices, and find its factor of safety dry and with water taking away part of the grain push under each slice.</div>
+  <div class="chq"><span class="chid">23·cvl2.14.3</span><span class="tagq">converse</span>A wall whose push lands in the middle third presses its whole base. Decide whether a wall whose whole base presses must have its push in the middle third, and give a reason.</div>
+  <div class="chq"><span class="chid">23·cvl2.14.4</span><span class="tagq">edge</span>Say what the give-way and push-back factors become as the grip angle falls to nothing, and what kind of material that wall then holds back.</div>
+  <div class="chq"><span class="chid">23·cvl2.14.5</span><span class="tagq">open</span>The bearing factors come from a pattern of slip lines found by hand for a long footing. Say what would change for a square or round footing, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r23comp.html">← 23·comp · how does a machine take slopes and areas?</a><a href="r23econ2.html">23·econ2 · how much does a bond’s price move when rates move? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="3fb750">The push on a wall is <b>lateral earth pressure</b>; footing 1 is <b>Rankine’s theory</b>, K_a the <b>coefficient of active earth pressure</b>, K_p the <b>coefficient of passive earth pressure</b>, and the push on a wall that does not move <b>earth pressure at rest</b>, K₀ = 1 − sin φ by <b>Jáky’s formula</b>. The hardest wedge is <b>Coulomb’s wedge theory</b>, the angle of the soil’s push on the cut the <b>angle of friction</b> and on a rough wall the <b>wall friction angle</b>. Footing 3’s checks are <b>sliding</b>, <b>overturning</b> and <b>bearing</b>; the offset is the <b>eccentricity</b> and the middle third the <b>kern</b> of the base. Footing 4 is <b>bearing capacity</b> by <b>Terzaghi’s bearing capacity theory</b>, its factors the <b>bearing capacity factors</b>, the stickiness <b>cohesion</b>, and the slip lines a <b>Prandtl mechanism</b> with a <b>logarithmic spiral</b>. Footing 5’s sheets are <b>sheet piling</b>, the free one a <b>cantilever sheet pile wall</b> and one tied back an <b>anchored sheet pile wall</b> with a <b>tieback</b> or <b>earth anchor</b>; the bars are <b>soil nailing</b>, the hold <b>pull-out resistance</b> and the grip of soil on grout <b>bond strength</b>; soil built up with strips is <b>mechanically stabilized earth</b>; grout injected to stop water is a <b>grout curtain</b>. Footing 6 is <b>stress distribution in soil</b>: the spread rule the <b>2:1 method</b>, the formula <b>Boussinesq’s equation</b>, the bulb the <b>pressure bulb</b> or <b>bulb of pressure</b>, and footings close together <b>interference of footings</b>; a long footing is a <b>strip footing</b>, and two joined by a beam a <b>strap footing</b>. Footing 7 is <b>Newmark’s influence chart</b>, each cell’s share its <b>influence value</b>. Footing 8 is <b>slope stability analysis</b> by the <b>method of slices</b>, here the <b>ordinary</b> or <b>Fellenius method</b>; the finer one is <b>Bishop’s simplified method</b>. Footing 9 is <b>Newmark’s sliding block</b>, the yield shove the <b>yield acceleration</b>. Footing 10 is the <b>standard penetration test</b>, the count the <b>SPT N-value</b>, the hammer’s share the <b>energy ratio</b> and the depth scaling the <b>overburden correction</b>; the cone is the <b>cone penetration test</b>, q_c the <b>cone resistance</b>, N_k the <b>cone factor</b> and c_u the <b>undrained shear strength</b>; the pit is a <b>trial pit</b>. Related ground tests are the <b>pressuremeter test</b>, which swells a probe against the borehole wall, and the Nordic <b>rotary-pressure sounding</b> and <b>total sounding</b>. Footing 11 is the <b>shear vane test</b>, the after-peak ratio the <b>sensitivity</b>. Footing 12’s formulas are <b>pile-driving formulas</b>: the first the <b>Engineering News formula</b>, the second the <b>Danish formula</b>; the set is the <b>set per blow</b>, and the strength gained over weeks <b>set-up</b>; the wave check is a <b>pile dynamic analysis</b>, and loading one a <b>static load test</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="dd23b3">Charles-Augustin de Coulomb gave the sliding wedge in 1776, and William Rankine the push from the soil’s state of stress in 1857. Joseph Boussinesq gave the point-load formula in 1885. Ludwig Prandtl traced the slip lines under a punch in 1920, and Karl Terzaghi gave the bearing formula in his book of 1943. Nathan Newmark published his influence chart in 1942 and the sliding block in 1965. The slip circle was used in Sweden after quay failures at Gothenburg in the 1910s, and Wolmar Fellenius set out the method of slices in the 1920s and 1930s. The blow-count test grew from sampling by the Raymond Pile Company around 1902 and was standardised after Terzaghi and Ralph Peck’s book of 1948; the cone test came from the Netherlands in the 1930s, and the vane from Sweden. Arthur Wellington published the Engineering News formula in 1888.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

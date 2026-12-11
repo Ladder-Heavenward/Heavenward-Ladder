@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>27·math · How Do You Find Where Lines in Space Meet?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r27logi2.html">← 27·logi2 how do you weigh things that cannot be added?</a><a href="r27math2.html">next: 27·math2 what tricks do special matrices hide? →</a></p>
+  <div class="tags"><span class="tag vcls">geometry</span><span class="tag math">27·math · mathematics</span></div>
+  <h1>How Do You Find Where Lines in Space Meet?</h1>
+  <p data-pid="2170d3">How do you find where lines in space meet? In the plane, 18c3 settled it: two lines meet once or are parallel. In space most pairs of lines do neither. They pass each other at some clearance, and the question becomes how near. This page uses rung 27’s dots, crosses and determinants (27k, 27m) to find where lines and planes meet, where a line enters and leaves a solid, and how near two lines pass; to test whether a table of distances can come from real points, and to find a volume from its edges alone; to measure in axes that are not square, and in axes where zooming and turning become slides; and to find a true length from two flat views by turning one of them.</p>
+  <p class="gesture" data-pid="41d091">Write the line as a start plus a multiple of a direction, put it into whatever it must meet, and solve for the multiple; the cases where the multiple cannot be found are the parallel ones. Where nothing meets, the cross of the two directions points along the shortest gap. And wherever only distances are known, turn them into dots by the cosine rule, and let the determinant of the dots say what space the points need.</p>
+</header>
+
+<section class="class step" data-step="27math1">
+  <h2 class="sthead"><span class="stno">27math1</span>Where Lines and Planes Meet</h2>
+  <p data-pid="a7b7fb">Mike is fitting a stove whose flue rises from the point (2, 3, 0), in metres, along the direction (1, 0, 1), through a roof whose slope is the plane x + z = 6. From here on, a <i>plane</i> is a set {X : n · X = c} with n ≠ 0, its <i>normal</i>; the plane through three points P, Q, R has normal (Q − P) × (R − P), by 27k3, as 18c1 gave a line in the plane its normal.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the flue through the roof">
+n = (1, 0, 1),\ \ X = (2, 3, 0) + t\,(1, 0, 1) @@ 
+n \cdot X = 2 + 2t = 6 @@ put the line into the plane
+\htmlClass{new}{t = 2:\ (4, 3, 2)} @@ the hole in the roof
+  </pre>
+  <p data-pid="a7d28a">The far slope of the roof is the plane −x + z = 2, and the ridge is where the two slopes meet. Its direction is at right angles to both normals, so it is their cross. For one point on it, add the plane through 0 at right angles to the ridge: the three normals have determinant |n₁ × n₂|² (27k3), not 0, so there is exactly one point (27m3).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the ridge">
+v = (1, 0, 1) \times (-1, 0, 1) = (0, -2, 0) @@ along the ridge (27k3)
+x + z = 6,\ \ -x + z = 2,\ \ -2y = 0 @@ the third plane is v · X = 0
+\htmlClass{new}{(2, 0, 4) + s\,(0, 1, 0)} @@ the ridge line
+  </pre>
+  <p data-pid="aa1503">Meeting technique: <b>a line P + tv meets a plane n · X = c where t = (c − n · P)/(n · v), unless n · v = 0, when the line misses the plane or lies in it; two planes with normals n₁, n₂ meet in a line along n₁ × n₂, unless the cross is 0, when they are parallel or the same; and two lines P + tu, Q + sw lie in one plane exactly when det[Q − P u w] = 0, and then meet once if u × w ≠ 0.</b> Each parallel case is told apart from the same-thing case by testing one point.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·math.1.1</span><span class="ph understand">understand</span>How is the point where a line meets a plane found, and what tells a line parallel to a plane from one that lies in it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27math2">
+  <h2 class="sthead"><span class="stno">27math2</span>A Line Through a Solid</h2>
+  <p data-pid="26fa9b">Joy drills a straight hole through a wooden block shaped like a small house: 0 ≤ x ≤ 4, 0 ≤ y ≤ 2, 0 ≤ z ≤ 2, with one corner cut off by the sloping face x + z ≤ 4. The drill starts at (−1, 0, 0) and runs along (2, 1, 1). Each face gives one bound on t.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one bound from each face">
+0 \le -1 + 2t \le 4:\ \ \tfrac12 \le t \le \tfrac52 @@ the end faces
+0 \le t \le 2 @@ the sides, and floor and top
+(-1 + 2t) + t \le 4:\ \ t \le \tfrac53 @@ the sloping face
+\htmlClass{new}{\tfrac12 \le t \le \tfrac53:\ (0, \tfrac12, \tfrac12) \text{ to } (\tfrac73, \tfrac53, \tfrac53)} @@ in at an end, out through the slope
+  </pre>
+  <p data-pid="8a2430">From here on, a <i>flat-faced solid</i> is the set of points on the inner side of each of its face planes, nᵢ · X ≤ cᵢ, each normal pointing out. A solid with dents is first cut into pieces without dents.</p>
+  <p data-pid="e6a354">Clipping technique: <b>put the line P + tv into each face’s condition n · X ≤ c to get t(n · v) ≤ c − n · P; a face with n · v above 0 gives an upper bound on t, one below 0 a lower bound, and one with n · v = 0 either always holds or never does; the line is inside for t between the largest lower bound and the smallest upper bound, and misses the solid if the largest lower bound is bigger.</b> The faces that give the winning bounds are the ones the line enters and leaves through.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·math.2.1</span><span class="ph understand">understand</span>How does each face of a flat-faced solid bound the multiple along a line, and how is it seen that the line misses the solid?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27math3">
+  <h2 class="sthead"><span class="stno">27math3</span>How Near Two Lines Pass</h2>
+  <p data-pid="39d91b">Sarah’s new ceiling carries a water pipe along (0, 0, 0) + t(1, 1, 0) and a duct, rising across it, along (3, 0, 0) + s(0, 1, 1). They are not parallel, and det[Q − P u w] is not 0, so they never meet. How near do they pass? The shortest gap is at right angles to both, so it runs along the cross of their directions.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the clearance">
+u \times w = (1, 1, 0) \times (0, 1, 1) = (1, -1, 1) @@ 27k3
+(Q - P) \cdot (u \times w) = (3, 0, 0) \cdot (1, -1, 1) = 3 @@ 
+\htmlClass{new}{d = \tfrac{3}{\sqrt3} = \sqrt3 \approx 1.73} @@ the part of Q − P along the cross (27k2)
+  </pre>
+  <p data-pid="7fdf80">Where are the two nearest points? The gap X − Y between a point of each must be at right angles to both directions: two conditions for the two unknowns t and s.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the nearest points">
+X - Y = (t - 3,\ t - s,\ -s) @@ 
+(X - Y) \cdot u = 2t - s - 3 = 0 @@ 
+(X - Y) \cdot w = t - 2s = 0 @@ 
+\htmlClass{new}{t = 2,\ s = 1:\ (2, 2, 0),\ (3, 1, 1)} @@ gap (−1, 1, −1), length √3
+  </pre>
+  <p data-pid="2f1ace">From here on, two lines in space are <i>skew</i> when they neither meet nor are parallel, and their <i>clearance</i> is the least distance between a point of one and a point of the other. Clearance technique: <b>the clearance of skew lines P + tu and Q + sw is |(Q − P) · (u × w)| / |u × w|, and it is reached at the one pair of points whose gap is at right angles to both u and w, found from two conditions in t and s.</b> The gap is the only line meeting both at right angles.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·math.3.1</span><span class="ph understand">understand</span>Why does the shortest gap between skew lines run along the cross of their directions, and how are the nearest points found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27math4">
+  <h2 class="sthead"><span class="stno">27math4</span>Can a Table of Distances Be Real?</h2>
+  <p data-pid="8449cb">Claire has built a frame for a garden table and wants to know whether its four corners lie flat. She has only a tape. She measures all six distances between the corners O, A, B and C, and writes down their squares.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>squared distance</th><th>A</th><th>B</th><th>C</th></tr>
+    <tr><th>O</th><td>9</td><td>26</td><td>16</td></tr>
+    <tr><th>A</th><td></td><td>17</td><td>25</td></tr>
+    <tr><th>B</th><td></td><td></td><td>10</td></tr>
+  </table></div>
+  <p data-pid="56dbdb">From here on, the <i>dot grid</i> of points seen from one of them, O, holds the dots of the vectors from O to the others. Each dot comes from distances alone, since |a − b|² = |a|² + |b|² − 2a · b (27k1). If the vectors are the columns of M, the dot grid is MᵀM, so its determinant is (det M)² (27e3, 27g1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: dots from distances">
+a \cdot c = \tfrac12(9 + 16 - 25) = 0,\ \ a \cdot b = \tfrac12(9 + 26 - 17) = 9 @@ 
+c \cdot b = \tfrac12(16 + 26 - 10) = 16 @@ 
+G = \begin{pmatrix}9&0&9\\ 0&16&16\\ 9&16&26\end{pmatrix} @@ a, c, b
+\htmlClass{new}{\det G = 1440 - 1296 = 144 \ne 0} @@ not flat: det M = ±12
+  </pre>
+  <p data-pid="1ee2bd">Dot-grid technique: <b>turn a table of distances into the dot grid of the points seen from one of them; points that lie in one plane give vectors that are not free, so the determinant is 0, and points anywhere in space give a determinant of at least 0, as does the dot grid of every smaller set of them; a negative determinant means no points anywhere have those distances.</b> The full test, that the dot grid has no negative stretch and as few nonzero ones as the space has directions, needs grids that equal their own side-turn, which rung 31 carries.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·math.4.1</span><span class="ph understand">understand</span>How does a table of distances alone give the dots of the vectors between the points, and what does the determinant of those dots say about where the points can lie?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27math5">
+  <h2 class="sthead"><span class="stno">27math5</span>A Volume From Its Edges Alone</h2>
+  <p data-pid="6e6f25">Sarah’s tent frame is six poles, each 2 m long, joined at four corners into a three-sided pyramid. What volume does it enclose? A three-sided pyramid on the edges a, b, c from one corner is a third of base times height (16k3) on half the slanted box’s base, so a sixth of the box, and the box has volume |det M| (27e).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the tent">
+a \cdot a = 4,\ \ a \cdot b = \tfrac12(4 + 4 - 4) = 2 @@ every pair the same
+\det\begin{pmatrix}4&2&2\\ 2&4&2\\ 2&2&4\end{pmatrix} = 48 - 8 - 8 = 32 @@ the dot grid (27math4)
+\htmlClass{new}{V = \tfrac16\sqrt{32} \approx 0.943 \text{ m}^3} @@ (6V)² = det G
+  </pre>
+  <p data-pid="31bb40">The dot grid singles out one corner. The same volume comes from a grid that treats every corner alike: border the grid of squared distances with a row and a column of 1s and a 0 in the corner. Subtracting the first point’s row and column from the others, by the row moves of 27l1, turns it into the dot grid.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the bordered grid">
+\det\begin{pmatrix}0&1&1&1&1\\ 1&0&4&4&4\\ 1&4&0&4&4\\ 1&4&4&0&4\\ 1&4&4&4&0\end{pmatrix} = 256 @@ 
+288\,V^2 = 288 \times \tfrac{32}{36} = 256 @@ the same volume
+\htmlClass{new}{\text{a face: } \det = -48 = -16 \times (\sqrt3)^2} @@ the triangle’s rule: −16 × area²
+  </pre>
+  <p data-pid="fd8a0c">Edge-volume technique: <b>a three-sided pyramid’s volume squared is one thirty-sixth of the determinant of the dot grid of its edges from one corner, and equally one 288th of the bordered grid of all six squared edges; a triangle’s area squared is minus one sixteenth of its bordered grid, which is the old rule for an area from three sides.</b> Applied to Claire’s frame, the bordered grid is 1152, so her corners make a pyramid of volume 2, and one corner stands 1 above the plane of the other three.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·math.5.1</span><span class="ph understand">understand</span>How does the dot grid of the edges from one corner give a volume, and what does the bordered grid gain by treating every corner alike?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27math6">
+  <h2 class="sthead"><span class="stno">27math6</span>Axes That Are Not Square</h2>
+  <p data-pid="c4f192">Terry paves a corner of his yard where two walls meet at 60°, laying the slabs in rows along the two walls. A planter sits 3 slabs out along one wall and 5 out along the other, slabs 1 m across. How far is it from the corner? Not √34: the axes are not square.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the planter">
+X = 3e_1 + 5e_2,\ \ e_1 \cdot e_2 = \cos 60^\circ = \tfrac12 @@ 
+|X|^2 = 9 + 25 + 2 \cdot 3 \cdot 5 \cdot \tfrac12 = 49 @@ the dot technique (27k1)
+\htmlClass{new}{|X| = 7 \text{ m}} @@ the cosine-side technique (21h)
+  </pre>
+  <p data-pid="a2f108">From here on, <i>slanted axes</i> have directions e₁, e₂ of length 1 at an angle θ, and the coordinates of X = xe₁ + ye₂ are read by sliding parallel to the other axis. Dropping at right angles onto each axis reads two other numbers, the dots X · e₁ and X · e₂. In square axes the two readings agree; in slanted axes they do not.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the two readings">
+X \cdot e_1 = x + y\cos\theta = 5.5,\ \ X \cdot e_2 = y + x\cos\theta = 6.5 @@ dropped
+|X|^2 = x\,(X \cdot e_1) + y\,(X \cdot e_2) = 16.5 + 32.5 @@ slid times dropped
+\htmlClass{new}{\begin{pmatrix}x&y\end{pmatrix}\begin{pmatrix}1&\cos\theta\\ \cos\theta&1\end{pmatrix}\begin{pmatrix}x\\ y\end{pmatrix} = 49} @@ the grid of the dot (27h5)
+  </pre>
+  <p data-pid="d5b34e">Slanted-axes technique: <b>in axes of length 1 at angle θ, a point with slid coordinates x, y has |X|² = x² + y² + 2xy cos θ, the dot read through the grid with 1 down the middle and cos θ off it; the coordinates dropped at right angles differ from the slid ones, and the length squared is the sum of each slid coordinate times its dropped one.</b> The same holds for distances, using differences of coordinates. 29d carries axes whose angle and lengths change from place to place.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·math.6.1</span><span class="ph understand">understand</span>Why is the length of a vector in slanted axes not the root of the sum of the squares of its coordinates, and how do the slid and dropped coordinates differ?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27math7">
+  <h2 class="sthead"><span class="stno">27math7</span>Zoom and Turn Become Slides</h2>
+  <p data-pid="06bbf5">Jean’s phone compares two photos of the same round dial, the second taken closer and with the phone tilted. A mark at distance 2 from the centre, at angle 30°, shows in the second photo at distance 6, at angle 75°. Every mark has moved the same way: three times as far out, turned by 45°.</p>
+  <p data-pid="10bd82">From here on, <i>log-polar axes</i> place the point at distance r and angle θ from a centre at (ln r, θ): the real and imaginary parts of the logarithm of z = re^(iθ) (26c). Zooming by k and turning by α multiplies z by ke^(iα), and a logarithm turns multiplying into adding (26b).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the dial in log-polar axes">
+\log\big(ke^{i\alpha}z\big) = \log z + \ln k + i\alpha @@ 26b, 26c
+(\ln 2,\ 30^\circ) \to (\ln 6,\ 75^\circ) @@ 
+\htmlClass{new}{\text{every mark slides by } (\ln 3,\ 45^\circ)} @@ one slide, the same for all
+  </pre>
+  <p data-pid="4bef5a">Log-polar technique: <b>about a chosen centre, write each point as (ln r, θ); then zooming by k becomes a slide by ln k along the first axis and turning by α a slide by α along the second, so a zoomed and turned copy of a picture is found by sliding one log-polar picture over the other until they match.</b> The centre itself has no logarithm, the angle repeats every full turn as 26c1 found, and a shift of the picture away from the centre is no slide here: the centre must be fixed first.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·math.7.1</span><span class="ph understand">understand</span>Why do zooming and turning about a centre become slides in log-polar axes, and what kind of move does not?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27math8">
+  <h2 class="sthead"><span class="stno">27math8</span>True Lengths by Turning a View</h2>
+  <p data-pid="6f3e2e">Mike draws the hip rafter of a barn roof, running from the eaves corner (0, 0, 0) to the end of the ridge at (2, 3, 6), in metres. 20eng31’s views fix it: the top view shows the drop of the rafter onto the floor, the front view its drop onto the front wall. Neither shows its length.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two views, two wrong lengths">
+\text{top view: } (2, 3),\ \ \sqrt{13} \approx 3.61 @@ height lost
+\text{front view: } (2, 6),\ \ \sqrt{40} \approx 6.32 @@ depth lost
+  </pre>
+  <p data-pid="a25fe1">So he turns the rafter in the top view, about an upright axis through its foot, until it lies parallel to the front wall. A turn keeps lengths (27o1) and an upright axis keeps heights, so the top view’s length √13 swings round to lie across, and the height stays 6. Now the front view shows the rafter as it is.</p>
+  <pre class="lines" data-k="ember" data-label="this page: turned parallel to the front">
+\text{top view: } (\sqrt{13},\ 0) @@ swung round its foot
+\text{front view: } (\sqrt{13},\ 6),\ \ \sqrt{13 + 36} = 7 @@ true length
+\htmlClass{new}{\sin\varphi = \tfrac67,\ \ \varphi \approx 59^\circ} @@ its true slope to the floor
+  </pre>
+  <p data-pid="b066a4">True-length technique: <b>a line shows its true length only in a view onto a plane parallel to it; so turn it, in the view where it does not show true, about an axis square to that view’s plane until it lies parallel to the other view’s plane, and read the length and the slope there; equally, draw a new view onto a plane parallel to the line, by dropping each point along the unit direction d, X ↦ X − (X · d)d (27k2).</b> A view along the line itself shrinks it to a point, and in a view along one of two skew lines, the other line’s nearest distance to that point is their clearance (27math3).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·math.8.1</span><span class="ph understand">understand</span>Why does a line show its true length only in a view onto a plane parallel to it, and how does turning it in one view bring it there?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27math9">
+  <h2 class="sthead"><span class="stno">27math9</span>Moves to Watch Out For</h2>
+  <p data-pid="598307">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+n \cdot v = 0 \Rightarrow \text{the line misses the plane}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; or it lies in the plane; test one point (27math1)
+\text{not parallel, so the lines meet}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; in space most such pairs are skew; test det[Q − P u w] (27math1)
+\text{clearance} = |Q - P|\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only the part of Q − P along u × w counts (27math3)
+\text{every three distances fit, so the table is real}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the dot grid of four points may still have a negative determinant (27math4)
+|X|^2 = x^2 + y^2 \text{ in slanted axes}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; add 2xy cos θ: the axes are not at right angles (27math6)
+\text{length read off the top view}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; a view shows true length only when the line is parallel to its plane (27math8)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·math.9.1</span><span class="ph understand">understand</span>Which move above takes two lines that are not parallel to meet, and what test tells whether lines in space meet at all?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">27·math.10.1</span><span class="tagq">do</span>Choose a flat-faced solid and a line, find the bound each face gives on the multiple along the line, and find where the line enters and leaves.</div>
+  <div class="chq"><span class="chid">27·math.10.2</span><span class="tagq">make</span>Make a table of distances between points in which every triple obeys the triangle rule but no points anywhere have those distances, and show that its dot grid has a negative determinant.</div>
+  <div class="chq"><span class="chid">27·math.10.3</span><span class="tagq">converse</span>Points that lie in one plane give a dot grid whose determinant vanishes. Turn it round: if the determinant of the dot grid of real points vanishes, must they lie in one plane? Prove it from the determinant of the vectors.</div>
+  <div class="chq"><span class="chid">27·math.10.4</span><span class="tagq">edge</span>Find what the clearance technique gives when the two lines are parallel, and find the distance between two parallel lines another way.</div>
+  <div class="chq"><span class="chid">27·math.10.5</span><span class="tagq">open</span>Nobody knows whether there is a box whose three edges, three face diagonals and long diagonal are all whole numbers. Say what the dot grid and the volume from edges tell about such a box, and why they do not settle it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r27logi2.html">← 27·logi2 · how do you weigh things that cannot be added?</a><a href="r27math2.html">27·math2 · what tricks do special matrices hide? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="e9a4b6">n is a <b>normal vector</b> and {X : n · X = c} the <b>normal form</b> of a plane. The meeting technique covers <b>line-plane intersection</b>, <b>plane-plane intersection</b> and the <b>coplanarity</b> test by the <b>scalar triple product</b>. A flat-faced solid without dents is a <b>convex polyhedron</b>, an intersection of <b>half-spaces</b>, and the clipping technique is the <b>Cyrus-Beck</b> algorithm, with <b>Liang-Barsky</b> its form for boxes. Skew lines are <b>skew lines</b>; the gap at right angles to both is their <b>common perpendicular</b> and the clearance the <b>distance between skew lines</b>. A table of distances is a <b>distance matrix</b>, one that comes from points a <b>Euclidean distance matrix</b>; the dot grid is the <b>Gram matrix</b> and its determinant the <b>Gram determinant</b>; the full test is <b>Schoenberg’s criterion</b>, with no negative stretch meaning <b>positive semidefinite</b>. The bordered grid is the <b>Cayley-Menger determinant</b>; the triangle’s case is <b>Heron’s formula</b>, and the pyramid’s is sometimes called <b>Tartaglia’s formula</b>. Slanted axes are <b>oblique</b> or <b>skew coordinates</b>, slid and dropped coordinates the <b>contravariant</b> and <b>covariant</b> components, and the grid of the dot the <b>metric tensor</b>. Log-polar axes are <b>log-polar coordinates</b>, and matching by slides in them underlies the <b>Fourier-Mellin transform</b>. The true-length technique belongs to <b>descriptive geometry</b>: turning is the <b>revolution method</b>, a new view parallel to the line an <b>auxiliary view</b>, and a view along the line its <b>point view</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="1f4d6d">Arthur Cayley gave the bordered determinant for points in 1841, and Karl Menger used it in 1928 to say which tables of distances come from points. Jørgen Pedersen Gram studied the determinant of dots in 1883, and Isaac Schoenberg gave the full test for tables of distances in 1935. Heron of Alexandria gave the area of a triangle from its sides in the first century; Niccolò Tartaglia gave a rule for the volume of a three-sided pyramid from its edges in the 1500s. Cyrus and Beck published clipping against a convex solid in 1978, and You-Dong Liang and Brian Barsky their faster form for boxes in 1984. Log-polar mapping was studied for vision by Eric Schwartz in the late 1970s. Gaspard Monge set out descriptive geometry, with its turned and auxiliary views, in 1799.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

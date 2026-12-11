@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>25·math2 · Where Do a Polynomial’s Complex Roots Sit?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r25math.html">← 25·math what happens when you turn a circle inside out?</a><a href="r25mech2.html">next: 25·mech2 how do turbines get the most from a stream? →</a></p>
+  <div class="tags"><span class="tag vcls">algebra</span><span class="tag math">25·math2 · mathematics</span></div>
+  <h1>Where Do a Polynomial’s Complex Roots Sit?</h1>
+  <p data-pid="5331a3">Where do a polynomial’s complex roots sit? 25d4 proved that a polynomial of degree n has n roots in ℂ, counted with repeats, but the proof does not say where they are. This page pens the roots of the slope inside the shape the roots enclose, puts a fence round every root from the numbers in front, counts the real roots between two points from signs alone, chases all n roots at once from n guesses, and squares the roots apart until their sizes can be read off. Then it turns the roots round: the equal parts of a turn pick every third term out of a list, real roots force a row of numbers to rise and then fall, a root whose partners are all small has powers ever closer to whole numbers, and the digits of a prime spell a polynomial that cannot be factored.</p>
+  <p class="gesture" data-pid="6106af">Write p by its roots, p(z) = uₙ(z − r₁)⋯(z − rₙ), and ask what each fact about p says about the r’s; or write facts about the r’s, such as the sum of their powers, as facts about the numbers in front. Sizes are reals and compare (25b3), so every locating argument ends in 25c’s triangle and 15i’s geometric sum.</p>
+</header>
+
+<section class="class step" data-step="25math21">
+  <h2 class="sthead"><span class="stno">25math21</span>Where the Slope’s Roots Sit</h2>
+  <p data-pid="b28aec">Mike stands three long upright rods of equal mass in a field, at the points 0, 4 and 4i of a plan with 1 for each metre. A long rod pulls a small bead toward it with a force that falls as one over the distance, not one over its square. He wants the spots where the three pulls balance.</p>
+  <p data-pid="ce948a">A pull of size 1/|z − r| toward r is the displacement (r − z)/|z − r|², and that is the flip of −1/(z − r) (25a3: 1/w = w̄/|w|²). So the pulls balance exactly where the sum of the 1/(z − r) is 0. For p(z) = z(z − 4)(z − 4i), that sum is p′/p, by 17i1’s log slope, which holds for products of polynomials in ℂ because the product technique (13c) is pure algebra.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the balance points">
+\tfrac{p'(z)}{p(z)} = \tfrac1z + \tfrac{1}{z - 4} + \tfrac{1}{z - 4i} @@ each factor’s slope over itself
+p'(z) = 3z^2 - (8 + 8i)z + 16i @@ 
+z = \tfrac{(4 + 4i) \pm 2\sqrt2\,(1 - i)}{3} @@ quadratic formula; √(−64i) = ±4√2(1 − i)
+\htmlClass{new}{z \approx 2.28 + 0.39i,\ \ 0.39 + 2.28i} @@ both inside the triangle
+  </pre>
+  <p data-pid="a54b19">From here on, the <i>hull</i> of some points of the plane is the smallest convex region holding them: every weighted average w₁r₁ + ⋯ + wₙrₙ with every weight at least 0 and the weights adding to 1. For two points it is 18a5’s segment, for three not in a line the triangle.</p>
+  <p data-pid="eaa042">Hull technique: <b>every root of p′ lies in the hull of the roots of p.</b> At a root w of p′ that is not a root of p, the sum of the 1/(w − rₖ) is 0. Flip it: the sum of (w − rₖ)/|w − rₖ|² is 0, so w is the average of the rₖ weighted by 1/|w − rₖ|², weights that are all positive.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why the slope’s roots are inside">
+\textstyle\sum_k \tfrac{1}{w - r_k} = 0 @@ p′(w) = 0, p(w) ≠ 0
+\textstyle\sum_k \tfrac{w - r_k}{|w - r_k|^2} = 0 @@ flip each term (25a3)
+\htmlClass{new}{w = \tfrac{\sum_k c_k r_k}{\sum_k c_k},\ \ c_k = \tfrac{1}{|w - r_k|^2} > 0} @@ a weighted average
+  </pre>
+  <p data-pid="da6c31">On the floor it is 14b3: between two real roots lies a root of the slope. The two balance points also average to (4 + 4i)/3, the average of the rods, since the roots of p′ add to 2(4 + 4i)/3. For three roots more is known: the roots of the slope are the two focus points (18e2) of the one ellipse that touches the triangle’s sides at their midpoints.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">25·math2.1.1</span><span class="ph understand">understand</span>Why must every root of a polynomial’s slope lie in the hull of the polynomial’s roots, and what does the hull technique say on the floor?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="25math22">
+  <h2 class="sthead"><span class="stno">25math22</span>A Disc That Holds Every Root</h2>
+  <p data-pid="78b85b">Terry is writing a program to find every root of p(z) = z³ − 3z² + 4z − 12, and he wants a disc to scatter his first guesses in, one that is sure to hold all three roots.</p>
+  <p data-pid="e0037c">Replace every number in front, except the top one, by minus its size. From here on, that is the <i>fence polynomial</i> of p: |uₙ|xⁿ − |uₙ₋₁|xⁿ⁻¹ − ⋯ − |u₀|. By 14math1’s count of sign changes it has exactly one positive root, ρ, and it is positive for every x past ρ.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s fence">
+x^3 - 3x^2 - 4x - 12 @@ the fence polynomial
+\rho \approx 4.49 @@ bisection (12e)
+p(z) = (z - 3)(z^2 + 4) @@ Terry’s polynomial, factored
+\htmlClass{new}{|3|,\ |2i|,\ |{-2i}| \le 4.49} @@ all three inside
+  </pre>
+  <p data-pid="dc1827">Fence technique: <b>every root of p has size at most ρ, the positive root of the fence polynomial; and ρ is at most 1 + M, where M is the largest of the |uₖ/uₙ| for k below n.</b> If |z| > ρ, the top term is larger than all the others together, so p(z) ≠ 0 by 25c2.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why the fence holds">
+|p(z)| \ge |u_n||z|^n - \textstyle\sum_{k \lt n} |u_k||z|^k @@ the triangle (25c2)
+|z| > \rho:\ \text{the right side is positive} @@ the fence polynomial at |z|
+|z| > 1 + M:\ \textstyle\sum_{k \lt n} |z|^k < \tfrac{|z|^n}{|z| - 1} @@ geometric sum (15i1)
+\htmlClass{new}{|p(z)| > |u_n||z|^n\big(1 - \tfrac{M}{|z| - 1}\big) \ge 0} @@ 
+  </pre>
+  <p data-pid="f5022e">The quick bound gives 13 for Terry; the fence gives 4.49; 25d1’s R, chosen for a proof and not for sharpness, gives 38. A fence round the roots of the reversed polynomial xⁿp(1/x) gives a hole in the middle: no root of p is smaller than one over that fence.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">25·math2.2.1</span><span class="ph understand">understand</span>How is a disc holding every root of a polynomial found from the sizes of its numbers in front, and why can no root lie outside it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="25math23">
+  <h2 class="sthead"><span class="stno">25math23</span>Counting Real Roots Between Two Points</h2>
+  <p data-pid="145215">Claire’s ramp follows the curve p(x) = x³ − 3x + 1 above a floor line, and she needs to know how many times it meets the floor between two posts, without finding the crossings.</p>
+  <p data-pid="29a162">At a point a, write down p(a), p′(a), p″(a) and so on to the last slope, drop any zeros, and count how often the sign changes along the list. From here on, that count is the <i>sign count</i> at a, V(a).</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>x</th><th>p, p′, p″, p‴</th><th>signs</th><th>V</th></tr>
+    <tr><th>−2</th><td>−1, 9, −12, 6</td><td>− + − +</td><td>3</td></tr>
+    <tr><th>0</th><td>1, −3, 0, 6</td><td>+ − +</td><td>2</td></tr>
+    <tr><th>1</th><td>−1, 0, 6, 6</td><td>− + +</td><td>1</td></tr>
+    <tr><th>2</th><td>3, 9, 12, 6</td><td>+ + + +</td><td>0</td></tr>
+  </table></div>
+  <p data-pid="813404">Two-point technique: <b>the number of real roots of p in a &lt; x ≤ b, counted with repeats, is V(a) − V(b) or less than it by an even number.</b> So Claire’s ramp meets the floor once in each of the stretches from −2 to 0, 0 to 1 and 1 to 2. 14math1’s rule of signs is the case a = 0 with b past every root, since the slopes at 0 are the numbers in front times k!.</p>
+  <p data-pid="43ab7d">Why: the sign count changes only where some slope in the list is 0. Passing a root of p, p and p′ have opposite signs just before it and the same sign just after, so one change is lost (14b’s slopes). Passing a root of a later slope with neither neighbour 0, its neighbours keep their signs and the count drops by 0 or 2. Repeated roots lose as many changes as they repeat.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s three crossings">
+V(-2) - V(0) = 1 @@ one root, near −1.88
+V(0) - V(1) = 1 @@ one root, near 0.35
+\htmlClass{new}{V(1) - V(2) = 1} @@ one root, near 1.53
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">25·math2.3.1</span><span class="ph understand">understand</span>What does the sign count of a polynomial and its slopes at two points say about the real roots between them, and why can the answer be too large by an even number?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="25math24">
+  <h2 class="sthead"><span class="stno">25math24</span>Every Root Chased at Once</h2>
+  <p data-pid="72867d">Terry now runs his program on p(z) = z³ − 3z² + 4z − 12. 13m1’s tangent walk chases one root at a time, and each root found must be divided out before the next. His program chases all three at once from three guesses inside the fence of 25math22, spread out and off the floor: 1, 0.4 + 0.9i and its square.</p>
+  <p data-pid="39e2ae">Each guess is moved by p at that guess over the product of its gaps to the other guesses, times uₙ. From here on, this is the <i>all-at-once step</i>. If the other guesses were exactly the other roots, that product would be p(z)/(z − rᵢ) and the step would be the tangent walk’s.</p>
+<div class="eqline c6" data-tex="z_i \leftarrow z_i - \tfrac{p(z_i)}{u_n \prod_{j \ne i} (z_i - z_j)}"></div>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>round</th><th>first guess</th><th>second guess</th><th>third guess</th></tr>
+    <tr><th>1</th><td>1.90 + 5.06i</td><td>−5.90 − 4.32i</td><td>7.00 − 0.74i</td></tr>
+    <tr><th>3</th><td>0.68 + 2.81i</td><td>−1.36 − 1.94i</td><td>3.68 − 0.88i</td></tr>
+    <tr><th>5</th><td>0.04 + 1.94i</td><td>0.05 − 1.92i</td><td>2.91 − 0.01i</td></tr>
+    <tr><th>7</th><td>2i</td><td>−2i</td><td>3</td></tr>
+  </table></div>
+  <p data-pid="e46079">All-at-once technique: <b>move every guess zᵢ to zᵢ − p(zᵢ)/(uₙ ∏ⱼ≠ᵢ (zᵢ − zⱼ)) together, round after round; started from guesses spread inside the fence and off the floor, the guesses close in on the n roots, and near simple roots each round roughly doubles the correct places, as 13m3’s did.</b> After the first round the guesses always add to −uₙ₋₁/uₙ, the sum of the roots: 3 for Terry, which is a free check.</p>
+  <p data-pid="f76a2c">Three relatives share the work. One adds to each step a push away from the other guesses, so no two guesses chase the same root, and closes in faster. Another takes a tangent walk with the bend of p as well. A third works on the floor only: it chases a real quadratic factor x² + bx + c of 25e2 by a tangent walk on the two numbers b and c, so a real polynomial never needs a complex guess. Rung 27’s grids give a last route: the roots are the stretch factors of one grid built from the numbers in front.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">25·math2.4.1</span><span class="ph understand">understand</span>How does the all-at-once step move every guess together, and why would it be the tangent walk if the other guesses were already roots?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="25math25">
+  <h2 class="sthead"><span class="stno">25math25</span>Squaring the Roots Apart</h2>
+  <p data-pid="94a53f">Sarah has only a pencil and wants the sizes of the roots of p(z) = z² − 3z + 2. Multiply p(z) by p(−z): the odd powers cancel, and what is left is a polynomial in z² whose roots are the squares of p’s roots.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three squarings">
+(z^2 + 2)^2 - 9z^2 = z^4 - 5z^2 + 4 @@ roots squared: w² − 5w + 4
+(w^2 + 4)^2 - 25w^2 \to w^2 - 17w + 16 @@ roots to the fourth
+(w^2 + 16)^2 - 289w^2 \to w^2 - 257w + 256 @@ roots to the eighth
+\htmlClass{new}{257^{1/8} \approx 2.002,\ \ (256/257)^{1/8} \approx 0.9995} @@ the roots 2 and 1
+  </pre>
+  <p data-pid="498da2">After m squarings the roots are the rₖ to the power 2ᵐ. If the sizes differ, the largest soon dwarfs the rest, so by the sum and product of roots (8i) the second number in front is nearly minus the largest alone, and each later ratio of neighbours gives the next size.</p>
+  <p data-pid="64b631">Root-squaring technique: <b>(−1)ⁿp(z)p(−z) is a polynomial in z² whose roots are the squares of the roots of p; after m rounds, when the root sizes differ, the size of the k-th largest root is close to the 2ᵐ-th root of the size of the ratio of the k-th number in front to the one before, counting down from the top.</b> It gives sizes, not turns; two roots of equal size, as in a flipped pair (25e1), show up as a ratio that will not settle, and need a second look.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">25·math2.5.1</span><span class="ph understand">understand</span>How does multiplying a polynomial by its own value at minus the input square every root, and why does repeating it make the root sizes readable from the numbers in front?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="25math26">
+  <h2 class="sthead"><span class="stno">25math26</span>Every Third Term by Averaging</h2>
+  <p data-pid="3bbefe">Randy sells pizzas with six possible toppings and gives a free drink with every choice whose number of toppings is a multiple of 3. How many of the 64 choices of toppings get one? Counting gives 1 + 20 + 1 = 22.</p>
+  <p data-pid="8ac0c0">Store the counts in 23j1’s storing function f(x) = (1 + x)⁶. Let ω be a turn by a third, the first of 21·cb20.3’s cube roots of 1. The sum 1 + ωᵏ + ω²ᵏ is 3 when 3 divides k and 0 otherwise, by 21·cb20.5.4 and 15i1. So averaging f(x), f(ωx) and f(ω²x) keeps every third term and kills the rest.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s drinks">
+1 + \omega = \cos\tfrac{\pi}{3} + i\sin\tfrac{\pi}{3} @@ ω = −½ + (√3/2)i
+(1 + \omega)^6 = \cos 2\pi + i\sin 2\pi = 1 @@ multiply-and-add (21·cb20.2)
+(1 + \omega^2)^6 = 1 @@ the flip of the line above
+\htmlClass{new}{\tfrac13(2^6 + 1 + 1) = 22} @@ every third count
+  </pre>
+  <p data-pid="c1c7bf">Every-k-th technique: <b>with ω a turn by 1/k, the terms of a storing function whose power leaves remainder j on division by k add to (1/k) times the sum over m from 0 to k − 1 of ω^(−jm) f(ωᵐx).</b> With k = 2 it is the familiar even part, (f(x) + f(−x))/2.</p>
+  <pre class="lines" data-k="ember" data-label="this page: every third choose number">
+\textstyle\sum_{3 \mid k} \binom{n}{k} = \tfrac13\big(2^n + (1 + \omega)^n + (1 + \omega^2)^n\big) @@ 
+= \tfrac13\big(2^n + 2\cos\tfrac{n\pi}{3}\big) @@ a number plus its flip (25a3)
+\htmlClass{new}{n = 7:\ \tfrac13(128 + 1) = 43} @@ 1 + 35 + 7 = 43
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">25·math2.6.1</span><span class="ph understand">understand</span>Why does averaging a storing function at the k equal parts of a turn keep exactly the terms whose power is a multiple of k?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="25math27">
+  <h2 class="sthead"><span class="stno">25math27</span>Rows That Rise and Then Fall</h2>
+  <p data-pid="147eee">Mike tosses three coins at once: one lands heads half the time, one a third, one a quarter. The chance of exactly k heads is the number in front of xᵏ in the product of (1 − q + qx) for the three coins, q each coin’s chance, since each coin chooses one term (23j3).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s three coins">
+\tfrac{(1 + x)(2 + x)(3 + x)}{24} = \tfrac{6 + 11x + 6x^2 + x^3}{24} @@ 
+11^2 = 121 \ge 6 \cdot 6,\ \ 6^2 = 36 \ge 11 \cdot 1 @@ each square beats its neighbours’ product
+\htmlClass{new}{6,\ 11,\ 6,\ 1:\ \text{up, then down}} @@ 
+  </pre>
+  <p data-pid="8eed30">From here on, a row of positive numbers is <i>bowed</i> when each one squared is at least the product of its two neighbours. Then each ratio of a number to the one before is at most the last ratio, so once the row starts to fall it never rises again.</p>
+  <p data-pid="9dd3e5">Bowed-row technique: <b>if a real polynomial a₀ + a₁x + ⋯ + aₙxⁿ has only real roots, then with eₖ = aₖ divided by the choose number n over k, eₖ² ≥ eₖ₋₁eₖ₊₁ for every k from 1 to n − 1; so if its numbers in front are positive, they make a bowed row, which rises and then falls.</b> The choose numbers of rung 4 are the case (1 + x)ⁿ.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why real roots bow the row">
+p \text{ real-rooted} \Rightarrow p' \text{ real-rooted} @@ a slope root between roots (14b3)
+x^n p(1/x) \text{ real-rooted} @@ roots turned over
+\text{slopes } k - 1 \text{ times, turn over, slopes again} @@ down to degree 2
+\text{left: } c\,(e_{k-1} + 2e_k x + e_{k+1}x^2) @@ c a positive number
+\htmlClass{new}{\text{real roots} \Rightarrow (2e_k)^2 \ge 4e_{k-1}e_{k+1}} @@ the quadratic formula (8i)
+  </pre>
+  <p data-pid="896a4c">The bow on the eₖ is stronger than on the aₖ themselves, since the choose numbers are bowed too. For Mike’s coins: (11/3)² ≈ 13.4 ≥ 6 · 2, and 2² = 4 ≥ (11/3) · 1.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">25·math2.7.1</span><span class="ph understand">understand</span>Why do the numbers in front of a polynomial with only real roots rise and then fall, and which earlier technique carries the proof down to a quadratic?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="25math28">
+  <h2 class="sthead"><span class="stno">25math28</span>Powers That Close In on Whole Numbers</h2>
+  <p data-pid="7f20ea">Joy raises the golden ratio φ (8math3, 23j2) to higher and higher powers on her calculator: φ¹⁰ ≈ 122.9919 and φ²⁰ ≈ 15126.99993. They creep toward whole numbers.</p>
+  <p data-pid="0a289a">φ and ψ are the roots of t² = t + 1. The sum of their n-th powers obeys the same rule as the rabbit counts, each the sum of the two before, from 2 and 1, so it is a whole number for every n. And |ψ| ≈ 0.618 is below 1, so ψⁿ shrinks to 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: powers of φ">
+s_n = \varphi^n + \psi^n,\ \ s_{n+2} = s_{n+1} + s_n @@ each root obeys t² = t + 1
+s_0 = 2,\ s_1 = 1:\ \ 2, 1, 3, 4, 7, 11, \ldots, s_{10} = 123 @@ whole numbers
+\htmlClass{new}{|\varphi^n - s_n| = |\psi|^n \to 0} @@ 123 − 0.0081
+  </pre>
+  <p data-pid="dd2438">Whole-power technique: <b>let r &gt; 1 be a root of a polynomial with whole numbers in front and top number 1, and let every other root have size below 1; then rⁿ comes within the sum of the n-th powers of the other roots’ sizes of a whole number, which shrinks to 0.</b> The sum of the n-th powers of all the roots obeys the polynomial’s own rule, so it is whole once its first few are, and those are whole because they are built from sums and products of the roots, which are the numbers in front up to sign (8i, 25econ4).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the smallest such r">
+r^3 = r + 1,\ \ r \approx 1.3247 @@ its partners have size 0.869
+s_0 = 3,\ s_1 = 0,\ s_2 = 2,\ s_{n+3} = s_{n+1} + s_n @@ 
+\htmlClass{new}{r^{20} \approx 276.993,\ \ s_{20} = 277} @@ slower, since 0.869 is near 1
+  </pre>
+  <p data-pid="203e7c">If one of the other roots has size exactly 1 and none above, the powers of r no longer close in: they keep coming near every fraction of a whole. The smallest known r of that kind, about 1.17628, is a root of a polynomial of degree 10.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">25·math2.8.1</span><span class="ph understand">understand</span>Why do the powers of a root whose partner roots are all smaller than one in size come ever closer to whole numbers?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="25math29">
+  <h2 class="sthead"><span class="stno">25math29</span>Digits That Spell a Prime</h2>
+  <p data-pid="8cc90c">Evita’s door code is 1103, a prime. Read its digits as numbers in front: f(x) = x³ + x² + 0x + 3, and f(10) = 1103. Can f be factored into polynomials with whole numbers in front, neither a constant?</p>
+  <p data-pid="d67030">Suppose f = gh. Then g(10)h(10) = 1103, so one of them, say g(10), is 1 or −1. But g’s roots are some of f’s roots, and g(10) is its top number times the product of the gaps 10 − ρ over its roots ρ. If every root of f is more than 1 from 10, that product has size above 1, and f cannot split.</p>
+  <pre class="lines" data-k="ember" data-label="this page: no root near 10">
+\tfrac{f(z)}{z^n} = a_n + \tfrac{a_{n-1}}{z} + \textstyle\sum_{k \ge 2} \tfrac{a_{n-k}}{z^k} @@ digits aₖ from 0 to 9, aₙ ≥ 1
+\text{floor part of } z > 0 \Rightarrow |a_n + \tfrac{a_{n-1}}{z}| \ge 1 @@ floor part of 1/z = floor part of z̄/|z|²
+\big|\textstyle\sum_{k \ge 2}\big| < \tfrac{9}{|z|(|z| - 1)} @@ geometric sum (15i3)
+\htmlClass{new}{|z| \ge \tfrac{1 + \sqrt{37}}{2} \approx 3.54 \Rightarrow f(z) \ne 0} @@ when |z|² − |z| ≥ 9
+  </pre>
+  <p data-pid="6fc170">So every root either has floor part at most 0, and is at least 10 from 10, or has size below 3.54, and is more than 6 from 10. Evita’s roots have sizes 1.86 and 1.27. Prime-digits technique: <b>if a prime is written in base 10 as aₙ…a₁a₀, the polynomial aₙxⁿ + ⋯ + a₁x + a₀ cannot be factored into two polynomials with whole numbers in front, neither a constant.</b> The same holds in every base from 2 up, with a finer root bound.</p>
+  <p data-pid="4e13c9">The converse is false: 12 is not prime, yet x + 2 cannot be factored. The technique only ever proves that a polynomial cannot be factored; it never proves that one can.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">25·math2.9.1</span><span class="ph understand">understand</span>Why does a prime’s string of digits give a polynomial that cannot be factored, and what fact about the roots does the proof need?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="25math210">
+  <h2 class="sthead"><span class="stno">25math210</span>Moves to Watch Out For</h2>
+  <p data-pid="7204d3">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a root of } p' \text{ may lie outside the roots’ hull}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it is a positively weighted average of the roots (25math21)
+\text{all roots lie within } |u_0/u_n|\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the fence uses every number in front, not the last alone (25math22)
+V(a) - V(b) = 2 \Rightarrow \text{two real roots}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; two, or none: the count may be too large by an even number (25math23)
+\text{start every guess on the floor}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; real guesses of a real polynomial stay real and cannot reach complex roots (25math24)
+\varphi^n \text{ is close to whole because } \varphi \text{ is}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the partner root’s powers shrink; the power sums are whole (25math28)
+\text{its digit polynomial cannot split, so the number is prime}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the technique runs one way only (25math29)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">25·math2.10.1</span><span class="ph understand">understand</span>Which move above reads a count that can be too large as if it were exact, and what must be checked to settle it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">25·math2.11.1</span><span class="tagq">do</span>Choose a polynomial of degree three with complex roots, find its fence, and run the all-at-once step for three rounds by hand from guesses spread inside the fence.</div>
+  <div class="chq"><span class="chid">25·math2.11.2</span><span class="tagq">make</span>Make a polynomial with whole numbers in front and top number one that has one root above one and all its others smaller than one in size, and show how close its tenth power comes to a whole number.</div>
+  <div class="chq"><span class="chid">25·math2.11.3</span><span class="tagq">converse</span>Real roots make the numbers in front a bowed row. Find a polynomial whose numbers in front are bowed but which has roots off the floor, and say what that shows.</div>
+  <div class="chq"><span class="chid">25·math2.11.4</span><span class="tagq">edge</span>Find what the hull technique says when all the roots of a polynomial lie on one line, and when two of them coincide.</div>
+  <div class="chq"><span class="chid">25·math2.11.5</span><span class="tagq">open</span>Nobody knows whether some polynomial with whole numbers in front and top number one, whose other roots all have size at most one and at least one of them size exactly one, has a root above one nearer to one than the smallest one now known. Say how you would search for one, and what a search can and cannot settle.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r25math.html">← 25·math · what happens when you turn a circle inside out?</a><a href="r25mech2.html">25·mech2 · how do turbines get the most from a stream? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="980840">The hull is the <b>convex hull</b>, and the hull technique is known as <b>Gauss-Lucas</b>; the ellipse of three roots is the <b>Steiner inellipse</b>, and its focus fact as <b>Marden’s</b>. The fence polynomial’s root is <b>Cauchy’s bound</b>, and 1 + M is also called Cauchy’s bound. The sign count and the two-point technique are the <b>Budan-Fourier</b> count; the case at 0 is <b>Descartes’ rule of signs</b>. The all-at-once step is the <b>Durand-Kerner method</b>, or <b>Weierstrass method</b>; the one with a push is the <b>Aberth method</b>, the one with the bend <b>Laguerre’s method</b>, the one on real quadratics <b>Bairstow’s method</b>, and the grid is the <b>companion matrix</b>, whose <b>eigenvalues</b> are the roots. Root squaring is the <b>Dandelin-Graeffe method</b>, or <b>Lobachevsky’s method</b>. Every-k-th is <b>series multisection</b>, the <b>roots-of-unity filter</b>. A bowed row is a <b>log-concave sequence</b>, rising then falling is <b>unimodal</b>, and the bowed-row technique is <b>Newton’s inequalities</b>; the eₖ are the <b>normalised elementary symmetric means</b>. A root as in the whole-power technique is a <b>Pisot-Vijayaraghavan number</b>, or <b>Pisot number</b>; the smallest, root of r³ = r + 1, is the <b>plastic number</b>, and the power sums of φ are the <b>Lucas numbers</b>. A root with partners on the unit circle is a <b>Salem number</b>, and 1.17628 is <b>Lehmer’s number</b>. The prime-digits technique is <b>Cohn’s irreducibility criterion</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="c5a7e5">Carl Friedrich Gauss stated the hull fact for the balance of forces, and Félix Lucas proved it in 1874; Jörg Siebeck found the ellipse in 1864, and Morris Marden made it known in 1945 and 1966. Augustin-Louis Cauchy gave his bound in 1829. François Budan published his count in 1807 and Joseph Fourier in 1820; René Descartes gave the rule of signs in 1637. Karl Weierstrass gave the all-at-once step in 1891, and Émile Durand in 1960 and Immo Kerner in 1966 made it a program; Oliver Aberth published his in 1973; Edmond Laguerre’s method is from 1880 and Leon Bairstow’s from 1920. Germinal Pierre Dandelin found root squaring in 1826, Nikolai Lobachevsky in 1834 and Karl Heinrich Gräffe in 1837. Thomas Simpson used multisection in 1757. Isaac Newton stated his inequalities in 1707, and Colin Maclaurin proved them in 1729. Axel Thue in 1912, G. H. Hardy in 1919 and Charles Pisot in 1938 studied the powers that close in, and Tirukkannapuram Vijayaraghavan in 1940; Raphaël Salem defined his numbers in 1944; Derrick Henry Lehmer found his number in 1933. Arthur Cohn’s criterion was published by George Pólya and Gábor Szegő in 1925; John Brillhart, Michael Filaseta and Andrew Odlyzko extended it to every base in 1981.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

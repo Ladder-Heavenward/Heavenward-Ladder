@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30·stat28 · How Much Surprise Is in a Source?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r30stat27.html">← 30·stat27 which bump did it come from?</a><a href="r30stat3.html">next: 30·stat3 when does one statistic tell you nothing about another? →</a></p>
+  <div class="tags"><span class="tag vcls">describing data</span><span class="tag stat">30·stat28 · statistics</span></div>
+  <h1>How Much Surprise Is in a Source?</h1>
+  <p data-pid="18c43c">How much surprise is in a source? 30comp1 measured it for a source of separate outcomes by the average surprise H, in bits. Long runs from the source make that number a count: nearly all the chance sits on about 2^(nH) runs. Readings on a scale, a length or a wait, need a version for densities, and it behaves oddly when the unit changes. This page counts the runs that matter, finds the surprise of a density, measures the gap between two chance lists or two points by how far a bowl rises above its tangent, measures how far apart two ways of sorting the same things are, and measures how alike two files are with nothing but a zip program.</p>
+  <p class="gesture" data-pid="c0b5ec">Surprise is a count in disguise: the number of cases still possible, read in bits. Count the runs that carry the chance; for a density count small boxes; for a gap, ask how far a bowl rises above its own tangent line; for two sortings, count what each leaves unknown about the other; and for two files, count the bits a compressor saves by seeing them together.</p>
+</header>
+
+<section class="class step" data-step="30stat281">
+  <h2 class="sthead"><span class="stno">30stat281</span>Nearly All the Chance on a Thin Set</h2>
+  <p data-pid="e6df8c">Jean’s machine stamps A with chance ½, and B and C with ¼ each, independently, so H = 1.5 bits a letter (30comp1). 30·comp3 found its typical runs (30comp35): those whose surprise per letter is near H, at most about 2^(nH) of them, holding nearly all the chance. Two questions are left: are there at least that many, and could a cleverer, smaller set hold as much chance?</p>
+  <pre class="lines" data-k="ember" data-label="this page: runs of a hundred">
+2^{nH} = 2^{150}\ \text{ of }\ 3^{100} \approx 2^{158.5} @@ 
+\text{share of all runs} \approx 2^{-8.5} \approx \tfrac{1}{360} @@ 
+n = 1000:\ \text{share} \approx 2^{-85} @@ thinner and thinner
+\htmlClass{new}{\text{yet they hold nearly all the chance}} @@ averages settle (30h)
+  </pre>
+  <p data-pid="719849">Each typical run has chance at most 2^(−n(H − ε)), and together they hold at least 1 − ε of the chance for long runs, so there are at least (1 − ε) 2^(n(H − ε)) of them. And any set holding half the chance shares at least ½ − ε of it with the typical runs, each worth at most 2^(−n(H − ε)), so it too has about 2^(nH) members: no set much smaller does the job.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the count from below">
+1 - \varepsilon \le P(T) \le |T|\,2^{-n(H - \varepsilon)} @@ each run at most this
+\htmlClass{new}{|T| \ge (1 - \varepsilon)\,2^{n(H - \varepsilon)}} @@ 
+P(A) \ge \tfrac12 \Rightarrow |A| \ge (\tfrac12 - \varepsilon)\,2^{n(H - \varepsilon)} @@ any set of half the chance
+  </pre>
+  <p data-pid="255193">Thin-set technique: <b>for long runs from a source of average surprise H, the typical runs number about 2^(nH), counted from above and from below, and hold nearly all the chance; every set holding a fixed share of the chance has about as many members, so the typical runs are, to first order in the power, the smallest such set, a vanishing share of all runs whenever the outcomes are not equally likely.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat28.1.1</span><span class="ph understand">understand</span>Why must every set that holds a fixed share of the chance of long runs have about as many members as the typical runs?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat282">
+  <h2 class="sthead"><span class="stno">30stat282</span>The Surprise of a Density</h2>
+  <p data-pid="b50211">Mike has three models for the error of a reading, each with spread width 1 mm: spread evenly over an interval, a wait-shaped error of rate 1, and a bell. Cut the line into boxes of a small width Δ. A box at x has chance close to f(x)Δ (30m1), so the surprise of which box comes up is close to minus the average of ln(f Δ). From here on, a density’s <i>spread surprise</i> is h = −∫ f ln f, the box surprise with the −ln Δ for fineness taken off; ln gives it in nats, and a bit is ln 2 nats (17h).</p>
+  <pre class="lines" data-k="ember" data-label="this page: three errors of spread width 1">
+\text{even on width } a:\ h = \ln a = \ln\sqrt{12} \approx 1.24 @@ spread a²/12 = 1
+\text{wait, rate } \lambda:\ h = 1 - \ln\lambda = 1 @@ E(λX) = 1 (30m2)
+\text{bell}:\ h = \tfrac12 \ln(2\pi e\sigma^2) \approx 1.42 @@ E(x − μ)² = σ² (30m3)
+\htmlClass{new}{\text{the bell is largest}} @@ 
+  </pre>
+  <p data-pid="4ed9a7">That is no accident. For any density f with spread σ², and φ the bell of the same middle and spread, the log-bounds (17a) give ∫ f ln(φ/f) ≤ ∫ (φ − f) = 0. And −ln φ is a constant plus a square, whose average under f depends only on the spread, so it equals the bell’s own spread surprise.</p>
+<div class="eqline c6" data-tex="h(f) \le -\textstyle\int f \ln \varphi = \tfrac12\ln(2\pi e\sigma^2)"></div>
+  <p data-pid="df384b">The spread surprise can be negative: an error even over 0.1 mm has h = ln 0.1. Write the same reading in tenths of a millimetre and h rises by ln 10, since stretching X by a stretches the density down by a (30m3). Only differences of spread surprise, or the box surprise at a stated fineness, mean the same in every unit. For long runs of readings, the typical runs fill a region of size about e^(nh).</p>
+  <p data-pid="531b57">Spread-surprise technique: <b>the spread surprise of a density is h = −∫ f ln f, the surprise of a box of small width Δ less −ln Δ; it is ln a for an even spread over width a, 1 − ln λ for a wait of rate λ and ½ ln(2πeσ²) for a bell, which is the largest for its spread; it may be negative, and a change of scale by a adds ln |a|.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat28.2.1</span><span class="ph understand">understand</span>Why can the spread surprise of a density be negative, and why does a change of unit shift it while a difference of two stays fixed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat283">
+  <h2 class="sthead"><span class="stno">30stat283</span>How Far a Bowl Rises Above Its Tangent</h2>
+  <p data-pid="9a1036">Three weather sites give tomorrow’s chance of rain as 0.2, 0.4 and 0.9. Evita wants one summary chance c that is nearest them on average. Nearest by what gap? 14g showed that a function that bends up lies above each of its tangent lines; 28h1 showed the same for a bowl in several knobs. From here on, the <i>bowl gap</i> from p to q, for a bowl F, is how far F(p) rises above the tangent line at q.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two bowls, two gaps">
+D(p, q) = F(p) - F(q) - F^{\prime}(q)\,(p - q) \ge 0 @@ bends up (14g)
+F = x^2:\ D = (p - q)^2 @@ the squared miss
+F = p\ln p + (1 - p)\ln(1 - p): @@ minus the surprise of a coin
+\htmlClass{new}{D = p\ln\tfrac pq + (1 - p)\ln\tfrac{1 - p}{1 - q}} @@ the information gap
+  </pre>
+  <p data-pid="b8a9e7">From here on, the second is the <i>information gap</i>: the average, under p, of ln(p/q), never below 0, as 30econ55 found for scoring. It is not even-handed: the gap from p to q is not the gap from q to p, and it obeys no triangle rule (18b). But every bowl gap shares one fact with the squared miss: the average point is nearest on average.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the average is nearest">
+\tfrac1n\textstyle\sum_i D(p_i, c) - \tfrac1n\sum_i D(p_i, \bar p) = D(\bar p, c) @@ Σ(pᵢ − p̄) = 0
+\text{rain: } c = 0.5:\ 0.194;\ \ c = 0.4 \text{ or } 0.6:\ 0.214 @@ information gap
+\htmlClass{new}{\text{other order: least at } c \approx 0.53} @@ not the average
+  </pre>
+  <p data-pid="fdefc9">Bowl-gap technique: <b>for a bowl F, the gap from p to q is F(p) less the tangent line at q, F(q) + F′(q)(p − q); it is never negative and is 0 only at p = q; the squared miss and the information gap are cases; it need not be even-handed or obey a triangle rule; and the average of the first points always makes the average gap least.</b> That is why the average serves every such gap, and why the order of the two points must be stated.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat28.3.1</span><span class="ph understand">understand</span>What does a bowl gap measure, and why does the average of the points make the average gap least whichever bowl is used?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat284">
+  <h2 class="sthead"><span class="stno">30stat284</span>How Far Apart Two Sortings Are</h2>
+  <p data-pid="53140f">Claire and Randy each sort the same eight library books into two piles. Claire puts books 1 to 4 in one pile and 5 to 8 in the other; Randy puts 1 to 3 in one and 4 to 8 in the other. Pick a book at random: let X be its pile in Claire’s sorting and Y its pile in Randy’s. How far apart are the sortings?</p>
+  <pre class="lines" data-k="ember" data-label="this page: the two sortings">
+\text{cells: } \tfrac38,\ \tfrac18,\ \tfrac48;\ \ H(X, Y) = 1.406 @@ 30comp1
+H(X) = 1,\ \ H(Y) = h(\tfrac38) = 0.954 @@ 
+H(X \mid Y) = 0.451,\ \ H(Y \mid X) = 0.406 @@ chain of 30comp3
+\htmlClass{new}{d = 0.451 + 0.406 = 0.857 \text{ bits}} @@ 
+  </pre>
+  <p data-pid="5d8271">From here on, the <i>sorting distance</i> is the surprise each sorting leaves about the other, added: H(X | Y) + H(Y | X). It is 0 only when each sorting fixes the other, the same piles under other names. It is even-handed. And it obeys the triangle rule, because knowing more never adds surprise (30comp34).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the triangle rule">
+H(X \mid Z) \le H(X, Y \mid Z) @@ more to know, more surprise
+= H(Y \mid Z) + H(X \mid Y, Z) @@ the chain
+\le H(Y \mid Z) + H(X \mid Y) @@ knowing Z too never adds
+\htmlClass{new}{d(X, Z) \le d(X, Y) + d(Y, Z)} @@ add the same with X and Z swapped
+  </pre>
+  <p data-pid="2577ed">Sorting-distance technique: <b>measure how far apart two sortings of the same items are by H(X | Y) + H(Y | X), with X and Y the piles of a randomly chosen item; it equals 2H(X, Y) − H(X) − H(Y), is 0 only for the same sorting under other names, is even-handed, and obeys the triangle rule, so it is a true distance in the sense of 18a.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat28.4.1</span><span class="ph understand">understand</span>What does the sorting distance add up, and why does it obey the triangle rule?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat285">
+  <h2 class="sthead"><span class="stno">30stat285</span>How Alike Two Files Are, by a Zip Program</h2>
+  <p data-pid="4375aa">Evita has three texts: a letter x, a second draft y of the same letter, and a letter z in another language. 30·comp2’s zip programs find repeats. Join two texts end to end and zip them: if they are alike, the second costs few extra bits, since it is pointed back to the first. From here on, C(x) is the zipped length of x.</p>
+  <pre class="lines" data-k="ember" data-label="this page: zipped lengths in bytes">
+C(x) = 600,\ C(y) = 640,\ C(xy) = 700 @@ 
+\tfrac{700 - 600}{640} \approx 0.16 @@ x and y: close
+C(z) = 620,\ C(xz) = 1180 @@ 
+\htmlClass{new}{\tfrac{1180 - 600}{620} \approx 0.94} @@ x and z: far
+  </pre>
+  <p data-pid="de3467">From here on, the <i>zip distance</i> is C(xy) less the smaller of C(x) and C(y), over the larger: the extra bits for the second file once the first is known, as a share of what it costs alone. It runs from near 0 for copies to near 1 for unrelated files, and slightly above 1 because real zip programs are imperfect. Computing it for every pair and joining the closest pairs first sorts texts into families of languages or authors, or stretches of genes into families of species, with no knowledge of either.</p>
+  <p data-pid="222582">The ideal version uses the shortest description of each file in any language, as 30comp37’s shortest total description hinted; rung 41 carries that. A zip program stands in for it, and a better compressor gives a truer distance. The same share, built from how many pages a search engine finds for two words together and apart, measures how alike two words are in use.</p>
+  <p data-pid="ad4270">Zip-distance technique: <b>measure how alike two files are by (C(xy) − min(C(x), C(y))) / max(C(x), C(y)), C the length after any good compressor; it is near 0 for files that share most of their content and near 1 for unrelated ones, needs no knowledge of what the files mean, and can cluster files by joining the closest pairs first.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat28.5.1</span><span class="ph understand">understand</span>Why does zipping two files together say how alike they are, and why is the extra length divided by the larger zipped length?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat286">
+  <h2 class="sthead"><span class="stno">30stat286</span>Moves to Watch Out For</h2>
+  <p data-pid="818925">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the likeliest runs carry the chance}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the typical runs do, about 2^(nH) of them; no much smaller set will do (30stat281)
+h < 0 \text{ is impossible}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a narrow density has negative spread surprise; only box surprise is never negative (30stat282)
+h \text{ is the same in every unit}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; stretching by a adds ln |a|; only differences stay fixed (30stat282)
+D(p, q) = D(q, p)\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; bowl gaps need not be even-handed; state the order (30stat283)
+\text{the information gap is a distance}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it obeys no triangle rule; the sorting distance does (30stat283)
+\text{zip distance from the joined length alone}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; take off the smaller zipped length first, then divide by the larger (30stat285)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat28.6.1</span><span class="ph understand">understand</span>Which move above treats a bowl gap as even-handed, and why must the order of the two points be stated?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">30·stat28.7.1</span><span class="tagq">do</span>Choose a source of three or four outcomes, find its average surprise, and find the share of all runs of a chosen length that the typical runs make up.</div>
+  <div class="chq"><span class="chid">30·stat28.7.2</span><span class="tagq">make</span>Make two sortings of a handful of items of your own, find the surprise each leaves about the other, and check the triangle rule with a third sorting.</div>
+  <div class="chq"><span class="chid">30·stat28.7.3</span><span class="tagq">converse</span>The bell has the largest spread surprise for its spread. Decide whether a density with the largest spread surprise among those with a given middle and spread must be the bell, and give a reason.</div>
+  <div class="chq"><span class="chid">30·stat28.7.4</span><span class="tagq">edge</span>Find what the bowl gap gives when the bowl is a straight line, and what the zip distance gives for a file joined to itself.</div>
+  <div class="chq"><span class="chid">30·stat28.7.5</span><span class="tagq">open</span>A zip program stands in for the shortest description of a file. Say how you would judge whether a better compressor has given a truer distance between two texts, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r30stat27.html">← 30·stat27 · which bump did it come from?</a><a href="r30stat3.html">30·stat3 · when does one statistic tell you nothing about another? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="3ca274">The typical runs form the <b>typical set</b>, and the result that they carry nearly all the chance is the <b>asymptotic equipartition property</b> (AEP); that no much smaller set holds a fixed share is part of the same result. It has nothing to do with the <b>equipartition</b> of energy on 30·phys. The spread surprise is <b>differential entropy</b>, in <b>nats</b>; the bell being largest for its spread is the <b>maximum entropy</b> property of the normal distribution. The bowl gap is the <b>Bregman divergence</b> of a <b>convex function</b>; the information gap is the <b>Kullback-Leibler divergence</b> or <b>relative entropy</b>, and the average being nearest is the <b>mean as minimiser</b> property of Bregman divergences. The sorting distance is the <b>variation of information</b> between two <b>clusterings</b>, a true <b>metric</b>. The zip distance is the <b>normalized compression distance</b> (NCD), an estimate of the <b>normalized information distance</b> built on <b>Kolmogorov complexity</b>; the version from search counts is the <b>normalized Google distance</b>, and joining the closest pairs first is <b>hierarchical clustering</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="129b22">Claude Shannon introduced the typical set and differential entropy in 1948; Brockway McMillan (1953) and Leo Breiman (1957) made the typical-set result exact. Solomon Kullback and Richard Leibler defined their divergence in 1951. Lev Bregman introduced his divergence in 1967. Marina Meilă proposed the variation of information for comparing clusterings in 2003. Charles Bennett, Péter Gács, Ming Li, Paul Vitányi and Wojciech Zurek defined the information distance in 1998; Rudi Cilibrasi and Vitányi set out the normalized compression distance and clustering by compression in 2005, and the normalized Google distance in 2007.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

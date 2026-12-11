@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>26·phys5 · Why Does Glass Slow Light More for Blue?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r26phys4.html">← 26·phys4 how sharp is a resonance?</a><a href="r26concl.html">next: 26·∎ the rung’s conclusion →</a></p>
+  <div class="tags"><span class="tag vcls">light and optics</span><span class="tag phys">26·phys5 · physics</span></div>
+  <h1>Why Does Glass Slow Light More for Blue?</h1>
+  <p data-pid="2e073d">Why does glass slow light more for blue? A prism spreads white light because its bend number (20phys6) is a little larger for blue than for red. The reason is inside the glass: each electron is held to its atom like a mass on a spring, and the light’s field pushes it at the light’s own pace. The same picture, with complex numbers, gives how much a material bends and how much it swallows at every pace, how a few constants fit a whole colour curve, how the neighbours’ fields add up in a dense material, how a mixture acts as one material, why water lags in a microwave oven, why a capacitor’s voltage creeps back, why a salt crystal shines like a mirror in one band of far infrared, and how light can ride along a gold film. This page reads each with 26phys6’s pushed spring, 26phys2’s complex numbers for a swing, 21phys6’s speed c/√ε, 26m’s integrals by residues, 24then2’s target technique and 23phys1’s kept sine.</p>
+  <p class="gesture" data-pid="ea86e2">Treat the material as many small springs, each pushed by the field at its pace. Solve one spring with a complex swing, add them up per cubic metre, and read the gap factor as a complex number: its real part sets the bending, its imaginary part the loss. Then ask where the spring’s own pace sits against the light’s, which neighbours add to the push, and how fast the springs can follow. Every answer is the same complex function of the pace, read in a different place.</p>
+</header>
+
+<section class="class step" data-step="26phys51">
+  <h2 class="sthead"><span class="stno">26phys51</span>A Bound Electron Pushed by Light</h2>
+  <p data-pid="c50fbd">Sarah shines red and then blue light through a block of window glass. The light’s electric field swings at its pace ω and pushes each electron in the glass. The electron is held to its atom as a mass on a spring with its own pace ω₀, for glass in the ultraviolet, with a light brake b. So each electron is 26phys6’s pushed spring, and the complex swing gives its shift x.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one electron, pushed at pace ω">
+x'' + 2b\,x' + \omega_0^2\,x = \tfrac{q}{m}\,E\,e^{i\omega t} @@ the push of the field
+x = \dfrac{qE/m}{\omega_0^2 - \omega^2 + 2ib\omega}\,e^{i\omega t} @@ the complex swing (26phys6)
+  </pre>
+  <p data-pid="7ca3af">From here on, a material’s <i>lean</i> P is the charge times the shift, added over every electron in a cubic metre. With N electrons a cubic metre, P = Nqx. The lean adds P to every ε₀E of charge on each square metre of a capacitor’s plates, so the gap factor of 7phys3 is 1 + P/(ε₀E), now a complex number that depends on the pace.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the gap factor at pace ω">
+\varepsilon(\omega) = 1 + \tfrac{P}{\varepsilon_0 E} @@ 
+= 1 + \dfrac{\omega_p^2}{\omega_0^2 - \omega^2 + 2ib\omega} @@ \omega_p^2 = Nq^2/(m\varepsilon_0)
+\htmlClass{new}{n = \sqrt{\varepsilon}} @@ the bend number at that pace (21phys6)
+  </pre>
+  <p data-pid="4ed11e">Below ω₀ and away from it, the brake hardly matters and the bottom is real and positive. As the pace rises toward ω₀ the bottom shrinks, so ε and n grow: blue, the faster pace, is slowed more than red. From here on, this rise is <i>colour spread</i>. Within about b of ω₀ the imaginary part is large: the glass swallows the light there, and the real part falls as the pace rises, the wrong way round.</p>
+  <p data-pid="9f1a50">Spring-electron technique: <b>a material whose electrons are held as damped springs of pace ω₀ and brake b has gap factor ε(ω) = 1 + ω_p²/(ω₀² − ω² + 2ibω), with ω_p² = Nq²/(mε₀); its real part sets the bend number n = √ε and its imaginary part the loss; below ω₀ the bend number rises with the pace, so blue is slowed more than red, and within about b of ω₀ the material swallows the light and the bend number falls as the pace rises.</b> Why light is a wave of fields that pushes charges is carried by rung 34.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·phys5.1.1</span><span class="ph understand">understand</span>Why does a material whose electrons ring in the ultraviolet bend blue light more than red, and what happens to the light near the electrons’ own pace?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26phys52">
+  <h2 class="sthead"><span class="stno">26phys52</span>A Few Constants for the Whole Colour Curve</h2>
+  <p data-pid="31b4e8">Jean buys optical glass and wants its bend number at every colour from a short table. Far from any ringing pace the brake can be dropped, and a wavelength λ stands for the pace by ω = 2πc/λ. Each ringing pace becomes one term in the wavelength.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one spring in wavelengths">
+\dfrac{\omega_p^2}{\omega_0^2 - \omega^2} @@ b dropped
+= \dfrac{\omega_p^2}{\omega_0^2}\cdot\dfrac{\lambda^2}{\lambda^2 - \lambda_0^2} @@ \omega = 2\pi c/\lambda
+\htmlClass{new}{n^2 = 1 + \sum_k \dfrac{B_k\,\lambda^2}{\lambda^2 - C_k}} @@ one term for each ringing pace
+  </pre>
+  <p data-pid="9543a8">Three terms, two in the ultraviolet and one in the infrared, fit good glass to the fifth decimal across the visible. Six constants, found from bend numbers measured with a prism at a few colours, give the rest. From here on, this is the <i>spring-sum fit</i>.</p>
+  <p data-pid="28d5c2">Well above an ultraviolet ringing wavelength, λ₀²/λ² is small, and 22e’s geometric sum turns the term into a short row of powers. Keeping two gives a two-constant rule, good across the visible for most glass.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a crown glass, λ in micrometres">
+\tfrac{\lambda^2}{\lambda^2 - \lambda_0^2} = 1 + \tfrac{\lambda_0^2}{\lambda^2} + \cdots @@ the geometric sum (22e)
+n \approx A + \tfrac{B}{\lambda^2},\ A = 1.5046,\ B = 0.0042 @@ 
+\lambda = 0.45:\ n \approx 1.5046 + 0.0207 = 1.5253 @@ blue
+\htmlClass{new}{\lambda = 0.65:\ n \approx 1.5046 + 0.0099 = 1.5145} @@ red: less bent
+  </pre>
+  <p data-pid="61bce3">Colour-fit technique: <b>away from its ringing paces, a material’s bend number follows n² = 1 + Σ B_kλ²/(λ² − C_k), one term for each kind of spring, with the constants fitted to a few measured bend numbers; far below an ultraviolet ringing pace in wavelength terms, far above in pace, the geometric sum reduces it to n ≈ A + B/λ², two constants from two colours.</b> Neither rule holds inside a band the material swallows.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·phys5.2.1</span><span class="ph understand">understand</span>Where does each term of the spring-sum fit come from, and when may it be cut down to two constants?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26phys53">
+  <h2 class="sthead"><span class="stno">26phys53</span>Shares of One Electron’s Absorbing</h2>
+  <p data-pid="35a9b2">Claire looks at the dark lines in the light that has passed through a gas of sodium. The pair of yellow lines is dark and strong; others are faint. A real atom rings at many paces, and each line acts as a spring that carries only a share f_k of a whole electron. From here on, f_k is the line’s <i>share</i>.</p>
+<div class="eqline c6" data-tex="\varepsilon = 1 + \tfrac{Nq^2}{m\varepsilon_0}\sum_k \tfrac{f_k}{\omega_k^2 - \omega^2 + 2ib_k\omega}"></div>
+  <p data-pid="121774">Push far faster than every ringing pace. Then each electron cannot feel its spring and moves as a free charge, so the gap factor must be that of Z free electrons for each atom. Matching the two forms fixes the sum of the shares.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the fastest pushes">
+\omega \gg \omega_k:\ \varepsilon \approx 1 - \tfrac{Nq^2}{m\varepsilon_0\omega^2}\sum_k f_k @@ the springs drop out
+\text{free: } \varepsilon \approx 1 - \tfrac{N Z q^2}{m\varepsilon_0\omega^2} @@ Z electrons, none held
+\htmlClass{new}{\textstyle\sum_k f_k = Z} @@ the shares add to the electrons
+  </pre>
+  <p data-pid="206980">Sodium has one outer electron, and its two yellow lines carry about 0.32 and 0.64 of it, nearly all; hydrogen’s strongest ultraviolet line carries 0.42, and the rest of its lines and the light that tears the electron off carry the remaining 0.58. The shares themselves come from how electrons sit in atoms, carried by rung 43.</p>
+  <p data-pid="ae2d0b">Share-sum technique: <b>each line of an atom acts as a spring carrying a share f_k of an electron, so its strength in the gap factor is f_k times that of one electron; since the fastest pushes see every electron as free, the shares of all the lines, with the light that frees the electron, add to the number of electrons the atom has.</b> A line’s strength is read from how dark it is, and the sum checks a table of them.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·phys5.3.1</span><span class="ph understand">understand</span>Why must the shares of an atom’s lines add to its number of electrons, and what does a pushed spring do at a pace far above its own?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26phys54">
+  <h2 class="sthead"><span class="stno">26phys54</span>Bend and Loss Are One Function</h2>
+  <p data-pid="ecea1d">Mike measures only how much a coloured filter swallows at each colour, with a light meter, and no prism at all. He can still find its bend number at every colour. The gap factor of footing 1, as a function of a complex pace, has its poles where the bottom is 0, and both sit above the floor.</p>
+  <pre class="lines" data-k="ember" data-label="this page: where the poles sit">
+\omega_0^2 - \omega^2 + 2ib\omega = 0 @@ 
+\omega = ib \pm \sqrt{\omega_0^2 - b^2} @@ roots of the quadratic
+\htmlClass{new}{\text{both above the floor}} @@ b > 0: the material answers after the push
+  </pre>
+  <p data-pid="839983">So ε − 1 has a complex slope at every pace below the floor and fades like 1/ω² far out. Close the floor with a half circle below it, as 26m1 closes one above, and step round the point ω by a small half circle. 26m2’s fading arc gives nothing, and the small half circle gives half of 26h2’s residue. From here on, ε′ is the real part of ε and ε″ the loss, with ε = ε′ − iε″.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the loss gives the bend">
+\textstyle\oint \frac{\varepsilon(\omega\prime) - 1}{\omega\prime - \omega}\,d\omega\prime = 0 @@ no pole inside, below the floor
+\varepsilon\prime(\omega) - 1 = \tfrac{1}{\pi}\,\text{P}\!\!\int \tfrac{\varepsilon\prime\prime(\omega\prime)}{\omega\prime - \omega}\,d\omega\prime @@ the real part of what is left
+\htmlClass{new}{= \tfrac{2}{\pi}\,\text{P}\!\!\int_0^\infty \tfrac{\omega\prime\,\varepsilon\prime\prime(\omega\prime)}{\omega\prime^2 - \omega^2}\,d\omega\prime} @@ the loss is odd in the pace
+  </pre>
+  <p data-pid="4f213c">The P means the integral is taken with an equal small gap cut out on each side of ω′ = ω and the gap then shrunk. A band of loss raises the bend number at paces below it and lowers it at paces above, just as the spring did. The same steps give the loss from the bend.</p>
+  <p data-pid="691907">Loss-to-bend technique: <b>because a material answers only after it is pushed, its gap factor has no pole below the floor of complex paces, so its real part follows from its loss at every pace: ε′(ω) − 1 = (2/π) P∫₀^∞ ω′ε″(ω′)/(ω′² − ω²) dω′, and the loss follows from the real part the same way; a band of loss raises the bend number at paces below it and lowers it above.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·phys5.4.1</span><span class="ph understand">understand</span>Why does a material’s answering only after the push tie its bending to its loss, and how does a band of loss change the bend number on either side of it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26phys55">
+  <h2 class="sthead"><span class="stno">26phys55</span>The Field the Neighbours Add</h2>
+  <p data-pid="34bdef">Randy pumps air out of a tube in one arm of a light-splitting meter and counts fringes. The bend number of air less 1 falls in step with the pressure: 0.000293 at sea level and 0 °C, half that at half the pressure. In a dense material the step bends, because each molecule is pushed also by its leaning neighbours.</p>
+  <p data-pid="78a684">Cut a small ball round one molecule. The material outside the ball adds P/(3ε₀) to the field, a result carried by rung 28’s fields of a ball. From here on, a molecule’s <i>give</i> α is its charge shift for each unit of the field it feels.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one linear sameness for P">
+P = N\alpha\big(E + \tfrac{P}{3\varepsilon_0}\big) @@ each molecule feels both
+P = \dfrac{N\alpha E}{1 - N\alpha/(3\varepsilon_0)} @@ solved for P
+\varepsilon = 1 + \tfrac{P}{\varepsilon_0E},\ \ \varepsilon + 2 = \dfrac{3}{1 - N\alpha/(3\varepsilon_0)} @@ 
+\htmlClass{new}{\tfrac{\varepsilon - 1}{\varepsilon + 2} = \tfrac{N\alpha}{3\varepsilon_0}} @@ density times give
+  </pre>
+  <p data-pid="00703c">At a light’s pace ε is n², so (n² − 1)/(n² + 2) grows in step with the density. For a gas n is near 1, the left side is about 2(n − 1)/3, and the bend number less 1 is in direct proportion to the density, as Randy found. From one density the give comes out, and then the bend number at any other.</p>
+  <p data-pid="117694">Neighbour-field technique: <b>in a material with N molecules a cubic metre, each of give α, the neighbours add P/(3ε₀) to the field, so (ε − 1)/(ε + 2) = Nα/(3ε₀), and at a light’s pace (n² − 1)/(n² + 2) = Nα/(3ε₀); for a gas this is n − 1 in direct proportion to the density, so one measurement gives the give, and the give gives the bend number at any density.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·phys5.5.1</span><span class="ph understand">understand</span>Why does the field a molecule feels differ from the field applied, and why is a gas’s bend number less one in step with its density?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26phys56">
+  <h2 class="sthead"><span class="stno">26phys56</span>A Mixture Taken as One Material</h2>
+  <p data-pid="93c150">Evita sends radio waves into a snow field to read how much ice it holds. Snow is grains of ice, gap factor about 3.15 at these paces, in air. To a wave much longer than a grain the snow acts as one material, and she wants its one gap factor. Footing 5 adds gives: grains of ice taking a share φ of the space each lean as a small ball would.</p>
+  <pre class="lines" data-k="ember" data-label="this page: ice in air, share φ = 0.3">
+\tfrac{\varepsilon_e - 1}{\varepsilon_e + 2} = \varphi\,\tfrac{\varepsilon_i - 1}{\varepsilon_i + 2} @@ the gives add
+= 0.3 \times \tfrac{2.15}{5.15} \approx 0.125 @@ 
+\htmlClass{new}{\varepsilon_e = \tfrac{1 + 2(0.125)}{1 - 0.125} \approx 1.43} @@ grains in a sea of air
+  </pre>
+  <p data-pid="6d0118">That form treats one stuff as the sea and the other as balls in it. When neither is the sea, take each grain, of either kind, as a ball sitting in the mixture itself, and ask that their disturbances cancel on the whole. That gives a quadratic for ε_e.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the same snow, neither the sea">
+\varphi\tfrac{\varepsilon_i - \varepsilon_e}{\varepsilon_i + 2\varepsilon_e} + (1 - \varphi)\tfrac{1 - \varepsilon_e}{1 + 2\varepsilon_e} = 0 @@ 
+2\varepsilon_e^2 - 0.785\,\varepsilon_e - 3.15 = 0 @@ multiplied out, φ = 0.3
+\htmlClass{new}{\varepsilon_e \approx 1.47} @@ the positive root
+  </pre>
+  <p data-pid="1b2b76">Mixing technique: <b>a mixture whose grains are far smaller than the wave acts as one material; with balls of gap factor ε_i taking a share φ of a sea of ε_m, (ε_e − ε_m)/(ε_e + 2ε_m) = φ(ε_i − ε_m)/(ε_i + 2ε_m); when neither part is the sea, each part is a ball in the mixture itself and the shares of (ε_j − ε_e)/(ε_j + 2ε_e) add to 0, a quadratic for two parts.</b> The two agree when the balls are few and differ most near half and half.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·phys5.6.1</span><span class="ph understand">understand</span>When does a mixture act as one material, and when should neither part be taken as the sea?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26phys57">
+  <h2 class="sthead"><span class="stno">26phys57</span>Molecules That Turn Late</h2>
+  <p data-pid="6ef34f">Terry warms a cup of water in a microwave oven, which pushes at 2.45 thousand million cycles a second. Each water molecule is a small bent charge pair that turns to follow the field, against the jostling of its neighbours. It has no spring: its lean closes on the field’s target with a time τ, 24then2’s target technique. For water near room warmth τ is about 8.3 millionths of a millionth of a second.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a lean that chases its target">
+\tau P' + P = \varepsilon_0\,\Delta\varepsilon\,E\,e^{i\omega t} @@ the target technique
+\htmlClass{new}{\varepsilon = \varepsilon_\infty + \dfrac{\Delta\varepsilon}{1 + i\omega\tau}} @@ Δε: what turning adds
+  </pre>
+  <p data-pid="66d259">Split ε = ε′ − iε″ and draw each pace as the point (ε′, ε″). Every point lies on one half circle over the floor, from ε∞ + Δε at slow paces to ε∞ at fast ones, and the top is where ωτ = 1. From here on, this drawing is the <i>loss arc</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the arc, with u = ωτ">
+\varepsilon\prime = \varepsilon_\infty + \tfrac{\Delta\varepsilon}{1 + u^2},\ \ \varepsilon\prime\prime = \tfrac{\Delta\varepsilon\,u}{1 + u^2} @@ 
+\big(\varepsilon\prime - \varepsilon_\infty - \tfrac{\Delta\varepsilon}{2}\big)^2 + \varepsilon\prime\prime^2 = \tfrac{\Delta\varepsilon^2}{4} @@ multiply out: a circle
+\text{water: } u \approx 0.13,\ \varepsilon\prime \approx 77,\ \varepsilon\prime\prime \approx 9 @@ Δε ≈ 73, ε∞ ≈ 5
+\htmlClass{new}{\text{top at } \omega = 1/\tau} @@ read τ from the top
+  </pre>
+  <p data-pid="356b50">Real materials hold molecules in many surroundings and so many times. Writing (iωτ)^(1 − a) for iωτ, by 26c3’s powers, squashes the arc evenly, its centre below the floor; a power of the whole bottom skews it to one side. How flat or how skewed the measured arc is reads the spread of times.</p>
+  <p data-pid="bc1cdf">Lagging-turn technique: <b>molecules that turn to follow a field without a spring give ε = ε∞ + Δε/(1 + iωτ), and the points (ε′, ε″) over all paces lie on a half circle from ε∞ + Δε to ε∞ whose top sits at ω = 1/τ; a spread of times squashes the arc, (iωτ)^(1 − a) in place of iωτ, or skews it, a power of the whole bottom, and the shape of the measured arc reads the spread.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·phys5.7.1</span><span class="ph understand">understand</span>Why do the points of a lagging material lie on a half circle, and what does the top of that half circle give?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26phys58">
+  <h2 class="sthead"><span class="stno">26phys58</span>The Voltage That Creeps Back</h2>
+  <p data-pid="39dc28">Joy charges a large capacitor to a steady voltage, joins its leads with a wire for a few seconds, and takes the wire away. Over the next minutes the voltage climbs back to a few hundredths of what it was. Part of the charge sat in slow molecules of footing 7, which go on letting it out after the short. This is why big capacitors are stored with a wire across them.</p>
+  <p data-pid="54ee6b">Model the slow molecules as a ladder of branches beside the main capacitor, each a resistor and a small capacitor in a row, with times τ_k = R_kC_k spread over many tens. Each branch lets out its charge by the target technique (24then2).</p>
+  <pre class="lines" data-k="ember" data-label="this page: equal branches, times a tenfold apart">
+i_k(t) = \tfrac{VC_k}{\tau_k}\,e^{-t/\tau_k} @@ one branch
+\text{at time } t, \text{ the branch with } \tau_k \approx t \text{ leads} @@ faster ones are spent, slower ones barely start
+i(t) \approx \tfrac{VC_k}{t}\times\text{a fixed number} @@ 
+\htmlClass{new}{\log i \text{ against } \log t:\ \text{slope } -1} @@ a line on log paper
+  </pre>
+  <p data-pid="8426bb">Measured currents fall as t to the power −n, a line of slope −n on paper ruled in logs (17math), with n a little below 1 for many solids; branch capacitances that shrink slowly with τ give such an n. The slope and the spread of times say how much voltage will creep back and how fast.</p>
+  <p data-pid="d46e30">Creep-back technique: <b>after a step in voltage, the slow part of a solid’s lean lets current flow as a power t^(−n), a line of slope −n on paper ruled in logs; it is modelled as a ladder of resistor and capacitor branches whose times are spread evenly over many tens, which gives slope −1 for equal branches, and the charge held in the slow branches is what brings a shorted capacitor’s voltage back.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·phys5.8.1</span><span class="ph understand">understand</span>Why does a ladder of slow branches with times spread over many tens give a current that falls as a power of the time?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26phys59">
+  <h2 class="sthead"><span class="stno">26phys59</span>A Band a Crystal Will Not Let In</h2>
+  <p data-pid="f40a72">Sarah shines far infrared light on a polished block of table salt. In one band, near a wavelength of 50 micrometres, nearly all of it bounces back, as from a metal. Salt is plus and minus ions, and they swing against each other like footing 1’s springs, with ε∞ standing for the electrons’ part and ε_s for the slow gap factor.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the ions’ spring, brake dropped">
+\varepsilon(\omega) = \varepsilon_\infty + \dfrac{(\varepsilon_s - \varepsilon_\infty)\,\omega_T^2}{\omega_T^2 - \omega^2} @@ ω_T: the ions’ own pace
+\varepsilon(\omega_L) = 0:\ \ \varepsilon_\infty\,\omega_L^2 = \varepsilon_s\,\omega_T^2 @@ multiply out
+\htmlClass{new}{\tfrac{\omega_L^2}{\omega_T^2} = \tfrac{\varepsilon_s}{\varepsilon_\infty}} @@ 
+  </pre>
+  <p data-pid="2186dd">Between ω_T and ω_L the gap factor is negative, so the bend number √ε is imaginary (26c). The wave inside, e to i times the bend number times a length, then fades instead of travelling. It carries nothing in, so all the light comes back. Reflected again and again from such blocks, light keeps only this band.</p>
+  <pre class="lines" data-k="ember" data-label="this page: table salt">
+\varepsilon_s \approx 5.9,\ \ \varepsilon_\infty \approx 2.34 @@ 
+\tfrac{\omega_L}{\omega_T} = \sqrt{5.9/2.34} \approx 1.59 @@ 
+\htmlClass{new}{\text{band: } \lambda \approx 61 \text{ down to } 38\ \mu\text{m}} @@ from ω_T to ω_L
+  </pre>
+  <p data-pid="87c1c6">Ion-band technique: <b>in a crystal of plus and minus ions swinging at pace ω_T, the gap factor is negative from ω_T up to ω_L, where ω_L²/ω_T² = ε_s/ε∞, the slow gap factor over the fast one; in that band no wave can travel inside, so the crystal sends nearly all the light back.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·phys5.9.1</span><span class="ph understand">understand</span>Why does a crystal of ions send back nearly all the light in one band, and what fixes the width of that band?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26phys510">
+  <h2 class="sthead"><span class="stno">26phys510</span>Light That Rides a Metal Surface</h2>
+  <p data-pid="2b3c8f">Claire coats the long face of a glass prism with a thin film of gold and puts water on the other side. Red light shone in at a steep slant meets the film beyond the slant where it cannot leave (20phys4), and a thin field reaches past the face. At one slant, about 72°, the reflected light nearly vanishes.</p>
+  <p data-pid="9aa8a9">A metal’s electrons are free: footing 1 with ω₀ = 0, so ε_m = 1 − ω_p²/ω², negative below ω_p, which for gold lies above red light. A wave can cling to the face between gold and water and run along it. Light in the prism feeds it when the run of the light along the face keeps step with it, by 23phys1’s kept sine.</p>
+  <pre class="lines" data-k="ember" data-label="this page: gold under water, red light">
+\tfrac{k_{\text{face}}}{k_{\text{air}}} = \sqrt{\tfrac{\varepsilon_m\varepsilon_d}{\varepsilon_m + \varepsilon_d}} @@ the clinging wave
+\varepsilon_m \approx -12,\ \varepsilon_d = 1.77:\ \sqrt{2.076} \approx 1.441 @@ 
+n_p\sin\theta = 1.441,\ n_p = 1.515 @@ kept step along the face
+\htmlClass{new}{\sin\theta \approx 0.951,\ \theta \approx 72.0^\circ} @@ the dark slant
+  </pre>
+  <p data-pid="52fa85">Molecules that settle on the gold raise the gap factor next to it a little, and the dark slant moves; ε_d = 1.78 moves it to about 72.6°, so a fraction of a degree reads a layer one molecule thick. Built with both the gap factor and the field’s magnetic push made negative, a slab bends light to the same side of the upright it came from: with bend number −1, sin θ₂ = −sin θ₁, and rays from a point a ahead of a slab of thickness d meet inside it, then meet again d − a behind its back face, when a is less than d. Why both pushes must be negative is carried by rung 34.</p>
+  <p data-pid="785214">Clinging-wave technique: <b>where a metal of negative gap factor ε_m meets a clear stuff of ε_d, a wave clings to the face with k along it √(ε_mε_d/(ε_m + ε_d)) times that of light in air; light under a prism of bend number n_p feeds it at the one slant where n_p sin θ matches, and the reflection goes dark there; a layer on the metal raises ε_d and moves the slant; and with bend number −1 the kept sine bends rays to the same side of the upright, so a flat slab of thickness d gathers rays from a point closer than d into a point behind it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·phys5.10.1</span><span class="ph understand">understand</span>Why can light in a prism feed a wave on a metal face at only one slant, and why does a thin layer on the metal move that slant?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26phys511">
+  <h2 class="sthead"><span class="stno">26phys511</span>Moves to Watch Out For</h2>
+  <p data-pid="61949a">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{blue slowed more, so the loss is larger}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the bend number rises below the ringing pace, where the loss is small; loss peaks only near it (26phys51)
+n \approx A + B/\lambda^2 \text{ inside a dark band}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the two-constant rule holds only far from every ringing pace (26phys52)
+\tfrac{\varepsilon - 1}{\varepsilon + 2} \text{ with the applied field only}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the neighbours add P/(3ε₀); the applied field alone gives ε − 1 = Nα/ε₀ (26phys55)
+\text{loss arc top at } \omega = \tau\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the top sits where ωτ = 1, so ω = 1/τ (26phys57)
+\text{a shorted capacitor stays empty}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; charge held in the slow branches comes out after the short and the voltage creeps back (26phys58)
+\varepsilon < 0, \text{ so the light goes in and fades}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; nothing travels in, so the light comes back; it is not swallowed (26phys59)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·phys5.11.1</span><span class="ph understand">understand</span>Which move above takes the field a molecule feels to be the applied field alone, and what does it miss in a dense material?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">26·phys5.12.1</span><span class="tagq">do</span>Choose a ringing pace, a brake and a strength for a single spring, and find the paces at which the real part of the gap factor is largest and smallest, and the pace at which the loss is largest.</div>
+  <div class="chq"><span class="chid">26·phys5.12.2</span><span class="tagq">make</span>Make up a loss arc from a material with two lagging times far apart, and draw what its points look like over all paces.</div>
+  <div class="chq"><span class="chid">26·phys5.12.3</span><span class="tagq">converse</span>A material that answers only after the push has its bend tied to its loss. Decide whether a measured bend number that fits a spring-sum fit everywhere proves the material has no loss band, and give a reason.</div>
+  <div class="chq"><span class="chid">26·phys5.12.4</span><span class="tagq">edge</span>Say what the neighbour-field rule gives as the give of the molecules times their density approaches three times the constant of empty space, and what that would mean for a real material.</div>
+  <div class="chq"><span class="chid">26·phys5.12.5</span><span class="tagq">open</span>Mixing rules fail when grains touch in long chains. Say what you would measure to tell when a mixture of two parts stops acting as either rule says.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r26phys4.html">← 26·phys4 · how sharp is a resonance?</a><a href="r26concl.html">26·∎ · the rung’s conclusion →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="85100f">The spring electron is the <b>Lorentz oscillator model</b>, ω_p the <b>plasma frequency</b>, the gap factor the <b>relative permittivity</b> or <b>dielectric constant</b>, the lean the <b>polarization</b>, the bend number the <b>refractive index</b>, colour spread <b>normal dispersion</b> and the wrong-way fall <b>anomalous dispersion</b>. The spring-sum fit is the <b>Sellmeier equation</b> and the two-constant rule <b>Cauchy’s equation</b>; the crown glass is BK7. A line’s share is its <b>oscillator strength</b>, and their sum the <b>Thomas-Reiche-Kuhn sum rule</b>. Bend and loss tied together are the <b>Kramers-Kronig relations</b>, the P a <b>Cauchy principal value</b>, and answering after the push <b>causality</b>. The give is the <b>polarizability</b>, the neighbours’ field the <b>Lorentz local field</b>, the rule the <b>Clausius-Mossotti relation</b>, at a light’s pace the <b>Lorentz-Lorenz equation</b>, and its gas form the <b>Gladstone-Dale relation</b>. The two mixing rules are the <b>Maxwell Garnett</b> and <b>Bruggeman</b> <b>effective medium approximations</b>. Lagging turns are <b>Debye relaxation</b>, the loss arc a <b>Cole-Cole plot</b>, the squashed arc the <b>Cole-Cole equation</b> and the skewed one the <b>Havriliak-Negami relaxation</b>. Creep-back is <b>dielectric absorption</b>, the power law the <b>Curie-von Schweidler law</b>. The ions’ band is the <b>Reststrahlen band</b>, ω_T and ω_L the <b>transverse</b> and <b>longitudinal optical phonon</b> frequencies, and the rule the <b>Lyddane-Sachs-Teller relation</b>. The clinging wave is a <b>surface plasmon polariton</b>, the dark slant <b>surface plasmon resonance</b> in the <b>Kretschmann configuration</b>, the thin field an <b>evanescent wave</b>, the magnetic push the <b>permeability</b>, and the backward-bending slab a <b>negative-index metamaterial</b> forming a <b>perfect lens</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="823f81">Augustin-Louis Cauchy gave his dispersion formula in 1836 and Wolfgang Sellmeier his in 1871. Ottaviano Mossotti in 1850 and Rudolf Clausius in 1879 gave the neighbour-field rule; Ludvig Lorenz in 1869 and Hendrik Lorentz in 1878 its form for light; John Gladstone and Thomas Dale the gas rule in 1863. Lorentz’s electron springs date from the 1890s. Rudolf Ladenburg brought in the line’s share in 1921, and Willy Thomas, Fritz Reiche and Werner Kuhn the sum rule in 1925. Ralph Kronig in 1926 and Hendrik Kramers in 1927 tied bend to loss. James Clerk Maxwell Garnett gave his mixing rule in 1904 and Dirk Bruggeman his in 1935. Peter Debye described lagging molecules from 1912; Kenneth and Robert Cole drew the arc in 1941, and Stephen Havriliak and Stanislaw Negami skewed it in 1966 and 1967. Jacques Curie measured creep currents in 1889 and Egon von Schweidler gave the power law in 1907. Heinrich Rubens and Ernest Nichols isolated the salt band in 1897; Russell Lyddane, Robert Sachs and Edward Teller gave their rule in 1941. Andreas Otto and Erich Kretschmann with Heinz Raether fed surface waves through a prism in 1968; Victor Veselago described negative-index slabs in 1968 and John Pendry the flat lens in 2000.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

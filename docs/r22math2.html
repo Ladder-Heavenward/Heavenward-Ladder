@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>22·math2 · Can a Weight Show a Goal Is Out of Reach?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r22math.html">← 22·math can a stack of books lean out forever?</a><a href="r22math3.html">next: 22·math3 how do you test a sum that the easy tests miss? →</a></p>
+  <div class="tags"><span class="tag vcls">puzzles and recreations</span><span class="tag math">22·math2 · mathematics</span></div>
+  <h1>Can a Weight Show a Goal Is Out of Reach?</h1>
+  <p data-pid="a5063e">Can a weight show a goal is out of reach? Joy plays peg solitaire, jumping one peg over another into a hole and lifting the peg jumped, and after an hour she still cannot leave her last peg where she wants it. Trying harder will not tell her whether it can be done. A colouring or a weight that no move can raise will: if the goal needs more than the start has, no play reaches it. This page colours a solitaire board, weighs an endless army of pegs with powers of the golden number and 22d’s endless sums, proves that a row of people passing coins must stop, and stops the same way whatever the order, and watches a jointed loop flipped dent by dent while its area climbs.</p>
+  <p class="gesture" data-pid="486b32">Look for a number that every move keeps, or that every move can only lower, or only raise. Work out its value at the start and at the goal. If the goal is on the wrong side of the start, the goal is out of reach; if the number is a whole number that falls with every move, play must stop.</p>
+</header>
+
+<section class="class step" data-step="22math21">
+  <h2 class="sthead"><span class="stno">22math21</span>Colours That Every Jump Keeps</h2>
+  <p data-pid="300a61">Joy’s board is a cross of 33 holes, full of pegs but for the middle. A move jumps a peg over a neighbour, along a row or a column, into an empty hole just beyond, and the jumped peg comes off. She wants to finish with a single peg. Where can it be?</p>
+  <p data-pid="1a9f91">Give each hole coordinates (x, y), the middle at (0, 0), and colour it by the remainder of x + y on dividing by 3 (4j7). Any three holes in a row or a column carry all three colours. A jump takes a peg off two of them and puts one on the third, so every colour’s count changes by one.</p>
+  <pre class="lines" data-k="ember" data-label="this page: colour counts at the start">
+\text{remainder } 0, 1, 2:\ \ 10,\ 11,\ 11 \text{ pegs} @@ the middle’s colour is short
+\text{a jump: } -1,\ -1,\ +1 @@ every count changes by one
+\text{so every count flips odd and even} @@ all three together
+\htmlClass{new}{\text{which counts agree never changes}} @@ two odd, the middle’s even
+  </pre>
+  <p data-pid="b42928">A single peg leaves its own colour at 1 and the other two at 0, so it must sit on the colour whose count differs from the other two: the middle’s colour. The colouring by x − y says the same. Both together leave only holes with x and y each a multiple of 3: the middle, and the four holes three steps from it along the arms.</p>
+<div class="eqline c6" data-tex="3 \mid x + y,\ 3 \mid x - y \Rightarrow 3 \mid 2x,\ 3 \mid 2y"></div>
+  <p data-pid="fe105c">From here on, a <i>keeper</i> is a number worked out from a position that no move changes. Colour-keeper technique: <b>colour the board so that every move changes the count of each colour in the same way, and the pattern of which counts agree in being odd or even is a keeper; a goal whose pattern differs from the start’s is out of reach.</b> A keeper rules goals out; it does not promise the rest. Each of the five holes can in fact be reached, but only play shows it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·math2.1.1</span><span class="ph understand">understand</span>How does a colouring of the board rule out some finishing holes, and why does it not show that the holes it allows can be reached?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22math22">
+  <h2 class="sthead"><span class="stno">22math22</span>Weights That No Jump Raises</h2>
+  <p data-pid="a498ef">Evita plays the same jumps on an endless board. Every hole on or below one line is filled, with as many pegs as she likes, and every hole above it is empty. How far above the line can she send one peg? Two pegs send one up a row, four send one up two rows, eight send one up three, and twenty send one up four. Five rows is out of reach, and a weight proves it.</p>
+  <p data-pid="59b84d">Fix the target five rows up. Weigh each hole by ωᵈ, where d is the number of grid steps from the target and ω is the positive root of ω² + ω = 1 (8i4), the golden number less one. Each grid step changes d by one, so a jump replaces pegs at two distances one apart by one peg a step further on.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what one jump does to the weight">
+\omega = \tfrac{\sqrt5 - 1}{2} \approx 0.618,\ \ \omega^2 + \omega = 1 @@ the quadratic formula (8i4)
+\omega^{d+2} + \omega^{d+1} \to \omega^d @@ toward: ωᵈ(ω² + ω) = ωᵈ, kept
+\omega^{d} + \omega^{d+1} \to \omega^{d+2} @@ away: falls
+\htmlClass{new}{\omega^{d} + \omega^{d\pm1} \to \omega^{d}} @@ across the target’s line: falls
+  </pre>
+  <p data-pid="243459">Now weigh every hole on or below the line. The row on the line lies five steps down from the target, and each hole to either side adds a step. Each row lower is one more step. Both are geometric sums (15i), and 1 − ω = ω² tidies them.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the whole half board">
+\omega^5\big(1 + 2(\omega + \omega^2 + \cdots)\big) = \omega^5 + 2\omega^4 @@ the top row; ω/(1 − ω) = 1/ω
+\tfrac{\omega^5 + 2\omega^4}{1 - \omega} = \omega^3 + 2\omega^2 @@ every row: divide by ω²
+= \omega(\omega^2 + \omega) + \omega^2 = \omega + \omega^2 = 1 @@ 
+\htmlClass{new}{\text{finitely many pegs: less than } 1 = \omega^0} @@ the target alone weighs 1
+  </pre>
+  <p data-pid="c1c292">Weight technique: <b>give every place a weight so that no move raises the total weight of the pieces; if the goal weighs more than any start that can be set up, the goal is out of reach.</b> Here the whole endless half board weighs exactly 1, the target alone weighs 1, and any finite army weighs less, so no finite army reaches the fifth row, though each lower row is reachable.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·math2.2.1</span><span class="ph understand">understand</span>How does a weight that no move raises prove a goal out of reach, and why must the weights be chosen so that a jump toward the goal keeps the total exactly?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22math23">
+  <h2 class="sthead"><span class="stno">22math23</span>Firing Piles Until Nothing Can Fire</h2>
+  <p data-pid="a9f612">Joy, Evita, Sarah, Claire and Randy sit in a row with coins. Anyone holding two or more coins may fire: pass one coin to each neighbour. A coin passed off either end of the row drops into a jar and leaves the game. Sarah, in the middle, starts with all six coins. Must the passing stop, and does the order of firing change how it ends?</p>
+  <p data-pid="6d5b72">Weigh seat i of n seats by i(n + 1 − i): with five seats, 5, 8, 9, 8, 5, and the jar 0 at both ends. A firing at seat i takes two coins of weight w(i) and puts one at each neighbour. The weights lie on a parabola, so the change is the same at every seat.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the weight falls by two">
+w(i) = i(n + 1 - i),\ \ w(0) = w(n + 1) = 0 @@ the jar weighs nothing
+w(i - 1) + w(i + 1) - 2w(i) = -2 @@ a firing at seat i
+\text{start: } 6 \cdot 9 = 54 @@ six coins on Sarah’s seat
+\htmlClass{new}{\text{at most } 27 \text{ firings}} @@ a whole number, never below 0
+  </pre>
+  <p data-pid="90cbe5">Falling-weight technique: <b>if every move lowers a whole-number weight that cannot go below 0, play must stop, after at most the start’s weight over the least fall.</b> Played out, Sarah’s six coins stop after 14 firings, with one coin each for Joy, Evita, Claire and Randy, none for Sarah, and two in the jar.</p>
+  <p data-pid="442b00">The order does not matter. Firing one seat only adds coins to the others, so a seat that can fire stays able to until it fires. So whatever seat fires first in one complete play fires at some time in any other complete play, and can be moved to the front of it; induction (4c) on the number of firings finishes it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why any order ends the same">
+\text{seat } i \text{ can fire} \Rightarrow \text{it can until it fires} @@ others only add coins
+\text{play B must fire } i \text{ somewhere} @@ else B never stopped
+\text{move that firing to the front of B} @@ every firing before it stays allowed
+\htmlClass{new}{\text{same firings, same end}} @@ induction (4c) on the rest
+  </pre>
+  <p data-pid="49404a">Any-order technique: <b>when firing one place never stops another place firing, every complete play fires each place the same number of times and ends in the same position.</b> Counting the still positions that keep coming back as coins are added one at a time, on a network of seats of any shape, needs rung 42’s trees and rung 27’s matrices.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·math2.3.1</span><span class="ph understand">understand</span>Why must firing stop when every firing lowers a whole-number weight, and why does every order of firing end in the same position?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22math24">
+  <h2 class="sthead"><span class="stno">22math24</span>Flipping Dents Until a Loop Bulges</h2>
+  <p data-pid="1ba41a">Randy lays a loop of rods, hinged at the corners, flat on the lawn. The loop has a dent: a stretch of rods that bends inward. He flips that stretch over the straight line joining its two ends, so the dent now bulges out. Another dent may appear. Can he go on flipping for ever?</p>
+  <p data-pid="f9fb9f">From here on, a polygon’s <i>wrap</i> is the shortest loop round it, as a rubber band stretched round its corners would lie, and a polygon <i>bulges</i> when it is its own wrap. A <i>dent</i> is a region between the polygon and a stretch of the wrap that is not a side; that stretch is its <i>lid</i>.</p>
+  <p data-pid="a702ce">A flip keeps every distance (20d3), so the rods keep their lengths. The flipped stretch lies outside the old wrap, so the dent’s area is added twice: once filling the dent, once in the new bulge. Every point of the loop is within half the loop’s length of any corner, so the area has a ceiling.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what each flip does">
+A_{\text{new}} = A + 2D @@ D: the dent’s area
+A \le \pi \big(\tfrac{P}{2}\big)^2 @@ P: the loop’s length, kept
+A_k \text{ climbs with a ceiling: settles} @@ the climb technique (22a2)
+\htmlClass{new}{2D_1 + 2D_2 + \cdots \text{ settles, so } D_k \to 0} @@ the shrink technique (22d2)
+  </pre>
+  <p data-pid="1ec58d">Climbing-weight technique: <b>if every move raises a weight that has a ceiling, the weights settle and the gains head to 0; flipping dents keeps the rods’ lengths and raises the area, so the dents flipped grow ever smaller.</b> That is less than stopping: gains that head to 0 can still go on for ever. In fact every run of flips does stop, at a loop that bulges, but the proof is long and its first version had gaps. The count of flips can be as large as you like, even for a loop of four rods.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·math2.4.1</span><span class="ph understand">understand</span>What does an area that climbs under a ceiling prove about a long run of dent flips, and why is that not yet a proof that the flipping stops?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22math25">
+  <h2 class="sthead"><span class="stno">22math25</span>Moves to Watch Out For</h2>
+  <p data-pid="452479">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{enough pegs, so enough weight for any row}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the whole endless half board weighs only 1, what the target alone needs (22math22)
+\text{no jump raises the weight, so every jump keeps it}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a jump away from the target, or across its line, lowers it (22math22)
+\text{the colours allow a hole, so play reaches it}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a keeper rules goals out and promises nothing; only play shows the rest (22math21)
+\text{fire in another order, end somewhere else}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; a seat able to fire stays able, so every complete play fires the same (22math23)
+\text{the area settles, so the flips stop}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; settling only makes the gains head to 0; stopping needs a longer proof (22math24)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·math2.5.1</span><span class="ph understand">understand</span>Which move above reads a weight that never rises as one that never changes, and which kind of jump shows the difference?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">22·math2.6.1</span><span class="tagq">do</span>Find the fewest pegs on or below the line that send one peg up two rows, play it out, and check the total weight at each jump.</div>
+  <div class="chq"><span class="chid">22·math2.6.2</span><span class="tagq">make</span>Make a weight of your own for a game of moves, so that no move raises it, and use it to prove some position out of reach.</div>
+  <div class="chq"><span class="chid">22·math2.6.3</span><span class="tagq">converse</span>If the goal weighs no more than the start, must the goal be reachable? Find a position the weights allow that play cannot reach.</div>
+  <div class="chq"><span class="chid">22·math2.6.4</span><span class="tagq">edge</span>Play the game where you take one card from every pile to make a new pile, with a count of cards that is not a sum of the first few whole numbers, and describe where it ends up and why it must.</div>
+  <div class="chq"><span class="chid">22·math2.6.5</span><span class="tagq">open</span>Is there a quick rule that tells, for any start on any finite board, whether solitaire can leave one peg? Say what such a rule would have to do, and why keepers and weights alone may not be enough.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r22math.html">← 22·math · can a stack of books lean out forever?</a><a href="r22math3.html">22·math3 · how do you test a sum that the easy tests miss? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="a19e5c">The game is <b>peg solitaire</b>, on the <b>English board</b> of 33 holes; a keeper is an <b>invariant</b>, and the colour argument the <b>rule of three</b> for solitaire. The endless army is <b>Conway’s soldiers</b>, its weight a <b>pagoda function</b> or <b>potential</b>, and ω is the reciprocal of the <b>golden ratio</b>. Passing coins is the <b>chip-firing game</b>, also called the <b>abelian sandpile</b>, the jar is a <b>sink</b>, and the any-order fact is the <b>abelian property</b>; the spending game on a network is the <b>dollar game</b>, the count of still positions is given by <b>spanning trees</b>, and taking a card from every pile is <b>Bulgarian solitaire</b>. The wrap is the <b>convex hull</b>, a polygon that bulges is <b>convex</b>, a dent is a <b>pocket</b>, and flipping it is a <b>pocket flip</b>; that flips always stop carries the names of Erdős and Nagy.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="9f7cb4">Peg solitaire was played at the court of Louis XIV by the 1690s. John Conway devised his soldiers and their weight in 1961. Per Bak, Chao Tang and Kurt Wiesenfeld studied sandpiles in 1987, Anders Björner, László Lovász and Peter Shor the chip-firing game in 1991, and Norman Biggs the dollar game; Martin Gardner wrote about Bulgarian solitaire in 1983, and Jørgen Brandt proved where it ends in 1982. Paul Erdős asked about flipping pockets in 1935, Béla Nagy gave a proof in 1939, and later writers found gaps in it and gave full proofs; Branko Grünbaum surveyed the history in 1995.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

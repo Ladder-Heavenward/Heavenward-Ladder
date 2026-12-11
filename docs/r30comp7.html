@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30·comp7 · How Do You Weigh a Risk Before It Happens?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r30comp6.html">← 30·comp6 how does a site guess what you’ll like next?</a><a href="r30comp8.html">next: 30·comp8 how can a computer breed a solution? →</a></p>
+  <div class="tags"><span class="tag vcls">algorithms</span><span class="tag comp">30·comp7 · computing</span></div>
+  <h1>How Do You Weigh a Risk Before It Happens?</h1>
+  <p data-pid="e11331">How do you weigh a risk before it happens? A club that keeps its members’ list on a home computer, a shop moving its orders to a new system, a team that must be back at work within hours of a failed disk: each must decide what to guard first and what to pay for, before anything has gone wrong. This page gives a chance to every leaf of 7crypt21’s tree of ways in, scores threats on five heads and checks each asset against six properties, reads how many flaws are left in a program off 24l’s S-curve, prices three ways to switch to a new system by 30g1’s averages, works out the most data a backup scheme can lose and the longest it can leave you down, and lays out a data project so that its last check is honest.</p>
+  <p class="gesture" data-pid="2c3f03">Break the bad outcome into parts you can judge one at a time. Join the parts by and and or, and work their chances up the tree; or rate each on fixed heads and rank the list. Then price each plan as its sure cost plus the chance of each failure times what that failure costs, strike the plans that miss a hard limit, and take the cheapest of the rest. Keep one check aside, untouched, for the end.</p>
+</header>
+
+<section class="class step" data-step="30comp71">
+  <h2 class="sthead"><span class="stno">30comp71</span>A Tree of Ways In, With Chances</h2>
+  <p data-pid="a5da0e">Jean keeps the chess club’s members’ list on her home computer. She asks how someone who should not see it could read it. Her tree has three branches under an any-of top: guess her password; send her a false sign-in page and have her type it; or find the backup drive left out and unlocked. 7crypt21 priced such a tree in effort, adding along all-of steps and taking the least of any-of steps. Here each leaf gets a chance instead.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s tree, chances worked up">
+\text{guess the password: } 0.02 @@ a leaf
+\text{false page: } 0.1 \times 0.5 = 0.05 @@ all-of: page opened, then typed
+\text{drive: } 0.1 \times 0.3 = 0.03 @@ all-of: left out, then unlocked
+1 - 0.98 \times 0.95 \times 0.97 \approx 0.097 @@ any-of: at least one (30l2)
+\htmlClass{new}{\text{drive locked: } 1 - 0.98 \times 0.95 \approx 0.069} @@ the cheapest fix first
+  </pre>
+  <p data-pid="1d9719">An all-of step multiplies its chances and an any-of step uses 30l2’s at-least-one, exactly as 7eng4’s fault tree did, and for the same reason: only when the leaves happen independently. Where one slip opens two leaves at once, such as a password written on the drive’s label, the product is wrong (7eng5).</p>
+  <p data-pid="a467a1">Leaves are easy to miss. So the tree is grown from a fixed list of six kinds of threat, asked of every part of the system in turn: someone pretends to be someone else; someone alters what is stored or sent; someone denies having done what they did; something is shown to the wrong person; the service is blocked for those who need it; someone gains powers they were never given. From here on, these are the <i>six threat questions</i>.</p>
+  <p data-pid="0a7664">Threat-tree technique: <b>write the unwanted goal at the top, grow its leaves by asking the six threat questions of each part, join them by all-of and any-of steps, give each leaf a chance, and work up: an all-of step takes the product and an any-of step one less the product of the misses, for leaves that happen independently; the fix worth most is the one that lowers the top chance most for its cost.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·comp7.1.1</span><span class="ph understand">understand</span>How are chances worked up a tree of ways in, and what must be true of the leaves for the products to be right?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30comp72">
+  <h2 class="sthead"><span class="stno">30comp72</span>Five Heads, Averaged and Ranked</h2>
+  <p data-pid="0b2095">Mike’s team runs a small shop’s website. They list three threats and score each from 1 to 10 on five heads: how much damage it does, how surely it can be done again, how easy it is to do, how many users it touches, and how easy it is to find. A high score is the worse end. Each threat’s score is the average of its five.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>threat</th><th>damage</th><th>again</th><th>ease</th><th>users</th><th>found</th><th>average</th></tr>
+    <tr><th>password list readable</th><td>8</td><td>10</td><td>7</td><td>10</td><td>5</td><td>8.0</td></tr>
+    <tr><th>price changed in the order form</th><td>6</td><td>9</td><td>6</td><td>3</td><td>7</td><td>6.2</td></tr>
+    <tr><th>site flooded until it stops</th><td>5</td><td>4</td><td>3</td><td>10</td><td>8</td><td>6.0</td></tr>
+  </table></div>
+  <p data-pid="6e08d0">7logi31 multiplied three scores; this list averages five. An average lets one high head be pulled down by low ones, so the same warning holds: the scores are ranks, not amounts, and a threat with a 10 for damage gets its own look whatever its average. From here on, a <i>five-head score</i> is the average of the five.</p>
+  <p data-pid="c4328b">A score says how bad a threat is; a second list says what it harms. For each thing kept, ask six questions: is it kept secret, kept in the right hands, kept unaltered, kept genuine, there when needed, and still usable? A backup made unreadable by a lost key is secret, in hand, unaltered and genuine, and useless; only the sixth question catches it.</p>
+  <p data-pid="2e1c82">Five-head technique: <b>score each threat from 1 to 10 on damage, repeatability, ease, users touched and ease of finding, average the five, and work down the list from the top; and check each thing kept against six properties, secret, in hand, unaltered, genuine, available and usable, since a threat may break one property and leave the others whole.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·comp7.2.1</span><span class="ph understand">understand</span>Why does averaging five scores call for the same warning as multiplying three, and what can the sixth property catch that the others miss?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30comp73">
+  <h2 class="sthead"><span class="stno">30comp73</span>Flaws Found Along an S-Curve</h2>
+  <p data-pid="0181e4">Claire’s team keeps a running count of the flaws found in a picture viewer since its release. At first few people use it and few flaws turn up; then many people use it and flaws come fast; at last the easy ones are gone and the count flattens. That is the shape of 24l’s logistic curve, with a ceiling K: the number of flaws that will ever be found.</p>
+<div class="eqline c6" data-tex="P(t) = \tfrac{K}{1 + C e^{-rt}}"></div>
+  <p data-pid="fb3fb9">Three yearly counts fix the curve. By 24l3, the reciprocal u = 1/P closes on 1/K, its gap shrinking by the same factor q = e^(−r) each year. So the differences of u shrink by q too, and summing them as a geometric sum (22e) gives where u ends.</p>
+  <pre class="lines" data-k="ember" data-label="this page: counts 5, 10, 19 at the end of years 0, 1, 2">
+u = 0.2,\ 0.1,\ 0.0526 @@ one over each count
+q = \tfrac{0.0474}{0.1} \approx 0.474,\ \ r \approx 0.75 @@ the differences shrink by q
+\tfrac1K = 0.2 - \tfrac{0.1}{1 - 0.474} \approx 0.01 @@ u falls by 0.1, then 0.1q, ...
+K \approx 100:\ \text{about } 81 \text{ still to find} @@ 
+\htmlClass{new}{\text{fastest at } P = 50:\ \tfrac{rK}{4} \approx 19 \text{ a year}} @@ in about four years
+  </pre>
+  <p data-pid="e8b1fb">S-curve technique: <b>fit the running count of flaws found in a program to a logistic curve, from three counts at equal spacing by the reciprocal’s shrinking gaps; the ceiling K is the number that will ever be found, K less the count is the number left, and the finding rate peaks at rK/4 when half of K have been found.</b> The curve counts finding, not flaws: if fewer people look, the count flattens early and the ceiling reads low.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·comp7.3.1</span><span class="ph understand">understand</span>How do three equally spaced counts fix an S-curve of flaws found, and why may the ceiling it gives read too low?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30comp74">
+  <h2 class="sthead"><span class="stno">30comp74</span>Switching at Once, Side by Side, or in Parts</h2>
+  <p data-pid="35e06c">Evita’s library moves its loans records to a new system. It can switch over one weekend; run old and new side by side for a month, keying every loan twice; or move one branch at a time. The team guesses the new system fails at its first going live with chance 0.2, and less after that.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>plan</th><th>sure cost</th><th>chance × cost of failing</th><th>expected cost</th></tr>
+    <tr><th>at once</th><td>2,000</td><td>0.2 × 50,000</td><td>12,000</td></tr>
+    <tr><th>side by side</th><td>15,000</td><td>0.2 × 5,000</td><td>16,000</td></tr>
+    <tr><th>in four parts</th><td>6,000</td><td>0.2 × 12,500 + 3 × 0.05 × 12,500</td><td>10,375</td></tr>
+  </table></div>
+  <p data-pid="20ed4d">At once is cheap to do and dear to fail: a whole system down with no old one to fall back on. Side by side costs the double work, but a failure is caught while the old system still runs. In parts, a failure hits one branch, and the first branch’s troubles are fixed before the next. Each line is 30g1’s average adding: the sure cost plus each chance times its cost (5logi71).</p>
+  <p data-pid="b9e379">Change one guess and the order turns. If a failed switch would lose records that cannot be keyed again, at once might cost 400,000 to fail and become 82,000; the side-by-side run, at 16,000, is then the cheap plan, and the dearest failure deserves a look by its cost alone, since it can be tried only once.</p>
+  <p data-pid="8dc551">Changeover technique: <b>price each way of switching, at once, side by side or in parts, as its sure cost of double or staged work plus the chance of each failure times what that failure costs, and take the least; at once is cheapest when failures are rare and mendable, side by side when a failure would be ruinous, and in parts when each part’s lessons lower the next part’s chance of failing.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·comp7.4.1</span><span class="ph understand">understand</span>What does running old and new side by side buy for its double work, and when is switching at once the cheaper plan?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30comp75">
+  <h2 class="sthead"><span class="stno">30comp75</span>How Much Lost, and How Long Down</h2>
+  <p data-pid="0ecb3b">Terry’s shop keeps its orders on one server. 4comp26 chose which tape goes out each night and 4comp27 counted the tapes a restore needs; Terry now asks two questions of any scheme. If the server dies, how many hours of orders can be lost? And how long until the shop is taking orders again? His limits are two hours lost and five hours down.</p>
+  <pre class="lines" data-k="ember" data-label="this page: copies every hour to a disk at a second site">
+\text{lost} \le 1 \text{ h between copies} + 0.25 \text{ h to land} @@ dies just before a copy lands
+\text{down} = 1 \text{ h to notice} + \tfrac{300 \text{ GB}}{100 \text{ GB an hour}} @@ 
+= 4 \text{ h} @@ within five
+\htmlClass{new}{\text{average lost} = \tfrac12 + 0.25 \text{ h}} @@ a failure time spread evenly (30m)
+  </pre>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>scheme</th><th>most lost</th><th>most down</th><th>a month</th><th>meets both?</th></tr>
+    <tr><th>nightly tape</th><td>25 h</td><td>7 h</td><td>100</td><td>no</td></tr>
+    <tr><th>disk copy every 6 h</th><td>6.25 h</td><td>4 h</td><td>300</td><td>no</td></tr>
+    <tr><th>disk copy every hour</th><td>1.25 h</td><td>4 h</td><td>500</td><td>yes</td></tr>
+    <tr><th>a live standby copy</th><td>seconds</td><td>0.25 h</td><td>2,000</td><td>yes</td></tr>
+  </table></div>
+  <p data-pid="b8335d">From here on, the <i>loss limit</i> is the most data, counted in time, a scheme may lose, and the <i>down limit</i> the longest it may leave the work stopped. A written plan names both limits, the scheme chosen, who does what on the day, and when the restore was last tried for real.</p>
+  <p data-pid="7cac37">Recovery technique: <b>for each backup scheme, the most data lost is the time between finished copies plus the time a copy takes to land, and the longest outage is the time to notice and set up plus the size over the restore rate; strike every scheme that breaks the loss limit or the down limit, and take the cheapest left.</b> A failure at an even-spread moment loses half the copy interval on average, but the limits are set on the worst case.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·comp7.5.1</span><span class="ph understand">understand</span>From what two quantities of a backup scheme do the most data lost and the longest outage come, and how is the scheme then chosen?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30comp76">
+  <h2 class="sthead"><span class="stno">30comp76</span>A Data Project, Checked on Data Kept Aside</h2>
+  <p data-pid="9c0aa1">Joy’s shop wants to guess which customers will come back within a year, from its records of past visits. Before anyone looks at the records, a fair draw (6stat1) splits them into a part to learn from and a part locked away. Then the work runs in five stages: sample, explore, modify, model and assess.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s five stages">
+\text{sample: draw and lock away } 500 \text{ records} @@ a fair split, made first
+\text{explore: plots and counts} @@ the learning part only
+\text{modify: clean, join, make new columns} @@ 
+\text{model: } 20 \text{ tried; best right } 80\% \text{ of the time} @@ on the learning part
+\htmlClass{new}{\text{assess: } 71\% \pm 4\% \text{ on the locked } 500} @@ width from 30q3
+  </pre>
+  <p data-pid="a8b763">The best of twenty models looks better on the data that chose it than it is, for the same reason that 30s warned of many comparisons tried before one is reported. The locked part played no part in the choosing, so its share right is a fair sample estimate (30q1), with width about the root of 0.71 × 0.29 over 500, near 0.02.</p>
+  <p data-pid="f21440">A wider form of the same plan adds a stage before and a stage after: first write down what the business needs and what counts as success, and last put the model to work and watch it. From here on, the <i>locked part</i> is the data set aside by a fair draw before any exploring.</p>
+  <p data-pid="1079e0">Five-stage technique: <b>run a data project as sample, explore, modify, model and assess, locking a fair-drawn part away before any exploring and using it once, at the end, to judge the chosen model; a score on the data that chose the model flatters it, and the locked part’s score is a fair estimate with the width of 30q.</b> 30comp6 kept photos aside for the same reason.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·comp7.6.1</span><span class="ph understand">understand</span>Why must the part kept aside be drawn before any exploring, and why does a model look better on the data that chose it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30comp77">
+  <h2 class="sthead"><span class="stno">30comp77</span>Moves to Watch Out For</h2>
+  <p data-pid="05160a">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{any-of step: add the leaf chances}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; at least one is one less the product of the misses; adding counts overlaps twice (30comp71)
+\text{leaves sharing one slip, multiplied}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the product needs leaves that happen independently (30comp71)
+\text{average } 8 \text{ is twice as bad as } 4\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the scores are ranks, not amounts; a 10 for damage gets its own look (30comp72)
+\text{the count flattened, so the program is clean}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the curve counts finding; fewer people looking flattens it too (30comp73)
+\text{copies every hour, so at most an hour lost}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; add the time a copy takes to land (30comp75)
+\text{judge the model on the data that chose it}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; lock a fair-drawn part away first and use it once, at the end (30comp76)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·comp7.7.1</span><span class="ph understand">understand</span>Which move above treats ranked scores as amounts, and what does the page say to do with a single extreme score?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">30·comp7.8.1</span><span class="tagq">do</span>Draw a tree of ways in for something you keep, give its leaves chances, work the top chance up, and find which single fix lowers it most.</div>
+  <div class="chq"><span class="chid">30·comp7.8.2</span><span class="tagq">make</span>Make up three ways of switching to a new system with costs and chances of failing, and find the cost of failing at which the cheapest plan changes.</div>
+  <div class="chq"><span class="chid">30·comp7.8.3</span><span class="tagq">converse</span>A scheme that meets both the loss limit and the down limit is chosen. Decide whether a scheme that is cheaper on average but breaks one limit could ever be the better choice, and give a reason.</div>
+  <div class="chq"><span class="chid">30·comp7.8.4</span><span class="tagq">edge</span>Say what an S-curve fit of flaws found can tell when only the first few counts are in, and why its ceiling is least trustworthy then.</div>
+  <div class="chq"><span class="chid">30·comp7.8.5</span><span class="tagq">open</span>A model is judged once on data locked away. Say how the judgement should change when the world the model will meet drifts away from the world the data came from, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r30comp6.html">← 30·comp6 · how does a site guess what you’ll like next?</a><a href="r30comp8.html">30·comp8 · how can a computer breed a solution? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="5072d6">A tree of ways in is an <b>attack tree</b>, and drawing one is <b>threat modelling</b>. The six threat questions are the <b>STRIDE</b> list: <b>spoofing</b>, <b>tampering</b>, <b>repudiation</b>, <b>information disclosure</b>, <b>denial of service</b> and <b>elevation of privilege</b>. The five-head score is the <b>DREAD</b> model: <b>damage</b>, <b>reproducibility</b>, <b>exploitability</b>, <b>affected users</b> and <b>discoverability</b>. The six properties are the <b>Parkerian hexad</b>: <b>confidentiality</b>, <b>possession or control</b>, <b>integrity</b>, <b>authenticity</b>, <b>availability</b> and <b>utility</b>; its first, third and fifth are the older <b>CIA triad</b>. The S-curve of flaws found is the <b>logistic model of Alhazmi and Malaiya</b>, one <b>vulnerability discovery model</b>. The three ways of switching are <b>big bang adoption</b>, <b>parallel adoption</b> and <b>phased adoption</b>. The loss limit is the <b>recovery point objective</b> (RPO) and the down limit the <b>recovery time objective</b> (RTO); a live standby copy is <b>real-time recovery</b> or <b>mirroring</b>, and the written plan an <b>information system contingency plan</b>. The five stages are <b>SEMMA</b>: <b>sample</b>, <b>explore</b>, <b>modify</b>, <b>model</b>, <b>assess</b>; the wider six-stage plan is <b>CRISP-DM</b>, with <b>business understanding</b> first and <b>deployment</b> last; the locked part is the <b>test set</b> or <b>holdout set</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="a0a151">Bruce Schneier set out attack trees in 1999, after fault trees of the early 1960s. Loren Kohnfelder and Praerit Garg wrote the STRIDE list at Microsoft in 1999, and DREAD came from the same company in the early 2000s. Donn Parker proposed his six properties in 1998. Omar Alhazmi and Yashwant Malaiya published their logistic model of flaws found in 2005. SAS Institute named SEMMA in the late 1990s, and a group of companies published CRISP-DM in 1999 and 2000. Recovery point and recovery time objectives grew up in disaster-recovery planning in the 1980s and 1990s, and NIST’s contingency planning guide set out the written plan.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

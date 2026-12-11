@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30·eng2 · How Do You Find the Best Shape?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r30elec.html">← 30·elec how faint a signal can still be found?</a><a href="r30eng3.html">next: 30·eng3 how likely is it to fail when needed? →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">30·eng2 · engineering</span></div>
+  <h1>How Do You Find the Best Shape?</h1>
+  <p data-pid="edfa24">How do you find the best shape? 30eng found the best can by one multiplier. Real shapes have thousands of choices: the size of every bar, where metal goes in a plate, how the cross-section of a fast craft rises and falls, how hard a rocket burns at each moment. This page resizes members until each works at its limit, finds the lightest layout of bars and the best spread of metal in a plate, picks the smoothest area curve for a body faster than sound, schedules a rocket’s thrust to climb highest, and splits a design shared by two teams into two easy halves joined by a price. 30eng’s multiplier, 29g’s best path and 29elec2’s shadow prices do the work.</p>
+  <p class="gesture" data-pid="209e1e">At the best design, nothing can be moved to gain: every member works at its limit, every cell of metal saves the same per gram, every moment of burning is worth what it costs. Write the goal and the limits, price each limit, and read off the rule that the prices impose. When the whole is too hard, copy a variable, let each part work on its own copy, and let a price pull the copies together.</p>
+</header>
+
+<section class="class step" data-step="30eng21">
+  <h2 class="sthead"><span class="stno">30eng21</span>Resize Each Bar to Its Limit</h2>
+  <p data-pid="2d947f">Mike hangs a sign of weight W from two steel rods side by side, joined at the sign so that they stretch together. One rod is L long; the other is 2L long, because it reaches a higher beam. Steel may carry at most a stress σₐ, and Mike wants the least steel. The plain rule: give each rod the area that brings its stress to the limit, recompute the forces, and repeat.</p>
+  <p data-pid="50c3ad">Each rod stretches by its force times its length over E times its area, and both stretch the same δ. So each rod’s stress is Eδ over its own length, whatever the areas: the short rod always works twice as hard as the long one. Resizing by stress over limit therefore shrinks the long rod against the short one every round.</p>
+  <pre class="lines" data-k="ember" data-label="this page: resizing, A ← A × σ/σₐ">
+\sigma_1 = E\delta/L,\ \ \sigma_2 = E\delta/(2L) @@ the same stretch
+\sigma_2 = \tfrac12 \sigma_1 \text{ whatever the areas} @@ 
+A_2/A_1:\ 1 \to \tfrac12 \to \tfrac14 \to \cdots @@ each round halves it
+\htmlClass{new}{\text{short rod alone: steel } WL/\sigma_a} @@ the long rod withers
+  </pre>
+  <p data-pid="05e697">The short rod alone uses half the steel the long rod alone would. From here on, a design is <i>fully stressed</i> when every member left in it works at its limit under some load. Full-stress technique: <b>resize each member in proportion to its stress over the allowed stress, recompute the forces, and repeat; where the forces do not depend on the sizes one round is enough, elsewhere the forces shift as the sizes change and members that cannot reach their limit wither away; the result is often, though not always, the lightest, since limits on sag, on buckling or under several loads can make a lighter design that is not fully stressed.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·eng2.1.1</span><span class="ph understand">understand</span>Why does resizing every member by its stress over the allowed stress make some members wither away, and when is a fully stressed design not the lightest?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30eng22">
+  <h2 class="sthead"><span class="stno">30eng22</span>The Lightest Layout of Bars</h2>
+  <p data-pid="33d996">Jean must carry a load W hung at a point L out from a wall, with two straight bars pinned to the wall, one above the point and one below, each at angle θ to the level. Each bar fully stressed needs a volume of its force times its length over σₐ, so the steel of a fully stressed frame is the sum of |force| × length over σₐ. The forces come from 18strc4’s joints.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two bars at ±θ">
+F = \tfrac{W}{2\sin\theta} \text{ in each} @@ one pulls, one pushes (18strc4)
+V = 2 \cdot \tfrac{F}{\sigma_a} \cdot \tfrac{L}{\cos\theta} = \tfrac{2WL}{\sigma_a \sin 2\theta} @@ 
+\htmlClass{new}{\text{least at } \theta = 45^\circ:\ V = 2WL/\sigma_a} @@ sin 2θ = 1
+  </pre>
+  <p data-pid="8c6719">The best two bars meet at right angles, one pulling and one pushing. A floor shows why no frame can do better. Give the whole region a small stretch that lengthens or shortens every line by a share between −ε and ε. The work the bars’ forces do on it equals the work the load does, and each bar’s part is at most |F| ε L.</p>
+  <pre class="lines" data-k="ember" data-label="any frame, any small stretch with every share within ε">
+\textstyle\sum F_i\, e_i L_i = W u @@ the bars’ work is the load’s
+\le \varepsilon \textstyle\sum |F_i| L_i @@ every |eᵢ| ≤ ε
+\htmlClass{new}{V = \textstyle\sum |F_i| L_i / \sigma_a \ge W u / (\varepsilon \sigma_a)} @@ equal when bars run along ±ε
+  </pre>
+  <p data-pid="3cab32">For Jean’s wall, the shear that lengthens every line slanting down from the wall at 45° by the share ε, and shortens every line slanting up by ε, moves the load point down u = 2εL, so the floor is 2WL/σₐ: the two bars meet it. Lightest-layout technique: <b>a fully stressed frame needs material Σ|F|L/σₐ, so its weight is set by its layout; any small stretch with every share between −ε and ε gives a floor, the load’s work over εσₐ, below which no frame can go, and the lightest layout lays its bars along two families of lines crossing at right angles, pulling along the stretched one and pushing along the shortened one, where the floor is met.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·eng2.2.1</span><span class="ph understand">understand</span>Why is the material of a fully stressed frame fixed by its layout alone, and what floor shows that no layout can be lighter than the best?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30eng23">
+  <h2 class="sthead"><span class="stno">30eng23</span>Metal Where It Works Hardest</h2>
+  <p data-pid="751e3c">Claire designs a bracket cut from a plate to hold a shelf, with as little metal as possible. She divides the plate into a grid of small cells and gives each cell a density ρ from 0, empty, to 1, solid, with the total metal fixed. From here on, the <i>give</i> is the work the load does as the bracket yields under it; the stiffest bracket has the least give.</p>
+  <p data-pid="278291">A cell’s stiffness is set at ρ³ times solid’s, so a half-full cell costs half the metal and gives an eighth of the stiffness, and in-between cells are poor value. 30eng1’s best-point technique, with the one limit on total metal, says that at the best layout every part-full cell saves the same give for each unit of metal added: the multiplier λ, the price of metal (30eng2).</p>
+  <pre class="lines" data-k="ember" data-label="any grid of cells">
+C = \textstyle\sum_e \rho_e^3\, c_e @@ cₑ: the cell’s share at full stiffness
+-\partial C/\partial \rho_e = 3\rho_e^2\, c_e @@ give saved per unit of metal
+3\rho_e^2\, c_e = \lambda \text{ in each part-full cell} @@ best point (30eng1)
+\htmlClass{new}{\rho_e \leftarrow \rho_e \sqrt{3\rho_e^2 c_e / \lambda}} @@ clipped to 0 to 1; λ keeps the metal fixed
+  </pre>
+  <p data-pid="0c6afd">Finding each cell’s stretch for a given layout is a grid of many equations, the finite elements that rung 33 carries; the computer solves it, updates every cell, and repeats until the layout settles. The bars and holes that appear often follow footing 2’s crossing lines. Metal-where-it-works technique: <b>divide the design space into cells, each with a density from 0 to 1 and a stiffness that grows as a power of it, fix the total material, and repeat: find the cells’ stretch, then raise the density where the give saved per unit of material is above the price and lower it where below, keeping the total fixed; at the best layout every part-full cell saves the same, and the power pushes cells toward empty or full.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·eng2.3.1</span><span class="ph understand">understand</span>Why does making stiffness grow faster than density push a grid of cells toward empty and full, and what is equal in every part-full cell of the best layout?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30eng24">
+  <h2 class="sthead"><span class="stno">30eng24</span>The Least-Drag Area Curve</h2>
+  <p data-pid="ea0968">Randy shapes a slender research craft to fly faster than sound, 60 m long, with a fixed volume inside. 23aero6 showed that its wave drag depends mainly on its area curve S(x), which must be smooth. How smooth, and which curve is best?</p>
+  <p data-pid="f79e6a">For a slender body the drag is a double sum over pairs of stations: the bend S″ at one times the bend at the other, weighted by the log of their distance. A kink in S, a sudden change in its slope, makes S″ a spike, and a spike against itself sits at distance 0, where the log has no floor: the drag has no limit. So the area curve must have no kink in its slope, not merely no jump. Among bodies pointed at both ends with a given length and volume, one curve gives the least drag.</p>
+<div class="eqline c6" data-tex="D/q = -\tfrac{1}{2\pi}\iint S''(x)\,S''(\xi)\,\ln|x - \xi|\,dx\,d\xi"></div>
+  <pre class="lines" data-k="ember" data-label="the least-drag curve, length L">
+S(x) = S_{\max}\big(4x(L - x)/L^2\big)^{3/2} @@ 
+V = \tfrac{3\pi}{16}\, S_{\max} L @@ x = L(1 + t)/2, t = sin u
+D/q = \tfrac{9\pi}{2}\, S_{\max}^2 / L^2 @@ 
+L = 60,\ S_{\max} = 10:\ V \approx 353\ \text{m}^3 @@ this page
+\htmlClass{new}{D/q \approx 0.39\ \text{m}^2} @@ 
+  </pre>
+  <p data-pid="6f33ef">For a given volume the drag goes as V²/L⁴, so a longer body holding the same volume pays far less. The proof that this curve is least needs the double sum written as a series of turnings, which rung 32 carries. On a wing, the same idea adds pods on top or behind the thickest part, shaped so that the area curve of wing and body together comes closer to the smooth one. Least-drag-curve technique: <b>a slender body’s wave drag is a double sum of the area curve’s bends against each other, so the curve must have no kinks; for a body pointed at both ends with a given length and volume the least drag comes from the area curve S = S_max(4x(L − x)/L²)^(3/2), whose drag is 9πS_max²/(2L²) times the dynamic pressure, and other shapes are improved by filling or trimming their area curves toward it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·eng2.4.1</span><span class="ph understand">understand</span>Why must the area curve of a body faster than sound have no kinks in its slope, and what fixes the drag of the least-drag curve?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30eng25">
+  <h2 class="sthead"><span class="stno">30eng25</span>Burn, Throttle, Coast</h2>
+  <p data-pid="13ddfc">Terry’s sounding rocket carries instruments as high as it can on a fixed load of fuel. Burning everything at once wastes least against gravity, which takes g of speed every second of the climb; but a fast rocket low down meets thick air, and drag grows as the square of the speed. Which schedule of thrust climbs highest?</p>
+  <p data-pid="b820dc">29elec2’s shadow prices answer it. The rates are h′ = v, v′ = (T − D)/m − g and m′ = −T/c, with c the exhaust speed and the thrust T between 0 and full. The schedule sum is straight in T, so the thrust is full or nothing, except along a stretch where the price multiplying T stays at 0; holding it at 0 for a while pins the speed. With the end time free, the schedule sum stays 0.</p>
+  <pre class="lines" data-k="ember" data-label="drag D = kv², air of one thickness: the held stretch">
+p_v/m - p_m/c = 0 \text{ for a while} @@ the price of thrust
+\text{its slope } 0:\ p_h m = p_v (D' + D/c) @@ prices’ rates (29elec2)
+\text{sum } 0:\ p_h m = p_v (D + mg)/v @@ the end time free
+\htmlClass{new}{D\,(1 + v/c) = mg} @@ vD′ = 2D for D = kv²
+  </pre>
+  <p data-pid="25f2d1">So the best climb burns full until the speed reaches the one where drag, raised by the share v/c, equals the weight; then it throttles to hold that balance as fuel burns away; then it coasts. With 20 kg left, k = 0.004 kg/m and c = 2000 m/s, the held speed is a little under the one at which drag alone equals weight.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the held speed">
+0.004\, v^2 (1 + v/2000) = 20 \times 9.8 @@ 
+\htmlClass{new}{v \approx 211\ \text{m/s}} @@ against √(196/0.004) ≈ 221
+  </pre>
+  <p data-pid="635114">Burn-throttle-coast technique: <b>to send a rocket highest through drag and gravity on fixed fuel, burn at full thrust until the speed reaches the held speed, where drag times (1 + v/c) equals the weight, then throttle to hold that balance, then coast once the fuel is gone; with no drag the held speed has no end and the best is to burn everything as fast as possible, and where the air thins with height the held speed rises as the rocket climbs.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·eng2.5.1</span><span class="ph understand">understand</span>Why does the best thrust schedule for a rocket climbing through air hold a particular speed for a while, and what balance fixes that speed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30eng26">
+  <h2 class="sthead"><span class="stno">30eng26</span>Two Copies and a Price</h2>
+  <p data-pid="5b7715">Sarah’s team and Claire’s team share one dimension of a design, the depth of a shelf. Sarah’s team prices strength, at cost (x − 4)², best at 4; Claire’s team prices the room it takes, at cost 2(z − 1)², best at 1. Together they want the one depth that makes the sum least, but neither team wants to work through the other’s sums. From here on, <i>splitting</i> gives each team its own copy, x and z, ties them by the limit x = z, and lets them work in turns.</p>
+  <p data-pid="c3021d">Each turn: Sarah’s team chooses x to make least its own cost plus a price λ times the gap x − z plus a penalty (ρ/2)(x − z)²; then Claire’s team does the same for z, using the new x; then the price moves by ρ times the gap left. Take ρ = 2.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three turns from z = 0, λ = 0">
+x = (8 - \lambda + 2z)/4,\ \ z = (4 + \lambda + 2x)/6 @@ each team’s least
+\text{turn 1: } x = 2,\ z = \tfrac43,\ \lambda = \tfrac43 @@ λ ← λ + 2(x − z)
+\text{turn 2: } x = \tfrac73,\ z = \tfrac53,\ \lambda = \tfrac83 @@ 
+\text{turn 3: } x = \tfrac{13}{6},\ z = \tfrac{11}{6},\ \lambda = \tfrac{10}{3} @@ 
+\htmlClass{new}{\to x = z = 2,\ \lambda = 4} @@ the gap halves each turn
+  </pre>
+  <p data-pid="aa542c">The settled price, 4, is the slope of Sarah’s cost at the agreed depth: 30eng2’s multiplier as a price. The common use splits a smooth cost from a hard limit: one copy makes the smooth cost least, the other only clips to the allowed range, and neither half is hard. For bowl-shaped costs the turns always settle; the proof needs rung 31’s lengths and angles. Splitting technique: <b>to make least a cost made of two parts, give each part its own copy of the shared variable, tie the copies by a limit that they be equal, and repeat: make the first part least plus a price times the gap plus a square penalty on it, then the second part the same with the new first copy, then move the price by the penalty’s weight times the gap left; the copies close and the price settles at the multiplier of the tie.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·eng2.6.1</span><span class="ph understand">understand</span>How does giving each part of a design its own copy of a shared variable, tied by a price, turn one hard problem into two easy ones, and what does the settled price mean?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30eng27">
+  <h2 class="sthead"><span class="stno">30eng27</span>Moves to Watch Out For</h2>
+  <p data-pid="2d30a0">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{resize every bar to its limit: always lightest}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; limits on sag, on buckling or under several loads can make the lightest design not fully stressed (30eng21)
+\text{steel in proportion to total force}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the material is Σ|F|L/σₐ: the lengths count as well as the forces (30eng22)
+\text{a half-full cell gives half the stiffness}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; stiffness goes as the cube of the density, so half-full cells give an eighth and are pushed out (30eng23)
+\text{area smooth, a kink in its slope allowed}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a kink makes S″ a spike, and the drag has no limit (30eng24)
+\text{in air, burn all the fuel at once}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; full burn low down meets drag; hold the speed where drag times (1 + v/c) equals the weight, then coast (30eng25)
+\text{move the price before either copy}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; each turn makes x least, then z with the new x, then moves the price by the gap left (30eng26)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·eng2.7.1</span><span class="ph understand">understand</span>Which move above counts only forces when the material of a fully stressed frame depends on lengths too, and what sum is right?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">30·eng2.8.1</span><span class="tagq">do</span>Resize the members of a small frame of your own by the full-stress rule for a few rounds, and say whether any member withers away and why.</div>
+  <div class="chq"><span class="chid">30·eng2.8.2</span><span class="tagq">make</span>Make a frame of two bars carrying a load out from a wall at an angle of your own choosing, and find how much more material it needs than the best angle.</div>
+  <div class="chq"><span class="chid">30·eng2.8.3</span><span class="tagq">converse</span>The lightest frame for one load is fully stressed. Is every fully stressed frame the lightest for its load? Find a frame that tests it.</div>
+  <div class="chq"><span class="chid">30·eng2.8.4</span><span class="tagq">edge</span>What becomes of the burn, throttle, coast schedule when full thrust is too weak ever to reach the held speed, or when the fuel runs out before it is reached?</div>
+  <div class="chq"><span class="chid">30·eng2.8.5</span><span class="tagq">open</span>Searches over a grid of cells often settle on different layouts from different starting densities. How could you tell whether a layout found is the best of all, or only better than every layout near it?</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r30elec.html">← 30·elec · how faint a signal can still be found?</a><a href="r30eng3.html">30·eng3 · how likely is it to fail when needed? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="a3066b">Resizing by stress is <b>fully stressed design</b>, by the <b>stress ratio method</b>. The lightest layouts are <b>Michell trusses</b> or <b>Michell structures</b>, the search for them <b>layout optimisation</b>, and the floor from a small stretch rests on <b>virtual work</b>. Spreading metal over cells is <b>topology optimisation</b>; the density with a power is the <b>SIMP</b> method (solid isotropic material with penalisation), the give is the <b>compliance</b>, and the update the <b>optimality criteria</b> method. The least-drag curve is the <b>Sears-Haack body</b>, the double sum <b>von Kármán’s slender-body wave drag</b> formula, and the smoothing the <b>Whitcomb area rule</b>; pods that fill the area curve on a wing are <b>anti-shock bodies</b>, also <b>Küchemann carrots</b>. The best climb is the <b>Goddard problem</b>; the held stretch is a <b>singular arc</b>, and full, held, nothing is a <b>bang-singular-bang</b> schedule. Splitting is <b>variable splitting</b>, the turns the <b>alternating direction method of multipliers</b> (ADMM), the price with a square penalty an <b>augmented Lagrangian</b>, and the clipping a <b>projection</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="383893">James Clerk Maxwell noted in 1870 that a frame’s Σ|F|L is fixed by its loads and layout, and Anthony Michell found the lightest layouts in 1904. Martin Bendsøe and Noboru Kikuchi began topology optimisation by cells in 1988, and Bendsøe proposed the density with a power in 1989. Theodore von Kármán gave the slender-body wave drag in 1936; Wolfgang Haack in 1941 and William Sears in 1947 found the least-drag body; Richard Whitcomb published the area rule in 1952, and Dietrich Küchemann shaped anti-shock bodies in the 1950s. Robert Goddard posed the best climb in 1919 in “A Method of Reaching Extreme Altitudes”, and Hsue-Shen Tsien and Robert Evans found the held stretch in 1951. Magnus Hestenes and Michael Powell introduced the price with a square penalty in 1969; Roland Glowinski and Americo Marroco in 1975, and Daniel Gabay and Bertrand Mercier in 1976, gave the alternating turns.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>27·phys5 · What Shapes Can an Orbit Take?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r27phys4.html">← 27·phys4 what happens when two swings are tied together?</a><a href="r27phys6.html">next: 27·phys6 what do things feel on a turning platform? →</a></p>
+  <div class="tags"><span class="tag vcls">mechanics</span><span class="tag phys">27·phys5 · physics</span></div>
+  <h1>What Shapes Can an Orbit Take?</h1>
+  <p data-pid="9f71f0">What shapes can an orbit take? 27phys7 proved that a pull falling off as the square of the distance gives ellipses, parabolas and hyperbolas. Other pulls give other shapes: ovals whose long axis turns, spirals that wind in for ever, orbits that dive in past a last stable circle. This page first turns two bodies into one, then folds the kept spin of 27phys2 into an energy curve of distance alone and reads the orbit off its graph, then turns a shape into its pull and back, and asks which pulls let an orbit close. It uses 14f’s second test, 23h2’s first term, 24h’s steady swings and growths, and 21nav212’s balance point.</p>
+  <p class="gesture" data-pid="d8be7d">Keep two things: energy and spin. The spin pays for going round, and its share of the energy is L²/(2μr²), which depends on distance alone. Add it to the pull’s own energy and the orbit becomes a motion along a line, in a valley drawn by one curve. Where the curve has a bottom there is a circle; where energy meets the curve the body turns back; how sharply the valley bends sets the in-and-out pace, and comparing that pace with the pace round decides whether the orbit closes.</p>
+</header>
+
+<section class="class step" data-step="27phys51">
+  <h2 class="sthead"><span class="stno">27phys51</span>Two Bodies Made Into One</h2>
+  <p data-pid="6b5e9a">The Earth and the Moon pull on each other, and neither stays put. 21nav212 found that each circles their shared balance point. With the Earth 81.3 times the Moon, that point lies 4 670 km from the Earth’s centre, 1 700 km under the ground. The pull on each is the same in size and opposite in direction, so follow only the gap between them.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the gap obeys one statement">
+m_1r_1'' = F,\ \ m_2r_2'' = -F @@ pulls equal and opposite (14phys2)
+r = r_1 - r_2:\ \ r'' = \tfrac{F}{m_1} + \tfrac{F}{m_2} @@ 
+\mu\,r'' = F,\ \ \mu = \tfrac{m_1m_2}{m_1 + m_2} @@ one body of mass μ
+F = -\tfrac{Gm_1m_2}{|r|^3}r:\ \ r'' = -\tfrac{G(m_1 + m_2)}{|r|^3}r @@ GM becomes G(m₁ + m₂)
+\htmlClass{new}{\text{Moon}:\ \mu \approx 0.988\,m_2,\ \ T \text{ shorter by } 0.6\%} @@ than with the Earth held still
+  </pre>
+  <p data-pid="71b8a8">So the gap moves exactly as one body of mass μ pulled toward a fixed centre, and all of 27phys7 holds for it with k = Gm₁m₂. Each body then draws its own copy of the gap’s ellipse about the balance point, shrunk by the other’s share of the total mass. From here on, μ is the <i>joined mass</i>.</p>
+  <p data-pid="571267">Two-body technique: <b>two bodies pulling only on each other move about their balance point while their gap r obeys μr″ = F with μ = m₁m₂/(m₁ + m₂); so the one-body results hold for the gap with G(m₁ + m₂) in place of GM, and each body draws the gap’s path shrunk by the other’s share of the mass.</b> When one body is far heavier, μ is nearly the light one’s mass, which is why the Sun could be held still in 27phys7.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·phys5.1.1</span><span class="ph understand">understand</span>How do two bodies that pull on each other become one body about a fixed centre, and what mass does that body carry?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27phys52">
+  <h2 class="sthead"><span class="stno">27phys52</span>An Energy Curve for the Distance Alone</h2>
+  <p data-pid="f758de">Jean’s craft coasts on an ellipse from 6 778 km to 42 164 km from the Earth’s centre. Its speed has an outward part r′ and a part round, rθ′, and its spin L = μr²θ′ is kept (27phys2). Write the round part by L, and the energy depends on r and r′ only.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the energy curve and its turning points">
+E = \tfrac12\mu r'^2 + U(r),\ \ U = \tfrac{L^2}{2\mu r^2} - \tfrac kr @@ round part written by L
+U'(r) = 0:\ \ r_c = \tfrac{L^2}{\mu k} @@ the bottom: the circle, ℓ of 27phys7
+U(r_c) = -\tfrac{k}{2r_c} @@ the least energy
+r' = 0:\ \ Er^2 + kr - \tfrac{L^2}{2\mu} = 0 @@ where energy meets the curve
+r_1 + r_2 = -\tfrac kE,\ \ E = -\tfrac{k}{r_1 + r_2} @@ sum of the roots
+\htmlClass{new}{\text{per kg}:\ -\tfrac{3.986 \times 10^{14}}{4.894 \times 10^7} \approx -8.14 \text{ MJ}} @@ Jean’s craft
+  </pre>
+  <p data-pid="0496f3">From here on, U is the <i>energy curve</i>. The spin’s share, L²/(2μr²), climbs without end as r shrinks, a wall that keeps a spinning body from the centre. At the bottom of the curve the body circles; with more energy it swings between the two radii where E meets U; at E = 0 or above it escapes. The bottom bends upward, so by 14f’s second test a nudged circle swings about it and holds.</p>
+  <p data-pid="ad64de">Energy-curve technique: <b>for a body of mass μ pulled toward a fixed centre with pull energy V(r), the kept spin L folds the motion round into U(r) = V(r) + L²/(2μr²), so ½μr′² + U(r) = E; the body moves only where E ≥ U, turns back where E = U, circles at a bottom of U, and that circle holds when U bends upward there.</b> For the square-law pull the two turning radii add to −k/E, so the energy fixes the long axis.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·phys5.2.1</span><span class="ph understand">understand</span>How does the kept spin turn an orbit into a motion along one line, and what can be read off the energy curve?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27phys53">
+  <h2 class="sthead"><span class="stno">27phys53</span>From a Shape to Its Pull, and Back</h2>
+  <p data-pid="d828f8">Terry draws an orbit and asks what pull would make it: a circle that passes through the pulling centre itself. Writing the orbit by u = 1/r as a function of the angle turns the outward statement into one in u and θ alone. Let h = L/μ = r²θ′.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the orbit statement in u = 1/r">
+r' = -h\tfrac{du}{d\theta},\ \ r'' = -h^2u^2\tfrac{d^2u}{d\theta^2} @@ chain technique (13e), θ′ = hu²
+r'' - r\theta'^2 = \tfrac{F}{\mu} @@ outward part of the acceleration (27k4)
+\tfrac{d^2u}{d\theta^2} + u = -\tfrac{F}{\mu h^2u^2} @@ the orbit statement
+F = -ku^2:\ \ u = \tfrac{1 + e\cos\theta}{\ell} @@ the conics again (27phys7)
+u = \tfrac{1}{2R\cos\theta}:\ \ \tfrac{d^2u}{d\theta^2} + u = 8R^2u^3 @@ Terry’s circle
+\htmlClass{new}{F = -8\mu h^2R^2u^5 \propto -\tfrac{1}{r^5}} @@ a fifth-power pull
+  </pre>
+  <p data-pid="8472e0">The same statement runs both ways. Given a pull, it is a second-order rate statement for u, solved by 24h’s methods; given a shape, two slopes of u and one division give the pull. For the square law the right side is a constant, and the answer is a steady swing in θ about 1/ℓ, which is 27phys7’s conic by a second road.</p>
+  <p data-pid="4f8e8f">Orbit-statement technique: <b>with u = 1/r and h = L/μ, an orbit under a central pull F obeys d²u/dθ² + u = −F/(μh²u²); given F, solve for the shape; given the shape, two slopes give F, as a circle through the centre gives a pull falling off as the fifth power.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·phys5.3.1</span><span class="ph understand">understand</span>How does writing an orbit by one over the distance let a shape be turned into its pull, and a pull into its shape?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27phys54">
+  <h2 class="sthead"><span class="stno">27phys54</span>Spirals Under a Cube-Law Pull</h2>
+  <p data-pid="7ad0cd">Randy sends a puck across an air table. A thread through a hole at the centre is pulled from below by a hand that keeps the pull at k/r³. The pucks circle once, then fly off, or wind in round and round, or dive into the hole, depending only on how the spin compares with the pull.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three kinds of spiral">
+F = -ku^3:\ \ \tfrac{d^2u}{d\theta^2} + \Big(1 - \tfrac{\mu k}{L^2}\Big)u = 0 @@ footing 3, μh² = L²/μ
+L^2 > \mu k:\ u = A\cos\beta\theta @@ in from afar and out again
+L^2 = \mu k:\ u = A\theta + B @@ winds in without end
+L^2 < \mu k:\ u = Ae^{\beta\theta} + Be^{-\beta\theta} @@ spirals into the centre (24h1)
+\htmlClass{new}{U = \tfrac{L^2 - \mu k}{2\mu r^2}} @@ the energy curve has no bottom
+  </pre>
+  <p data-pid="2a37f9">Here β² is the size of 1 − μk/L². The cube-law pull and the spin’s share both go as 1/r², so the energy curve is a single 1/r² with no bottom: a hill when spin wins, a valley floor sloping down to the centre when the pull wins. There is a circle only when the two cancel exactly, and the least nudge breaks it. In the first kind the puck turns through more than half a turn, π/β, between coming in and going out.</p>
+  <p data-pid="c35ac6">Cube-law technique: <b>under a pull k/r³ the orbit statement is d²u/dθ² + (1 − μk/L²)u = 0, so with L² > μk the body comes in and goes out along u = A cos βθ, with L² = μk it winds in along u = Aθ + B, and with L² < μk it spirals into the centre along a sum of growths in θ; there is no circle that holds.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·phys5.4.1</span><span class="ph understand">understand</span>Why does a pull falling off as the cube of the distance give spirals and no circle that holds, and what decides which spiral?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27phys55">
+  <h2 class="sthead"><span class="stno">27phys55</span>Which Pulls Let an Orbit Close</h2>
+  <p data-pid="0c2966">The Moon’s nearest point to the Earth does not stay put: it comes round once in 8.85 years, moving ahead about 3° each orbit. The Moon’s orbit is not quite closed. Take any pull f(r) toward a centre, in size, and nudge a circle of radius r_c. The in-and-out swing has its own pace, set by how the energy curve bends at its bottom (footing 2); compare it with the pace round.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the two paces of a nudged circle">
+f(r_c) = \tfrac{L^2}{\mu r_c^3} @@ circle: pull pays for turning
+\theta'^2 = \tfrac{f}{\mu r_c},\ \ \mu\,\omega_r^2 = U'' = f' + \tfrac{3f}{r_c} @@ round, and in and out
+\tfrac{\omega_r}{\omega_\theta} = \sqrt{3 + \tfrac{rf'}{f}} @@ 
+f \propto r^\beta:\ \ \tfrac{\omega_r}{\omega_\theta} = \sqrt{3 + \beta} @@ a power law
+\htmlClass{new}{\beta = -2:\ 1,\ \ \beta = 1:\ 2,\ \ \beta = -1:\ \sqrt2} @@ square law, spring, and one over r
+  </pre>
+  <p data-pid="e54b82">Under the square law one in-and-out swing takes exactly one turn, so the oval closes each turn; under a spring, two swings a turn, an oval centred on the pull. A pull of one over r gives √2 swings a turn, not a fraction, so the orbit never closes and fills a ring. That only the square law and the spring close every bound orbit, large ones too, needs the next terms beyond the nudge, and is held in trust here. Adding a cube-law part c/r³ to a square law shows how an oval turns: by footing 3 the orbit statement keeps its shape with a new steady-swing pace.</p>
+  <pre class="lines" data-k="ember" data-label="this page: an oval that turns">
+f = \tfrac{k}{r^2} + \tfrac{c}{r^3}:\ \ \tfrac{d^2u}{d\theta^2} + \beta^2u = \tfrac{k}{\mu h^2} @@ β² = 1 − c/(μh²)
+u = \tfrac{1 + e\cos\beta\theta}{\bar\ell} @@ an oval whose axis turns
+\htmlClass{new}{\text{Moon}:\ \beta \approx 0.9915,\ \ \tfrac{c}{\mu h^2} \approx 0.017} @@ as if a cube-law part
+  </pre>
+  <p data-pid="a89b5e">Closing technique: <b>a circle under a central pull f, nudged, swings in and out √(3 + rf′/f) times a turn, √(3 + β) for f ∝ r^β; only the square law, once a turn, and the spring, twice, close for every bound orbit; any added cube-law pull c/r³ keeps an oval but turns its long axis, the swing taking 2π/β of turning with β² = 1 − c/(μh²).</b> The Moon’s turning oval comes from the Sun’s pull, which only acts roughly like such a part.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·phys5.5.1</span><span class="ph understand">understand</span>How does comparing the in-and-out pace with the pace round decide whether a nudged orbit closes, and which pulls close every orbit?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27phys56">
+  <h2 class="sthead"><span class="stno">27phys56</span>A Black Hole With Newton’s Pull, Shifted</h2>
+  <p data-pid="2a4269">Joy models gas swirling into a black hole of 10 Suns. Set the escape speed of 16phys5 equal to the speed of light, and a body must reach r_s = 2GM/c² before not even light gets out: about 29.5 km for 10 Suns. Full gravity near such a body needs far later rungs. A shortcut keeps Newton’s pull but shifts it, GM/(r − r_s)², so that it grows without end at r_s, and the energy curve does the rest.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the last circle that holds">
+L^2 = \mu r^3 f = \tfrac{\mu^2GM\,r^3}{(r - r_s)^2} @@ circles, by footing 5
+\text{holds} \iff (r^3f)' > 0 \iff \tfrac3r - \tfrac{2}{r - r_s} > 0 @@ footing 5: 3 + rf′/f > 0
+\iff r > 3r_s @@ no circle holds inside
+r = 3r_s:\ \ v^2 = \tfrac{3c^2}{8},\ \ \tfrac{-GM}{r - r_s} = -\tfrac{c^2}{4} @@ per kg, GM/r_s = c²/2
+\htmlClass{new}{E = \tfrac{3c^2}{16} - \tfrac{c^2}{4} = -\tfrac{c^2}{16}} @@ given off: 6.25% of mc²
+  </pre>
+  <p data-pid="13300b">Gas spirals in through ever smaller circles, giving off heat, until 3r_s, about 89 km for Joy’s black hole; inside that no circle holds and it falls straight in. By then it has given off a sixteenth of its mass’s energy (14phys36), against under one percent for burning hydrogen in a star: why such discs are among the brightest things in the sky. The full theory puts the last circle at the same 3r_s and gives 5.7%. The shifted pull at r_s, read as Newton’s GM/r_s², is c⁴/(4GM), the figure the full theory calls the black hole’s surface pull.</p>
+  <p data-pid="fd48cc">Shifted-pull technique: <b>replace the pull GM/r² by GM/(r − r_s)², with r_s = 2GM/c²; circles hold only where L² grows with r, which is r > 3r_s, and gas that spirals in to that last circle has given off c²/16 for each kilogram, 6.25% of its mass’s energy, close to the full theory’s values.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·phys5.6.1</span><span class="ph understand">understand</span>What does the shifted pull say about the last circle that holds near a black hole, and how much energy has gas given off by the time it gets there?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27phys57">
+  <h2 class="sthead"><span class="stno">27phys57</span>A Tilted Orbit Trades Tilt for Stretch</h2>
+  <p data-pid="26bde1">Sarah tracks a satellite on a steeply tilted orbit about the Earth. Over months the Moon, far outside it, makes the orbit more and more oval until its nearest point dips into the air; a satellite on a low tilt is left alone. Averaged over the satellite’s orbit and the Moon’s, the Moon acts as a ring round the Earth. A ring has no turning push about its own axis, so the part of the spin along that axis is kept (27phys2), and the averaged pull is steady, so energy and the long axis a are kept too.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the kept amount and the trade">
+L = \mu\sqrt{GMa(1 - e^2)} @@ ℓ = L²/(μk) = a(1 − e²), 27phys7
+L_z = L\cos i,\ \ a \text{ kept} @@ i the tilt to the ring
+\sqrt{1 - e^2}\,\cos i \text{ is kept} @@ more stretch, less tilt
+\cos^2 i > \tfrac35:\ \text{nothing grows} @@ below 39.2°, taken as given
+e_{\max} = \sqrt{1 - \tfrac53\cos^2 i_0} @@ from a round start
+\htmlClass{new}{i_0 = 60^\circ:\ e_{\max} \approx 0.76,\ i \to 39.2^\circ} @@ √0.42 × cos 39.2° ≈ cos 60°
+  </pre>
+  <p data-pid="150e57">Started round at a tilt below 39.2° the orbit only wobbles. Above it, the stretch and the tilt trade back and forth: as the orbit stretches, the tilt falls, since their kept product √(1 − e²) cos i must stay put. Where the start and the limit come from needs the averaged pull over both paths, which waits for rung 28’s totals over patches; the kept product needs only the ring.</p>
+  <p data-pid="f7e1a7">Tilt-trade technique: <b>a body orbiting under a distant third body’s averaged pull keeps a and √(1 − e²) cos i, because the averaged pull is a ring that turns nothing about its axis; so stretch is bought with tilt, and from a round start above a tilt of 39.2° the orbit stretches to e = √(1 − (5/3)cos² i₀) while the tilt falls to 39.2°, then trades back.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·phys5.7.1</span><span class="ph understand">understand</span>Which amount is kept when a distant body’s averaged pull acts on a tilted orbit, and why does that make stretch and tilt trade?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27phys58">
+  <h2 class="sthead"><span class="stno">27phys58</span>Moves to Watch Out For</h2>
+  <p data-pid="2cace6">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{in a pair, the light body circles the heavy one’s centre}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; both circle the balance point; the gap carries the joined mass (27phys51)
+E < 0 \text{ and above the bottom, so it falls in}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it swings between the two radii where E meets U (27phys52)
+\text{every pull has a circle that holds}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; under the cube law the energy curve has no bottom (27phys54)
+\text{any power law gives closed ovals}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only √(3 + β) whole closes every orbit: square law and spring (27phys55)
+\text{last stable circle at } r_s\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; circles hold only where L² grows with r: r > 3r_s (27phys56)
+\text{tilt and stretch are each kept}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only √(1 − e²) cos i is kept, so they trade (27phys57)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·phys5.8.1</span><span class="ph understand">understand</span>Which move above forgets that the in-and-out pace of a nudged circle must be a whole number of times the pace round for the orbit to close, and which pulls pass?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">27·phys5.9.1</span><span class="tagq">do</span>Choose a pull falling off as a power of the distance and a spin, draw its energy curve, find its circle, say whether the circle holds, and find how many in-and-out swings it makes in a turn.</div>
+  <div class="chq"><span class="chid">27·phys5.9.2</span><span class="tagq">make</span>Make up an orbit shape of your own, written as one over the distance against the angle, and find the pull that would make it.</div>
+  <div class="chq"><span class="chid">27·phys5.9.3</span><span class="tagq">converse</span>A pull under which every bound orbit closes gives a whole number of in-and-out swings a turn for a nudged circle. Decide whether a whole number of swings a turn for nudged circles is enough for every bound orbit to close, and give a reason.</div>
+  <div class="chq"><span class="chid">27·phys5.9.4</span><span class="tagq">edge</span>Say what happens to the energy curve, the circle and the turning points as the spin shrinks toward nothing, for the square law and for the cube law.</div>
+  <div class="chq"><span class="chid">27·phys5.9.5</span><span class="tagq">open</span>The shifted pull matches the full theory’s last circle exactly. Say what you would check next to see how far such shortcuts can be trusted, and where you expect them to fail first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r27phys4.html">← 27·phys4 · what happens when two swings are tied together?</a><a href="r27phys6.html">27·phys6 · what do things feel on a turning platform? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="8a0851">The joined mass is the <b>reduced mass</b>, and making two bodies into one the <b>two-body problem</b> reduced to a <b>central-force problem</b> about the <b>barycentre</b>. The energy curve is the <b>effective potential</b>, the spin’s share the <b>centrifugal potential</b> or <b>centrifugal barrier</b>, and the turning radii <b>apsides</b>, the nearest the <b>periapsis</b> and the farthest the <b>apoapsis</b>. The orbit statement in u = 1/r is the <b>Binet equation</b>, and Terry’s circle through the centre an example from the <b>Principia</b>. The spirals under a cube-law pull are <b>Cotes’s spirals</b>: the <b>epispiral</b>, the <b>hyperbolic spiral</b>, and <b>Poinsot’s spirals</b>, with the <b>logarithmic spiral</b> between. That only the square law and the spring close every bound orbit is <b>Bertrand’s result</b>; the in-and-out swing per turn sets the <b>apsidal angle</b>, its turning is <b>apsidal precession</b>, and the added cube-law part is <b>Newton’s revolving orbits</b>; the Moon’s 8.85 years is its <b>apsidal period</b>. The shifted pull is the <b>Paczyński-Wiita potential</b>, r_s the <b>Schwarzschild radius</b>, the last circle that holds the <b>innermost stable circular orbit</b> (ISCO), the share given off the <b>radiative efficiency</b> of an <b>accretion disc</b>, and c⁴/(4GM) the <b>surface gravity</b>. The tilt trade is the <b>Kozai-Lidov mechanism</b> or <b>von Zeipel-Lidov-Kozai effect</b>, the averaging <b>secular</b> theory, the kept product the <b>Kozai constant</b>, and 39.2° the <b>critical inclination</b> of that mechanism.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="b86d20">Isaac Newton reduced two bodies to one about their centre of mass, found the fifth-power pull for a circle through the centre, and set out revolving orbits in the Principia of 1687. Roger Cotes found his spirals, published in 1722 after his death. Jacques Binet gave the orbit statement in u = 1/r in the early nineteenth century. Joseph Bertrand proved which pulls close every orbit in 1873. Karl Schwarzschild found his radius in 1916. Bohdan Paczyński and Paul Wiita proposed the shifted pull in 1980. Hugo von Zeipel found the tilt trade in 1910, Mikhail Lidov worked it out for satellites in 1961, and Yoshihide Kozai for asteroids under Jupiter in 1962.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

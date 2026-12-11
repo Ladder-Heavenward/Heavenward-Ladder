@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30·stat18 · How Far Can Ranks and Shuffles Take a Test?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r30stat17.html">← 30·stat17 after the squares split, which groups differ?</a><a href="r30stat19.html">next: 30·stat19 how do you know a test measures anything? →</a></p>
+  <div class="tags"><span class="tag vcls">testing</span><span class="tag stat">30·stat18 · statistics</span></div>
+  <h1>How Far Can Ranks and Shuffles Take a Test?</h1>
+  <p data-pid="417995">How far can ranks and shuffles take a test? 30stat2 tested two groups by ranks and 30stat3 by shuffling labels, with no bell assumed. This page carries both ideas further: it judges a whole running total against a claimed one by their largest gap, asks whether readings are bell-shaped at all, draws a band round the whole running total, ranks many groups at once and groups within blocks, tests for a steady rise across ordered levels, and shuffles labels on a table of distances when the things compared are not single numbers. It spends 9stat3’s running total, rung 12’s largest value of a gap, rung 17’s logarithms, 30stat1’s squares split, 30stat23’s ranks, 30s4’s χ² table and 8stat4’s correlation.</p>
+  <p class="gesture" data-pid="147e4a">Keep only what the claim of no difference leaves fixed: the order of the readings, or the readings themselves with their labels free to move. Then build one number that a real difference would push up, and count, or table once, how often chance alone pushes it as high.</p>
+</header>
+
+<section class="class step" data-step="30stat181">
+  <h2 class="sthead"><span class="stno">30stat181</span>The Largest Gap Between Running Totals</h2>
+  <p data-pid="d47eb5">Buses on Evita’s route are said to come every ten minutes. If she turns up at a moment that has nothing to do with the timetable, her wait should be equally likely to be anything from 0 to 10 minutes: the claimed running total, as a share, climbs in a straight line from 0 at 0 minutes to 1 at 10. She times five waits: 0.5, 1, 1.5, 2 and 3 minutes.</p>
+  <p data-pid="25366b">Her own running total, as a share of five, steps up by a fifth at each wait (9stat3). Put the two side by side and find the largest gap between them anywhere, the least number that every gap stays below (rung 12).</p>
+  <pre class="lines" data-k="ember" data-label="this page: her waits against the straight line">
+\text{at } 0.5:\ 0.2 - 0.05 = 0.15 @@ her share less the claimed
+\text{at } 1:\ 0.4 - 0.1 = 0.3,\ \ \text{at } 1.5:\ 0.6 - 0.15 = 0.45 @@ 
+\text{at } 2:\ 0.8 - 0.2 = 0.6,\ \ \text{at } 3:\ 1 - 0.3 = 0.7 @@ 
+\htmlClass{new}{\text{largest gap } 0.7 > 0.56} @@ the table for five: buses come more often
+  </pre>
+  <p data-pid="71ab5c">If the claim is true, the chance pattern of the largest gap is the same for every claimed curve that climbs without jumps, because stretching the time axis moves both running totals together and leaves every gap alone. So one table serves every such claim. Two samples are compared the same way, by the largest gap between their two running totals, with a table that depends only on the two sample sizes.</p>
+  <p data-pid="dd1632">Largest-gap technique: <b>to judge a sample against a claimed running total, or two samples against each other, find the largest gap between the running totals, as shares, anywhere along the axis, and reject when it passes the table’s entry for the sample sizes; the table is the same whatever the claimed curve, so long as it has no jumps and was fixed before the data were seen.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat18.1.1</span><span class="ph understand">understand</span>What number does the largest-gap test compute, and why does one table serve every claimed curve that has no jumps?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat182">
+  <h2 class="sthead"><span class="stno">30stat182</span>Is It a Bell?</h2>
+  <p data-pid="61f961">Many tests on rung 30 trust that readings are bell-shaped. Terry weighs ten bags filled to 500 g: 497, 498, 499, 499, 500, 500, 501, 501, 502 and 513. Their average is 501 and their sample spread 20, so the width is about 4.47. Is that a bell?</p>
+  <pre class="lines" data-k="ember" data-label="this page: bags against the fitted bell">
+\text{bell with middle } 501,\ \text{width } 4.47 @@ fitted to these bags
+\text{at } 502:\ 0.9 - 0.59 = 0.31 @@ the largest gap
+0.31 < 0.41 @@ the last footing’s table: passes
+\htmlClass{new}{0.31 > 0.26} @@ the table for a fitted bell: fails
+  </pre>
+  <p data-pid="30cc3b">The last footing’s table needs a curve fixed before the data. A bell whose middle and width were fitted to the same bags hugs them, so the largest gaps come out smaller than chance alone gives against a fixed curve. A table made by drawing many bell samples, fitting each, and recording its largest gap is tighter. Against it the bags fail: the 513 has pulled the middle up and the width out.</p>
+  <p data-pid="b8f800">Other checks look at the whole curve, not just its worst point. One adds up the squared gaps all along the axis; another does the same but weighs the gaps near the ends more, where a bell’s tails are thin and wild values show. 15stat56 plotted the sorted readings against the bell’s sorted places; a third check measures how straight that plot is, like a squared correlation (8stat4) that is near 1 for a bell.</p>
+  <p data-pid="7d0c4e">Bell-check technique: <b>to ask whether readings are bell-shaped, compare their running total with the bell fitted to them, by the largest gap, by the squared gaps added along the axis, by the same with the ends weighed more, or by how straight the sorted readings lie against the bell’s sorted places; because the bell was fitted to the same readings, each check needs its own table, tighter than for a curve fixed beforehand.</b> A small sample passes almost any check, and a huge one fails for a bend too small to matter.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat18.2.1</span><span class="ph understand">understand</span>Why does a bell fitted to the readings need a tighter table than a curve fixed before the readings were seen?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat183">
+  <h2 class="sthead"><span class="stno">30stat183</span>A Band Round the Whole Running Total</h2>
+  <p data-pid="4e3fb6">Jean times a hundred journeys to work. Rather than a single interval for the median, she wants a band that holds the true running total everywhere at once, so that intervals for the median, the quartiles and any other share can all be read from it together.</p>
+  <p data-pid="86aa4d">Such a band is the sample’s running total, as a share, raised and lowered by one half-width all along. The chance that the true curve strays outside it anywhere is at most two times a falling power of the half-width, which gives the half-width directly, with rung 17’s logarithm.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a band at 95%">
+\varepsilon = \sqrt{\tfrac{\ln(2/0.05)}{2n}} @@ the half-width
+= \sqrt{3.689/200} \approx 0.136 @@ n = 100
+\text{median: shares } 0.364 \text{ to } 0.636 @@ where the band holds 0.5
+\htmlClass{new}{\text{about the } 37\text{th to the } 64\text{th journey}} @@ in sorted order
+  </pre>
+  <p data-pid="097a66">Four hundred journeys halve the band, to about 0.068: the half-width shrinks like one over the root of the count, as 30h said of averages. If the readings are known to lie between two limits, the band’s upper edge gives the smallest average the readings allow and its lower edge the largest, so the band gives an interval for the average too.</p>
+  <p data-pid="d4f590">Whole-band technique: <b>raise and lower the sample’s running total, as a share, by ε = √(ln(2/α)/(2n)); the band holds the true running total everywhere at once with chance at least 1 − α, whatever its shape, so intervals for every share and, for readings between known limits, for the average, can be read from it together.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat18.3.1</span><span class="ph understand">understand</span>What does a band round the whole running total give that a single interval for the median does not, and how does its width change with the number of readings?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat184">
+  <h2 class="sthead"><span class="stno">30stat184</span>Ranks for Many Groups, and Within Blocks</h2>
+  <p data-pid="f8ba8a">Claire grows a herb in pots of three kinds of soil, four pots each, and ranks all twelve heights from 1, the shortest, to 12. 30stat23 did this for two groups. With three, she runs 30stat1’s squares split on the ranks.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three soils, twelve ranks">
+\text{sand: } 1,2,4,6\quad \text{loam: } 3,5,8,9\quad \text{peat: } 7,10,11,12 @@ 
+\text{rank averages } 3.25,\ 6.25,\ 10;\ \text{all } 6.5 @@ 
+B = 4(3.25^2 + 0.25^2 + 3.5^2) = 91.5 @@ between, on ranks
+Q = \tfrac{N(N^2 - 1)}{12} = 143 @@ ranks 1 to 12: always
+\htmlClass{new}{(N - 1)\tfrac{B}{Q} = 11 \times \tfrac{91.5}{143} \approx 7.04 > 5.99} @@ χ², two directions (30s4)
+  </pre>
+  <p data-pid="80dd7b">The total of the squares is fixed by the ranks alone, so only B moves from split to split. For larger groups, (N − 1)B/Q follows 30s4’s χ² table with one direction fewer than the groups; for small groups, the splits are counted as in 30stat3.</p>
+  <p data-pid="5a2517">When the pots stand in blocks, as fields in 30stat4, rank only within each block, so that a good block cannot lift one soil’s ranks. Randy grows three mixes in four fields and ranks 1 to 3 inside each field.</p>
+  <pre class="lines" data-k="ember" data-label="this page: ranks within four fields">
+\text{rank sums: } A\ 5,\ \ B\ 8,\ \ C\ 11 @@ four fields, ranks 1 to 3
+\tfrac{12}{4 \cdot 3 \cdot 4}(5^2 + 8^2 + 11^2) - 3 \cdot 4 \cdot 4 @@ 
+\htmlClass{new}{= 52.5 - 48 = 4.5 < 5.99} @@ not shown
+  </pre>
+  <p data-pid="ac56c6">Many-group rank technique: <b>for separate groups, rank all the readings together and run the squares split on the ranks; (N − 1) times the between part over the fixed total, N(N² − 1)/12, follows χ² with one direction fewer than the groups when groups are large. In blocks, rank within each block and use 12/(bk(k + 1)) times the sum of squared rank sums, less 3b(k + 1), against the same table.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat18.4.1</span><span class="ph understand">understand</span>Why is the total of the squares fixed when readings are replaced by ranks, and why are ranks taken within each block when the groups stand in blocks?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat185">
+  <h2 class="sthead"><span class="stno">30stat185</span>A Steady Rise Across Ordered Levels</h2>
+  <p data-pid="ce93de">Joy grows beans with no fertiliser, a little and a lot, three pots at each level. The levels have an order. Asking only whether any level differs spends the test on every pattern, a dip in the middle as much as a steady rise. A test aimed at the rise is sharper.</p>
+  <p data-pid="dae8fb">For each pair of levels, lower against higher, count the pairs of pots in which the higher level’s pot grew more. Add the counts over the three pairs of levels. With no effect, each such pair goes either way with chance one half.</p>
+  <pre class="lines" data-k="ember" data-label="this page: growth, cm">
+\text{none: } 3,5,6\quad \text{little: } 4,7,8\quad \text{lot: } 6.5,9,10 @@ 
+7 + 9 + 7 = 23 \text{ of } 27 \text{ pairs} @@ higher level grew more
+\text{no effect: average } 13.5,\ \text{spread } 20.25 @@ width 4.5
+\htmlClass{new}{\tfrac{23 - 13.5}{4.5} \approx 2.11 > 1.645} @@ one-sided bell test: a rise
+  </pre>
+  <p data-pid="b04790">The spread here comes from a formula for counts of pairs in order, held in trust: (N²(2N + 3) less the same for each group) over 72. The same idea serves readings in time order, counting rises less falls over all pairs of times; blocks, by weighing each block’s rank sums by their level; and shares, such as seeds sprouting at ordered warmths, by giving each level a score and testing the slope of the shares against the scores, one part of 30s4’s χ² split off from the rest.</p>
+  <p data-pid="1a206d">Ordered-trend technique: <b>when the groups have an order, test for a steady rise with one number that a rise pushes up, such as the count of pairs in which the higher group’s reading is larger, and compare it with its average and spread under no effect; one aimed number is sharper against a rise than a test of whether any group differs.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat18.5.1</span><span class="ph understand">understand</span>Why is a test aimed at a steady rise across ordered groups sharper than a test of whether any group differs?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat186">
+  <h2 class="sthead"><span class="stno">30stat186</span>Shuffling Labels on a Table of Distances</h2>
+  <p data-pid="9c1ed2">Sarah samples eight patches of meadow, four grazed and four not, and counts two kinds of plant in each. A patch is a pair of numbers, not one, so she measures how unlike each two patches are, as in 18stat21, and keeps the squared unlikeness for every pair: 28 numbers.</p>
+  <p data-pid="2eed2f">For single readings, 30stat1’s total of squares from the average equals the sum of squared differences over all pairs, divided by the count. So the squares split can be written with distances alone: the total is the sum over all pairs over the number of patches, and each group’s part is its own pairs’ sum over its own size.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the split on distances">
+\text{all pairs: } 383,\ \ Q = 383/8 \approx 47.9 @@ 
+\text{grazed pairs: } 15,\ \ \text{ungrazed: } 20 @@ 
+W = 15/4 + 20/4 = 8.75,\ \ B \approx 39.1 @@ 
+F = \tfrac{39.1/1}{8.75/6} \approx 26.8 @@ distances, so no table
+\htmlClass{new}{\text{2 of } 70 \text{ splits as high: } 0.029} @@ labels shuffled (30stat3)
+  </pre>
+  <p data-pid="c39ad4">Distances have no bell, so F’s table does not apply; the label shuffle of 30stat3 gives the chance. A second number ranks all the distances and compares the average rank between groups with the average rank within, divided by half the number of distances, so it runs from about −1 to 1; it too is judged by shuffling.</p>
+  <p data-pid="3db703">Distance-shuffle technique: <b>when each thing compared is a set of readings, keep a table of distances between things, form the squares split from the distances, the total as all pairs over the number of things and each group’s part as its own pairs over its size, and judge the ratio by shuffling the labels; ranks of the distances give a second, sturdier number judged the same way.</b> Groups that differ only in how widely they scatter can also push the ratio up, so check the spreads, as 30stat17 does for single readings.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat18.6.1</span><span class="ph understand">understand</span>How can a squares split be formed from distances alone, and why is its ratio judged by shuffling labels and not by a table?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat187">
+  <h2 class="sthead"><span class="stno">30stat187</span>Do Two Distance Tables Agree?</h2>
+  <p data-pid="9eb2c5">Mike samples water beetles in five ponds along a valley, at 0, 1, 3, 6 and 10 km from its head. He makes two tables over the same ponds: how far apart each two ponds are, and how unlike their beetles are. Do ponds further apart have more unlike beetles?</p>
+  <pre class="lines" data-k="ember" data-label="this page: ten pairs of ponds">
+\text{apart: } 1,3,6,10,2,5,9,3,7,4 @@ km
+\text{unlike: } 2,3,6,7,2,5,8,4,6,3 @@ same pairs, same order
+r \approx 0.95 @@ the correlation (8stat4)
+  </pre>
+  <p data-pid="fce3a8">The ten pairs are not ten separate readings: each pond sits in four of them, so the correlation’s usual tables do not hold. Shuffle the ponds instead. Relabel the rows and columns of the beetle table together, by every order of the five ponds, and recompute the correlation each time.</p>
+  <pre class="lines" data-k="ember" data-label="this page: every relabelling">
+5! = 120 \text{ orders of the ponds} @@ 
+\text{as high as } 0.95:\ 1 \text{ order, the real one} @@ counted by machine
+\htmlClass{new}{1/120 \approx 0.008} @@ the tables agree
+  </pre>
+  <p data-pid="e96468">Two-table technique: <b>to ask whether two distance tables over the same things agree, correlate their matching entries and judge the correlation by relabelling the things in one table, rows and columns together, over every order or many random ones, since each thing sits in many entries and the entries are not separate readings.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat18.7.1</span><span class="ph understand">understand</span>Why must the rows and columns of one table be shuffled together, and not the entries one by one, when two distance tables are compared?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat188">
+  <h2 class="sthead"><span class="stno">30stat188</span>Moves to Watch Out For</h2>
+  <p data-pid="924a21">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{bell fitted, then the largest-gap table}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the curve was fitted to the same data: use the tighter table (30stat182)
+\text{band at each point, so the curve inside everywhere}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; pointwise intervals miss somewhere; the whole band is wider (30stat183)
+\text{many groups, so many two-group rank tests}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; rank all together and split once (30stat184)
+\text{rank across all fields in a blocked trial}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; a good field lifts its ranks; rank within each block (30stat184)
+\text{ordered levels, test whether any differs}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; legal, but blunt; one number aimed at a rise is sharper (30stat185)
+\text{ten pairs of ponds, so ten separate readings}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; each pond sits in many pairs; shuffle the ponds (30stat187)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat18.8.1</span><span class="ph understand">understand</span>Which move above treats the entries of a distance table as separate readings, and what is shuffled instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">30·stat18.9.1</span><span class="tagq">do</span>Take two samples of your own, draw both running totals, find their largest gap, and say what a larger pair of samples would need to show the same gap as a real difference.</div>
+  <div class="chq"><span class="chid">30·stat18.9.2</span><span class="tagq">make</span>Make up three ordered groups in which a test of whether any group differs fails and a test aimed at a steady rise passes, and say why.</div>
+  <div class="chq"><span class="chid">30·stat18.9.3</span><span class="tagq">converse</span>A real difference between groups pushes up the ratio formed from distances. Decide whether a high ratio formed from distances shows that the groups differ in their middles, and give a reason.</div>
+  <div class="chq"><span class="chid">30·stat18.9.4</span><span class="tagq">edge</span>Say what becomes of the rank tests when many readings tie, and what becomes of a shuffle test when there are so few things that the real labelling is one of only a handful.</div>
+  <div class="chq"><span class="chid">30·stat18.9.5</span><span class="tagq">open</span>A band round the whole running total is wider than an interval at one point. Say whether a narrower band can hold the true curve everywhere with the same chance, and how you would look for one.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r30stat17.html">← 30·stat17 · after the squares split, which groups differ?</a><a href="r30stat19.html">30·stat19 · how do you know a test measures anything? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="e7367e">The largest-gap test is the <b>Kolmogorov-Smirnov test</b>, one-sample or two-sample, its number the <b>KS statistic</b> D. The table for a fitted bell is <b>Lilliefors’ test</b>; the squared gaps added are the <b>Cramér-von Mises criterion</b>, the same with the ends weighed more the <b>Anderson-Darling test</b>, and the straightness of the sorted plot the <b>Shapiro-Wilk test</b>, all <b>normality tests</b>. The whole band is the <b>Dvoretzky-Kiefer-Wolfowitz inequality</b>, used as a <b>CDF-based nonparametric confidence interval</b>. The many-group rank split is the <b>Kruskal-Wallis test</b>, its number H, and the within-block form the <b>Friedman test</b>. The count of pairs in order across levels is the <b>Jonckheere-Terpstra test</b>; over time, the <b>Mann-Kendall test</b>; in blocks, <b>Page’s trend test</b>; for shares with scores, the <b>Cochran-Armitage test for trend</b>. The split on distances is <b>permutational analysis of variance</b> (PERMANOVA), its ratio a pseudo-F; the rank form is <b>analysis of similarities</b> (ANOSIM), its number R. The two-table test is the <b>Mantel test</b>. A test that shuffles labels is a <b>permutation test</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="d60db2">Andrey Kolmogorov gave the one-sample test in 1933 and Nikolai Smirnov the two-sample form and its table in 1939 and 1948. Harald Cramér and Richard von Mises gave the squared-gap criterion around 1928 to 1931, Theodore Anderson and Donald Darling theirs in 1952, Samuel Shapiro and Martin Wilk theirs in 1965, and Hubert Lilliefors his table in 1967. Aryeh Dvoretzky, Jack Kiefer and Jacob Wolfowitz proved the band in 1956, and Pascal Massart fixed its constant in 1990. William Kruskal and Allen Wallis published their test in 1952, Milton Friedman his in 1937. Aimable Terpstra (1952) and Aiden Jonckheere (1954) gave the ordered test, Henry Mann (1945) and Maurice Kendall the time form, Ellis Page his in 1963, and William Cochran (1954) and Peter Armitage (1955) the test for shares. Nathan Mantel published his test in 1967, K. Robert Clarke analysis of similarities in 1993, and Marti Anderson PERMANOVA in 2001.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

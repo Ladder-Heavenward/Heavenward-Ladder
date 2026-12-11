@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30·stat13 · Where Do You Draw the Line Between a Match and a Miss?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r30stat12.html">← 30·stat12 how do percentiles and chances set real rules?</a><a href="r30stat14.html">next: 30·stat14 how do you design a fair experiment on people? →</a></p>
+  <div class="tags"><span class="tag vcls">testing</span><span class="tag stat">30·stat13 · statistics</span></div>
+  <h1>Where Do You Draw the Line Between a Match and a Miss?</h1>
+  <p data-pid="5bd160">Where do you draw the line between a match and a miss? Two lists name the same people with different spellings. Two tables hold the same facts under different column names, and disagree. A typist claims to be the account’s owner. A tiny fish larva must be named from a stretch of its genes. Each time a score says how alike two things are, and a cut-off turns the score into yes or no. This page builds scores from sound codes, counted edits and shared pieces, from 30l4’s odds update written in 30comp1’s bits, from weighted votes run to a fixed point, and from distances to a template; and it sets cut-offs by 30s3’s two kinds of error and 30t2’s best test.</p>
+  <p class="gesture" data-pid="a1979c">Score how alike the pair is, in a way that rewards what true matches share and chance pairs do not. Then look at both kinds of error together: a match missed, and a miss taken for a match. Move the cut-off and one error falls as the other rises; put it where the costs balance, or leave a middle band for a person to check.</p>
+</header>
+
+<section class="class step" data-step="30stat131">
+  <h2 class="sthead"><span class="stno">30stat131</span>Names That Sound or Look Alike</h2>
+  <p data-pid="24fbd5">Joy merges two club lists typed by different people. “Claire” appears as “Clayre” and “Klaire”, and “Sarah” as “Sarha”. An exact test misses all three. Three kinds of score catch them.</p>
+  <p data-pid="70f89c">The first codes how a name sounds: keep the first letter, drop vowels and the letters h, w and y, turn each other letter into a digit for its sound group, merge repeats, and keep three digits. From here on, a <i>sound code</i> is such a code.</p>
+  <pre class="lines" data-k="ember" data-label="this page: sound codes">
+\text{groups: bfpv } 1,\ \text{cgjkqsxz } 2,\ \text{dt } 3,\ \text{l } 4,\ \text{mn } 5,\ \text{r } 6 @@ 
+\text{Claire, Clayre} \to \text{C460} @@ caught
+\text{Sarah, Sarha} \to \text{S600} @@ caught
+\htmlClass{new}{\text{Klaire} \to \text{K460}} @@ missed: the first letter is kept
+  </pre>
+  <p data-pid="201674">The second counts the fewest single-letter changes that turn one spelling into the other, counting a swap of two neighbouring letters as one change. The third cuts each name, padded with blanks, into runs of three letters and takes the share of runs the two have in common.</p>
+  <pre class="lines" data-k="ember" data-label="this page: changes and shared threes">
+\text{Sarah} \to \text{Sarha}:\ 1 \text{ swap} @@ 2 without swaps
+\text{Claire} \to \text{Klaire}:\ 1 \text{ change} @@ 
+\text{Sarah, Sarha}:\ \tfrac{3 \text{ shared}}{9 \text{ in all}} \approx 0.33 @@ threes hate swaps
+\htmlClass{new}{\text{Claire, Klaire}:\ \tfrac{4}{10} = 0.4} @@ 
+  </pre>
+  <p data-pid="985eab">Look-alike technique: <b>to match words that are spelt differently, score them by a sound code that keeps the first letter and codes consonants by sound group, by the fewest single-letter changes counting a neighbour swap as one, or by the share of three-letter runs they have in common; each catches errors the others miss, and each needs a cut-off.</b> A fourth score weights agreement at the start of a word, where typists rarely err.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat13.1.1</span><span class="ph understand">understand</span>Why does each look-alike score catch errors the others miss, and why does each still need a cut-off?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat132">
+  <h2 class="sthead"><span class="stno">30stat132</span>Weights for Each Field That Agrees</h2>
+  <p data-pid="05f07c">Evita links two lists of club members held by different offices. Each record has a first name, a birth year, a street and a postcode. For each field she knows two chances: m, that it agrees when the two records are the same person, and u, that it agrees by chance when they are not.</p>
+  <pre class="lines" data-k="ember" data-label="this page: weights in bits, log₂">
+\text{agree}: \log_2 \tfrac{m}{u} \qquad \text{disagree}: \log_2 \tfrac{1 - m}{1 - u} @@ 
+\text{name } (0.95, 0.02):\ {+5.6},\ {-4.3} @@ 
+\text{year } (0.97, 0.0125):\ {+6.3},\ {-5.0} @@ 
+\text{street } (0.85, 0.005):\ {+7.4},\ {-2.7} @@ 
+\text{postcode } (0.9, 0.001):\ {+9.8},\ {-3.3} @@ 
+  </pre>
+  <p data-pid="05b568">If the fields agree independently given which kind of pair it is, the ratio of the chances of the whole pattern is the product of the fields’ ratios, so in logarithms the weights add. The total is the log of 30l4’s factor that turns the odds of a match before into the odds after.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three pairs, cut-offs 0 and 12">
++5.6 + 6.3 - 2.7 + 9.8 \approx 18.9 @@ a moved member: match
++5.6 + 6.3 - 2.7 - 3.3 \approx 5.8 @@ check by hand
+\htmlClass{new}{+5.6 - 5.0 - 2.7 - 3.3 \approx -5.5} @@ not a match
+  </pre>
+  <p data-pid="2a4802">From here on, a <i>match weight</i> is that total. Ranking pairs by it and cutting is 30t2’s best test: for a chosen rate of false matches, no other rule finds more true ones. Two cut-offs leave a middle band; widening it cuts both errors at the price of more checking by hand.</p>
+  <p data-pid="4bd4b3">Match-weight technique: <b>score a pair of records by adding, for each field, log(m/u) when it agrees and log((1 − m)/(1 − u)) when it disagrees, which is the log likelihood ratio of a match when fields agree independently; link above an upper cut-off, reject below a lower one, and send the band between to a person, setting the cut-offs by the false-match and missed-match rates allowed.</b> A rare value agreeing, such as an uncommon name, deserves more weight than a common one.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat13.2.1</span><span class="ph understand">understand</span>Why do match weights add across fields, and what do two cut-offs buy over one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat133">
+  <h2 class="sthead"><span class="stno">30stat133</span>Which Column Is Which</h2>
+  <p data-pid="f965e6">Before records can be linked, the columns must be lined up. Sarah has two tables of the same shops. One heads its columns town, post code, phone; the other city, zip, tel. The headings share almost no three-letter runs, so she also compares the values each column holds.</p>
+  <pre class="lines" data-k="ember" data-label="this page: shared values, as a share of all values">
+\text{town} \cdot \text{city}:\ 0.62 \quad \text{town} \cdot \text{zip}:\ 0.00 @@ 
+\text{post code} \cdot \text{zip}:\ 0.48 \quad \text{phone} \cdot \text{tel}:\ 0.55 @@ 
+\htmlClass{new}{\text{town, city};\ \text{post code, zip};\ \text{phone, tel}} @@ the best one-to-one pairing
+  </pre>
+  <p data-pid="50b2fe">From here on, the <i>overlap</i> of two columns is the number of values they share over the number in either, the same share footing 1 took of three-letter runs. Each pair of columns gets a score mixing heading likeness and overlap, and the pairing is chosen one to one with the largest total score, trying every pairing when there are few.</p>
+  <p data-pid="321bff">Column-pairing technique: <b>to line up the columns of two tables, score every pair of columns by how alike their headings are and by the overlap of their values, shared values over all values, and choose the one-to-one pairing with the largest total; values often settle what headings leave open.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat13.3.1</span><span class="ph understand">understand</span>Why are the values in two columns often a better guide to pairing them than their headings, and how is a one-to-one pairing chosen?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat134">
+  <h2 class="sthead"><span class="stno">30stat134</span>Whom to Believe When Sources Disagree</h2>
+  <p data-pid="d0a3fa">With the columns lined up, four sources A, B, C and D give values for five facts, and they disagree. A plain vote counts each source once. But a source often wrong should count for less, and how often a source is wrong is judged by the very votes it takes part in.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th></th><th>fact 1</th><th>fact 2</th><th>fact 3</th><th>fact 4</th><th>fact 5</th></tr>
+    <tr><th>A</th><td>a</td><td>a</td><td>a</td><td>a</td><td>p</td></tr>
+    <tr><th>B</th><td>a</td><td>a</td><td>a</td><td>a</td><td>none</td></tr>
+    <tr><th>C</th><td>c</td><td>b</td><td>b</td><td>c</td><td>q</td></tr>
+    <tr><th>D</th><td>b</td><td>a</td><td>c</td><td>b</td><td>q</td></tr>
+  </table></div>
+  <p data-pid="204b33">Start with equal weights and vote. Score each source by its share of agreement with the winners, and vote again with those shares as weights. Repeat until nothing changes.</p>
+  <pre class="lines" data-k="ember" data-label="this page: rounds to a fixed point">
+\text{round 1, equal}:\ \text{facts 1 to 4 } a;\ \text{fact 5 } q @@ 
+\text{shares: } A\ 0.8,\ B\ 1,\ C\ 0.2,\ D\ 0.4 @@ 
+\text{round 2, fact 5}:\ p\ 0.8 \text{ against } q\ 0.6 @@ p wins
+\text{shares: } A\ 1,\ B\ 1,\ C\ 0,\ D\ 0.2 @@ 
+\htmlClass{new}{\text{round 3: no change, a fixed point}} @@ 
+  </pre>
+  <p data-pid="0a665c">From here on, <i>weighted truth</i> is the answer at the fixed point. It trusts sources that agree with other trusted sources, so two sources that copy each other’s errors can lift each other; better versions look for copying before they count.</p>
+  <p data-pid="5b7915">Weighted-truth technique: <b>when sources disagree, vote with each source weighted by how often it agrees with the current answers, recompute the weights from the new answers, and repeat to a fixed point; a good source outvotes several poor ones, but sources that copy each other must be found and counted once.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat13.4.1</span><span class="ph understand">understand</span>Why are source weights and answers found together by repeating to a fixed point, and how can copying between sources fool it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat135">
+  <h2 class="sthead"><span class="stno">30stat135</span>A Typist Checked by Rhythm</h2>
+  <p data-pid="0f13ad">Mike’s account asks him to type a pass phrase, and records how long each key is held and the gap between keys. Ten typings at sign-up gave his average, his <i>template</i>: holds 95, 110 and 88 ms, gaps 140 and 120 ms. A new typing is scored by its distance from the template, the sum of the sizes of the differences.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one typing scored">
+101,\ 98,\ 91,\ 165,\ 131 \text{ ms} @@ this typing
+6 + 12 + 3 + 25 + 11 = 57 @@ distance
+  </pre>
+  <p data-pid="0a09e9">Ten more typings by Mike and ten by others trying his phrase give two lists of distances. Accept when the distance is at most a cut-off t. From here on, the <i>wrongly let in</i> rate is the share of others accepted, and the <i>wrongly shut out</i> rate the share of Mike’s typings refused.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two error rates as t moves">
+t = 60:\ \text{shut out } 0.5,\ \text{let in } 0.0 @@ 
+t = 80:\ \text{shut out } 0.2,\ \text{let in } 0.1 @@ 
+t = 90:\ \text{shut out } 0.1,\ \text{let in } 0.1 @@ equal
+\htmlClass{new}{t = 120:\ \text{shut out } 0.0,\ \text{let in } 0.3} @@ 
+  </pre>
+  <p data-pid="564efd">Raising t lets more of everyone in. The <i>equal-error point</i>, where the two rates meet, is one number for comparing methods; a bank would set t lower and accept more refusals. The same cut-off rule serves any template: the shape of a hand, the speed and pressure of a signature. A check that the sample comes from a live person and not a recording is a separate test made first.</p>
+  <p data-pid="db08f7">Template technique: <b>score a sample by its distance from a stored template of the owner’s measurements, accept at or under a cut-off, and trace both error rates as the cut-off moves: raising it lets more others in and shuts fewer owners out; the equal-error point compares methods, and the working cut-off is set by the costs of each error.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat13.5.1</span><span class="ph understand">understand</span>Why does moving a cut-off trade one error for the other, and why is the equal-error point not always the cut-off used?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat136">
+  <h2 class="sthead"><span class="stno">30stat136</span>Naming a Species From a Stretch of Genes</h2>
+  <p data-pid="582c43">Jean catches fish larvae in a plankton net. They cannot be told apart by eye. She reads the same marker stretch of a gene, about six hundred letters, from each larva and from named adults in a library, and counts the places where the letters differ.</p>
+  <pre class="lines" data-k="ember" data-label="this page: counting differences">
+\text{ACGT\underline{T}AGCCT\underline{A}A} @@ larva
+\text{ACGT\underline{C}AGCCT\underline{G}A} @@ reference
+2 \text{ of } 12 \text{ differ} @@ a share of 0.17
+  </pre>
+  <p data-pid="de052c">Over the library, she makes two bar charts: the shares of difference between adults of the same species, and between adults of different species. If the first lies wholly below the second, the empty stretch between them is a gap, and a cut-off inside it names a sample.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the gap, and two larvae">
+\text{same species: up to } 1.2\%;\ \text{different: from } 4.5\% @@ the gap
+\text{larva 1 nearest}:\ \tfrac{3}{600} = 0.5\% @@ named
+\htmlClass{new}{\text{larva 2 nearest}:\ \tfrac{20}{600} \approx 3.3\%} @@ in the gap: not named
+  </pre>
+  <p data-pid="79dfd9">From here on, the <i>gene gap</i> is that empty stretch. In groups whose species split recently, the two bar charts overlap and there is no gap; there the marker cannot name a sample alone.</p>
+  <p data-pid="987adb">Gene-gap technique: <b>count the share of letters that differ between a sample’s marker stretch and each named reference; name the species of the nearest reference only when that share lies below a gap between the shares within species and the shares between species, and leave unnamed a sample that falls in the gap or comes from a group with no gap.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat13.6.1</span><span class="ph understand">understand</span>When can the share of differing letters in a marker name a species, and what should be done with a sample that falls in the gap?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat137">
+  <h2 class="sthead"><span class="stno">30stat137</span>Moves to Watch Out For</h2>
+  <p data-pid="1ae3b5">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{same sound code, so the same name}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; codes collide, and a changed first letter is missed; a code needs a cut-off too (30stat131)
+\text{every field agreeing weighs the same}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a weight is log(m/u): rare agreements weigh more (30stat132)
+\text{headings unlike, so columns unlike}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; compare the values too; overlap often settles it (30stat133)
+\text{majority vote, each source once}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; weight each source by how often it agrees, to a fixed point (30stat134)
+\text{cut-off always at the equal-error point}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; set it by the cost of each error (30stat135)
+\text{nearest reference names the species}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; check first that it lies below the gap (30stat136)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat13.7.1</span><span class="ph understand">understand</span>Which move above treats a cut-off as fixed by the scores alone, and what else should decide where it goes?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">30·stat13.8.1</span><span class="tagq">do</span>Choose agreement chances for a few fields, work out the weight of each pattern of agreement, and find cut-offs that keep false matches under a chosen rate.</div>
+  <div class="chq"><span class="chid">30·stat13.8.2</span><span class="tagq">make</span>Make up a set of sources and facts in which a plain vote and a weighted vote run to a fixed point give different answers.</div>
+  <div class="chq"><span class="chid">30·stat13.8.3</span><span class="tagq">converse</span>A cut-off inside a gene gap names every sample correctly when the gap holds for the whole group. Decide whether a correct naming of every sample tried shows that a gap exists, and give a reason.</div>
+  <div class="chq"><span class="chid">30·stat13.8.4</span><span class="tagq">edge</span>Say what happens to match weights when a field agrees for almost every pair by chance, and what that says about using it.</div>
+  <div class="chq"><span class="chid">30·stat13.8.5</span><span class="tagq">open</span>Weighted truth can be fooled by sources that copy each other. Say how you would tell copying from two sources independently right, and what data would make it hard.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r30stat12.html">← 30·stat12 · how do percentiles and chances set real rules?</a><a href="r30stat14.html">30·stat14 · how do you design a fair experiment on people? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="65098f">The sound code is <b>Soundex</b>; <b>Metaphone</b> and <b>Double Metaphone</b> use fuller rules for English sounds. The fewest changes is the <b>edit distance</b>, the <b>Levenshtein distance</b>, and with neighbour swaps the <b>Damerau-Levenshtein distance</b>; runs of three letters are <b>trigrams</b>, their shared share the <b>Jaccard index</b>, and the score that weights the start of a word is the <b>Jaro-Winkler similarity</b>. Matching by such scores is <b>fuzzy matching</b> or <b>approximate string matching</b>. Linking records is <b>record linkage</b>; the weights and two cut-offs are the <b>Fellegi and Sunter model</b>, m and u the <b>m-probability</b> and <b>u-probability</b>, and the middle band <b>clerical review</b>. Lining up columns is <b>schema matching</b>, and weighted voting to a fixed point is <b>truth discovery</b>. Typing rhythm is <b>keystroke dynamics</b>, its holds <b>dwell times</b> and gaps <b>flight times</b>; the two rates are the <b>false acceptance rate</b> and <b>false rejection rate</b>, and the equal-error point the <b>equal error rate</b>. Hand shape is <b>hand geometry</b>, the live check a <b>liveness test</b>. Naming species by a marker is <b>DNA barcoding</b>, usually on the <b>COI</b> gene in animals, and the gene gap the <b>barcode gap</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="fdd9bf">Robert Russell and Margaret Odell patented Soundex in 1918. Vladimir Levenshtein defined his distance in 1965, and Frederick Damerau counted swaps in 1964. Lawrence Philips published Metaphone in 1990. Matthew Jaro gave his score in 1989 and William Winkler weighted the start in 1990. Howard Newcombe linked records by odds in 1959, and Ivan Fellegi and Alan Sunter gave the model with two cut-offs in 1969. Keystroke rhythm was studied for telegraph operators long before computers; studies for computer sign-in began around 1980. Paul Hebert proposed DNA barcoding in 2003.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

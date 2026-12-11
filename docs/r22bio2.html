@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>22·bio2 · What Does a Count of Zero Tell You?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r22bio.html">← 22·bio how do you measure how often genes change?</a><a href="r22bio3.html">next: 22·bio3 are the animals scattered at random? →</a></p>
+  <div class="tags"><span class="tag vcls">lab and field methods</span><span class="tag bio">22·bio2 · biology</span></div>
+  <h1>What Does a Count of Zero Tell You?</h1>
+  <p data-pid="6b1c16">What does a count of zero tell you? A square of heath with no beetle in it, a nerve impulse that brings no answer from the muscle, a stretch of a genome that no read touched: each is a zero, and zeros are the easiest thing in biology to count. When the things counted are many small chances that come apart from one another, the count is a rare count (22stat1), and its chance of zero is e to the minus the expected count. So the share of empty trials gives the rate, without counting anything else. This page uses that zero term on survey squares, on the packets a nerve ending releases, and on reads of a genome; then it uses the rest of the rare-count pattern to find real pile-ups of reads, and the binomial count to see how repeated reads and random tags clean up errors.</p>
+  <p class="gesture" data-pid="381242">Ask first whether the events are many small chances that come apart. If they are, the share with none is e to the minus the mean, so the mean is minus the log of the empty share. Then check that answer a second way, by the mean itself or by the spread (22stat3). When the two ways disagree, the events are not apart: they clump, or they are fewer and larger than rare chances.</p>
+</header>
+
+<section class="class step" data-step="22bio21">
+  <h2 class="sthead"><span class="stno">22bio21</span>Empty Squares in a Survey</h2>
+  <p data-pid="980449">Sarah counts a ground beetle in two hundred squares of heath, each a metre across. She finds a hundred beetles, a mean of 0.5 a square. If the beetles were scattered at random, each square’s count would be a rare count with expected number 0.5, and the share of squares holding at least one would be one less the zero term.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s beetles">
+\text{mean} = \tfrac{100}{200} = 0.5 @@ beetles per square
+1 - e^{-0.5} \approx 0.39 @@ share held, if scattered at random
+0.39 \times 200 \approx 79 \text{ squares} @@ the forecast
+\htmlClass{new}{44 \text{ squares found}:\ 0.22} @@ fewer: the beetles clump
+  </pre>
+  <p data-pid="016a19">From here on, a species’ <i>occupancy</i> is the share of survey squares in which it is found at least once. Held-share technique: <b>for a species scattered at random with mean count m per square, the occupancy is 1 − e^(−m); a species found in fewer squares than that clumps, and across species the commoner ones hold more squares, rising steeply at first and then levelling off near all of them.</b></p>
+  <p data-pid="277c72">Run backwards, the rule reads the mean from a survey that only notes whether the species is there, which is far quicker than counting. Sarah’s share of 0.22 would give a mean of minus the log of 0.78, about 0.25, half the true 0.5. Clumping always pushes it low, so a mean read from occupancy is a floor unless the scatter is known to be random.</p>
+<div class="eqline c6" data-tex="m \ge -\ln(1 - \text{occupancy})"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·bio2.1.1</span><span class="ph understand">understand</span>How does the share of squares a species holds follow from its mean count when it is scattered at random, and what does it mean when the survey finds fewer?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22bio22">
+  <h2 class="sthead"><span class="stno">22bio22</span>Impulses That Bring No Answer</h2>
+  <p data-pid="50e8bf">Terry records from a frog’s muscle where one nerve ending meets it. Each impulse down the nerve makes the ending release a few packets of signal substance, and each packet gives the muscle a small step in voltage. With extra magnesium in the bath, release is cut down so much that some impulses bring no step at all. Out of 200 impulses, 37 fail.</p>
+  <p data-pid="a560cc">Between impulses the ending now and then lets one packet go by itself. Those single steps average 0.4 millivolts, the size of one packet. The answers to the 200 impulses average 0.68 millivolts. That gives the mean number of packets per impulse twice: once from the failures, as a zero term, and once from the sizes.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two readings of one mean">
+e^{-m} = \tfrac{37}{200} = 0.185 @@ failures are zero packets
+m = -\ln 0.185 \approx 1.69 @@ from the failures
+m = \tfrac{0.68}{0.4} = 1.70 @@ from the sizes
+\htmlClass{new}{1.69 \approx 1.70} @@ the packets come apart
+  </pre>
+  <p data-pid="835ddb">Two-readings technique: <b>read the mean number of packets released per impulse once as minus the log of the share of failures and once as the mean answer over the size of a single packet; if the two agree, release comes in whole packets that come apart as a rare count.</b> When the two agreed, as here, it was the first strong sign that a nerve ending signals in whole packets.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·bio2.2.1</span><span class="ph understand">understand</span>How do the failures and the sizes of the answers each give the mean number of packets released, and what does their agreement show?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22bio23">
+  <h2 class="sthead"><span class="stno">22bio23</span>Sites and Their Chance, From the Spread</h2>
+  <p data-pid="2a175e">In a normal bath the same ending hardly ever fails, so the zero term is too small to read. Terry turns to the spread. Suppose the ending has n release sites, each releasing its packet with chance p, apart from the others. The count of packets is then 4·stat’s binomial count, with mean np (5·stat). Its variance follows by 22stat3’s shift, used twice.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the binomial spread">
+\textstyle\sum_k k(k-1)\tbinom{n}{k}p^k(1-p)^{n-k} @@ the mean of k(k − 1)
+= n(n-1)p^2 @@ shift twice; the rest adds to 1 (4k)
+\text{variance} = n(n-1)p^2 + np - n^2p^2 @@ mean of k² less (np)² (8stat1)
+\htmlClass{new}{\text{variance} = np(1 - p)} @@ collect
+  </pre>
+  <p data-pid="cc0740">So variance over mean is 1 − p. When p is small that is almost 1, and the count is the rare count of the last footing. When p is large the spread is narrower than the mean, and that narrowing gives p, then n.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s ending, in a normal bath">
+\text{mean answer } 2.4,\ \text{variance } 0.48 @@ millivolts, and its square
+\text{packets: mean } \tfrac{2.4}{0.4} = 6 @@ divide by one packet’s size
+\text{variance } \tfrac{0.48}{0.16} = 3 @@ divide by its square
+p = 1 - \tfrac{3}{6} = 0.5 @@ variance over mean is 1 − p
+\htmlClass{new}{n = \tfrac{6}{0.5} = 12 \text{ sites}} @@ mean over p
+  </pre>
+  <p data-pid="ec1c1f">Sites technique: <b>if a nerve ending has n sites each releasing a packet with chance p, apart from the others, the packet count has mean np and variance np(1 − p); so p is one less the variance over the mean, and n is the mean over p.</b> Real sites differ in their chances, and the single packets differ in size, so the n and p found this way are a first reading, best checked under several baths.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·bio2.3.1</span><span class="ph understand">understand</span>How do the mean and the variance of the packet count give the number of release sites and the chance that each releases, and why does a small chance make the spread match the mean?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22bio24">
+  <h2 class="sthead"><span class="stno">22bio24</span>Stretches No Read Touched</h2>
+  <p data-pid="972025">Randy reads a yeast genome of twelve million letters in 400 000 short reads, each 150 letters long, starting at places spread at random. A letter is read when some read starts within the 150 letters before it. The number of reads that do is a rare count, and its expected number is the coverage, the letters read over the letters in the genome.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s reads">
+c = \tfrac{400\,000 \times 150}{12\,000\,000} = 5 @@ the coverage
+e^{-5} \approx 0.0067 @@ share of letters no read touched
+0.0067 \times 12\,000\,000 \approx 81\,000 @@ letters unread
+\htmlClass{new}{400\,000 \times e^{-5} \approx 2\,700} @@ islands of joined reads
+  </pre>
+  <p data-pid="bddefd">A read is the last of its island when no other read starts within its own length after it. That too is a zero term with expected number c, so the islands number about N e^(−c). To leave only one letter in a hundred unread, the coverage must reach the log of a hundred.</p>
+<div class="eqline c6" data-tex="e^{-c} = \tfrac{1}{100} \iff c = \ln 100 \approx 4.6"></div>
+  <p data-pid="7db950">From here on, the <i>coverage</i> of N reads of length L on a genome of G letters is NL/G, the number of times each letter is read on average. Coverage technique: <b>with reads starting at random, the share of the genome no read touches is e^(−c), and the number of islands of joined reads is about N e^(−c); each extra unit of coverage cuts both by a factor of e.</b> Real reads do not start quite at random, so real gaps are a little more common.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·bio2.4.1</span><span class="ph understand">understand</span>Why is the share of a genome that no read touches e to the minus the coverage, and what coverage leaves a chosen share unread?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22bio25">
+  <h2 class="sthead"><span class="stno">22bio25</span>A Pile of Reads, or Chance?</h2>
+  <p data-pid="dea283">Claire wants the places in that genome where a certain protein sits. She pulls down the bits of DNA it holds, using a matching antibody, reads them, and counts the reads in each of 50 000 windows of 240 letters. A control sample, read without the pull-down, gives a background of 2 reads a window. One window holds 12. Is that the protein, or chance?</p>
+  <p data-pid="64a9c5">If the window were background, its count would be a rare count with expected number 2. Each term of the rare-count pattern is the one before times 2 over the count (22stat1), so beyond 12 each term is less than 2/13 of the one before. Laid beside a shrinking power (22e1), the tail from 12 on is at most 13/11 of its first term.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the chance of 12 or more">
+P(12) = e^{-2}\tfrac{2^{12}}{12!} \approx 1.16 \times 10^{-6} @@ the rare-count pattern
+P(\ge 12) \le P(12)\cdot\tfrac{13}{11} \approx 1.4 \times 10^{-6} @@ a shrinking power beside the tail
+50\,000 \times 1.4 \times 10^{-6} \approx 0.07 @@ windows that chance alone fills
+\htmlClass{new}{\text{at } 10 \text{ or more: about } 2.3} @@ too many false piles
+  </pre>
+  <p data-pid="f1e2b5">Pile-up technique: <b>count reads in windows along the genome, take the background count λ for each window from a control, and call a window a pile-up only where the chance of its count or more under a rare count with expected number λ, times the number of windows, is well below one; the tail from k on is at most the term at k times (k + 1)/(k + 1 − λ).</b> The background is not even along a real genome, so the control is read window by window, not averaged.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·bio2.5.1</span><span class="ph understand">understand</span>How is a pile-up of reads told from chance, and why must the chance of a count that large be multiplied by the number of windows?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22bio26">
+  <h2 class="sthead"><span class="stno">22bio26</span>Many Passes, One Vote</h2>
+  <p data-pid="a34458">Joy reads one ring-shaped molecule of DNA round and round, so that each letter is read in several passes. Each pass misreads a letter with chance 0.1, apart from the other passes. She takes the letter most passes agree on. With an odd number of passes, the vote is wrong only when more than half of them are wrong.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a wrong vote, by the binomial count">
+1 \text{ pass}:\ 0.1 @@ 
+3:\ 3(0.1)^2(0.9) + (0.1)^3 = 0.028 @@ two or three wrong (4·stat)
+5:\ 10(0.1)^3(0.9)^2 + \cdots \approx 0.0086 @@ three or more wrong
+\htmlClass{new}{9:\ \approx 0.0009,\ \ 15:\ \approx 0.00003} @@ about ten times better per four passes
+  </pre>
+  <p data-pid="9ebb81">Most-votes technique: <b>reading one molecule in n passes, each wrong with chance ε apart from the others, and taking the letter most passes agree on, leaves a wrong letter with chance the binomial count of more than half the passes being wrong, roughly the number of ways to choose that many times ε to that power; the error falls by a fixed factor with each few passes.</b> Counting every wrong pass as a vote against is cautious: wrong passes usually disagree about which letter it is, so the real error is lower.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·bio2.6.1</span><span class="ph understand">understand</span>How does taking the letter most passes agree on cut the error, and why does it fall by a fixed factor with each few added passes?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22bio27">
+  <h2 class="sthead"><span class="stno">22bio27</span>Random Tags That Count Each Molecule Once</h2>
+  <p data-pid="3817c3">Before Evita copies a sample of DNA many times over to have enough to read, she sticks a random tag of ten letters on each molecule. After reading, every read with the same tag is a copy of one molecule, so she counts it once, and copying that favours some molecules no longer skews her counts. But two molecules might get the same tag by chance.</p>
+  <p data-pid="71be73">There are 4 to the ten tags, about a million. Give 1000 molecules tags one by one: the next molecule misses the tags already used with chance one less the share used. By 17a’s log bound, ln x ≤ x − 1, each factor 1 − x is at most e^(−x), so the chance that all tags differ is at most the zero term of a rare count with expected number the pairs over the tags, and close to it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: tags that clash">
+\prod_{i \lt n}\big(1 - \tfrac{i}{M}\big) \le e^{-n(n-1)/2M} @@ 1 − x ≤ e^(−x) (17a)
+\tfrac{1000 \times 999}{2 \times 4^{10}} \approx 0.48 @@ pairs that clash, expected
+e^{-0.48} \approx 0.62 @@ no clash: ten letters
+\htmlClass{new}{4^{12}:\ e^{-0.03} \approx 0.97} @@ no clash: twelve letters
+  </pre>
+  <p data-pid="c15ebf">Tag technique: <b>tag each molecule with a random label from M labels before copying, and count reads sharing a label once; with n molecules, the chance that no two share a label is about e^(−n(n−1)/2M) and never more, so M must be large against the square of n, not against n.</b> Each extra letter multiplies M by four, so a couple more letters turn a likely clash into a rare one.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·bio2.7.1</span><span class="ph understand">understand</span>Why must the number of possible tags be large against the square of the number of molecules for clashes to be rare?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22bio28">
+  <h2 class="sthead"><span class="stno">22bio28</span>Moves to Watch Out For</h2>
+  <p data-pid="6062be">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{occupancy} = \text{mean count}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the share held is one less e to the minus the mean, which is less than the mean (22bio21)
+m = -\ln(1 - \text{occupancy}) \text{ for a clumped species}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; clumping lowers occupancy, so this is only a floor under the mean (22bio21)
+\text{variance below the mean, so the counts are wrong}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; a binomial count with a large chance has variance np(1 − p), below the mean (22bio23)
+\text{coverage } 1, \text{ so every letter is read}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a share e to the minus one, about a third, is still unread (22bio24)
+P(\ge k) \text{ tiny, so one window is surely a pile}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; multiply by the number of windows; chance fills some of many (22bio25)
+\text{tags} \gg \text{molecules, so no clash}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; clashes grow with the pairs, the square of the molecules over twice the tags (22bio27)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·bio2.8.1</span><span class="ph understand">understand</span>Which move above judges a count that is unlikely in one window without asking how many windows were looked at, and how is it corrected?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">22·bio2.9.1</span><span class="tagq">do</span>For a survey square size of your choice, write how the occupancy of a randomly scattered species changes as the squares are made larger, and say what a clumped species does differently.</div>
+  <div class="chq"><span class="chid">22·bio2.9.2</span><span class="tagq">make</span>Make up a set of answers of a nerve ending, with failures and sizes, in which the two readings of the mean disagree, and say what the disagreement would show about release.</div>
+  <div class="chq"><span class="chid">22·bio2.9.3</span><span class="tagq">converse</span>The coverage technique gives the unread share from the coverage. Say how to run it backwards to plan how many reads a project needs, and why the answer grows only with the log of the share you will accept.</div>
+  <div class="chq"><span class="chid">22·bio2.9.4</span><span class="tagq">edge</span>Say what the most-votes technique gives when each pass is wrong with chance one half, and why no number of passes helps then.</div>
+  <div class="chq"><span class="chid">22·bio2.9.5</span><span class="tagq">open</span>Whether the release sites of a nerve ending really act apart from one another, each with its own fixed chance, is still studied. Say what measurements would show that they do not.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r22bio.html">← 22·bio · how do you measure how often genes change?</a><a href="r22bio3.html">22·bio3 · are the animals scattered at random? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="433d45">The held-share technique gives the <b>occupancy-abundance relationship</b> under random scatter, a <b>Poisson</b> model of a survey; a species found in fewer squares is <b>aggregated</b>. Fits of the kinds of animal against body size on log scales, another <b>macroecology</b> pattern, are the subject of <b>body size-species richness</b> studies. The two-readings and sites techniques are <b>quantal analysis</b> of a <b>synapse</b>; a packet is a <b>quantum</b> of transmitter, its single step a <b>miniature end-plate potential</b>, and the answer to an impulse an <b>end-plate potential</b>; n and p are the <b>binomial model</b> of release, and variance against mean is <b>mean-variance analysis</b>. Coverage is <b>sequencing depth</b>, and the coverage technique is <b>Lander-Waterman</b> theory, its islands <b>contigs</b>. Pulling down DNA with an antibody is <b>chromatin immunoprecipitation</b> (<b>ChIP-seq</b>), and the pile-up technique is <b>peak calling</b>; multiplying by the windows is a <b>multiple testing</b> correction. Reading a ring many times is <b>circular consensus sequencing</b>, and a random tag is a <b>unique molecular identifier</b>; tags that clash are the <b>birthday problem</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="50656a">José del Castillo and Bernard Katz published quantal analysis of the frog nerve to muscle junction in 1954, from the agreement of failures and sizes; Paul Fatt and Katz had found the single packets in 1952. Kevin Gaston and colleagues reviewed the rise of occupancy with abundance in 2000. Eric Lander and Michael Waterman published their coverage arithmetic in 1988. Peak calling grew with ChIP-seq from 2007, and circular consensus reads were introduced by Pacific Biosciences about 2010. Random molecular tags for counting were described by Teemu Kivioja and colleagues in 2012, among others. The birthday problem was posed by Richard von Mises in 1939.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

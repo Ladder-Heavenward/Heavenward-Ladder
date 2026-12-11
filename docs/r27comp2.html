@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>27·comp2 · How Does a Machine Solve a Huge System?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r27chem4.html">← 27·chem4 how do you track a chemical through air, water and soil?</a><a href="r27comp3.html">next: 27·comp3 how does a screen shade a scene? →</a></p>
+  <div class="tags"><span class="tag vcls">algorithms</span><span class="tag comp">27·comp2 · computing</span></div>
+  <h1>How Does a Machine Solve a Huge System?</h1>
+  <p data-pid="97fb4c">How does a machine solve a huge system? A heated plate on a grid of a thousand points a side gives a million samenesses in a million unknowns. 27l3 counts elimination at about n³/3 steps, which here is some 3 × 10¹⁷: years of work on a fast desk machine. Yet each sameness ties one point to only four neighbours, so almost every entry of the grid is 0. This page stores only the entries that are not 0, solves by sweeps that reset each unknown from its neighbours, decides by the largest stretch whether the sweeps die out, builds steps that never spoil each other, renumbers and cuts the unknowns so elimination makes few new entries, polishes a rough answer with its own leftover, and eliminates whole numbers without fractions.</p>
+  <p class="gesture" data-pid="5f18ec">Never touch a zero. Either leave the grid as it is and sweep, asking only how fast the error shrinks, or eliminate in an order that keeps the zeros zero. In both, the cost is counted in the entries that are not 0, and a rough answer is worth keeping: its leftover tells you how to fix it.</p>
+</header>
+
+<section class="class step" data-step="27comp21">
+  <h2 class="sthead"><span class="stno">27comp21</span>Store Only What Is Not Zero</h2>
+  <p data-pid="e728ef">Claire models a metal plate held hot along one edge. She marks a grid of points, a thousand a side, and writes for each point that its warmth is the average of its four neighbours’ (27then2 did the same for a frame’s joints). That is a million samenesses, and the grid has a million rows and a million columns: 10¹² entries. Each row has at most five entries that are not 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s plate">
+n = 1000 \times 1000 = 10^{6} @@ unknowns
+n^2 = 10^{12} \text{ entries} @@ 8 bytes each: 8 million megabytes
+\le 5n = 5 \times 10^{6} \text{ not } 0 @@ one point and four neighbours
+\htmlClass{new}{\text{share not } 0 \approx \tfrac{5}{10^{6}}} @@ five in a million
+  </pre>
+  <p data-pid="0f1b82">From here on, a <i>thin grid</i> is a grid with so few entries that are not 0 that it pays to store only those. Three lists hold it: the entries that are not 0, row by row; the column of each; and where each row starts in the first list.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a small thin grid in three lists">
+A = \begin{pmatrix} 4 & -1 & 0 & 0 \\ -1 & 4 & -1 & 0 \\ 0 & -1 & 4 & -1 \\ 0 & 0 & -1 & 4 \end{pmatrix} @@ 
+\text{entries: } 4, -1, -1, 4, -1, -1, 4, -1, -1, 4 @@ row by row
+\text{columns: } 1, 2, 1, 2, 3, 2, 3, 4, 3, 4 @@ 
+\htmlClass{new}{\text{row starts: } 1, 3, 6, 9, 11} @@ the last marks the end
+  </pre>
+  <p data-pid="fc0537">To find Ax, walk each row’s stretch of the first list, multiply each entry by the x its column names, and add. Each entry that is not 0 is used once, so Ax costs as many steps as there are such entries, not n².</p>
+  <p data-pid="c83cca">Thin-store technique: <b>a grid whose entries are mostly 0 is stored as three lists, its entries that are not 0 row by row, the column of each, and where each row starts; then the grid times a vector costs one multiplication for each entry that is not 0, and any method that only multiplies by the grid keeps that cost.</b> Elimination does not: it fills zeros in, and footings 5 and 6 fight that.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·comp2.1.1</span><span class="ph understand">understand</span>How is a grid that is mostly zeros stored, and why does multiplying by it cost only as many steps as it has entries that are not zero?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27comp22">
+  <h2 class="sthead"><span class="stno">27comp22</span>Sweeping Each Unknown From Its Neighbours</h2>
+  <p data-pid="5c85ff">Mike has three points on a hot rod, each tied to its neighbours. Their samenesses are the three rows below. He guesses 0 for all three, then resets each from its own row, holding the others at their old values. That is one sweep. He sweeps again and again.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one sweep after another">
+4x_1 - x_2 = 3,\ \ -x_1 + 4x_2 - x_3 = 2,\ \ -x_2 + 4x_3 = 3 @@ 
+x_1 \leftarrow \tfrac{3 + x_2}{4},\ x_2 \leftarrow \tfrac{2 + x_1 + x_3}{4},\ x_3 \leftarrow \tfrac{3 + x_2}{4} @@ each from its own row
+(0, 0, 0) \to (0.75, 0.5, 0.75) @@ sweep 1
+\to (0.875, 0.875, 0.875) \to (0.969, 0.938, 0.969) @@ sweeps 2 and 3
+\htmlClass{new}{\text{answer } (1, 1, 1);\ \text{worst error } 1, 0.5, 0.125, 0.063} @@ shrinking
+  </pre>
+  <p data-pid="5307b5">Then he tries using each new value the moment it is made: x₂ uses the new x₁, and x₃ the new x₂. After two sweeps the worst error is 0.078 instead of 0.125, and it needs only one list in memory instead of two.</p>
+  <pre class="lines" data-k="ember" data-label="this page: newest values at once">
+(0, 0, 0) \to (0.75, 0.688, 0.922) @@ sweep 1
+\htmlClass{new}{\to (0.922, 0.961, 0.990)} @@ sweep 2
+  </pre>
+  <p data-pid="ddd3c9">Split A as D, its middle entries, plus the rest R. A sweep is x ← D⁻¹(b − Rx). The answer x* is a fixed point, so the error e = x − x* obeys e ← −D⁻¹Re: entry i of the new error is a mix of the other errors with weights a_ij/a_ii. If in every row the middle entry outweighs the sizes of the others put together, the largest error shrinks by at least the factor k below, a shrinking map (24c3).</p>
+<div class="eqline c6" data-tex="k = \max_i \tfrac{\sum_{j \ne i} |a_{ij}|}{|a_{ii}|} &lt; 1 \ \Rightarrow\ \max|e| \text{ falls by } k"></div>
+  <p data-pid="9dfb65">Sweep technique: <b>to solve Ax = b, reset each unknown from its own row with the others held, x ← D⁻¹(b − Rx), where D holds the middle entries and R the rest, and repeat; using each new value at once is the second, usually faster, form; when every middle entry outweighs the rest of its row, the error shrinks by at least the largest row ratio each sweep, for both forms.</b> Each sweep costs one pass over the entries that are not 0, so a thin grid stays cheap (27comp21). 27econ2 and 27now4 ran rounds of this kind.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·comp2.2.1</span><span class="ph understand">understand</span>What does one sweep do to each unknown, and what condition on the rows makes the error shrink by a fixed factor every sweep?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27comp23">
+  <h2 class="sthead"><span class="stno">27comp23</span>The Largest Stretch Decides</h2>
+  <p data-pid="adea64">Mike’s errors fell faster than the row ratio k = 0.5 promised: from 0.5 to 0.125 in one sweep. The ratio is only a ceiling. The step e ← Me with M = −D⁻¹R is a grid repeated, and 27n2 says how a repeated grid behaves: along each vector it only stretches, the error is multiplied by that stretch every sweep.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s step grid">
+M = \tfrac14 \begin{pmatrix} 0 & 1 & 0 \\ 1 & 0 & 1 \\ 0 & 1 & 0 \end{pmatrix} @@ 
+\det(M - \lambda I) = -\lambda^3 + \tfrac{\lambda}{8} @@ stretch test (27f1)
+\lambda = 0,\ \pm \tfrac{\sqrt2}{4} \approx \pm 0.354 @@ 
+\htmlClass{new}{\text{error} \times 0.354 \text{ each sweep, in the long run}} @@ 
+  </pre>
+  <p data-pid="c7e79f">From here on, the <i>largest stretch</i> of a square grid is the largest size |λ| among its stretches in ℂ. When the grid has n free vectors that it only stretches, every error is a mix of them (27f3), and the mix dies out from every start exactly when every |λ| is below 1. Every grid of numbers is a staircase in some basis (27m5), and the same holds for all of them.</p>
+  <p data-pid="5d61d1">The largest stretch can also be read from sizes alone. Take any size of a grid that 27j allows, such as the largest row sum of sizes. The size of Mᵏ, raised to the power 1/k, heads to the largest stretch as k grows. For Mike’s grid the row sums give 0.5 at k = 1, and already the exact 0.354 at k = 2.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the stretch from sizes">
+M^2 = \tfrac1{16} \begin{pmatrix} 1 & 0 & 1 \\ 0 & 2 & 0 \\ 1 & 0 & 1 \end{pmatrix} @@ largest row sum 0.125
+\htmlClass{new}{0.125^{1/2} \approx 0.354} @@ the largest stretch
+  </pre>
+  <p data-pid="7f2f2d">The second form of sweep, newest values at once, squares this number for grids like Mike’s: 0.125 a sweep. A third form overshoots on purpose: compute the second form’s new value and move past it, new = old + ω(sweep value − old). It settles only for ω between 0 and 2; for Mike’s grid the best ω is about 1.033, and the largest stretch falls to about 0.033. On a square grid of m points a side, the plain sweep needs a number of sweeps that grows as m², the best overshoot only as m.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the best overshoot">
+\omega = \tfrac{2}{1 + \sqrt{1 - 0.354^2}} \approx 1.033 @@ 
+\htmlClass{new}{\text{largest stretch} = \omega - 1 \approx 0.033} @@ about a quarter of 0.125
+  </pre>
+  <p data-pid="2b3e00">Largest-stretch technique: <b>a repeated step e ← Me dies out from every start exactly when the largest stretch of M, the largest |λ| among its stretches in ℂ, is below 1, and in the long run it shrinks the error by that factor each step; the largest stretch is also the limit of the size of Mᵏ to the power 1/k, for any size of grids, and no size of M is smaller than it.</b> Overshooting by a well chosen ω between 1 and 2 shrinks it further.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·comp2.3.1</span><span class="ph understand">understand</span>Why does the largest stretch of the step grid decide whether a repeated step dies out, and how is it found from sizes of powers alone?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27comp24">
+  <h2 class="sthead"><span class="stno">27comp24</span>Steps That Never Spoil Each Other, and Coarser Grids</h2>
+  <p data-pid="f116a1">Jean’s grid is equal to itself turned on its side, and xᵀAx is above 0 for every x ≠ 0, as grids of springs and heated plates are. Then uᵀAv is a two-slot reading (27h2) that behaves like a dot (27k1). From here on, u and v are <i>square under A</i> when uᵀAv = 0.</p>
+  <p data-pid="243313">If d₁, …, dₙ are each square under A to the others, they are free, and the answer reads straight off them, as 27k2 read a vector off directions at right angles. Write x = c₁d₁ + ⋯ + cₙdₙ and multiply Ax = b by dⱼᵀ: every term but one vanishes.</p>
+  <pre class="lines" data-k="ember" data-label="this page: reading the answer off">
+A = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix},\ b = (3, 3) @@ 
+d_1 = (1, 0),\ Ad_1 = (2, 1),\ d_2 = (1, -2) @@ d₂ · Ad₁ = 0
+c_j = \tfrac{d_j^{\top} b}{d_j^{\top} A d_j}:\ c_1 = \tfrac32,\ c_2 = \tfrac{-3}{6} @@ 
+\htmlClass{new}{x = \tfrac32 (1, 0) - \tfrac12 (1, -2) = (1, 1)} @@ two steps, exact
+  </pre>
+  <p data-pid="746eae">The steps never spoil each other: step j fixes cⱼ and leaves every other c alone. The working method builds each new direction from the current leftover b − Ax, made square under A to the last direction only, and it turns out square to all the earlier ones too, so each step costs one multiplication by the thin grid (27comp21) and a few dots. Exact sums would finish in n steps; in practice far fewer give a good answer. Rung 31 carries why one correction is enough, and how fast it closes in.</p>
+  <p data-pid="4eaab1">A second idea fights the slow sweeps of footing 3. A sweep evens out jagged error between neighbours fast, and smooth error spread over many points slowly. On a grid with every other point, smooth error looks jagged again. So sweep a few times, carry the leftover to the coarse grid, solve or sweep there, carry the correction back, and sweep again; done down a ladder of coarser grids, the work is a fixed number of passes over the entries. Rung 32 carries the waves that explain it.</p>
+  <p data-pid="31f8e4">No-spoil technique: <b>when A equals its side-turn and xᵀAx > 0 for x ≠ 0, directions d₁, …, dₙ with dᵢᵀAdⱼ = 0 for i ≠ j give the answer of Ax = b as the sum of (dⱼᵀb / dⱼᵀAdⱼ) dⱼ, one direction at a time, each step leaving the earlier ones right; such directions can be built one by one from the leftover b − Ax with one multiplication by A each.</b> Sweeping on a ladder of coarser grids kills the smooth error that sweeps on one grid leave.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·comp2.4.1</span><span class="ph understand">understand</span>Why does a step along a direction square under the grid never spoil the steps already taken, and why does sweeping on a coarser grid help?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27comp25">
+  <h2 class="sthead"><span class="stno">27comp25</span>Renumber Before You Eliminate</h2>
+  <p data-pid="f8260e">Sarah’s grid ties unknown 1 to every other unknown, and the others only to unknown 1 and themselves: a star. Eliminating unknown 1 first subtracts a stretch of its row from every other row, and every row then has an entry in every column. Numbered last, unknown 1 is eliminated after the others, and not one 0 changes.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the star of n unknowns">
+\text{centre first: } (n - 1)(n - 2) \text{ new entries} @@ the grid fills
+\text{centre last: } 0 \text{ new entries} @@ 
+\htmlClass{new}{n = 1000:\ 997\,002 \text{ against } 0} @@ 
+  </pre>
+  <p data-pid="4d656d">Draw each unknown as a point and join two points when their entry is not 0. Eliminating a point joins all its neighbours to each other, and every new join is a 0 turned into an entry. From here on, those new entries are <i>fill</i>. So the order of elimination is a choice, and a good one makes little fill.</p>
+  <p data-pid="b9b013">Two rules of thumb. Least-joined first: always eliminate next the point with the fewest joins left. Waves: number the points by 4math31’s waves from a point at the edge, so joins stay near the middle of the grid in a narrow band, and fill stays inside the band; numbering the waves in reverse usually does better still.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a chain of five points">
+\text{numbered } 1, 5, 2, 4, 3 \text{ along it} @@ joins far from the middle
+\text{numbered } 1, 2, 3, 4, 5 @@ waves from one end
+\htmlClass{new}{\text{band of width } 1:\ \text{no fill}} @@ 
+  </pre>
+  <p data-pid="1fffcd">Renumber technique: <b>elimination joins every neighbour of the eliminated unknown to every other, and each new join is fill; so renumber the unknowns first, by always taking the one with the fewest joins left, or by waves from an edge to keep the joins in a narrow band, and the factors stay thin.</b> Finding the order with the very least fill is a hard search; rung 42 returns to orderings drawn from points and joins.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·comp2.5.1</span><span class="ph understand">understand</span>Why does the order in which unknowns are eliminated change how many zeros fill in, and what do the two rules of thumb do?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27comp26">
+  <h2 class="sthead"><span class="stno">27comp26</span>Cut the Grid, Eliminate the Halves</h2>
+  <p data-pid="c85549">Back to Claire’s plate. A row of points across the middle cuts it into two halves with no joins between them. Number the points of each half first and the cutting row last. Eliminating one half never touches the other, so fill stays inside each half, and the two halves can be worked at once by two machines.</p>
+  <p data-pid="bcec62">From here on, a <i>cut</i> is a set of unknowns whose removal leaves pieces with no joins between them. Cut each half again, and again, until the pieces are tiny; eliminate the smallest pieces first and the first cut last.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a plate of m points a side">
+\text{banded by waves: about } m^4 \text{ steps} @@ band m wide, n = m² rows
+\htmlClass{new}{\text{cut again and again: about } m^3} @@ n to the power 3/2
+  </pre>
+  <p data-pid="5f60ca">A chain, where each unknown ties only to the one either side, can be cut at every other point. Combine each even row with the rows either side of it, and the odd unknowns vanish: what is left is a chain half as long, of the same shape. After about as many halvings as the times n can be halved, one unknown is left; then work back.</p>
+  <pre class="lines" data-k="ember" data-label="this page: halving a chain">
+a x_{i-1} + b x_i + a x_{i+1} = f_i @@ every row
+b \cdot \text{row } i - a \cdot \text{row } (i \pm 1) @@ 
+\htmlClass{new}{-a^2 x_{i-2} + (b^2 - 2a^2) x_i - a^2 x_{i+2}} @@ = b fᵢ − a fᵢ₋₁ − a fᵢ₊₁
+  </pre>
+  <p data-pid="8fc8de">A third way, for problems built piece by piece, adds each piece’s rows as a sweep crosses the grid and eliminates each unknown as soon as all its pieces are in, so only a moving front of unknowns is ever held. Cut technique: <b>number a cut last, so that elimination works on each piece apart and fill stays inside it; cutting the pieces again and again, or removing every other unknown of a chain to leave a chain half as long, or eliminating a moving front as a sweep crosses the grid, keeps the new entries few.</b> Rung 42 finds good cuts in any set of points and joins.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·comp2.6.1</span><span class="ph understand">understand</span>Why does numbering a cut last keep the new entries inside each piece, and how does removing every other unknown shorten a chain?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27comp27">
+  <h2 class="sthead"><span class="stno">27comp27</span>Polishing a Rough Answer</h2>
+  <p data-pid="be1db2">Terry’s machine solves the samenesses below with few digits and answers (0.98, 1.03). The true answer is (1, 1). He works out the leftover b − Ax̂ with more digits, solves for the correction with the same row moves (27l1), kept from the first solve, and adds it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one polish">
+3x + y = 4,\ \ x + 2y = 3 @@ 
+r = b - A\hat{x} = (4 - 3.97,\ 3 - 3.04) @@ with more digits
+r = (0.03,\ -0.04) @@ 
+Ad = r:\ d = (0.02,\ -0.03) @@ the kept row moves
+\htmlClass{new}{\hat{x} + d = (1.00,\ 1.00)} @@ 
+  </pre>
+  <p data-pid="58cafa">The correction is solved as roughly as before, but it is a small number, so its rough part is small. The leftover must be found with more digits: it is a small difference of large numbers, and with too few digits it is all rounding.</p>
+  <p data-pid="c73f94">How much one polish gains is set by 27j2’s magnifier ‖A‖ ‖A⁻¹‖. The solve’s share of error is about the machine’s rounding share times the magnifier; while that product is below 1, each polish multiplies the error by it.</p>
+  <p data-pid="be0994">Polish technique: <b>to improve a computed answer x̂ of Ax = b, find the leftover r = b − Ax̂ with more digits than the solve used, solve Ad = r with the row moves already found, and add d; each round costs about n² steps against the n³/3 of the first solve, and multiplies the error by about the rounding share times the magnifier, while that product is below 1.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·comp2.7.1</span><span class="ph understand">understand</span>Why must the leftover be found with more digits than the solve used, and what decides how much one polish gains?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27comp28">
+  <h2 class="sthead"><span class="stno">27comp28</span>Elimination Without Fractions</h2>
+  <p data-pid="6b0e44">Evita eliminates a grid of whole numbers by hand and wants no fractions. At each step she multiplies by the lead instead of dividing by it, and then divides by the lead of the step before. The division always comes out whole, and the last lead is the determinant.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s grid">
+A = \begin{pmatrix} 2 & 1 & 1 \\ 1 & 3 & 2 \\ 1 & 0 & 0 \end{pmatrix} @@ 
+a_{ij} \leftarrow \tfrac{a_{kk}a_{ij} - a_{ik}a_{kj}}{\text{lead before}} @@ first lead before is 1
+k = 1:\ \begin{pmatrix} 5 & 3 \\ -1 & -1 \end{pmatrix} @@ 2 · 3 − 1 · 1 = 5, …
+k = 2:\ \tfrac{5 \cdot (-1) - (-1) \cdot 3}{2} = -1 @@ exact
+\htmlClass{new}{\det A = -1} @@ along the first row: 0 + 2 − 3
+  </pre>
+  <p data-pid="f149c6">Each new entry is the determinant of a corner block of A with one more row and column (27m1), which is why it is whole. Plain elimination with fractions gives the same numbers divided down; keeping whole numbers by multiplying alone would make them grow out of all reach.</p>
+  <p data-pid="b88449">A second whole-number recipe gives the stretch polynomial with no determinant at all, only products of grids and middle sums (27n1). Start with M₁ = I. At step k, the next coefficient is minus the middle sum of AMₖ over k, and the next M is AMₖ plus that coefficient times I.</p>
+  <pre class="lines" data-k="ember" data-label="this page: A with rows (2, 1), (1, 3)">
+c_1 = -s(A) = -5,\ M_2 = A - 5I @@ 
+AM_2 = \begin{pmatrix} -5 & 0 \\ 0 & -5 \end{pmatrix},\ c_0 = -\tfrac{s(AM_2)}{2} = 5 @@ 
+\det(\lambda I - A) = \lambda^2 - 5\lambda + 5 @@ own polynomial (27g3)
+\htmlClass{new}{A^{-1} = -\tfrac{M_2}{c_0} = \tfrac15 \begin{pmatrix} 3 & -1 \\ -1 & 2 \end{pmatrix}} @@ a free undo
+  </pre>
+  <p data-pid="2de582">Whole-lead technique: <b>eliminate a grid of whole numbers by aᵢⱼ ← (aₖₖaᵢⱼ − aᵢₖaₖⱼ)/(the lead before); every division is exact, every entry is a determinant of a block of A, and the last lead is det A; and the stretch polynomial comes from Mₖ₊₁ = AMₖ + cI, with each c minus the middle sum of AMₖ over k, the last M giving A⁻¹.</b> Rung 47 carries the sums of powers of the stretches that prove the second recipe for every grid.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·comp2.8.1</span><span class="ph understand">understand</span>Why can elimination over whole numbers divide by the lead of the step before and stay whole, and what does the middle-sum recipe compute?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27comp29">
+  <h2 class="sthead"><span class="stno">27comp29</span>Moves to Watch Out For</h2>
+  <p data-pid="88f3a7">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{store the whole grid, zeros and all}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but the space and every product grow as n² instead of the entries that are not 0 (27comp21)
+\text{sweeps settle for every grid}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; they die out only when the step grid’s largest stretch is below 1 (27comp23)
+\text{row ratio above } 1, \text{ so the sweeps fail}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the row ratio is only a ceiling; the largest stretch decides (27comp23)
+\text{overshoot by } \omega = 3 \text{ to go faster}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the overshoot settles only for ω between 0 and 2 (27comp23)
+\text{eliminate in the order given}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it gives the answer, but a bad order fills the zeros in; renumber first (27comp25)
+r = b - A\hat{x} \text{ in the same few digits}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the leftover is a small difference of large numbers and must be found with more digits (27comp27)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·comp2.9.1</span><span class="ph understand">understand</span>Which move above confuses a ceiling on the error’s shrinking with the factor that really decides it, and what is that factor?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">27·comp2.10.1</span><span class="tagq">do</span>Store a grid of your own with five rows and mostly zeros as three lists, and multiply it by a vector straight from the lists.</div>
+  <div class="chq"><span class="chid">27·comp2.10.2</span><span class="tagq">make</span>Make up a small system whose rows do not have their middle entries outweighing the rest, and find whether sweeps still settle by finding the step grid’s largest stretch.</div>
+  <div class="chq"><span class="chid">27·comp2.10.3</span><span class="tagq">converse</span>Directions square under a grid give the answer one step at a time. Decide whether directions that give the answer one step at a time must be square under the grid.</div>
+  <div class="chq"><span class="chid">27·comp2.10.4</span><span class="tagq">edge</span>Say what the polish does when the magnifier times the rounding share is above one, and what that says about the problem.</div>
+  <div class="chq"><span class="chid">27·comp2.10.5</span><span class="tagq">open</span>Nobody knows a fast way to find, for every set of points and joins, the elimination order with the very least fill. Say what you would have to show to be sure an order you found is the best.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r27chem4.html">← 27·chem4 · how do you track a chemical through air, water and soil?</a><a href="r27comp3.html">27·comp3 · how does a screen shade a scene? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="59fa4b">A thin grid is a <b>sparse matrix</b>, and the three lists are <b>compressed sparse row</b> storage (also the Yale format). The two sweeps are the <b>Jacobi method</b> and the <b>Gauss-Seidel method</b>; the row condition is <b>diagonal dominance</b>, and overshooting is <b>successive over-relaxation</b>, SOR, with ω the <b>relaxation factor</b>. The largest stretch is the <b>spectral radius</b>, and its limit from sizes of powers is <b>Gelfand’s formula</b>. Directions square under A are <b>A-orthogonal</b> or <b>conjugate</b>, a grid with xᵀAx > 0 is <b>positive definite</b>, and the working method is the <b>conjugate gradient method</b>; the ladder of grids is <b>multigrid</b>. Fill is <b>fill-in</b>; least-joined first is the <b>minimum degree</b> ordering, waves the <b>Cuthill-McKee algorithm</b>, reversed the <b>reverse Cuthill-McKee</b> ordering. Cutting again and again is <b>nested dissection</b>, a cut a <b>separator</b>, halving a chain <b>cyclic reduction</b>, and the moving front the <b>frontal method</b>. Polishing is <b>iterative refinement</b>, the leftover the <b>residual</b>, and the magnifier the <b>condition number</b>. Elimination without fractions is the <b>Bareiss algorithm</b>, and the middle-sum recipe the <b>Faddeev-LeVerrier algorithm</b>; middle sums are <b>traces</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="628622">Carl Jacobi published his sweep in 1845; Gauss described the second form in a letter of 1823, and Philipp Ludwig von Seidel published it in 1874. David Young worked out the best overshoot in his thesis of 1950, and Stanley Frankel found it the same year. Israel Gelfand gave his formula in 1941. Magnus Hestenes and Eduard Stiefel published the conjugate gradient method in 1952. Radii Fedorenko described multigrid in 1961, and Achi Brandt made it practical in the 1970s. Harry Markowitz used a least-joined rule in 1957, and William Tinney and John Walker the minimum degree ordering in 1967. Elizabeth Cuthill and James McKee published their numbering in 1969, and Alan George found reversing it helps in 1971. George gave nested dissection in 1973. Cyclic reduction came from Gene Golub and Roger Hockney in the mid 1960s, and Bruce Irons the frontal method in 1970. James Wilkinson analysed iterative refinement in 1963. Erwin Bareiss published fraction-free elimination in 1968. Urbain Le Verrier gave the middle-sum recipe in 1840, and Dmitry Faddeev and others rediscovered it in the late 1940s. Mihalis Yannakakis showed in 1981 that finding the least fill is a hard search.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

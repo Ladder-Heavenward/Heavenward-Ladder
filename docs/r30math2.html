@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30·math2 · How Do Coupons, Urns and Duels Play Out?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r30math.html">← 30·math can a losing game help you win?</a><a href="r30nav2.html">next: 30·nav2 how unlikely is unlikely enough? →</a></p>
+  <div class="tags"><span class="tag vcls">probability</span><span class="tag math">30·math2 · mathematics</span></div>
+  <h1>How Do Coupons, Urns and Duels Play Out?</h1>
+  <p data-pid="ad9843">How do coupons, urns and duels play out? The old chance puzzles, a stopped game between two players, a set of cards to collect, a jar that gains a marble with every draw, were first worked by careful counting in rung 6 (6math21, 6stat21, 6stat25). Rung 30 now gives chance its full footing: events as sized sets (30f1), averages as integrals (30g1), fair games (30k1) and chains (30p1). This page uses that footing on the same puzzles. It builds three events that are independent in pairs but not together, splits a pot when the players are not evenly matched, reads every average as the area under a curve of “more than t” chances, meets a game with no average, finds the collector’s wait and its spread, writes the largest of several numbers through their smallests, and follows two jars to their long-run shares.</p>
+  <p class="gesture" data-pid="d221fa">Two moves do nearly all the work. Add expectations, even of things that are not independent, because averages add always (30g1). And condition: split on what happens first, or on what has been seen, and the puzzle falls into smaller copies of itself. Before multiplying chances, check which events are independent, and in what sense.</p>
+</header>
+
+<section class="class step" data-step="30math21">
+  <h2 class="sthead"><span class="stno">30math21</span>Independent in Pairs, Not All Together</h2>
+  <p data-pid="8ff0dd">Jean tosses two fair coins. A is “the first is heads”, B is “the second is heads”, C is “the two match”. Each has chance ½. Every two of them happen together only on heads, heads, with chance ¼, which is ½ times ½. But all three also happen together only on heads, heads, still with chance ¼, not ⅛.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s coins">
+P(A \cap B) = P(A \cap C) = P(B \cap C) = \tfrac14 @@ each pair multiplies
+P(A \cap B \cap C) = \tfrac14 \ne \tfrac18 @@ the three do not
+P(C \mid A \cap B) = 1 \ne \tfrac12 @@ two of them settle the third
+\htmlClass{new}{P(A \cup B \cup C) = 1 \ne 1 - \tfrac18} @@ every outcome is in one of them
+  </pre>
+  <p data-pid="d1f22c">30f2 called many events independent when every finite selection of them multiplies. From here on, events are <i>independent in pairs</i> when every two of them multiply, and <i>independent together</i> when every selection does. The at-least-one technique (30l2) needs them together, and Jean’s coins break it. Yet some rules survive. The spread of a sum needs only the co-spreads of pairs (30g2), so it still adds, and so does the bound of the averages-settle technique (30h2).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the count of A, B, C that happen">
+X = 1_A + 1_B + 1_C:\ \ 3, 1, 1, 1 @@ on HH, HT, TH, TT
+E X = \tfrac{3 + 1 + 1 + 1}{4} = \tfrac32,\ \ E X^2 = 3 @@ average-adds (30g1)
+\text{Var}\,X = 3 - \tfrac94 = \tfrac34 @@ spread-of-a-sum (30g2)
+\htmlClass{new}{\tfrac34 = 3 \cdot \tfrac14} @@ the three spreads add, as if independent
+  </pre>
+  <p data-pid="0776c7">Pairs technique: <b>events independent in pairs keep every rule that looks at two of them at a time, such as spreads of sums adding and the averages-settle bound; a rule that looks at three or more at once, such as the chance of all of them or of at least one, needs them independent together.</b> The coins grow: from k fair coins, the 2ᵏ − 1 events “an odd number of heads among this chosen set of coins” are independent in pairs, a cheap way to make many pair-independent tosses from few.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·math2.1.1</span><span class="ph understand">understand</span>Which rules of chance still hold for events that are independent only in pairs, and which fail, and why?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30math22">
+  <h2 class="sthead"><span class="stno">30math22</span>Splitting the Pot When the Players Are Unequal</h2>
+  <p data-pid="fa36b0">Sarah and Randy play for a pot of 100 tokens, first to win 5 rounds. Sarah is the stronger player and wins each round with chance 0.6. The game stops with Sarah on 3 and Randy on 2: Sarah needs 2 more rounds, Randy 3. 6math21 split a stopped pot by each player’s chance of winning from the score reached, with every round even; here the rounds are not even.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s chance, two ways">
+\text{play out } 2 + 3 - 1 = 4 \text{ rounds} @@ the choosing table’s trick (6math22)
+1 - 0.4^4 - 4 \cdot 0.6 \cdot 0.4^3 = 0.8208 @@ she needs at least 2 of the 4
+V(a, b) = 0.6\,V(a - 1, b) + 0.4\,V(a, b - 1) @@ split on the next round (30f3)
+V(1, 3) = 0.936,\ \ V(2, 2) = 0.648 @@ from V(0, b) = 1, V(a, 0) = 0
+\htmlClass{new}{V(2, 3) = 0.6 \cdot 0.936 + 0.4 \cdot 0.648 = 0.8208} @@ Sarah takes 82.08 tokens
+  </pre>
+  <p data-pid="549486">The second way shows more. Sarah’s chance of winning, recomputed after each round, is the average of what it will be after the next round. That is 30k1’s fair game: her share of the pot is a fortune that no round is expected to raise or lower.</p>
+  <p data-pid="832ed8">Uneven-points technique: <b>when one player needs a rounds and the other b, and the first wins each round with chance p, the first player’s share of the pot is the chance of at least a wins in a + b − 1 rounds, or the value V(a, b) = p V(a − 1, b) + (1 − p) V(a, b − 1) worked up from V(0, b) = 1 and V(a, 0) = 0; the share, recomputed round by round, is a fair game.</b> So by 30k3 no plan for when to stop, made by looking only at the past, changes what either player can expect.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·math2.2.1</span><span class="ph understand">understand</span>How is a stopped pot split when the rounds are not even, and why is the share recomputed after each round a fair game?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30math23">
+  <h2 class="sthead"><span class="stno">30math23</span>The Average as the Area Under the Tail</h2>
+  <p data-pid="992a4f">Mike rolls a die until a six turns up. Let T be the number of rolls. T is more than k exactly when the first k rolls all miss, so P(T > k) = (5/6)ᵏ. Adding these chances over k = 0, 1, 2, … gives 6, and 6 is the average wait for a chance of ⅙.</p>
+  <p data-pid="16bdbc">From here on, the <i>tail</i> of a chance variable X is the function t ↦ P(X > t). A count T ≥ 0 equals the number of k in 0, 1, 2, … with T > k, so T is a sum of 1s on the events {T > k}; averages add over these, by the rising-limit technique (30d1). For X ≥ 0 on the line, X is the length of the t in [0, X), and the either-order technique (30e3) swaps the average and the integral.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why the tail adds to the average">
+T = \textstyle\sum_{k \ge 0} 1_{\{T > k\}} @@ T ones, for k = 0 to T − 1
+E T = \textstyle\sum_{k \ge 0} P(T > k) @@ rising-limit (30d1)
+X = \textstyle\int_0^\infty 1_{\{X > t\}}\,dt @@ the length of [0, X)
+\htmlClass{new}{E X = \textstyle\int_0^\infty P(X > t)\,dt} @@ either-order (30e3)
+  </pre>
+  <p data-pid="ec3824">Tail technique: <b>for a chance variable X ≥ 0, the average is the area under its tail, E X = ∫₀^∞ P(X > t) dt, and for a count it is the sum of P(T > k) over k ≥ 0; in the same way E Xᵖ = ∫₀^∞ p tᵖ⁻¹ P(X > t) dt.</b> It is 30c’s slicing of heights with chance as the size: cut the graph of X into layers by height, and add the size of each layer.</p>
+  <pre class="lines" data-k="ember" data-label="this page: checks on waits">
+\textstyle\int_0^\infty e^{-\lambda t}\,dt = \tfrac1\lambda @@ the forgetting wait (30m2)
+E T^2 = \textstyle\sum_{k \ge 0} (2k + 1)\,q^k = \tfrac{1 + q}{p^2} @@ the count form, with q = 1 − p
+\htmlClass{new}{\text{Var}\,T = \tfrac{1 + q}{p^2} - \tfrac{1}{p^2} = \tfrac{q}{p^2}} @@ Mike’s die: 30, width about 5.5
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·math2.3.1</span><span class="ph understand">understand</span>Why is the average of a chance variable that cannot go below zero the area under its tail, and what changes for a count?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30math24">
+  <h2 class="sthead"><span class="stno">30math24</span>A Game With No Average</h2>
+  <p data-pid="c52a6a">Evita offers the doubling game of 15stat43 and 23econ31: toss a coin until it lands heads; if that takes k tosses, the prize is 2ᵏ tokens. 23econ31 found that the expected prize has no total. The tail shows why at a glance.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the doubling game’s tail">
+P(X \ge 2^k) = 2^{-(k - 1)} @@ the first k − 1 tosses are tails
+2^{k-1} \le t < 2^k \Rightarrow P(X > t) = \tfrac{2}{2^k} > \tfrac1t @@ the tail lies above 1/t
+\textstyle\int_1^s \tfrac{dt}{t} = \ln s @@ grows past every ceiling (17e)
+\htmlClass{new}{\textstyle\int_0^\infty P(X > t)\,dt \text{ has no total}} @@ so E X has none (30math23)
+  </pre>
+  <p data-pid="1f912c">With no average, the averages-settle technique (30h2) has nothing to settle at: the average prize of many plays keeps creeping up, roughly with the log of the number of plays, as 15stat45 counted. A price must come from elsewhere. 23econ33 averaged the log of the prize instead, and its tail is thin.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the log’s tail">
+\log_2 X = K,\ \ P(K > k) = 2^{-k} @@ k tails first
+E K = \textstyle\sum_{k \ge 0} 2^{-k} = 2 @@ the tail technique (30math23)
+\htmlClass{new}{\text{sure worth } 2^2 = 4 \text{ tokens}} @@ for a player with nothing else
+  </pre>
+  <p data-pid="3e8d8b">Thin-tail technique: <b>a chance variable X ≥ 0 has an average exactly when its tail has a finite area; a tail that falls no faster than c/t gives none, the averages of many plays then settle at no number, and a game with such a tail is priced by the average of a slowly growing worth, such as the log, whose own tail has a finite area.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·math2.4.1</span><span class="ph understand">understand</span>How does the tail of a game’s prize show whether the game has an average, and how can a game with no average still be priced?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30math25">
+  <h2 class="sthead"><span class="stno">30math25</span>The Collector’s Wait, Through Its Tail</h2>
+  <p data-pid="92ae63">Joy’s cereal boxes each hold one of 6 animal cards, every card equally likely. 6stat21 added the waits for each new card: 6(1 + ½ + ⋯ + ⅙) = 14.7 boxes on average. The tail gives a second route, and the chance of a long wait as well.</p>
+  <p data-pid="ea175a">T > k means some card is still missing after k boxes. A chosen set of j cards is all missing with chance (1 − j/6)ᵏ, and 6math25’s at-least-one rule, singles less pairs plus triples and so on, adds these with turning signs.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s tail">
+P(T > k) = \textstyle\sum_{j=1}^{6} (-1)^{j+1}\tbinom{6}{j}\big(1 - \tfrac{j}{6}\big)^k @@ at least one missing (6math25)
+P(T > 20) \approx 0.152 @@ one collector in seven waits past 20
+\textstyle\sum_{k \ge 0}\big(1 - \tfrac j6\big)^k = \tfrac6j @@ the sum of a shrinking ratio
+\htmlClass{new}{E T = 6\textstyle\sum_{j}(-1)^{j+1}\tbinom6j\tfrac1j = 14.7} @@ the tail technique (30math23)
+  </pre>
+  <p data-pid="f57023">The waits for each new card are independent, so their spreads add (30g3), each one q/p² by 30math23.</p>
+  <pre class="lines" data-k="ember" data-label="this page: how far from 14.7">
+\text{Var}\,T = \textstyle\sum_{i=1}^{6}\tfrac{1 - i/6}{(i/6)^2} = 38.99 @@ spreads of independent waits add
+\text{width} \approx 6.2 \text{ boxes} @@ 
+n \text{ cards: } \text{Var}\,T < n^2\big(1 + \tfrac14 + \tfrac19 + \cdots\big) < 2n^2 @@ compare with 1/(i(i − 1))
+\htmlClass{new}{T = n(1 + \tfrac12 + \cdots + \tfrac1n) \pm \text{about } n} @@ spread-bound (30h1)
+  </pre>
+  <p data-pid="070955">Collector-tail technique: <b>with n kinds equally likely, the chance that some kind is still missing after k draws is the sum over j of (−1)ʲ⁺¹ (n choose j)(1 − j/n)ᵏ, and summing it over k gives the average n(1 + ½ + ⋯ + 1/n); the spread is under 2n², so the wait lies within a few times n of its average, while the average grows like n ln n (22d’s growing sum).</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·math2.5.1</span><span class="ph understand">understand</span>How does the tail of the collector’s wait give both its average and the chance of a long wait, and why is the wait so close to its average when there are many kinds?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30math26">
+  <h2 class="sthead"><span class="stno">30math26</span>The Largest From the Smallests</h2>
+  <p data-pid="495193">Claire collects three stickers, but they are not equally common: a box holds the first with chance ½, the second with chance ⅓, the third with chance ⅙. The equal-chance tail no longer applies. A different identity does.</p>
+  <p data-pid="7fa39b">For two numbers, the larger is their sum less the smaller. For more, look at each level t: the largest is above t when at least one is, and the smallest of a chosen set is above t when all of it is. 6math25’s at-least-one rule, applied at every t, then the tail technique (30math23), turns this into an identity for numbers and for averages.</p>
+  <pre class="lines" data-k="ember" data-label="this page: largest from smallests">
+\max(x, y) = x + y - \min(x, y) @@ two numbers
+1_{\{\max > t\}} = \textstyle\sum_{S \ne \varnothing} (-1)^{|S|+1}\,1_{\{\min_S > t\}} @@ at least one above t (6math25)
+\htmlClass{new}{\max_i x_i = \textstyle\sum_{S \ne \varnothing} (-1)^{|S|+1} \min_{i \in S} x_i} @@ integrate over t ≥ 0
+  </pre>
+  <p data-pid="1fc076">Now let the boxes arrive as a rare-arrival stream of rate 1 (30o1). Split by kind, the streams are independent, of rates ½, ⅓, ⅙, so kind i first turns up after a forgetting wait of rate pᵢ. The first of a set S of kinds is a forgetting wait of rate the sum of their pᵢ, by first-of-two (30o2) repeated, with average one over that sum. The last kind’s arrival is the largest wait, and boxes arrive one per unit of time on average, so its average is also the average number of boxes.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s average">
+\tfrac{1}{1/2} + \tfrac{1}{1/3} + \tfrac{1}{1/6} = 2 + 3 + 6 @@ single kinds
+- \tfrac{1}{5/6} - \tfrac{1}{4/6} - \tfrac{1}{3/6} = -1.2 - 1.5 - 2 @@ pairs
++ \tfrac{1}{1} = 1 @@ all three
+\htmlClass{new}{E T = 7.3 \text{ boxes}} @@ equal chances would give 5.5
+  </pre>
+  <p data-pid="53c86f">Largest-smallest technique: <b>the largest of n numbers is the sum, over every non-empty set S of them, of (−1)^(|S|+1) times the smallest in S; for waits that are independent and forgetting, of rates pᵢ, the average of the last is the sum over S of (−1)^(|S|+1) over the sum of the rates in S.</b> With n equal rates it gives back the collector’s n(1 + ½ + ⋯ + 1/n) of 30math25.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·math2.6.1</span><span class="ph understand">understand</span>How is the largest of several numbers written through the smallests of their sets, and how does that give the collector’s wait when the kinds are not equally common?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30math27">
+  <h2 class="sthead"><span class="stno">30math27</span>A Jar That Rewards Its Draws</h2>
+  <p data-pid="562f21">Terry’s jar starts with one red marble and one blue. She draws one, puts it back, and adds one more of the same colour. 6stat25 showed that each later draw, seen from the start, is red with chance ½. Rung 30 asks where the red share ends up.</p>
+  <p data-pid="e80bbf">Any one order with k reds in n draws has the same chance, whatever the order: the red draws multiply 1, 2, … k on top, the blue draws 1, 2, … n − k, and the jar’s sizes 2, 3, … n + 1 sit below in every order. From here on, draws are <i>swappable</i> when every order of the same counts has the same chance.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s jar">
+P(\text{one order}) = \tfrac{k!\,(n - k)!}{(n + 1)!} @@ the same for every order
+P(k \text{ reds in } n) = \tbinom{n}{k}\tfrac{k!\,(n - k)!}{(n + 1)!} @@ count the orders (6math22)
+\htmlClass{new}{= \tfrac{1}{n + 1} \text{ for every } k} @@ every count from 0 to n alike
+  </pre>
+  <p data-pid="6df595">So the red share after many draws is spread evenly over [0, 1]. Starting from a reds and b blues, the next draw after k reds in n is red with chance (a + k)/(a + b + n): exactly the average belief of 30u2’s shape-keeping technique for a coin of unknown lean with a beta(a, b) belief before. The jar is that coin, drawn once at the start and then tossed.</p>
+  <p data-pid="bad89d">Reward-jar technique: <b>in a jar where each drawn marble goes back with one more of its colour, every order of the same counts is equally likely; the draws behave like tosses of a coin whose lean was chosen at the start from a beta(a, b) belief, and the red share settles at a lean that is spread as beta(a, b), evenly when the jar starts with one of each.</b> The red share is a fair game (30k1) kept between 0 and 1; that such a game settles is stated here and not proved.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·math2.7.1</span><span class="ph understand">understand</span>Why is every order of draws equally likely in a jar that rewards its draws, and what does that say about where its share settles?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30math28">
+  <h2 class="sthead"><span class="stno">30math28</span>Fleas That Swap Dogs</h2>
+  <p data-pid="1d740e">Gomez and Finn share 10 fleas. Each minute one flea, chosen at random from all 10, jumps to the other dog. Let k be the count on Gomez. From k the count falls with chance k/10 and rises with chance (10 − k)/10, so the more fleas a dog has, the faster he loses them. It is a chance grid (30p1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the pull to the middle">
+E(k_{n+1} - 5 \mid k_n) = (1 - \tfrac{2}{10})(k_n - 5) @@ average step toward 5
+E k_n - 5 = 0.8^n\,(k_0 - 5) @@ repeat, from all 10 on Gomez
+\pi_k = \tbinom{10}{k}/2^{10} @@ settled list: each flea on either dog
+\htmlClass{new}{\pi_k\,\tfrac{10 - k}{10} = \pi_{k+1}\,\tfrac{k + 1}{10}} @@ flow each way across every step
+  </pre>
+  <p data-pid="d29b90">The count changes by one every minute, so it is even and odd in turn, and the chance list after n minutes never settles; 30p2’s one-rank technique fails because some entries of every power of the grid are 0. Let each chosen flea jump only half the time: then every entry of the tenth power of the grid is above 0, and every start reaches π. The share of time spent at each count heads to π either way (30p3).</p>
+  <p data-pid="db83c8">Flea-swap technique: <b>with N marbles in two jars and one marble, chosen at random, moved at each step, the count in one jar drifts toward N/2, its average gap shrinking by the factor 1 − 2/N each step; the settled list is (N choose k)/2ᴺ, as if each marble had chosen its jar by a fair coin.</b> All N in one jar has settled chance 1/2ᴺ: it comes back, but so rarely that the drift to the middle looks like a one-way law. The matchbox and stay-ahead jars of 6math23 and 6stat26 are two more of the same family.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·math2.8.1</span><span class="ph understand">understand</span>Why does the count in one jar drift toward the middle when marbles are moved one at a time at random, and why might its chance list fail to settle even though its share of time does?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30math29">
+  <h2 class="sthead"><span class="stno">30math29</span>Moves to Watch Out For</h2>
+  <p data-pid="6faf7b">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{each pair multiplies, so all three do}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; two coins and “they match” are independent in pairs only (30math21)
+E T = \textstyle\sum_{k \ge 1} P(T > k)\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the sum starts at k = 0, the chance that T is more than 0 (30math23)
+\text{the average of many plays will settle}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only when the tail has finite area; the doubling game’s does not (30math24)
+n \text{ kinds, so about } n \text{ draws}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the last kinds are slow; the wait is about n ln n (30math25)
+\max = \text{sum of the smallests}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the signs turn with the size of each set (30math26)
+\text{the jar’s share settles at its start}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it settles at a share spread over the whole range (30math27)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·math2.9.1</span><span class="ph understand">understand</span>Which move above treats a sum of tail chances as starting one place too late, and what does the slip cost the average?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">30·math2.10.1</span><span class="tagq">do</span>Work a stopped game where each player needs two more rounds and the rounds are uneven, and check that the share is the average of the next round’s shares.</div>
+  <div class="chq"><span class="chid">30·math2.10.2</span><span class="tagq">make</span>Make four events that are independent in every three but not all four together, and say which rules survive.</div>
+  <div class="chq"><span class="chid">30·math2.10.3</span><span class="tagq">converse</span>A finite average gives a tail of finite area. Show the converse: a tail of finite area gives a finite average, and say where the either-order technique is used.</div>
+  <div class="chq"><span class="chid">30·math2.10.4</span><span class="tagq">edge</span>Find the collector’s average wait when one kind is far rarer than the rest, and say which term of the largest-smallest sum carries most of it.</div>
+  <div class="chq"><span class="chid">30·math2.10.5</span><span class="tagq">open</span>A game whose average is endless can be priced by a cap, by the log of the prize, or by what many plays typically bring, and these give different prices. No single rule is agreed. Propose one and say what it would need to satisfy.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r30math.html">← 30·math · can a losing game help you win?</a><a href="r30nav2.html">30·nav2 · how unlikely is unlikely enough? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="176afc">Events independent in pairs are <b>pairwise independent</b>, and events independent together are <b>mutually independent</b>; the parity events made from coins are a standard <b>pairwise independent family</b>. Splitting a stopped pot is the <b>problem of points</b>, and a fair game is a <b>martingale</b>. The tail is the <b>survival function</b> or <b>complementary distribution function</b>, and the tail technique is the <b>tail-sum formula</b> for counts and the <b>layer cake representation</b> for functions. The doubling game is the <b>St. Petersburg paradox</b>, and pricing by the log is <b>expected utility</b>. The collector’s wait is the <b>coupon collector’s problem</b>, its tail comes from the <b>inclusion-exclusion principle</b>, and the largest-smallest identity is the <b>maximum-minimums identity</b>; splitting a stream by kind is <b>Poisson thinning</b>. The jar that rewards its draws is <b>Pólya’s urn</b>, swappable draws are <b>exchangeable</b>, and its counts follow the <b>beta-binomial</b> law. The fleas are the <b>Ehrenfest model</b>, or <b>dog-flea model</b>, a <b>Markov chain</b> with a <b>binomial</b> settled list; the half-time jump makes it <b>lazy</b>. The matchbox jar is <b>Banach’s matchbox problem</b> and the stay-ahead jar the <b>ballot problem</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="d28b2c">Sergei Bernstein gave events independent in pairs but not together, from a four-sided die, in the 1920s. Luca Pacioli split a stopped pot wrongly in 1494; Blaise Pascal and Pierre de Fermat solved the problem of points in letters of 1654, Pascal by working back round by round. Nicolaus Bernoulli posed the doubling game in 1713; Gabriel Cramer in 1728 and Daniel Bernoulli in 1738 priced it by a bending worth. Abraham de Moivre treated a form of the collector’s problem in 1712; Donald Newman and Lawrence Shepp, and Paul Erdős and Alfréd Rényi, studied its wait about 1960. Florian Eggenberger and George Pólya studied the jar in 1923. Paul and Tatyana Ehrenfest proposed the fleas in 1907 to show how a law that runs one way can come from motions that do not, and Mark Kac worked out its return times in 1947.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

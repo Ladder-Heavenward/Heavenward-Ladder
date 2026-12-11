@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30·stat6 · How Far Can an Average Stray?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r30stat5.html">← 30·stat5 how do you draw an honest range?</a><a href="r30stat7.html">next: 30·stat7 what new shapes do waits and counts take? →</a></p>
+  <div class="tags"><span class="tag vcls">probability</span><span class="tag stat">30·stat6 · statistics</span></div>
+  <h1>How Far Can an Average Stray?</h1>
+  <p data-pid="5df2d8">How far can an average stray? 30h1’s spread-bound says a reading lands two spread widths from its average with chance at most a quarter, whatever its pattern. That is safe, and often far too safe. A baker cares only about running short, not about flour left over; a bus ride has one hump, not two; a seed tray is judged by its share sprouted, and that share strays from a half with a chance that falls far faster than one over the number of seeds. This page sharpens the bound when only one tail matters or the pattern has one hump, puts a floor under the chance of a large reading, bounds the bell’s far tail with 16e’s parts, finds the exact exponential rate at which averages stray and at which a test’s misses fall, decides when a sum of random terms settles, and marks the edge that a coin walk touches again and again. It reads each with 30g’s spreads, 30h’s bounds, 30j’s average-function and 30t1’s ratio bound.</p>
+  <p class="gesture" data-pid="70f3de">Add what you know to the bound. Knowing the tail, shift before squaring; knowing the hump, use it; knowing the second average, bound from below. For an average of many tries, raise e to the sum before using the stray-bound, and choose the power that bounds best: the chance then falls exponentially, at a rate that can be computed. For a sum of random terms, add up the spreads; for a fair walk, the stray-bound at checkpoints and the finitely-often technique mark the edge exactly.</p>
+</header>
+
+<section class="class step" data-step="30stat61">
+  <h2 class="sthead"><span class="stno">30stat61</span>One Tail Only</h2>
+  <p data-pid="fd30dd">Joy’s bakery uses on average 50 kg of flour a day, with spread width 10 kg. She keeps 70 kg in the store. Flour left over costs her nothing; running short costs a morning’s bread. 30h1’s spread-bound gives chance at most a quarter of being two widths off, but that quarter covers both tails, and she cares about one.</p>
+  <p data-pid="f562a2">Shift before squaring. For any u ≥ 0, a reading at least a above its average makes X − μ + u at least a + u, so its square at least (a + u)². The stray-bound (30h1) then bounds the chance by an average over a square, and u is chosen to make the bound least.</p>
+  <pre class="lines" data-k="ember" data-label="the one-tail bound, from the stray-bound">
+P(X - \mu \ge a) \le P\big((X - \mu + u)^2 \ge (a + u)^2\big) @@ any u ≥ 0
+\le \tfrac{\operatorname{E}(X - \mu + u)^2}{(a + u)^2} = \tfrac{\sigma^2 + u^2}{(a + u)^2} @@ the stray-bound; 30g2’s spread
+u = \sigma^2/a @@ the least, by a slope of 0 (14a)
+\htmlClass{new}{P(X - \mu \ge a) \le \tfrac{\sigma^2}{\sigma^2 + a^2}} @@ 
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s flour">
+a = 20,\ \sigma = 10:\ \tfrac{100}{100 + 400} = \tfrac15 @@ not a quarter
+\text{store of } 60:\ \tfrac{100}{100 + 100} = \tfrac12 @@ the spread-bound says only 1
+\htmlClass{new}{a = k\sigma:\ \tfrac{1}{1 + k^2}} @@ against 1/k² for both tails
+  </pre>
+  <p data-pid="023e86">One-tail technique: <b>for any reading with average μ and spread σ², and any a > 0, the chance of being at least a above the average is at most σ²/(σ² + a²), found by shifting by σ²/a before squaring and using the stray-bound; at k widths the bound is 1/(1 + k²), useful even below one width, where the two-tail bound says nothing.</b> No pattern does better in general: for each a, some two-valued pattern meets the bound exactly.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat6.1.1</span><span class="ph understand">understand</span>Why does shifting a reading before squaring it give a sharper bound on one tail, and what bound results at a given number of widths?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat62">
+  <h2 class="sthead"><span class="stno">30stat62</span>One Hump</h2>
+  <p data-pid="e448d0">Sarah times her bus ride to work over many months. The times pile up around one most common value and thin out on both sides, with no second pile. From here on, a pattern is <i>one-humped</i> when its density rises to a single peak and then falls. The spread-bound allows patterns with piles at the far ends; a one-humped pattern cannot put much chance far out without also putting it near the middle.</p>
+  <p data-pid="833f04">Two bounds use the hump. Measured from the peak m, with τ² the average square distance from the peak, the chance of being kτ away is at most 4/(9k²) once k is past 2/√3. Measured from the average, with the ordinary spread width σ, the same 4/(9k²) holds once k is past √(8/3). Their proofs write a one-humped pattern as a mix of flat ones and are not given here.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s ride, two and three widths out">
+k = 2:\ \tfrac14 \to \tfrac{4}{36} \approx 0.111 @@ spread-bound, then one hump
+k = 3:\ \tfrac19 \to \tfrac{4}{81} \approx 0.049 @@ 
+\text{bell: } 0.046 \text{ and } 0.0027 @@ what a bell would give (15stat7)
+\htmlClass{new}{\text{one hump: at least } 95\% \text{ within } 3\sigma} @@ whatever the hump’s shape
+  </pre>
+  <p data-pid="8c4404">One-hump technique: <b>if a pattern has a single peak, the chance of landing k spread widths or more from its average is at most 4/(9k²) for every k past √(8/3), and from its peak, in widths of the root average square distance from the peak, at most 4/(9k²) for every k past 2/√3; knowing only the hump cuts the spread-bound to four ninths.</b> This is why three widths makes a fair line for an unusual reading on a one-humped chart, without trusting the bell.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat6.2.1</span><span class="ph understand">understand</span>What does knowing that a pattern has one hump add to the spread-bound, and from how many widths out does the sharper bound hold?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat63">
+  <h2 class="sthead"><span class="stno">30stat63</span>A Floor Under the Chance</h2>
+  <p data-pid="d712e7">Claire’s rain gauge over many years gives an average of 2 mm a day, with spread width 6 mm: most days are dry, and a few are very wet. The bounds so far say how unlikely a large reading is. She wants the other side: a guarantee that rain comes at all, with some chance at least.</p>
+  <p data-pid="4c491d">Let Z ≥ 0 have average μ, and pick a share θ between 0 and 1. Split the average into the part from days at most θμ and the part from days above it. The first part is at most θμ. The second is bounded by the chance of those days and the average square, because a spread given an event is never below 0 (30g2 with 30f2’s given chance).</p>
+  <pre class="lines" data-k="ember" data-label="the floor, from a spread that is never below 0">
+\mu \le \theta\mu + \operatorname{E}[Z;\,Z > \theta\mu] @@ A is the event Z > θμ
+\operatorname{E}[Z \mid A]^2 \le \operatorname{E}[Z^2 \mid A] @@ the spread given A is at least 0
+\operatorname{E}[Z;\,A]^2 \le P(A)\operatorname{E}Z^2 @@ multiply by P(A)²
+\htmlClass{new}{P(Z > \theta\mu) \ge (1 - \theta)^2\tfrac{\mu^2}{\operatorname{E}Z^2}} @@ 
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s gauge">
+\operatorname{E}Z^2 = 36 + 4 = 40 @@ spread plus average squared (30g2)
+\theta \to 0:\ P(Z > 0) \ge \tfrac{4}{40} = 0.1 @@ rain on one day in ten, at least
+\htmlClass{new}{\theta = \tfrac14:\ P(Z > 0.5) \ge \tfrac{9}{16} \times 0.1 \approx 0.056} @@ footing 1 turned round gives 0.007
+  </pre>
+  <p data-pid="c28e24">Floor technique: <b>for Z ≥ 0 with average μ and any θ in [0, 1), the chance that Z exceeds θμ is at least (1 − θ)² μ²/E Z²; in particular Z is above 0 with chance at least μ²/E Z².</b> It is strongest where the bounds above are weakest, for readings that are usually small and now and then large, and it is the usual way to show that something happens with chance not tending to 0.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat6.3.1</span><span class="ph understand">understand</span>How is a lower bound on the chance of a large reading found from its average and its average square, and when does it beat the one-tail bound turned round?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat64">
+  <h2 class="sthead"><span class="stno">30stat64</span>The Bell’s Far Tail</h2>
+  <p data-pid="ac4069">Mike’s machine cuts rods whose lengths follow a bell. A rod more than four widths too long jams the next machine. His bell table (15stat7) stops at about three and a half widths. Far out, the tail is too small to read and too important to guess.</p>
+  <p data-pid="3f621a">From here on, the <i>bell’s tail</i> T(z) is the chance P(Z > z) for the standard bell of 30m3, with density φ. The slope of φ is −xφ(x), so xφ has a known antiderivative, and the tail can be taken by parts (16e1), writing φ as (1/x) times xφ.</p>
+  <pre class="lines" data-k="ember" data-label="the tail by parts, twice">
+T(z) = \int_z^\infty \tfrac1x\,x\varphi(x)\,dx @@ φ′ = −xφ
+= \tfrac{\varphi(z)}{z} - \int_z^\infty \tfrac{\varphi(x)}{x^2}\,dx @@ parts (16e1)
+\int_z^\infty \tfrac{\varphi}{x^2} = \tfrac{\varphi(z)}{z^3} - \int_z^\infty \tfrac{3\varphi}{x^4} @@ parts again
+\htmlClass{new}{\varphi(z)\big(\tfrac1z - \tfrac1{z^3}\big) < T(z) < \tfrac{\varphi(z)}{z}} @@ for z > 0
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: rods four widths long">
+\varphi(4) = 0.3989\,e^{-8} \approx 1.338 \times 10^{-4} @@ 
+3.14 \times 10^{-5} < T(4) < 3.35 \times 10^{-5} @@ within 7%
+\htmlClass{new}{\text{about } 32 \text{ jams in a million rods}} @@ 
+  </pre>
+  <p data-pid="dcb4be">The same slope gives the average of a bell cut off at a line. Mike’s neighbour grades apples whose weights follow a bell of average 150 g and width 20 g, and keeps those over 170 g. The kept apples are the bell beyond a = 1, rescaled to total 1, and xφ integrates at once.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the average kept apple">
+\operatorname{E}[Z \mid Z > a] = \tfrac{1}{T(a)}\int_a^\infty x\varphi(x)\,dx = \tfrac{\varphi(a)}{T(a)} @@ the antiderivative of xφ is −φ
+a = 1:\ \tfrac{0.2420}{0.1587} \approx 1.525 @@ 
+\htmlClass{new}{150 + 20 \times 1.525 \approx 180.5 \text{ g}} @@ stretched back (30m3)
+  </pre>
+  <p data-pid="73ab52">Bell-tail technique: <b>the bell’s tail beyond z > 0 lies between φ(z)(1/z − 1/z³) and φ(z)/z, so far out it is about the density over the distance; and the average of the bell beyond a line a is φ(a)/T(a), which by the same bounds is just over a, by about 1/a, far out.</b> The ratio T/φ has its own name in the cellar; 30stat72 uses the cut bell again.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat6.4.1</span><span class="ph understand">understand</span>How does taking the bell’s tail by parts bound it from both sides, and how does the same step give the average of a bell cut off at a line?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat65">
+  <h2 class="sthead"><span class="stno">30stat65</span>The Exponential Rate of a Stray</h2>
+  <p data-pid="c55925">Evita sows trays of seeds that each sprout with chance one half, separately. How likely is a tray in which at least 60% sprout? 30h2 bounds it by the spread over n times the gap squared, 25/n. For a tray of a thousand that is one in forty. The true chance is about one in seven thousand million.</p>
+  <p data-pid="d2b280">Raise e to the count before using the stray-bound. For any t > 0, a count S of n tries at least na makes e^{tS} at least e^{tna}. Independent factors multiply their averages (30g3), and each factor’s average is 30j2’s average-function M(t). So the bound is a power of one number, and t is chosen to make that number least.</p>
+  <pre class="lines" data-k="ember" data-label="the exponential bound">
+P(S \ge na) \le \tfrac{\operatorname{E}e^{tS}}{e^{tna}} = \big(M(t)\,e^{-ta}\big)^n @@ stray-bound (30h1); 30g3
+\htmlClass{new}{P(\bar X_n \ge a) \le e^{-n\,I(a)},\ \ I(a) = \max_{t \ge 0}\big(ta - \ln M(t)\big)} @@ the best t
+\text{coin: } M(t) = \tfrac{1 + e^t}{2},\ \ e^t = \tfrac{a}{1 - a} @@ slope of 0 (14a)
+I(a) = a\ln a + (1 - a)\ln(1 - a) + \ln 2 @@ 
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s trays at 60%">
+I(0.6) \approx 0.0201 @@ 
+n = 100:\ e^{-2.01} \approx 0.13 @@ true 0.028; 30h2 says 0.25
+\htmlClass{new}{n = 1000:\ e^{-20.1} \approx 1.8 \times 10^{-9}} @@ true 1.4 × 10⁻¹⁰; 30h2 says 0.025
+  </pre>
+  <p data-pid="727294">From here on, I(a) is the <i>stray rate</i>. It is 0 at the average and grows on either side, near the average about as (a − μ)²/(2σ²), as the bell would say; far out it departs from the bell. The bound is the right rate, not just a bound: the chance divided by e^{−nI(a)} falls slower than any exponential, so (1/n) ln P heads to −I(a). That half is stated, not proved, here.</p>
+  <p data-pid="78cca2">Stray-rate technique: <b>for an average of n independent tries with average-function M, the chance of reaching a above the average is at most e^{−nI(a)}, where I(a) is the greatest value of ta − ln M(t) over t ≥ 0; the chance falls exponentially in n at exactly that rate, far faster than the one over n of the spread-bound.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat6.5.1</span><span class="ph understand">understand</span>Why does raising e to a count before using the stray-bound give a chance that falls exponentially, and how is the best rate found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat66">
+  <h2 class="sthead"><span class="stno">30stat66</span>How Fast a Test’s Misses Fall</h2>
+  <p data-pid="855dc1">Terry checks a packing machine. In good order it lets through a faulty pack with chance 1%; worn, with chance 5%. He samples n packs and must decide. False alarms on a good machine he holds below a set level. The other error, calling a worn machine good, falls as n grows. How fast?</p>
+  <p data-pid="987e9c">Score each pack by the log of its chance when good over its chance when worn, and add. 30r1 took logs of likelihoods the same way. On a good machine the scores average a number D, so their sum runs near nD (30h2). Call the machine good when the sum passes n(D − ε). On a worn machine the ratio of likelihoods reaches e^{n(D − ε)} with chance at most e^{−n(D − ε)}, by 30t1’s ratio bound with the two stories swapped.</p>
+  <pre class="lines" data-k="ember" data-label="the miss rate, from the ratio bound">
+D = \textstyle\sum_x p(x)\ln\tfrac{p(x)}{q(x)} \ge 0 @@ the log-bounds (17a3), as in 30comp3
+\text{good: } \tfrac1n\textstyle\sum \text{scores} \to D @@ averages settle (30h2): false alarms fade
+\htmlClass{new}{\text{worn: } P(\text{called good}) \le e^{-n(D - \varepsilon)}} @@ the ratio bound (30t1)
+  </pre>
+  <p data-pid="c4ed04">From here on, D is the <i>information gap</i> of the good story over the worn one: the average log ratio when the good story is true. No test that holds its false alarms below a fixed level has misses falling at a faster rate; that half is stated, not proved, here.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s packs">
+\ln\tfrac{0.01}{0.05} = -1.609,\ \ \ln\tfrac{0.99}{0.95} = 0.0412 @@ faulty, sound
+D = 0.01(-1.609) + 0.99(0.0412) \approx 0.0247 @@ per pack
+n = 200:\ e^{-4.95} \approx 0.007 @@ misses, to that rate
+\htmlClass{new}{\text{swapped: } 0.0413 \text{ per pack}} @@ the gap is not the same both ways
+  </pre>
+  <p data-pid="40f063">Miss-rate technique: <b>for a test between two stories that holds its false alarms under the first below a fixed level, the best chance of calling the second story the first falls like e^{−nD}, where D, the information gap, is the average under the first story of the log of the ratio of its chances to the second’s; D is at least 0, 0 only when the stories agree, and not the same read the other way round.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat6.6.1</span><span class="ph understand">understand</span>What sets the exponential rate at which a test’s misses fall as the sample grows, and why does that rate depend on which story is held to a fixed false-alarm level?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat67">
+  <h2 class="sthead"><span class="stno">30stat67</span>When a Random Sum Settles</h2>
+  <p data-pid="d0ec7d">Randy plays a game with his cat Murphy watching: on day n he tosses a coin and wins or loses 1/n of a coin. Does his running total settle, or wander for ever? Without the coin, 1 + ½ + ⅓ + ⋯ passes every ceiling (22d3). With it, the terms cancel at random.</p>
+  <p data-pid="af0251">Add the spreads. Each day’s gain has average 0 and spread 1/n², and these spreads have a finite sum (22f2). 30h1’s spread-bound applies to the whole run, not only to its end: the chance that some running total up to n strays at least a is at most the spread of the total at n over a². It is proved by stopping at the first day the total strays, as in 30k2.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s total">
+\operatorname{Var}(S_M - S_m) = \textstyle\sum_{n = m+1}^{M}\tfrac{1}{n^2} < \tfrac1m @@ independent spreads add (30g3)
+P\big(\max_{m < k \le M}|S_k - S_m| \ge \varepsilon\big) \le \tfrac{1}{m\varepsilon^2} @@ the run-long spread-bound
+\htmlClass{new}{\text{late totals stay within } \varepsilon:\ \text{it settles, with chance } 1} @@ m as large as needed
+\text{steps } \pm\tfrac{1}{\sqrt n}:\ \textstyle\sum \tfrac1n \text{ endless} @@ that sum wanders
+  </pre>
+  <p data-pid="2820d3">A term that is now and then huge needs care. If the nth term is n² with chance 1/n² and 0 otherwise, the averages add to an endless sum; yet the jumps have chances with a finite sum, so only finitely many happen (30h3) and the sum settles. So clip each term at a level c before adding averages and spreads.</p>
+  <p data-pid="b51d32">Settling-sum technique: <b>a sum of independent random terms settles with chance 1 when the averages have a settling sum and the spreads a finite one; and, exactly, it settles with chance 1 if and only if, for a clip level c, the chances of exceeding c have a finite sum, and the clipped terms have averages with a settling sum and spreads with a finite one.</b> The “only if” half is stated, not proved, here. The coin-signed harmonic sum settles; with steps one over the root it wanders.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat6.7.1</span><span class="ph understand">understand</span>When does a sum of independent random terms settle with chance one, and why must large terms be clipped before their averages and spreads are added?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat68">
+  <h2 class="sthead"><span class="stno">30stat68</span>The Edge a Coin Walk Keeps Touching</h2>
+  <p data-pid="c49527">Jean’s coin walk of 30n1 steps one up or one down each toss. Its spread width after n steps is √n, and 30j3 makes S_n/√n a bell. So at any one large n, passing 3√n has chance about one in seven hundred. Yet the walk runs for ever, and passes it again and again. What edge does it pass only finitely often?</p>
+  <p data-pid="a57d7e">For a step of ±1, M(t) is cosh t, at most e^{t²/2}, by comparing the two sums term by term (22j3). Footing 5 then gives a bound on the walk’s chance of passing x at time n. Look only at checkpoints n_k, each r times the one before, with r a little above 1.</p>
+  <pre class="lines" data-k="ember" data-label="the upper edge at checkpoints">
+P(S_n \ge x) \le e^{-x^2/(2n)} @@ footing 5, t = x/n
+x = (1 + \varepsilon)\sqrt{2n\ln\ln n}:\ (\ln n)^{-(1 + \varepsilon)^2} @@ 
+n_k = r^k:\ (k\ln r)^{-(1 + \varepsilon)^2} @@ a p-sum with p > 1 (22f2)
+\htmlClass{new}{\text{passed at only finitely many checkpoints}} @@ finitely often (30h3)
+  </pre>
+  <p data-pid="a4d48d">Between checkpoints, the run-long bound of footing 7 keeps the walk from passing by much. For the other side, events far enough apart are nearly independent, and for independent events whose chances have an endless sum, endlessly many happen: the chance that none happens from m to M is a product of 1 − P(A_k), at most e^{−ΣP(A_k)} by 17a3’s log-bounds, which heads to 0. Worked through, the two halves meet.</p>
+  <pre class="lines" data-k="ember" data-label="this page: how slowly the edge widens">
+\sqrt{2\ln\ln n} \text{ at } n = 10^6:\ 2.29 @@ widths of √n
+n = 10^9:\ 2.46;\ \ n = 10^{12}:\ 2.58 @@ 
+\htmlClass{new}{\text{a millionfold longer, about } 12\% \text{ wider}} @@ 
+  </pre>
+  <p data-pid="487094">Edge technique: <b>a walk of independent fair steps of spread width 1 passes (1 + ε)√(2n ln ln n) only finitely often and (1 − ε)√(2n ln ln n) endlessly often, with chance 1, for every ε > 0; the upper half comes from the exponential bound at checkpoints and the finitely-often technique, the lower from independent events with an endless sum of chances.</b> So the averages S_n/n settle (30h4), the rescaled S_n/√n is a bell at each n (30j3), and yet S_n/√n has no limit along the run.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat6.8.1</span><span class="ph understand">understand</span>Why does a fair walk pass the edge of root two n log log n endlessly often but anything a share wider only finitely often, and what does each half use?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat69">
+  <h2 class="sthead"><span class="stno">30stat69</span>Moves to Watch Out For</h2>
+  <p data-pid="bd6986">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+P(X - \mu \ge \sigma) \le 1 \text{, nothing known}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; one tail only: at most one half (30stat61)
+\text{one hump, so the bell’s } 0.3\% \text{ at } 3\sigma\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; one hump guarantees only 4/81, about 5% (30stat62)
+\text{tail beyond } z \approx \varphi(z)\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; divide by z: the tail is about φ(z)/z, below it (30stat64)
+P(\bar X_n \ge a) \text{ falls like } 1/n\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; that is the spread-bound; the true fall is e^{−nI(a)} (30stat65)
+D(p\,\|\,q) = D(q\,\|\,p)\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the gap is an average under the first story; swapped it differs (30stat66)
+\textstyle\sum \operatorname{E}X_n \text{ endless, so the sum wanders}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; clip first: rare huge terms happen finitely often (30stat67)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat6.9.1</span><span class="ph understand">understand</span>Which move above judges whether a random sum settles from the averages of its terms before clipping them, and what should be checked instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">30·stat6.10.1</span><span class="tagq">do</span>Choose a reading with a stated average and spread, and compare the two-tail bound, the one-tail bound and the one-hump bound at one, two and three widths.</div>
+  <div class="chq"><span class="chid">30·stat6.10.2</span><span class="tagq">make</span>Make up a reading that is usually small and now and then large, and show that the floor technique guarantees more than the one-tail bound turned round.</div>
+  <div class="chq"><span class="chid">30·stat6.10.3</span><span class="tagq">converse</span>An average whose stray rate is positive on both sides settles. Decide whether an average that settles must have a stray rate positive on both sides, and give a case or a reason.</div>
+  <div class="chq"><span class="chid">30·stat6.10.4</span><span class="tagq">edge</span>Say what the stray rate and the exponential bound give for a reading whose average-function is endless for every positive t, and what the spread-bound still gives.</div>
+  <div class="chq"><span class="chid">30·stat6.10.5</span><span class="tagq">open</span>The edge of a fair walk is known for independent steps. Say what you would test first to find the edge of a walk whose steps depend weakly on the ones before, and what could change.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r30stat5.html">← 30·stat5 · how do you draw an honest range?</a><a href="r30stat7.html">30·stat7 · what new shapes do waits and counts take? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="48f29e">The one-tail bound is <b>Cantelli’s inequality</b>, also called the one-sided Chebyshev inequality. The one-hump bounds are <b>Gauss’s inequality</b> (from the peak) and the <b>Vysochanskij-Petunin inequality</b> (from the average); one-humped is <b>unimodal</b>, and three widths as a line is the <b>three-sigma rule</b>. The floor is the <b>Paley-Zygmund inequality</b>, and its θ → 0 case the <b>second moment method</b>. T(z) is the bell’s <b>survival function</b> or tail, T/φ the <b>Mills ratio</b>, and φ/T the <b>inverse Mills ratio</b>, the average of a <b>truncated normal distribution</b>. The exponential bound is the <b>Chernoff bound</b>, the stray rate the <b>rate function</b>, and its greatest-value form the <b>Legendre-Fenchel transform</b> of ln M; that the rate is exact is <b>Cramér’s</b> large-deviation result, in the field of <b>large deviations</b>; cosh t ≤ e^{t²/2} is the simplest case of <b>Hoeffding’s</b> bound for one bounded step. The information gap is the <b>relative entropy</b> or <b>Kullback-Leibler divergence</b> D(p‖q), and the miss rate the <b>Chernoff-Stein</b> result, one on <b>error exponents in hypothesis testing</b>. The settling-sum technique is <b>Kolmogorov’s two-series</b> and <b>three-series</b> results, the run-long bound <b>Kolmogorov’s inequality</b>, and the signed sum the <b>random harmonic series</b>. The edge is the <b>law of the iterated logarithm</b>; the endless-sum half used is the second half of the <b>Borel-Cantelli</b> statements, 30h3’s being the first.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="fd3ead">Carl Friedrich Gauss gave the bound for one-humped patterns about the peak in 1823. Francesco Paolo Cantelli gave the one-tail bound in the late 1920s. Raymond Paley and Antoni Zygmund gave the floor in 1932. John P. Mills tabulated the ratio of the tail to the density in 1926. D. F. Vysochanskij and Y. I. Petunin proved the bound about the average in 1980, and Friedrich Pukelsheim gave it as a justification of the three-sigma rule in 1994. Harald Cramér found the exact stray rate in 1938, and Herman Chernoff gave the exponential bound and the miss rate of tests in 1952, the miss-rate result being credited also to Charles Stein; Solomon Kullback and Richard Leibler defined the information gap in 1951. Aleksandr Khinchin and Andrey Kolmogorov gave the two-series result in 1925, and Kolmogorov the three-series result and the run-long bound in 1928 and 1929. Khinchin found the edge for coin walks in 1924, Kolmogorov extended it in 1929, and Philip Hartman and Aurel Wintner gave it for all steps of finite spread in 1941.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

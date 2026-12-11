@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>25·mech2 · How Do Turbines Get the Most From a Stream?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r25math2.html">← 25·math2 where do a polynomial’s complex roots sit?</a><a href="r25strc2.html">next: 25·strc2 how do vaults and domes stand without bending? →</a></p>
+  <div class="tags"><span class="tag vcls">pumps and fluid machines</span><span class="tag mech">25·mech2 · mechanical engineering</span></div>
+  <h1>How Do Turbines Get the Most From a Stream?</h1>
+  <p data-pid="46a2b5">How do turbines get the most from a stream? A hill farm’s brook drops forty metres down a pipe to a wheel the size of a dinner plate and lights the house. A wide lowland river with no drop at all turns a slow rotor hung in its current and gives far less. A river turbine below a dam spits its water out fast, and a flared pipe under it wins most of that speed back. 25mech found how a wheel takes the water’s spin. This page finds how much there is to take: the power of a fall from a measured flow and drop, the much smaller power of a free current, the speed won back by a flared outlet, the height a turbine may sit above the water before the water boils on its blades, and why blades that turn across a current pull in pulses and how a twist smooths them. It reads each with 15meas1’s jet power, 17mech31’s heads, 14mech4’s best slowing, 15meas6’s siphon, 12aero23’s angle of attack and rung 21’s sines.</p>
+  <p class="gesture" data-pid="c08f5c">Book everything as a height of water. A fall gives its drop; a current gives only its speed height; a turbine takes a share of either, and every pipe and outlet takes a little more. Then guard the low point: wherever the water is fastest and highest, its pressure is lowest, and it must not fall to the push at which water boils.</p>
+</header>
+
+<section class="class step" data-step="25mech21">
+  <h2 class="sthead"><span class="stno">25mech21</span>The Power of a Fall</h2>
+  <p data-pid="2a1dcd">Randy wants light from the brook above his barn. He dams it with boards and times a bucket at the spout: twenty litres in two seconds, so ten litres each second. A long clear hose of water held at the dam and at the barn shows the drop by level: forty metres. 15meas1 found that a pressure difference p driving a flow Q carries power pQ, and a depth h gives p = ρgh.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s brook">
+Q = 20 \text{ L} \div 2 \text{ s} = 0.010 \text{ m}^3/\text{s} @@ timed bucket
+\rho g Q H = 1000 \times 9.81 \times 0.010 \times 40 @@ the drop by level
+= 3924 \text{ W} @@ what the fall carries
+  </pre>
+  <p data-pid="ef2596">Not all of it reaches the wheel. The pipe down the hill rubs some away, 17mech32’s friction, and Randy sizes it to lose a tenth, so the wheel feels a net drop of thirty six metres. The wheel passes on about eight tenths of what it feels, the generator about eighty five hundredths of that, and the shares multiply (13mech9).</p>
+  <pre class="lines" data-k="ember" data-label="this page: what reaches the house">
+H_{\text{net}} = 40 - 4 = 36 \text{ m} @@ a tenth lost in the pipe
+\eta \approx 0.80 \times 0.85 = 0.68 @@ wheel, then generator
+\htmlClass{new}{P = 0.68 \times 1000 \times 9.81 \times 0.010 \times 36 \approx 2.4 \text{ kW}} @@ 
+  </pre>
+  <p data-pid="9ec3e6">A brook too big for a bucket is timed with a float over a measured length; the float rides the fast surface, so the mean speed is taken as about four fifths of its speed, times the stream’s section. From here on, the <i>net drop</i> is the drop by level less the heights the pipe loses. Fall-power technique: <b>the power a turbine set gives is its overall share η times ρ g Q H, with Q the flow, measured by a timed volume or a float, and H the net drop, the drop by level less the pipe’s losses booked as heights; the shares of wheel and generator multiply into η.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">25·mech2.1.1</span><span class="ph understand">understand</span>Why does the power of a fall need both a flow and a net drop, and what is taken off the drop by level before they are multiplied?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="25mech22">
+  <h2 class="sthead"><span class="stno">25mech22</span>A Fall Against a Free Current</h2>
+  <p data-pid="d94263">Sarah’s town lies on a broad river moving at one and a half metres a second with no fall anywhere near. A rotor hung in the current sweeps one square metre. 14mech1 found that a stream carries ½ρAv³ through an area, and 14mech4 that no rotor takes more than 16/27 of it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one square metre of river">
+\tfrac12 \times 1000 \times 1 \times 1.5^3 \approx 1690 \text{ W} @@ what flows through
+\tfrac{16}{27} \times 1690 \approx 1000 \text{ W} @@ no rotor takes more
+  </pre>
+  <p data-pid="8b24ed">Book the current as a height. Each cubic metre carries ½ρv² of energy of motion, which is ρg times v²/2g, the speed height of 17mech31. So a free current acts like a fall of only its speed height.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the current as a height">
+\tfrac{v^2}{2g} = \tfrac{1.5^2}{19.62} \approx 0.11 \text{ m} @@ the current’s whole drop
+1.5 \text{ m}^3/\text{s} \text{ over a one-metre weir} @@ the same water
+\htmlClass{new}{1000 \times 9.81 \times 1.5 \times 1 \approx 14.7 \text{ kW}} @@ nine times the current’s whole
+  </pre>
+  <p data-pid="49bd27">Free-current technique: <b>a rotor in a free current can take at most 16/27 of ½ρAv³, and per unit of flow a current is worth only its speed height v²/2g, so even a small built drop gives many times more from the same water; a free current wins only where it is fast and wide and no drop can be built.</b> That is why low rivers are worked with low weirs and wide wheels, and free rotors are kept for fast tidal straits and places a weir may not go.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">25·mech2.2.1</span><span class="ph understand">understand</span>Why is a free current worth so little against a fall, and in what sense is it a fall of its own?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="25mech23">
+  <h2 class="sthead"><span class="stno">25mech23</span>A Flared Outlet Wins Back the Speed</h2>
+  <p data-pid="de6888">Jean looks after a river turbine below a low dam. The water leaves her runner downward at six metres a second. Poured straight into the river, that speed height is thrown away. Instead the runner sits on a pipe that flares as it goes down, ending under the river’s surface with four times the area, so the water leaves it at a quarter of the speed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s outlet">
+\tfrac{6^2}{19.62} \approx 1.83 \text{ m} @@ speed height leaving the runner
+\tfrac{1.5^2}{19.62} \approx 0.11 \text{ m} @@ leaving the pipe
+1.83 - 0.11 - 0.20 = 1.52 \text{ m} @@ less the pipe’s own rub
+\htmlClass{new}{1.52 \div 1.83 \approx 0.83} @@ share won back
+  </pre>
+  <p data-pid="8da198">The won-back height shows up as a low pressure under the runner: by 17mech31’s heads, the slowing water pulls, so the runner feels a bigger drop across it. On a ten-metre site, losing the whole 1.83 metres would waste nearly a fifth of the drop; with the flared pipe only about three hundredths is lost. From here on, the <i>flared outlet</i> is the pipe from runner to tail water.</p>
+  <p data-pid="363731">The flare must be gentle. Water slowing down climbs against its own rising pressure, and past a small cone angle, about eight to ten degrees across, it leaves the wall and swirls, and the speed is lost after all. So flared outlets are long, or bent to save digging. Flared-outlet technique: <b>a pipe that widens gently from a turbine’s runner to below the tail water slows the leaving water and turns most of its speed height into a lower pressure under the runner, adding to the drop the runner feels; it wins back the difference of the speed heights at its ends less its own losses, and only while the flare is gentle enough for the water to stay on the wall.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">25·mech2.3.1</span><span class="ph understand">understand</span>How does a widening outlet pipe add to the drop a turbine feels, and what limits how fast it may widen?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="25mech24">
+  <h2 class="sthead"><span class="stno">25mech24</span>How High the Runner May Sit</h2>
+  <p data-pid="d31e20">The full flared outlet also lets the runner sit above the tail water, as 15meas6’s siphon bend sat above its surface: the column hanging below the runner is held up by the air on the river. 15meas6 found the bend can stand at most the air’s column, less the vapour push, less what the flow takes; 14marine25 found where water boils on a blade.</p>
+  <p data-pid="99bf6e">Under a runner the pressure is pulled down three ways: by the height it sits above the tail water, by the speed the flared outlet wins back, and by the dip on the blades’ low faces. Makers measure the last two together on a model, as a share σ of the drop, from here on the <i>boiling share</i>. Then the setting height is what the air’s column leaves.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two runners at sea level">
+H_s \le \tfrac{p_{\text{air}} - p_v}{\rho g} - \sigma H @@ the setting rule
+10.33 - 0.24 = 10.09 \text{ m} @@ air’s column less vapour, at 20 °C
+H = 40,\ \sigma = 0.10:\ H_s \le 10.09 - 4 \approx 6.1 \text{ m} @@ a high-drop runner
+\htmlClass{new}{H = 20,\ \sigma = 0.60:\ H_s \le 10.09 - 12 \approx -1.9 \text{ m}} @@ below the tail water
+  </pre>
+  <p data-pid="94a93b">A negative answer means the runner must be set under the tail water, so the river pushes down on it; that is why low-drop, fast-turning runners sit deep in their powerhouses. On a mountain the air’s column is shorter, and warm water boils at a higher vapour push, so both cut the allowed height.</p>
+  <p data-pid="646ad7">Setting technique: <b>a turbine’s runner may sit above the tail water by at most the air’s pressure less the water’s vapour push, read as a height, less the boiling share σ times the drop, where σ, measured on a model, covers the speed won back below the runner and the dip on its blades; a negative answer means it must sit below the tail water, and a high site or warm water lowers the limit.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">25·mech2.4.1</span><span class="ph understand">understand</span>What sets the greatest height a turbine’s runner may sit above the water it empties into, and why must some runners sit below it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="25mech25">
+  <h2 class="sthead"><span class="stno">25mech25</span>Blades That Turn Across the Current</h2>
+  <p data-pid="5fc1cf">Claire tests a small rotor whose two straight blades run round an upright shaft, standing in a tidal current. Each blade meets the water at a felt speed made of its own speed round, four times the current’s, and the current itself, as 14aero2’s blade slices did. From here on, θ is the blade’s place round the turn, zero where it runs straight into the current.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one blade round one turn, blade speed four times the current">
+\tan\alpha = \tfrac{\sin\theta}{4 + \cos\theta} @@ angle of attack
+\theta = 90^\circ:\ \alpha = \arctan\tfrac14 \approx 14^\circ @@ crossing the current
+\theta = 0^\circ,\ 180^\circ:\ \alpha = 0 @@ running with or against it
+\htmlClass{new}{W \sin\alpha = V \sin\theta} @@ the felt speed’s part across the path
+  </pre>
+  <p data-pid="2852ed">By 12aero23, below the stall a blade’s lift grows in step with α and with the felt speed squared, and the part that pulls it forward along its path is the lift times sin α. For small angles sin α is close to α, so the forward pull goes as W² sin²α, which is V² sin²θ.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the forward pull round the turn">
+\text{pull} \propto \sin^2\theta = \tfrac{1 - \cos 2\theta}{2} @@ rung 21’s double angle
+\text{two blades: } \sin^2\theta + \sin^2(\theta + \pi) = 2\sin^2\theta @@ nothing at the ends of each half turn
+\htmlClass{new}{\tfrac{1}{2\pi}\int_0^{2\pi} \sin^2\phi\, d\phi = \tfrac12} @@ the average over a turn
+  </pre>
+  <p data-pid="345b12">Claire’s rotor pulls hard twice each turn and not at all between. Now twist each blade into a helix that wraps half way round the shaft. At every instant some slice of blade stands at every θ, so the whole rotor feels the average over a turn, steady. With three or more straight blades this simple rule already sums to a steady pull, but the real pull is not a clean sine squared: the blades on the far half work in water the near half has slowed, and they stall near the sides, so straight blades still pulse, and a helix wrapping a full turn among all its blades averages away any shape of pulse.</p>
+  <p data-pid="1ca809">Cross-flow technique: <b>a blade turning about a shaft across the current meets it at tan α = sin θ over the blade’s speed ratio plus cos θ, so its angle of attack and its forward pull rise and fall twice each turn, and are nothing where it runs with or against the current; blades twisted into helices that together wrap the whole turn have some slice at every place round it at every instant, so the rotor feels the average pull, steady, whatever the shape of one blade’s pulse.</b> The twist smooths the pull; it does not add to it. A wing’s lift past the small-angle rule is carried by rung 29.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">25·mech2.5.1</span><span class="ph understand">understand</span>Why does a straight blade turning across a current pull in pulses, and how does twisting the blades into helices make the pull steady?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="25mech26">
+  <h2 class="sthead"><span class="stno">25mech26</span>Moves to Watch Out For</h2>
+  <p data-pid="2d4880">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+P = \rho g Q H \text{ with the drop by level}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; take off the pipe’s losses and multiply by the shares of wheel and generator (25mech21)
+\text{a fast current beats a small weir}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a current is worth only its speed height, a tenth of a metre or so (25mech22)
+\text{flare the outlet as steeply as room allows}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; past a small cone angle the water leaves the wall and the speed is lost (25mech23)
+H_s = \text{the air’s column}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; less the vapour push and less the boiling share times the drop (25mech24)
+\text{the sea-level setting height, on a mountain}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the air’s column is shorter up high: the limit falls (25mech24)
+\text{a helix gives more power}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it averages the pulses into a steady pull; the average is unchanged (25mech25)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">25·mech2.6.1</span><span class="ph understand">understand</span>Which move above treats a free current as if it were worth as much as a built drop, and what height is a current really worth?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">25·mech2.7.1</span><span class="tagq">do</span>Choose a flow, a drop by level, a pipe loss and the shares of a wheel and a generator, and find the power a small turbine set gives; then find the drop a free current would need to match it.</div>
+  <div class="chq"><span class="chid">25·mech2.7.2</span><span class="tagq">make</span>Make up a runner with a drop and a boiling share for a sea-level site and a mountain site, and find in each whether it may sit above the tail water or must sit below it.</div>
+  <div class="chq"><span class="chid">25·mech2.7.3</span><span class="tagq">converse</span>A gently flared outlet wins back speed height. Decide whether every outlet that wins back speed height must be flared, or whether some other shape or a bend can do it, and give a reason.</div>
+  <div class="chq"><span class="chid">25·mech2.7.4</span><span class="tagq">edge</span>Say what happens to a cross-flow blade’s angle of attack as its speed round falls toward the current’s speed, and why such rotors may need help to start.</div>
+  <div class="chq"><span class="chid">25·mech2.7.5</span><span class="tagq">open</span>A free rotor takes at most a fixed share of the current through it. Say whether a channel or a row of rotors close together could take more of a river than that share, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r25math2.html">← 25·math2 · where do a polynomial’s complex roots sit?</a><a href="r25strc2.html">25·strc2 · how do vaults and domes stand without bending? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="83c7f1">The drop by level is the <b>gross head</b>, the net drop the <b>net head</b>, and power from a stream at this size <b>small hydro</b>, <b>micro hydro</b> and <b>pico hydro</b>; the timed bucket is the <b>volumetric method</b> and the float the <b>float method</b> of stream gauging. A small Pelton wheel built straight onto its generator is a <b>Peltric set</b>. A rotor in a free current is a <b>hydrokinetic</b> or <b>free-stream turbine</b>, and 16/27 is the <b>Betz limit</b>; a floating free-stream wheel is the <b>Tyson turbine</b>; low-drop machines include the <b>gravitation water vortex power plant</b> and the bucket-chain <b>Steffturbine</b>. The flared outlet is the <b>draft tube</b>, the water it empties into the <b>tailwater</b>, and the setting height the <b>suction head</b>; the boiling share is the <b>Thoma cavitation number</b> σ, and the margin above boiling the <b>net positive suction head</b>. Runners fed all round and filled with water are <b>reaction turbines</b>: the <b>Francis turbine</b> and the propeller-like <b>Kaplan turbine</b>. A rotor turning across the current is a <b>cross-flow</b> or <b>transverse-axis turbine</b>: with straight or curved blades the <b>Darrieus turbine</b>, with helical blades the <b>Gorlov helical turbine</b>; the blade speed over the current’s is the <b>tip speed ratio</b>, and θ the <b>azimuth angle</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="3c6b39">Uriah Boyden added a widening outlet to a water turbine in the 1840s, and James B. Francis tested his inward-flow turbine at Lowell, Massachusetts, around 1849. Lester Pelton patented his split-cup wheel in 1880. Viktor Kaplan patented his propeller turbine with turning blades from 1912 to 1913. Dieter Thoma set out the cavitation number for turbines in the 1920s. Georges Darrieus patented the cross-flow wind rotor in France in 1926 and in the United States in 1931, and Alexander Gorlov patented the helical turbine in the mid 1990s. Albert Betz published the limit in 1919. Franz Zotlöterer built the first gravitation water vortex power plant in Austria in the 2000s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

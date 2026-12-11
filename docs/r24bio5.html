@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>24·bio5 · Why Does Risk Climb With Age?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r24bio4.html">← 24·bio4 how do boxes linked by flows behave?</a><a href="r24chem.html">next: 24·chem what holds steady in the middle of a reaction? →</a></p>
+  <div class="tags"><span class="tag vcls">growth and populations</span><span class="tag bio">24·bio5 · biology</span></div>
+  <h1>Why Does Risk Climb With Age?</h1>
+  <p data-pid="f10a93">Why does risk climb with age? In a life table of people, the share of each age who die within the year is small in early adult life and then doubles again and again, about every eight years, so that the line of its log against age is straight. Life tables of other populations give other straight lines, and the lines tend to meet near one late age. This page reads such lines with 17then1’s semi-log paper and turns a death rate into survivors with 24f1’s separation; then it follows the losses of an insect in a wood stage by stage, in logs that add (17bio139), and finds the stage that sets each year’s total with 15bio5’s best line.</p>
+  <p class="gesture" data-pid="05f6f8">Put rates on log paper. A death rate that grows by a fixed factor each year of age is a straight line, and its slope is the factor’s log. Lines that meet at one point trade a low start for a steep rise. Losses across stages multiply, so their logs add; the stage whose log swings with the total, year on year, is the one to watch.</p>
+</header>
+
+<section class="class step" data-step="24bio51">
+  <h2 class="sthead"><span class="stno">24bio51</span>Death Rates That Double With Age</h2>
+  <p data-pid="c88a5e">Sarah reads a country’s life table. In a made-up but typical one, the share of thirty-year-olds who die within the year is 0.001; at 38 it is 0.002, at 46 it is 0.004, and it goes on doubling every eight years to 0.064 at 78. On semi-log paper the rates lie on one straight line.</p>
+  <p data-pid="ac0da3">From here on, the <i>death rate</i> at an age is the share of those alive at that age who die per year, taken at an instant, as a rate of loss among the survivors. A straight line on semi-log paper means the rate grows as a growth function of age (17then1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s life table">
+\mu(x) = 0.001\,e^{b(x - 30)} @@ straight on semi-log paper
+b = \tfrac{\ln 2}{8} \approx 0.087 \text{ a year} @@ doubles every eight years
+S' = -\mu(x)\,S @@ survivors lose the rate’s share
+\ln S = -\tfrac{0.001}{b}\big(e^{b(x - 30)} - 1\big) @@ separate and take the areas (24f1)
+\htmlClass{new}{S(80) \approx 0.42,\ \ S(90) \approx 0.13} @@ of those alive at 30
+  </pre>
+  <p data-pid="f3e3a9">Survivors fall slowly at first and then steeply, 17then4’s first kind of curve, because the rate keeps doubling. Below about thirty the line flattens: a part of the death rate that does not grow with age, from causes that strike at any age, sits under the growing part. The doubling is a fact of the table, not a reason for it.</p>
+  <p data-pid="ce95d0">Doubling-rate technique: <b>if the death rate grows by a fixed factor each year of age, μ(x) = μ₀e^{b(x − x₀)}, its log is a straight line in age with slope b, it doubles every ln 2/b years, and the share alive at x of those alive at x₀ is e^{−(μ₀/b)(e^{b(x − x₀)} − 1)}.</b> An age-free part c added to the rate bends the line flat at young ages.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·bio5.1.1</span><span class="ph understand">understand</span>What does a straight line of the log of a death rate against age say about the rate, and how are survivors found from it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24bio52">
+  <h2 class="sthead"><span class="stno">24bio52</span>Lines That Meet at One Age</h2>
+  <p data-pid="739338">Terry lays three life tables on one sheet of semi-log paper: three populations living in different conditions, made-up but typical. The one with the highest death rate at thirty has the gentlest slope; the one with the lowest has the steepest. Run on, the three lines meet near age 95, at a rate near 0.28 a year.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>population</th><th>rate at 30</th><th>slope b</th><th>doubles every</th></tr>
+    <tr><th>first</th><td>0.004</td><td>0.065</td><td>10.6 years</td></tr>
+    <tr><th>second</th><td>0.001</td><td>0.087</td><td>8.0 years</td></tr>
+    <tr><th>third</th><td>0.0005</td><td>0.097</td><td>7.1 years</td></tr>
+  </table></div>
+  <p data-pid="4abd93">If every line passes through one point, at age X and rate M, then each line’s start and slope are tied. Plot the log of each start against its slope, and the populations lie on a falling straight line; its slope is minus the distance from the start age to X.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one meeting point">
+\ln\mu(x) = \ln M - b\,(X - x) @@ a line through (X, ln M)
+\ln\mu(30) = \ln M - b\,(X - 30) @@ at the start age
+\tfrac{-7.60 - (-5.52)}{0.097 - 0.065} \approx -65 @@ third and first
+\htmlClass{new}{X \approx 30 + 65 = 95} @@ the meeting age
+  </pre>
+  <p data-pid="2ecf8d">So a lower start goes with a steeper climb, and the gap between populations shrinks with age until near X it is gone. With many tables, fit the best line of the log start against the slope (15bio5): a good straight fit is the test of the meeting, and its slope and height give X and M.</p>
+  <p data-pid="ae1387">Meeting-lines technique: <b>if the log death-rate lines of several populations pass through one point, at age X and rate M, then each line’s log start at age x₀ is ln M − b(X − x₀): the starts and slopes lie on one falling straight line, a lower start goes with a steeper climb, and the populations’ rates draw together with age; a best straight line of log start against slope tests the meeting and gives X and M.</b> Whether the meeting is a law of living things or partly a product of the way the lines are fitted is still argued.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·bio5.2.1</span><span class="ph understand">understand</span>Why do lines that meet at one point tie a population’s starting death rate to its climb, and how is the meeting tested from many life tables?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24bio53">
+  <h2 class="sthead"><span class="stno">24bio53</span>Losses Stage by Stage, in Logs</h2>
+  <p data-pid="ff1c37">Mike counts a moth in an oak wood, per square metre of ground. In one year there are 200 eggs on the twigs in winter. 40 caterpillars reach the opening buds; the rest are lost over the winter. Birds take some, and 30 caterpillars drop to the soil to turn to pupae. Beetles and shrews eat pupae, and 10 moths come out.</p>
+  <p data-pid="3b837e">Each stage leaves a share of the stage before, and the shares multiply. Take logs to base ten and they add, as 17bio139’s yearly ratios did. From here on, a stage’s <i>loss in logs</i> is the log of the number entering it over the number leaving it, and the year’s <i>total loss in logs</i> is the log of the eggs over the moths.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s year">
+k_1 = \log\tfrac{200}{40} = 0.70 @@ over the winter
+k_2 = \log\tfrac{40}{30} = 0.12 @@ birds
+k_3 = \log\tfrac{30}{10} = 0.48 @@ pupae in the soil
+\htmlClass{new}{K = \log\tfrac{200}{10} = 1.30 = k_1 + k_2 + k_3} @@ the logs add
+  </pre>
+  <p data-pid="1de3bf">A share lost is not a good measure to compare stages: half lost then half again is three quarters, not a whole. Losses in logs add, and each says how many times over the stage cuts the count: 0.30 halves it, 1 cuts it tenfold.</p>
+  <p data-pid="1e74c9">Loss-log technique: <b>for each stage of a life cycle take k = log(number entering / number leaving); the k of the stages add to the year’s total K = log(first count / last count), so each stage’s share of the total loss is read on one scale whatever the order of the stages.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·bio5.3.1</span><span class="ph understand">understand</span>Why are stage losses taken as logs of the number entering over the number leaving, and what do they add up to?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24bio54">
+  <h2 class="sthead"><span class="stno">24bio54</span>The Stage That Sets the Year</h2>
+  <p data-pid="3d6cf0">Mike keeps counting for six years. Every stage loses some each year, but the totals swing, and he wants to know which stage drives the swings.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>year</th><th>k₁ winter</th><th>k₂ birds</th><th>k₃ soil</th><th>K</th></tr>
+    <tr><th>1</th><td>0.50</td><td>0.10</td><td>0.50</td><td>1.10</td></tr>
+    <tr><th>2</th><td>0.90</td><td>0.12</td><td>0.30</td><td>1.32</td></tr>
+    <tr><th>3</th><td>0.70</td><td>0.11</td><td>0.44</td><td>1.25</td></tr>
+    <tr><th>4</th><td>1.10</td><td>0.10</td><td>0.25</td><td>1.45</td></tr>
+    <tr><th>5</th><td>0.60</td><td>0.12</td><td>0.46</td><td>1.18</td></tr>
+    <tr><th>6</th><td>0.80</td><td>0.11</td><td>0.35</td><td>1.26</td></tr>
+  </table></div>
+  <p data-pid="99439d">Fit the best line of each stage’s k on K (15bio5). Its slope is the shared spread of k and K over the spread squared of K (15bio2, 15bio3). Since K is the sum of the k, the shared spreads add to the spread squared of K, and the slopes add to 1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: six years of slopes">
+b_i = \tfrac{\text{shared spread}(k_i, K)}{\text{spread}^2(K)} @@ best line of k on K
+\textstyle\sum b_i = \tfrac{\text{shared spread}(K, K)}{\text{spread}^2(K)} = 1 @@ K is the sum
+b_1 \approx 1.78,\ \ b_2 \approx -0.01,\ \ b_3 \approx -0.78 @@ 
+\htmlClass{new}{\text{winter sets the year; the soil evens it}} @@ 
+  </pre>
+  <p data-pid="c7be01">The winter loss swings with the total and more: it is the stage to watch. The soil loss swings against it. Plotted against the log of the pupae entering the soil, k₃ rises with a slope of about 0.4: when pupae are crowded the predators take a bigger share. A slope of 1 would hold the moths coming out to the same number whatever went in; a slope between 0 and 1 pulls a crowded year part of the way back.</p>
+  <p data-pid="ed33b8">Key-stage technique: <b>over many years, fit the best line of each stage’s loss in logs on the year’s total; the slopes add to 1, and the stage with the largest slope is the one that sets how the total swings; a stage whose loss rises with the log of the number entering it takes a bigger share when crowded, and steadies the count, fully when the slope is 1.</b> The stage that sets the swings need not be the stage that loses most on average.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·bio5.4.1</span><span class="ph understand">understand</span>How does the best line of each stage’s loss on the total find the stage that sets the year, and why do the slopes add to one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24bio55">
+  <h2 class="sthead"><span class="stno">24bio55</span>Moves to Watch Out For</h2>
+  <p data-pid="7adcae">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a straight line on plain paper means a fixed factor}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a fixed factor per year is straight only on semi-log paper (24bio51)
+\text{lower start, so lower at every age}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; if the lines meet, a lower start climbs faster and catches up (24bio52)
+\text{shares lost add across stages}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; shares left multiply; it is their logs that add (24bio53)
+\text{the stage that loses most is the key one}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the key stage is the one whose loss swings with the total (24bio54)
+\text{a negative slope on } K \text{ means no loss}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; it means the stage loses less when the total is high, evening the years (24bio54)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·bio5.5.1</span><span class="ph understand">understand</span>Which move above judges stages by their average loss, and what measure of the years picks out the stage that sets the total?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">24·bio5.6.1</span><span class="tagq">do</span>Choose a starting death rate and a doubling time, draw its line on semi-log paper, and find from it the age by which half of those alive at the start age have died.</div>
+  <div class="chq"><span class="chid">24·bio5.6.2</span><span class="tagq">make</span>Make a set of life-cycle counts over several years in which the stage that loses most on average is not the stage that sets the swings, and show it with the slopes.</div>
+  <div class="chq"><span class="chid">24·bio5.6.3</span><span class="tagq">converse</span>Lines through one point tie each start to its slope. Decide whether starts and slopes that lie on one falling straight line force the lines through one point, and give a reason.</div>
+  <div class="chq"><span class="chid">24·bio5.6.4</span><span class="tagq">edge</span>Say what the doubling-rate technique gives at the oldest ages, where few are left, and why a life table is hard to read there.</div>
+  <div class="chq"><span class="chid">24·bio5.6.5</span><span class="tagq">open</span>Whether death rates go on doubling at the very oldest ages or level off is still argued. Say what counts you would need, and of how many people or animals, to settle it for one population.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r24bio4.html">← 24·bio4 · how do boxes linked by flows behave?</a><a href="r24chem.html">24·chem · what holds steady in the middle of a reaction? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="9c39fd">The death rate is the <b>force of mortality</b> or <b>hazard rate</b>, written μ(x); its growth by a fixed factor is the <b>Gompertz law</b>, and with the age-free part added the <b>Gompertz-Makeham law of mortality</b>; the doubling time is the <b>mortality rate doubling time</b>. A life table’s survivors make a <b>survivorship curve</b>. Lines that meet at one point are the <b>compensation law of mortality</b>, the meeting age the <b>species-specific lifespan</b>, and the straight line of log start against slope the <b>Strehler-Mildvan correlation</b>. A stage’s loss in logs is its <b>k-value</b> or <b>killing power</b>, the method <b>key-factor analysis</b>, and the stage that sets the year the <b>key factor</b>; the slopes of k on K are the <b>Podoler-Rogers</b> regression method, and a loss that rises with crowding is <b>density-dependent</b>, at slope 1 <b>exact compensation</b>, below it <b>undercompensation</b>. The moth of the classic study is the <b>winter moth</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="c96843">Benjamin Gompertz gave the doubling law in 1825, and William Makeham added the age-free part in 1860. Bernard Strehler and Albert Mildvan found the straight line of log start against slope in 1960, and Leonid and Natalia Gavrilov named the compensation law in 1979. George Varley and George Gradwell measured k-values of the winter moth in Wytham Wood, near Oxford, from 1950 and set out key-factor analysis in 1960, finding the winter loss to be the key factor and the loss of pupae in the soil to rise with crowding. Henry Podoler and David Rogers gave the method of slopes in 1975.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>24·auto · How Do Springs and Dampers Smooth a Road?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r24aero.html">← 24·aero why does a plane wobble, roll or spiral?</a><a href="r24bio2.html">next: 24·bio2 where does a population settle? →</a></p>
+  <div class="tags"><span class="tag vcls">car</span><span class="tag auto">24·auto · road vehicles</span></div>
+  <h1>How Do Springs and Dampers Smooth a Road?</h1>
+  <p data-pid="5dd121">How do springs and dampers smooth a road? A car’s body rides on four coil springs, each with an oil damper beside it, and under them the tyres, which are springs of air in rubber. This page finds the rate the body really rides on, the pace at which it bobs, how much damping stops the bob without letting every bump through, why each corner shakes at two very different rates, and why the rear is set to bob a little faster than the front. It reads each with 12mech33’s motion ratio, 16mech32’s springs end to end, 24phys1’s swinging spring, 24h3’s trial equation and 13auto25’s rule for shielding a shaking mass.</p>
+  <p class="gesture" data-pid="9bafd1">Fold the spring, its lever and the tyre into one rate felt by the body. Turn that rate and the corner’s mass into a pace of bobbing, which is the same as choosing how far the car sits down. Set the damper against the edge at which the bob would stop swinging. Then remember the wheel is a mass too, and that the rear meets every bump a little after the front.</p>
+</header>
+
+<section class="class step" data-step="24auto1">
+  <h2 class="sthead"><span class="stno">24auto1</span>Spring Rate at the Wheel, and the Tyre Beneath</h2>
+  <p data-pid="1e149c">Claire’s hatchback rests on four coil springs. At the front each spring stands on the lower arm a little inboard of the wheel, so by 12mech33 the wheel feels the spring’s rate times the motion ratio squared. From here on, a <i>rate</i> is the extra push a spring gives for each extra metre it is squeezed, in newtons a metre.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s front corner">
+k_s = 30\,000 \text{ N/m},\ \ \text{motion ratio } 0.9 @@ the coil spring
+\htmlClass{new}{k_w = 30\,000 \times 0.9^2 = 24\,300 \text{ N/m}} @@ the rate at the wheel (12mech33)
+  </pre>
+  <p data-pid="7b68b8">Below the wheel sits the tyre, itself a spring, here about 200 000 N/m. A bump pushes the tyre and the suspension spring one after the other, and both carry the same push, so their gives add, as 16mech32’s springs end to end did. From here on, the <i>ride rate</i> is the rate of the two together, the one the body feels.</p>
+  <pre class="lines" data-k="ember" data-label="this page: spring and tyre end to end">
+\tfrac{1}{k_r} = \tfrac{1}{24\,300} + \tfrac{1}{200\,000} @@ the gives add (16mech32)
+k_r \approx 21\,700 \text{ N/m} @@ a ninth softer than the wheel rate
+\htmlClass{new}{\delta = \tfrac{350 \times 9.81}{21\,700} \approx 0.158 \text{ m}} @@ how far a 350 kg corner sits down
+  </pre>
+  <p data-pid="8b0dd8">The tyre is about eight times as stiff as the wheel rate, so it softens the ride by about a ninth, and a softer tyre softens it more. A motion ratio below one costs twice: the spring must be stiffer by the ratio squared for the same wheel rate, and it carries more load, so it is thicker and heavier.</p>
+  <p data-pid="72c222">Ride-rate technique: <b>a car’s suspension spring is felt at the wheel as its rate times the motion ratio squared, and the tyre below acts as a second spring end to end with it, so the body rides on a rate whose reciprocal is the sum of the reciprocals of the wheel rate and the tyre rate; the corner’s weight over that rate is how far the car sits down on its springs and tyres.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·auto.1.1</span><span class="ph understand">understand</span>Why is the rate a car body rides on lower than the rate at the wheel, and how does a spring set partway along an arm change what the wheel feels?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24auto2">
+  <h2 class="sthead"><span class="stno">24auto2</span>How Fast the Body Bobs</h2>
+  <p data-pid="1cda6a">Push down on a corner of Claire’s car and let go: the body bobs at a pace of its own. 24phys1 found that a mass on a spring swings with period 2π√(m/κ), whatever the size of the swing. Here κ is the ride rate, and the mass is the corner’s share of everything the springs hold up, from here on the <i>sprung mass</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s corner bobs">
+f = \tfrac{1}{2\pi}\sqrt{\tfrac{k_r}{m_s}} @@ one over 24phys1’s period
+\sqrt{21\,700 \div 350} \approx 7.87 \text{ a second} @@ radians a second
+\htmlClass{new}{f \approx 7.87 \div 2\pi \approx 1.25 \text{ Hz}} @@ bobs a second
+  </pre>
+  <p data-pid="ca537c">The weight m_s g over the ride rate is the sag δ, so k_r over m_s is g over δ. The bob then depends on the sag alone: a car that sits down further bobs slower, whatever it weighs.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the bob from the sag">
+\tfrac{k_r}{m_s} = \tfrac{g}{\delta} @@ weight over rate is sag
+f = \tfrac{1}{2\pi}\sqrt{\tfrac{g}{\delta}} \approx \tfrac{0.5}{\sqrt{\delta}} @@ δ in metres
+\htmlClass{new}{\delta = 0.158:\ f \approx 1.26 \text{ Hz}} @@ the same answer
+  </pre>
+  <p data-pid="78b2d6">So choosing a ride frequency is choosing the sag. Most family cars ride at about 1 to 1.5 Hz, which riders find soft; sports cars at 1.5 to 2 Hz or more, which keeps the body flatter in turns and under braking; racing cars pressed down by wings at 3 Hz and beyond, so the wings stay at their height. A steel-sprung car bobs slower when loaded, since its sag grows. Air springs like 9auto4’s raise their pressure with the load, so their rate grows with it and the bob stays nearly the same.</p>
+  <p data-pid="416fbd">Bob technique: <b>a car body’s corner bobs on its springs at f = (1/2π)√(k/m), set by the ride rate and the sprung mass; since the weight over the rate is the sag, f is about 0.5/√δ with δ the sag in metres, so choosing a ride frequency is choosing how far the car sits down, softer and lower for comfort, stiffer and higher for a flat body.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·auto.2.1</span><span class="ph understand">understand</span>Why does a car body’s bobbing frequency depend only on how far it sits down on its springs, and what does a designer trade by raising it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24auto3">
+  <h2 class="sthead"><span class="stno">24auto3</span>A Damper That Ends the Bob</h2>
+  <p data-pid="c4334b">On springs alone Claire’s car would bob for many seconds after each bump. Beside each spring stands a damper: a tube of oil with a piston that forces the oil through small holes and valves. The faster it is worked, the harder it resists. From here on, the <i>damping rate</i> c is its push for each metre a second of speed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one corner, spring and damper">
+m_s\,y'' = -k_r\,y - c\,y' @@ y the body’s height from rest
+y'' + \tfrac{c}{m_s}\,y' + \tfrac{k_r}{m_s}\,y = 0 @@ 
+r^2 + \tfrac{c}{m_s}\,r + \tfrac{k_r}{m_s} = 0 @@ 24h3’s trial equation
+  </pre>
+  <p data-pid="26ac72">By 24h3 the body creeps back without swinging past when the trial equation has real roots, and swings when it has none. The edge is where 24h3’s b² equals 4c, written here in the car’s letters.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the edge of swinging">
+\big(\tfrac{c}{m_s}\big)^2 = 4\,\tfrac{k_r}{m_s} @@ one double root
+c_{\text{edge}} = 2\sqrt{k_r\,m_s} @@ 
+2\sqrt{21\,700 \times 350} \approx 5\,510 \text{ N s/m} @@ Claire’s corner
+\htmlClass{new}{\zeta = 0.3:\ c \approx 1\,650;\ \text{damper } \tfrac{1\,650}{0.81} \approx 2\,040} @@ through the motion ratio
+  </pre>
+  <p data-pid="471666">From here on, the <i>damping share</i> ζ (little zeta) is the damping rate over the edge value. At 1 the body creeps back as fast as it can without passing rest; above 1 it creeps slower; below 1 it swings, and by 24econ4 the swing’s energy never rises. A creeping body would also be shoved hard by every sharp bump, since the damper pushes in proportion to speed. So a car is set near 0.2 to 0.4, and its body overshoots once, a little, and is still. The dying swing’s exact shape needs growth rates beyond the real line, which 26·cb24 carries: there, at ζ = 0.3, each swing comes out about a seventh the size of the one before.</p>
+  <p data-pid="6794d7">The damper sits on the arm like the spring, so 12mech33’s squared ratio applies to it too: the damper moves 0.9 as fast as the wheel and its push reaches the wheel through the same lever. Real dampers are not one rate. They resist more as the wheel drops away than as it rises into a bump, often two or three times as much, so a bump is let in gently and the spring’s stored push let out slowly; and valves open at high speeds so a sharp blow passes softer.</p>
+  <p data-pid="c96a9e">Damping-share technique: <b>a damper pushes in proportion to speed, so a corner obeys m y″ + c y′ + k y = 0, which by the trial equation swings when c is below 2√(km) and creeps back without swinging above it; the damping share ζ = c/(2√(km)) says how near that edge the corner sits, and a car is set near 0.2 to 0.4, low enough to let small sharp bumps pass softly and high enough to end the bob in about one swing.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·auto.3.1</span><span class="ph understand">understand</span>Where does the damping rate at which a sprung body stops swinging past rest come from, and why is a car set well below it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24auto4">
+  <h2 class="sthead"><span class="stno">24auto4</span>Two Masses in One Corner: Bounce and Wheel Hop</h2>
+  <p data-pid="43db20">The wheel, with its tyre, brake, hub and part of the arms, is a mass too, from here on the <i>unsprung mass</i>: about 40 kg at Claire’s front corner. It sits between two springs, the suspension spring above it and the tyre below. From here on, the <i>quarter-car</i> is this stack: the body’s share on spring and damper, over the wheel on its tyre, over the road.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>part</th><th>what it does</th><th>Claire’s front corner</th></tr>
+    <tr><th>sprung mass</th><td>the body’s share</td><td>350 kg</td></tr>
+    <tr><th>wheel rate</th><td>spring through its lever</td><td>24 300 N/m</td></tr>
+    <tr><th>damper</th><td>resists speed</td><td>about 2 040 N s/m, at 0.9</td></tr>
+    <tr><th>unsprung mass</th><td>wheel, brake, hub, arms</td><td>40 kg</td></tr>
+    <tr><th>tyre rate</th><td>spring under the wheel</td><td>200 000 N/m</td></tr>
+  </table></div>
+  <p data-pid="4a4588">The body is about nine times as heavy as the wheel, and the tyre about eight times as stiff as the wheel rate, so each mass moves nearly on its own. The body bobs slowly on the ride rate, as in footing 2. The wheel shakes so fast that the body barely moves meanwhile, so the wheel is held by the spring above and the tyre below side by side, and their rates add.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two shakes in one corner">
+\text{body: } \tfrac{1}{2\pi}\sqrt{\tfrac{21\,700}{350}} \approx 1.25 \text{ Hz} @@ footing 2
+\text{wheel: } \tfrac{1}{2\pi}\sqrt{\tfrac{24\,300 + 200\,000}{40}} @@ spring and tyre side by side
+\htmlClass{new}{\approx \tfrac{74.9}{2\pi} \approx 11.9 \text{ Hz}} @@ the wheel hop
+  </pre>
+  <p data-pid="00326d">From here on, the <i>wheel hop</i> is that fast shake. A road whose joints come about twelve times a second sets it going, and a hopping tyre presses the road unevenly and grips less. By 13auto25 the body is shielded from any road shake faster than about 1.4 times its own bob, so most roughness never reaches the riders; what does comes near the body’s bob and near the wheel hop. One damper must calm both: a softer setting suits the body, a firmer one holds the wheel down. A lighter wheel makes the hop faster and smaller and lets the tyre follow the road, which is why light alloy wheels are prized, and why some racing cars once carried their brakes inboard, off the wheel.</p>
+  <p data-pid="e076b3">Quarter-car technique: <b>model one corner as the sprung mass on spring and damper, over the unsprung mass on the tyre; because the body is far heavier and the tyre far stiffer, the two shakes nearly part: the body bobs near (1/2π)√(ride rate / sprung mass), about one to two hertz, and the wheel hops near (1/2π)√((wheel rate + tyre rate) / unsprung mass), about ten to fifteen, and the damper is a compromise between calming each.</b> Solving the two masses together, without the near parting, needs rung 27’s maps that only stretch.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·auto.4.1</span><span class="ph understand">understand</span>Why do the body and the wheel of one corner shake at two widely different rates, and what does a lighter wheel buy?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24auto5">
+  <h2 class="sthead"><span class="stno">24auto5</span>Bounce and Pitch: the Rear Catches Up</h2>
+  <p data-pid="dbd892">Claire drives over a ridge across the road at 25 m/s. Her front wheels meet it first, and the rear, 2.7 m behind, meet it 0.108 s later. If the two ends bobbed at one rate, the rear would lag the front by that time for good, and the car would nod nose and tail by turns until the dampers stopped it. From here on, <i>bounce</i> is both ends rising and falling together, and <i>pitch</i> is the nose and tail moving opposite ways. Riders find pitch far worse.</p>
+  <p data-pid="72e596">Most cars carry their mass spread along their length so that a push at one axle barely moves the other; then each end is its own quarter-car. Designers set the rear to bob faster than the front. The rear starts late but gains on the front every second, and catches it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: front at 1.20 Hz, rear at 1.35 Hz">
+\text{front: } 1.20\,t \text{ bobs};\ \ \text{rear: } 1.35\,(t - 0.108) @@ bobs done since the ridge
+1.35\,(t - 0.108) = 1.20\,t @@ the rear has caught up
+\htmlClass{new}{t = \tfrac{1.35 \times 0.108}{0.15} \approx 0.97 \text{ s}} @@ about one bob of the front
+  </pre>
+  <p data-pid="e70ea1">Within about one bob the two ends move together, a bounce, which the dampers then end. Set the other way, with the front faster, the front would pull further ahead and the nod would last. So the rear is usually set some 10 to 20% faster. A full boot lowers the rear’s rate, which is one more reason the rear springs are made the stiffer pair.</p>
+  <p data-pid="ba8e04">Flat-ride technique: <b>a bump reaches the rear wheels a wheelbase over the speed after the front, so ends that bob at one rate keep nodding in pitch; setting the rear’s frequency somewhat above the front’s lets the rear catch up after the lag times the rear frequency over the difference of the two frequencies, turning pitch into bounce, which the dampers end; each end may be taken as its own quarter-car when the body’s mass is spread so that a push at one axle leaves the other still.</b> When it is not, the two ends shake together in two mixed ways, and finding them needs rung 27’s maps that only stretch.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·auto.5.1</span><span class="ph understand">understand</span>Why does a car whose two ends bob at the same rate pitch after a bump, and how does a faster rear turn the pitch into bounce?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24auto6">
+  <h2 class="sthead"><span class="stno">24auto6</span>Moves to Watch Out For</h2>
+  <p data-pid="fb322a">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{wheel rate} = \text{spring rate}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a spring set along an arm is felt as its rate times the motion ratio squared (24auto1)
+\text{ride rate} = k_w + k_t\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; spring and tyre stand end to end under a bump: their reciprocals add (24auto1)
+\text{heavier car, so a slower bob}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the bob depends on the sag alone; heavier on stiffer springs with the same sag bobs the same (24auto2)
+\text{more damping, so a softer ride}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a damper pushes with speed, so too much sends sharp bumps straight through (24auto3)
+\text{one frequency for the whole corner}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the quarter-car has two: the body’s bob near one hertz and the wheel hop near twelve (24auto4)
+\text{same rate front and rear, so a level ride}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the rear meets the bump late and keeps the lag; a faster rear catches up (24auto5)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·auto.6.1</span><span class="ph understand">understand</span>Which move above treats a tyre and a suspension spring as if they shared a bump side by side, and what rule gives the rate the body really rides on?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">24·auto.7.1</span><span class="tagq">do</span>Choose a corner’s sprung mass, spring rate, motion ratio and tyre rate, and find its ride rate, its sag, its bobbing frequency and the damper rate for a damping share of about a third.</div>
+  <div class="chq"><span class="chid">24·auto.7.2</span><span class="tagq">make</span>Make up a car’s front and rear ride frequencies and its wheelbase, and find how long after a bump its two ends move together at a slow speed and at a fast one; say which speed the setting suits better.</div>
+  <div class="chq"><span class="chid">24·auto.7.3</span><span class="tagq">converse</span>A car whose two ends move together soon after a bump has its rear set faster than its front. Decide whether every car with a faster rear has its ends move together soon after a bump, and give a reason.</div>
+  <div class="chq"><span class="chid">24·auto.7.4</span><span class="tagq">edge</span>Say what the quarter-car gives as the tyre becomes far stiffer than the spring, and what goes wrong with treating the two shakes apart as the wheel becomes nearly as heavy as the body.</div>
+  <div class="chq"><span class="chid">24·auto.7.5</span><span class="tagq">open</span>Dampers whose rate a computer changes many times a second, from what sensors read of the road and the body, can beat any fixed setting. Say what you would measure on a test road to decide how much of the trade between calming the body and holding the wheel they remove.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r24aero.html">← 24·aero · why does a plane wobble, roll or spiral?</a><a href="r24bio2.html">24·bio2 · where does a population settle? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="b7b4cf">A spring’s rate is its <b>spring rate</b> or <b>spring stiffness</b>; the motion ratio is also the <b>installation ratio</b>, the rate at the wheel the <b>wheel rate</b>, the tyre’s the <b>tyre vertical stiffness</b>, and the two end to end the <b>ride rate</b>. The sag is the <b>static deflection</b>, and the bob the <b>ride frequency</b>, a <b>natural frequency</b>. The body’s share is the <b>sprung mass</b> and the wheel’s the <b>unsprung mass</b>. The damper is a <b>shock absorber</b> or <b>damper</b>, its rate the <b>damping coefficient</b>, the edge <b>critical damping</b>, and the share the <b>damping ratio</b>; below 1 the motion is <b>underdamped</b>, above it <b>overdamped</b>. The two directions of a damper are <b>compression</b> or <b>bump</b>, and <b>rebound</b>; valves that soften at speed give <b>digressive</b> damping. The stack is the <b>quarter-car model</b>; its two shakes are <b>body bounce</b> and <b>wheel hop</b>, and shielding the body from fast shakes is <b>vibration isolation</b>. Nodding is <b>pitch</b>, and setting the rear faster is the <b>flat ride</b> rule, one of <b>Olley’s criteria</b>. A body whose ends can be taken apart has a <b>dynamic index</b> near 1. Dampers changed by a computer are <b>semi-active suspension</b>, and those with their own power <b>active suspension</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="91483a">Hydraulic dampers in a lever-arm form were made for cars in the early years of the twentieth century, and the telescopic kind became common in the 1930s and after. Maurice Olley, working on ride at Cadillac in the early 1930s, set out the rules of a faster rear and of ride frequencies near those of walking, from tests on a car fitted to change its springs and its mass. The quarter-car became the standard first model of ride in the textbooks that followed.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

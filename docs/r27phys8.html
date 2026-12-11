@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>27·phys8 · How Does Rock Decide Which Way to Break?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r27phys7.html">← 27·phys7 how does a pass-by change a path?</a><a href="r27strc.html">next: 27·strc how do plies at angles share a load? →</a></p>
+  <div class="tags"><span class="tag vcls">earth and weather</span><span class="tag phys">27·phys8 · physics</span></div>
+  <h1>How Does Rock Decide Which Way to Break?</h1>
+  <p data-pid="33b771">How does rock decide which way to break? Deep rock is pressed by the weight above it and by the water in its pores, and it is squeezed hardest along one direction and least along another, at right angles. Where the land is stretched, faults dip steeply and the ground drops; where it is squeezed, they dip gently and rock climbs over rock; sometimes the ground slides sideways on an upright plane. A wedge of sediment scraped up in front of a sinking plate keeps one slope; the first push or pull of a quake at stations all round tells how its fault slipped; a plate loaded by islands sags and then rises in an arch; and a ball of rock that swells inside cooler rock squeezes itself and pushes its neighbours. This page reads each with 23cvl’s stress circle, 27phys4’s principal axes, 27o’s grids that keep lengths, 27h’s two-slot readings, 16strc2’s bending and 24h’s trial roots.</p>
+  <p class="gesture" data-pid="a7dd37">Find the stress first: its weight from above, the share the pore water takes, and its three principal squeezes, one of them upright near the ground. Then ask where the stress circle touches the grip line, for a fault, a wedge or a slope. Read the rock’s motion back from instruments by undoing a grid, and read a slip from the pattern of first motions as a two-slot reading. For a bent plate or a misfit body, write the balance, try the roots, and let the far field die away.</p>
+</header>
+
+<section class="class step" data-step="27phys81">
+  <h2 class="sthead"><span class="stno">27phys81</span>The Weight of the Rock Above</h2>
+  <p data-pid="4f5072">Evita’s well (21cvl31) goes down through sand and clay. At every depth the rock is pressed by all the rock and water above it. From here on, the <i>overburden</i> is that weight per area. The rock’s density is not fixed: its pores close as it is buried, so it grows heavier with depth. Take the share of pore space as φ₀e^(−z/L), with grains of density ρ_g and water ρ_w.</p>
+  <pre class="lines" data-k="ember" data-label="the rock load as an integral (8cvl, 16)">
+\sigma_v(z) = \textstyle\int_0^z \rho(s)\,g\,ds @@ 
+\rho = \rho_g(1 - \varphi) + \rho_w\varphi,\ \ \varphi = \varphi_0 e^{-z/L} @@ pores close with depth
+\htmlClass{new}{\sigma_v = g\big[\rho_g z - (\rho_g - \rho_w)\varphi_0 L(1 - e^{-z/L})\big]} @@ 
+z = 3000:\ \sigma_v \approx 9.81(7.95 - 1.28) \times 10^6 @@ φ₀ = 0.5, L = 2000 m
+\approx 65 \text{ MPa, against water } 29 \text{ MPa} @@ about 22 kPa a metre
+  </pre>
+  <p data-pid="3e7056">The grains carry the overburden less the pore pressure (23cvl2). Where the pores drain to the surface, the pore pressure is the water column. But clay buried faster than its water can leak out traps the water, which then takes up more of the load: the pore pressure climbs above the water column toward the overburden, and the grain push falls. Such rock drills fast, and holds more water than its depth would suggest.</p>
+  <p data-pid="3afe6d">The mud’s pressure must lie between two limits (21cvl31, 21cvl33): above the pore pressure, or rock fluid flows in; below the pressure that splits the rock, or mud is lost into it. The splitting pressure follows from the overburden. Rock squeezed from above and held from bulging sideways pushes sideways by a share of its grain push set by its narrowing share ν (17meas10).</p>
+  <pre class="lines" data-k="ember" data-label="the side push of rock held from bulging">
+0 = \sigma_h^\prime - \nu(\sigma_h^\prime + \sigma_v^\prime) @@ no sideways strain (17meas10)
+\htmlClass{new}{\sigma_h^\prime = \tfrac{\nu}{1 - \nu}\,\sigma_v^\prime} @@ primes: grain pushes
+\text{splits at } p + \tfrac{\nu}{1-\nu}(\sigma_v - p) @@ 
+\nu = 0.25:\ 29 + \tfrac13(65 - 29) = 41 \text{ MPa} @@ mud between 29 and 41
+  </pre>
+  <p data-pid="1daa41">Overburden technique: <b>the upright load at depth z is the integral of g times the rock’s density from the surface down, a density that rises as pores close; the grains carry it less the pore pressure, which is the water column where pores drain and climbs toward the overburden where they cannot; and rock held from bulging splits when the mud’s pressure passes the pore pressure plus ν/(1 − ν) times the grain load, so the mud’s weight is chosen between those two.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·phys8.1.1</span><span class="ph understand">understand</span>How is the weight of the rock above found when its density changes with depth, and how do the pore pressure and that weight fence the pressure a drilling mud may have?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27phys82">
+  <h2 class="sthead"><span class="stno">27phys82</span>Which Squeeze Stands Upright</h2>
+  <p data-pid="97ad38">In a valley where the land is being stretched apart, Jean finds faults dipping steeply, about 60°, with the far side dropped. In a mountain belt where the land is squeezed, the faults dip gently, about 30°, and rock has climbed over rock. Elsewhere the ground has slid sideways along upright faults. Why these three, and these angles? Stress at a point is a symmetric grid, so it has three principal squeezes σ₁ ≥ σ₂ ≥ σ₃ along directions at right angles (27phys4). The ground’s surface carries no slide along it, so one principal direction stands upright there, and stays so to good depth.</p>
+  <pre class="lines" data-k="ember" data-label="which squeeze is upright decides the kind">
+\sigma_1 \text{ upright: the far block drops} @@ the land is stretched
+\sigma_3 \text{ upright: the far block climbs} @@ the land is squeezed
+\htmlClass{new}{\sigma_2 \text{ upright: upright plane, sideways slip}} @@ 
+  </pre>
+  <p data-pid="d2ef24">The angle comes from the stress circle (23cvl4). The cut that slips is the one whose point on the circle touches the grip line, and the radius to that point stands square to the line.</p>
+  <pre class="lines" data-k="ember" data-label="the slip plane, from the circle">
+2\theta = 90^\circ + \varphi @@ radius square to the grip line
+\text{cut’s square at } 45^\circ + \tfrac{\varphi}{2} \text{ to } \sigma_1 @@ θ measured from σ₁ (23cvl3)
+\htmlClass{new}{\text{plane at } 45^\circ - \tfrac{\varphi}{2} \text{ to } \sigma_1} @@ 
+\varphi \approx 30^\circ:\ \text{plane } 30^\circ \text{ from } \sigma_1 @@ rock’s grip about 0.6
+  </pre>
+  <p data-pid="9feb19">With σ₁ upright, the plane lies 30° from upright and so dips 60°. With σ₁ level and σ₃ upright, it dips 30°. With σ₂ upright, both σ₁ and σ₃ are level, and the plane stands upright at 30° to σ₁ on the map. The circle touches the line at two mirror points, so faults come in two mirror sets.</p>
+  <p data-pid="e173cb">Upright-squeeze technique: <b>because the ground’s surface carries no slide, one principal squeeze stands upright: if it is the largest, faults drop the far block and dip about 45° + φ/2; if the smallest, they lift it and dip about 45° − φ/2; if the middle, they stand upright and slide sideways; in every case the slip plane lies at 45° − φ/2 to the largest squeeze, in two mirror sets.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·phys8.2.1</span><span class="ph understand">understand</span>Why does one principal squeeze stand upright near the ground, and how does knowing which one fix the kind of fault and its dip?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27phys83">
+  <h2 class="sthead"><span class="stno">27phys83</span>The Wedge in Front of the Plough</h2>
+  <p data-pid="168113">Randy pushes a board slowly into a layer of dry sand on a table. The sand piles into a wedge before it, thickening by small slips inside until its top reaches one slope; after that it grows only by taking on sand at its toe, keeping its shape. Where one plate slides under another, sediment scraped off the sinking plate builds such a wedge. From here on, the <i>taper</i> of a wedge is its top slope α plus the dip β of its base, which falls away under the wedge.</p>
+  <p data-pid="9d6069">Take small angles, so the depth below the top is nearly upright and the wedge’s thickness at distance x from its toe is H = (α + β)x. Inside, the sand is everywhere about to slip under its side push, so its stress circle touches the grip line (23cvl4) with the side push the larger squeeze. Then balance the toe out to x: the push from behind against the grip of the base μ_b and the climb up the dipping base.</p>
+  <pre class="lines" data-k="ember" data-label="the toe, pushed from behind">
+\tfrac{\sigma_h - \sigma_v}{\sigma_h + \sigma_v} = \sin\varphi:\ \ \sigma_h = K\sigma_v @@ K = (1 + sin φ)/(1 − sin φ)
+\text{push: } \textstyle\int_0^H K\rho g z\,dz = \tfrac12 K\rho g H^2 @@ 
+\text{held: } \textstyle\int_0^x (\mu_b + \beta)\,\rho g H\,ds @@ grip and climb
+\htmlClass{new}{\alpha + \beta = \tfrac{\mu_b + \beta}{K}} @@ H = (α + β)x on both sides
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: sand before a board">
+\varphi = 30^\circ:\ K = \tfrac{1.5}{0.5} = 3 @@ 
+\mu_b = 0.45,\ \beta = 0:\ \alpha = 0.15 \approx 8.6^\circ @@ 
+\htmlClass{new}{\beta = 0.1:\ \alpha = \tfrac{0.55}{3} - 0.1 \approx 4.8^\circ} @@ a dipping base needs less top slope
+  </pre>
+  <p data-pid="1f8b3d">A wedge thinner than this cannot be pushed along whole: it thickens by slips inside until it reaches the taper. A thicker one slides on its base unbroken, or slumps at its front. Water in the pores takes part of the load (23cvl2) and weakens both base and inside, so the wedges of sediment at sea are thin.</p>
+  <p data-pid="05a133">Taper technique: <b>a wedge pushed over a base of grip μ_b, with every part of it about to slip, keeps for small angles a taper α + β = (μ_b + β)/K, where K = (1 + sin φ)/(1 − sin φ) is the side push over the upright load at failure inside; thinner wedges thicken until they reach it, thicker ones slide whole, and water in the pores lowers it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·phys8.3.1</span><span class="ph understand">understand</span>Why does a wedge pushed over a base settle at one taper, and what happens to a wedge that is thinner or thicker than that?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27phys84">
+  <h2 class="sthead"><span class="stno">27phys84</span>Three Tilted Sensors, Turned Back</h2>
+  <p data-pid="3f7782">Joy’s station sensor holds three matched sensors, none upright and none level: each leans 54.7° from upright, and they are spread 120° apart round the compass. 17meas141 had one upright and two level, but an upright sensor’s spring must hold its mass up against gravity and a level one’s need not, so they are built differently and answer differently. Three alike, tilted alike, are matched. Write each sensor’s direction in east, north and up.</p>
+  <pre class="lines" data-k="ember" data-label="the three directions">
+d_k = \big(\sqrt{\tfrac23}\cos\psi_k,\ \sqrt{\tfrac23}\sin\psi_k,\ \tfrac{1}{\sqrt3}\big) @@ ψ = 0°, 120°, 240°
+d_j\cdot d_k = \tfrac23\cos 120^\circ + \tfrac13 = 0 @@ at right angles
+\htmlClass{new}{\cos 54.7^\circ \approx \tfrac{1}{\sqrt3}} @@ the tilt that makes it so
+  </pre>
+  <p data-pid="f16820">Each sensor reads the ground’s motion x along its own direction: u_k = d_k · x. With Q the grid whose rows are d₁, d₂, d₃, the readings are u = Qx. Its rows have length 1 and stand at right angles, so Q keeps lengths and is undone by its turn on its side (27o1).</p>
+  <pre class="lines" data-k="ember" data-label="turned back">
+u = Qx,\ \ QQ^{\mathsf T} = I @@ (27o1)
+\htmlClass{new}{x = Q^{\mathsf T}u} @@ 
+\text{up} = \tfrac{u_1 + u_2 + u_3}{\sqrt3} @@ the last place of each row
+|u|^2 = |x|^2 @@ a check: lengths kept
+  </pre>
+  <p data-pid="67f56b">The sum of the squares of the three readings is the squared size of the ground’s motion whichever way it moves, so a sensor that has gone astray shows at once against the other two.</p>
+  <p data-pid="facce8">Tilted-trio technique: <b>three matched sensors tilted from upright by the angle whose cosine is 1/√3, about 54.7°, and spread 120° apart round the compass point along three directions at right angles; their readings are u = Qx with Q a grid that keeps lengths, so the east, north and up motion is x = Qᵀu, the up part being their sum over √3.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·phys8.4.1</span><span class="ph understand">understand</span>Why do three matched sensors tilted at the same angle point along directions at right angles, and how is the ground’s motion read back from them?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27phys85">
+  <h2 class="sthead"><span class="stno">27phys85</span>Push or Pull at Every Station</h2>
+  <p data-pid="ab373b">When a fault slips, the first wave to reach a station either pushes the ground away from the source, up at a distant station whose wave arrives from below, or pulls it toward the source, down. Sarah plots the first motion at each station of a network round a quake, read from the up part of each record (footing 4). The pushes and pulls fall in four quarters.</p>
+  <p data-pid="27941a">Why: let the fault plane have normal n and let the slip run along s in the plane, both of length 1, with n · s = 0. Rock ahead of the slip on each side is squeezed and rock behind is pulled. Along a ray leaving in direction r, the first motion is outward with size in proportion to 2(r · n)(r · s).</p>
+  <pre class="lines" data-k="ember" data-label="push and pull as a two-slot reading (27h2)">
+A(r) = 2(r\cdot n)(r\cdot s) = r^{\mathsf T} M r @@ 
+M = n s^{\mathsf T} + s n^{\mathsf T} @@ a symmetric grid
+M(n \pm s) = \pm(n \pm s),\ \ M(n \times s) = 0 @@ stretches +1, −1, 0
+\htmlClass{new}{A = 0 \text{ on } r\cdot n = 0 \text{ and on } r\cdot s = 0} @@ two planes at right angles
+  </pre>
+  <p data-pid="c5c940">So the quarters are parted by two planes at right angles: the fault, and the plane square to the slip. First motions alone cannot say which is which; the line of the aftershocks, or the fault seen at the surface, decides. The pushes are strongest along n + s and the pulls along n − s, each at 45° to both planes, and the pull direction lies near the largest squeeze of the rock: upright for a fault that drops its far block (footing 2).</p>
+  <p data-pid="b2ac7b">Each station’s ray leaves the source downward at an angle found from its distance, as rays bend through the layers (21phys67). Mark each station on the lower half of a ball round the source, push or pull, and draw the two great circles that part them: that drawing is the fault-plane picture.</p>
+  <p data-pid="1545d4">First-motion technique: <b>a slip s on a plane with normal n sends out a first motion of size 2(r · n)(r · s) along each direction r, a two-slot reading with grid nsᵀ + snᵀ whose stretches are +1, −1 and 0; so pushes and pulls fill four quarters parted by the fault plane and the plane square to the slip, which first motions cannot tell apart, and the pull direction, at 45° to both, lies near the largest squeeze.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·phys8.5.1</span><span class="ph understand">understand</span>Why do the first motions from a slipping fault fall in four quarters, and why can they not say which of the two parting planes is the fault?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27phys86">
+  <h2 class="sthead"><span class="stno">27phys86</span>A Plate That Bends Under an Island</h2>
+  <p data-pid="eca5ef">A chain of volcanic islands weighs on the ocean floor. Round it the floor sags into a moat, and farther out it rises in a low arch before lying flat. The stiff outer plate floats on denser rock (11phys) and bends like a beam (16strc2): a bend balanced by its load, and the rock below pushing back by its density difference Δρ times g times the sag w. For a plate, D, its bending stiffness per width, stands in for EI.</p>
+  <pre class="lines" data-k="ember" data-label="a floating beam, away from the load">
+D\,w^{\prime\prime\prime\prime} = -\Delta\rho\,g\,w @@ EI s″ = −M, sloped twice more (16strc2)
+w^{\prime\prime\prime\prime} = -\tfrac{4}{\alpha^4}w,\ \ \alpha^4 = \tfrac{4D}{\Delta\rho\,g} @@ 
+w = e^{rx}:\ r^4 = -\tfrac{4}{\alpha^4} @@ trial roots (24h)
+\htmlClass{new}{r = \tfrac{\pm 1 \pm i}{\alpha}} @@ four fourth roots (26c)
+  </pre>
+  <pre class="lines" data-k="ember" data-label="the shape under a line of load, plate unbroken">
+w = e^{-x/\alpha}\big(A\cos\tfrac{x}{\alpha} + B\sin\tfrac{x}{\alpha}\big) @@ only roots that die away (26b)
+w^\prime(0) = 0:\ A = B @@ flat under the line
+w^\prime \propto -2e^{-x/\alpha}\sin\tfrac{x}{\alpha} @@ zero first at x = πα
+\htmlClass{new}{\text{arch top at } \pi\alpha,\ \text{height } e^{-\pi} \approx 0.043 \text{ of the moat}} @@ 
+  </pre>
+  <p data-pid="ca95a4">So the arch’s distance gives α, and α gives D. A plate’s D is E h³/12 for a thickness h, raised by 1/(1 − ν²) because a plate cannot narrow sideways as a beam does (17meas10).</p>
+  <pre class="lines" data-k="ember" data-label="this page: an arch about 250 km out, say">
+\alpha = 250/\pi \approx 80 \text{ km} @@ 
+D = \tfrac{2300 \times 9.8 \times (8 \times 10^4)^4}{4} \approx 2.3 \times 10^{23} \text{ N m} @@ Δρ: 3300 less water
+\htmlClass{new}{h^3 = \tfrac{12(1 - \nu^2)D}{E}:\ h \approx 33 \text{ km}} @@ E = 70 GPa, ν = 0.25
+  </pre>
+  <p data-pid="ae4af2">Floating-beam technique: <b>a plate of bending stiffness D floating on rock denser by Δρ than what fills its sag obeys D w″″ = −Δρ g w away from its load; the trial roots (±1 ± i)/α, with α⁴ = 4D/(Δρ g), give a sag that dies away as it swings, so a line of load makes a moat and then an arch whose top lies πα out, about 4% as high as the moat is deep, and the arch’s distance gives D and the plate’s thickness.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·phys8.6.1</span><span class="ph understand">understand</span>Why does a floating plate bent by a load rise into an arch beyond its moat, and how does the arch’s distance tell how thick the plate is?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27phys87">
+  <h2 class="sthead"><span class="stno">27phys87</span>Cut Out, Let It Swell, Force It Back</h2>
+  <p data-pid="b302b9">A ball of rock of radius a, deep in the crust, warms and would swell by a share ε* in every direction, but the cooler rock round it will not let it. What stress does it feel, and what does it do to its neighbours? Four imagined steps answer it.</p>
+  <pre class="lines" data-k="ember" data-label="four imagined steps">
+1.\ \text{cut the ball out: it swells freely, no stress} @@ 
+2.\ \text{push its face by } p \text{ back to the hole’s size} @@ 
+3.\ \text{weld it in, still pushed} @@ 
+\htmlClass{new}{4.\ \text{free the push: the hole’s wall gives a little}} @@ 
+  </pre>
+  <pre class="lines" data-k="ember" data-label="a hole in a large solid, pressed by p from inside">
+u = \tfrac{B}{r^2}:\ \ \sigma_r = -\tfrac{4GB}{r^3},\ \ \sigma_\theta = \tfrac{2GB}{r^3} @@ G: slide stiffness (17meas10)
+\tfrac{d}{dr}(r^2\sigma_r) = 2r\sigma_\theta @@ a thin shell balanced, as in 16mech3
+\sigma_r(a) = -p:\ \ \htmlClass{new}{u(a) = \tfrac{pa}{4G}} @@ the wall gives
+  </pre>
+  <pre class="lines" data-k="ember" data-label="the fit">
+\varepsilon^* a - \tfrac{pa}{3K} = \tfrac{pa}{4G} @@ the ball shrinks by pa/(3K) (17meas10)
+\htmlClass{new}{p = \tfrac{\varepsilon^*}{1/(3K) + 1/(4G)}} @@ 
+\varepsilon^* = 10^{-3},\ K = 50,\ G = 30 \text{ GPa}:\ p \approx 67 \text{ MPa} @@ say
+  </pre>
+  <p data-pid="eec8f3">Inside, the squeeze is the same everywhere. Outside, the rock is pushed along the radius by pa³/r³ and pulled round by half that, both falling as the cube of the distance, so cracks open pointing away from the swelling body. The same steps work for any shape and any misfit; for a ball or any ellipsoid the strain inside comes out the same at every point.</p>
+  <p data-pid="d2f853">Cut-and-weld technique: <b>to find the stress round a body that would change shape by a free share, cut it out and let it change, push it back to fit its hole, weld it in, and then remove the push from the whole solid; for a ball swelling by ε* in every direction this gives an even squeeze p = ε*/(1/(3K) + 1/(4G)) inside, and outside a push along the radius and a pull round it, both falling as the cube of the distance.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·phys8.7.1</span><span class="ph understand">understand</span>How do the imagined steps of cutting out, letting change, forcing back and welding find the stress round a misfitting body?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27phys88">
+  <h2 class="sthead"><span class="stno">27phys88</span>Moves to Watch Out For</h2>
+  <p data-pid="dc7765">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\sigma_v = \rho_{\text{top}}\,g\,z\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; density rises with depth as pores close: integrate it (27phys81)
+\text{mud as heavy as you like, to be safe}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; past the splitting pressure the rock splits and the mud is lost (27phys81)
+\text{every fault dips } 45^\circ\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the slip plane lies 45° − φ/2 from the largest squeeze: about 60° or 30° (27phys82)
+\text{up} = u_1 \text{ of the tilted trio}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; every sensor leans: up is (u₁ + u₂ + u₃)/√3 (27phys84)
+\text{fault plane read from first motions alone}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; two planes part the quarters equally; another clue decides (27phys85)
+D \propto (\text{arch distance})^2\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; D = Δρ g α⁴/4: the fourth power (27phys86)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·phys8.8.1</span><span class="ph understand">understand</span>Which move above names the fault from the pattern of pushes and pulls alone, and what else is needed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">27·phys8.9.1</span><span class="tagq">do</span>Choose a density that rises with depth and a pore pressure, and find the overburden and the window for the mud’s pressure at a depth of your choosing.</div>
+  <div class="chq"><span class="chid">27·phys8.9.2</span><span class="tagq">make</span>Make up a fault plane and a slip direction, find the directions of strongest push and strongest pull, and check that each lies at equal angles to the two parting planes.</div>
+  <div class="chq"><span class="chid">27·phys8.9.3</span><span class="tagq">converse</span>A wedge at its taper slides on its base without thickening. Decide whether a wedge seen to slide whole must be at that taper, and give a reason.</div>
+  <div class="chq"><span class="chid">27·phys8.9.4</span><span class="tagq">edge</span>Say what the floating plate’s sag becomes as its bending stiffness grows without limit, and as it falls to nothing.</div>
+  <div class="chq"><span class="chid">27·phys8.9.5</span><span class="tagq">open</span>Real faults often lie on planes the upright-squeeze rule does not predict. Say what in the rule you would loosen first, and how you would test the change.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r27phys7.html">← 27·phys7 · how does a pass-by change a path?</a><a href="r27strc.html">27·strc · how do plies at angles share a load? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="920c5c">The overburden is the <b>overburden pressure</b> or <b>lithostatic pressure</b>, and its rate with depth the <b>overburden gradient</b>; the water column is <b>hydrostatic pressure</b>, pore pressure above it <b>overpressure</b>, and its cause by fast burial <b>disequilibrium compaction</b>. The grain push is the <b>effective stress</b>; pores closing as e^(−z/L) is <b>Athy’s law</b>. The splitting pressure is the <b>fracture pressure</b> or <b>fracture gradient</b>, the side-push rule <b>Eaton’s method</b>, and the limits on the mud the <b>mud weight window</b>. The three squeezes are the <b>principal stresses</b>, the faulting rule <b>Anderson’s theory of faulting</b>, and the three kinds <b>normal</b>, <b>reverse</b> (or <b>thrust</b>) and <b>strike-slip</b> faults; φ is the <b>angle of internal friction</b>, the circle <b>Mohr’s circle</b>, and failure where it touches the line the <b>Mohr and Coulomb criterion</b>; rock’s grip near 0.6 to 0.85 is <b>Byerlee’s law</b>. The wedge is an <b>accretionary wedge</b> or <b>Coulomb wedge</b>, its balance <b>critical taper theory</b>, and K the <b>passive earth pressure coefficient</b>. The tilted trio is the <b>Galperin configuration</b> (symmetric triaxial), used in many <b>broadband seismometers</b>. The first-motion pattern is a <b>focal mechanism</b> or <b>fault-plane solution</b>, the two parting planes <b>nodal planes</b> (the one not the fault the <b>auxiliary plane</b>), the push, pull and zero directions the <b>T axis</b>, <b>P axis</b> and <b>null axis</b>, the slip pattern a <b>double couple</b>, and the drawing a <b>beach ball</b> on a <b>lower-hemisphere projection</b>. The bent plate is <b>lithospheric flexure</b>, D the <b>flexural rigidity</b>, α the <b>flexural parameter</b>, the arch the <b>forebulge</b> or <b>flexural bulge</b>, and h the <b>effective elastic thickness</b>. The misfit ball is <b>Eshelby’s inclusion</b>, ε* the <b>eigenstrain</b>, the even strain inside an ellipsoid the result carried by the <b>Eshelby tensor</b>, and a swelling ball under a volcano the <b>Mogi model</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="248f4b">Charles-Augustin de Coulomb set out the grip rule in 1773, and Christian Otto Mohr drew his circle in 1882. Karl Terzaghi gave the effective stress in the 1920s, and Lawrence Athy the closing of pores with depth in 1930. Ben Eaton gave his fracture rule in 1969. William Rankine worked out earth pressure on walls in 1857. Ernest Masson Anderson set out his theory of faulting in 1905, and in his book of 1942. Dan Davis, John Suppe and F. A. Dahlen gave critical taper theory in 1983. Eduard Galperin described the tilted trio in the 1950s. Perry Byerly made fault-plane solutions from first motions from the late 1920s. Felix Vening Meinesz used a floating plate to explain the bending of the crust under islands in the 1930s. John Eshelby solved the misfit ellipsoid in 1957, and Kiyoo Mogi applied a swelling ball to volcanoes in 1958.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

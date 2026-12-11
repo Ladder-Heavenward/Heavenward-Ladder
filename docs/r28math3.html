@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>28·math3 · What Do Orbits of Plane Maps Draw?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r28math2.html">← 28·math2 how do you turn a hard optimisation into a bowl?</a><a href="r28math4.html">next: 28·math4 what rules hold among partial slopes? →</a></p>
+  <div class="tags"><span class="tag vcls">dynamical systems</span><span class="tag math">28·math3 · mathematics</span></div>
+  <h1>What Do Orbits of Plane Maps Draw?</h1>
+  <p data-pid="e8b6ba">What do orbits of plane maps draw? Light sent round a ring of glass fibre, a wheel given a sharp push once a turn, a weighted wheel that swings or turns over, a marble in a dish of honey, a steel strip that snaps from one bow to the other: each is a point moving in a plane, by a map applied again and again or by rate statements. 28i found that a map of the plane stretches and folds. This page sorts the level points of a map by the sizes of their stretches, watches the curves of a map that keeps area break one by one, draws the paths that divide swinging from turning and tests whether a small push splits them, proves that a rest is reached when a measure only drains now and then, cuts a statement down to its slow part where the tangent grid cannot tell, and reads sudden jumps off an energy with two knobs.</p>
+  <p class="gesture" data-pid="36ad73">Find the points that stay put, read the stretches of the slope grid there, and follow the special paths that leave and enter them. Where the grid cannot decide, look for a quantity that is kept or drained, or for the slow curve the paths fall onto.</p>
+</header>
+
+<section class="class step" data-step="28math31">
+  <h2 class="sthead"><span class="stno">28math31</span>Light That Goes Round a Ring</h2>
+  <p data-pid="0284d4">Jean sends laser light round a ring of glass fibre. Write the light’s wave as a complex number z (26). Each time round, the ring keeps 0.9 of the wave, turns it by an angle that depends on how bright it is, and fresh light of size 1 is added at the entry. The turn is 0.4 less 6 over 1 + |z|², in radians.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the ring, round after round">
+z \mapsto 1 + 0.9\,z\,e^{i\varphi},\ \ \varphi = 0.4 - \tfrac{6}{1 + |z|^2} @@ one time round
+\text{the turn depends on } |z| \text{ alone} @@ it slides points along circles
+\text{so the turn keeps area} @@ like a deck of cards fanned
+\htmlClass{new}{\det J = 0.9^2 = 0.81 \text{ everywhere}} @@ the area technique (28i1)
+  </pre>
+  <p data-pid="2c9a23">Found by machine, the ring has three level points, where z comes back to itself. Rate statements decide a rest by the real parts of its stretches (27·cb24.4). A map works by multiplying, so it decides by their sizes. Map-level technique: <b>a level point of a plane map pulls nearby starts in when both stretches of its slope grid have size below 1; for a real grid with middle sum t and determinant d that is |d| below 1 and |t| below 1 + d, since the stretch polynomial λ² − tλ + d must then be above 0 at 1 and at −1. When one stretch has size above 1 and the other below, the point is a saddle.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: the three level points">
+0.53 + 0.25i:\ \lambda \approx -2.39,\ -0.34 @@ a saddle
+1.11 - 2.29i:\ \lambda \approx 1.66,\ 0.49 @@ a saddle
+2.97 + 4.15i:\ \lambda \approx 0.85 \pm 0.29i @@ size 0.90 each
+\htmlClass{new}{\text{the far point pulls in, turning}} @@ both sizes below 1
+  </pre>
+  <p data-pid="4c4521">Run the ring from many starts. Starts near the far point settle there. Starts near the centre wander for ever on a folded cloud, and on the screen the cloud lies along the curve that leaves the centre saddle on its stretched line, folded back on itself. Both happen under one rule, from different starts. 28i’s folding map passes the same test: both its level points are saddles.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·math3.1.1</span><span class="ph understand">understand</span>What decides whether a level point of a plane map pulls nearby starts in, and how does that differ from the test for a resting place of rate statements?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28math32">
+  <h2 class="sthead"><span class="stno">28math32</span>A Wheel Pushed Once a Turn</h2>
+  <p data-pid="5ff513">Terry’s wheel turns freely on its axle. Once a second a magnet gives it a short push that depends on where its spoke points: K sin θ, added to its turn per second p. Then it runs for a second at the new p. The pair (θ, p) moves by one map each second.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the pushed wheel">
+p \mapsto p + K\sin\theta,\ \ \theta \mapsto \theta + p_{\text{new}} @@ push, then run
+J = \begin{pmatrix} 1 + K\cos\theta & 1 \\ K\cos\theta & 1 \end{pmatrix} @@ slope grid in (θ, p) (28b)
+\det J = 1,\ \ \operatorname{tr} J = 2 + K\cos\theta @@ area is kept
+(0, 0):\ \operatorname{tr} = 2 + K > 2 @@ a saddle
+\htmlClass{new}{(\pi, 0):\ \operatorname{tr} = 2 - K} @@ an island while K is below 4
+  </pre>
+  <p data-pid="f01808">A map that keeps area cannot pull starts in, so its level points are saddles, with |t| above 2, or islands, with |t| below 2, where the stretches are a turning pair of size 1. With K = 0 each start keeps its p and its spoke goes round by p every second: the orbit fills the line of fixed p. From here on, a <i>kept curve</i> is a curve right round the wheel that the map sends onto itself.</p>
+  <p data-pid="f15c01">Kept-curve technique: <b>when a small push is added to a map whose orbits run round kept curves, most kept curves survive, bent a little, and orbits between them cannot cross them; the curves whose turn per step is a fraction of a whole turn with a small bottom break first, and as the push grows the last to break is one whose turn is of the golden ratio’s kind.</b> The first part is a long proof, held in trust here; the last part is found by computing.</p>
+  <pre class="lines" data-k="ember" data-label="this page: turning up the push">
+K = 0:\ \text{every line of fixed } p \text{ is kept} @@ no push
+K \text{ small}:\ \text{most curves bend and stay} @@ thin bands of wandering
+K \approx 0.97:\ \text{the last kept curve breaks} @@ its turn is golden
+\htmlClass{new}{K > 0.97:\ p \text{ can wander without bound}} @@ nothing fences it in
+  </pre>
+  <p data-pid="9dee14">Why golden: a push piles up on a curve whose turn is near a fraction, as a swing piles up when pushed in step. Of all numbers, the golden ratio is the hardest to come near by fractions. Its best fractions are the ratios of neighbouring golden steps (8math4), and each misses by about one over √5 times the square of its bottom, more than for any other number.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·math3.2.1</span><span class="ph understand">understand</span>Why can a map that keeps area never pull starts in, and which kept curves break first as a push is added?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28math33">
+  <h2 class="sthead"><span class="stno">28math33</span>The Paths That Divide Swinging From Turning</h2>
+  <p data-pid="0910ba">Randy’s heavy wheel has a weight on one spoke and an axle so well oiled that friction can be left out. With time measured in a unit set by the weight and the spoke, its angle obeys θ″ = −sin θ, a pendulum (27·cb24.4). Its energy E is kept. Low energy swings to and fro; high energy turns over and over.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the wheel’s phase plane">
+E = \tfrac12\omega^2 - \cos\theta,\ \ \omega = \theta^{\prime} @@ kept: E′ = ω(θ″ + sin θ) = 0
+(\pi, 0):\ \text{a saddle},\ E = 1 @@ the weight on top
+E = 1:\ \omega = \pm 2\cos\tfrac{\theta}{2} @@ 1 + cos θ = 2cos²(θ/2) (21d)
+\htmlClass{new}{\text{the top is reached only as } t \to \infty} @@ ω → 0 there
+  </pre>
+  <p data-pid="464541">From here on, a <i>dividing path</i> is a path that leaves a saddle and arrives at a saddle, the same one or another. It parts regions of different behaviour: inside E = 1 the wheel swings, outside it turns. Since θ = −π and θ = π are the same place on the wheel, each dividing path here leaves the top and comes back to it: 24math35’s loop touch.</p>
+  <p data-pid="575f0f">Now add a light friction c and a steady push γ: θ″ = −sin θ + γ − cω. Does a path still leave the top and come back to it? Follow the old dividing path and add up the energy the push gains less what the friction takes, along it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the energy gap along the path">
+E^{\prime} = \omega(\gamma - c\,\omega) @@ the new statement
+\textstyle\int \omega\,dt = \pi - (-\pi) = 2\pi @@ from top to top
+\textstyle\int \omega^2 dt = \int_{-\pi}^{\pi} 2\cos\tfrac{\theta}{2}\,d\theta = 8 @@ ω dt = dθ
+\Delta E \approx 2\pi\gamma - 8c @@ gain less loss
+\htmlClass{new}{\Delta E = 0 \iff \gamma = \tfrac{4c}{\pi}} @@ the loop survives there
+  </pre>
+  <p data-pid="d5da0f">Energy-gap technique: <b>to test whether a small push splits a dividing path, total the push’s change of the kept quantity along the unpushed path; where the total is 0 the path out of the saddle still meets the path in, and where it changes sign as the push’s timing is shifted, the two paths cross again and again, and 28i’s stretch and fold follows.</b> With γ above 4c/π the wheel turns for ever; below, it settles. A push that swings in time adds a wave to the total, and its size grows faster than the friction term once the push passes a threshold that a loop total of rung 26 fixes.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·math3.3.1</span><span class="ph understand">understand</span>What is a dividing path, and how does a total along it decide whether a small push and a small friction split it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28math34">
+  <h2 class="sthead"><span class="stno">28math34</span>A Measure That Only Drains Now and Then</h2>
+  <p data-pid="b24332">Claire’s classroom pendulum slows in the air and stops. 27·cb24.4 asked which kind of rest it comes to. Its statement is θ″ = −sin θ − cω with c above 0, and its tangent grid at the bottom spirals in, so starts very near the bottom come back. A whole-region answer needs more.</p>
+  <p data-pid="16a7ab">From here on, a <i>draining measure</i> of a rate statement is a function V of the state, lowest at a rest, that never rises along paths: V′ = ∇V · x′ is never above 0, by the roads-add technique (28c). If V′ is below 0 everywhere but at the rest, every path in a bowl of V heads to the rest. The pendulum’s energy only half does this.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the energy drains, but not everywhere">
+E^{\prime} = \omega\,\theta^{\prime\prime} + \omega\sin\theta = -c\,\omega^2 @@ never above 0
+E^{\prime} = 0 \iff \omega = 0 @@ a whole line, not one point
+\text{stay on } \omega = 0 \Rightarrow \omega^{\prime} = -\sin\theta = 0 @@ the statement
+\htmlClass{new}{\theta = 0 \text{ or } \pi:\ \text{rests only}} @@ no path lives on the line
+  </pre>
+  <p data-pid="999c87">Largest-kept-set technique: <b>if a draining measure never rises along a bounded path, the path heads to the largest set of whole paths that lies inside the set where V′ = 0; when that set holds only rests, every bounded path heads to a rest.</b> A path can cross the line ω = 0, at the ends of each swing, but it cannot stay there, so the energy keeps falling between crossings.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the classroom pendulum">
+\theta(0) = 2,\ \omega(0) = 0:\ E = -\cos 2 \approx 0.42 @@ let go from rest
+E \text{ never rises}:\ E \le 0.42 < 1 @@ it cannot go over the top
+\htmlClass{new}{\text{the path heads to the bottom}} @@ the only rest with E below 1
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·math3.4.1</span><span class="ph understand">understand</span>When a measure never rises but stops falling on a whole curve, what does the largest-kept-set technique let you conclude?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28math35">
+  <h2 class="sthead"><span class="stno">28math35</span>A Marble in a Dish of Honey</h2>
+  <p data-pid="2d18fd">Joy rolls a marble in a dish of honey whose bottom is very flat. The dish pulls back like −x³, much weaker than a spring near the middle, and the honey drags in proportion to the speed. With units chosen, x′ = v and v′ = −v − x³. The tangent grid at the rest has stretches 0 and −1, and with a stretch on the border line it cannot tell (27·cb24.4).</p>
+  <pre class="lines" data-k="ember" data-label="this page: split slow from fast">
+J = \begin{pmatrix} 0 & 1 \\ 0 & -1 \end{pmatrix}:\ \lambda = 0,\ -1 @@ directions (1, 0) and (1, −1)
+a = x + v,\ \ b = -v @@ slow and fast parts
+a^{\prime} = -(a + b)^3 @@ from x′ + v′
+\htmlClass{new}{b^{\prime} = -b + (a + b)^3} @@ b dies fast, fed only weakly
+  </pre>
+  <p data-pid="88346c">From here on, the <i>slow curve</i> of such a rest is a curve through it, touching the stretch 0 direction, that paths never leave; on it the fast part is a function of the slow one, b = h(a), and nearby paths fall onto it at the fast rate. Write h as a power series (24n) and ask that the curve be kept: the slope of b along a path must be h′(a) times a′.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the slow curve as a series">
+h = c_3a^3 + c_5a^5 + \cdots @@ odd powers: the dish is even
+h^{\prime}(a)\,a^{\prime} = -h + (a + h)^3 @@ kept by the statements
+a^3:\ 0 = 1 - c_3,\ \ a^5:\ -3 = 3c_3 - c_5 @@ match powers
+h = a^3 + 6a^5 + \cdots @@ c₃ = 1, c₅ = 6
+\htmlClass{new}{a^{\prime} = -a^3 - 3a^5 - \cdots} @@ the statement on the curve
+  </pre>
+  <p data-pid="7354e5">Slow-curve technique: <b>at a rest whose tangent grid has a stretch 0 and every other stretch with real part below 0, write the fast parts as a power series in the slow ones, fix the coefficients so that the curve is kept, and the statement on the slow curve alone decides whether the rest holds.</b> Here a′ ≈ −a³, so the rest holds, but slowly: a falls like 1/√(2t), not by a fixed share each second. In plain words, in honey the speed follows the pull, v ≈ −x³.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·math3.5.1</span><span class="ph understand">understand</span>What is the slow curve of a rest, and why does the statement on it decide the rest when the tangent grid cannot?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28math36">
+  <h2 class="sthead"><span class="stno">28math36</span>A Strip That Snaps</h2>
+  <p data-pid="9b3305">Sarah squeezes the ends of a thin steel strip until it bows, then pushes sideways at its middle. Past a certain squeeze, straight falls apart and it bows one way or the other, 24m2’s fork. A model of its energy in the bow x has two knobs: a for the end squeeze, below 0 once squeezed past the fork, and b for the side push. Its rests are where V′ = 0, and they hold where V″ is above 0 (13).</p>
+  <pre class="lines" data-k="ember" data-label="this page: where rests appear and vanish">
+V = \tfrac14x^4 + \tfrac12a\,x^2 + b\,x @@ the energy
+V^{\prime} = x^3 + a\,x + b = 0 @@ the rests
+V^{\prime\prime} = 3x^2 + a = 0 @@ where two meet
+a = -3x^2,\ \ b = 2x^3 @@ solve both
+\htmlClass{new}{4a^3 + 27b^2 = 0} @@ x taken out
+  </pre>
+  <p data-pid="2892d8">From here on, the <i>fold edge</i> is the set of knob settings where a rest that holds meets one that falls apart and both vanish. Here it is two curves meeting in a point at a = b = 0, a cusp. Inside it, 4a³ + 27b² below 0, there are three rests, two holding; outside, one.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a = −3, the push swept up and down">
+4a^3 + 27b^2 = 0 \iff b = \pm 2 @@ the edge
+b \text{ up from } -3:\ \text{bowed left until } b = 2 @@ then it snaps right
+b \text{ down from } 3:\ \text{bowed right until } b = -2 @@ then it snaps left
+\htmlClass{new}{\text{between, the bow depends on the road}} @@ two snaps, two pushes
+  </pre>
+  <p data-pid="7aab8b">Fold-edge technique: <b>for an energy with knobs, the rests are where its slope is 0, and sudden jumps come where its second slope is 0 as well; with one knob the edge is a point, a fold; with two it is two curves meeting in a cusp, inside which the state depends on the road taken; with three it is a surface folded into a tail.</b> The tail comes from V = x⁵/5 + ax³/3 + bx²/2 + cx, with up to four rests.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·math3.6.1</span><span class="ph understand">understand</span>Where do sudden jumps happen for an energy with knobs, and why does the state inside the cusp depend on the road taken?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28math37">
+  <h2 class="sthead"><span class="stno">28math37</span>Moves to Watch Out For</h2>
+  <p data-pid="baf458">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{real parts of both stretches below 0, so it pulls}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a map multiplies: both stretches must have size below 1 (28math31)
+\text{the map keeps area, and its level point pulls}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; kept area allows only saddles and islands (28math32)
+\text{a small push leaves the dividing path whole}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only where the energy gap along it is 0 (28math33)
+\text{the energy never rises, so it reaches the rest}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; true only when no whole path lives where its rate is 0 (28math34)
+\text{stretch 0, so read the rest off the other}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; find the slow curve first; the statement on it decides (28math35)
+\text{push back, and it snaps back at the same push}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the two snaps sit on the two curves of the fold edge (28math36)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·math3.7.1</span><span class="ph understand">understand</span>Which move above judges a level point of a map by the rule for rate statements, and what test should replace it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">28·math3.8.1</span><span class="tagq">do</span>Choose a plane map with a parameter, find its level points, and sort each by the sizes of the stretches of its slope grid.</div>
+  <div class="chq"><span class="chid">28·math3.8.2</span><span class="tagq">make</span>Make an energy with two knobs whose fold edge is a cusp, and draw a road of knob settings that shows the state depending on the road.</div>
+  <div class="chq"><span class="chid">28·math3.8.3</span><span class="tagq">converse</span>A draining measure shows that a rest holds. Decide whether every rest that holds, with nearby paths heading to it, has a draining measure near it.</div>
+  <div class="chq"><span class="chid">28·math3.8.4</span><span class="tagq">edge</span>Let the side push on the bowed strip be exactly zero and turn the end squeeze through its threshold. Say what the fold edge gives there and which earlier picture of knobs appears.</div>
+  <div class="chq"><span class="chid">28·math3.8.5</span><span class="tagq">open</span>For the wheel pushed once a turn, nobody knows whether the wandering orbits fill a region of positive area for every push, however small. Say what a computer run can show about this and why it cannot settle it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r28math2.html">← 28·math2 · how do you turn a hard optimisation into a bowl?</a><a href="r28math4.html">28·math4 · what rules hold among partial slopes? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="aebd8c">The map-level test is the stability test for a <b>fixed point</b> of a map, its stretches lying inside the <b>unit circle</b>, and the conditions on t and d are the <b>Jury conditions</b>; a point with no stretch of size 1 is <b>hyperbolic</b>, and the curve leaving a saddle is its <b>unstable manifold</b>. Jean’s ring is the <b>Ikeda map</b>, and 28i’s folding map the <b>Hénon map</b>. Terry’s wheel is the <b>kicked rotor</b>, and its map the <b>Chirikov standard map</b>, an <b>area-preserving map</b>; kept curves are <b>invariant circles</b> or <b>KAM tori</b>, the survival of most of them is the <b>Kolmogorov-Arnold-Moser (KAM) result</b>, islands are <b>elliptic fixed points</b>, and the golden curve’s break, near K = 0.9716, is found by <b>Greene’s method</b>. A dividing path is a <b>separatrix</b>; one from a saddle back to itself is a <b>homoclinic orbit</b>, one between two saddles a <b>heteroclinic orbit</b>; the energy gap is the <b>Melnikov function</b> of the <b>Melnikov method</b>, and paths crossing again and again make a <b>homoclinic tangle</b>. A draining measure is a <b>Lyapunov function</b>, and the largest-kept-set technique is <b>LaSalle’s invariance principle</b> (the <b>Barbashin-Krasovskii-LaSalle</b> principle). The slow curve is a <b>centre manifold</b>, and cutting the statement down to it is <b>centre manifold reduction</b>. The fold edge is the <b>bifurcation set</b> of <b>catastrophe theory</b>; the three cases are the <b>fold</b>, the <b>cusp</b> and the <b>swallowtail catastrophes</b>, and a state that depends on the road is <b>hysteresis</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="b82746">Henri Poincaré found the crossing of dividing paths in his prize essay on three bodies of 1890. Aleksandr Lyapunov gave draining measures in 1892. Andrey Kolmogorov stated the survival of kept curves in 1954, and Vladimir Arnold (1963) and Jürgen Moser (1962) proved it. Boris Chirikov studied the pushed wheel in 1969, and John Greene computed the golden curve’s break in 1979. Viktor Melnikov gave the energy gap in 1963. Evgenii Barbashin and Nikolai Krasovskii (1952) and Joseph LaSalle (1960) gave the largest-kept-set technique. Victor Pliss (1964) and Al Kelley (1967) proved that slow curves exist. René Thom built catastrophe theory in the 1960s and published it in 1972, and Christopher Zeeman spread it in the 1970s. Kensuke Ikeda wrote the ring map in 1979, and Eliahu Jury gave the unit-circle conditions in the early 1960s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

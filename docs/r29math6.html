@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>29·math6 · What Does the Order of Two Motions Change?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r29math5.html">← 29·math5 what does curvature say about a closed curve?</a><a href="r29math7.html">next: 29·math7 what happens when you double a number system? →</a></p>
+  <div class="tags"><span class="tag vcls">analysis and calculus</span><span class="tag math">29·math6 · mathematics</span></div>
+  <h1>What Does the Order of Two Motions Change?</h1>
+  <p data-pid="88d9e7">What does the order of two motions change? 29j found that following one field and then another misses its start by their bracket, and 29l found the same for turns. This page puts the bracket to work. It carries arrows and forms along a flow, finds the moves that keep a ruler and the quantity each one keeps, lays out coordinates that are flat at a point, lowers the order of a rate statement by a symmetry, parks a car that steers its front wheels, splits a hard flow into two easy ones, and corrects a sum of turning rates whose axis keeps changing.</p>
+  <p class="gesture" data-pid="c399df">Whenever two motions are done in turn, ask what their bracket is. If it is 0, the order does not matter and the motions can be split, added and carried freely. If it is not, the bracket is the first correction, and a bracket of brackets is the next.</p>
+</header>
+
+<section class="class step" data-step="29math61">
+  <h2 class="sthead"><span class="stno">29math61</span>Arrows Carried by a Current</h2>
+  <p data-pid="76cdc4">Terry drops matchsticks into a stream that runs faster further from the bank. Put x along the bank and y out from it; the current is V = (y, 0). A stick lying straight out from the bank is tilted downstream a moment later, because its far end moves faster.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a stick in the stream">
+\varphi_t(x, y) = (x + ty,\ y) @@ the flow of V (29j1)
+D\varphi_t = \begin{pmatrix} 1 & t \\ 0 & 1 \end{pmatrix} @@ its slope grid (28b2)
+D\varphi_t\,(0, 1) = (t, 1) @@ the stick, carried
+\htmlClass{new}{\text{tilted by } t \text{ along, per unit across}} @@ 
+  </pre>
+  <p data-pid="5ab7fb">From here on, the <i>carried arrow</i> of an arrow v at p, under a smooth map f, is Df(p)v, placed at f(p). Carry technique: <b>a smooth map carries each arrow at a point to its slope grid times the arrow, at the image point; carrying along f and then g is carrying along g ∘ f, because slope grids multiply (28c2).</b> A short piece of curve leaving p along v is sent to a piece of curve leaving f(p) along the carried arrow.</p>
+  <p data-pid="3cb832">Now let a whole field W of upright sticks, W = (0, 1), stand in the stream. Take W at the point the flow reaches after time t, carry it back by the flow for −t, and subtract W at the start. From here on, that difference divided by t, as t shrinks, is the <i>flow slope</i> of W along V, written 𝓛<sub>V</sub>W. Flow-slope technique: <b>the flow slope of a field W along V is the bracket [V, W] of 29j2; the flow slope of a function f is V·∇f, its slope along the flow.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: why it is the bracket">
+D\varphi_{-t} \approx I - t\,DV @@ flow back for a short time
+W(\varphi_t p) \approx W + t\,(V\cdot\nabla)W @@ W a little downstream
+(I - tDV)(W + t(V\cdot\nabla)W) @@ carry it back
+\approx W + t\,[V, W] @@ drop the t² terms
+\htmlClass{new}{V = (y, 0),\ W = (0, 1):\ [V, W] = (-1, 0)} @@ carried sticks tilt one way; W stays upright
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·math6.1.1</span><span class="ph understand">understand</span>How does a smooth map carry an arrow from one point to another, and why is the flow slope of one field along another their bracket?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29math62">
+  <h2 class="sthead"><span class="stno">29math62</span>Feeding an Arrow to a Form</h2>
+  <p data-pid="3e13df">Joy watches leaves floating on a pond fed by a spring in its bed. The water spreads out from the spring with V = (x, y), so every patch of leaves grows. 27·cb24.6 says each area is multiplied by e to the power t times the middle sum of the grid, here e<sup>2t</sup>. The same rate comes from forms.</p>
+  <p data-pid="f3f658">From here on, to <i>feed</i> an arrow V to a form ω is to fill the form’s first slot with V, leaving a form one degree lower, written i<sub>V</sub>ω. The area form dx dy reads two arrows by a determinant (29·cb28.1), so feeding it V = (P, Q) leaves P dy − Q dx.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the pond">
+i_V(dx\,dy) = dx(V)\,dy - dy(V)\,dx @@ swapped slots change the sign (29·cb28.1)
+= P\,dy - Q\,dx @@ 
+d(P\,dy - Q\,dx) = (P_x + Q_y)\,dx\,dy @@ d of a degree-1 form (29·cb28.2)
+\htmlClass{new}{V = (x, y):\ \text{area grows at } 2 \times \text{area}} @@ the spread of V
+  </pre>
+  <p data-pid="ea2680">Feed-then-slope technique: <b>the flow slope of any form ω along V is d(i<sub>V</sub>ω) + i<sub>V</sub>(dω); for a function f it is i<sub>V</sub>df = V·∇f.</b> Both sides agree on functions and on their slopes df, and both obey 29·cb28.7’s product rule, so they agree on every form built from these.</p>
+<div class="eqline c6" data-tex="\mathcal{L}_V\,\omega = d(i_V\,\omega) + i_V(d\omega)"></div>
+  <p data-pid="32c031">For the area form of the plane, dω = 0, so the flow slope of area is the spread times area (28l3). A flow with spread 0 keeps every area, as 29·then.5 found for places and pushes.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·math6.2.1</span><span class="ph understand">understand</span>What does feeding an arrow to a form do, and how does the feed-then-slope technique turn the flow slope of the area form into the spread?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29math63">
+  <h2 class="sthead"><span class="stno">29math63</span>Moves That Keep the Ruler</h2>
+  <p data-pid="6908c4">Turning a globe about its axis moves every town but keeps every distance between towns. In the ruler du² + g² dv² from the pole, with g = R sin(u/R) (29e5), the turn is the flow of V = (0, 1): it adds to v and leaves u alone. No entry of the ruler holds v, so the flow keeps the ruler.</p>
+  <p data-pid="3c0620">From here on, a <i>keeper</i> is a field whose flow keeps the ruler, so that it carries every curve to a curve of the same length. By 29d3’s ruler-change technique with J = I + t DV, the carried ruler is g + t((V·∇)g + DVᵀg + g DV) to first order, which gives the test below.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the keeper test">
+(V\cdot\nabla)g + DV^{\mathsf T}g + g\,DV = 0 @@ the flow slope of the ruler is 0
+\text{flat plane, } g = I:\ DV^{\mathsf T} = -DV @@ DV is skew (29k3)
+V = (a - cy,\ b + cx) @@ two slides and a turn
+\htmlClass{new}{du^2 + g(u)^2dv^2:\ V = (0, 1) \text{ keeps it}} @@ g does not hold v
+  </pre>
+  <p data-pid="c5605d">Keeper technique: <b>each keeper V gives a quantity kept along every straightest path: the ruler’s product of V with the path’s velocity. For V = (0, 1) in du² + g² dv² it is g²v′.</b> That is 29g2’s second path equation with g<sub>v</sub> = 0, and it is 29·then.4’s symmetry-keeps technique for paths on a surface.</p>
+  <p data-pid="c7749d">On the globe, a path at speed 1 that makes the angle ψ with the meridian has g v′ = sin ψ, and g is ρ, the distance from the axis. So ρ sin ψ is kept along every great circle, and 29m3’s farthest-north technique falls out, since at the top ψ is a right angle.</p>
+  <pre class="lines" data-k="ember" data-label="this page: on the globe">
+g^2 v^{\prime} = g \cdot g v^{\prime} = \rho \sin\psi @@ kept
+\rho = R\cos\varphi @@ at latitude φ
+\htmlClass{new}{\cos\varphi_1 \sin h = \cos\varphi_{\text{m}}} @@ ψ = h at the start, a right angle at the top (29m3)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·math6.3.1</span><span class="ph understand">understand</span>What makes a field a keeper of a ruler, and what quantity does each keeper keep along every straightest path?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29math64">
+  <h2 class="sthead"><span class="stno">29math64</span>Coordinates Flat at One Point</h2>
+  <p data-pid="ca977a">Claire walks 1000 km from one spot in every direction across the earth, taken as a ball of radius 6371 km, and marks the circle where she stops. On a flat plane it would be 2π × 1000 ≈ 6283 km long. On the earth it is about 26 km shorter.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s circle">
+2\pi R\sin(r/R) \approx 2\pi \cdot 6371 \cdot 0.1563 @@ r = 1000, R = 6371 (29e5)
+\approx 6257 @@ km
+\htmlClass{new}{2\pi r\,\big(1 - \tfrac{r^2}{6R^2}\big) \approx 6283 - 26} @@ the first correction
+  </pre>
+  <p data-pid="5cc279">From here on, <i>point-flat coordinates</i> at p send out a straightest path at speed 1 in every direction θ, and name the point reached at time r by X = r cos θ, Y = r sin θ. Their ruler is dr² + g² dθ², with g = r near p and K = −g<sub>rr</sub>/g (29e5).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the ruler near p">
+g_{rr} = -Kg \approx -Kr @@ straight-out technique (29e5)
+g \approx r - \tfrac{K}{6}\,r^3 @@ g = 0 and g_r = 1 at p
+ds^2 \approx dX^2 + dY^2 - \tfrac{K}{3}(X\,dY - Y\,dX)^2 @@ X dY − Y dX = r² dθ
+\htmlClass{new}{\text{circle} \approx 2\pi r\,\big(1 - \tfrac{K r^2}{6}\big)} @@ K = 1/R² on the earth
+  </pre>
+  <p data-pid="8e377c">Point-flat technique: <b>in point-flat coordinates at p the ruler is flat at p and all its first slopes there are 0; the first change is of size K r², so a small circle of radius r falls short of 2πr by about πK r³/3.</b> Laid out from a straightest path instead of a point, the same construction gives <i>path-flat coordinates</i>: the ruler du² + g² dv² of 29e5 with g = 1 − K u²/2 + ⋯, flat to first order all along the path.</p>
+  <p data-pid="3d7fd2">The bend K does not depend on the coordinates (29h3), so K² is a check that a curved answer comes from a curved space and not just from curved coordinates. In spaces of more directions the bend needs a grid with four marks, and the number that squares all of it up is carried by rung 48’s tensors; on a surface that number is 4K².</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·math6.4.1</span><span class="ph understand">understand</span>Why is the ruler flat to first order in point-flat coordinates, and how does the length of a small circle read off the bend?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29math65">
+  <h2 class="sthead"><span class="stno">29math65</span>A Symmetry Lowers the Order</h2>
+  <p data-pid="1da90b">Finn swims across a river toward Mike, who stands on the near bank at the origin. Finn starts at (a, 0) on the far bank and always heads straight at Mike at speed s, while the river carries him along y at speed w. Put k = w/s.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Finn’s path">
+x^{\prime} = -s\,x/r,\ \ y^{\prime} = w - s\,y/r @@ r = √(x² + y²)
+\frac{dy}{dx} = \frac{y}{x} - k\sqrt{1 + (y/x)^2} @@ divide; x > 0
+(x, y) \mapsto (\lambda x, \lambda y) \text{ keeps it} @@ only y/x appears
+  </pre>
+  <p data-pid="f6023b">From here on, a <i>symmetry</i> of a rate statement is a move of the plane that carries every solution curve to a solution curve. Scaling about Mike is one. So describe the curve by v = y/x, which the scaling leaves alone, and by ln x, which the scaling only slides.</p>
+  <pre class="lines" data-k="ember" data-label="this page: in the new coordinates">
+y = vx:\ \ x\,v^{\prime} = -k\sqrt{1 + v^2} @@ the y/x terms cancel
+\ln\big(v + \sqrt{1 + v^2}\big) = -k\ln(x/a) @@ separate and total; v = 0 at x = a
+v = \tfrac12\big((x/a)^{-k} - (x/a)^{k}\big) @@ solve for v
+\htmlClass{new}{y = \tfrac{a}{2}\big((x/a)^{1-k} - (x/a)^{1+k}\big)} @@ for k < 1, Finn reaches Mike
+  </pre>
+  <p data-pid="c550de">Symmetry-order technique: <b>if a family of moves keeps a rate statement, rewrite it in a coordinate the moves leave alone and one they only slide; the slid coordinate then enters only through its slope, so a first-order statement separates and a second-order one drops to first order.</b> A shift in x is the simplest case: when y″ = F(y, y′) does not hold x, put p = y′ as a function of y, and y″ = p dp/dy is first order, as in 29p1.</p>
+  <p data-pid="ac9e63">With a river 40 m wide flowing at half Finn’s speed, k = ½. The slope of y is 0 at x = a/3, so Finn is carried furthest downstream there: 20(0.577 − 0.192) ≈ 7.7 m.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·math6.5.1</span><span class="ph understand">understand</span>How does a scaling or a shift that keeps a rate statement lower its order, and which two coordinates make it work?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29math66">
+  <h2 class="sthead"><span class="stno">29math66</span>Parking With a Steering Wheel</h2>
+  <p data-pid="6b4a03">29j3 parked a car whose heading could be turned on the spot. A real car turns its front wheels, and the heading changes only while it rolls. Randy’s car has its axles a distance L apart; its state is four numbers: place (x, y), heading θ and wheel angle φ.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s car">
+D = \big(\cos\theta,\ \sin\theta,\ \tfrac{1}{L}\tan\varphi,\ 0\big) @@ drive
+S = (0,\ 0,\ 0,\ 1) @@ steer
+[S, D] = \big(0,\ 0,\ \tfrac{1}{L\cos^2\varphi},\ 0\big) = W @@ only the heading moves
+[W, D] = \tfrac{1}{L\cos^2\varphi}(-\sin\theta,\ \cos\theta,\ 0,\ 0) @@ (D·∇)W is 0
+\htmlClass{new}{\text{sideways, from steer and drive alone}} @@ 
+  </pre>
+  <p data-pid="421bef">From here on, a <i>wriggle</i> is a move along W, which turns the heading while the car stays put, and a <i>slide</i> is a move along [W, D], straight sideways. Steer, drive, steer back and drive back, each for a short time t, wriggle the car by about t²/L (29j2). A loop of wriggle and drive then slides it by about t times that, so by about t³/L.</p>
+  <p data-pid="46840e">Nested-bracket technique: <b>when two fields and their bracket do not point in every direction, brackets of brackets may; a loop that reaches a bracket nested one level deeper misses its start by one more power of the loop’s time.</b> Two controls reach all four numbers of the state, as 29j3 found one level down.</p>
+  <p data-pid="cf9633">The power is the cost. A slide of t³/L from legs of time t is tiny when t is small, so many small loops move the car sideways very slowly. That is why drivers park in a few large sweeps, outside the small-time picture, and not in many tiny wiggles.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·math6.6.1</span><span class="ph understand">understand</span>Why does a car that steers its front wheels need a bracket of brackets to move sideways, and how does the size of the sideways move depend on the time of each leg?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29math67">
+  <h2 class="sthead"><span class="stno">29math67</span>Splitting a Flow Into Easy Halves</h2>
+  <p data-pid="2667f1">Sarah simulates a weight on a spring, x′ = v and v′ = −x, in steps of time t. Each half alone is easy: with the spring off the place drifts at steady speed, and with the motion frozen the spring kicks the speed. 29·time.3 stepped this way and kept area; here is how far a drift then a kick misses the true step.</p>
+  <pre class="lines" data-k="ember" data-label="this page: drift, kick, true">
+A = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix},\ B = \begin{pmatrix} 0 & 0 \\ -1 & 0 \end{pmatrix} @@ drift, kick
+e^{tA}e^{tB} = \begin{pmatrix} 1 - t^2 & t \\ -t & 1 \end{pmatrix} @@ A² = B² = 0 ends each sum (27·cb24.2)
+e^{t(A + B)} \approx \begin{pmatrix} 1 - t^2/2 & t \\ -t & 1 - t^2/2 \end{pmatrix} @@ a turn by t (29l1)
+\htmlClass{new}{\text{miss} \approx \tfrac{t^2}{2}\,[A, B]} @@ [A, B] = AB − BA
+  </pre>
+  <p data-pid="d9297d">Splitting technique: <b>for any square grids A and B, (e<sup>A/n</sup>e<sup>B/n</sup>)<sup>n</sup> heads to e<sup>A + B</sup> as n grows; each step misses by about [A, B]/(2n²), so n steps miss by about [A, B]/(2n).</b> Halves that swap, AB = BA, split with no miss at all (29l2).</p>
+  <pre class="lines" data-k="ember" data-label="this page: why the miss shrinks">
+e^{X}e^{Y} = e^{X + Y + \frac12[X, Y] + \cdots} @@ second order, as in 29l2
+(e^{A/n}e^{B/n})^n = e^{A + B + \frac{1}{2n}[A, B] + \cdots} @@ n equal steps
+\htmlClass{new}{e^{A/2n}e^{B/n}e^{A/2n}:\ \text{miss of size } 1/n^2} @@ half a drift, a kick, half a drift
+  </pre>
+  <p data-pid="8abbb8">Putting half the drift before the kick and half after cancels the bracket term by symmetry, so the miss shrinks with the square of the step. That is the leapfrog of 29·time, and it is why split-step solvers for waves alternate one easy part with another.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·math6.7.1</span><span class="ph understand">understand</span>Why does stepping one part of a flow and then the other approach the whole flow, and what makes the symmetric split more accurate?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29math68">
+  <h2 class="sthead"><span class="stno">29math68</span>Turning Rates That Change Their Axis</h2>
+  <p data-pid="bcdaa9">Evita’s phone has a gyroscope that reports, at each instant, how fast the phone turns about each of its own axes: a skew grid W(t) (29k3). Its turn obeys Q′ = W(t)Q. If the axis never changes, Q = e to the power of the total of W (27·cb24.2). Evita tips the phone by a about x, then by b about y.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two tips">
+e^{bL_y}e^{aL_x} = e^{aL_x + bL_y + \frac12 ab[L_y, L_x] + \cdots} @@ second order (29l2)
+[L_y, L_x] = -L_z @@ the cross product (29l3)
+\htmlClass{new}{\text{extra turn} \approx -\tfrac12 ab \text{ about } z} @@ a = b = 0.1: about 0.29°
+  </pre>
+  <p data-pid="067f0e">Adding the rates gives only aL<sub>x</sub> + bL<sub>y</sub>, and misses the turn about z. From here on, the <i>ordered series</i> solves Q′ = W(t)Q by feeding Q = I + ∫W Q into itself: each term is a total over ordered times, with later grids on the left.</p>
+<div class="eqline c6" data-tex="Q = I + \int_0^t W + \int_0^t\!\!\int_0^{s_1} W(s_1)W(s_2) + \cdots"></div>
+  <p data-pid="2a79aa">Bracket-total technique: <b>Q = e<sup>Ω</sup>, where Ω is the total of W, plus half the total over ordered pairs of times s₂ < s₁ of [W(s₁), W(s₂)], plus terms with brackets of brackets; when the grids at all times swap, Ω is the plain total of W.</b> Cut short, the ordered series is no longer a turn; the bracket total, cut short, is still e of a skew grid, so it stays a turn.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the bracket total for two tips">
+\Omega \approx \int_0^t W + \tfrac12\int_0^t\!\!\int_0^{s_1}[W(s_1), W(s_2)] @@ first two terms
+W = aL_x \text{ then } bL_y:\ \ \tfrac12 ab\,[L_y, L_x] @@ only later-with-earlier pairs count
+\htmlClass{new}{\text{the bracket term is the missing turn}} @@ 
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·math6.8.1</span><span class="ph understand">understand</span>Why does adding up turning rates fail when the axis changes, and what does the first bracket term of the exponent correct?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29math69">
+  <h2 class="sthead"><span class="stno">29math69</span>Moves to Watch Out For</h2>
+  <p data-pid="77ed88">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\mathcal{L}_V W = (V\cdot\nabla)W\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the carried arrow also turns with the flow; subtract (W·∇)V (29math61)
+\mathcal{L}_V\,\omega = d(i_V\,\omega)\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the term i_V(dω) is missing; it drops only when dω = 0 (29math62)
+\text{the ruler holds } u, \text{ so no keeper}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a keeper needs only that no entry hold the coordinate its flow slides (29math63)
+\text{a small circle is } 2\pi r \text{ on every surface}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it falls short by about πKr³/3 (29math64)
+(e^{A/n}e^{B/n})^n = e^{A + B}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; only in the limit, or when AB = BA; each step misses by a bracket (29math67)
+\text{the turn is the total of the rates}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; only when the axis stays put; the bracket term enters (29math68)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·math6.9.1</span><span class="ph understand">understand</span>Which move above forgets that the carried arrow turns with the flow, and what term restores it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">29·math6.10.1</span><span class="tagq">do</span>Find every keeper of the flat plane’s ruler, and say which quantity each one keeps along a straight line.</div>
+  <div class="chq"><span class="chid">29·math6.10.2</span><span class="tagq">make</span>Make a rate statement that a shift or a scaling keeps, and lower its order by the symmetry-order technique.</div>
+  <div class="chq"><span class="chid">29·math6.10.3</span><span class="tagq">converse</span>Each keeper gives a quantity kept along every straightest path. Decide whether every quantity kept along all straightest paths comes from a keeper.</div>
+  <div class="chq"><span class="chid">29·math6.10.4</span><span class="tagq">edge</span>Apply the splitting technique to two grids that swap, and to a grid split into two equal halves, and say what the miss is in each case.</div>
+  <div class="chq"><span class="chid">29·math6.10.5</span><span class="tagq">open</span>The straightest paths on a three-axis egg keep a second quantity although the egg has no keeper. Which smooth surfaces shaped like a ball keep a quantity of higher degree in the velocity is not fully known. Say what such a quantity would have to satisfy along every straightest path.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r29math5.html">← 29·math5 · what does curvature say about a closed curve?</a><a href="r29math7.html">29·math7 · what happens when you double a number system? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="331939">The carried arrow is the <b>pushforward</b>, or <b>differential</b>, of the map. The flow slope is the <b>Lie derivative</b>; feeding is the <b>interior product</b>, or <b>contraction</b>; the feed-then-slope technique is <b>Cartan’s formula</b>, often called his <b>magic formula</b>; area kept by a flow with spread 0 is <b>Liouville’s</b> result. A keeper is a <b>Killing vector field</b>, the keeper test is the <b>Killing equation</b>, and ρ sin ψ kept on a spun surface is <b>Clairaut’s relation</b>. Point-flat coordinates are <b>Riemann normal coordinates</b> (in polar form, <b>geodesic polar coordinates</b>), and path-flat ones are <b>Fermi coordinates</b>; the short circle is the <b>Bertrand-Diguet-Puiseux</b> result, and the squared-up bend is the <b>Kretschmann scalar</b>. A symmetry of a rate statement is a <b>Lie point symmetry</b>, the coordinates it leaves alone and slides are <b>canonical coordinates</b>, and Finn’s path is a <b>pursuit curve</b>. The wriggle and the slide are the names used for the <b>parallel parking problem</b>; reaching every direction by brackets is the <b>Chow-Rashevskii</b> result, and Randy’s car is the <b>kinematic car</b>, a <b>nonholonomic system</b>. The splitting technique is the <b>Lie product formula</b>, or <b>Trotter product formula</b>, and the symmetric split is <b>Strang splitting</b>; e<sup>X</sup>e<sup>Y</sup> as one exponent is the <b>Baker-Campbell-Hausdorff formula</b>. The ordered series is the <b>Dyson series</b>, a <b>time-ordered exponential</b>; the bracket total is the <b>Magnus expansion</b>, and the phone’s extra turn is the <b>coning correction</b> of strapdown navigation.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="433e33">Sophus Lie built the theory of continuous symmetries of differential equations in the 1870s and 1880s, aiming to do for them what Évariste Galois had done for polynomials. Władysław Ślebodziński defined the flow slope of forms in 1931, and David van Dantzig named it after Lie; the feed-then-slope formula is credited to Henri Cartan. Wilhelm Killing studied the fields that keep a ruler in 1892. Alexis Clairaut found the kept quantity on spun surfaces in the 1700s. Bernhard Riemann used point-flat coordinates in his lecture of 1854, Enrico Fermi introduced path-flat ones in 1922, and Erich Kretschmann formed his number in 1915. Joseph Bertrand, Charles Diguet and Victor Puiseux published the short-circle result in 1848. Edward Nelson named the wriggle and the slide in his Tensor Analysis of 1967. Hale Trotter proved the splitting technique for operators in 1959, extending Lie’s case for grids, and Gilbert Strang gave the symmetric split in 1968. Freeman Dyson wrote the ordered series in 1949, and Wilhelm Magnus the bracket total in 1954.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

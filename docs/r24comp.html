@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>24·comp · How Does a Computer Fake Cloth, Flocks and Mountains?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r24chem4.html">← 24·chem4 how many stages does a separation need?</a><a href="r24cvl.html">next: 24·cvl how can buckets model a river? →</a></p>
+  <div class="tags"><span class="tag vcls">graphics and signals</span><span class="tag comp">24·comp · computing</span></div>
+  <h1>How Does a Computer Fake Cloth, Flocks and Mountains?</h1>
+  <p data-pid="6fe8ee">How does a computer fake cloth, flocks and mountains? A flag that ripples in a game, a cloud of starlings that turns as one, and a range of hills that nobody drew are not stored. Each is made, frame by frame or level by level, by a short rule that looks only at what is nearby. A cloth is points tied by springs and stepped forward in time; a flock is points that each copy their neighbours’ heading, a little badly; a mountain is a line whose midpoints are jolted by amounts that halve at every level. The same thinking scatters trees evenly, fits tiles by their edges and draws a famous triangle out of dice throws. This page uses 24k’s walk and its stiff-step limit, 24phys1’s spring, 13comp28’s spray and flock, 21stat21’s arrow mean, 18a5’s point part of the way, and 7comp’s crossing out.</p>
+  <p class="gesture" data-pid="758451">Write down what each piece does to itself and its neighbours over one small step, and nothing else. Then step every piece together, again and again, and look at the whole. Check the step is small enough that the rule does not run away, and choose the one knob, a stiffness, a noise, a shrink factor, that turns the whole from one look into another.</p>
+</header>
+
+<section class="class step" data-step="24comp1">
+  <h2 class="sthead"><span class="stno">24comp1</span>A Cloth of Points and Springs</h2>
+  <p data-pid="ab07ff">Evita animates a flag in a game. She lays a grid of points over it, each with a small mass m, and ties each point by a spring to its neighbours along the rows and columns, which resist stretching, across the diagonals of each square, which resist shearing, and to the point two along, which resists bending. A spring of rest length L and stiffness κ, its ends a distance d apart (18a2), pulls each end toward the other with force κ(d − L), the spring law of 24phys1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one point of the flag, each frame">
+F = \sum \kappa(d - L)\,\text{along each spring} + m\,g @@ add every pull and the weight
+v \leftarrow v + h\,F/m @@ the velocity first
+\htmlClass{new}{x \leftarrow x + h\,v} @@ then the position, by the new velocity
+  </pre>
+  <p data-pid="9f09f0">This is 13comp28’s spray step with springs for the pull. The order matters. Moving the position by the old velocity, the plain walk of 24k1, makes every swing grow a little, whatever the step; moving it by the new velocity keeps the swings in bounds, as long as the step is small enough. For one point on one spring, with ω = √(κ/m) from 24phys1, small enough means ωh below 2: the same kind of limit as 24k4’s hk below 2. Why the limit is exactly 2 is carried by rung 27.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one spring, x starting at 1, v at 0">
+\omega h = 1:\ x = 1,\ 0,\ {-1},\ {-1},\ 0,\ 1,\ 1 @@ round and back
+\omega h = 3:\ x = 1,\ {-8},\ 55,\ {-377} @@ thrown out
+m = 0.01 \text{ kg},\ \kappa = 400 \text{ N/m}:\ \omega = 200 @@ 
+\htmlClass{new}{h < 0.01 \text{ s}:\ \text{two steps a frame at } 60} @@ a frame is 0.0167 s
+  </pre>
+  <p data-pid="12d162">Stiffer cloth, or lighter points, need smaller steps, so a cloth is often given soft springs and then, after each step, any spring stretched past a set share is pulled back to it by moving its two ends.</p>
+  <p data-pid="ae11d1">Cloth technique: <b>model a cloth as a grid of points with mass, joined by stretch springs to row and column neighbours, shear springs across the diagonals and bend springs to the point two along; each step add every spring’s pull κ(d − L) along its line and the weight, move each velocity, then move each position by the new velocity; the step must keep ωh below 2 for the stiffest spring, ω = √(κ/m), or the cloth flies apart.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·comp.1.1</span><span class="ph understand">understand</span>Why must a cloth’s step be smaller for stiffer springs, and why does it matter whether the position is moved by the old velocity or the new?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24comp2">
+  <h2 class="sthead"><span class="stno">24comp2</span>A Flock That Freezes Into Order</h2>
+  <p data-pid="dc35fe">Joy sets three hundred points on a square sheet whose edges join (4comp46). Every point moves at the same speed. Each step, each point looks at every point within a reach r, itself included, takes the angle of the arrow mean of their headings (21stat21), adds a random turn chosen evenly between −η/2 and η/2, and moves one step along its new heading. That is all: 13comp28’s flock with only the match-heading rule, and with the speed fixed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one point, one step">
+\theta \leftarrow \text{angle of} \sum (\cos\theta_j,\ \sin\theta_j) @@ the neighbours, within r
+\theta \leftarrow \theta + \text{a turn in } [-\tfrac{\eta}{2},\ \tfrac{\eta}{2}] @@ the noise
+\htmlClass{new}{x \leftarrow x + v\,\Delta t\,(\cos\theta,\ \sin\theta)} @@ fixed speed
+  </pre>
+  <p data-pid="b1d199">To see how ordered the flock is, Joy takes 21stat21’s measure over the whole flock: the length of the sum of all the heading arrows, over the count. From here on, the <i>order</i> is that number. It is 1 when every point heads the same way. When the headings are random it is small, about one over the square root of the count; why is carried by rung 30.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the order as the noise is turned up">
+\phi = \tfrac{1}{N}\Big|\sum (\cos\theta_j,\ \sin\theta_j)\Big| @@ between 0 and 1
+\eta \text{ small}:\ \phi \text{ near } 1 @@ the flock streams one way
+\eta = 2\pi:\ \phi \approx \tfrac{1}{\sqrt{300}} \approx 0.06 @@ every heading random
+\htmlClass{new}{\text{order falls fast near one noise}} @@ the change of phase
+  </pre>
+  <p data-pid="574486">Joy turns η down slowly from 2π. For a while the order stays near nothing; then, over a short stretch of noise, it climbs, and the flock streams. Crowd the sheet more and the climb comes at a higher noise. The change is like water freezing at one warmth. From here on, the noise where order appears is the <i>tipping noise</i>.</p>
+  <p data-pid="978bdd">Heading-copy technique: <b>move every member at one speed, each step turning it to the arrow mean of its neighbours’ headings within a reach plus an even random turn of width η; measure the whole flock by its order, the length of the mean heading arrow, and turn η to find the tipping noise where order rises from near zero toward one, higher for a more crowded flock.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·comp.2.1</span><span class="ph understand">understand</span>What is the order of a flock, and what happens to it as the noise in each member’s turn is lowered?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24comp3">
+  <h2 class="sthead"><span class="stno">24comp3</span>A Skyline From Halving Jolts</h2>
+  <p data-pid="981feb">Mike wants a range of hills on the horizon of a game. He starts with a straight line between two ends, both at height 0, across 1 km. He takes the midpoint (18a5), sets its height to the mean of the two ends, and jolts it up or down by a random amount between −400 and 400 m. Then he does the same to the midpoint of each half, with jolts between −200 and 200; then each quarter, with jolts up to 100; and so on, halving each time.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three levels, jolts drawn by chance">
+\text{level 1}:\ 0 + 250 = 250 @@ jolt up to 400
+\text{level 2}:\ 125 - 85 = 40;\ \ 125 + 155 = 280 @@ up to 200
+\text{level 3}:\ 20 + 60,\ 145 - 90,\ 265 + 30,\ 140 - 70 @@ up to 100
+\htmlClass{new}{0,\ 80,\ 40,\ 55,\ 250,\ 295,\ 280,\ 70,\ 0} @@ nine heights, eight pieces
+  </pre>
+  <p data-pid="c021f0">After n levels the line has 2ⁿ pieces. Big jolts make the main peaks, small ones the crags on them. The shrink factor is the knob: halving gives hills like real ones, a factor nearer 1 gives a jagged range, nearer 0 a smooth one. Kept the same at every level, the jolts swamp the shape with fine noise. How rough a factor makes the line, measured as a dimension, is carried by rung 35.</p>
+  <p data-pid="fc0a42">For a whole landscape the same idea runs on a square grid with 2ⁿ + 1 points a side. Each square’s centre takes the mean of its four corners plus a jolt; then each edge’s midpoint takes the mean of its four nearest set points plus a jolt; then the range halves and the smaller squares are done.</p>
+  <p data-pid="c3e222">Halving-jolt technique: <b>to make a rough line, set each midpoint to the mean of its two ends plus a random jolt, then repeat on every half with jolts shrunk by a fixed factor, halving for hill-like ground; on a grid, set each square’s centre and then each edge’s midpoint from the mean of its neighbours plus a jolt, shrinking the jolts each level.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·comp.3.1</span><span class="ph understand">understand</span>Why are a rough line’s jolts shrunk at each level, and what does the shrink factor change?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24comp4">
+  <h2 class="sthead"><span class="stno">24comp4</span>Trees Scattered Evenly Without a Grid</h2>
+  <p data-pid="b46793">Sarah plants trees across a park in a game. Points dropped at random clump in places and leave bare patches, since chance does not spread evenly; points on a grid look planted. She wants something between: no two trees closer than r, and no wide gaps. So she drops a random point and keeps it only if no kept tree lies within r. She stops when many drops in a row fail.</p>
+  <p data-pid="e983c0">Testing every kept tree is slow. So she lays a grid of cells of side r/√2 behind the park. A cell’s diagonal is then r, so a cell holds at most one tree, and a new point need be tested only against the trees in the few cells round its own.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why one tree a cell">
+\text{cell side } \tfrac{r}{\sqrt2}:\ \text{diagonal } \tfrac{r}{\sqrt2}\sqrt2 = r @@ 18a4
+\htmlClass{new}{\text{test only cells within two of its own}} @@ a reach of r
+  </pre>
+  <p data-pid="057c94">A second way uses no chance. Take the fractional part of n times the golden ratio φ (8math), for n = 1, 2, 3, ... Each new point falls into one of the widest gaps left, so the points never clump. Or write n in base 2 and flip its digits about the point: 1, 10, 11, 100 become 0.1, 0.01, 0.11, 0.001 in base 2. Pairing such a list in base 2 with one in base 3 covers a square evenly.</p>
+  <pre class="lines" data-k="ember" data-label="this page: points that fill the gaps">
+n\varphi \bmod 1:\ 0.618,\ 0.236,\ 0.854,\ 0.472 @@ φ ≈ 1.618
+\htmlClass{new}{\text{flipped base 2}:\ \tfrac12,\ \tfrac14,\ \tfrac34,\ \tfrac18,\ \tfrac58} @@ each falls in a widest gap
+  </pre>
+  <p data-pid="73acb5">Even-scatter technique: <b>to scatter points evenly without a grid, keep a random point only if no kept point lies within r, testing only nearby cells of a background grid of side r/√2, and stop after many failures in a row; or take points that need no chance, such as the fractional parts of nφ or counts with their base-2 digits flipped about the point, each of which lands in one of the widest gaps left.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·comp.4.1</span><span class="ph understand">understand</span>Why do points dropped by chance make a poor even scatter, and how does keeping a point only when nothing lies near it fix that?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24comp5">
+  <h2 class="sthead"><span class="stno">24comp5</span>Tiles That Fit Their Neighbours</h2>
+  <p data-pid="341aac">Claire builds a map for a game from square tiles: grass, sand and water. The rule is that water may touch only water and sand, and grass only grass and sand. She starts every cell with all three tiles still open, as 7comp2’s blanks start with every value.</p>
+  <p data-pid="df50f0">Then, again and again, she picks the cell with the fewest tiles still open (7comp4), breaking ties by chance, and chooses one of its tiles at random, more often the ones that are common in a map she likes. She crosses out every neighbour’s tile that cannot sit beside it, and keeps crossing out, as in 7comp2, until nothing more falls.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one choice and what it crosses out">
+\text{cell set to water} @@ chosen by chance
+\text{neighbours}:\ \{\text{grass, sand, water}\} \to \{\text{sand, water}\} @@ grass cannot touch water
+\htmlClass{new}{\text{next cell: one with two left}} @@ fewest options first
+  </pre>
+  <p data-pid="0e8ff2">If a cell is ever left with nothing open, the choices clash; she undoes the last choice and tries another, as 7comp1 backs up, or simply starts again. A map is done when every cell holds one tile.</p>
+  <p data-pid="70b3b8">Fewest-first tile technique: <b>to fill a grid with tiles that obey rules on which may touch, start every cell with every tile open, then repeatedly pick the cell with the fewest left, choose one of its tiles at random weighted by how common it should be, and cross out what its neighbours can no longer hold until nothing more falls; back up or restart when a cell has nothing left.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·comp.5.1</span><span class="ph understand">understand</span>Why does filling a tile map start each time from the cell with the fewest choices left, and what is done when a cell has none?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24comp6">
+  <h2 class="sthead"><span class="stno">24comp6</span>A Triangle From Dice and Halfway Steps</h2>
+  <p data-pid="84fc46">Terry marks three corners of a triangle on squared paper, A at (0, 0), B at (8, 0) and C at (0, 8), and a start at (1, 1). He throws a die: 1 or 2 means A, 3 or 4 means B, 5 or 6 means C. He moves halfway from where he is to that corner (18a5) and marks the point. Then he throws again.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four throws">
+(1,1) \to B:\ (4.5,\ 0.5) @@ 
+\to C:\ (2.25,\ 4.25) @@ 
+\to C:\ (1.125,\ 6.125) @@ 
+\htmlClass{new}{\to A:\ (0.5625,\ 3.0625)} @@ halfway each time
+  </pre>
+  <p data-pid="85880c">After a few throws, every point falls on one shape: the triangle with its middle quarter cut out, and the middle quarter of each corner triangle cut out, and so on without end. The shape is three half-size copies of itself, one at each corner, and a halfway move carries the whole shape onto one copy. So a halfway move at least halves a point’s distance from the shape, and after a few throws it is closer than a dot can show.</p>
+  <pre class="lines" data-k="ember" data-label="why the points land on the shape">
+\text{distance to the shape}:\ d \to \text{at most } \tfrac{d}{2} @@ each throw
+\htmlClass{new}{\text{after ten throws}:\ \tfrac{d}{1024}} @@ too small to see
+  </pre>
+  <p data-pid="6345c2">Halfway-throw technique: <b>to draw a shape made of shrunken copies of itself, take one move for each copy that shrinks the whole onto it, apply a move chosen at random again and again, and mark every point after the first few; each move shrinks a point’s distance from the shape, so the points fall on it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·comp.6.1</span><span class="ph understand">understand</span>Why do points moved by randomly chosen halfway steps settle onto one shape, whatever the start?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24comp7">
+  <h2 class="sthead"><span class="stno">24comp7</span>Moves to Watch Out For</h2>
+  <p data-pid="6b52e1">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{one big step a frame for stiff cloth}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; legal only while ωh stays below 2; past it the cloth flies apart (24comp1)
+x \leftarrow x + h\,v_{\text{old}} \text{ for a spring}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; move the velocity first and the position by the new one, or every swing grows (24comp1)
+\text{order} = \text{mean of the angles}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; angles wrap round; take the length of the mean arrow (24comp2)
+\text{the same jolt range at every level}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; shrink the jolts each level, or fine noise swamps the hills (24comp3)
+\text{trees at random spots}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; chance clumps; keep a point only if nothing lies within r (24comp4)
+\text{tiles filled in reading order}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; take the cell with the fewest tiles open first (24comp5)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·comp.7.1</span><span class="ph understand">understand</span>Which move above averages headings in a way that breaks where angles wrap round, and what should be averaged instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">24·comp.8.1</span><span class="tagq">do</span>Choose a mass and a spring stiffness for a cloth point, find the largest step that keeps it in bounds, and say how many steps a frame need at a frame rate you choose.</div>
+  <div class="chq"><span class="chid">24·comp.8.2</span><span class="tagq">make</span>Make a rough line by halving jolts with a die standing in for chance, then make a second with a shrink factor nearer one, and compare the two by eye.</div>
+  <div class="chq"><span class="chid">24·comp.8.3</span><span class="tagq">converse</span>Points stepped by random halfway moves fall on a shape made of shrunken copies. Decide whether every shape that the moves carry onto itself is drawn this way, and give a reason.</div>
+  <div class="chq"><span class="chid">24·comp.8.4</span><span class="tagq">edge</span>Say what a flock’s order does when the reach of each member shrinks toward nothing, and when it grows to cover the whole sheet.</div>
+  <div class="chq"><span class="chid">24·comp.8.5</span><span class="tagq">open</span>A flock of members that copy headings orders itself below a tipping noise. Say what you would measure to tell whether the change is sudden or gradual as the flock grows very large, and why that is hard to settle by running it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r24chem4.html">← 24·chem4 · how many stages does a separation need?</a><a href="r24cvl.html">24·cvl · how can buckets model a river? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="6941fc">A cloth of points and springs is a <b>mass-spring cloth model</b>, part of <b>cloth modeling</b>; its springs are <b>structural</b>, <b>shear</b> and <b>bend</b> (or flexion) springs, and their pull is <b>Hooke’s law</b>. Moving the velocity first and the position by the new velocity is <b>semi-implicit Euler</b> (or <b>symplectic Euler</b>); moving the position by the old velocity is <b>explicit Euler</b>. Pulling an overstretched spring back is <b>stretch correction</b>, grown into <b>position-based dynamics</b>; a popular stepping rule for cloth is <b>Verlet integration</b>. The heading-copy flock is the <b>Vicsek model</b> of <b>self-propelled particles</b>, a model of <b>collective motion</b> and <b>active matter</b>; its order is the <b>order parameter</b> (or polar order), the tipping noise the <b>critical noise</b> of a <b>phase transition</b>, and the sheet whose edges join has <b>periodic boundary conditions</b>. The three-rule flock is <b>boids</b>. Halving jolts is <b>midpoint displacement</b>; on a grid it is the <b>diamond-square algorithm</b>, and the result a <b>fractal landscape</b>; the shrink factor is set by the <b>Hurst exponent</b>, halving matching <b>Brownian motion</b>. Keeping a point only if nothing lies within r is <b>Poisson-disc sampling</b> (or dart throwing), its look <b>blue noise</b>, and the fast grid version <b>Bridson’s algorithm</b>. Points that fill the widest gaps are <b>low-discrepancy sequences</b>: the golden one is a <b>Kronecker</b> (or additive recurrence) sequence, whose gaps take at most three sizes by the <b>three-gap result</b>, the flipped-digit one the <b>van der Corput sequence</b>, and the base-2 and base-3 pair the <b>Halton sequence</b>. Fewest-first tiling is the <b>wave function collapse</b> algorithm, close kin of <b>model synthesis</b>; the crossing out is <b>constraint propagation</b>. The halfway throws are the <b>chaos game</b>, the shape the <b>Sierpiński triangle</b> (or gasket), and a set of shrinking moves an <b>iterated function system</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="861b9a">Demetri Terzopoulos and colleagues modelled cloth and other bendable things as springy grids for computer pictures in 1987, and Xavier Provot added stretch correction to mass-spring cloth in 1995. Craig Reynolds published boids in 1987. Tamás Vicsek and colleagues published the heading-copy model in 1995. Alain Fournier, Don Fussell and Loren Carpenter made landscapes by midpoint displacement in 1982, building on Benoit Mandelbrot’s fractal pictures. Robert Cook used Poisson-disc sampling for pictures in 1986, and Robert Bridson gave the fast grid method in 2007. Johannes van der Corput gave his sequence in 1935, and John Halton the paired version in 1960. Paul Merrell described model synthesis in 2007, and Maxim Gumin released wave function collapse in 2016. Wacław Sierpiński described his triangle in 1915, and Michael Barnsley named and spread the chaos game in 1988.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

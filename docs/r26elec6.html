@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>26·elec6 · What Limits a Real Amplifier?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r26elec5.html">← 26·elec5 how much power can a line carry?</a><a href="r26elec7.html">next: 26·elec7 how is a filter built from coils and capacitors? →</a></p>
+  <div class="tags"><span class="tag vcls">electronics</span><span class="tag elec">26·elec6 · electrical engineering</span></div>
+  <h1>What Limits a Real Amplifier?</h1>
+  <p data-pid="dec4e6">What limits a real amplifier? 26·then fed a huge gain back through two resistors and got a gain fixed by the resistors alone (26then3), and 14·meas used a difference amplifier that ignores what its two wires share (14meas4). Neither said how a chip does it, or where it falls short. This page builds the inside from matched transistors, builds useful circuits from the ideal amplifier, then measures the real one’s errors: a small voltage in its input, a top speed for its output, and a gain that falls with the pace. It ends with two habits of designers: adding one part at a time to a circuit already solved, and placing one slow corner on purpose so that a feedback loop stays steady.</p>
+  <p class="gesture" data-pid="36bb09">Two matched transistors fed the same voltage carry the same current, so they copy currents and weigh differences. With a huge gain inside a loop, the two inputs sit at the same voltage and take no current, which solves most circuits in one line. Each real shortfall is then a number referred back to the input and multiplied by how much the loop amplifies: the offset by the noise gain, the output’s swing by its top speed, and the bandwidth by the gain asked for.</p>
+</header>
+
+<section class="class step" data-step="26elec61">
+  <h2 class="sthead"><span class="stno">26elec61</span>Copy a Current, Then Weigh a Difference</h2>
+  <p data-pid="c6162a">Inside the chip of Sarah’s sensor amplifier, a transistor has its input joined to its output and is fed 1 mA. By 26then2’s law I = I_s e^(V/V_T), its input settles at the voltage that passes exactly 1 mA. A second transistor, made alongside it with the same I_s, gets the same input voltage and so carries the same 1 mA, whatever its output voltage. From here on, such a pair is a <i>current copier</i>.</p>
+  <p data-pid="1323a7">Two more transistors share one tail, which the copier holds at I_T = 1 mA, and each feeds a 10 kΩ resistor. Their inputs differ by ΔV. The exponential law fixes the ratio of their currents, and the tail fixes their sum.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the shared tail">
+\tfrac{I_1}{I_2} = e^{\Delta V/V_T},\ \ I_1 + I_2 = I_T @@ 
+I_1 = \tfrac{I_T}{1 + e^{-\Delta V/V_T}},\ \ I_1^\prime(0) = \tfrac{I_T}{4V_T} @@ the chain technique
+\text{gap gain} = \tfrac{R\,I_T}{4V_T} = \tfrac{10}{4 \times 0.0259} \approx 96.5 @@ at one output
+\text{shared gain} = \tfrac{R}{2R_T} @@ a tail of R_T lets the sum move
+R_T = 50 \text{ k}\Omega:\ 0.1;\ \ \text{copier}, R_T \approx 5 \text{ M}\Omega:\ 0.001 @@ 
+\htmlClass{new}{\text{ratio} = \tfrac{I_T R_T}{2V_T} \approx 965 \text{ or } 96\,500} @@ 
+  </pre>
+  <p data-pid="e34a9c">A voltage shared by both inputs lifts the joined tail with it. If the tail were a resistor, its current would rise by the shared voltage over R_T, half on each side; a copier’s current barely moves with its voltage, which is the same as a huge R_T. So the copier makes the tail stiff, and the stiffer the tail, the less of the shared voltage gets through.</p>
+  <p data-pid="1edeac">Pair technique: <b>two matched transistors given the same input voltage carry the same current, so one fed a current makes the other copy it; two transistors sharing a fixed tail current split it by e to the power of their input gap over V_T, so a small gap gives a gain R I_T/(4V_T) at one output, while a voltage shared by both inputs only moves the tail, with gain R/(2R_T); their ratio, I_T R_T/(2V_T), grows with the stiffness of the tail.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·elec6.1.1</span><span class="ph understand">understand</span>Why do two matched transistors given the same input voltage carry the same current, and what sets how well a shared-tail pair ignores a voltage on both its inputs?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26elec62">
+  <h2 class="sthead"><span class="stno">26elec62</span>Three Amplifiers for One Difference</h2>
+  <p data-pid="56fd7a">Take 26then3’s loop with A huge. The output is finite, so the gap between the two inputs is the output over A, nearly 0; and the inputs draw almost no current. These two rules solve the circuits below. With all the output fed back, β = 1, the amplifier repeats its input while taking no current from it: a buffer.</p>
+  <p data-pid="afa8bb">Jean wants 14meas4’s sensor amplifier, whose maker gave the gain as 1 + 49.4 kΩ over R_G. Inside are three amplifiers. The first two each repeat one input wire at their own minus input, with a resistor R = 24.7 kΩ from each output back to that input, and R_G between the two minus inputs.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the first two amplifiers">
+\text{minus inputs at } v_1 \text{ and } v_2 @@ the gap is nearly 0
+i = \tfrac{v_1 - v_2}{R_G} \text{ through } R,\ R_G,\ R @@ no current into the inputs
+a - b = i\,(R + R_G + R) @@ between the two outputs
+\htmlClass{new}{a - b = (v_1 - v_2)\big(1 + \tfrac{2R}{R_G}\big)} @@ with R = 24.7 kΩ: 1 + 49.4 kΩ/R_G
+\text{shared } v:\ i = 0,\ a = b = v @@ passed at a gain of 1
+  </pre>
+  <p data-pid="29791e">The third amplifier, with four equal resistors, outputs a − b and drops the shared part. So the gap is lifted by the first stage before the third must cope with the shared voltage, and one resistor sets the gain. Switching R_G among a few values gives gains chosen by a control signal. A small resistor in a supply wire, read by such a difference amplifier, measures the current through it.</p>
+  <p data-pid="d3182b">Three-amplifier technique: <b>with a huge gain in a loop, the inputs sit at the same voltage and take no current; two input amplifiers joined by one resistor R_G, each with R fed back, lift the gap between two wires by 1 + 2R/R_G while passing their shared voltage at a gain of 1, and a third amplifier of four equal resistors takes the difference, so the gain is set by one resistor and the shared voltage is dropped.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·elec6.2.1</span><span class="ph understand">understand</span>What two rules hold for an amplifier with a huge gain inside a loop, and why does a three-amplifier design lift a gap while passing the shared voltage only at a gain of one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26elec63">
+  <h2 class="sthead"><span class="stno">26elec63</span>A Capacitor or a Diode in the Loop</h2>
+  <p data-pid="e24fe4">Joy’s force sensor is a crystal that gives up 4 pC of charge for each newton pressed on it. Her amplifier has its plus input at 0 V and a 100 pF capacitor from its output back to its minus input. The minus input is held at 0 V too, so the sensor’s charge cannot stay on the sensor or on the cable: it all goes onto the capacitor.</p>
+  <pre class="lines" data-k="ember" data-label="this page: charge into voltage">
+V_{\text{out}} = -\tfrac{q}{C_f} @@ the charge lands on the capacitor
+50 \text{ N}:\ q = 200 \text{ pC},\ V_{\text{out}} = -2 \text{ V} @@ 
+\htmlClass{new}{R_f = 1 \text{ G}\Omega:\ \tau = R_f C_f = 0.1 \text{ s}} @@ a steady push fades (24elec22)
+  </pre>
+  <p data-pid="680a8e">The cable’s own capacitance sits at 0 V across and holds no charge, so a long cable does not change the reading. A large resistor beside the capacitor stops small leaks from walking the output away, but it also lets a steady push fade over its RC; the sensor reads changes, not a weight left in place. Put a diode in place of the capacitor and a resistor R in the input instead: the input current V_in/R must pass through the diode.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a diode in the loop">
+V_{\text{out}} = -V_T \ln\tfrac{V_{\text{in}}}{R\,I_s} @@ the diode’s law, undone (26then1)
+\htmlClass{new}{\text{each tenfold input: } 60 \text{ mV more}} @@ 1 mV to 10 V: 0.24 V of output
+  </pre>
+  <p data-pid="69f03a">Loop-part technique: <b>with the minus input held at 0 V, whatever current or charge comes in must go through the part fed back; a capacitor there turns charge into −q/C, untouched by the cable, with a large resistor beside it that lets slow signals fade over RC; a diode there gives an output of −V_T times the logarithm of the input current over I_s, so equal ratios of input give equal steps of output.</b> Warmth moves V_T and I_s, so real circuits pair the diode with a matched one to cancel I_s.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·elec6.3.1</span><span class="ph understand">understand</span>Why does a capacitor fed back around an amplifier turn charge into voltage whatever the cable, and what does a diode in the same place do to the input?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26elec64">
+  <h2 class="sthead"><span class="stno">26elec64</span>Where the Real One Falls Short</h2>
+  <p data-pid="a73fac">Mike’s amplifier has a gain of 100: 99 kΩ fed back and 1 kΩ to the ground. From here on, the <i>noise gain</i> is 1/β = 1 + R_f/R_in, the gain applied to anything that appears at the inputs. His chip acts as if 2 mV sat in its input, it can move its output at most 0.5 V per μs, and its gain is 200 000 up to 5 Hz and then falls in proportion to the pace.</p>
+  <pre class="lines" data-k="ember" data-label="this page: offset and top speed">
+2 \text{ mV} \times 100 = 0.2 \text{ V} @@ offset times noise gain
+\tfrac{d}{dt}\,V_p\sin\omega t = \omega V_p\cos\omega t \le \omega V_p @@ the fastest point is the crossing (13)
+\htmlClass{new}{V_p = 10 \text{ V}:\ f \le \tfrac{0.5 \times 10^6}{2\pi \times 10} \approx 8 \text{ kHz}} @@ top speed over 2π V_p
+  </pre>
+  <p data-pid="d448de">From here on, a <i>corner</i> is the pace at which a factor 1/(1 + if/f_c) begins to cut. The chip’s gain is A₀/(1 + if/f_p), and far above its corner A ≈ A₀f_p/(if). The product A₀f_p = 1 MHz is the pace at which its gain falls to 1. Put that complex A into 26then3’s feedback.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the gain asked for sets the bandwidth">
+G = \tfrac{1}{\beta + 1/A} \approx \tfrac{1}{\beta + if/(A_0 f_p)} @@ 
+= \tfrac{1/\beta}{1 + if/(\beta A_0 f_p)} @@ a corner at β A₀ f_p
+\htmlClass{new}{f_b = \tfrac{1 \text{ MHz}}{100} = 10 \text{ kHz}} @@ gain times bandwidth is fixed
+\text{low paces: error} \approx \tfrac{1}{A_0\beta} = \tfrac{100}{200\,000} @@ 0.05%
+  </pre>
+  <p data-pid="23175d">Limit technique: <b>a real amplifier’s offset appears at the output times the noise gain, 1 + R_f/R_in; its top speed S caps an undistorted sine at S/(2πV_p), since a sine’s steepest slope is ωV_p; and its gain A₀/(1 + if/f_p) makes the loop’s bandwidth the product A₀f_p over the noise gain, so gain and bandwidth trade one for one.</b> A second kind of amplifier, fed back by current, keeps nearly the same bandwidth at every gain, set by its feedback resistor.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·elec6.4.1</span><span class="ph understand">understand</span>Why does an amplifier’s offset grow with the noise gain, what caps the largest undistorted sine, and why do gain and bandwidth trade one for one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26elec65">
+  <h2 class="sthead"><span class="stno">26elec65</span>Add One Part to a Circuit Already Solved</h2>
+  <p data-pid="1cb12d">Terry has a divider of 9 kΩ over 1 kΩ, solved long ago: it passes 0.1 of its input. Now he adds a 10 nF capacitor across the 9 kΩ. Instead of solving it all again, he finds two oppositions at the place where the new part goes. From here on, the <i>quiet opposition</i> is the one seen there with the input set to 0, and the <i>held opposition</i> the one seen there when the input is set so that the output is 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one extra part">
+H = H_\infty\,\tfrac{1 + Z_n/Z}{1 + Z_d/Z} @@ H∞: the old answer, without the part
+Z_d = 9 \text{ k}\Omega \parallel 1 \text{ k}\Omega = 900\ \Omega @@ input at 0: the two side by side
+Z_n = 9 \text{ k}\Omega @@ output at 0: no current in the 1 kΩ
+\htmlClass{new}{H = 0.1\,\tfrac{1 + i\omega C \cdot 9\,000}{1 + i\omega C \cdot 900}} @@ Z = 1/(iωC)
+\text{the whole divider, solved again, gives the same} @@ check by 26phys3
+  </pre>
+  <p data-pid="79119c">The answer comes out in a form that shows its corners at once: the top cuts in at 1/(9 000C) ≈ 11 000 per second and the bottom at 1/(900C) ≈ 110 000 per second. A cousin rule finds an amplifier’s top corner from its small capacitors: give each one a time, its capacitance times the resistance it sees with every other capacitor taken out, and add the times.</p>
+  <pre class="lines" data-k="ember" data-label="this page: times added">
+10 \text{ pF} \times 1 \text{ k}\Omega = 10 \text{ ns},\ \ 2 \text{ pF} \times 10 \text{ k}\Omega = 20 \text{ ns} @@ 
+\htmlClass{new}{\omega_h \approx \tfrac{1}{30 \text{ ns}} \approx 3.3 \times 10^7 \text{ per s}} @@ about 5.3 MHz; the 20 ns one to attack first
+  </pre>
+  <p data-pid="f6e61f">One-part technique: <b>to add a part of opposition Z to a circuit already solved, multiply the old answer by (1 + Z_n/Z)/(1 + Z_d/Z), where Z_d is the opposition seen at the part’s place with the input set to 0 and Z_n that seen with the output held at 0; for a top corner, add each small capacitor’s time, its capacitance times the resistance it sees with the others out, and take one over the sum, which also shows which capacitor limits most.</b> A similar rule gives an opposition inside a feedback loop from the loop’s gain with that point shorted and with it open.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·elec6.5.1</span><span class="ph understand">understand</span>How does adding one part to a solved circuit need only two oppositions seen at its place, and what does adding capacitors’ times estimate?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26elec66">
+  <h2 class="sthead"><span class="stno">26elec66</span>A Slow Corner Keeps the Loop Steady</h2>
+  <p data-pid="5fe942">Claire is designing an amplifier chip. Its stages give a gain of 200 000 with a corner at 1 MHz and others above it. Wired as a buffer, β = 1, the worst case. Each corner multiplies by 1/(1 + if/f_k), which turns the gain behind by up to a quarter turn (26phys3: dividing subtracts turns). Feedback divides by 1 + Aβ, and that is 0 if Aβ is 1 in size and half a turn behind: then the loop rings by itself.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one corner placed on purpose">
+1 + A\beta = 0 \iff A\beta = -1 @@ size 1, half a turn
+\text{each corner: } \arctan\tfrac{f}{f_k} \text{ behind, at most } 90^\circ @@ 
+f_1 = \tfrac{1 \text{ MHz}}{200\,000} = 5 \text{ Hz} @@ so the size reaches 1 near 1 MHz
+\text{at } 1 \text{ MHz}:\ |A\beta| \approx 1,\ \ 90^\circ + 45^\circ \text{ behind} @@ 
+\htmlClass{new}{\text{margin} \approx 45^\circ,\ \text{an eighth of a turn}} @@ steady, with a little overshoot
+  </pre>
+  <p data-pid="b81804">That is why footing 4’s chip has its corner at 5 Hz and gains times bandwidth of 1 MHz: the slow corner is placed on purpose. Too little margin and a step rings before it settles (24elec7). A capacitor of a few pF across the middle stage, multiplied by that stage’s gain, sets the slow corner and at the same time pushes the next corner higher, so a small part on the chip does the work of a large one.</p>
+  <p data-pid="027ac3">Slow-corner technique: <b>a feedback loop runs away where its loop gain is 1 in size and half a turn behind; each corner adds up to a quarter turn of lag, so place one corner so low that the loop gain falls to 1 near the next corner, leaving the loop about an eighth of a turn short of half a turn; the price is a bandwidth of the gain times that low corner.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·elec6.6.1</span><span class="ph understand">understand</span>Why does a feedback loop run away when its loop gain reaches a size of one half a turn behind, and how does one slow corner placed on purpose prevent it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26elec67">
+  <h2 class="sthead"><span class="stno">26elec67</span>Moves to Watch Out For</h2>
+  <p data-pid="c30767">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{offset times the signal’s gain only}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the offset is multiplied by the noise gain, 1 + R_f/R_in (26elec64)
+\text{full swing at every pace in the bandwidth}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the top speed caps a sine at S/(2πV_p) (26elec64)
+\text{a shared voltage cancels exactly}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only to the ratio I_T R_T/(2V_T); stiffen the tail (26elec61)
+\text{the charge reading holds a steady push}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the resistor beside the capacitor lets it fade over RC (26elec63)
+\text{solve the whole circuit again for one part}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; two oppositions at the part’s place update the old answer (26elec65)
+\text{more loop gain is always steadier}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; at a size of 1 and half a turn behind, the loop rings (26elec66)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·elec6.7.1</span><span class="ph understand">understand</span>Which move above multiplies an amplifier’s offset by the gain of the signal only, and what gain multiplies it instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">26·elec6.8.1</span><span class="tagq">do</span>Choose an amplifier’s offset, top speed and gain-bandwidth product, set a gain, and find the output error at rest, the largest undistorted sine at full swing, and the bandwidth.</div>
+  <div class="chq"><span class="chid">26·elec6.8.2</span><span class="tagq">make</span>Make a three-amplifier difference amplifier of your own on paper, choose R and R_G for a gain you want, and show what a shared voltage on the two wires does at each stage.</div>
+  <div class="chq"><span class="chid">26·elec6.8.3</span><span class="tagq">converse</span>A shared-tail pair with a stiffer tail ignores a shared voltage better. Decide whether a pair that ignores a shared voltage well must have a stiff tail, and give a reason.</div>
+  <div class="chq"><span class="chid">26·elec6.8.4</span><span class="tagq">edge</span>Let the corner placed on purpose move lower and lower, and say what happens to the margin of steadiness and to the bandwidth at each end.</div>
+  <div class="chq"><span class="chid">26·elec6.8.5</span><span class="tagq">open</span>Adding capacitors’ times gives an estimate of an amplifier’s top corner, not the exact value. Say when you would trust it, how you would test it on a real circuit, and what it misses when two times are nearly equal.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r26elec5.html">← 26·elec5 · how much power can a line carry?</a><a href="r26elec7.html">26·elec7 · how is a filter built from coils and capacitors? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="4cd935">The current copier is a <b>current mirror</b>, the transistor fed the current <b>diode-connected</b>; the shared-tail pair is a <b>differential pair</b> or <b>long-tailed pair</b>, the gap gain the <b>differential gain</b>, the shared gain the <b>common-mode gain</b>, and their ratio the <b>common-mode rejection ratio</b> (CMRR); the stiffness of the tail is its <b>output resistance</b>, finite because of the <b>Early effect</b>. The ideal rules are the <b>golden rules</b> of the <b>operational amplifier</b>, the gap near 0 a <b>virtual short</b>, and the repeating circuit a <b>voltage follower</b> or <b>buffer amplifier</b>. The three-amplifier design is the <b>instrumentation amplifier</b>; switched R_G gives a <b>programmable-gain amplifier</b>, and the small resistor a <b>current sense amplifier</b> with a <b>shunt resistor</b>. The capacitor in the loop makes a <b>charge amplifier</b> for a <b>piezoelectric sensor</b>; the diode in the loop a <b>logarithmic amplifier</b>. Together these are <b>operational amplifier applications</b>. The input voltage is the <b>input offset voltage</b>, the gain applied to it the <b>noise gain</b>, the top speed the <b>slew rate</b>, the gain at rest the <b>open-loop gain</b>, and A₀f_p the <b>gain-bandwidth product</b>; the amplifier fed back by current is the <b>current-feedback operational amplifier</b>. Such numbers are <b>amplifier figures of merit</b>. Adding one part with two oppositions is Middlebrook’s <b>extra element</b> method, the two oppositions the <b>driving point impedance</b> and the <b>null double injection</b> impedance; adding capacitors’ times is the <b>open-circuit time constant method</b>; the rule for an opposition inside a loop is <b>Blackman’s impedance formula</b>. A corner is a <b>pole</b>, the corner placed on purpose a <b>dominant pole</b>, the way it is chosen <b>frequency compensation</b>, the margin the <b>phase margin</b>, and the capacitor across the middle stage a <b>Miller capacitor</b>, whose effect of moving the two corners apart is <b>pole splitting</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="9da4c6">Alan Blumlein patented a long-tailed pair in 1936. Harold Black devised negative feedback amplifiers in 1927. John Milton Miller described the multiplied capacitance in 1920. Bob Widlar designed current mirrors and early chip amplifiers in the 1960s, and the first widely used chip amplifier with a built-in compensating capacitor appeared in 1968. Walter Kistler patented a charge amplifier in 1950. R. B. Blackman published his impedance formula in 1943, and R. D. Middlebrook set out the extra element method in 1989. Amplifiers fed back by current were made popular in the 1980s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

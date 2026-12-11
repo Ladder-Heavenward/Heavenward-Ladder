@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>23·nav2 · How Do the Stars Give North and Longitude?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r23math3.html">← 23·math3 how do you squeeze out the digits of π?</a><a href="r23nav3.html">next: 23·nav3 where is the planet on its ellipse today? →</a></p>
+  <div class="tags"><span class="tag vcls">celestial navigation</span><span class="tag nav">23·nav2 · navigation</span></div>
+  <h1>How Do the Stars Give North and Longitude?</h1>
+  <p data-pid="81ffa8">How do the stars give north and longitude? 21nav1 read latitude from the pole star and 21nav3 from the noon sun. But the pole star is not quite at the pole, the sun may be behind cloud at noon, and in the far south there is no bright pole star at all. This page finds which stars never set and how high any star climbs, finds the south pole of the sky from the Cross, corrects a sun sight taken a little before or after noon and a pole-star sight by a small second-order piece, using 23i3’s small angles and 23a2’s matches, and reads longitude from one eclipse of the moon timed in two places, at 5nav61’s fifteen degrees an hour.</p>
+  <p class="gesture" data-pid="6c5661">Every star circles the pole of the sky once a day, at a fixed distance from it. Its highest and lowest points sit on the north-south line, where its height stops changing, so a sight near that line needs only a small correction that goes as the square of the time away. And an event that happens at one instant for everyone turns a difference of local times straight into a difference of longitude.</p>
+</header>
+
+<section class="class step" data-step="23nav21">
+  <h2 class="sthead"><span class="stno">23nav21</span>Stars That Never Set, and Their Highest Point</h2>
+  <p data-pid="23eb25">Mike, at latitude 52° N, watches the sky all one winter night. One bright star never sets: it swings low across the north at midnight and climbs nearly overhead in the south twelve hours later. Another bright star, far to the south, never rises for him at all.</p>
+  <p data-pid="98f268">From here on, a star’s δ is the latitude over which it passes straight overhead, as for the sun (21nav3); tables give it, and it barely changes over years. Its distance from the pole of the sky is 90° − δ. The pole stands φ above the north horizon (21nav1), and the turning earth carries every star round the pole once a day at that fixed distance. Its <i>top crossing</i> and <i>bottom crossing</i> are where it crosses the north-south line above and below the pole.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s two stars">
+\delta = 46^\circ:\ \text{pole distance } 44^\circ < 52^\circ @@ never sets
+\text{bottom: } 52^\circ - 44^\circ = 8^\circ \text{ above north} @@ 
+\text{top: } 52^\circ + 44^\circ = 96^\circ \text{ from north} @@ past overhead
+= 180^\circ - 96^\circ = 84^\circ \text{ above south} @@ 90° − φ + δ
+\htmlClass{new}{\delta = -60^\circ:\ 90^\circ - 52^\circ - 60^\circ < 0} @@ never rises
+  </pre>
+  <p data-pid="296d20">Turned round, a crossing gives latitude. The top crossing south of overhead gives φ = 90° − h + δ, 21nav3’s noon technique for any star. A never-setting star gives latitude even with δ unknown: measure both crossings from the north horizon, over the top if need be, and they sit the same distance above and below the pole.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a star north of overhead, both crossings">
+\text{top } 80^\circ,\ \text{bottom } 24^\circ @@ both from north
+\htmlClass{new}{\varphi = \tfrac12(80^\circ + 24^\circ) = 52^\circ} @@ no δ needed
+  </pre>
+  <p data-pid="4ee5b6">Never-set technique: <b>at latitude φ north, a star at distance 90° − δ from the pole circles it once a day; it never sets when that distance is less than φ and never rises when its distance from the south pole is less than φ; its top crossing south of overhead stands 90° − φ + δ above the south horizon and its bottom crossing φ + δ − 90° above the north horizon, so either gives φ, and the two crossings of a never-setting star, both measured from the north, average to φ with no δ needed.</b> A star reaches each crossing about 3 min 56 s earlier each night (21nav141).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·nav2.1.1</span><span class="ph understand">understand</span>When does a star never set, how high does it stand at its crossings of the north-south line, and how do both crossings give latitude without its position in the tables?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23nav22">
+  <h2 class="sthead"><span class="stno">23nav22</span>Finding the South Pole of the Sky</h2>
+  <p data-pid="095ee5">Evita sails in the far south and wants her latitude at night. No bright star marks the south pole of the sky; the nearest one that can be seen is dim, about a degree off, and hard to find. She uses the Cross, a small bright figure of four stars, and the two bright Pointers beside it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the Cross, extended">
+\text{long axis, top star to foot: about } 6^\circ @@ 
+\text{extend past the foot } 4\tfrac12 \text{ times: } 27^\circ @@ 
+\text{line square to the Pointers, through their middle} @@ perpendicular bisector (18j2)
+\htmlClass{new}{\text{where the two lines meet: the pole}} @@ 
+  </pre>
+  <p data-pid="7eb273">The south pole of the sky is the north pole’s mirror, so 21nav1’s proof, run in the south, makes its height her latitude south. A third check: the pole lies roughly halfway between the Cross and a bright lone star on the other side of it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s latitude">
+\text{pole spot: } 34^\circ \text{ above the south horizon} @@ 
+\htmlClass{new}{\varphi \approx 34^\circ\text{ S},\ \pm 1^\circ \text{ or } 2^\circ} @@ 60 to 120 nautical miles
+  </pre>
+  <p data-pid="3a486a">Cross technique: <b>in the south, find the pole of the sky by extending the long axis of the Cross from its top star through its foot about four and a half times the axis’s length, and check it against the line square to the Pointers through their middle; the height of that spot is your latitude south, good to a degree or two.</b> Lines drawn by eye across the sky are arcs of great circles (21·cb18), straight enough over a few tens of degrees. The estimate is coarse because the spot is judged, not sighted.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·nav2.2.1</span><span class="ph understand">understand</span>How is the south pole of the sky found when no bright star marks it, and why does its height give latitude?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23nav23">
+  <h2 class="sthead"><span class="stno">23nav23</span>A Noon Sight Taken Late</h2>
+  <p data-pid="653033">Jean wants a noon sight, but cloud covers the sun at noon. She catches it ten minutes of time before noon instead, at hour turn H = −2.5° (21nav141). Her reckoning puts her at 50° N, and the sun’s δ that day is 20° N. Near noon the sun’s height stops changing (14a1), so the drop from the noon height goes as the square of the time away.</p>
+  <pre class="lines" data-k="ember" data-label="the drop near noon">
+\sin h = \sin\varphi\sin\delta + \cos\varphi\cos\delta\cos H @@ 21nav142
+\cos H \approx 1 - \tfrac{H^2}{2} @@ small angles (23i3)
+\sin h \approx \sin h_0 - \cos\varphi\cos\delta\,\tfrac{H^2}{2} @@ h₀ the noon height
+\sin h \approx \sin h_0 - \cos h_0\,(h_0 - h) @@ match of degree 1 (23a2)
+\htmlClass{new}{h_0 - h \approx \frac{\cos\varphi\cos\delta\,H^2}{2\cos h_0}} @@ 
+  </pre>
+  <p data-pid="a1cae1">At noon the sun stands φ − δ from overhead, so cos h₀ is sin(φ − δ). Jean’s sight reads 59° 58.0′ after the dip and the other table corrections.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s sight">
+H = 2.5^\circ = 0.0436 \text{ rad} @@ 
+\tfrac{\cos 50^\circ \cos 20^\circ \times 0.0436^2}{2\sin 30^\circ} = 0.00115 \text{ rad} @@ 
+= 3.95^\prime \approx 4.0^\prime @@ the sun is low by this
+h_0 = 59^\circ 58.0^\prime + 4.0^\prime = 60^\circ 02.0^\prime @@ 
+\htmlClass{new}{\varphi = 90^\circ - 60^\circ 02^\prime + 20^\circ = 49^\circ 58^\prime} @@ noon technique (21nav3)
+  </pre>
+  <p data-pid="1632ab">The correction used the reckoned 50°; worked again with 49° 58′ it changes by far less than a tenth of a minute, so one pass is enough. Late-noon technique: <b>a sun sight taken at hour turn H near noon reads low by about cos φ cos δ H²/(2 sin z) in radians, where z = φ − δ is the noon sun’s angle from overhead and φ comes from the reckoning; add that to the sight and use the noon technique.</b> The correction grows with the square of the time from noon and blows up as the noon sun nears overhead, where sin z is small. Navigators keep to within about as many minutes of noon as the noon sun stands degrees from overhead.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·nav2.3.1</span><span class="ph understand">understand</span>Why does a sun sight taken a little before or after noon need a correction that grows with the square of the time, and when does the correction stop being trustworthy?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23nav24">
+  <h2 class="sthead"><span class="stno">23nav24</span>The Pole Star a Little Off the Pole</h2>
+  <p data-pid="b67db8">Sarah measures the pole star at 41° 12′ above the horizon, after the dip. 21nav1 warned that the star sits a little off the pole and must be corrected by the time of night. This year it is about p = 40′ from the pole, and it circles the pole once a day like every star. Its own hour turn H since its top crossing, worked from the clock and the tables as for the sun, is 60°.</p>
+  <pre class="lines" data-k="ember" data-label="the pole star’s height, to second order">
+\sin h = \sin\varphi\cos p + \cos\varphi\sin p\cos H @@ 21nav142, δ = 90° − p
+\cos p \approx 1 - \tfrac{p^2}{2},\ \ \sin p \approx p @@ small angles (23i3)
+\sin(\varphi + x) \approx \sin\varphi + x\cos\varphi - \tfrac{x^2}{2}\sin\varphi @@ match of degree 2 (23a2)
+x\cos\varphi - \tfrac{x^2}{2}\sin\varphi \approx p\cos\varphi\cos H - \tfrac{p^2}{2}\sin\varphi @@ set equal
+\htmlClass{new}{x \approx p\cos H - \tfrac{p^2}{2}\sin^2 H\tan\varphi} @@ put x ≈ p cos H in the small piece
+  </pre>
+  <p data-pid="05112a">Here x = h − φ. The first piece is the time-of-night correction; the second is the second-order piece, at most ½p² tan φ, which is about a quarter of a minute times tan φ.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s latitude">
+p\cos H = 40^\prime \times 0.5 = 20^\prime @@ first piece
+p = 40^\prime = 0.01164 \text{ rad},\ \ \tfrac{p^2}{2} \approx 0.233^\prime @@ 
+0.233^\prime \times 0.75 \times \tan 40.9^\circ \approx 0.15^\prime @@ second piece
+\htmlClass{new}{\varphi = 41^\circ 12^\prime - 20^\prime + 0.15^\prime \approx 40^\circ 52.2^\prime} @@ 
+  </pre>
+  <p data-pid="6af913">Pole-star correction technique: <b>a pole star at distance p from the pole and hour turn H stands at height h = φ + p cos H − ½p² sin²H tan φ to second order, with p in radians; so φ = h − p cos H + ½p² sin²H tan φ, the small last piece worked from a rough φ.</b> The last piece stays under a third of a mile at middle latitudes and grows toward the pole. p shrinks slowly over the years, so the tables give it for each year.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·nav2.4.1</span><span class="ph understand">understand</span>How does a pole star’s small distance from the pole change the latitude read from its height, and which piece of the correction is second order?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23nav25">
+  <h2 class="sthead"><span class="stno">23nav25</span>Longitude From One Eclipse of the Moon</h2>
+  <p data-pid="654a5e">Mike and Jean live far apart, east and west. On the night of an eclipse of the moon, each times the moment the moon’s edge first enters the dark core of the earth’s shadow, by local sun time from a noon line (21nav141). Mike reads 23:41; Jean reads 21:29.</p>
+  <p data-pid="858555">The darkening happens on the moon itself, so everyone who can see the moon sees it at one instant. Each local sun time is Greenwich time plus that place’s longitude at 15° an hour (5nav61), and the day’s lag (5nav11) is the same for both at the same instant, so it cancels.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one contact, two clocks">
+23{:}41 - 21{:}29 = 2 \text{ h } 12 \text{ min} = 132 \text{ min} @@ 
+132 \div 4 = 33 @@ four minutes a degree (5nav61)
+\htmlClass{new}{\text{Jean is } 33^\circ \text{ west of Mike}} @@ the later time is east
+  </pre>
+  <p data-pid="908058">The edge of the shadow is blurred, so each observer’s time may be a minute or two out, and each minute is a quarter of a degree. Timing the moments the shadow’s edge reaches several marked craters, and averaging, helps. An eclipse of the sun will not do: there the moon’s shadow sweeps across the earth, reaching different places at different instants.</p>
+  <p data-pid="ab9537">Shared-event technique: <b>two observers who time one event that happens at a single instant for all who see it, each by their own sun time, differ in longitude by the difference of their times at 15° an hour, a degree for every four minutes, the later time lying to the east; every minute of error in either timing is a quarter of a degree.</b> Eclipses of the moon come only a few times a year, so the technique fixed places on land, not ships at sea.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·nav2.5.1</span><span class="ph understand">understand</span>Why does one eclipse of the moon timed in two places give the difference of their longitudes, and why will an eclipse of the sun not do the same?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23nav26">
+  <h2 class="sthead"><span class="stno">23nav26</span>Moves to Watch Out For</h2>
+  <p data-pid="09580b">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{never sets when } \delta > \varphi\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it never sets when its distance from the pole, 90° − δ, is less than φ (23nav21)
+\text{top crossing} = 90^\circ - \varphi - \delta\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; south of overhead it is 90° − φ + δ (23nav21)
+\text{late sight: take the correction off}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the sun is lower than at noon, so the correction is added (23nav23)
+\text{late-noon correction is a few minutes, any time}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it grows with the square of the time and blows up near overhead (23nav23)
+\varphi = h - p\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only at the top crossing; in general take off p cos H and add the small second piece (23nav24)
+\text{an eclipse of the sun works the same way}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; its shadow sweeps the earth, so the contact comes at different instants in different places (23nav25)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·nav2.6.1</span><span class="ph understand">understand</span>Which move above treats a correction near noon as fixed, and what two things make it grow?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">23·nav2.7.1</span><span class="tagq">do</span>Choose a latitude and list which stars of a given position in the tables never set, never rise, or rise and set, with the height of each one’s top crossing.</div>
+  <div class="chq"><span class="chid">23·nav2.7.2</span><span class="tagq">make</span>Make a table of the pole-star correction against hour turn for one latitude, and mark where the second-order piece is largest.</div>
+  <div class="chq"><span class="chid">23·nav2.7.3</span><span class="tagq">converse</span>Two observers see the same eclipse contact at the same local sun time. Must they be on the same meridian? Must they be in the same place?</div>
+  <div class="chq"><span class="chid">23·nav2.7.4</span><span class="tagq">edge</span>Find what the late-noon correction does for an observer at the latitude where the noon sun passes straight overhead, and how such an observer should take the sight instead.</div>
+  <div class="chq"><span class="chid">23·nav2.7.5</span><span class="tagq">open</span>How exactly can the edge of the earth’s dark shadow on the moon be timed by eye? Say what limits it and how you would test it with several observers.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r23math3.html">← 23·math3 · how do you squeeze out the digits of π?</a><a href="r23nav3.html">23·nav3 · where is the planet on its ellipse today? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="01d9e5">A star that never sets is <b>circumpolar</b>; the daily turning of the sky is <b>diurnal motion</b>, and the top and bottom crossings are <b>upper</b> and <b>lower culmination</b>, or <b>transit</b>. δ for a star is its <b>declination</b>, 90° − δ its <b>polar distance</b> or codeclination, and the star’s hour turn its <b>local hour angle</b>. The Cross is <b>Crux</b>, the Southern Cross; its top star is <b>Gacrux</b> and its foot <b>Acrux</b>; the Pointers are <b>Alpha</b> and <b>Beta Centauri</b>; the dim southern pole star is <b>Sigma Octantis</b>, and the bright lone star is <b>Achernar</b>. A sight near noon is an <b>ex-meridian sight</b>, and adding the correction is <b>reduction to the meridian</b>. The pole star is <b>Polaris</b>, and its corrections are the <b>Polaris tables</b> of the nautical almanac. Timing a shared event for longitude is the <b>method of lunar eclipses</b>; the dark core of the shadow is the <b>umbra</b> and its first touch on the moon the first <b>umbral contact</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="d9c4bd">Greek astronomers knew that the stars that never set depend on the latitude; Hipparchus, in the second century BC, proposed finding longitude by timing one eclipse of the moon in several places, as Strabo reported. Christopher Columbus timed eclipses of the moon in 1494 and 1504 to find his longitude, with large errors. Michael van Langren drew a map of the moon in 1645 partly so that the shadow’s arrival at named features could be timed. European sailors in the southern seas used the Southern Cross to find the south pole of the sky from the early 1500s. Reduction to the meridian and the Polaris tables were standard in navigators’ manuals and almanacs by the 1800s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

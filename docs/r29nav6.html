@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>29·nav6 · What Shape Is the Earth, Exactly?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r29nav5.html">← 29·nav5 how much does a map stretch at each point?</a><a href="r29nav7.html">next: 29·nav7 how do you work out routes and middles on a globe? →</a></p>
+  <div class="tags"><span class="tag vcls">charts and maps</span><span class="tag nav">29·nav6 · navigation</span></div>
+  <h1>What Shape Is the Earth, Exactly?</h1>
+  <p data-pid="ac5942">What shape is the earth, exactly? 21·meas6 found it an oval spun about its short axis, flattened by about one part in 298, with a lumpy level shell of still sea on it, and 16·meas9 and 21·phys6 measured gravity and took off height and rock. Some steps were left open: why a degree grows by three times the flattening, why a bar on two edges measures g, how gravity alone gives the flattening, and how the shell follows from gravity. Rung 29 closes them, then carries on: heights that water agrees with, the tilt of a plumb line read from the stars, the move from one earth model to another, and the shortest route on the oval itself. This page reads them with 29e’s bends, 27phys3’s rotational inertia, 28p2’s uphill fields, 28nav’s frames, 29m’s spherical triangles and 29nav2’s kept product.</p>
+  <p class="gesture" data-pid="b5edd2">Treat the earth as a spun oval and ask what each measurement sees of it: an arc sees a bend, a pendulum sees gravity, a level sees the shell, a star sees the plumb line. Then work to first order in the small numbers, the flattening, the spin and the tiny turns, and keep only what the instruments can tell apart.</p>
+</header>
+
+<section class="class step" data-step="29nav61">
+  <h2 class="sthead"><span class="stno">29nav61</span>Two Bends at Every Latitude</h2>
+  <p data-pid="aa5168">Joy compares the two degrees of 21meas64: 110.575 km near the equator, 111.512 km at 66.3° N. A degree of latitude is the meridian’s radius of bend times π/180, so she finds that radius on the oval x²/a² + z²/b² = 1, with latitude φ the angle of its upright line, square to the surface, from the equator plane.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the meridian’s radius of bend">
+x = \tfrac{a\cos\varphi}{W},\ \ z = \tfrac{a(1 - e^2)\sin\varphi}{W} @@ W = √(1 − e² sin²φ)
+x\prime = -\tfrac{a(1 - e^2)\sin\varphi}{W^3} @@ slope in φ (13)
+x\prime = -M\sin\varphi @@ the curve runs square to the upright
+M = \tfrac{a(1 - e^2)}{W^3} \approx a(1 - 2f + 3f\sin^2\varphi) @@ e² ≈ 2f
+\htmlClass{new}{1.5^\circ \text{ S}: 110.575;\ \ 66.3^\circ \text{ N}: 111.512 \text{ km}} @@ a = 6378.137 km
+  </pre>
+  <p data-pid="709159">Here e² = 2f − f², and M is one over the meridian’s bend (29e1). To first order W⁻³ is 1 + 3f sin²φ, which is where 21meas64’s three comes from. The oval bends a second way, east to west. A parallel is a circle of radius x, bending by 1/x toward the axis; tilted from the upright by φ, it bends the surface by cos φ / x along the parallel (29e2). So the second radius is N = x / cos φ = a/W.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the two radii">
+\text{equator}:\ M = 6335.4,\ \ N = 6378.1 \text{ km} @@ 
+45^\circ:\ M = 6367.4,\ \ N = 6388.8 \text{ km} @@ 
+\htmlClass{new}{\text{pole}:\ M = N = 6399.6 \text{ km}} @@ flattest there
+  </pre>
+  <p data-pid="c64793">Two-radii technique: <b>at latitude φ on an oval of equator radius a and flattening f, the meridian bends with radius M = a(1 − e²)/W³ and the surface bends east to west with radius N = a/W, where e² = 2f − f² and W = √(1 − e² sin²φ); a degree of latitude is Mπ/180, close to its equator value times 1 + 3f sin²φ.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·nav6.1.1</span><span class="ph understand">understand</span>Why does the meridian of a flattened earth bend least sharply near the pole, and where do its two radii of bend come from?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29nav62">
+  <h2 class="sthead"><span class="stno">29nav62</span>Two Edges, One Length</h2>
+  <p data-pid="d604bb">Terry swings the two-edged bar of 16meas91. Hung from an edge at distance h from its centre of mass, it is a solid turning about a fixed axis. Gravity’s turning push is −Mgh sin θ, and its spin about the edge is Iθ′ (27phys3), so for small swings it beats like 24phys3’s pendulum with I/(Mh) in place of the length.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why equal beats give a length">
+I = \textstyle\sum m\,|r_c + d|^2 = I_c + Mh^2 @@ Σ m r_c = 0 about the centre
+T = 2\pi\sqrt{\tfrac{k^2 + h^2}{g\,h}} @@ I_c = Mk²
+\tfrac{k^2}{h_1} + h_1 = \tfrac{k^2}{h_2} + h_2 \Rightarrow k^2 = h_1 h_2 @@ equal beats, h₁ ≠ h₂
+\htmlClass{new}{T = 2\pi\sqrt{\tfrac{h_1 + h_2}{g}}} @@ the gap between the edges
+  </pre>
+  <p data-pid="cc4d79">So neither the centre of mass nor the rotational inertia need be found: only the gap between the edges, measured as a length, and the beat. Edges 0.994 m apart beating in 2.000 s give g = 4π² × 0.994 / 4 ≈ 9.810 m/s². The two edges must sit on opposite sides of the centre, at unequal distances; at equal distances the beats match for any k and tell nothing.</p>
+  <p data-pid="ca6174">Reversible-pendulum technique: <b>a solid swung from an edge at h from its centre of mass beats in 2π√((k² + h²)/(gh)), where Mk² is its rotational inertia about the centre; when two edges at unequal distances on opposite sides give equal beats, k² = h₁h₂, and the beat is that of a simple pendulum whose length is the gap between the edges, so g = 4π² × gap / beat².</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·nav6.2.1</span><span class="ph understand">understand</span>Why does a bar that beats equally from two edges behave like a simple pendulum as long as the gap between them, and why must the edges be at unequal distances?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29nav63">
+  <h2 class="sthead"><span class="stno">29nav63</span>The Flattening From Gravity Alone</h2>
+  <p data-pid="ec0861">Sarah has no arcs, only gravity: pendulums and dropping meters (16meas9) give g at the equator and at the pole, and the earth’s spin ω is known from the stars. From here on, the <i>spin share</i> m is the outward push of the spin at the equator, ω²a, over equator gravity.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the flattening from three numbers">
+m = \tfrac{\omega^2 a}{g_e} = \tfrac{(7.292 \times 10^{-5})^2 \times 6\,378\,137}{9.7803} @@ 
+m \approx 0.003468 @@ 
+\tfrac{g_p - g_e}{g_e} = \tfrac{9.8322 - 9.7803}{9.7803} \approx 0.005302 @@ 
+f \approx \tfrac52 m - \tfrac{g_p - g_e}{g_e} \approx 0.003367 @@ 
+\htmlClass{new}{f \approx \tfrac{1}{297}} @@ arcs and satellites: 1/298.26
+  </pre>
+  <p data-pid="20003d">Part of the rise toward the pole is the spin, which pushes outward at the equator and not at all at the pole; part is the shape, since a pole is nearer the centre. Why the two combine with exactly five halves needs the potential outside a spun, flattened earth, which obeys 33f’s averaging equation: rung 33 carries that step. The answer, to first order, is near enough to show the earth flattened before any arc was measured well.</p>
+  <p data-pid="902f97">Gravity-flattening technique: <b>for a spun oval whose surface is level, to first order the flattening and the share by which gravity rises from equator to pole add to five halves of the spin share: f + (g_p − g_e)/g_e = (5/2)ω²a/g_e, so gravity at two latitudes and the spin give the flattening without any arc.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·nav6.3.1</span><span class="ph understand">understand</span>How do gravity at the equator and at the pole, with the spin, give the flattening of the earth, and what two causes make gravity larger at the pole?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29nav64">
+  <h2 class="sthead"><span class="stno">29nav64</span>The Shell Height From the Potential</h2>
+  <p data-pid="d0f3f4">Claire wants the shell height of 21meas66 at a mark, from gravity alone. Gravity is uphill from a potential W (28p2): its slope in every direction is the pull in that direction. The level shell is one level set, W = W₀, and gravity is square to it (28m3). The reference oval has its own potential U, the one a smooth spun oval would have, chosen equal to W₀ on the oval.</p>
+  <p data-pid="7ce6b5">From here on, the <i>leftover potential</i> is T = W − U. At a point on the oval, W is W₀ + T. Going up, W falls by g for each metre (28p2), so the shell, where W is back to W₀, lies T/g above the oval.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one mark">
+W(\text{oval}) = W_0 + T @@ U = W₀ there
+W_0 + T - g\,N = W_0 @@ up by N to the shell
+N = \tfrac{T}{g} @@ first order (13)
+\htmlClass{new}{T = 294 \text{ m}^2/\text{s}^2:\ N \approx 30 \text{ m}} @@ g ≈ 9.81
+  </pre>
+  <p data-pid="540fa5">The leftover gravity of 21phys64, read over the whole earth, gives T, and so the shell. Gathering it from every point of the earth is an integral over the sphere whose form needs rung 33’s potentials (33l); satellites in pairs (21meas67) supply the long waves of T directly.</p>
+  <p data-pid="84359e">Shell-potential technique: <b>the level shell is the level set W = W₀ of the potential that gravity is uphill from; with U the potential of the reference oval, equal to W₀ on it, the shell lies N = T/g above the oval, where T = W − U is the leftover potential there.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·nav6.4.1</span><span class="ph understand">understand</span>Why does the leftover potential over gravity give the height of the level shell above the reference oval?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29nav65">
+  <h2 class="sthead"><span class="stno">29nav65</span>Heights That Water Agrees With</h2>
+  <p data-pid="5baa76">Randy levels a loop: up a 1000 m slope at 45° N, along the top to 48° N, down again and back along the plain. Level shells crowd where gravity is strong, since the potential falls by g for each metre, so between the same two shells he measures less climb in the north. His levelled heights do not close.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the loop">
+\text{up at } 45^\circ:\ 1000.000 \text{ m},\ \ g = 9.80626 @@ 
+\text{down at } 48^\circ:\ \tfrac{9806.26}{9.80897} = 999.724 \text{ m} @@ same two shells
+\text{levelled: } 0.276 \text{ m left over} @@ does not close
+\htmlClass{new}{\textstyle\sum g\,\Delta n = 9806.26 - 9806.26 = 0} @@ closes
+  </pre>
+  <p data-pid="75d0aa">Each levelled step Δn times the gravity measured there is a fall in potential, and the total of an uphill field round a loop is 0 (28p2). From here on, a mark’s <i>potential number</i> is the total of g Δn from the shell up to it, W₀ − W. Dividing by one fixed g, the value at 45°, gives a dynamic height; dividing by the average g down the plumb line, under the ground, gives the height above the sea of 21meas66.</p>
+  <p data-pid="0ddb53">Water flows from higher potential number to lower. The two ends of a still lake 330 km long, from 45° to 48° N, 180 m up, share one potential number and one dynamic height, but their heights above the sea differ by about 5 cm, because g differs. Levelling for canals and harbours is therefore carried in potential numbers.</p>
+  <p data-pid="ae574d">Potential-number technique: <b>multiply each levelled step by the gravity measured there and add, to get the fall in potential, which closes round every loop; a mark’s potential number is that total from the shell, its dynamic height the number over a fixed g, and its height above the sea the number over the average g down its plumb line; equal potential numbers, not equal heights, mean level water.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·nav6.5.1</span><span class="ph understand">understand</span>Why do levelled heights fail to close round a loop that runs north and south, and how does weighting each step by gravity cure it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29nav66">
+  <h2 class="sthead"><span class="stno">29nav66</span>The Lean of the Plumb Line</h2>
+  <p data-pid="920199">Mike sets a zenith telescope over a mark and reads its latitude and longitude from the stars (29nav3): these follow the plumb line. The mark’s latitude and longitude on the reference oval follow the oval’s upright. 21meas63 saw a mountain pull a plumb line aside; here the lean is measured and used.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one station at 48° N">
+\xi = \Phi - \varphi = 5.0\prime\prime @@ star less oval latitude
+\eta = (\Lambda - \lambda)\cos\varphi = 6.0\prime\prime \times 0.669 \approx 4.0\prime\prime @@ east part
+\text{toward heading } \alpha:\ \varepsilon = \xi\cos\alpha + \eta\sin\alpha @@ parts of a small tilt
+\htmlClass{new}{10 \text{ km north}:\ \Delta N \approx -10^4 \times \tfrac{5}{206\,265} \approx -0.24 \text{ m}} @@ one second: 1/206 265
+  </pre>
+  <p data-pid="efda07">The plumb line is square to the shell and the oval’s upright square to the oval, so the angle between them is the slope of the shell against the oval. Going a short distance s on heading α, the shell height changes by −ε s (21nav5’s small angles). Stations with both kinds of position along a line give the shell’s rise and fall between them: from here on, that is <i>levelling the shell by stars</i>. Longitude needs the cos φ, since a second of longitude is shorter by it.</p>
+  <p data-pid="a335f3">Plumb-lean technique: <b>the lean of the plumb line has a north part ξ, star latitude less oval latitude, and an east part η, the longitude difference times cos φ; along heading α it tilts by ε = ξ cos α + η sin α, and the shell height changes by −ε times the distance, so a chain of such stations traces the shell.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·nav6.6.1</span><span class="ph understand">understand</span>How do positions from the stars and from the reference oval give the lean of the plumb line, and how does that lean trace the rise and fall of the level shell?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29nav67">
+  <h2 class="sthead"><span class="stno">29nav67</span>From One Earth Model to Another</h2>
+  <p data-pid="be8a3d">Evita has a mark’s place in an old national survey and needs it in the satellite frame. From here on, an <i>earth model</i> is an oval with its centre and axes fixed in the earth; the two surveys used different ones. Written in the earth frame of 28nav2, the mark’s two sets of parts differ by a small shift, three small turns and a small change of scale.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one mark, metres">
+X = (4\,000\,000,\ 1\,000\,000,\ 4\,800\,000) @@ old frame
+T = (0.1,\ -0.2,\ 0.3),\ \ s = 10^{-6} @@ shift; scale
+\omega = (0,\ 0,\ 10^{-6}):\ \ \omega \times X = (-1.0,\ 4.0,\ 0) @@ turn about the axis (27k3)
+X\prime \approx X + T + sX + \omega \times X @@ products of small terms dropped
+\htmlClass{new}{X\prime - X \approx (3.1,\ 4.8,\ 5.1)} @@ about 7.7 m
+  </pre>
+  <p data-pid="f4ffab">Turns do not swap in general (28nav4), but a turn by a tiny angle moves X by ω × X, and the products of two tiny turns are smaller than the instruments can see, so three small turns add like arrows. The seven numbers are fitted to marks known in both models. A second form changes latitude, longitude and height directly from the shift and the change of a and f.</p>
+  <p data-pid="7e2112">Model-change technique: <b>to move earth-frame parts from one earth model to another, add a shift T, a scale share s times X, and a small turn ω × X, to first order in the small numbers: X′ ≈ X + T + sX + ω × X; three small turns then add as one arrow ω, and the seven numbers are fitted to marks known in both models.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·nav6.7.1</span><span class="ph understand">understand</span>Why can three small turns between two earth models be added as one arrow, and what seven numbers carry a place from one model to the other?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29nav68">
+  <h2 class="sthead"><span class="stno">29nav68</span>The Shortest Route on the Oval</h2>
+  <p data-pid="f21a4f">Jean wants the distance between two survey marks on the oval to a millimetre. On the sphere, 29nav2 found cos φ sin h kept along a great circle. On any spun surface the radius from the axis times the sine of the heading is kept along a shortest path (29math36). On the oval that radius is x = a cos β, where tan β = (1 − f) tan φ.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the oval’s kept number">
+x = a\cos\beta \text{ along the shortest path} @@ (29math36)
+\cos\beta\,\sin h = \text{one value} @@ the sphere’s rule in β
+45^\circ:\ \beta = \arctan(0.99665) \approx 44.90^\circ @@ 
+  </pre>
+  <p data-pid="f85036">So draw each point on a sphere of radius 1 at latitude β: the path’s headings match those of a great circle there, and 29m’s triangles solve it. The distance and the longitude gap differ from the sphere’s by small series in the flattening. The longitude gap is not known on the sphere at the start, so guess it equal to the oval’s, solve the triangle, correct it, and repeat until it stops changing; a few steps give a millimetre, except for points nearly opposite.</p>
+  <pre class="lines" data-k="ember" data-label="this page: equator to pole along a meridian">
+\textstyle\int_0^{\pi/2} M\,d\varphi \approx a\int_0^{\pi/2}(1 - 2f + 3f\sin^2\varphi)\,d\varphi @@ footing 1
+= a\tfrac{\pi}{2}\big(1 - \tfrac{f}{2}\big) \approx 10\,001.96 \text{ km} @@ first order
+\htmlClass{new}{\text{a ball of } 6371 \text{ km}:\ 10\,007.54 \text{ km}} @@ 5.6 km out
+  </pre>
+  <p data-pid="1402ad">Oval-route technique: <b>along a shortest path on a spun oval, cos β sin h is kept, with β the latitude for which tan β = (1 − f) tan φ; so the path is a great circle on a sphere of latitudes β, solved by spherical triangles, with distance and longitude corrected by series in the flattening and the longitude gap found by repeated correction.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·nav6.8.1</span><span class="ph understand">understand</span>What number is kept along a shortest path on a spun oval, and how does that let the sphere’s triangles find the path, step by step?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29nav69">
+  <h2 class="sthead"><span class="stno">29nav69</span>Moves to Watch Out For</h2>
+  <p data-pid="9325df">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{longer degree near the pole, so a sharper bend}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a longer degree is a larger radius: the bend is gentlest there (29nav61)
+\text{one radius of bend at each point}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the meridian bends with M, east to west with N (29nav61)
+\text{find the centre of mass before swinging}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; equal beats make only the gap between the edges count (29nav62)
+\text{gravity grows poleward only from the spin}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the shape adds to it: f and the rise share (5/2)m (29nav63)
+\text{levelled heights close round any loop}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; shells crowd where g is strong; weight each step by g (29nav65)
+\text{the ball of mean radius is good to a metre}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it is out by kilometres on long lines; use the oval’s kept number (29nav68)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·nav6.9.1</span><span class="ph understand">understand</span>Which move above adds levelled steps without regard to gravity, and why does weighting each step by gravity make the total close round a loop?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">29·nav6.10.1</span><span class="tagq">do</span>Choose two latitudes and find the length of a degree of latitude and of longitude at each on the reference oval, using both radii of bend.</div>
+  <div class="chq"><span class="chid">29·nav6.10.2</span><span class="tagq">make</span>Make a reversible pendulum on paper: choose a bar and two edge distances with equal beats, and check that the gap between the edges gives the beat of a simple pendulum.</div>
+  <div class="chq"><span class="chid">29·nav6.10.3</span><span class="tagq">converse</span>Level water has one potential number all over. Decide whether two places with one dynamic height must have one height above the sea, and give a reason.</div>
+  <div class="chq"><span class="chid">29·nav6.10.4</span><span class="tagq">edge</span>Say what the oval-route method meets for two points nearly opposite each other on the earth, and why the repeated correction may fail there.</div>
+  <div class="chq"><span class="chid">29·nav6.10.5</span><span class="tagq">open</span>Gravity, arcs and satellites now agree on the flattening to a few parts in a million. Say what you would measure to decide whether the level shell is still changing, and how fast a change you could detect.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r29nav5.html">← 29·nav5 · how much does a map stretch at each point?</a><a href="r29nav7.html">29·nav7 · how do you work out routes and middles on a globe? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="c3a0fb">M is the <b>meridional radius of curvature</b> and N the <b>prime vertical radius of curvature</b>; e is the <b>eccentricity</b>, a degree of latitude a <b>meridian arc</b>, and measuring it <b>arc measurement</b>, which fixes the <b>figure of the Earth</b>. The two-edged bar is <b>Kater’s reversible pendulum</b>, k its <b>radius of gyration</b>, a solid swung from an edge a <b>physical</b> or <b>compound pendulum</b>, and I = I_c + Mh² the <b>parallel axis rule</b> (Steiner’s rule). The gravity-flattening relation is <b>Clairaut’s formula</b> for gravity, with m the ratio of centrifugal to gravitational acceleration at the equator; the formula for gravity on the oval is <b>normal gravity</b> (the <b>Somigliana formula</b>). W is the <b>geopotential</b>, the level shell the <b>geoid</b>, U the <b>normal potential</b>, T the <b>disturbing potential</b>, and N = T/g <b>Bruns’s formula</b>; gathering T from gravity over the earth is <b>Stokes’s integral</b>. The potential number is the <b>geopotential number</b>, dynamic height and height above the sea are <b>dynamic</b> and <b>orthometric height</b>, and the average g down the plumb line is estimated by <b>Helmert’s</b> method; the loop’s leftover is the <b>orthometric correction</b>. The plumb line’s lean is the <b>deflection of the vertical</b>, ξ and η its <b>components</b>, star positions <b>astronomical latitude and longitude</b>, and levelling the shell by stars <b>astro-geodetic levelling</b>. An earth model is a <b>geodetic datum</b>; the seven-number move is the <b>Helmert transformation</b>, its alternative in latitude and longitude the <b>Molodensky transformation</b>. β is the <b>reduced</b> or <b>parametric latitude</b>, the kept number <b>Clairaut’s relation</b>, the sphere of latitudes β the <b>auxiliary sphere</b>, and the repeated method <b>Vincenty’s formulae</b>, direct and inverse; the newer method that also works near opposite points is <b>Karney’s</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="843717">Isaac Newton argued in 1687 that a spinning earth is flattened at the poles, and Jean Richer’s pendulum clock ran slow near the equator in 1672. Expeditions to Lapland and to Peru measured arcs in the 1730s and 1740s. Alexis Clairaut published the gravity-flattening relation in 1743. Henry Kater measured gravity with his reversible pendulum in 1817 and 1818, building on an idea of Gaspard de Prony and of Johann Bohnenberger. Carl Friedrich Gauss described the level surface of the earth in 1828, Johann Benedict Listing named it the geoid in 1873, Heinrich Bruns gave N = T/g in 1878, and George Gabriel Stokes his integral in 1849. Friedrich Robert Helmert wrote the standard work on geodesy in 1880 and 1884. Mikhail Molodensky gave his transformation in the 1950s. Thaddeus Vincenty published his formulae in 1975, and Charles Karney his method in 2013.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>27·crypt3 · Where Can a Chain of Blocks Be Bent?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r27comp3.html">← 27·comp3 how does a screen shade a scene?</a><a href="r27econ2.html">next: 27·econ2 can a grid of numbers say what everything is really worth? →</a></p>
+  <div class="tags"><span class="tag vcls">modern ciphers</span><span class="tag crypt">27·crypt3 · cryptography</span></div>
+  <h1>Where Can a Chain of Blocks Be Bent?</h1>
+  <p data-pid="9745e5">Where can a chain of blocks be bent? 20·crypt2 fed a message to a block cipher one block at a time and chained the blocks so that equal ones look different (20crypt25), and 27·crypt2 showed that a hidden message can still be changed (27crypt21) and built a tag from a polynomial. This page uses the block cipher two more ways. Run on a count, or on its own output, it makes a stream of key bits for 9·crypt’s pad. Run as a chain whose last block is kept, it makes a tag. Each way has a place where it bends: a count used twice, a stream that walks round a loop, a flipped bit that passes straight through, and a tag that can be joined onto a second message unless its last block is keyed apart. Everything here runs on toy blocks of 4 bits.</p>
+  <p class="gesture" data-pid="505484">A block cipher only scrambles one block; how the blocks are fed to it decides what it does. Feed it something that never repeats and add what comes out: a stream. Feed it the message as a chain and keep the end: a tag. Then ask what a stranger without the key can still do: reuse a pad, flip a bit, or carry one chain on into another. Close each gap with a rule: a count that never repeats, a tag on every message, a key for the last block alone.</p>
+</header>
+
+<section class="class step" data-step="27crypt31">
+  <h2 class="sthead"><span class="stno">27crypt31</span>A Count, Scrambled, Makes a Stream</h2>
+  <p data-pid="0e67c6">Joy keeps her notes in one long file on a laptop, scrambled with a key. With 20·crypt2’s chaining (20crypt25), changing one block early in the file changes every scrambled block after it, and the blocks must be scrambled one after another. So she does not feed the notes to the cipher at all. She scrambles a count and adds each output to one block of notes, without carry (9crypt2). On the toy, the key picks a shuffle E of the sixteen 4-bit blocks (20crypt21). Each count block holds the file’s number in its top two bits and the block’s place in its bottom two.</p>
+  <pre class="lines" data-k="ember" data-label="this page: toy blocks, count mode">
+\text{count: } 01\,00,\ \ 01\,01,\ \ 01\,10 @@ file 01, places 00 to 10
+E:\ 1101,\ \ 1110,\ \ 0001 @@ from the key’s shuffle
+p:\ 1011,\ \ 0110,\ \ 1110 @@ Joy’s notes
+\htmlClass{new}{c = p \oplus E:\ 0110,\ 1000,\ 1111} @@ what is stored
+  </pre>
+  <p data-pid="84b6a3">To read, she makes the same outputs and adds them again: adding twice gives back (20crypt22). E is only ever run forward, so no undo is needed, and each block can be scrambled or read alone, in any order. From here on, the <i>count mode</i> is this way of running a block cipher, and the <i>key stream</i> is the list of outputs added to the message.</p>
+  <p data-pid="4de6c3">The count must never repeat under one key. Say Joy starts a second file and gives it the number 01 again. Both files get the same key stream, and their stored blocks added together give the two files of notes added together, with the key gone: 9crypt6’s pad used twice.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the count used twice">
+p':\ 0011,\ \ 1100,\ \ 0101 @@ second file, number 01 again
+c':\ 1110,\ \ 0010,\ \ 0100 @@ the same key stream added
+c \oplus c' = 1000,\ 1010,\ 1011 @@ the key stream cancels
+\htmlClass{new}{c \oplus c' = p \oplus p'} @@ the pad used twice (9crypt6)
+  </pre>
+  <p data-pid="1cc280">Count technique: <b>scramble a count that never repeats under one key, and add the outputs to the message block by block; the undo is the same adding, the scramble runs only forward, every block stands alone, and a count used twice under one key is a pad used twice.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·crypt3.1.1</span><span class="ph understand">understand</span>Why does the count mode need its block cipher only forward, and what does a stranger learn when a count is used twice under one key?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27crypt32">
+  <h2 class="sthead"><span class="stno">27crypt32</span>Feeding the Output Back</h2>
+  <p data-pid="13dc1d">Terry’s weather station sends readings to Claire over radio. They share a key and a starting block v, sent openly. The station scrambles v, then scrambles that output, and so on, and adds each output to a block of readings. The key stream does not depend on the readings, so the station can make it before the readings exist. From here on, this is the <i>self-feeding mode</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: self-feeding from 0000">
+s_1 = E(v),\ \ s_i = E(s_{i-1}) @@ the key stream
+v = 0000:\ 1001,\ 0100,\ 1101,\ 0000 @@ s₁ to s₄
+\htmlClass{new}{s_5 = E(0000) = 1001 = s_1} @@ back to the start
+  </pre>
+  <p data-pid="513567">The key stream is the walk v, E(v), E(E(v)), and so on, and the shuffle E has an order (19b5), so the walk comes back to v and runs round the same loop again. Blocks one loop apart share a pad. The toy loop has four blocks. With 128-bit blocks a loop that short is very unlikely, but it is chance, not design, that keeps it away, so the stream is restarted with a fresh v long before.</p>
+  <p data-pid="714895">In the <i>sent-feeding mode</i> the station scrambles the last sent block instead, starting from v. A crackle that flips one bit of a sent block flips the same bit of that reading, garbles the next block, which was fed from it, and then the link is right again by itself. In the count mode and the self-feeding mode a flipped sent bit flips exactly that bit of the message and nothing else, as in 27crypt21: only a tag can catch it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: sent-feeding, one bit flipped">
+c_i = p_i \oplus E(c_{i-1}),\ \ c_0 = v @@ v = 0000
+p:\ 1011,\ 0110,\ 1110,\ 0001 @@ readings
+c:\ 0010,\ 1001,\ 1010,\ 0100 @@ sent
+c_2 \to 0001:\ 1011,\ 1110,\ 0110,\ 0001 @@ read, top bit of c₂ flipped
+\htmlClass{new}{\text{block 2 one bit, 3 garbled, 4 right}} @@ 
+  </pre>
+  <p data-pid="e02868">Feedback technique: <b>a block cipher becomes a stream by feeding it its own last output, which gives a key stream fixed in advance that runs round one loop of the shuffle, or by feeding it the last sent block, which ties the stream to what was sent, so that a changed block spoils only itself and the next; in every stream mode a flipped sent bit flips the same bit of its message block, and the scramble runs only forward.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·crypt3.2.1</span><span class="ph understand">understand</span>How do the two feedback modes differ in what they feed back, and what does each do with a block changed on the way?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27crypt33">
+  <h2 class="sthead"><span class="stno">27crypt33</span>A Chain’s Last Block as a Tag, and Two Tags Joined</h2>
+  <p data-pid="162ed4">Claire’s greenhouse controller takes commands over the same radio. It need not hide them, but it must refuse any command Claire did not send. So each command carries a tag: run 20·crypt2’s chaining on the command, starting from the zero block, and keep only the last scrambled block. From here on, that last block is the <i>chain tag</i>. On the toy, commands of one block are enough to show what goes wrong.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the chain tag">
+x_1 = E(m_1),\ \ x_i = E(x_{i-1} \oplus m_i) @@ chaining from 0000
+t = x_n @@ only the last block is sent
+m = 0110:\ \ t = E(0110) = 0001 @@ one command
+\htmlClass{new}{m' = 1011:\ \ t' = E(1011) = 0110} @@ another
+  </pre>
+  <p data-pid="e00621">The chain starts from the zero block, not a fresh one: a fresh start sent openly could be changed along with the first block so that the two changes cancel. Every block of the command reaches the tag through E, and Mike, without the key, cannot make a tag. Yet he can join two that he has seen.</p>
+  <p data-pid="c9e714">Mike has seen m and m′ with their tags. He sends the two-block command m, then m′ ⊕ t, with the tag t′. The controller runs the chain: after m it holds t, adds the second block, and t cancels, leaving E(m′), which is t′.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two tags joined">
+m_2 = m' \oplus t = 1011 \oplus 0001 = 1010 @@ the second block
+x_1 = E(0110) = 0001 = t @@ the chain after m
+x_2 = E(0001 \oplus 1010) = E(1011) @@ t cancels
+\htmlClass{new}{x_2 = 0110 = t'} @@ accepted, never sent by Claire
+  </pre>
+  <p data-pid="398dcf">Join technique: <b>the last block of a chain from the zero block tags a message soundly only when every message has the same agreed number of blocks; when lengths may vary, a seen message with tag t, followed by a second seen message whose first block has t added, carries the second message’s tag, so two tags make a third.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·crypt3.3.1</span><span class="ph understand">understand</span>How can two messages with their chain tags be joined into a new message whose tag is already known, and what rule about lengths stops the join?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27crypt34">
+  <h2 class="sthead"><span class="stno">27crypt34</span>A Key for the Last Block Only</h2>
+  <p data-pid="3de8e9">Claire’s controller keeps the chain but treats the last block apart. From the key it makes one secret block L, the scramble of the zero block, and doubles it to get K₁. K₁ is added into the last block only, just before its scramble. A command whose last block is short is filled out with a 1 and then 0s and gets K₂, K₁ doubled again, so a filled-out command never shares a tag with a full one that happens to end the same way. From here on, to <i>double</i> a block is to shift its bits one place toward the top, dropping the top bit, and, if that bit was 1, to add a fixed block: 0011 on the toy, and 10000111 at the low end for 128-bit blocks. Rung 44’s finite fields (44g) show that doubling is a multiplication.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the last-block keys">
+L = E(0000) = 1001 @@ from the key alone
+K_1 = 0010 \oplus 0011 = 0001 @@ shift; the top bit was 1
+K_2 = 0010 @@ shift; the top bit was 0
+\htmlClass{new}{t = E(x_{n-1} \oplus m_n \oplus K_1)} @@ the last block only
+  </pre>
+  <p data-pid="803a62">The two commands now carry new tags, T and T′, and Mike tries the same join, adding T into the first block of m′.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the join tried again">
+T = E(0110 \oplus 0001) = E(0111) = 0010 @@ tag of m
+T' = E(1011 \oplus 0001) = E(1010) = 0101 @@ tag of m′
+x_1 = E(0110) = 0001 \ne T @@ an inner block gets no K₁
+E(0001 \oplus 1001 \oplus 0001) = 0100 @@ second block m′ ⊕ T, then K₁
+\htmlClass{new}{0100 \ne 0101 = T'} @@ refused
+  </pre>
+  <p data-pid="ba0def">The join needed the value the chain carries out of m, which is E(m). The tag shows E(m ⊕ K₁) instead, and K₁ comes from the key, so Mike cannot get from one to the other. Last-block technique: <b>add a secret block, made from the key by scrambling the zero block and doubling, into the last block only, just before its scramble, with a second such block when the last block was filled out; then a tag is never the value a longer message chains on from, the join fails, and one key tags messages of any length for the price of one extra scramble per key.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·crypt3.4.1</span><span class="ph understand">understand</span>Why does adding a secret block into the last block alone stop the join of two tags, and why does a filled-out last block get a different secret block?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27crypt35">
+  <h2 class="sthead"><span class="stno">27crypt35</span>Moves to Watch Out For</h2>
+  <p data-pid="f466b8">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{each file restarts its count at the same value}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; two files then share a key stream, and their sum gives the sum of the messages (27crypt31)
+\text{read the count mode by undoing } E\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; both ends scramble the count forward and add; no undo is used (27crypt31)
+\text{the self-fed stream never repeats}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it walks round one loop of the shuffle and comes back to its start (27crypt32)
+\text{a flipped sent bit garbles its block, so it shows}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; in a stream mode it flips exactly that bit of the message; only a tag catches it (27crypt32)
+\text{the chain’s last block tags any length}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a tag added into the next message’s first block joins two tags into a forgery (27crypt33)
+\text{add the last-block key into every block}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; it goes into the last block only, so a tag is never the value a longer message chains on from (27crypt34)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·crypt3.5.1</span><span class="ph understand">understand</span>Which move above treats the last block of a chain as a tag for messages of any length, and how is the forgery built?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">27·crypt3.6.1</span><span class="tagq">do</span>Choose a small block shuffle of your own and a starting block, run the self-feeding mode until its key stream comes back, and say which message blocks then share a pad.</div>
+  <div class="chq"><span class="chid">27·crypt3.6.2</span><span class="tagq">make</span>Make a forgery for the plain chain tag from a pair of seen messages of more than one block each, and check its tag by running the chain yourself.</div>
+  <div class="chq"><span class="chid">27·crypt3.6.3</span><span class="tagq">converse</span>The plain chain tag can be forged when messages of different lengths are allowed. Decide whether the join still works when every message must have the same agreed number of blocks, and say what the join needs that such a rule forbids.</div>
+  <div class="chq"><span class="chid">27·crypt3.6.4</span><span class="tagq">edge</span>In the sent-feeding mode, say what the reader gets if a whole sent block is lost on the way, not changed, and how many blocks after the gap come out wrong before the link is right again.</div>
+  <div class="chq"><span class="chid">27·crypt3.6.5</span><span class="tagq">open</span>Every argument that these modes are safe assumes that the block cipher behaves like a shuffle chosen at random. Nobody has proved this of any real block cipher. Say what such a proof would have to show, and why trying many inputs can never settle it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r27comp3.html">← 27·comp3 · how does a screen shade a scene?</a><a href="r27econ2.html">27·econ2 · can a grid of numbers say what everything is really worth? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="0422ea">The count mode is <b>counter mode</b> (CTR), its count block a <b>nonce</b> joined to a <b>counter</b>, and the key stream the <b>keystream</b>. The self-feeding mode is <b>output feedback</b> (OFB) and the sent-feeding mode <b>cipher feedback</b> (CFB), with v the <b>initialization vector</b>. These modes turn a block cipher into a <b>stream cipher</b>: CTR and OFB are <b>synchronous</b>, CFB <b>self-synchronizing</b>. A count used twice is <b>nonce reuse</b>, which gives a <b>two-time pad</b>; a flip passing straight through is <b>malleability</b>, and a changed block spoiling the next is <b>error propagation</b>. The chain tag is <b>CBC-MAC</b>, a <b>message authentication code</b> built on <b>cipher block chaining</b>; the join is its forgery on <b>variable-length messages</b>. The tag with a key for the last block is <b>CMAC</b>, also called <b>OMAC1</b>, of the <b>One-key MAC</b> family; K₁ and K₂ are its <b>subkeys</b>, doubling is multiplication by x in the field <b>GF(2ⁿ)</b>, and filling out with a 1 and then 0s is <b>bit padding</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="4250b0">Electronic codebook, chaining, cipher feedback and output feedback were published together in 1980 as the standard modes of the 1977 cipher, in FIPS 81. Whitfield Diffie and Martin Hellman proposed counter mode in 1979, and it joined the standard list in 2001, in NIST SP 800-38A. Chain tags were standardised in 1985, in FIPS 113, and Mihir Bellare, Joe Kilian and Phillip Rogaway proved in 1994 that they are sound for messages of one agreed length, if the block cipher is. John Black and Phillip Rogaway keyed the last block apart with extra keys in 2000; Tetsu Iwata and Kaoru Kurosawa made the extra keys from the one key in 2003; and NIST adopted their design as CMAC in 2005, in SP 800-38B.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

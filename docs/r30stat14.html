@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30·stat14 · How Do You Design a Fair Experiment on People?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r30stat13.html">← 30·stat13 where do you draw the line between a match and a miss?</a><a href="r30stat15.html">next: 30·stat15 how do you run a fair trial? →</a></p>
+  <div class="tags"><span class="tag vcls">design of experiments</span><span class="tag stat">30·stat14 · statistics</span></div>
+  <h1>How Do You Design a Fair Experiment on People?</h1>
+  <p data-pid="084bd0">How do you design a fair experiment on people? People are not field plots. They guess what the study wants, they try harder when watched, they get better at the test by taking it, and they bore of a picture shown twice. A design that ignores this measures the guessing, the watching and the practice along with the effect. This page reads classic experiments on people as designs, with 30q’s intervals and 30v3’s fair split, adds the arm that soaks up being watched, builds the looking test that infants can answer, reads a two by two table whose lines cross, runs a memory of a few slots with a die, and tells adding from averaging by whether lines run parallel.</p>
+  <p class="gesture" data-pid="e80b33">For each study ask: compared with what, chosen by whom, and what else differed between the arms? Then build an arm for each rival: one that gets the attention but not the treatment, one that sees the same picture again, one that is tested at the other delay. The effect is read as a difference of differences, and its spread adds up from the spreads of the cells.</p>
+</header>
+
+<section class="class step" data-step="30stat141">
+  <h2 class="sthead"><span class="stno">30stat141</span>Shares That Bend to a Group</h2>
+  <p data-pid="f748e4">In a classic study of the early 1950s, a student sat at a table with seven others and said aloud which of three lines matched a given line. The task was easy: people judging alone almost never erred. But the others were actors, and on twelve of the trials they all gave the same wrong answer first.</p>
+  <p data-pid="65625f">From here on, a <i>giving-in share</i> is the share of people who give the group’s wrong answer. Count people, not trials: one person’s twelve answers are not twelve separate tries (8stat57), so the interval of 30q is built on the number of people.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the share who gave in at least once">
+\hat p = \tfrac{37}{50} = 0.74 @@ people, not answers
+1.96\sqrt{\tfrac{0.74 \times 0.26}{50}} \approx 0.12 @@ the bell-cover technique (30q)
+\htmlClass{new}{0.62 \text{ to } 0.86} @@ judging alone: almost none
+  </pre>
+  <p data-pid="3fb71c">Later runs changed one thing at a time. With one actor, few gave in; with two, more; with three, about as many as with fifteen. When one actor broke ranks and gave the right answer, giving in fell to about a quarter of its level. Each run is an arm, and the arm judging alone is the comparison that makes the rest mean anything.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>arm</th><th>giving-in share, about</th></tr>
+    <tr><th>judging alone</th><td>under 1 in 100</td></tr>
+    <tr><th>one actor</th><td>3 in 100</td></tr>
+    <tr><th>two actors</th><td>14 in 100</td></tr>
+    <tr><th>three or more actors</th><td>32 in 100</td></tr>
+    <tr><th>one actor breaks ranks</th><td>6 in 100</td></tr>
+  </table></div>
+  <p data-pid="132dd9">Group-arm technique: <b>read a study on people as a set of arms that differ in one thing each; give each arm its share with an interval built on the number of people, compare every arm with the arm that lacks the pressure, and watch how the share moves as one thing changes.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat14.1.1</span><span class="ph understand">understand</span>Why is the interval for a giving-in share built on the number of people rather than the number of answers, and what does the arm without pressure add?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat142">
+  <h2 class="sthead"><span class="stno">30stat142</span>What Each Design Left Out</h2>
+  <p data-pid="963052">In another classic study, young children could eat one treat now or two if they waited alone for some minutes. Years later, children who had waited longer did better at school. But nobody chose who waited: the wait was watched, not assigned (30v1), and the children all came from one university nursery. A later run with about nine hundred children from many homes found the link about half as large, and mostly gone once home background was allowed for.</p>
+  <p data-pid="9d392d">A third run assigned something. Before the treat task, children met an adult who either kept a small promise or broke it, chosen by draw (30v3). Those who met the promise-keeper waited about four times as long. Waiting, it seems, is partly a sound guess about whether the second treat will come.</p>
+  <p data-pid="6ec3ae">Missing-control technique: <b>for each study ask whether the sample was picked so that it leans (30v2), whether the people running it could steer who got what or let their hopes show, and whether there was a comparison arm at all; a link between a watched trait and a later result is not an effect until an arm is drawn.</b></p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>design</th><th>what it lacked</th></tr>
+    <tr><th>treat wait, followed up</th><td>a drawn arm; a varied sample</td></tr>
+    <tr><th>students acting as lodgers at home</th><td>any comparison arm</td></tr>
+    <tr><th>one written case per reader</th><td>nothing, if the version is drawn</td></tr>
+  </table></div>
+  <p data-pid="731288">The same questions sort other classic designs. Students once acted as polite lodgers in their own family homes and wrote down how their families reacted. With no family left alone to compare against, that was a demonstration of unwritten rules, not a measure of an effect. A written-case study goes the other way: each reader gets one short story, and a draw picks which version, so the versions differ only in what the story changed.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat14.2.1</span><span class="ph understand">understand</span>What three things should be asked of a classic experiment on people before its result is believed, and why is a watched link not yet an effect?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat143">
+  <h2 class="sthead"><span class="stno">30stat143</span>Being Watched Is a Treatment</h2>
+  <p data-pid="a1e427">Terry’s workshop tries a new bench layout. Fitters work faster after the change, but they also know they are in a study, and a visitor with a clipboard comes round twice a day. Being watched can raise output on its own. So a fair draw (30v3) splits the fitters into three arms: new layout with visits, old layout with the same visits, and old layout with no visits.</p>
+  <pre class="lines" data-k="ember" data-label="this page: parts an hour, before and after">
+\text{layout and visits: } 40 \to 48 @@ change 8
+\text{visits only: } 40 \to 45 @@ change 5
+\text{neither: } 40 \to 41 @@ change 1
+8 - 5 = 3 @@ the layout
+\htmlClass{new}{5 - 1 = 4} @@ being watched
+  </pre>
+  <p data-pid="e1b8fc">A two-arm study against the third arm alone would have credited the layout with 7. From here on, an <i>attention arm</i> is an arm that gets everything the treated arm gets except the treatment itself. The comparison is 13stat31’s change of changes, now between two drawn arms, and 13stat33’s rule that being tested is a rival is its close cousin.</p>
+  <p data-pid="5b4069">Attention-arm technique: <b>to separate a treatment from the effect of being studied, add an arm that gets the same attention without the treatment; the treatment’s effect is the treated arm’s change less the attention arm’s change, and the effect of being studied is the attention arm’s change less the untouched arm’s.</b></p>
+  <p data-pid="e92446">The same trap has other faces. People guess what the study wants and give it; they tell a friendly asker what pleases; a teacher told that some pupils will bloom gives them more time, and they bloom. The cure is to keep the guess from mattering: an attention arm, an asker who does not know the arms, and a draw nobody can see (30v3’s blinding).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat14.3.1</span><span class="ph understand">understand</span>What does an attention arm get, and how are the treatment’s effect and the effect of being studied each read from three arms?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat144">
+  <h2 class="sthead"><span class="stno">30stat144</span>Bored, Then Surprised</h2>
+  <p data-pid="db6ab1">An infant cannot say whether two pictures look different. But infants look longer at what is new. Show one picture again and again, and the looking time falls. From here on, the <i>bored line</i> is a set share of the looking at the start, here half the average of the first three showings; once looking falls below it, the picture is switched.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one infant brought to the bored line">
+\text{first three: } 12,\ 10,\ 8 \text{ s} @@ average 10 s
+\text{bored line} = \tfrac12 \times 10 = 5 \text{ s} @@ 
+\htmlClass{new}{\text{next three average under } 5 \text{ s: switch}} @@ 
+  </pre>
+  <p data-pid="cdc419">If looking jumps back for the new picture, the infant told the two apart. But stopping at a low point invites 13stat8’s drift back: the next look would rise a little anyway. So a fair draw sends half the infants to a new picture and half to the same one again, and the test is the gap between the two groups’ recoveries (30s2).</p>
+  <pre class="lines" data-k="ember" data-label="this page: recovery of looking, two drawn groups">
+\text{new picture: } 4.0 \text{ s, width } 0.8 @@ 
+\text{same picture: } 1.5 \text{ s, width } 0.7 @@ drift back alone
+\tfrac{4.0 - 1.5}{\sqrt{0.8^2 + 0.7^2}} \approx 2.35 @@ the two-sample technique (30s2)
+\htmlClass{new}{2.35 > 1.96} @@ told apart
+  </pre>
+  <p data-pid="403b37">Bored-line technique: <b>show one thing until looking falls below a set share of its start, then show a new thing to one drawn group and the same thing to another; the infants told the two apart when the new group’s looking recovers by more than the same group’s, by a two-sample test.</b> Animal learning uses the same two arms: a signal met often before is learned more slowly later, which shows only against a group that never met it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat14.4.1</span><span class="ph understand">understand</span>Why does a bored-line study need a group shown the same thing again, and what does a larger recovery in the new group show?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat145">
+  <h2 class="sthead"><span class="stno">30stat145</span>When the Lines Cross</h2>
+  <p data-pid="4b06df">Sarah’s class reads a passage. Half, by draw, read it again; half write down all they recall instead, with no book. Then half of each half sit a test after five minutes, half after a week. That is four drawn cells, two choices crossed.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th></th><th>after five minutes</th><th>after a week</th></tr>
+    <tr><th>read again</th><td>81</td><td>42</td></tr>
+    <tr><th>recall instead</th><td>75</td><td>56</td></tr>
+  </table></div>
+  <p data-pid="b64122">After five minutes reading again wins by 6; after a week recalling wins by 14. Drawn as two lines across the two delays, they cross. From here on, the <i>crossing gap</i> is the advantage at one level less the advantage at the other: the same difference of differences as the attention arm’s.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the crossing gap and its width">
+(56 - 42) - (75 - 81) = 20 @@ recall gains 20 points from short to long
+\text{each cell average: width } 3 @@ 
+\sqrt{3^2 + 3^2 + 3^2 + 3^2} = 6 @@ independent spreads add (30g)
+\htmlClass{new}{20 \pm 1.96 \times 6 = 8 \text{ to } 32} @@ clear of 0
+  </pre>
+  <p data-pid="075cca">Crossing technique: <b>in a two by two experiment, the effect of one choice may depend on the other; measure that by the crossing gap, the effect at one level less the effect at the other, whose spread is the sum of the four cells’ spreads; when the lines cross, a short test alone would rank the choices the wrong way round.</b> Practice that is harder now, mixed, or spaced, often loses at once and wins later in just this way.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat14.5.1</span><span class="ph understand">understand</span>What is the crossing gap of a two by two experiment, how is its spread found, and why can a short delay alone rank two ways of studying wrongly?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat146">
+  <h2 class="sthead"><span class="stno">30stat146</span>A Memory With a Few Slots</h2>
+  <p data-pid="51ffb0">Recall of a word list is high at both ends (17bio157). One model says why. Words pass through a store of a few slots. Once the slots are full, each new word bumps a word chosen at random. While a word sits in a slot, it has a chance each step of being copied into lasting memory.</p>
+  <p data-pid="d27659">Jean runs it by hand with three slots and a die: 1 or 2 bumps the word in slot one, 3 or 4 slot two, 5 or 6 slot three. A word that arrives once the slots are full is bumped at each new arrival with chance one in three, so by 15stat31’s fresh-try technique it is held for 3 steps on average.</p>
+  <pre class="lines" data-k="ember" data-label="this page: average steps held, three slots">
+\text{first word: } 2 + 3 = 5 @@ two free steps while the slots fill
+\text{second word: } 1 + 3 = 4 @@ 
+\text{third word onward: } 3 @@ the flat middle
+\text{last word: in a slot at the end} @@ chance 1
+\htmlClass{new}{\text{one before: } \tfrac23,\ \text{two before: } \tfrac49} @@ still in a slot at the end
+  </pre>
+  <p data-pid="b41ce1">If each step held adds a small share c to the chance of later recall, the average-adds technique (30g) gives about 5c, 4c, then 3c down the list: higher at the start. The last few words are still in the slots when the list ends, and come out at once: higher at the end. Fill the pause after the list, and the slots empty while the start stays.</p>
+  <p data-pid="085312">Slot-store technique: <b>a store of r slots in which each new word bumps a word at random holds a word for r steps on average once full, and longer for the words that arrived while it filled; with recall rising with steps held, and the last words still held at the end, recall bows up at both ends of the list.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat14.6.1</span><span class="ph understand">understand</span>How does a store of a few slots, with random bumping, give recall that is high at both ends of a list, and which end does a filled pause remove?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat147">
+  <h2 class="sthead"><span class="stno">30stat147</span>Adding, Multiplying or Averaging</h2>
+  <p data-pid="f5d6d8">Claire asks tasters to rate a soup from two written facts: a cook’s report of its taste and its price. Each taster gets one version, drawn, as in footing 2’s written cases, and the three reports are crossed with three prices. Draw the average rating against the report, one line for each price.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th></th><th>poor report</th><th>fair report</th><th>good report</th></tr>
+    <tr><th>high price</th><td>2</td><td>4</td><td>7</td></tr>
+    <tr><th>middle price</th><td>3</td><td>5</td><td>8</td></tr>
+    <tr><th>low price</th><td>4</td><td>6</td><td>9</td></tr>
+  </table></div>
+  <p data-pid="23f099">The lines run parallel: each step down in price adds one point at every report. Parallel lines mean the two facts are added. Had the lines fanned out, so that a lower price lifted a good soup by more points than a poor one, the two facts would be multiplied.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three shapes, three rules">
+\text{gaps between lines equal} @@ adding
+\text{gaps grow in step with the other fact} @@ multiplying
+\htmlClass{new}{\text{a one-fact line crosses the two-fact lines}} @@ averaging
+  </pre>
+  <p data-pid="0c0884">Averaging shows by a crossing. Add a fair report to a good one: if facts are added, the rating rises; if averaged, it falls toward fair. So the line for one fact alone crosses the lines for two facts. Shape technique: <b>cross two facts, draw the average judgement against one with a line for each level of the other, and read the rule: parallel lines mean the facts are added, a fan means they are multiplied, and a one-fact line crossing the two-fact lines means they are averaged.</b> Testing whether lines are parallel beyond doubt is the crossing gap of footing 5, cell by cell.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat14.7.1</span><span class="ph understand">understand</span>How does the shape of the lines in a crossed table tell adding from multiplying, and what crossing shows averaging?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat148">
+  <h2 class="sthead"><span class="stno">30stat148</span>Moves to Watch Out For</h2>
+  <p data-pid="48b92d">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{interval built on every answer given}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; one person’s answers are not separate tries; build it on people (30stat141)
+\text{those who waited did better, so waiting helps}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the wait was watched, not drawn, and the sample leaned (30stat142)
+\text{treated against untouched arm only}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; being watched is in that gap; add an attention arm (30stat143)
+\text{looking rose for the new picture, so told apart}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; looking drifts back anyway; compare with a same-picture group (30stat144)
+\text{best at five minutes, so best}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the lines can cross at a longer delay (30stat145)
+\text{the one-fact line crosses, so the rule is adding}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; adding keeps lines parallel; a crossing means averaging (30stat147)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat14.8.1</span><span class="ph understand">understand</span>Which move above credits a treatment with what being studied did, and which arm corrects it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">30·stat14.9.1</span><span class="tagq">do</span>Take a study you know of in which people were compared, name its arms, and say which rival each arm answers and which rival none does.</div>
+  <div class="chq"><span class="chid">30·stat14.9.2</span><span class="tagq">make</span>Make up the four cell averages of a two by two experiment in which one choice wins at both levels of the other, yet the crossing gap is far from zero.</div>
+  <div class="chq"><span class="chid">30·stat14.9.3</span><span class="tagq">converse</span>An attention arm separates a treatment from being watched. Decide whether a study with no attention arm can ever separate them, and give a design or a reason.</div>
+  <div class="chq"><span class="chid">30·stat14.9.4</span><span class="tagq">edge</span>In the slot store, say what happens to the curve when the store has a single slot, and when it has as many slots as the list has words.</div>
+  <div class="chq"><span class="chid">30·stat14.9.5</span><span class="tagq">open</span>Some studies on people cannot hide from the people which arm they are in. Say what you would add to such a design to estimate how much their knowing moved the result.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r30stat13.html">← 30·stat13 · where do you draw the line between a match and a miss?</a><a href="r30stat15.html">30·stat15 · how do you run a fair trial? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="dac265">The group-pressure study is the <b>Asch conformity experiments</b>; the treat study is the <b>Stanford marshmallow experiment</b>, and the promise-keeping run tests whether waiting is <b>rational</b> given trust. Acting oddly at home to expose unwritten rules is a <b>breaching experiment</b>; one drawn written case per reader is the <b>vignette method</b>. Being changed by being watched is the <b>Hawthorne effect</b>, or <b>reactivity</b>; guessing the aim is answering to <b>demand characteristics</b>, expecting a result is the <b>subject-expectancy effect</b>, pleasing the asker is <b>courtesy bias</b>, and a teacher’s hopes raising or lowering pupils are the <b>Pygmalion</b> and <b>Golem effects</b>. The bored line is the <b>habituation criterion</b>; recovery to a new thing is <b>dishabituation</b>, the method <b>preferential looking</b>, and slower learning after earlier meeting is <b>latent inhibition</b>. Recall beating rereading is the <b>testing effect</b>, or <b>retrieval practice</b>; hard practice that wins later is a <b>desirable difficulty</b>. The crossing gap is an <b>interaction</b>. The slot store is the <b>rehearsal buffer</b> of the <b>Atkinson and Shiffrin memory model</b>, and the bow is the <b>serial position effect</b>. Reading the rule from the lines’ shape is <b>information integration theory</b>, with its <b>parallelism</b> and <b>linear fan</b> tests and the <b>set-size effect</b> of averaging.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="147cde">Solomon Asch ran the line studies from 1951 and reported the group-size and broken-ranks runs in 1955 and 1956. Walter Mischel ran the treat studies at Stanford from the late 1960s; Tyler Watts, Greg Duncan and Haonan Quan reported the larger replication in 2018, and Celeste Kidd, Holly Palmeri and Richard Aslin the promise-keeping run in 2013. Harold Garfinkel set the breaching exercises in the 1960s. The Hawthorne effect is named after lighting and rest-break studies at the Hawthorne Works near Chicago from 1924 to 1932, so named by Henry Landsberger in 1958. Martin Orne wrote on demand characteristics in 1962, and Robert Rosenthal and Lenore Jacobson reported the classroom expectancy study in 1968. Robert Fantz introduced preferential looking around 1961. Henry Roediger and Jeffrey Karpicke reported the five-minute and one-week testing study in 2006, and Robert Bjork named desirable difficulties in 1994. Richard Atkinson and Richard Shiffrin proposed the buffer model in 1968. Norman Anderson built information integration theory from the 1960s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

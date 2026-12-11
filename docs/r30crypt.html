@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30·crypt · Can a Computer Tell When a Guess Reads Like English?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r30comp9.html">← 30·comp9 can a machine toss a fair coin?</a><a href="r30crypt2.html">next: 30·crypt2 can a small bias break a big cipher? →</a></p>
+  <div class="tags"><span class="tag vcls">codebreaking</span><span class="tag crypt">30·crypt · cryptography</span></div>
+  <h1>Can a Computer Tell When a Guess Reads Like English?</h1>
+  <p data-pid="e2b92f">Can a computer tell when a guess reads like English? A person breaking 10·crypt’s letter swap mends a guess by eye: TNE looks wrong, THE looks right. A machine has no eye, but it can count. This page finds the vowels of a cipher text from a tally of which symbols touch, scores a trial reading by adding logs of chances (17c), climbs from key to key until the score stops rising, turns a reader’s guesses at the next letter into a ceiling on the bits a letter carries (30comp7), and from those bits says how many letters of cipher text it takes before only one key makes sense.</p>
+  <p class="gesture" data-pid="824585">Turn “reads like English” into a number: the log of the chance a chart of English gives the reading. Then a key search is a climb on that number, and the spare bits of each letter, the part a reader could have guessed, are what make one key stand out once the cipher text is long enough.</p>
+</header>
+
+<section class="class step" data-step="30crypt1">
+  <h2 class="sthead"><span class="stno">30crypt1</span>Vowels From Contacts Alone</h2>
+  <p data-pid="58ed60">Terry has a short cipher text with its word breaks kept: Q XQLQLQ FL Q RQL. He cannot read it and has no chart for its language. He tallies, for each pair of different symbols, how often they stand side by side inside a word, either way round.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th></th><th>Q</th><th>X</th><th>L</th><th>F</th><th>R</th><th>total</th></tr>
+    <tr><th>Q</th><td>0</td><td>1</td><td>5</td><td>0</td><td>1</td><td>7</td></tr>
+    <tr><th>X</th><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+    <tr><th>L</th><td>5</td><td>0</td><td>0</td><td>1</td><td>0</td><td>6</td></tr>
+    <tr><th>F</th><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td></tr>
+    <tr><th>R</th><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+  </table></div>
+  <p data-pid="f23fc1">From here on, the <i>contact chart</i> of a text is this two-way tally, and a symbol’s <i>contact total</i> is its row’s sum. In most languages vowels and consonants take turns inside words, so a vowel’s neighbours are mostly consonants and two vowels seldom touch. Vowel-finding technique: <b>start with every symbol counted as a consonant; again and again, call a vowel the consonant with the largest contact total above 0, and take from every consonant left twice its contacts with the new vowel; stop when no consonant’s total is above 0.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s run">
+Q\ 7,\ L\ 6,\ X\ 1,\ F\ 1,\ R\ 1 @@ start: every total
+Q \text{ is a vowel} @@ the largest
+L\ 6 - 10 = -4,\ X\ {-1},\ R\ {-1},\ F\ 1 @@ take twice the contacts with Q
+F \text{ is a vowel};\ L\ {-6} @@ the only total above 0
+\htmlClass{new}{\text{vowels } Q, F;\ \text{no total above } 0} @@ stop
+  </pre>
+  <p data-pid="e9c084">Why twice: at every stage a consonant’s total is its contacts with consonants less its contacts with vowels. When a neighbour turns from consonant to vowel, those contacts leave the first part and join the second, so they count twice. The run picks the symbol that most prefers consonant neighbours, which is what a vowel does. Here Q reads as a and F as o: a banana on a pan. Five words are a lucky case; on short texts the run often picks a consonant, and it wants a few hundred letters to be safe.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·crypt.1.1</span><span class="ph understand">understand</span>Why do the vowels of a text show up in a contact chart without the text being read, and why does the running total take away twice a symbol’s contacts with each new vowel?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30crypt2">
+  <h2 class="sthead"><span class="stno">30crypt2</span>A Score for Reading Like English</h2>
+  <p data-pid="1fb5b0">Evita breaks a letter swap (10crypt1) by computer. Two trial keys turn the same four cipher letters into THEN and into TNEH. A person sees at once which reads like English. The machine needs a number.</p>
+  <p data-pid="e1296f">A chart made from a long English text gives the share of each pair of letters among all pairs: TH about 3.56%, HE 3.07%, EN 1.45%, NE 0.69%. Pairs the chart rates rarer than one in ten thousand, such as TN and EH, are given that floor, 0.01%, so that one rare pair costs a reading points without ruling it out.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two readings, logs to base 10">
+\text{THEN}:\ {-1.45} - 1.51 - 1.84 = -4.80 @@ TH, HE, EN
+\text{TNEH}:\ {-4.00} - 2.16 - 4.00 = -10.16 @@ TN, NE, EH
+\htmlClass{new}{-4.80 > -10.16:\ \text{THEN reads better}} @@ 
+  </pre>
+  <p data-pid="d07d13">From here on, a reading’s <i>score</i> is the sum of the logs of the chart chances of all its overlapping letter groups. Multiplied, the chances of a hundred pairs make a number with well over a hundred zeros after the point, too small for a machine to hold; logs turn the product into a sum (17c). Score technique: <b>score a trial reading by adding the logs of the chart chances of all its overlapping letter groups, with a small floor for groups the chart never saw; the higher the score, the more the reading reads like the language.</b></p>
+<div class="eqline c6" data-tex="\text{score} = \textstyle\sum \log_{10} p(\text{group})"></div>
+  <p data-pid="4523d8">Groups of four letters score better than pairs. A chart of four-letter groups from a long text knows that TION and THER are common and that most of the 26⁴ groups never come at all, so a half-right reading scores far below a right one.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·crypt.2.1</span><span class="ph understand">understand</span>Why is a trial reading scored by adding the logs of chances rather than by multiplying the chances, and why must groups the chart never saw get a small floor chance?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30crypt3">
+  <h2 class="sthead"><span class="stno">30crypt3</span>Climbing to the Key</h2>
+  <p data-pid="c0ba40">Evita starts from the key guessed by tally ranks (10crypt5), reads the cipher text with it, and scores the reading by four-letter groups. Then the computer swaps two letters of the key, reads again and scores again. If the score rises it keeps the swap; if not, it swaps back.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one climb">
+\text{key by tally ranks: score } s_0 @@ the start
+\text{swap the readings of two letters} @@ one of 26 · 25 / 2 = 325
+\text{score falls: undo; score rises: keep} @@ 
+\htmlClass{new}{\text{no swap of the 325 helps: stop}} @@ a top among neighbours
+  </pre>
+  <p data-pid="24ce7a">Climb technique: <b>start from any key, try a small change, keep it when the score rises and undo it otherwise, and stop when no small change raises the score; the stopping key is a top among its neighbours, not always the best, so restart from fresh keys and keep the best top.</b></p>
+  <p data-pid="940e29">A wrong top reads as half English: some words right, the rest nonsense, and every single swap makes it worse. To get off it, the climb may accept a swap that lowers the score by d with chance e to the power −d/T, where T starts large and falls slowly. From here on, T is the <i>temperature</i> and such a climb is a <i>cooling climb</i>. Hot, it accepts almost any swap and wanders; cold, it accepts almost no loss and climbs. A small drop is accepted far more often than a large one.</p>
+<div class="eqline c6" data-tex="P(\text{keep a drop of } d) = e^{-d/T}"></div>
+  <p data-pid="6b23cd">The same climb breaks a column shuffle (5crypt24) with swaps of two columns, and a square of letter pairs (5crypt27) with swaps of two cells. Each needs only a score and a small change.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·crypt.3.1</span><span class="ph understand">understand</span>Why can a climb that keeps only rising changes stop short of the true key, and how does accepting some falling changes help it get away?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30crypt4">
+  <h2 class="sthead"><span class="stno">30crypt4</span>Guessing the Next Letter</h2>
+  <p data-pid="94e4e1">Jean shows Randy a passage one letter at a time, spaces counted as letters, the rest hidden. At each place Randy guesses the next letter, guess after guess, until he is right, and Jean writes down how many guesses it took.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 100 places, and the average surprise of the tally">
+1\text{ guess: } 79,\ \ 2: 8,\ \ 3: 3 @@ how many places
+4: 2,\ \ 5: 2,\ \ 6 \text{ to } 11: 1 \text{ each} @@ 
+0.79 \log_2 \tfrac{1}{0.79} = 0.27 @@ one guess (30comp1)
+0.29 + 0.15 + 0.23 + 0.40 @@ two, three, four and five, the rest
+\htmlClass{new}{\text{about } 1.34 \text{ bits a letter at most}} @@ the ceiling
+  </pre>
+  <p data-pid="e7f641">Why a ceiling: the counts are the passage written another way. A twin of Randy who guesses exactly as he does could rebuild the passage from the counts alone, guessing in the same order and stopping at the counted guess. So the counts hold all the passage holds. Taking each count on its own, as if it did not depend on its neighbours, can only raise the average surprise, since what one tells about another is never negative (30comp3).</p>
+  <p data-pid="f9e53a">Guessing technique: <b>have a reader guess each next letter until right, and tally how many guesses each place took; the average surprise of the tally’s shares is a ceiling on the bits a letter carries, because the counts rebuild the text.</b> A second sum on the same tally gives a floor, and with long stretches seen before each guess the two fence English at about 0.6 to 1.3 bits a letter (30comp7).</p>
+  <p data-pid="c49227">From here on, the <i>spare</i> of a language is the bits a letter could carry, log₂ of the number of letters, less the bits it does carry: the part a reader could have guessed. For 26 letters a round figure often used is 4.7 less 1.5, about 3.2 bits a letter.</p>
+<div class="eqline c6" data-tex="D = \log_2 26 - H \approx 4.7 - 1.5 = 3.2"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·crypt.4.1</span><span class="ph understand">understand</span>Why do the guess counts of a reader carry everything the text carries, and why does the average surprise of their tally give a ceiling and not the exact bits a letter holds?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30crypt5">
+  <h2 class="sthead"><span class="stno">30crypt5</span>How Much Cipher Text Pins the Key</h2>
+  <p data-pid="690010">Mike has ten letters of cipher text from a letter swap. Trying keys, he finds three that each turn it into a sensible English line. With thirty letters, only one key does. How long must a cipher text be before one key is left?</p>
+  <p data-pid="bc65c4">Count in bits (17crypt2). A letter-swap key is one of 26! keys, about 88.4 bits. A wrong key turns the cipher text into a string much like a random one, and a random string of n letters reads as English with chance about 2 to the power −Dn, D the spare: there are about 2 to the Hn English strings among the 2 to the 4.7n strings.</p>
+  <pre class="lines" data-k="ember" data-label="this page: false readings of a letter swap">
+\text{wrong keys} \approx 2^{88.4} @@ log₂ 26! ≈ 88.4
+\text{each reads as English: } 2^{-3.2n} @@ the spare, 3.2 bits a letter
+\text{false readings} \approx 2^{88.4 - 3.2n} @@ average count (30g1)
+88.4 - 3.2n < 0 \iff n > 27.6 @@ fewer than one
+\htmlClass{new}{\text{about 28 letters}} @@ 
+  </pre>
+  <p data-pid="3207ae">Unicity technique: <b>the number of cipher letters needed before only one key gives sense is about the bits of key divided by the spare bits a letter; below it several keys fit, above it one does.</b></p>
+<div class="eqline c6" data-tex="U = \tfrac{\text{bits of key}}{D}"></div>
+  <p data-pid="433813">A shift (4crypt4) has 4.7 bits of key: about 1.5 letters, so two letters already pin it. A key of 56 bits needs about 18 letters of English. The pad (9crypt5) adds 4.7 bits of key with every letter, more than the 3.2 of spare, so no length ever pins it. Squeezing the text before locking it (30comp2) shrinks the spare and lengthens U. And U says only when the answer is unique: finding it may still take the climb of footing 3, or far longer.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·crypt.5.1</span><span class="ph understand">understand</span>Why does dividing the bits of key by the spare bits a letter give the length of cipher text after which only one key makes sense, and what does that length not say?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30crypt6">
+  <h2 class="sthead"><span class="stno">30crypt6</span>Moves to Watch Out For</h2>
+  <p data-pid="ee553f">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{score} = \text{product of the chances}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a long product is too small to hold; add the logs instead (30crypt2)
+\text{a group never seen: chance } 0\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; one unseen group would sink a nearly right reading; give a small floor (30crypt2)
+\text{no swap helps, so this is the key}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it is a top among neighbours; restart, or cool slowly (30crypt3)
+\text{call every positive total a vowel at once}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; pick one vowel, update every total, then pick again (30crypt1)
+\text{the tally’s surprise is the exact bits}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it is a ceiling; the counts are not independent (30crypt4)
+\text{past the unicity length, the key is easy}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; unique is not easy; the length says nothing of the work (30crypt5)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·crypt.6.1</span><span class="ph understand">understand</span>Which move above takes a climb’s stopping point for the answer, and what two remedies does the page give?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">30·crypt.7.1</span><span class="tagq">do</span>Draw the contact chart of a short sentence of your own, enciphered by a letter swap, run the vowel-finding technique on it, and say whether it found the vowels.</div>
+  <div class="chq"><span class="chid">30·crypt.7.2</span><span class="tagq">make</span>Make a cipher text of your own long enough that only one letter-swap key should fit, and say from the unicity technique how long it must be.</div>
+  <div class="chq"><span class="chid">30·crypt.7.3</span><span class="tagq">converse</span>Every true key gives a high score. Decide whether every key with the highest score must be the true key, and say what length of text makes the two agree.</div>
+  <div class="chq"><span class="chid">30·crypt.7.4</span><span class="tagq">edge</span>Say what the unicity technique gives for a cipher on text that has been squeezed until it has no spare at all, and what that means for a breaker.</div>
+  <div class="chq"><span class="chid">30·crypt.7.5</span><span class="tagq">open</span>Nobody knows exactly how many bits a letter of English carries. Say what game or count you would run to bring the ceiling and the floor closer together, and what would stop them meeting.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r30comp9.html">← 30·comp9 · can a machine toss a fair coin?</a><a href="r30crypt2.html">30·crypt2 · can a small bias break a big cipher? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="04203c">The vowel-finding technique is <b>Sukhotin’s algorithm</b>, and the chart a <b>contact chart</b> or <b>contact table</b>. A score from letter groups is an <b>n-gram score</b>, a <b>log-probability</b> or <b>fitness</b> score; groups of four are <b>quadgrams</b>. The climb is <b>hill climbing</b>, a top among neighbours a <b>local maximum</b>, and starting again <b>random restart</b>; the cooling climb is <b>simulated annealing</b>, its rule for a drop the <b>Metropolis criterion</b>. The guessing game is <b>Shannon’s prediction experiment</b>, the bits a letter carries the <b>entropy rate</b> of English, and the spare its <b>redundancy</b>. The unicity length is the <b>unicity distance</b>, and the false readings are <b>spurious keys</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="7f07ef">Claude Shannon defined the unicity distance in his paper on secrecy systems of 1949, and ran the guessing game, with its ceiling and floor, in “Prediction and Entropy of Printed English” in 1951. Boris Sukhotin published his vowel algorithm in 1962. Nicholas Metropolis and colleagues gave the rule for accepting a drop in 1953, and Scott Kirkpatrick, Daniel Gelatt and Mario Vecchi turned it into simulated annealing for search in 1983. Thomas Jakobsen published a fast climb for letter swaps in 1995.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

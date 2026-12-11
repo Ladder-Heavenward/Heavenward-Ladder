@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30·phys3 · How Much of a Picture Is Noise?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r30phys2.html">← 30·phys2 how do you measure free energy by simulation?</a><a href="r30phys4.html">next: 30·phys4 how do you count clicks you can trust? →</a></p>
+  <div class="tags"><span class="tag vcls">light and optics</span><span class="tag phys">30·phys3 · physics</span></div>
+  <h1>How Much of a Picture Is Noise?</h1>
+  <p data-pid="255122">How much of a picture is noise? Light arrives in lumps (8phys5), and the lumps that land on one pixel in a given time are a rare count, so their spread equals their average (22stat3). That one fact sets how faint a thing a camera can see, how a camera’s own gain can be read from flat pictures, and, with 30j’s bell, how deeply a radio signal fades. 17meas162 cleaned a star picture with a zero, a warmth and an even-light picture, and 30bio33 asked when a detail stands clear of the noise. This page counts the noise itself: in a calibrated picture, on the way from a lamp’s watts to a pixel’s electrons, in the camera’s variance against its mean, in a radio signal scattered into many echoes and in its twinkling, and in the wander of a clock.</p>
+  <p class="gesture" data-pid="97ddec">Ask of every number: is it an average, or one draw from a spread? Spreads of independent parts add, so spread widths add as square roots. Compare a signal with the square root of everything that was counted along with it, and when a record’s spread will not settle, look at differences of successive averages instead.</p>
+</header>
+
+<section class="class step" data-step="30phys31">
+  <h2 class="sthead"><span class="stno">30phys31</span>Dark, Flat, and Frames Added</h2>
+  <p data-pid="5a4b7b">Sarah photographs a faint star. In a 10 s picture its pixels collect 400 electrons in all, the sky under it 100, warmth in the chip 20, and the readout adds a jitter of spread width 5 electrons whatever the time. She takes off a warmth picture and divides by an even-light picture, as 17meas162 did. What is left is signal plus noise.</p>
+  <p data-pid="5cb113">Each count is a rare count, so its spread is its average (22stat3); the readout jitter adds its own spread; independent spreads add (30g4). From here on, a picture’s <i>signal-to-noise</i> is the signal over the spread width of everything counted with it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one 10 s picture, in electrons">
+\text{spread} = 400 + 100 + 20 + 5^2 = 545 @@ star, sky, warmth, readout
+\htmlClass{new}{\tfrac{400}{\sqrt{545}} \approx 17.1} @@ the signal-to-noise
+  </pre>
+  <p data-pid="a800ee">She adds ten such pictures. Everything grows ten times, so the signal-to-noise grows by √10. One picture ten times as long does slightly better, because the readout jitter comes once, not ten times.</p>
+  <pre class="lines" data-k="ember" data-label="this page: ten pictures against one long one">
+\text{ten added: } \tfrac{4000}{\sqrt{4000 + 1000 + 200 + 250}} \approx 54.2 @@ √10 times 17.1
+\htmlClass{new}{\text{one of } 100 \text{ s}: \tfrac{4000}{\sqrt{4000 + 1000 + 200 + 25}} \approx 55.3} @@ readout once
+  </pre>
+  <p data-pid="0dd123">The warmth and even-light pictures have noise of their own, which subtraction and division carry into every picture they clean. So each is made from many pictures averaged, which shrinks its spread width by the square root of their number (30q1).</p>
+  <p data-pid="f4c822">Frame-sum technique: <b>after taking off warmth and dividing by even light, a pixel’s signal-to-noise is its signal over the square root of the sum of the counts of signal, sky and warmth plus the readout spread for every picture read; adding n pictures raises it by about √n, a single longer picture does a little better because it is read once, and the cleaning pictures are averaged from many so that their own noise stays small.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·phys3.1.1</span><span class="ph understand">understand</span>Why does adding pictures raise the signal-to-noise only by the square root of their number, and why does one long picture do slightly better than many short ones?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30phys32">
+  <h2 class="sthead"><span class="stno">30phys32</span>From the Lamp’s Watts to the Pixel’s Electrons</h2>
+  <p data-pid="947441">Randy tests a light detector with a small red lamp, 1 mm² in area, that sends out 1000 W for each square metre of its face and each unit of solid angle. From here on, the <i>solid angle</i> of a patch seen from a point is the area it covers on a sphere of radius 1 about that point (29b), and the lamp’s <i>radiance</i> is its power for each unit of its own area and each unit of solid angle.</p>
+  <p data-pid="05789f">The detector, also 1 mm², faces the lamp 1 m away, so from the lamp it covers a solid angle of its area over the distance squared. The power arriving on each unit of the detector’s area is its <i>irradiance</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: watts to electrons">
+P = L\,a\,\tfrac{A}{d^2} = 1000 \times 10^{-6} \times 10^{-6} @@ radiance × lamp area × solid angle
+P = 10^{-9} \text{ W} @@ a nanowatt
+\tfrac{P}{hf} = \tfrac{10^{-9}}{3.06 \times 10^{-19}} \approx 3.3 \times 10^{9} \text{ a second} @@ lumps at 650 nm (17phys)
+\htmlClass{new}{\times 0.6 \approx 2 \times 10^{9} \text{ electrons a second}} @@ the catch share
+  </pre>
+  <p data-pid="82ad3c">From here on, the <i>catch share</i> of a detector is the share of arriving lumps that free an electron. A detector also has noise with no light at all. Its <i>noise-matching power</i> is the power that gives a signal equal to that noise’s spread width when the reading is averaged over half a second, a band of one hertz. Below it, the light is lost in the noise.</p>
+  <p data-pid="a43e44">Noise from many small independent patches of a detector adds as spreads (30g4), so its spread width grows as the square root of the area; averaging for longer narrows it by the square root of the time. So the noise-matching power of a good detector grows as √(A × band), and the fair score divides that out.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the score of a detector">
+D^{*} = \tfrac{\sqrt{A\,\Delta f}}{\text{noise-matching power}} @@ larger is better
+\tfrac{\sqrt{0.01 \text{ cm}^2 \times 1 \text{ Hz}}}{10^{-12} \text{ W}} = 10^{11} @@ Randy’s detector
+\htmlClass{new}{\text{a detector of any size scores the same if equally good}} @@ 
+  </pre>
+  <p data-pid="15f6be">A warmth detector works differently: a blackened scrap absorbs light of any colour, warms, and its resistance changes. It needs no lumps of a set energy, so it sees far infrared where electron-freeing detectors see nothing, and its noise is the jitter of its own warmth.</p>
+  <p data-pid="e41761">Watts-to-electrons technique: <b>the power a detector catches is the source’s radiance times its area times the solid angle the detector covers; divide by hf for lumps and multiply by the catch share for electrons; the smallest signal seen is the noise-matching power for the band used, and detectors of different sizes are compared by √(area × band) over that power.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·phys3.2.1</span><span class="ph understand">understand</span>How is the power reaching a detector found from a source’s radiance, and why does the fair score of a detector divide by the square root of its area and band?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30phys33">
+  <h2 class="sthead"><span class="stno">30phys33</span>Variance Against Mean Reads the Camera</h2>
+  <p data-pid="52f86f">Joy wants to know her camera’s gain: how many units of reading each electron makes. She photographs an evenly lit screen at rising exposures, two pictures each time. For each pair she finds the mean reading above the zero, and the spread of the difference of the two pictures, halved, which leaves out each pixel’s fixed quirks.</p>
+  <p data-pid="63b2dc">If each reading is K units per electron plus readout jitter, and the electrons are a rare count, then the spread in units is K² times the average count plus the readout spread. In units, that is a straight line in the mean.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why spread against mean is straight">
+\mu = K\,\bar n,\ \ \text{spread} = K^2\,\bar n + \sigma_r^2 @@ a rare count (22stat3)
+\htmlClass{new}{\text{spread} = K\,\mu + \sigma_r^2} @@ slope K, height at zero σᵣ²
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: two exposures, in units">
+\mu = 1000:\ \text{spread } 520;\ \ \mu = 4000:\ \text{spread } 2020 @@ 
+K = \tfrac{2020 - 520}{4000 - 1000} = 0.5 \text{ units an electron} @@ the slope
+\sigma_r^2 = 520 - 0.5 \times 1000 = 20,\ \ \sigma_r \approx 4.5 \text{ units} @@ the height at zero
+\htmlClass{new}{\tfrac{4.5}{0.5} \approx 9 \text{ electrons of readout jitter}} @@ 
+  </pre>
+  <p data-pid="205649">With many exposures she fits the best line (13stat2). At the brightest exposures the spread suddenly drops: the wells are full, every pixel reads the same top value, and the count no longer varies. Where the curve turns over, divided by K, is how many electrons a well holds.</p>
+  <p data-pid="cdfbdf">From here on, this plot is the camera’s <i>spread-mean line</i>. With a lamp of known power, as in footing 2, the electrons over the lumps give the catch share too.</p>
+  <p data-pid="9b2165">Spread-mean technique: <b>photograph an even screen at rising exposures, plot the spread of the reading against its mean above zero, and fit a line: its slope is the gain in units an electron, its height at zero the readout spread, and the mean where the spread turns down, over the gain, the electrons a well can hold.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·phys3.3.1</span><span class="ph understand">understand</span>Why does the spread of a camera’s reading rise in a straight line with its mean, and what do the slope, the height at zero and the turn-over each give?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30phys34">
+  <h2 class="sthead"><span class="stno">30phys34</span>Many Echoes Make the Signal Fade</h2>
+  <p data-pid="b1209b">Mike’s radio link reaches a town over hills, and the signal arrives as many echoes off buildings and slopes, each with its own delay. Each echo adds a little sine with a random phase. Split each into its part in step with a reference and its part a quarter cycle off; each part of the total is a sum of many small independent parts.</p>
+  <p data-pid="ec4650">By 30j3 each part heads to a bell of average 0, with the same spread σ² for both. The power is the sum of their squares. Slicing the two bells by rings, as 30j1 did, gives its chances.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the power of many echoes">
+P(X^2 + Y^2 > t) = \tfrac{1}{2\pi\sigma^2}\textstyle\int_0^{2\pi}\!\int_{\sqrt t}^{\infty} e^{-r^2/2\sigma^2}\,r\,dr\,d\theta @@ two independent bells, in rings
+= e^{-t/2\sigma^2} @@ 
+\htmlClass{new}{P(\text{power} > t) = e^{-t/\bar P}} @@ the power is exponential (30m2), average P̄ = 2σ²
+  </pre>
+  <p data-pid="48738c">So the chance the power falls below a share 1/M of its average is 1 − e^(−1/M), close to 1/M when M is large. From here on, a link’s <i>fade margin</i> is the factor M, in decibels (17nav41), by which the average signal is kept above the weakest the receiver can use.</p>
+  <pre class="lines" data-k="ember" data-label="this page: margin for a share of time">
+1 - e^{-1/M} \approx \tfrac{1}{M} @@ the share of time faded out
+99\%:\ M = 100 = 20 \text{ dB} @@ 
+\htmlClass{new}{99.9\%:\ M = 1000 = 30 \text{ dB}} @@ each extra nine costs 10 dB
+  </pre>
+  <p data-pid="21cd9e">If one path is strong and direct, with the echoes added, the fades are shallower and less margin is needed. Rain soaks up power too, more as the frequency rises, and a rain loss measured at one frequency is scaled to another by a fitted ratio and added to the margin. Calm nights can bend the air’s layers into fresh echo paths and deepen fades for hours.</p>
+  <p data-pid="cf7796">Echo-fade technique: <b>a signal made of many echoes of random phase has two bell-shaped parts, so its power is exponential: it falls below 1/M of its average for a share 1 − e^(−1/M), about 1/M of the time; so 99% of the time needs 20 dB of margin and 99.9% needs 30 dB, less with a strong direct path, and a rain loss scaled to the link’s frequency is added on top.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·phys3.4.1</span><span class="ph understand">understand</span>Why does the power of a signal made of many random echoes have an exponential spread, and why does each extra nine of reliable time cost the same added margin in decibels?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30phys35">
+  <h2 class="sthead"><span class="stno">30phys35</span>A Number for a Signal’s Twinkle</h2>
+  <p data-pid="62859f">Claire’s receiver logs the power of a navigation satellite’s signal many times a second. After sunset near the magnetic equator, patches of thin, uneven charged gas high in the air scatter the signal and its power flickers, the way starlight twinkles through moving air.</p>
+  <p data-pid="2807d3">From here on, the <i>twinkle number</i> of a power record is its spread width over its average, taken over a minute.</p>
+  <pre class="lines" data-k="ember" data-label="this page: five readings, in shares of the average">
+1.0,\ 1.4,\ 0.6,\ 1.2,\ 0.8:\ \text{average } 1 @@ 
+\text{spread} = \tfrac{0 + 0.16 + 0.16 + 0.04 + 0.04}{5} = 0.08 @@ 30g2
+\htmlClass{new}{\text{twinkle} = \tfrac{\sqrt{0.08}}{1} \approx 0.28} @@ weak
+  </pre>
+  <p data-pid="158726">A twinkle number near 0 is a steady signal. Footing 4’s exponential power has spread width equal to its average, so a signal broken wholly into random echoes has a twinkle number of 1. Readings above about 0.6 are called strong, and receivers then begin to lose track of the signal. Strong twinkling clusters where the charged gas is lumpiest: after dusk near the magnetic equator, near the poles, and during storms in the high air set off by the sun.</p>
+  <p data-pid="d10b68">Twinkle technique: <b>grade the twinkling of a received signal by the spread width of its power over its average across a short record; 0 is steady, 1 is a signal fully broken into random echoes, and the number is graded weak, moderate or strong by fixed limits.</b> Taking the noise’s own spread out first keeps a weak signal from looking twinkly.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·phys3.5.1</span><span class="ph understand">understand</span>What does the twinkle number measure, and what value does a signal fully broken into random echoes give, and why?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30phys36">
+  <h2 class="sthead"><span class="stno">30phys36</span>Averages of a Clock at Every Length</h2>
+  <p data-pid="95d275">Terry compares a lab clock with a better one and logs, every second, the share by which its rate is off. The ordinary spread of that record will not settle: the longer he records, the bigger it gets, because the clock slowly drifts and wanders (21meas73).</p>
+  <p data-pid="5ab21a">So he averages the rate over stretches of length τ and takes successive differences. From here on, the <i>two-sample spread</i> at τ is half the average square of the difference between one τ-average and the next, and its square root the two-sample width. A slow drift hardly changes from one stretch to the next, so the differences ignore what the ordinary spread is swamped by.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two kinds of noise">
+\text{independent each second: } \text{spread of a } \tau\text{-average} = \tfrac{\sigma^2}{\tau} @@ sample-average (30q1)
+\tfrac12 \cdot \tfrac{2\sigma^2}{\tau} = \tfrac{\sigma^2}{\tau}:\ \text{width} \propto \tau^{-1/2} @@ independent spreads add (30g4)
+\text{steady drift } d:\ \text{difference} = d\tau,\ \text{width} = \tfrac{d\tau}{\sqrt2} @@ 
+\htmlClass{new}{\text{on log paper: slope } -\tfrac12 \text{ for jitter},\ +1 \text{ for drift}} @@ 17’s logs
+  </pre>
+  <p data-pid="9f9d40">Terry’s width is 10⁻¹¹ at 1 s and 10⁻¹² at 100 s, a slope of −½: rate jitter. It stays near 10⁻¹² out to a few hours, flat, then rises: drift and wander take over. A flat stretch is a third kind of noise, whose width stays put whatever τ; a slope of +½ is a rate that wanders like a random walk (30n1). The bottom of the curve is the best the clock can do and the averaging time that gets it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s clock">
+\tau = 1 \text{ s}:\ 10^{-11};\ \ \tau = 100 \text{ s}:\ 10^{-12} @@ down by 10 over a factor 100: slope −½
+\tau \text{ up to a few hours}:\ \text{about } 10^{-12} @@ flat
+\htmlClass{new}{\text{best: about } 10^{-12} \text{ averaged over minutes to hours}} @@ longer only adds drift
+  </pre>
+  <p data-pid="feb620">Two-sample technique: <b>to tell kinds of noise in a clock apart, average its rate over stretches of length τ, take half the average square of successive differences, and plot its square root against τ on log paper; a slope of −½ is independent jitter, flat is the third kind, +½ a wandering rate and +1 a steady drift, and the bottom gives the best stability and the time that reaches it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·phys3.6.1</span><span class="ph understand">understand</span>Why does the ordinary spread of a clock’s rate fail to settle, and how do the slopes of the two-sample width against averaging time tell kinds of noise apart?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30phys37">
+  <h2 class="sthead"><span class="stno">30phys37</span>Moves to Watch Out For</h2>
+  <p data-pid="9d03db">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{signal-to-noise} = \tfrac{\text{star}}{\sqrt{\text{star}}} \text{ alone} @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; sky, warmth and readout are counted with the star (30phys31)
+\text{ten short pictures equal one long one exactly} @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the readout jitter is paid once for each picture read (30phys31)
+\text{gain} = \tfrac{\text{mean}}{\text{spread}} \text{ at one bright exposure} @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the readout spread and full wells bend it; fit the line over many exposures (30phys33)
+\text{bigger detector, larger noise, so a worse detector}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; divide out √(area × band) before comparing (30phys32)
+99.9\% \text{ needs only a little more margin than } 99\%\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; each extra nine costs ten decibels under echo fading (30phys34)
+\text{the clock’s ordinary spread over a long record} @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; drift makes it grow without settling; use the two-sample spread (30phys36)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·phys3.7.1</span><span class="ph understand">understand</span>Which move above leaves out part of what is counted along with a signal, and which footing puts it back?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">30·phys3.8.1</span><span class="tagq">do</span>Choose a faint source, its sky, a chip’s warmth and a readout jitter, and find the total picture time needed to reach a chosen signal-to-noise, both as one picture and as many short ones.</div>
+  <div class="chq"><span class="chid">30·phys3.8.2</span><span class="tagq">make</span>Make up spread-mean readings for a camera with a chosen gain, readout jitter and well size, and check that a fitted line gives them back.</div>
+  <div class="chq"><span class="chid">30·phys3.8.3</span><span class="tagq">converse</span>A signal of many random echoes has the twinkle number of an exponential power. Decide whether a record with that twinkle number shows that a signal is made of many random echoes, and give a reason or an example.</div>
+  <div class="chq"><span class="chid">30·phys3.8.4</span><span class="tagq">edge</span>Say what the two-sample width does at every averaging time for a clock whose rate is wrong by a fixed share and never changes.</div>
+  <div class="chq"><span class="chid">30·phys3.8.5</span><span class="tagq">open</span>The flat stretch of a clock’s two-sample width comes from noise whose origin in quartz and atoms is still argued over. Say what you would measure to decide whether it comes from the material or from the electronics around it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r30phys2.html">← 30·phys2 · how do you measure free energy by simulation?</a><a href="r30phys4.html">30·phys4 · how do you count clicks you can trust? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="d772c4">Taking off the warmth picture and dividing by the even-light picture are <b>dark frame</b> subtraction and <b>flat-field correction</b>; the picture time is the <b>integration time</b> (exposure), the readout jitter <b>read noise</b>, and the scatter of a count <b>shot noise</b>, with its ratio the <b>signal-to-noise ratio</b> (the <b>CCD equation</b> in astronomy). Radiance and irradiance keep those names, the solid angle is measured in <b>steradians</b>, the catch share is the <b>quantum efficiency</b>, the noise-matching power the <b>noise-equivalent power</b> (NEP), the score D* the <b>specific detectivity</b> (in jones), and the warmth detector a <b>bolometer</b>. The spread-mean line is the <b>photon transfer curve</b>, set out in the <b>EMVA 1288</b> standard, and a full well is the <b>full-well capacity</b>. Echo fading is <b>Rayleigh fading</b>; with a strong direct path it is <b>Rician fading</b>, and other fitted shapes are <b>Weibull fading</b> and <b>two-wave with diffuse power</b> fading. The margin is the <b>fade margin</b>, rain’s loss <b>rain fade</b> with its <b>frequency scaling</b>, and night layering <b>thermal fade</b> (ducting). The twinkle number is the <b>S4 index</b> of <b>ionospheric scintillation</b>, its lumpy patches <b>equatorial plasma bubbles</b>, and the storms <b>ionospheric storms</b>. The two-sample spread is the <b>Allan variance</b>, its root the <b>Allan deviation</b>, and its flat floor <b>flicker noise</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="616c84">Walter Schottky described shot noise in 1918. Samuel Langley built the bolometer in 1878 to measure the sun’s infrared. James Janesick developed the photon transfer method for camera chips from the 1980s, and the European Machine Vision Association first issued EMVA 1288 in 2005. Lord Rayleigh found the chances of the sum of many random-phase waves in 1880, and Stephen Rice treated the case with a strong path in 1944 and 1945. David Allan proposed his two-sample variance in 1966. The S4 index was introduced for radio scintillation studies in the 1970s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>24·nav5 · How Does Air Drag Bend a Flight Path?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r24nav4.html">← 24·nav4 how does a slow rate add up over time?</a><a href="r24phys2.html">next: 24·phys2 what else swings like a pendulum? →</a></p>
+  <div class="tags"><span class="tag vcls">air navigation</span><span class="tag nav">24·nav5 · navigation</span></div>
+  <h1>How Does Air Drag Bend a Flight Path?</h1>
+  <p data-pid="1085e5">How does air drag bend a flight path? A nose shaped one way or another changes how hard the air pushes back. A package let go from a high balloon falls fast in thin air and then slows as the air thickens. A capsule coming home meets its hardest push at one height, a small satellite sinks year by year, a launcher leans over under gravity, and a winged craft glides thousands of kilometres on its speed. Drag grows with the air’s density and the speed squared, and density changes with height, so most of these paths have no formula. This page draws nose shapes from formulas, steps paths forward through tables, and finds the peak loads as greatest values, with 21o1’s discs, 24k’s forward steps, 24f’s separating, 21space6’s capsule and 21space7’s sinking station.</p>
+  <p class="gesture" data-pid="1f43ae">Write the speed’s rate and the height’s rate from where the craft is now: the push of the engine, the pull of gravity, and the drag ½ρv² over the mass per drag area. Read the density and the drag share from tables at the present height and speed, step forward a little, and read again. Halve the step until the answer stops moving, and read the peaks off the rows.</p>
+</header>
+
+<section class="class step" data-step="24nav51">
+  <h2 class="sthead"><span class="stno">24nav51</span>Nose Shapes From Formulas</h2>
+  <p data-pid="d80ebc">Evita’s club is choosing a nose for a sounding rocket, three times as long as its base radius R. Each shape in the catalogue is a curve y(x) from the tip, x = 0, to the base, x = L, spun about the axis. The volume each holds is the sum of thin discs (21o1), and each is compared with the cylinder πR²L.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four profiles, u = x/L">
+\text{cone: } y = Ru @@ volume share 1/3
+\text{parabola: } y = R(2u - u^2) @@ volume share 8/15
+\text{ogive: } y = \sqrt{\rho^2 - (L - x)^2} + R - \rho @@ ρ = (R² + L²)/2R; share 0.55
+\text{Haack: } y = \tfrac{R}{\sqrt\pi}\sqrt{\theta - \tfrac12\sin 2\theta + C\sin^3\theta} @@ θ = arccos(1 − 2u)
+  </pre>
+  <p data-pid="d3b30d">For the Haack shape with C = 0, put x = (L/2)(1 − cos θ), so dx = (L/2) sin θ dθ (16d1). The disc sum becomes R²(L/2) times the area of (θ − ½ sin 2θ) sin θ from 0 to π, which is π by parts (16e1), the second piece cancelling about the middle (16d3). So it holds exactly half its cylinder; with C = ⅓ it holds 9/16.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the Haack shape with C = 0">
+\pi\!\int_0^L y^2\,dx = R^2\,\tfrac{L}{2}\int_0^\pi \big(\theta - \tfrac12\sin2\theta\big)\sin\theta\,d\theta @@ 
+= R^2\,\tfrac{L}{2}\,\pi @@ 
+\htmlClass{new}{\text{half of } \pi R^2 L} @@ 
+  </pre>
+  <p data-pid="d12dfb">Below the speed of sound the shape matters little once the tip is rounded; near and just above it the Haack shapes and the parabola meet the least drag for their size, and far above it long sharp shapes do well. The Haack shapes are drawn to make least the push of the shock for a given length and base, the smooth area of 23aero6; why they are least needs rung 29’s best curves.</p>
+  <p data-pid="a52e74">Nose-shape technique: <b>draw each nose as a curve y(x) spun about the axis, a cone, an arc of a circle meeting the body smoothly, a parabola or a Haack curve, find its volume by discs and compare it with its cylinder, and choose by the speeds it will fly at: rounded and roomy below sound, a Haack shape or parabola near it, long and sharp well above it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·nav5.1.1</span><span class="ph understand">understand</span>How is a nose shape drawn and its volume found from its formula, and why does the best shape depend on the speeds flown?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24nav52">
+  <h2 class="sthead"><span class="stno">24nav52</span>A Fall Stepped Through a Table of Air</h2>
+  <p data-pid="02d95d">Mike’s balloon lets go of a 2 kg package at 30 km. It falls broad face first, with a drag share C of about 1 on 0.03 m², so its mass per drag area, β, is about 67 kg a square metre (21space61). Its slowing from drag is ρv²/(2β), with ρ read at each height from a table of the air.</p>
+  <pre class="lines" data-k="ember" data-label="this page: steps of 10 s">
+v' = g - \tfrac{\rho(h)\,v^2}{2\beta},\ \ h' = -v @@ 
+t = 10:\ v = 98,\ h = 30\,000 @@ no drag yet
+t = 20:\ \rho = 0.0214,\ v = 183,\ h = 29\,020 @@ 
+\htmlClass{new}{t = 30:\ \rho = 0.0285,\ v = 227,\ v^{\prime} < 0} @@ now slowing
+  </pre>
+  <p data-pid="5b7283">Steps of 10 s overshoot, so Mike halves the step until the answer stops moving. The slip shrinks in step with the step, as 24k2 promised. The package peaks near 193 m a second, 33 s after release and 26 km up, and then slows, keeping close to its steady-fall speed √(2βg/ρ) (24phys5), which falls as the air thickens.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the peak speed, by step size">
+10 \text{ s}:\ 227,\ \ 5:\ 207,\ \ 2.5:\ 200 @@ 
+1 \text{ s}:\ 196,\ \ 0.1 \text{ s}:\ 193 \text{ m/s} @@ 
+\htmlClass{new}{\text{near the ground: } \sqrt{\tfrac{2 \times 67 \times 9.81}{1.225}} \approx 33} @@ m/s
+  </pre>
+  <p data-pid="b80f67">Drag share changes with speed over the speed of sound, and real tables give it row by row; at each step it is read like the density. Here the package stays below two thirds of sound, where C hardly changes. Drag-table technique: <b>step a fall forward a little at a time, reading the density from a table at the present height and the drag share at the present speed, with the slowing ρv²/(2β) less g; halve the step until the answer stops moving; a fall from thin air overshoots its steady speed and then slows with it as the air thickens.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·nav5.2.1</span><span class="ph understand">understand</span>Why does a body dropped from very thin air speed past the steady-fall speed of lower air and then slow down, and how is the step size chosen?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24nav53">
+  <h2 class="sthead"><span class="stno">24nav53</span>The Peak Push of the Air</h2>
+  <p data-pid="fd1daa">Claire’s capsule enters at 7.8 km a second, 3° below level, into air whose e-fold height is 7 km, with a mass per drag area of 300 kg a square metre. 21space61 found its hardest slowing, the same for every β. But the shell and the shield feel the air push q = ½ρv², and the slowing is that push over β.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s capsule">
+\text{slowing} = \tfrac{\rho v^2}{2\beta} = \tfrac{q}{\beta} @@ 
+a_{\max} = \tfrac{7800^2 \sin 3^\circ}{2e \times 7000} \approx 84 \text{ m/s}^2 @@ 21space61
+\rho = \tfrac{\beta\sin\gamma}{H} \approx 0.0022:\ 44 \text{ km up} @@ 
+\htmlClass{new}{q_{\max} = \beta\,a_{\max} \approx 300 \times 84 \approx 25 \text{ kPa}} @@ 
+  </pre>
+  <p data-pid="51fb98">So the push peaks where the slowing peaks, and it is β times as large. A capsule twice as heavy for its size feels the same slowing, lower down, and twice the push. On the way up, 21space25 found the peak where twice the speed’s growth rate over the speed equals the climb rate over H. On a path stepped from tables there is no formula: q is worked out on every row, the peak is the row with lower rows on both sides (14a), and the step is halved near it.</p>
+  <p data-pid="5ed6c2">Peak-push technique: <b>the air push q = ½ρv² on a path through air that thins with height peaks where falling density and rising or falling speed trade off; on a straight entry it peaks with the slowing, at β times the peak slowing, so a heavier craft for its size feels more push; on a stepped path it is the row larger than its neighbours, refined by halving the step.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·nav5.3.1</span><span class="ph understand">understand</span>Why does the air push on an entering craft peak where its slowing peaks, and why does a craft heavier for its size feel a larger push?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24nav54">
+  <h2 class="sthead"><span class="stno">24nav54</span>Sinking Walked Through Real Air</h2>
+  <p data-pid="2a2754">Randy’s small satellite, 10 kg with a mass per drag area of 50 kg a square metre, circles 400 km up. 21space72 gave its sink rate, which with drag ρv²/(2β) per kilogram is rρv/β; 21space73 added up the fall with one e-fold height and warned that this overstates, because the e-fold height shrinks lower down. Randy walks down through a table instead, 50 km at a time, each band with its own e-fold height.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one band at a time">
+s = \tfrac{r\rho v}{\beta}:\ 2.9\times10^{-3} \text{ m/s at } 400 @@ 251 m a day
+H_b = \tfrac{50}{\ln(6.98/2.80)} \approx 54.7 \text{ km} @@ 400 to 350 km
+t = \tfrac{H_b}{s}\big(1 - e^{-50/H_b}\big) \approx 130 \text{ days} @@ 21space73, stopped at the band’s foot
+\htmlClass{new}{130 + 50 + 17 + 5 = 203 \text{ days to } 200 \text{ km}} @@ 
+  </pre>
+  <p data-pid="3a5fb8">One e-fold height from the band above 400 km, about 58 km, gives 230 days, an eighth too long. Below 200 km the last fall takes days. A sun that heats the high air changes the table, and the walk is simply run again with the new rows. An orbiter that aerobrakes (21space66) is walked the same way, one pass to a step.</p>
+  <p data-pid="c5fa58">Sinking-walk technique: <b>to find how long a craft takes to fall, walk down through a table of the air in bands, each with its own e-fold height from its two rows, and add the time across each band, (H_b/s)(1 − e^(−Δ/H_b)) from the sink rate s = rρv/β at its top; one e-fold height for the whole fall overstates the time, because the air thickens faster lower down.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·nav5.4.1</span><span class="ph understand">understand</span>Why does walking down through bands of air give a shorter fall time than one e-fold height for the whole fall?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24nav55">
+  <h2 class="sthead"><span class="stno">24nav55</span>The Gravity Turn, Stepped</h2>
+  <p data-pid="c75b6d">Sarah’s launcher leans 1° at 60 m a second and then holds its push along its path, the gravity turn of 21space23, where gravity bends the path down at g cos γ over v. Its engines push 15 m a second each second; drag is left out here. Two rates now steer each other, and she steps both forward 10 s at a time.</p>
+  <pre class="lines" data-k="ember" data-label="this page: steps of 10 s">
+v' = 15 - g\sin\gamma,\ \ \gamma' = -\tfrac{g\cos\gamma}{v} @@ 
+t = 0:\ v' = 5.19,\ \gamma' = -0.163^\circ \text{ a s} @@ γ = 89°
+t = 10:\ v = 112,\ \gamma = 87.4^\circ,\ \gamma' = -0.231 @@ 
+\htmlClass{new}{t = 20:\ v = 164,\ \gamma = 85.1^\circ} @@ fine steps: 83.4°
+  </pre>
+  <p data-pid="460b25">The turn starts slowly, because the push is nearly straight up and cos γ is small, then quickens. Walked with fine steps, the 1° lean brings the path to about 9° above level 140 s after the kick, 39 km up. A 2° lean turns the path level near 19 km, still in thick air, and then down: a small change at the start makes a large change later, which is why the lean is fixed by planning walks before flight.</p>
+  <p data-pid="15f712">Turn-walk technique: <b>step the speed and the path angle together, v′ = thrust per kilogram − g sin γ − drag per kilogram and γ′ = −g cos γ/v, with height and distance from v sin γ and v cos γ; the turn starts slowly and quickens, and the size of the first lean decides where the path levels, so it is chosen by such walks.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·nav5.5.1</span><span class="ph understand">understand</span>Why does a gravity turn start slowly and quicken, and why must the first lean be chosen by stepping the whole path?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24nav56">
+  <h2 class="sthead"><span class="stno">24nav56</span>Gliding and Skipping Home</h2>
+  <p data-pid="e3d424">Terry’s winged craft glides home from 7.5 km a second with a lift to drag ratio of 1. As 21space91 found, its lift need only make up g less v²/R, and its drag is the lift over that ratio. Dividing the distance’s rate by the speed’s rate parts the letters.</p>
+  <pre class="lines" data-k="ember" data-label="this page: distance along the ground">
+v' = -\tfrac{1}{L/D}\big(g - \tfrac{v^2}{R}\big),\ \ x' = v @@ 
+\tfrac{dx}{dv} = -\tfrac{L}{D}\,\tfrac{v}{g - v^2/R} @@ separated (24f1)
+x = \tfrac{R}{2}\,\tfrac{L}{D}\,\ln\tfrac{1 - v_f^2/v_c^2}{1 - v_0^2/v_c^2} @@ v_c² = gR
+\htmlClass{new}{\tfrac{L}{D} = 1:\ 7.5 \to 1 \text{ km/s, about } 7300 \text{ km}} @@ a third as far at 0.3
+  </pre>
+  <p data-pid="65bdab">Starting nearer circle speed, the log grows without bound: at circle speed no lift is needed at all. A capsule, with a lift to drag ratio near 0.3, reaches a third as far, but it can stretch that by skipping: rolled lift up, it climbs back out of the thick air, coasts on an arc like 21nav7’s thrown things, and dives in again farther on. How far it reaches along its track is set by how much lift it points up, and 21space93 gave how far it bends to the side; together they mark out an oval of places where it can come down.</p>
+  <p data-pid="675ed2">Glide technique: <b>a craft whose lift holds it at g less v²/R and whose drag is that over L/D covers (R/2)(L/D) times the log of (1 − v_f²/v_c²) over (1 − v_0²/v_c²) along the ground, more for a higher lift to drag ratio and much more starting near circle speed; a craft with little lift stretches its reach by skipping out of the air and back, and the reaches along the track and to the side mark an oval of possible landing places.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·nav5.6.1</span><span class="ph understand">understand</span>Why does the distance a craft can glide home grow so fast as its starting speed nears circle speed, and what sets the oval of places where it can come down?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24nav57">
+  <h2 class="sthead"><span class="stno">24nav57</span>Moves to Watch Out For</h2>
+  <p data-pid="c9d8a9">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the longest, sharpest nose wins at every speed}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; below sound the shape matters little; the speeds flown decide (24nav51)
+\text{one step of a minute through the fall}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; big steps overshoot; halve until the answer stops moving (24nav52)
+\text{same peak slowing, so the same peak push}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the push is β times the slowing: a heavier craft for its size feels more (24nav53)
+\text{one e-fold height gives the fall time exactly}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the air thickens faster lower down; walk band by band (24nav54)
+\text{a bigger first lean, a safer turn}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; too large a lean levels the path in thick air and turns it down (24nav55)
+\text{twice the starting speed, twice the glide}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the distance goes as a log that grows fast near circle speed (24nav56)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·nav5.7.1</span><span class="ph understand">understand</span>Which move above takes the same peak slowing to mean the same peak push of the air, and what does the mass per drag area change?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">24·nav5.8.1</span><span class="tagq">do</span>Choose a body, a mass per drag area and a table of the air, step its fall with two step sizes, and use the difference between them to say how far the finer answer may still be from the true one.</div>
+  <div class="chq"><span class="chid">24·nav5.8.2</span><span class="tagq">make</span>Make up a nose curve of your own, a power of the distance from the tip, and find the share of its cylinder that it holds for every power.</div>
+  <div class="chq"><span class="chid">24·nav5.8.3</span><span class="tagq">converse</span>On a straight entry the push of the air peaks where the slowing peaks. Decide whether a path on which the push and the slowing peak together must be a straight entry, and give a reason.</div>
+  <div class="chq"><span class="chid">24·nav5.8.4</span><span class="tagq">edge</span>Say what the glide formula gives as the lift to drag ratio shrinks toward nothing, and what kind of path is left.</div>
+  <div class="chq"><span class="chid">24·nav5.8.5</span><span class="tagq">open</span>A walk through tables needs tables, and the high air changes with the sun from day to day. Say how you would judge how far ahead the fall of a small satellite can be told, and what limits it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r24nav4.html">← 24·nav4 · how does a slow rate add up over time?</a><a href="r24phys2.html">24·phys2 · what else swings like a pendulum? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="e21071">The nose shapes are the <b>conical</b>, the <b>tangent ogive</b>, the <b>parabolic series</b> and the <b>Haack series</b>, whose C = 0 member is the <b>Von Kármán ogive</b> or <b>LD-Haack</b> and whose C = ⅓ member is the <b>LV-Haack</b>; length over base width is the <b>fineness ratio</b>, and the smoothest whole body the <b>Sears-Haack body</b>. This page draws from the article <b>nose cone design</b>. Stepping forward is the <b>forward Euler method</b>; the drag share is the <b>drag coefficient</b>, tabled against the <b>Mach number</b>; the steady-fall speed is the <b>terminal velocity</b>, and the mass per drag area the <b>ballistic coefficient</b>. The air push is the <b>dynamic pressure</b> and its peak <b>max q</b>. Sinking is <b>orbital decay</b> and dipping into the air on purpose <b>aerobraking</b>; the turn is the <b>gravity turn</b> and the first lean the <b>pitchover</b>. Gliding with lift holding g less v²/R is an <b>equilibrium glide</b>, climbing back out of the air is <b>skip entry</b>, the reach along the track <b>downrange</b> and to the side <b>crossrange</b>, and the oval the <b>landing footprint</b>; all are parts of <b>atmospheric entry</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="4b89ee">Leonhard Euler set out stepping a rate statement forward in 1768. Wolfgang Haack worked out the shapes of least shock drag in 1941, and William Sears found the same body independently in 1947. H. Julian Allen and Alfred Eggers showed in 1953 that a blunt body comes through entry best, shedding most of its heat into the air. Skip entry was studied for the Apollo capsules in the 1960s, and was flown by a Chinese test capsule returning from the Moon in 2014 and by the Orion capsule of Artemis I in 2022.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

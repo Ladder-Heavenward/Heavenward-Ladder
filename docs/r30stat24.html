@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30·stat24 · How Does a Computer Roll Any Die You Like?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r30stat23.html">← 30·stat23 how do you rank players who never met?</a><a href="r30stat25.html">next: 30·stat25 how do you draw from a belief you cannot add up? →</a></p>
+  <div class="tags"><span class="tag vcls">estimation</span><span class="tag stat">30·stat24 · statistics</span></div>
+  <h1>How Does a Computer Roll Any Die You Like?</h1>
+  <p data-pid="17c1df">How does a computer roll any die you like? Its recipe gives fractions spread evenly between 0 and 1 (30comp9). A simulation wants a loaded die, a wait between arrivals, a bell, a stream of arrivals that quickens at noon. This page first checks that the even fractions are even, then turns them into draws of any shape: by running 30m’s running total backwards, by tables, by an angle and a radius, and by throwing away misses under a covering curve. Then it spends draws where they count, with 30v4’s run-count technique as the yardstick: by drawing from another shape and weighing each draw, by mirrors and known averages, by spreading the draws evenly, and by learning where to draw and which model to run.</p>
+  <p class="gesture" data-pid="45cd63">Start from one even fraction and ask which value it should become, so that each value turns up as often as the wanted shape says. Where that is hard, draw from an easy shape and correct: throw some draws away, or keep them all and weigh them. Then ask of every simulation how much spread each run buys, and change the draws until each run buys more.</p>
+</header>
+
+<section class="class step" data-step="30stat241">
+  <h2 class="sthead"><span class="stno">30stat241</span>Checking the Even Fractions</h2>
+  <p data-pid="5b8078">Evita has a recipe that gives a stream of fractions, and she checks it before trusting it. 30comp95 counted ones, runs and blocks in a stream of bits, and 30comp92 found planes in triples. For fractions she adds a gap test: mark each fraction below 0.1 and count how many others pass between marks. For even fractions each gap of k has chance 0.9 to the k times 0.1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the gap test, a thousand gaps">
+P(\text{gap} = k) = 0.9^{k} \times 0.1 @@ each draw misses with 0.9
+k = 0, 1, 2:\ \ 100,\ 90,\ 81 \text{ expected} @@ 
+k \ge 10:\ \ 1000 \times 0.9^{10} \approx 349 @@ 
+\htmlClass{new}{\text{counts seen against these: } 30s4\text{’s cells}} @@ 
+  </pre>
+  <p data-pid="80facb">Pairs of neighbours, placed in a ten by ten grid of cells, should fill each cell equally, another count in cells. And for a clock recipe the planes can be measured. Take 30comp92’s clock of sixteen: every pair falls on one of four lines, and the gap between them is the share of the square left empty.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a clock’s pairs, measured">
+y = 5x + 3 \pmod{16} @@ the next from the last (30comp92)
+x + 3y = 16x + 9 \equiv 9 \pmod{16} @@ 
+x + 3y \in \{9,\ 25,\ 41,\ 57\} @@ four lines
+\htmlClass{new}{\text{gap } \tfrac{16}{\sqrt{10}} \approx 5.1 \text{ of a side of } 16} @@ the widest family
+  </pre>
+  <p data-pid="fd1dd9">Even-check technique: <b>test a stream of fractions by counts whose pattern under even draws is known, such as the gaps between visits to a band, which fall off by the miss chance at each step, and neighbours placed in a grid of cells, compared by the count in cells; and for a clock recipe find the family of lines or planes holding its pairs or triples with the widest gap between neighbours, since that gap is the empty share no draw can reach.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat24.1.1</span><span class="ph understand">understand</span>Why do the gaps between visits to a band fall off by a fixed factor for even fractions, and what does the widest gap between a clock recipe’s lines measure?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat242">
+  <h2 class="sthead"><span class="stno">30stat242</span>Running the Running Total Backwards</h2>
+  <p data-pid="d20183">Sarah simulates a café where customers arrive at 2 a minute on average, so each wait is 30m2’s wait that forgets, with running total F(x) = 1 − e^(−2x). She takes an even fraction U and finds the wait x whose running total is U.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a wait from a fraction">
+P(F^{-1}(U) \le x) = P(U \le F(x)) = F(x) @@ F rises; U is even
+1 - e^{-2x} = U \iff x = -\tfrac{\ln(1 - U)}{2} @@ 
+\text{use } -\tfrac{\ln U}{2} @@ 1 − U is even too
+\htmlClass{new}{U = 0.3:\ \ x \approx 0.60 \text{ minutes}} @@ 
+  </pre>
+  <p data-pid="6465bb">A loaded die works the same way with steps. Jean’s die shows faces one to six with chances 0.1, 0.1, 0.1, 0.1, 0.2, 0.4. Add them into a running total and take the first face whose total passes U.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the loaded die">
+\text{totals: } 0.1,\ 0.2,\ 0.3,\ 0.4,\ 0.6,\ 1 @@ 
+U = 0.47:\ \ 0.4 < 0.47 \le 0.6 @@ 
+\htmlClass{new}{\text{face five}} @@ chance 0.6 − 0.4 = 0.2
+  </pre>
+  <p data-pid="227329">Backward-total technique: <b>to draw a value with running total F, take an even fraction U and return the least x with F(x) at least U; then the value has running total F, since it is at most x exactly when U is at most F(x); for a smooth rising F this is F’s undoing, and for steps it is the first value whose running total passes U.</b> When F cannot be undone by a formula, the later footings help.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat24.2.1</span><span class="ph understand">understand</span>Why does feeding an even fraction through the undoing of a running total give a draw with that running total?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat243">
+  <h2 class="sthead"><span class="stno">30stat243</span>A Table That Rolls in Two Steps</h2>
+  <p data-pid="eee572">Searching the running total takes longer the more faces there are. Jean wants a draw of her die in the same short time however many faces it has. She draws six columns, each of height one sixth, and fills each column with at most two faces.</p>
+  <p data-pid="3ca844">Scale the chances by six: 0.6, 0.6, 0.6, 0.6, 1.2, 2.4. A short face fills the bottom of its column, and a tall face tops it up, losing what it gives; a tall face that falls below 1 is short in its turn.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the filled columns">
+\text{col } 1:\ 0.6 \text{ of face } 1,\ 0.4 \text{ of face } 5 @@ face 5 left with 0.8
+\text{cols } 2, 3, 4:\ 0.6,\ \text{rest face } 6 @@ face 6 left with 1.2
+\text{col } 5:\ 0.8 \text{ of face } 5,\ 0.2 \text{ of face } 6 @@ face 6 left with 1
+\text{col } 6:\ \text{all face } 6 @@ 
+\htmlClass{new}{\text{face } 6:\ \tfrac{1.2 + 0.2 + 1}{6} = 0.4} @@ every face keeps its chance
+  </pre>
+  <p data-pid="881669">To roll: pick a column evenly, then an even fraction; below the column’s keep share give its own face, above it the other. From here on, these columns are a <i>two-step table</i>.</p>
+  <p data-pid="ec70fb">Two-step table technique: <b>scale n chances by n, and fill n columns of height 1 so that each holds a short face at the bottom topped up by one tall face, the tall face losing what it gives; then a draw picks a column evenly and keeps its own face or takes the other by one even fraction, in the same time however many faces there are.</b> The table is built once; each column is filled in turn, so building takes n steps.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat24.3.1</span><span class="ph understand">understand</span>How does a table of columns, each holding at most two faces, give every face its chance in two even draws?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat244">
+  <h2 class="sthead"><span class="stno">30stat244</span>A Bell From an Angle and a Radius</h2>
+  <p data-pid="30fd5d">Randy needs bell draws, and the bell’s running total Φ has no formula to undo (30m3). Two independent bells together have height that depends only on the distance from the centre, so in 28o’s round coordinates the angle is even and the radius alone carries the shape.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two bells, round">
+\tfrac{1}{2\pi} e^{-(x^2 + y^2)/2}\,dx\,dy @@ two independent bells
+= \tfrac{d\theta}{2\pi} \cdot r e^{-r^2/2}\,dr @@ round coordinates (28o)
+P(R > r) = e^{-r^2/2} @@ so R² waits that forget, average 2
+R = \sqrt{-2\ln U_1},\ \ \theta = 2\pi U_2 @@ footing 2
+\htmlClass{new}{U = 0.5,\ 0.125:\ x = y \approx 0.833} @@ R cos θ and R sin θ
+  </pre>
+  <p data-pid="86e89c">The sine and cosine are slow on some machines. So pick (u, v) evenly in the square from −1 to 1 and keep it only inside the circle of radius 1, about π/4 of the time. Then s = u² + v² is even on 0 to 1, and (u, v) over √s is an even direction, so s stands in for U₁ and the direction for the angle.</p>
+<div class="eqline c6" data-tex="x = u\sqrt{\tfrac{-2\ln s}{s}},\ \ y = v\sqrt{\tfrac{-2\ln s}{s}}"></div>
+  <p data-pid="9df335">Angle-radius technique: <b>two independent bells have an even angle and a radius whose square is a wait that forgets with average 2, so from two even fractions take radius √(−2 ln U₁) and angle 2πU₂ and return the radius times the cosine and the sine; or pick a point evenly in the disc, and use its square distance s for U₁ and its direction for the angle, which saves the sine and cosine.</b> Each pass gives two independent bells.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat24.4.1</span><span class="ph understand">understand</span>Why are the angle and the radius of two independent bells independent, and which of them carries the bell’s shape?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat245">
+  <h2 class="sthead"><span class="stno">30stat245</span>Throwing Away Misses Under a Covering Curve</h2>
+  <p data-pid="e8e275">Claire wants draws from 30u2’s beta(2, 2) belief, height 6x(1 − x) on 0 to 1, highest at 1.5 in the middle. 30comp98 showed that a point picked evenly under a curve has x with that curve’s shape. So pick x evenly, which is a flat height 1 stretched by 1.5 to cover the curve, and a height evenly up to 1.5; keep x when the point is under the curve.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two tries">
+x = 0.2,\ \ 1.5\,U = 1.05 > 6(0.2)(0.8) = 0.96 @@ over the curve: thrown away
+x = 0.6,\ \ 1.5\,U = 0.6 \le 1.44 @@ under: kept
+P(\text{keep}) = \tfrac{\text{area under } f}{\text{area under } 1.5} = \tfrac{1}{1.5} @@ 
+\htmlClass{new}{1.5 \text{ tries a draw, on average}} @@ each try is kept or not, apart from the others
+  </pre>
+  <p data-pid="fb7074">Any easy shape g that can be drawn will do as a cover, once stretched by a factor c so that c g is never below the target f. The kept draws have shape f, and each try is kept with chance 1/c, so a close cover wastes little. From here on, c g is the <i>covering curve</i>.</p>
+  <p data-pid="f4a3e7">Covering-curve technique: <b>to draw from f, choose an easy shape g and a factor c with f ≤ c g everywhere; draw x from g and an even U, and keep x when U c g(x) ≤ f(x); kept draws have shape f, a try is kept with chance 1/c, and a draw takes c tries on average.</b> f need be known only up to a factor, since that factor can go into c.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat24.5.1</span><span class="ph understand">understand</span>Why do the kept draws under a covering curve have the target shape, and what sets how many tries each draw costs?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat246">
+  <h2 class="sthead"><span class="stno">30stat246</span>Arrivals That Quicken and Slow</h2>
+  <p data-pid="455b8b">Joy’s bakery sees customers at a rate that climbs through the morning, 20 an hour at opening and 10 more each hour, for two hours. 30o’s rare-arrival stream had a steady rate. Here each short moment of length h still has chance λ(t) h of an arrival, apart from every other moment, so the count in a stretch is a rare count whose average is the area under the rate curve.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the count, and the drawing">
+\textstyle\int_0^2 (20 + 10t)\,dt = 40 + 20 = 60 @@ average count in two hours
+\text{steady stream at } 40,\ \text{the top rate} @@ gaps by footing 2
+\text{keep an arrival at } t \text{ with chance } \tfrac{\lambda(t)}{40} @@ 
+\htmlClass{new}{t = 0.5:\ \text{keep with } \tfrac{25}{40} = 0.625} @@ 
+  </pre>
+  <p data-pid="f1815e">The kept arrivals have chance 40h times λ(t)/40, which is λ(t) h, in each short moment, apart from every other: 30o.6.4’s keeping with a chance, now a chance that changes with time. A stream whose every arrival raises its own rate for a while, a bump that fades, is drawn the same way, with the steady rate set afresh after each arrival above the rate the bumps now give, since the rate only falls until the next one.</p>
+  <p data-pid="540db7">Changing-rate technique: <b>a stream with rate curve λ(t) has, in any stretch, a rare count whose average is the area under the curve, independent over stretches that do not overlap; draw it by drawing a steady stream at a rate at least λ(t) throughout and keeping each arrival at t with chance λ(t) over that rate.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat24.6.1</span><span class="ph understand">understand</span>Why is the count of a stream with a changing rate set by the area under its rate curve, and why does keeping arrivals of a faster steady stream with a changing chance draw it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat247">
+  <h2 class="sthead"><span class="stno">30stat247</span>Drawing Elsewhere and Weighing Each Draw</h2>
+  <p data-pid="11c21c">Mike wants the chance that a river’s yearly peak, a bell of average 3 m and width 0.5 m, tops a 5 m wall: four widths up, about three in a hundred thousand. 30v4’s run count would need millions of runs to see a few hits. So he draws peaks from a bell centred on the wall, where half the draws hit, and weighs each hit by how much likelier it was under the true bell than under the one he used.</p>
+  <pre class="lines" data-k="ember" data-label="this page: draws from another bell">
+E_f\,h(X) = \textstyle\int h f = \int h\,\tfrac{f}{g}\,g = E_g\big[h(Y)\tfrac{f(Y)}{g(Y)}\big] @@ g above 0 where h f is not 0
+\tfrac{f(y)}{g(y)} = \tfrac{e^{-y^2/2}}{e^{-(y - 4)^2/2}} = e^{8 - 4y} @@ in widths from the average
+y = 4.3:\ \ \text{weight} \approx 1.0 \times 10^{-4} @@ a hit, counted small
+\text{width a draw: } 178p \to 2.1p @@ p ≈ 3.2 × 10⁻⁵
+\htmlClass{new}{\text{about } 7000 \text{ times fewer runs}} @@ the widths squared
+  </pre>
+  <p data-pid="ed2435">The weight is a ratio of heights, so a g with thin tails where f has thick ones gives rare huge weights and a worse answer than plain runs. The best g leans toward where h f is large. From here on, f/g is the <i>draw weight</i>.</p>
+  <p data-pid="f698b8">Draw-weight technique: <b>to find the average of h under a shape f, draw from another shape g that is above zero wherever h f is not, and average h times the draw weight f/g; the answer is right on average for any such g, and its spread is small when g is high where h f is large, which makes rare events cheap to simulate.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat24.7.1</span><span class="ph understand">understand</span>Why is averaging each draw times the ratio of the two heights right on average, and what makes a poor choice of the drawing shape worse than plain runs?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat248">
+  <h2 class="sthead"><span class="stno">30stat248</span>Mirrors and Known Averages</h2>
+  <p data-pid="946d60">Terry simulates a sum that grows all year at a rate drawn evenly between 0 and 1, so its growth factor is e^U, and he wants its average. Each run alone has spread about 0.242. He pairs each U with its mirror 1 − U: when one is high the other is low, and the two misses partly cancel.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a pair of mirrored runs">
+\operatorname{Var} e^U \approx 0.2420 @@ 30g2
+\operatorname{Cov}(e^U, e^{1 - U}) = e - (e - 1)^2 \approx -0.2342 @@ 
+\operatorname{Var}\tfrac{e^U + e^{1 - U}}{2} = \tfrac{0.2420 - 0.2342}{2} @@ spreads and co-spread (30g3)
+\htmlClass{new}{\approx 0.0039 \text{ against } 0.121} @@ two runs drawn apart
+  </pre>
+  <p data-pid="50e68a">A second trick uses something whose average is known. U itself has average one half. Subtract b times U less one half from each run: the average is unchanged, and the best b, co-spread over spread, takes away the part of the miss that U explains.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a known average subtracted">
+b = \tfrac{\operatorname{Cov}(e^U, U)}{\operatorname{Var} U} = \tfrac{0.1409}{1/12} \approx 1.69 @@ 
+\htmlClass{new}{\operatorname{Var}\big(e^U - b(U - \tfrac12)\big) \approx 0.0039} @@ from 0.242
+  </pre>
+  <p data-pid="9d8e2c">Mirror and known-average technique: <b>pair each even draw U with 1 − U and average the two runs, which cuts the spread whenever the result rises or falls steadily with U; or subtract b times a quantity of known average less that average, with b its co-spread with the result over its spread, which keeps the average and removes the part of the spread the quantity explains.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat24.8.1</span><span class="ph understand">understand</span>Why does pairing each draw with its mirror cut the spread for a result that rises steadily, and why does subtracting a quantity of known average leave the average unchanged?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat249">
+  <h2 class="sthead"><span class="stno">30stat249</span>Spreading the Draws Evenly</h2>
+  <p data-pid="7b62b7">Evita estimates the share of a square map covered by a pond by testing points. Drawn at random, points clump and leave holes. Cut the square into R equal strips and draw one point in each: no strip goes empty, and only the spread inside each strip is left, which is small for a smooth result. With several inputs, cut each input into R strips and shuffle, so that each strip of each input is used once.</p>
+  <p data-pid="c7ef0a">Or give up chance and lay points down by a rule that fills every gap. Write the count n in twos, reverse its digits behind the point, and read it as a fraction: each new point lands in the largest gap left. A second input does the same in threes.</p>
+  <pre class="lines" data-k="ember" data-label="this page: points from reversed digits">
+1, 2, 3 = 1_2, 10_2, 11_2 \to \tfrac12,\ \tfrac14,\ \tfrac34 @@ in twos
+4, 5 = 100_2, 101_2 \to \tfrac18,\ \tfrac58 @@ 
+1, 2, 3, 4 \to \tfrac13,\ \tfrac23,\ \tfrac19,\ \tfrac49 @@ in threes
+\htmlClass{new}{(\tfrac12, \tfrac13),\ (\tfrac14, \tfrac23),\ (\tfrac34, \tfrac19)} @@ points in the square
+  </pre>
+  <p data-pid="960fe6">For smooth results with a few inputs the error of such points falls about like 1/R, against the 1/√R of random runs; the exact bound is held in trust. With no chance in them they give no spread to read a width from, so they are shifted at random and repeated.</p>
+  <p data-pid="e658c2">Even-spread technique: <b>cut the range of each input into strips and draw one point in each, shuffling the strips of each input so each is used once, so that only the spread inside strips is left; or lay points by reversing the digits of the count in a different base for each input, so each point fills the largest gap, and for smooth results the error falls about as one over the number of points.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat24.9.1</span><span class="ph understand">understand</span>Why does drawing one point in each strip leave only the spread inside the strips, and what is lost when the points carry no chance?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat2410">
+  <h2 class="sthead"><span class="stno">30stat2410</span>Learning Where to Draw, and Which Model to Run</h2>
+  <p data-pid="d0447e">Sarah averages a result over two inputs that is large only in one corner. She does not know where at first. So she runs a pass with even draws, then cuts each input into strips anew, narrow where the result was large and wide where it was small, each strip holding an equal share of it, and draws evenly within strips. Each pass is footing 7 with a shape learnt from the last.</p>
+  <p data-pid="19ec00">Randy’s river model can run on a coarse grid, cheap, or on finer grids, each costing more. The fine answer is the coarse one plus a chain of corrections. A correction runs both grids on the same random inputs, so it has small spread and needs few runs. Choosing runs to make the cost least for a given total spread, by 28g’s price on a constraint, gives runs in proportion to √(spread/cost).</p>
+  <pre class="lines" data-k="ember" data-label="this page: three grids, total spread 0.0001">
+E P_2 = E P_0 + E(P_1 - P_0) + E(P_2 - P_1) @@ a chain of corrections
+\text{spreads } 1,\ \tfrac{1}{16},\ \tfrac{1}{256};\ \text{costs } 1,\ 4,\ 16 @@ 
+N \propto \sqrt{V/C}:\ \ 17\,500,\ 2188,\ 273 @@ 
+\text{cost} = 10^4 (1 + 0.5 + 0.25)^2 \approx 30\,600 @@ 
+\htmlClass{new}{\text{fine grid alone: } 10^4 \times 16 = 160\,000} @@ five times the cost
+  </pre>
+  <p data-pid="b993bc">Learn-and-level technique: <b>re-cut each input’s strips after each pass so that each holds an equal share of the result, and draw evenly within strips, so that draws gather where the result is large; and write a fine model’s average as a coarse model’s plus corrections, each run on shared random inputs, with runs in proportion to the square root of spread over cost.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat24.10.1</span><span class="ph understand">understand</span>Why does running a correction on the same random inputs for both grids make it cheap, and why do runs go in proportion to the square root of spread over cost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat2411">
+  <h2 class="sthead"><span class="stno">30stat2411</span>Moves to Watch Out For</h2>
+  <p data-pid="9029ef">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{passed the tests, so the stream is even}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; passing shows only that the tests found nothing; measure the widest gap too (30stat241)
+x = -\ln U \text{ for a wait of rate } \lambda\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; divide by the rate: −ln U over λ (30stat242)
+\text{bell from } \sqrt{-2\ln U_1} \text{ alone}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the radius needs an even angle; take the cosine and the sine (30stat244)
+\text{covering curve touches } f \text{ once, below elsewhere}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; c g must be at least f everywhere (30stat245)
+\text{draws from } g \text{ averaged with no weight}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; each draw is weighed by f/g, or the average is of the wrong shape (30stat247)
+\text{fine and coarse run on separate draws}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; shared inputs keep the correction’s spread small (30stat2410)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat24.11.1</span><span class="ph understand">understand</span>Which move above averages draws taken from a different shape as if they came from the wanted one, and what corrects it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">30·stat24.12.1</span><span class="tagq">do</span>Choose a running total that can be undone by a formula, draw a handful of values from it by hand with even fractions, and check them against its average.</div>
+  <div class="chq"><span class="chid">30·stat24.12.2</span><span class="tagq">make</span>Make up a loaded die with a few faces, build its two-step table, and check that every face keeps its chance.</div>
+  <div class="chq"><span class="chid">30·stat24.12.3</span><span class="tagq">converse</span>Feeding an even fraction through an undone running total gives that running total. Decide whether a value fed through its own running total always gives an even fraction, and give a reason.</div>
+  <div class="chq"><span class="chid">30·stat24.12.4</span><span class="tagq">edge</span>Say what happens to a covering curve’s cost as the target grows a tall narrow peak, and what to change.</div>
+  <div class="chq"><span class="chid">30·stat24.12.5</span><span class="tagq">open</span>A stream of points laid by a rule beats random draws for smooth results with few inputs. Say what you would test to find how many inputs it takes before the advantage fades.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r30stat23.html">← 30·stat23 · how do you rank players who never met?</a><a href="r30stat25.html">30·stat25 · how do you draw from a belief you cannot add up? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="a7d836">The gap test, the serial test and the runs test are tests of <b>statistical randomness</b>; the widest gap between a recipe’s lines or planes is measured by the <b>spectral test</b> of a <b>linear congruential generator</b>. Running the running total backwards is <b>inverse transform sampling</b>, F⁻¹ the <b>quantile function</b>. The two-step table is the <b>alias method</b>, in the fast build of <b>Vose</b>. The angle and radius are the <b>Box-Muller transform</b>, and the disc version the <b>Marsaglia polar method</b>. Throwing away misses is <b>rejection sampling</b> (accept-reject), c g the <b>envelope</b>. A stream with a rate curve is an <b>inhomogeneous Poisson process</b>, drawn by <b>thinning</b> (the Lewis-Shedler method); a stream that raises its own rate is a <b>Hawkes process</b> (self-exciting). Drawing elsewhere and weighing is <b>importance sampling</b>, f/g the <b>importance weight</b> or likelihood ratio. Mirrors are <b>antithetic variates</b>, the known average a <b>control variate</b>; together with strata these are <b>variance reduction</b>. One draw per strip is <b>stratified sampling</b>, shuffled strips <b>Latin hypercube sampling</b>, and reversed digits the <b>van der Corput</b> and <b>Halton sequences</b>, cousins of the <b>Sobol sequence</b>, in <b>quasi-Monte Carlo</b>, the bound held in trust the <b>Koksma-Hlawka inequality</b>, the random shift <b>randomized quasi-Monte Carlo</b>. Re-cut strips are the <b>VEGAS algorithm</b>, and the chain of corrections <b>multilevel Monte Carlo</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="462e70">John von Neumann proposed throwing away misses and running the running total backwards in letters and a 1951 paper on the Monte Carlo method. George Box and Mervin Muller published the angle-radius method in 1958, and George Marsaglia the polar method in 1964. Alastair Walker gave the alias method in 1974 and Michael Vose its fast build in 1991. Peter Lewis and Gerald Shedler gave thinning in 1979, and Alan Hawkes the self-exciting stream in 1971. Herman Kahn and others developed importance sampling around 1950. Johannes van der Corput gave his sequence in 1935, John Halton his in 1960 and Ilya Sobol his in 1967; Michael McKay, Richard Beckman and William Conover gave Latin hypercube sampling in 1979. Peter Lepage published VEGAS in 1978, and Michael Giles multilevel Monte Carlo in 2008.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

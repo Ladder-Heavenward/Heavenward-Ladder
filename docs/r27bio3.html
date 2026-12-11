@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>27·bio3 · How Do You Solve for Many Unknown Flows at Once?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r27bio2.html">← 27·bio2 how does a crowd of neurons point the way?</a><a href="r27chem2.html">next: 27·chem2 how does symmetry cut a material’s numbers down to a few? →</a></p>
+  <div class="tags"><span class="tag vcls">cells</span><span class="tag bio">27·bio3 · biology</span></div>
+  <h1>How Do You Solve for Many Unknown Flows at Once?</h1>
+  <p data-pid="add299">How do you solve for many unknown flows at once? A field’s sunlight passes through grass to sheep, and every stage spends energy; a lake’s fish eat each other and are caught, and no one can count them; a machine reads two glowing dyes on each cell, and each dye’s light spills into the other’s detector; a leaf cell makes an amino acid in two steps, and the product slows its own first step; water climbs a plant through roots, stem and leaves. In each the flows are tied together, so no one of them can be found alone. Written as one balance for each part, they become a set of straight equations, and 27l’s elimination finds them all. This page reads each with 9h’s steps that multiply, 17c’s logs, 27e’s determinant, 27g’s stand-in grid, 27j’s magnifier, 27l’s elimination and 27·cb24’s systems of rate statements.</p>
+  <p class="gesture" data-pid="0b013d">Draw the parts and every flow between them. For each part write one balance: what comes in equals what goes out plus what it stores. Count unknowns against balances. If they match and the determinant is not zero, solve the set at once, and check that the answers make sense: no negative amounts, no part using more than it makes.</p>
+</header>
+
+<section class="class step" data-step="27bio31">
+  <h2 class="sthead"><span class="stno">27bio31</span>Flows Drawn, Energy Carried Down a Chain</h2>
+  <p data-pid="4fbb24">Terry draws his sheep farm with a few standard shapes: a circle for each outside source, the sun and the diesel; a bullet shape for the grass, which makes its own food; a hexagon for the sheep, which eat; a tank for any store; and an arrow into the ground for the heat every stage throws away. Every path carries a flow, and at each shape the flows in equal the flows out plus what its store gains. From here on, such a drawing is an <i>energy circuit</i>.</p>
+  <p data-pid="edb7bb">He asks how much energy a joule of sheep really cost. Not its own joule: all the energy spent at every earlier stage to make it. From here on, that is a product’s <i>carried energy</i>, counted in joules of sunlight.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one year on a patch of Terry’s field">
+\text{sun } 10^6 \text{ J} \to \text{grass } 10^4 \text{ J} @@ a share of 1/100 kept
+\text{grass } 10^4 \to \text{sheep } 10^3 \text{ J} @@ a share of 1/10 kept
+\tfrac{10^6}{10^3} = 1000 \text{ sun J per J of sheep} @@ steps that multiply (9h)
++\,100 \text{ J diesel} \times 5 \times 10^4 = 5 \times 10^6 @@ diesel at its own carried energy, say
+\htmlClass{new}{\tfrac{6 \times 10^6}{10^3} = 6000 \text{ sun J per J of sheep}} @@ six times as much
+  </pre>
+  <p data-pid="ecbf5d">A farm that runs only on this year’s sunlight lives on its current income; one that burns diesel, sunlight stored long ago, draws on savings, and the carried energy shows how much. Rules for loops, where a product feeds back to an earlier stage, and for by-products need more care than this page gives.</p>
+  <p data-pid="90f2e3">Carried-energy technique: <b>draw every source, store, maker and eater with a flow on every path, and balance each shape; the carried energy of a product is the sum of every input used at every earlier stage, each input counted at its own carried energy, so along a chain that keeps a share b at each of n stages one joule carries 1/bⁿ joules of the first source, and an input from a store adds its own large carried energy on top.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·bio3.1.1</span><span class="ph understand">understand</span>What is counted in a product’s carried energy that is not in its own energy, and why does it grow so fast along a chain?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27bio32">
+  <h2 class="sthead"><span class="stno">27bio32</span>Every Group Balanced at Once</h2>
+  <p data-pid="baaefd">Joy models a lake with three groups: plankton, small fish and big fish. No one can count the fish, so the amounts B₁, B₂, B₃, in tonnes per square kilometre, are unknown. What is known is each group’s yearly production per tonne, the share of that production eaten or caught, what each eater eats per tonne, and what its diet is. Big fish eat small fish; small fish eat plankton, and also the young of the big fish.</p>
+  <p data-pid="1a7825">For each group, production times the share used equals the catch plus what each eater takes of it: the eater’s amount, times what it eats per tonne, times the share of its diet that this group makes up. One balance per group, one unknown per group.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s lake, 1 tonne of big fish caught a year">
+0.4\,B_3 = 1 + 0.1\,B_2 @@ big fish: caught, and eaten young
+1.8\,B_2 = 3.6\,B_3 @@ small fish: eaten by big fish
+50\,B_1 = 9.9\,B_2 + 0.4\,B_3 @@ plankton: eaten by both
+B_2 = 2B_3 \Rightarrow 0.2\,B_3 = 1 @@ eliminate (27l1)
+\htmlClass{new}{B_3 = 5,\ \ B_2 = 10,\ \ B_1 \approx 2.0} @@ tonnes per km²
+  </pre>
+  <p data-pid="6a55fe">The small fish eating big fish’s young makes a loop, so the first two balances must be solved together; no group can be found alone. In a web of n groups the balances are n straight equations, a grid times the list of amounts, with one answer when the determinant is not 0 (27m3). An answer that is negative, or a share used that comes out above 1, says the inputs cannot all be right.</p>
+  <p data-pid="7198cd">Group-balance technique: <b>for each group in a food web, set production times the share used equal to the catch plus, for each eater, its amount times what it eats per amount times the share of its diet this group makes; with one unknown per group the balances are a square set of straight equations, solved at once by elimination when its determinant is not 0, and any negative amount or share used above 1 marks inputs that disagree.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·bio3.2.1</span><span class="ph understand">understand</span>Why does a food web with a loop need its balances solved together, and how do the answers show that the inputs disagree?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27bio33">
+  <h2 class="sthead"><span class="stno">27bio33</span>Undoing the Spill Between Two Dyes</h2>
+  <p data-pid="342a7a">Sarah sorts leaf cells tagged with two glowing dyes, one green and one orange. Each cell flies past a laser, and two detectors behind coloured filters read its glow. But the green dye’s light spreads into the orange band: the orange detector reads 0.15 of what the green one gets from it. The orange dye spills 0.02 into green. She finds these shares from cells carrying one dye only.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one cell, readings 1000 green and 650 orange">
+\begin{pmatrix} 1000 \\ 650 \end{pmatrix} = \begin{pmatrix} 1 & 0.02 \\ 0.15 & 1 \end{pmatrix} \begin{pmatrix} g \\ o \end{pmatrix} @@ column j: where dye j’s light lands
+\det = 1 - 0.003 = 0.997 @@ 
+\begin{pmatrix} g \\ o \end{pmatrix} = \tfrac{1}{0.997}\begin{pmatrix} 1 & -0.02 \\ -0.15 & 1 \end{pmatrix}\begin{pmatrix} 1000 \\ 650 \end{pmatrix} @@ stand-in over det (27g2)
+\htmlClass{new}{g \approx 990,\ \ o \approx 502} @@ the dyes’ own glows
+  </pre>
+  <p data-pid="1bc840">Subtracting 0.15 times the green reading from the orange is close but not right, since the green reading itself holds some orange. Undoing the grid does both at once. From here on, the grid of shares is the <i>spill grid</i>.</p>
+  <p data-pid="bae5e3">Choose two dyes whose colours overlap badly, each spilling 0.8 into the other, and the determinant is 1 − 0.64 = 0.36. Each answer is then a difference of nearly equal readings divided by 0.36, and the small scatter in every reading is magnified (27j2). Good panels pick dyes whose spill grid is close to I.</p>
+  <p data-pid="b9e194">Spill technique: <b>when each of n dyes sends a fixed share of its light into every detector, the readings are the spill grid times the true glows; find each column from samples with one dye only, and undo the grid to get the glows; the nearer its determinant is to 0, the more the scatter in the readings is magnified, so dyes are chosen to keep the spill grid near I.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·bio3.3.1</span><span class="ph understand">understand</span>Why must the whole spill grid be undone rather than one spill subtracted at a time, and what makes the corrected glows noisy?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27bio34">
+  <h2 class="sthead"><span class="stno">27bio34</span>Rates as Products of Powers, Made Straight by Logs</h2>
+  <p data-pid="d6fc6f">Joy models a leaf cell making an amino acid in two steps: a supply makes the middle amount X₁, a second step turns X₁ into the product X₂, and X₂ is used up. The product slows the first step. She writes each rate as a constant times powers of the amounts: a power above 0 for an amount that speeds a rate, below 0 for one that slows it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the three rates, and the rest">
+\text{made: } 8X_2^{-0.5},\ \ \text{step: } 2X_1^{0.5},\ \ \text{used: } X_2 @@ 
+8X_2^{-0.5} = 2X_1^{0.5},\quad 2X_1^{0.5} = X_2 @@ in equals out, for each
+\ln 4 = 0.5\,y_1 + 0.5\,y_2 @@ logs, y = ln X (17c)
+\ln 2 + 0.5\,y_1 = y_2 @@ 
+\htmlClass{new}{y_1 = y_2 = 2\ln 2:\ \ X_1 = X_2 = 4} @@ eliminate (27l1)
+  </pre>
+  <p data-pid="a36417">Because each side of each balance is one product, logs turn it into a straight equation in the logs, and the whole rest comes from one small grid. The grid also says how the rest moves. Double the supply constant from 8 to 16 and solve again.</p>
+  <pre class="lines" data-k="ember" data-label="this page: doubling the supply">
+0.75\,y_1 = \ln(\text{supply}) - 1.5\ln 2 @@ y₁ alone, with the step and use fixed
+y_1 \text{ rises by } \tfrac43 \ln 2:\ X_1 \times 2.52 @@ 
+\htmlClass{new}{y_2 \text{ rises by } \tfrac23 \ln 2:\ X_2 \times 1.59} @@ the slowing holds the product steadier
+  </pre>
+  <p data-pid="61fc1a">Power-law technique: <b>write each rate that makes or uses an amount as a constant times powers of the amounts, positive for those that speed it and negative for those that slow it; at rest each amount’s making equals its using, and logs turn every such balance into a straight equation in the logs of the amounts, solved by elimination, with one rest when the grid of powers has a determinant other than 0; solving again with one constant changed shows how many times each amount moves.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·bio3.4.1</span><span class="ph understand">understand</span>Why do logs turn a rest built from power-law rates into a set of straight equations, and what does the solution tell about changing one constant?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27bio35">
+  <h2 class="sthead"><span class="stno">27bio35</span>Rate Statements Read Off a Picture of Bonds</h2>
+  <p data-pid="122389">Water climbs a plant from damp soil, through the roots, into the stem, which swells and shrinks as it stores water, then through the leaf veins to the leaves, which lose water to the air at a rate set by the weather. Every link carries two numbers: a push, the pressure, and a flow, volume each second. Their product is power. From here on, a <i>bond</i> is a line carrying a push and a flow, and the same picture serves for a circuit (voltage and current), a spring and mass (force and speed), or a chemical step.</p>
+  <p data-pid="ee084f">Bonds meet at two kinds of junction. At a <i>same-push junction</i> every bond has one pressure and the flows add to zero: the stem and the paths in and out of it. At a <i>same-flow junction</i> every bond carries one flow and the pushes add to zero: a path in series. A short stroke on each bond marks which end sets the push. A store is best told its flow and gives back its push, so its amount is the running total of flow in.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two stores, stem and leaf, read off the picture">
+C_1 p_1' = \tfrac{p_s - p_1}{R_1} - \tfrac{p_1 - p_2}{R_2} @@ same push at the stem
+C_2 p_2' = \tfrac{p_1 - p_2}{R_2} - E @@ same push at the leaf
+\text{all } C, R = 1:\ \ \text{gaps } x' = \begin{pmatrix} -2 & 1 \\ 1 & -1 \end{pmatrix} x @@ the gaps from rest
+\htmlClass{new}{\lambda = \tfrac{-3 \pm \sqrt5}{2} \approx -0.38,\ -2.62} @@ a slow and a fast settling (27·cb24.1)
+  </pre>
+  <p data-pid="5a9371">At rest the flow E passes every link, so each pressure is the one before less R times E. When the weather changes E, the gaps settle in two ways at once: one fast, mostly the stem, which has soil on one side and leaf on the other, and one slow, mostly the leaf, which drains only through the stem.</p>
+  <p data-pid="d879dd">Bond technique: <b>draw a system as bonds each carrying a push and a flow whose product is power, joined at same-push junctions, where flows add to zero, and same-flow junctions, where pushes add to zero; mark on each bond which end sets the push, giving each store its flow, and read one first-order rate statement per store off the picture; the stretches of their grid give the system’s settling rates, the same in every kind of system.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·bio3.5.1</span><span class="ph understand">understand</span>At the two kinds of junction, what is shared and what adds to zero, and how does that give one rate statement for each store?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27bio36">
+  <h2 class="sthead"><span class="stno">27bio36</span>Moves to Watch Out For</h2>
+  <p data-pid="dcec1d">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{carried energy of a joule} = 1 \text{ J}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it counts every input at every earlier stage: 1/bⁿ along a chain (27bio31)
+\text{solve the big fish first, then the rest}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; a loop ties two groups: their balances must be solved together (27bio32)
+B_1 \lt 0 \text{ taken as the answer}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a negative amount says the inputs disagree; recheck them (27bio32)
+o = m_o - 0.15\,m_g\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the green reading holds some orange; undo the whole spill grid (27bio33)
+\ln(a + b) = \ln a + \ln b\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; logs straighten products, not sums: each side must be one product (27bio34)
+\text{a store told its push}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; a store is told its flow and gives back its push (27bio35)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·bio3.6.1</span><span class="ph understand">understand</span>Which move above corrects one reading for another without undoing the whole grid, and why does that fall short?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">27·bio3.7.1</span><span class="tagq">do</span>Choose a food web of three groups with a loop, pick production, diets and a catch, solve for every amount, and check that each share used comes out below one.</div>
+  <div class="chq"><span class="chid">27·bio3.7.2</span><span class="tagq">make</span>Make up a spill grid for three dyes, a set of true glows and the readings they give, and undo the grid to get the glows back.</div>
+  <div class="chq"><span class="chid">27·bio3.7.3</span><span class="tagq">converse</span>Power-law rates give a rest that solves as a straight set in the logs. Decide whether rates whose rest is straight in the logs must be power laws, and give a reason.</div>
+  <div class="chq"><span class="chid">27·bio3.7.4</span><span class="tagq">edge</span>Say what happens to the corrected glows as two dyes’ colours come to overlap completely, and what that says about telling them apart.</div>
+  <div class="chq"><span class="chid">27·bio3.7.5</span><span class="tagq">open</span>Carried energy is hard to count when a product feeds back to an earlier stage. Say what rule you would want for such loops, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r27bio2.html">← 27·bio2 · how does a crowd of neurons point the way?</a><a href="r27chem2.html">27·chem2 · how does symmetry cut a material’s numbers down to a few? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="19e5a5">The energy circuit is drawn in the <b>energy systems language</b>, with <b>source</b>, <b>storage</b>, <b>producer</b>, <b>consumer</b> and <b>heat sink</b> symbols. Carried energy is <b>embodied energy</b>, and in sunlight joules <b>emergy</b>, counted in <b>solar emjoules</b>; the carried energy per joule is the <b>transformity</b>, and living on this year’s sunlight is living on <b>current solar income</b>. The group balances are the <b>Ecopath</b> master equation of <b>Ecopath with Ecosim</b>; production per tonne is <b>P/B</b>, eating per tonne <b>Q/B</b>, the share used the <b>ecotrophic efficiency</b> (EE), and the diet shares the <b>diet composition</b>. The sorting machine is a <b>flow cytometer</b>, the dyes <b>fluorochromes</b>, the spill <b>spillover</b>, undoing it <b>compensation</b>, the one-dye samples <b>single-stain controls</b>, and the magnified scatter <b>spillover spreading</b>. Power-law rates are the <b>power-law formalism</b> of <b>biochemical systems theory</b>; with one making and one using term per amount they form an <b>S-system</b>, the powers are <b>kinetic orders</b>, and the response to a constant is a <b>logarithmic gain</b>. The bond picture is a <b>bond graph</b>; push and flow are <b>effort</b> and <b>flow</b>, the same-push junction the <b>0-junction</b>, the same-flow junction the <b>1-junction</b>, the stroke the <b>causal stroke</b>, a store given its flow <b>integral causality</b>, and stores, paths and fixed pushes or flows the <b>C</b>, <b>R</b>, <b>Se</b> and <b>Sf</b> elements; inertia is the <b>I</b> element.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="ae236a">Howard T. Odum set out the energy systems language in the late 1960s and early 1970s, and emergy in the 1980s and 1990s. Jeffrey Polovina built the first Ecopath model, of a Hawaiian coral reef, in 1984, and Villy Christensen and Daniel Pauly developed it in the 1990s. Fluorescence flow cytometers were built from the late 1960s, and compensation by undoing the spill grid was described in the early 1990s. Michael Savageau began biochemical systems theory in 1969. Henry Paynter introduced bond graphs at MIT in 1959, and Dean Karnopp and Ronald Rosenberg spread them.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

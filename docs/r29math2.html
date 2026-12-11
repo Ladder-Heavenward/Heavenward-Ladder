@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>29·math2 · How Do You Fill Space or a Dome With Faces?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r29math10.html">← 29·math10 how do you solve a triangle drawn on a ball?</a><a href="r29math3.html">next: 29·math3 how does an arrow turn on a curved surface? →</a></p>
+  <div class="tags"><span class="tag vcls">geometry</span><span class="tag math">29·math2 · mathematics</span></div>
+  <h1>How Do You Fill Space or a Dome With Faces?</h1>
+  <p data-pid="e333dd">How do you fill space or a dome with faces? A dome of struts is a sphere covered by small triangles, and a crystal or a stack of pressed balls is space filled by solids. This page cuts the twenty-faced solid of 21strc3 finer and counts the dome by 29f4’s V − E + F = 2, folds a triangular grid onto it to show why a ball of pentagons and hexagons always has twelve pentagons, builds solids as sums of segments like 21strc4’s one-length dome and finds their volume by 27e’s determinant, names the five solids that fill space by slides alone, and makes a space-filler as the cell of points nearest one seed.</p>
+  <p class="gesture" data-pid="dbbc8c">Count first, then measure. V − E + F = 2 fixes how many corners, struts and faces a dome or cage must have before any length is found. For filling space, build the solid from the moves that will copy it: sums of segments for slides, and halfway planes between seeds for the cells nearest each.</p>
+</header>
+
+<section class="class step" data-step="29math21">
+  <h2 class="sthead"><span class="stno">29math21</span>Cutting the Twenty Faces Finer</h2>
+  <p data-pid="bed7cd">Claire is building a greenhouse dome of radius 5 m. 21strc3 cut each face of the twenty-faced solid into four and gave two strut lengths, but the dome looked lumpy. She cuts each edge into three equal parts and each face into nine small triangles by lines parallel to its sides, then pushes every point out onto the sphere.</p>
+  <p data-pid="c1a8c1">From here on, a dome’s <i>frequency</i> n is the number of equal parts each edge of the twenty-faced solid is cut into. Each face holds n² small triangles. Each strut is shared by two triangles, so the struts follow, and V − E + F = 2 (29f4) gives the corners.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the counts at frequency n">
+F = 20n^2 @@ n² per face
+E = \tfrac{3F}{2} = 30n^2 @@ each strut on two triangles
+V = 2 + E - F = 10n^2 + 2 @@ 29f4
+\htmlClass{new}{n = 3:\ 180,\ 270,\ 92} @@ Claire’s dome, whole sphere
+  </pre>
+  <p data-pid="306921">The twelve old corners keep five struts each; every new point has six. The strut lengths come as in 21strc3: a point (iP + jQ + kR)/n of a flat face with corners P, Q, R is pushed out by dividing by its length, and each strut is the distance between two pushed points, times the radius.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s struts, unit radius, then 5 m">
+\text{from the old corners}:\ 0.3486 \to 1.743 \text{ m} @@ 60 struts
+\text{along and across the edge thirds}:\ 0.4035 \to 2.017 \text{ m} @@ 90 struts
+\text{to the face centres}:\ 0.4124 \to 2.062 \text{ m} @@ 120 struts
+\htmlClass{new}{60 + 90 + 120 = 270} @@ the count agrees
+  </pre>
+  <p data-pid="d268aa">Frequency technique: <b>cut each edge of the twenty-faced solid into n equal parts and each face into n² triangles, push every point out onto the sphere, and the dome has 20n² faces, 30n² struts and 10n² + 2 corners, twelve with five struts and the rest with six; find the strut lengths by 21strc3; their number grows with n, one length at frequency 1, two at 2, three at 3 and six at 4.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·math2.1.1</span><span class="ph understand">understand</span>How do the counts of faces, struts and corners of a dome grow with its frequency, and why do exactly twelve of its corners have five struts?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29math22">
+  <h2 class="sthead"><span class="stno">29math22</span>Twelve Pentagons, Always</h2>
+  <p data-pid="aede30">Evita looks at a football: twelve pentagons and twenty hexagons, three faces at each corner. A larger ball for a play park, stitched from many more hexagons, still has exactly twelve pentagons. So does a cage of sixty carbon atoms, with an atom at each corner of the football’s pattern.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why twelve">
+3V = 2E = 5F_5 + 6F_6 @@ three faces at each corner
+6V - 6E + 6F = 12 @@ V − E + F = 2, times 6
+4E - 6E + 6F = 12 \Rightarrow 6F - 2E = 12 @@ 
+\htmlClass{new}{6F_5 + 6F_6 - 5F_5 - 6F_6 = F_5 = 12} @@ whatever the hexagons
+  </pre>
+  <p data-pid="3a383d">To build such balls, work with their swap, a cage of triangles. On a flat grid of equilateral triangles, walk h steps along a grid line, turn 60° and walk k more. That walk is one side of a large equilateral triangle on the grid. Fold copies of it onto the twenty faces of the twenty-faced solid and push the points out.</p>
+  <pre class="lines" data-k="ember" data-label="this page: triangles per face">
+|h\mathbf{u} + k\mathbf{v}|^2 = h^2 + 2hk\,\mathbf{u}\cdot\mathbf{v} + k^2 @@ unit steps u, v
+\mathbf{u}\cdot\mathbf{v} = \cos 60^\circ = \tfrac12 @@ 
+T = h^2 + hk + k^2 @@ area goes as side squared (18f7)
+F = 20T,\ E = 30T,\ V = 10T + 2 @@ as in 29math21
+\htmlClass{new}{(1, 1):\ T = 3,\ V = 32} @@ swap: 12 pentagons, 20 hexagons
+  </pre>
+  <p data-pid="88905b">From here on, a <i>grid fold</i> is this folding, named by its steps (h, k). With k = 0 it is frequency h of 29math21. The swap of a grid fold puts a face round each corner: the twelve old corners become pentagons and the other 10T − 10 become hexagons, with 20T corners. The football is (1, 1); (2, 2) gives T = 12 and 240 corners. When h and k differ and neither is 0, the fold comes in two mirror-image forms.</p>
+  <p data-pid="49b2f7">Grid-fold technique: <b>lay a triangle on a triangular grid with side h steps, then k steps after a turn of 60°, fold copies onto the twenty faces and push out; it has T = h² + hk + k² small triangles per face, 20T faces, 30T edges and 10T + 2 corners, and its swap has 12 pentagons and 10(T − 1) hexagons; any closed solid of pentagons and hexagons with three at each corner has exactly twelve pentagons.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·math2.2.1</span><span class="ph understand">understand</span>Why must a closed solid of pentagons and hexagons with three faces at each corner have the same number of pentagons however many hexagons it has, and how do the grid steps fix the number of small triangles per face?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29math23">
+  <h2 class="sthead"><span class="stno">29math23</span>A Solid Swept by Segments</h2>
+  <p data-pid="804f00">Evita’s one-length dome of 21strc4 reached every point as a sum of struts in ten directions round a cone, and its faces were rhombi, each with sides along two of the directions. Any set of segments added this way makes a solid.</p>
+  <p data-pid="0fb243">From here on, the <i>sweep</i> of segments g₁, …, gₙ from the origin is the set of all sums t₁g₁ + ⋯ + tₙgₙ with each t between 0 and 1: slide a point along the first segment, slide the result along the second, and so on. Three segments sweep a slanted box. Each further segment slides the solid along itself and fills the gap with a band of parallelograms.</p>
+  <pre class="lines" data-k="ember" data-label="this page: counts, no three segments in one plane">
+F = n(n - 1) @@ a pair of faces for each pair
+E = 2F = 2n(n - 1) @@ four edges a face, two faces an edge
+V = 2 + E - F = n(n - 1) + 2 @@ 29f4
+n = 3:\ 6,\ 12,\ 8 @@ the slanted box
+n = 4:\ 12,\ 24,\ 14 @@ twelve rhombi
+\htmlClass{new}{n = 6:\ 30,\ 60,\ 32} @@ thirty rhombi
+  </pre>
+  <p data-pid="504e53">The faces with an edge along one segment ring the solid in a belt of 2(n − 1) faces. The sweep cuts into one slanted box for each three segments, so its volume is a sum of 27e’s determinants. Take the four segments from the centre of a cube of side 2 to four of its corners, no two opposite.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four segments, volume">
+(1, 1, 1),\ (1, 1, -1),\ (1, -1, 1),\ (-1, 1, 1) @@ 
+|\det| = 4 \text{ for each of the four triples} @@ 27e
+\text{volume} = 4 \times 4 = 16 @@ 
+\htmlClass{new}{8 + 6 \cdot \tfrac13 \cdot 4 \cdot 1 = 16} @@ cube of side 2 and six pyramids
+  </pre>
+  <p data-pid="b2ffba">Sweep technique: <b>the sweep of n segments, no three in one plane, is a convex solid with n(n − 1) parallelogram faces in opposite pairs, one pair for each pair of segments, 2n(n − 1) edges and n(n − 1) + 2 corners; it cuts into one slanted box for each three segments, so its volume is the sum of the sizes of their determinants.</b> When three segments lie in one plane, their parallelograms in a belt merge into one face of six or more sides.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·math2.3.1</span><span class="ph understand">understand</span>How does a solid swept by segments get its faces from pairs of segments, and how is its volume found from triples of them?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29math24">
+  <h2 class="sthead"><span class="stno">29math24</span>Five Shapes That Fill Space by Sliding</h2>
+  <p data-pid="d006f6">Mike stacks bricks with no gaps, every brick a slide of every other. He tries hexagonal blocks next: these stack too, in layers like a honeycomb, again by slides alone. He asks which convex shapes can do it.</p>
+  <p data-pid="36f568">From here on, a <i>slide-filler</i> is a convex solid whose copies, each a slide of the first, fill space and meet face to face. A slide-filler must have a centre, a point about which a half turn carries it onto itself, and so must each face; and each belt of faces round it, faces whose shared edges all run one way, must have four or six faces.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>slide-filler</th><th>segments swept</th><th>faces</th></tr>
+    <tr><th>slanted box</th><td>3</td><td>6 parallelograms</td></tr>
+    <tr><th>hexagonal prism</th><td>4, three in a plane</td><td>2 hexagons, 6 parallelograms</td></tr>
+    <tr><th>twelve-rhombus solid</th><td>4</td><td>12 rhombi</td></tr>
+    <tr><th>stretched twelve-faced solid</th><td>5</td><td>8 rhombi, 4 hexagons</td></tr>
+    <tr><th>corner-cut eight-faced solid</th><td>6</td><td>8 hexagons, 6 squares</td></tr>
+  </table></div>
+  <p data-pid="6d614d">Slide-filler technique: <b>a convex solid fills space by slides alone, face to face, only if it and every face have a centre and every belt has four or six faces; exactly five kinds pass, the slanted box, the hexagonal prism, the twelve-rhombus solid, the stretched twelve-faced solid and the corner-cut eight-faced solid, and every one is a sweep of 29math23.</b> The proof that no other kind passes is reported here, not run. A sweep with a belt of eight faces or more fails, so most sweeps do not fill space.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the twelve-rhombus solid fills by slides">
+4 \text{ belts of } 2(4 - 1) = 6 \text{ faces} @@ one belt for each segment
+\text{volume } 16:\ \text{one per } 16 \text{ of space} @@ 29math23
+\htmlClass{new}{\text{slides by } (2, 2, 0),\ (2, 0, 2),\ (0, 2, 2)} @@ each a sum of two segments
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·math2.4.1</span><span class="ph understand">understand</span>What must a convex solid have, in itself and in each face and belt, to fill space by slides alone, and how many kinds pass?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29math25">
+  <h2 class="sthead"><span class="stno">29math25</span>The Cell Nearest Each Seed</h2>
+  <p data-pid="494ead">Terry stacks soft clay balls in a box the way a grocer stacks oranges, each ball resting in a hollow of the layer below, then presses the box hard from every side. Each ball fills the space nearer its own centre than any other, and comes out as a twelve-rhombus solid.</p>
+  <p data-pid="43819f">Put the centres at the points (a, b, c) with whole numbers whose sum is even. The nearest centres to the origin are the twelve like (1, 1, 0), at √2. The points as near the origin as to (1, 1, 0) form the plane that bisects the segment between them at right angles (18d2, in space).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s pressed ball">
+|X|^2 = |X - P|^2 \iff 2X \cdot P = |P|^2 @@ halfway plane
+P = (1, 1, 0):\ x + y = 1 @@ 
+|x| + |y| \le 1,\ |y| + |z| \le 1,\ |z| + |x| \le 1 @@ all twelve planes
+\text{corners } (\pm1, 0, 0),\ (\pm\tfrac12, \pm\tfrac12, \pm\tfrac12) @@ 6 + 8 = 14
+\htmlClass{new}{\text{volume } 2 = \text{one cell per seed}} @@ half the whole points are seeds
+  </pre>
+  <p data-pid="da350c">From here on, the <i>nearest cell</i> of a seed is the set of points at least as near it as to any other seed. Put seeds at every whole point and every centre of a unit cube instead: the cell has eight hexagons, toward the centres at √3/2, and six squares, toward the whole points at 1, and is the corner-cut eight-faced solid of 29math24.</p>
+  <p data-pid="636d6b">Nearest-cell technique: <b>the nearest cell of a seed is cut out by the planes that bisect at right angles the segments to its neighbours; the cells of all seeds fill space, and when moves of space carry every seed onto every other, the cells are copies of one, so the cell is a space-filler; slides alone give a slide-filler of 29math24.</b></p>
+  <p data-pid="cab37e">From here on, a <i>seed cell</i> is the nearest cell of such an evenly placed set of seeds, and a <i>move-filler</i> is any convex solid whose copies, moved by a family of slides, turns and flips that carries any copy to any other, fill space face to face. Every seed cell is a move-filler. Some have unexpected shapes, such as a ten-faced one shaped like the diamond on a playing card. How many faces a move-filler can have is not settled.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·math2.5.1</span><span class="ph understand">understand</span>How is the cell of points nearest one seed cut out, and when do such cells fill space as copies of one solid?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29math26">
+  <h2 class="sthead"><span class="stno">29math26</span>Moves to Watch Out For</h2>
+  <p data-pid="d117ad">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{frequency } n:\ 20n \text{ faces}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; each face holds n² small triangles, so there are 20n² (29math21)
+\text{a ball of hexagons alone}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; with three faces at each corner the count forces exactly twelve pentagons (29math22)
+T = h^2 + k^2\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the turn of 60° adds the term hk, from the dot product of the two steps (29math22)
+\text{a sweep of } n \text{ segments has } 2n \text{ faces}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; faces come one pair for each pair of segments, n(n − 1) in all (29math23)
+\text{every sweep fills space}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only sweeps whose belts have four or six faces can fill space by slides (29math24)
+\text{cell walls through the neighbours}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; each wall is the halfway plane, square to the segment to a neighbour (29math25)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·math2.6.1</span><span class="ph understand">understand</span>Which move above counts the faces of a dome or a sweep wrongly, and what count corrects it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">29·math2.7.1</span><span class="tagq">do</span>Choose a frequency, count the faces, struts and corners of the dome, find its strut lengths for a radius of your choosing, and check that the struts of each length add to the count.</div>
+  <div class="chq"><span class="chid">29·math2.7.2</span><span class="tagq">make</span>Make a grid fold with unequal steps, count its pentagons and hexagons, and say how its two mirror forms differ.</div>
+  <div class="chq"><span class="chid">29·math2.7.3</span><span class="tagq">converse</span>Every slide-filler has a centre and so does each face. Decide whether a convex solid with a centre and centred faces must fill space by slides, and give an example or a reason.</div>
+  <div class="chq"><span class="chid">29·math2.7.4</span><span class="tagq">edge</span>Find what the sweep counts give when every segment lies in one plane, and what flat figure the sweep then is.</div>
+  <div class="chq"><span class="chid">29·math2.7.5</span><span class="tagq">open</span>Nobody knows the largest number of faces a convex solid can have and still fill space with copies moved by a family of moves that carries any copy to any other. Choose a set of seeds, find the faces of its nearest cell, and say what you would need to show that no cell has more.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r29math10.html">← 29·math10 · how do you solve a triangle drawn on a ball?</a><a href="r29math3.html">29·math3 · how does an arrow turn on a curved surface? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="4cdaa8">A dome of pushed-out triangles is a <b>geodesic polyhedron</b> or <b>geodesic dome</b>, and its frequency is the <b>frequency</b> (written 3V for three); cutting by lines parallel to the sides is <b>class I</b> subdivision. The grid fold is the <b>Goldberg-Coxeter construction</b>, T its <b>triangulation number</b>, classes I, II and III for k = 0, h = k and the rest; the swaps with twelve pentagons are <b>Goldberg polyhedra</b>, the football the <b>truncated icosahedron</b>, and the carbon cage <b>buckminsterfullerene</b>, C₆₀, one of the <b>fullerenes</b>. A sweep is a <b>zonotope</b>, in space a <b>zonohedron</b>, the set sum is the <b>Minkowski sum</b>, and a belt is a <b>zone</b>; the twelve-rhombus solid is the <b>rhombic dodecahedron</b>, the thirty-rhombus one the <b>rhombic triacontahedron</b>, and Evita’s dome is half a <b>polar zonohedron</b>. A slide-filler is a <b>parallelohedron</b>; the five are the <b>parallelepiped</b>, the <b>hexagonal prism</b>, the <b>rhombic dodecahedron</b>, the <b>elongated dodecahedron</b> and the <b>truncated octahedron</b>. The nearest cell is a <b>Voronoi cell</b> (Dirichlet domain), the halfway planes give a <b>Voronoi diagram</b>, the grocer’s stack is the <b>face-centred cubic</b> packing and the cube-and-centre seeds <b>body-centred cubic</b>. A seed cell is a <b>plesiohedron</b>, a move-filler a <b>stereohedron</b>, and the playing-card solid the <b>ten-of-diamonds decahedron</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="ed934d">Walther Bauersfeld built a geodesic dome for the Zeiss planetarium in Jena in 1926; R. Buckminster Fuller patented the geodesic dome in 1954. Michael Goldberg described the twelve-pentagon solids in 1937, and H. S. M. Coxeter gave the triangulation number in 1971. Harold Kroto, Robert Curl and Richard Smalley found the sixty-atom carbon cage in 1985. Evgraf Fedorov named zonohedra and found the five parallelohedra in 1885; Hermann Minkowski gave the centre conditions in 1897, and Boris Venkov proved in 1954 that they suffice. Peter Gustav Lejeune Dirichlet used nearest cells in 1850 and Georgy Voronoy in 1908. Stephen Hales reported in 1727 that peas pressed in a pot take twelve-faced shapes. Branko Grünbaum and G. C. Shephard named plesiohedra in 1980, and Boris Delone proved in 1961 that the faces of a stereohedron are bounded; the most found so far is 38.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

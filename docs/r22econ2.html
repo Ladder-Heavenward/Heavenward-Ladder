@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>22·econ2 · How Do Spending, Money and Policy Rules Settle the Economy?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r22crypt5.html">← 22·crypt5 can one secret grow a tree of keys?</a><a href="r22econ3.html">next: 22·econ3 when does a chain of passing it on run out? →</a></p>
+  <div class="tags"><span class="tag vcls">macroeconomics</span><span class="tag econ">22·econ2 · economics</span></div>
+  <h1>How Do Spending, Money and Policy Rules Settle the Economy?</h1>
+  <p data-pid="50914b">How do spending, money and policy rules settle the economy? 22econ followed one dollar round after round and found it becomes 1/(1 − c) dollars of spending. But spending needs cash, and cash held costs interest (17econ31); and a higher interest rate cuts the building and buying that start the rounds. So spending and the rate settle together. What makes it hard is that each depends on the other, while a government and a central bank push on both at once, and on prices and the exchange rate as well. This page draws two straight lines, one for spending and one for money, finds the resting point where they cross (5g8), moves a line for each kind of policy, opens the economy to the world, asks whether falling prices cure a slump, counts levers against targets, writes straight-line rules for the rate and for money, and shows why a central bank that ties its own hands does better than one free to choose.</p>
+  <p class="gesture" data-pid="30859a">Write spending as a line falling in the rate and money as a line rising in it; where they cross is output and the rate. A policy moves a line, and the cross moves less than the line did when the other line slopes. Then let rules set the levers from what is seen, a gap in output, inflation above target, the growth of spending, and fix the rule in advance, because a free choice made later is expected and so gains nothing.</p>
+</header>
+
+<section class="class step" data-step="22econ21">
+  <h2 class="sthead"><span class="stno">22econ21</span>Two Lines That Cross</h2>
+  <p data-pid="2e3cb6">Take a small country, made up so its arithmetic is easy, with amounts in billions a year. Households spend 40 plus 0.8 of what they keep after tax; taxes are 50; the government buys 50; firms invest 100 less 10 for each point of interest rate r, since a higher rate makes a new machine dearer to borrow for. Output Y is what all of them buy, and solving for it brings back 22econ’s multiplier, 1/(1 − 0.8) = 5.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the spending line">
+Y = 40 + 0.8(Y - 50) + 100 - 10r + 50 @@ output is what is bought
+0.2\,Y = 150 - 10r @@ collect Y (5g)
+\htmlClass{new}{Y = 750 - 50r} @@ the multiplier, 5, times 150 − 10r
+  </pre>
+  <p data-pid="056984">From here on, the <i>spending line</i> is the outputs and rates at which output equals what is bought; it falls as r rises. Money gives a second line. People hold cash for their spending, more as they spend more and less as the rate climbs, as 17econ31’s trips to the bank showed. Say they want 0.5Y − 25r, and the central bank has put 300 out. From here on, the <i>money line</i> is the outputs and rates at which people want exactly the money there is; it rises, since more output wants more cash and only a higher rate talks people out of holding it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the money line, and the cross">
+0.5\,Y - 25r = 300 @@ cash wanted = cash there
+Y = 600 + 50r @@ the money line
+750 - 50r = 600 + 50r @@ two lines meet (5g8, 18c3)
+\htmlClass{new}{r = 1.5,\quad Y = 675} @@ the resting point
+  </pre>
+  <p data-pid="1f7761">Two-line technique: <b>write output as what is bought, with investment falling in the interest rate, to get a spending line falling in the rate; set the money people want, rising with output and falling with the rate, equal to the money there is, to get a money line rising in the rate; output and the rate settle where the two lines cross.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·econ2.1.1</span><span class="ph understand">understand</span>What does each of the two lines say, why does one fall and the other rise, and what settles where they cross?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22econ22">
+  <h2 class="sthead"><span class="stno">22econ22</span>Moving a Line, and the Price Level</h2>
+  <p data-pid="bc64c6">The government buys 10 more. The spending line moves right by the multiplier’s 50. But the new spending wants more cash, the rate climbs, and investment falls back: output rises by only 25. If the central bank instead puts 20 more money out, the money line moves right and the rate falls.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two policies">
+\text{buy } 10 \text{ more}:\ Y = 800 - 50r @@ the spending line moves 50
+800 - 50r = 600 + 50r @@ 
+r = 2,\quad Y = 700 @@ only 25 more
+\text{money } 320:\ Y = 640 + 50r @@ the money line moves 40
+\htmlClass{new}{r = 1.1,\quad Y = 695} @@ a lower rate, 20 more
+  </pre>
+  <p data-pid="4605e8">The money line was drawn with prices at a level P = 1; what the cash buys is 300/P. Let prices vary, and each P gives its own money line and its own cross. From here on, the <i>demand line</i> is the output at the cross for each price level: lower prices make the cash go further, the rate falls, and more is bought. Where it meets what firms will make at each price level, from here on the <i>supply line</i>, output and prices settle together.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the demand line">
+0.5\,Y - 25r = 300/P @@ what the cash buys
+750 - 50r = 600/P + 50r @@ the cross, for each P
+\htmlClass{new}{Y = 375 + 300/P} @@ falls as P rises
+  </pre>
+  <p data-pid="814a70">Line-shift technique: <b>a policy moves one line, and the cross moves less than the line when the other line slopes: more spending raises the rate and pushes out some private spending, and more money lowers the rate; letting the price level vary turns the crosses into a demand line falling in prices, which meets a supply line to settle output and prices together.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·econ2.2.1</span><span class="ph understand">understand</span>Why does output rise by less than the multiplier when the government spends more, and how do the crosses for each price level make a demand line?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22econ23">
+  <h2 class="sthead"><span class="stno">22econ23</span>Open to the World</h2>
+  <p data-pid="003a3b">Now let money cross the border freely, and say the country is small: its rate cannot stray from the world’s, 1.5, or money would flood in or out (10econ46). The currency floats, and exports less imports fall as it rises. With r pinned, the money line alone fixes output; the spending line must pass through that point, and the currency moves until it does.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a floating currency, r pinned at 1.5">
+Y = 600 + 50 \times 1.5 = 675 @@ the money line alone
+\text{buy } 10 \text{ more: the currency rises} @@ till exports less imports fall 10
+\text{output stays } 675 @@ spending does nothing
+\htmlClass{new}{\text{money } 320:\ Y = 640 + 75 = 715} @@ the currency falls; exports fill in
+  </pre>
+  <p data-pid="9371f3">Fix the currency instead, and the central bank must buy or sell its money at the fixed rate, so the money there is follows whatever is wanted: the money line moves by itself. Then extra spending works in full, with no rate rise to cut it back: 800 − 75 = 725, the multiplier’s whole 50 more. And the central bank can no longer set money at all: 10econ47’s three wishes, of which only two can be had.</p>
+  <p data-pid="b686ca">Open-economy technique: <b>with money free to cross the border, a small country’s rate is the world’s; under a floating currency the money line alone sets output, so money moves output and government spending is undone by a dearer currency; under a fixed currency money follows what is wanted, so spending moves output by its full multiplier and money policy is given up.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·econ2.3.1</span><span class="ph understand">understand</span>With money free to cross the border, why does government spending do nothing under a floating currency and everything under a fixed one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22econ24">
+  <h2 class="sthead"><span class="stno">22econ24</span>Will Falling Prices Cure a Slump?</h2>
+  <p data-pid="3abc82">Say firms lose heart and invest 40 less at every rate. The spending line falls to Y = 550 − 50r, and full employment needs 700. The rate cannot go much below 0, since people would hold cash, which pays nothing, instead; take 0 as its floor. At r = 0 the spending line gives only 550, so no move of the money line, from new money or from falling prices, reaches 700.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a slump with the rate at its floor">
+Y = 550 - 50r,\quad r \ge 0 @@ firms invest 40 less
+r = 0:\ Y = 550 @@ the most the rate can give
+\htmlClass{new}{550 < 700} @@ the rate path cannot close it
+  </pre>
+  <p data-pid="6dc28a">But cash is also wealth. As prices fall the same cash buys more, and a household that feels richer spends more of its income. Say spending rises by 0.05 for each unit that what the cash buys, 300/P, climbs above 300. Through the multiplier, the spending line moves right by 5 × 0.05 = 0.25 for each unit.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the wealth in cash">
+\text{shift} = 0.25\,(300/P - 300) @@ the multiplier, 5, times 0.05
+0.25\,(300/P - 300) = 150 @@ enough for 700 at r = 0
+300/P = 900 @@ 
+\htmlClass{new}{P = \tfrac13} @@ prices must fall to a third
+  </pre>
+  <p data-pid="f14c39">So falling prices restore full employment in principle, through the wealth in cash, even with the rate at its floor; but here only after prices fall by two thirds. On the way, what every borrower owes grows in real terms, and borrowers cut their spending: a push the other way, left out of these lines.</p>
+  <p data-pid="ea4ccc">Wealth-in-cash technique: <b>falling prices move the money line out, which lowers the rate, and also move the spending line out, because the cash people hold is worth more and they spend more; with the rate at its floor only the second works, it may need a very large fall in prices, and the fall also raises what borrowers owe in real terms.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·econ2.4.1</span><span class="ph understand">understand</span>When the rate is at its floor, by which path can falling prices still raise spending, and why may that path be slow?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22econ25">
+  <h2 class="sthead"><span class="stno">22econ25</span>Two Targets Need Two Levers</h2>
+  <p data-pid="73602c">A country wants two things: output at full employment, 700, and exports paying for imports, from here on <i>outside balance</i>. It has two levers: home spending A, moved by taxes and government buying, and the exchange rate e, higher for a cheaper currency. Say exports less imports are 50e − 0.2A + 70, rising with a cheaper currency and falling as home spending buys imports; output is home spending plus that.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two targets, two levers">
+0.8A + 50e + 70 = 700 @@ full employment
+50e = 0.2A - 70 @@ outside balance
+0.8A + (0.2A - 70) + 70 = 700 @@ put one into the other (5g8)
+\htmlClass{new}{A = 700,\quad e = 1.4} @@ both met
+  </pre>
+  <p data-pid="078fc2">Draw each target as a line in the plane of A and e (18g). Full employment falls: more home spending needs a dearer currency to keep output at 700. Outside balance rises: more home spending buys more imports, so it needs a cheaper currency. The two lines cut the plane into four zones, each with its own pair of troubles, and only the crossing meets both.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>zone</th><th>jobs</th><th>outside</th></tr>
+    <tr><th>above both lines</th><td>too much demand</td><td>surplus</td></tr>
+    <tr><th>right of both</th><td>too much demand</td><td>deficit</td></tr>
+    <tr><th>below both</th><td>jobs short</td><td>deficit</td></tr>
+    <tr><th>left of both</th><td>jobs short</td><td>surplus</td></tr>
+  </table></div>
+  <p data-pid="42a371">With the currency stuck at 1, one lever is left. Outside balance then needs A = 600 and output 600, jobs short; full employment needs A = 725 and a deficit of 25. One lever meets one target, not two. And each lever should chase the target it moves most compared with the other; chasing each target with the wrong lever can carry the economy away from the crossing.</p>
+  <p data-pid="06d201">Counting technique: <b>to meet a number of separate targets a government needs at least as many levers that act on them differently, since each target is one equation and each lever one unknown; with fewer levers it must choose which target to miss, and each lever is best paired with the target it moves most compared with the others.</b> The same count for many targets at once, as a grid of numbers, is carried by rung 27.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·econ2.5.1</span><span class="ph understand">understand</span>Why can one policy lever not meet two separate targets, and what do the four zones of the two target lines tell a government?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22econ26">
+  <h2 class="sthead"><span class="stno">22econ26</span>Reading Lost Output, and a Rule for the Rate</h2>
+  <p data-pid="abd46b">Unemployment of 5.5% where 5% is the level that holds steady says output is short of what the country could make. From here on, the <i>output gap</i> is the percent by which output is above what could be made with steady prices, negative when short. A rule of thumb, read off many years of figures in the United States, puts the gap at about −2 for each point of unemployment above the steady level.</p>
+  <pre class="lines" data-k="ember" data-label="this page: from jobs to the gap">
+y \approx -2\,(u - u^*) @@ in percent of output
+\htmlClass{new}{u = 5.5,\ u^* = 5:\ y \approx -1} @@ one percent short
+  </pre>
+  <p data-pid="5f5d95">A central bank can then set its rate by a straight line in what it sees. Take a real rate of 2 at rest, an inflation target π* of 2, and half a point of rate for each point of inflation above target and for each point of output gap. With inflation π at 3 and the gap at −1:</p>
+  <pre class="lines" data-k="ember" data-label="this page: the rate rule">
+i = 2 + \pi + 0.5(\pi - \pi^*) + 0.5\,y @@ the rule
+= 2 + 3 + 0.5 - 0.5 = 5 @@ π = 3, y = −1
+\pi \text{ up } 1:\ i \text{ up } 1.5 @@ 
+\htmlClass{new}{\text{the real rate } i - \pi \text{ up } 0.5} @@ it leans against inflation (10econ45)
+  </pre>
+  <p data-pid="66c86a">Gap-and-rule technique: <b>read the output gap off unemployment as about minus two times its excess over the steady level, and set the interest rate as the resting real rate plus inflation plus fixed shares of inflation’s excess over target and of the output gap; the rate must rise by more than inflation does, so that the real rate rises and leans against it.</b> Both lines sum up past years; they are not laws, and the shares differ by country and decade.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·econ2.6.1</span><span class="ph understand">understand</span>How is an output gap read off unemployment, and why must a rule for the rate raise it by more than any rise in inflation?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22econ27">
+  <h2 class="sthead"><span class="stno">22econ27</span>Rules for Money and for the Exchange Rate</h2>
+  <p data-pid="2c2289">A central bank can steer the money it issues instead. Say it aims for spending in money terms, output times prices, to grow 5% a year. Each dollar has been spent about 1% more often each year, on average over the last four, so base money need grow only 4%. Last year spending in money terms grew only 3%, two short, so half of that is added back. Growth rates of a product add (17econ1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: a rule for base money">
+\text{base growth} = 5 - 1 + 0.5\,(5 - 3) @@ target, less speed-up, plus catch-up
+\htmlClass{new}{= 5\%} @@ this year
+  </pre>
+  <p data-pid="685f17">In a country that trades a lot, a dearer currency tightens much as a higher rate does: exports cost more abroad, and imports undercut home makers. One number can add both, with a weight saying how much a point of currency rise counts against a point of rate. With a weight of one third, a rate up 0.5 and a currency up 3% tighten as much as a rate up 1.5 alone.</p>
+  <pre class="lines" data-k="ember" data-label="this page: an index of rate and currency">
+\text{index} = \Delta i + \tfrac13\,\Delta q @@ q: the currency’s value
+= 0.5 + \tfrac13 \times 3 @@ 
+\htmlClass{new}{= 1.5} @@ as if the rate rose 1.5
+  </pre>
+  <p data-pid="d3da20">A central bank that targets inflation often follows a third line: move the rate by a share of the gap between the inflation it forecasts a year or two ahead and the target, since a rate acts on prices only after that long.</p>
+  <p data-pid="fd88e8">Money-rule technique: <b>set the growth of base money as the target growth of spending in money terms, less the recent growth in how often money is spent, plus a share of last year’s shortfall; or add rate and currency moves into one index, weighting the currency by how strongly it tightens, and steer that; or move the rate by a share of the forecast gap of inflation from its target.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·econ2.7.1</span><span class="ph understand">understand</span>How does a rule for base money allow for money being spent faster, and why can a rise in the rate and a rise in the currency be added into one number?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22econ28">
+  <h2 class="sthead"><span class="stno">22econ28</span>Why Tie One’s Own Hands?</h2>
+  <p data-pid="90ed36">Each year a central bank chooses inflation, and people set wages and prices by what they expect it to choose. Inflation above what they expected surprises them and lifts output for a while; inflation as expected lifts nothing. The bank dislikes inflation, and dislikes output below a level 2 points above what the economy makes with no surprise; say its loss is the square of each, added.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the bank’s choice, free each year">
+y = \pi - \pi^e @@ only a surprise lifts output
+L = \pi^2 + (\pi - \pi^e - 2)^2 @@ the bank’s loss
+2\pi + 2(\pi - \pi^e - 2) = 0 @@ zero slope at the least (14a)
+\htmlClass{new}{\pi = (\pi^e + 2)/2} @@ its best reply (14econ22)
+  </pre>
+  <p data-pid="0963b7">People know the bank’s loss and its best reply, so they expect exactly what it will choose: π^e = π. Where neither side wants to change (14econ23), π = (π + 2)/2, so π = 2, and output gets no lift at all. A bank bound to π = 0, and believed, gets the same output with no inflation.</p>
+  <pre class="lines" data-k="ember" data-label="this page: free against bound">
+\text{free: } \pi = 2,\ y = 0,\ L = 4 + 4 = 8 @@ 
+\htmlClass{new}{\text{bound: } \pi = 0,\ y = 0,\ L = 0 + 4 = 4} @@ half the loss
+  </pre>
+  <p data-pid="c8171c">Rule technique: <b>when only surprises help and people expect what a free chooser will do, the free choice ends with inflation and no gain, while a rule fixed and believed in advance gives the same output with less inflation; a plan best in advance is undone when the time comes (15econ82), unless the hands are tied, by a rule, by a bank set apart from the government, or by a reputation.</b> How a reputation holds over many years is carried by 23·econ.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·econ2.8.1</span><span class="ph understand">understand</span>Why does a central bank free to choose each year end with inflation and no extra output, and what does a rule believed in advance change?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22econ29">
+  <h2 class="sthead"><span class="stno">22econ29</span>Moves to Watch Out For</h2>
+  <p data-pid="5fbba6">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{multiplier } 5, \text{ so buying } 10 \text{ more adds } 50\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the rate rises and pushes out half: 25 more (22econ22)
+\text{floating and open: spending lifts output}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a dearer currency undoes it; only money moves output (22econ23)
+\text{prices will fall, so the slump cures itself}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; with the rate at its floor only the wealth in cash works, and here prices must fall to a third (22econ24)
+\text{one lever for two targets}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; one equation can be met, not two (22econ25)
+\text{inflation up } 1, \text{ so the rate up } 1\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the real rate stays put; raise it by more (22econ26)
+\text{promise no inflation, then surprise}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; people expect the surprise; inflation rises and output does not (22econ28)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·econ2.9.1</span><span class="ph understand">understand</span>Which move above counts the multiplier in full when the rate is free to move, and what holds the rise back?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">22·econ2.10.1</span><span class="tagq">do</span>Choose a spending line and a money line of your own, find where they cross, and find how far the cross moves when each line is moved by policy.</div>
+  <div class="chq"><span class="chid">22·econ2.10.2</span><span class="tagq">make</span>Make up two targets and two levers for a country, with effects that differ, find the setting that meets both, and say which target each lever should chase.</div>
+  <div class="chq"><span class="chid">22·econ2.10.3</span><span class="tagq">converse</span>A bank bound by a believed rule ends with less inflation than one free to choose. Decide whether a rule always beats free choice, and give a case where a fixed rule does worse.</div>
+  <div class="chq"><span class="chid">22·econ2.10.4</span><span class="tagq">edge</span>Say what happens to the cross when the money line is flat at the rate’s floor, and which policy still moves output there.</div>
+  <div class="chq"><span class="chid">22·econ2.10.5</span><span class="tagq">open</span>Rules for the rate and for money are fitted to past years. Say what you would test to decide whether such a rule would have done better than the choices actually made, and what could fool the test.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r22crypt5.html">← 22·crypt5 · can one secret grow a tree of keys?</a><a href="r22econ3.html">22·econ3 · when does a chain of passing it on run out? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="e39f1b">The spending line is the <b>IS curve</b> (investment equals saving) and the money line the <b>LM curve</b> (liquidity preference equals money supply), together the <b>IS-LM model</b>; the demand and supply lines are <b>aggregate demand</b> and <b>aggregate supply</b>, the <b>AD-AS model</b>. Private spending pushed out by a higher rate is <b>crowding out</b>. The open version is the <b>Mundell-Fleming model</b>, and the three wishes the <b>impossible trinity</b>. The rate’s floor is the <b>zero lower bound</b>, and a flat money line there a <b>liquidity trap</b>; the rate path of falling prices is the <b>Keynes effect</b>, and the wealth path the <b>Pigou effect</b> or <b>real balance effect</b>. Full employment and outside balance are <b>internal</b> and <b>external balance</b>, their two lines the <b>Swan diagram</b>, the counting rule <b>Tinbergen’s rule</b>, and pairing levers with targets the <b>assignment problem</b> or <b>policy mix</b>. The jobs rule of thumb is <b>Okun’s law</b>, the rate rule the <b>Taylor rule</b>, and raising the rate by more than inflation the <b>Taylor principle</b>. The base-money rule is the <b>McCallum rule</b>, how often money is spent its <b>velocity</b>, spending in money terms <b>nominal GDP</b>, the index the <b>monetary conditions index</b>, and the forecast rule an <b>inflation-targeting reaction function</b>. A free choice undone is <b>time inconsistency</b> or <b>dynamic inconsistency</b>, the model of footing 8 the <b>Barro-Gordon model</b>, and the inflation it ends with the <b>inflation bias</b>; free choice against rules is <b>discretion</b> against <b>rules</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="49da0c">John Hicks drew the two lines in 1937, reading John Maynard Keynes’s book of 1936, and Alvin Hansen spread them. Robert Mundell and Marcus Fleming opened them to the world in the early 1960s. Arthur Pigou pressed the wealth in cash against Keynes in 1943, and Don Patinkin built it into his book of 1956; Irving Fisher had warned in 1933 that falling prices raise what borrowers owe in real terms. Jan Tinbergen gave the counting rule in 1952, Trevor Swan drew the two balances in 1955, and Mundell set out the pairing in 1962. Arthur Okun found his rule of thumb in 1962, with about 3 where later figures give nearer 2, and John Taylor proposed his rule in 1993 with the numbers of footing 6. Bennett McCallum proposed his base-money rule in 1988, and the Bank of Canada steered by a conditions index, with a weight near one third, in the 1990s. Finn Kydland and Edward Prescott showed time inconsistency in 1977 and shared the economics Nobel prize in 2004; Robert Barro and David Gordon built footing 8’s model in 1983, and Kenneth Rogoff proposed in 1985 a central banker more averse to inflation than the public.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

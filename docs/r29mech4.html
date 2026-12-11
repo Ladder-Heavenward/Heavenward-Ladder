@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>29·mech4 · How Is a Wing Shaped for Speed?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r29mech3.html">← 29·mech3 how does a power station squeeze out more work?</a><a href="r29nav10.html">next: 29·nav10 which orbit sees what, and when? →</a></p>
+  <div class="tags"><span class="tag vcls">pumps and fluid machines</span><span class="tag mech">29·mech4 · mechanical engineering</span></div>
+  <h1>How Is a Wing Shaped for Speed?</h1>
+  <p data-pid="2af9c4">How is a wing shaped for speed? 29mech found a wing’s lift from its circulation. A designer needs more: the pressures over the section and where they push, a section that can be named and built, how the lift is spread along the span, what the speed of sound does to all of it, how the hinged strips steer and how hard they are to hold, why a flexible wing can turn its own roll strips against the pilot, and where the air lets go of a surface. This page takes each in turn with 23aero1’s pressure figure, 29mech3’s ρVΓ, 16aero6’s sweep, 9aero2’s strips and tabs, 17aero55’s twisting wing and 13phys26’s coasting number, and ends with the same physics on a ball.</p>
+  <p class="gesture" data-pid="58b63a">Read the wing as pressures on a surface. Add them up for the lift and weigh them by their distance for the turning effect; follow how they change as the wing twists, as the speed climbs, and as a strip is moved. Where the pressure climbs toward the back, ask whether the slow air next to the surface can climb with it; where it cannot, the flow leaves, and drag and lift change all at once.</p>
+</header>
+
+<section class="class step" data-step="29mech41">
+  <h2 class="sthead"><span class="stno">29mech41</span>Pressures Drawn as a Loop</h2>
+  <p data-pid="ad1f03">Terry tests a wing section in a wind tunnel. Rows of tiny holes along its top and bottom are piped to gauges, and each reading becomes 23aero1’s pressure figure C_p. Plotted against the distance along the chord as a share ξ, the top and bottom readings make a loop, drawn with suction upward by custom.</p>
+  <p data-pid="736ab3">At a small angle the lift is the push of the bottom less the push of the top, all along the chord, so the lift share is the area inside the loop (15). The turning effect about the front edge weighs each strip of the loop by its distance ξ. From here on, the <i>turning figure</i> c_m is that turning effect over q times the chord squared, nose-up counted positive, and the <i>push centre</i> is the point where the whole lift could act alone.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s loop, read at quarters">
+\Delta C_p = C_{p,\text{bottom}} - C_{p,\text{top}} @@ bottom less top
+1.4,\ 0.55,\ 0.32,\ 0.18,\ 0 @@ at ξ = 0, ¼, ½, ¾, 1
+c_l = \int_0^1 \Delta C_p\,d\xi @@ the area inside
+\approx 0.25\,(0.7 + 0.55 + 0.32 + 0.18 + 0) @@ trapezoids (15)
+c_l \approx 0.44 @@ 
+c_{m,\text{front}} = -\int_0^1 \Delta C_p\,\xi\,d\xi \approx -0.108 @@ nose-down
+\htmlClass{new}{\text{push centre} \approx \tfrac{0.108}{0.44} \approx 0.25 \text{ of the chord}} @@ near the quarter chord
+  </pre>
+  <p data-pid="51c012">Loop technique: <b>turn each surface pressure into a pressure figure and plot top and bottom against the share of the chord; the area inside the loop is the lift share, the area weighed by distance from the front edge is minus the turning figure about it, and their ratio places the push centre.</b> A sharp suction peak near the front edge carries much of the lift, so the holes are packed there.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·mech4.1.1</span><span class="ph understand">understand</span>How do the pressures measured round a section give its lift share, its turning figure and the point where its lift acts?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29mech42">
+  <h2 class="sthead"><span class="stno">29mech42</span>A Section Named by Four Digits</h2>
+  <p data-pid="969d0f">Claire orders a wing section by four digits, 2412. The first digit is the most camber, 2% of the chord; the second is where it sits, at 40% of the chord; the last two are the thickness, 12%. The middle line (12aero21) is two pieces of parabola meeting level at the highest point, and a fitted thickness rule is laid on either side of it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the 2412 section, ξ the share of the chord">
+y_c = \tfrac{m}{p^2}(2p\xi - \xi^2),\ \ \xi \le p @@ m = 0.02, p = 0.4
+y_c = \tfrac{m}{(1 - p)^2}(1 - 2p + 2p\xi - \xi^2),\ \ \xi \ge p @@ 
+y_t = 5t\,(0.2969\sqrt{\xi} - 0.1260\,\xi @@ t = 0.12
+\qquad - 0.3516\,\xi^2 + 0.2843\,\xi^3 - 0.1015\,\xi^4) @@ 
+\htmlClass{new}{\xi = 0.3:\ y_t \approx 0.0600} @@ half of 12%, thickest near 30%
+  </pre>
+  <p data-pid="884c97">A cambered section gives no lift at a small angle below its chord line (12aero23). From here on, its <i>no-lift line</i> is the direction of the oncoming air at which it gives none; for 2412 it lies about 2° below the chord. Unlike the push centre, which moves as the angle changes, the turning figure about the quarter chord hardly changes: lift added by more angle acts there, as footing 1’s near-flat loop showed, so only the camber’s steady nose-down turning remains, for 2412 about −0.05.</p>
+  <p data-pid="c18534">Four-digit technique: <b>a four-digit section is built from its digits: most camber, where it sits, and thickness, each a share of the chord; the middle line is two parabola pieces and the thickness a fitted rule laid either side; it lifts from its no-lift line, a little below the chord when cambered, and its turning figure about the quarter chord stays nearly fixed, so designers quote it there and not at the push centre, which wanders.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·mech4.2.1</span><span class="ph understand">understand</span>How do four digits fix a section’s shape, and why is a section’s turning effect quoted about the quarter chord rather than about its push centre?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29mech43">
+  <h2 class="sthead"><span class="stno">29mech43</span>Lift Shed Along the Span</h2>
+  <p data-pid="b7c9e6">Along a real wing the circulation Γ of 29mech3 falls to nothing at the tips. A swirl cannot simply end in the air (28phys3), so wherever Γ changes along the span a thin trailing swirl of that change streams back. Together these trailing swirls push the air down at the wing; from here on, that push is the <i>downwash</i> w. The wing meets air tilted down by w/V, so its lift tilts back by w/V, and the backward part is the drag of making lift (14aero1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: circulation spread as an ellipse, span b">
+\Gamma(y) = \Gamma_0\sqrt{1 - (2y/b)^2} @@ 
+L = \rho V\!\int \Gamma\,dy = \rho V \Gamma_0\,\tfrac{\pi b}{4} @@ area of a half ellipse
+w = \tfrac{\Gamma_0}{2b} \text{ at every station} @@ the trailing swirls’ pushes, totalled
+D = L\,\tfrac{w}{V} = \tfrac{L\,\Gamma_0}{2bV} @@ lift tilted back
+\htmlClass{new}{D = \tfrac{2L^2}{\rho V^2 \pi b^2}} @@ 14aero1’s least drag
+  </pre>
+  <p data-pid="b0573b">Any other spread of Γ gives a downwash that changes along the span and more drag for the same lift, which is 14aero2’s span share below 1; taper and twist (16aero4) bend the spread toward the ellipse. How the whole plane answers a nudge, the quick nod, the long swoop with its period √2 πV/g found by trading speed for height, and the tail wag, is 24aero1, 24aero2 and 24aero5; the long swoop lasts about 45 s at 100 m/s.</p>
+  <p data-pid="35ad28">Lifting-line technique: <b>treat the wing as a line carrying circulation Γ(y), with lift ρVΓ per metre; each change of Γ along the span sheds a trailing swirl, the swirls together make a downwash w, and the lift tilted back by w/V is the drag of making lift; an elliptic spread gives the same downwash everywhere and the least such drag, 2L²/(ρV²πb²).</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·mech4.3.1</span><span class="ph understand">understand</span>Why does a wing whose circulation changes along its span shed trailing swirls, and why does an elliptic spread give the least drag for its lift?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29mech44">
+  <h2 class="sthead"><span class="stno">29mech44</span>Sweep and the Speed of Sound Together</h2>
+  <p data-pid="dfbaed">Randy flies at Mach 0.8. 23aero1 scaled each pressure figure by 1/√(1 − M²), and 16aero6 let a swept wing feel only the part of the speed square to its front edge. Since every pressure figure scales by the same factor, the whole loop of footing 1 scales: the lift share and the turning figure grow by it, and the push centre stays put. So the lift slope grows too. On a wing swept back by Λ, both rules apply to the square part of the speed, and the lift is still counted on the whole speed pressure.</p>
+  <pre class="lines" data-k="ember" data-label="this page: lift slope at Mach 0.8">
+a = \tfrac{a_0}{\sqrt{1 - M^2}} @@ unswept
+a_0 = 2\pi:\ \ a = \tfrac{2\pi}{0.6} \approx 10.5 \text{ per radian} @@ 
+a = \tfrac{a_0 \cos\Lambda}{\sqrt{1 - M^2\cos^2\Lambda}} @@ swept by Λ
+\Lambda = 30^\circ:\ \ \tfrac{2\pi \times 0.866}{0.721} \approx 7.5 \text{ per radian} @@ square part 0.69
+\htmlClass{new}{\text{sound-reaching } \tfrac{0.74}{\cos 30^\circ} \approx 0.85} @@ 23aero1’s section
+  </pre>
+  <p data-pid="b4d29b">The scaling fails as the square part nears Mach 1, where shocks form (23aero2), and on a swept wing of finite span the root and tips feel less sweep than the middle. Squeeze-and-sweep technique: <b>near the speed of sound every pressure figure, and so the lift share, the turning figure and the lift slope, grows by 1/√(1 − M²) while the push centre stays put; a wing swept back by Λ feels only M cos Λ, so its lift slope is a₀ cos Λ/√(1 − M² cos² Λ) and its sound-reaching speed is raised by 1/cos Λ; both rules fail as the square part of the speed nears sound.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·mech4.4.1</span><span class="ph understand">understand</span>How does the speed of sound scale a section’s pressures and lift, and how does sweep change both the scaling and the speed at which it fails?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29mech45">
+  <h2 class="sthead"><span class="stno">29mech45</span>Strips, Tabs and the Force on the Stick</h2>
+  <p data-pid="9a1a55">Mike flies a light plane. 9aero2 showed how hinged strips turn it and a tab holds a strip in place. The air also turns each strip about its own hinge, and the pilot must hold that. From here on, the <i>hinge figure</i> C_h is that turning effect over q times the strip’s area times its chord; it grows with the angle the tailplane meets the air, the strip’s own angle and the tab’s angle, each with its own measured slope.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s pitch strip at 60 m/s">
+C_h = b_1\alpha + b_2\delta + b_3\delta_t @@ slopes per degree from a tunnel
+-0.003 \times 2 - 0.005 \times (-5) = 0.019 @@ tail at 2°, strip 5° up, tab level
+H = 2205 \times 3 \times 0.5 \times 0.019 \approx 63 \text{ N m} @@ q, area, chord
+\htmlClass{new}{\delta_t = -\tfrac{0.019}{-0.008} \approx +2.4^\circ} @@ the tab that brings C_h to 0
+  </pre>
+  <p data-pid="c29b2b">The tab goes down while the strip is up, as 9aero24 found. Other shapes work on the same slopes. Setting the hinge back, or a horn of strip ahead of it, shrinks b₂ and lightens the stick. A servo tab is moved by the stick, and the strip floats to where its hinge figure is 0. One strip can be a flap and a roll strip at once, drooping together for lift and moving opposite for roll; a spoiler panel can roll the plane (24aero3, 16aero34); a strip split top and bottom opens as an airbrake, and opened on one side it yaws. Airliners trim by turning the whole tailplane on a screw jack, which covers a wide range of balance points (13aero) with the pitch strip left level.</p>
+  <p data-pid="5aaf24">If the strips cannot be moved at all, thrust still steers: engines below the balance point pitch the nose up as thrust rises, the speed change starts 24aero2’s long swoop, which must be damped by timing, and thrust on one side yaws the plane, which the tip rise (16aero5) turns into a roll. It is slow and hard to time. Hinge technique: <b>the air turns each strip about its hinge with q times its area times its chord times a hinge figure that grows with the surface’s angle, the strip’s angle and the tab’s angle; the tab angle that brings the figure to 0 holds the strip with no force; balance cuts the strip’s own slope, a servo tab lets the strip float to zero, and a moving tailplane trims a wide range of balance points.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·mech4.5.1</span><span class="ph understand">understand</span>What sets the force a pilot must hold on a control strip, and how do a trim tab and a balanced hinge reduce it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29mech46">
+  <h2 class="sthead"><span class="stno">29mech46</span>When the Roll Strip Works Backwards</h2>
+  <p data-pid="86e998">Jean’s wing twists about a line through its box (16aero34), with stiffness K. Lowering a roll strip adds lift near the back of the wing, behind that line, so it also twists the wing nose-down, and the twist takes lift away. 17aero55 found a wing that twists further and further when its lift sits ahead of the line; here the twist fights the strip, and both the strip’s lift and the twist grow with q.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the strip’s lift less the twist’s">
+\theta = -\tfrac{q S c\,|c_{m\delta}|\,\delta}{K} @@ nose-down twist
+\Delta L = q S\delta\Big(C_{L\delta} - \tfrac{q S c\,a\,|c_{m\delta}|}{K}\Big) @@ strip’s lift plus the twist’s
+q_R = \tfrac{K\,C_{L\delta}}{S c\,a\,|c_{m\delta}|} @@ where ΔL is 0
+= \tfrac{5\times10^5 \times 1}{10 \times 2 \times 5 \times 0.25} = 20\,000 \text{ Pa} @@ K, C_Lδ; S, c, a, |c_mδ|
+V_R = \sqrt{\tfrac{2 \times 20\,000}{1.225}} \approx 181 \text{ m/s} @@ 
+\htmlClass{new}{150 \text{ m/s}:\ 1 - \tfrac{13\,781}{20\,000} \approx 0.31} @@ of its effect left
+  </pre>
+  <p data-pid="4d917d">The strip keeps the share 1 − q/q_R of its effect, so it fades as speed rises, does nothing at V_R, and above it rolls the plane the wrong way. A stiffer box raises V_R as the square root of K. Strips nearer the root, where the wing hardly twists, and spoiler panels on the top skin take over at high speed, and a swept wing makes matters worse, because bending it also twists its tips nose-down.</p>
+  <p data-pid="f07663">Reversal technique: <b>a roll strip’s lift acts behind the wing’s twisting line and twists the wing nose-down by an amount that grows with q, taking away lift that also grows with q; the strip keeps 1 − q/q_R of its effect, with q_R = K C_Lδ/(S c a |c_mδ|), works backwards above the speed where q reaches q_R, and is kept clear of it by a stiff box, inner strips and spoilers.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·mech4.6.1</span><span class="ph understand">understand</span>Why does a roll strip lose its effect on a flexible wing as speed rises, and what sets the speed at which it works backwards?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29mech47">
+  <h2 class="sthead"><span class="stno">29mech47</span>Where the Layer Leaves the Surface</h2>
+  <p data-pid="330b93">Sarah drives a golf ball at 70 m/s. Next to any surface the air is slowed by rubbing, to nothing at the wall. From here on, the <i>rubbing layer</i> is that thin slowed layer. Past the lowest pressure on a ball or a wing, the pressure climbs toward the back. The open stream pays for the climb from its speed (28phys1), but the slow air in the rubbing layer has little speed to pay with; it stops, turns back, and the flow leaves the surface. That is 12aero24’s stall, seen up close.</p>
+  <p data-pid="23ac34">A smooth rubbing layer leaves early; a churned one mixes fast air down to the wall and climbs further before it leaves. On a smooth ball at a low coasting number Vd/ν (13phys26) the layer is smooth and leaves about 80° round from the front, behind a wide wake, and the drag figure is near 0.5. Near a coasting number of 3 × 10⁵ the layer churns before it leaves, holds on to about 120°, the wake narrows, and the drag figure falls to near 0.1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s ball, 42.7 mm across">
+\tfrac{Vd}{\nu} = \tfrac{70 \times 0.0427}{1.5 \times 10^{-5}} \approx 2.0 \times 10^5 @@ below the fall, if smooth
+\tfrac12 \rho V^2 A = 3001 \times 0.00143 \approx 4.3 \text{ N} @@ speed pressure times area
+\text{smooth: } 0.5 \times 4.3 \approx 2.1 \text{ N} @@ 
+\htmlClass{new}{\text{dimpled: } 0.25 \times 4.3 \approx 1.1 \text{ N}} @@ dimples churn the layer early
+  </pre>
+  <p data-pid="5d39db">Leaving technique: <b>where pressure climbs along a surface, the slow air of the rubbing layer cannot climb with the open stream, and the flow leaves the surface; a churned layer climbs further than a smooth one, so on a round body the drag figure falls sharply, from about 0.5 to about 0.1 for a smooth ball, where the layer turns churned before it leaves, near a coasting number of 3 × 10⁵, and roughness such as dimples brings that fall to lower speeds.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·mech4.7.1</span><span class="ph understand">understand</span>Why does a slowed layer leave a surface where the pressure climbs, and why can roughening a round body lower its drag?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29mech48">
+  <h2 class="sthead"><span class="stno">29mech48</span>A Seam That Trips One Side</h2>
+  <p data-pid="d25592">Evita bowls a cricket ball at 32 m/s with its seam turned about 20° from the line of flight. Its coasting number is about 1.5 × 10⁵, below the fall of footing 7, so the smooth side’s layer stays smooth and leaves early. The seam churns the layer on its side, which holds on longer. The wake is pushed toward the smooth side, and the ball is pushed the other way, toward where the seam points.</p>
+  <pre class="lines" data-k="ember" data-label="this page: how far Evita’s ball swings">
+q = \tfrac12 \times 1.225 \times 32^2 \approx 627 \text{ Pa} @@ 
+F \approx 627 \times 0.00407 \times 0.2 \approx 0.51 \text{ N} @@ side figure about 0.2
+\tfrac{0.51}{0.16} \approx 3.2 \text{ m/s}^2,\ \ 20 \text{ m in } 0.625 \text{ s} @@ 
+\htmlClass{new}{\tfrac12 \times 3.2 \times 0.625^2 \approx 0.62 \text{ m sideways}} @@ 
+  </pre>
+  <p data-pid="334777">Faster, or with one side roughened by wear, the layer is churned on both sides before it reaches the seam. Then the seam, or the rough side, only thickens its layer, which leaves sooner, and the ball swings the other way, toward the smooth side. A seam set so that it lies near where the layer would leave anyway, on the back half, can trip the leaving on one side by itself and move the wake even with no smooth side at all.</p>
+  <p data-pid="3139ed">Seam technique: <b>a seam or a rough patch churns the rubbing layer on one side; below the fall in drag, that side holds on longer, the wake swings to the other side and the ball is pushed toward the churned side; once both sides are churned, the seam or roughness makes its side leave sooner and the push reverses; the push is a side figure times q times the ball’s area, and the drift grows as the square of the time of flight.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·mech4.8.1</span><span class="ph understand">understand</span>Why does tripping the layer on one side of a round body push it sideways, and why does the push reverse when both sides are already churned?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29mech49">
+  <h2 class="sthead"><span class="stno">29mech49</span>Moves to Watch Out For</h2>
+  <p data-pid="20ecb7">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+c_l = \text{area under the top curve alone}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the lift share is the area inside the loop, bottom less top (29mech41)
+2412:\ \text{camber } 12\%\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the last two digits are the thickness; the first is the camber (29mech42)
+\text{any spread of lift: same drag}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only the elliptic spread gives the least drag of making lift (29mech43)
+\tfrac{1}{\sqrt{1 - M^2}} \text{ right up to sound}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the scaling fails as the square part of the speed nears sound (29mech44)
+\text{more roll strip, more roll, at any speed}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; above the reversal speed the twist wins and the roll goes the wrong way (29mech46)
+\text{rougher ball, always more drag}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; roughness can churn the layer early, narrow the wake and halve the drag (29mech47)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·mech4.9.1</span><span class="ph understand">understand</span>Which move above expects a rougher surface always to drag more, and what does roughness do to the slowed layer that can make the drag fall?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">29·mech4.10.1</span><span class="tagq">do</span>Choose pressure figures along the top and bottom of a section at a few stations, and find its lift share, its turning figure about the front edge and its push centre by trapezoids.</div>
+  <div class="chq"><span class="chid">29·mech4.10.2</span><span class="tagq">make</span>Make up a four-digit section, find its middle line and thickness at several stations, and say where it is thickest and where its middle line is highest.</div>
+  <div class="chq"><span class="chid">29·mech4.10.3</span><span class="tagq">converse</span>An elliptic spread of circulation gives the same downwash all along the span. Decide whether a wing with the same downwash all along must carry an elliptic spread, and give a reason.</div>
+  <div class="chq"><span class="chid">29·mech4.10.4</span><span class="tagq">edge</span>Say what happens to a roll strip’s effect as the speed approaches, reaches and passes the speed where it works backwards, and what the pilot would notice.</div>
+  <div class="chq"><span class="chid">29·mech4.10.5</span><span class="tagq">open</span>Swing that changes direction with speed and wear is still argued over in detail. Say what you would measure in a wind tunnel first to tell the seam’s effect from the roughness’s.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r29mech3.html">← 29·mech3 · how does a power station squeeze out more work?</a><a href="r29nav10.html">29·nav10 · which orbit sees what, and when? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="c7c13f">The pressure figure is the <b>pressure coefficient</b>, the loop a <b>pressure distribution</b>, the turning figure the <b>pitching moment coefficient</b>, the push centre the <b>centre of pressure</b>, and the point about which the turning figure stays fixed the <b>aerodynamic centre</b>. The four-digit section is a <b>NACA four-digit airfoil</b>, its middle line the <b>mean camber line</b> and its fitted rule the <b>thickness distribution</b>; the no-lift line is the <b>zero-lift axis</b> at the <b>zero-lift angle</b>. The line carrying circulation is <b>lifting-line theory</b> with a <b>bound vortex</b>, <b>trailing vortices</b> and <b>downwash</b>; the drag of making lift is <b>induced drag</b>, least for an <b>elliptical lift distribution</b>, and the span share the <b>Oswald efficiency</b>. The quick nod, long swoop and tail wag are the <b>short-period</b> mode, the <b>phugoid</b> and <b>Dutch roll</b>. The scaling is the <b>Prandtl-Glauert transformation</b>, the square part of the speed <b>sweep theory</b>, and the sound-reaching speed the <b>critical Mach number</b>. The strips are <b>ailerons</b>, <b>elevator</b> and <b>rudder</b>; the hinge figure is the <b>hinge moment coefficient</b>; there are the <b>trim tab</b>, the <b>servo tab</b>, the <b>balanced rudder</b> and <b>horn balance</b>, the <b>flaperon</b>, the <b>spoileron</b>, the split <b>deceleron</b>, the trimmable <b>horizontal stabiliser</b>, and <b>throttle-only control</b>. The roll strip working backwards is <b>control reversal</b> at the <b>aileron reversal speed</b>, a matter of <b>aeroelasticity</b>. The rubbing layer is the <b>boundary layer</b>, smooth <b>laminar</b> and churned <b>turbulent</b>; the climbing pressure is an <b>adverse pressure gradient</b> and the leaving <b>flow separation</b>; the coasting number is the <b>Reynolds number</b>; the sudden fall in a ball’s drag has a standard name given in the sources list. The swing is <b>swing bowling</b>, conventional and <b>reverse swing</b>, and the wake moved by the seam alone the <b>seam-shifted wake</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="c0c7f3">Ludwig Prandtl described the boundary layer in 1904 and, after Frederick Lanchester’s picture of 1907, the lifting line in 1918; Lanchester named the phugoid in 1908. Gustave Eiffel measured the sudden fall in a ball’s drag in 1912, and Prandtl showed in 1914 that a thin wire round a ball, churning its layer, brings it on. Hermann Glauert published the scaling in 1928. Eastman Jacobs and colleagues at the American research body NACA set out the four-digit sections in 1933. Adolf Busemann proposed sweep in 1935, and Robert T. Jones arrived at it independently in 1945. Anton Flettner made servo tabs widely known in the 1920s. Rabindra Mehta measured the swing of cricket balls in wind tunnels from the 1980s, and the wake moved by the seam was named by researchers studying balls around 2020.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>24·elec4 · How Do You Tune a Controller by Experiment?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r24elec3.html">← 24·elec3 how does a generator stay in step with the grid?</a><a href="r24eng.html">next: 24·eng how do you keep food and living cells safe in storage? →</a></p>
+  <div class="tags"><span class="tag vcls">signals and control</span><span class="tag elec">24·elec4 · electrical engineering</span></div>
+  <h1>How Do You Tune a Controller by Experiment?</h1>
+  <p data-pid="7d8921">How do you tune a controller by experiment? 24·elec built a heater that pushes by the gap (24elec3), one that remembers the gap (24elec4), and read a step response (24elec7), but it never said how big each push should be for a real oven whose statement nobody has written down. This page records a test and reads the answer off it: a model from one step in the heater, the three settings of a controller from a table, the gain at which a loop starts to swing. It also shows a hobby servo as a loop on a shaft, plans a move within limits of speed and push, ends a hanging load’s swing with two half pushes, blends a sensor that drifts with one that jolts, tracks a moving thing with two fixed gains, and asks whether a line of cars that each keep a gap passes a dip on or smooths it out.</p>
+  <p class="gesture" data-pid="5b2cec">Do the test first and fit the numbers to what the trace shows. A step in the push gives a curve, its steepest point gives two times, and two times give a model; the edge of steady swinging gives a gain and a period, and a table turns them into settings. For moves and sensors, the same rate statements decide: a move’s distance is the area under its speed, a swing set off by one push is cancelled by a second push half a swing later, and a blend chases the good sensor slowly so the bad one’s errors stay small.</p>
+</header>
+
+<section class="class step" data-step="24elec41">
+  <h2 class="sthead"><span class="stno">24elec41</span>A Shaft That Holds Its Own Angle</h2>
+  <p data-pid="423584">Joy’s model glider has a servo on its rudder. The receiver sends it a pulse fifty times a second, once every 20 ms. The width of the pulse, not its height, carries the order: on her servo 1.5 ms means the middle, 1 ms one end and 2 ms the other, a quarter turn apart, and widths between give angles in proportion (rung 8’s straight-line maps).</p>
+  <pre class="lines" data-k="ember" data-label="this page: a pulse becomes an angle">
+\theta_c = 90^\circ \times \tfrac{w - 1.5}{1},\ \ w \text{ in ms} @@ the ordered angle
+w = 1.2:\ \theta_c = -27^\circ @@ a little to one side
+  </pre>
+  <p data-pid="689863">Inside, a small circuit turns the width into a voltage, and a potentiometer on the output shaft gives a voltage in proportion to the shaft’s angle. The circuit drives the motor by the difference, so the motor turns at a speed in proportion to the gap, as the heater in 24elec3 pushed by the gap.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the loop on the shaft">
+\theta^\prime = k(\theta_c - \theta) @@ speed by the gap
+\theta = \theta_c + (\theta_0 - \theta_c)\,e^{-kt} @@ shift to rest (24h1)
+\htmlClass{new}{k = 20 \text{ per s}:\ \text{within } 2\% \text{ in } 0.2 \text{ s}} @@ 3.9 over k (24elec7)
+  </pre>
+  <p data-pid="98b816">The house of 24elec1 leaked, so a push by the gap left a gap. A shaft does not leak: with no load it holds any angle with no push at all, so the gap closes fully. Air pressing on the rudder is a steady load; then the motor must push steadily, and a push needs a gap, so the rudder sits short by the load over the servo’s push per degree.</p>
+  <p data-pid="4ec678">Servo technique: <b>a hobby servo reads its ordered angle from the width of a repeated pulse, in proportion between two widths, and drives its motor by the gap between that angle and a potentiometer’s reading of the shaft; because a shaft holds its angle with no push, the gap closes fully, as e to the minus kt, when there is no load, and a steady load leaves a gap of the load over the push per unit of gap.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·elec4.1.1</span><span class="ph understand">understand</span>Why does a servo close its gap fully when a heater that pushes by the gap does not, and what leaves a small gap after all?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24elec42">
+  <h2 class="sthead"><span class="stno">24elec42</span>A Model Read Off One Step</h2>
+  <p data-pid="81da8b">Sarah runs a drying oven whose statement nobody knows. She switches its heater from off to 2 kW and records the temperature. It barely moves at first, then climbs steeply, then levels off 60 °C higher. She draws the tangent at the steepest point of the curve.</p>
+  <p data-pid="3b4972">From here on, the <i>lag time</i> is the time from the step to where that tangent meets the starting level, and the <i>climb time</i> is the time from there to where it meets the final level. Their ratio tells how many slow stages the heat passes through. Two equal stages in a row, each closing its own gap with time scale T, show how.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two equal stages">
+y = 1 - \big(1 + \tfrac{t}{T}\big)e^{-t/T} @@ step of 1 (24g1, twice)
+y^\prime = \tfrac{t}{T^2}e^{-t/T},\ \ y^{\prime\prime} = 0 \text{ at } t = T @@ steepest at T
+y(T) = 1 - \tfrac{2}{e},\ \ y^\prime(T) = \tfrac{1}{eT} @@ 
+\text{tangent meets } 0 \text{ at } (3 - e)T @@ lag ≈ 0.282T
+\text{and meets } 1 \text{ at } 3T @@ climb = eT
+\htmlClass{new}{\tfrac{\text{lag}}{\text{climb}} = \tfrac{3 - e}{e} \approx 0.104} @@ for two stages
+  </pre>
+  <p data-pid="ce73ee">Worked the same way for n equal stages, the ratio grows with n. Sarah’s lag is 2.5 min and her climb 10 min: a ratio of 0.25. That falls between three stages and four, so she takes three and gives the extra lag to a pure delay.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>stages</th><th>lag over climb</th><th>climb over T</th></tr>
+    <tr><th>1</th><td>0</td><td>1</td></tr>
+    <tr><th>2</th><td>0.104</td><td>2.718</td></tr>
+    <tr><th>3</th><td>0.218</td><td>3.695</td></tr>
+    <tr><th>4</th><td>0.319</td><td>4.463</td></tr>
+    <tr><th>5</th><td>0.410</td><td>5.119</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s oven">
+T = 10 \div 3.695 \approx 2.71 \text{ min} @@ three stages
+\text{delay} = 2.5 - 0.218 \times 10 \approx 0.32 \text{ min} @@ the lag left over
+\htmlClass{new}{\text{gain } K = 60 \div 2 = 30\ ^\circ\text{C per kW}} @@ final rise over step
+  </pre>
+  <p data-pid="884c7d">Stage-count technique: <b>step the push, draw the tangent at the steepest point of the recorded answer, and read the lag time and the climb time where it meets the starting and final levels; their ratio picks the number of equal stages from the table, the climb over the table’s entry gives each stage’s time scale, any lag beyond the table’s is a pure delay, and the final rise over the step is the gain.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·elec4.2.1</span><span class="ph understand">understand</span>How does the tangent at the steepest point of a step answer give a model, and what does the ratio of its two times decide?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24elec43">
+  <h2 class="sthead"><span class="stno">24elec43</span>Settings From a Table</h2>
+  <p data-pid="8ce8c2">Sarah now wants a controller for the oven. Besides 24elec3’s push by the gap and 24elec4’s push by the remembered gap, it may push by how fast the gap is changing, which acts early, before the gap is large. From here on, the controller’s three settings are its gain G, its <i>reset time</i> T_i, the time in which the remembered part adds as much as the gain part, and its <i>early time</i> T_d.</p>
+<div class="eqline c6" data-tex="P = G\Big(e + \tfrac{1}{T_i}\textstyle\int e\,dt + T_d\,e^\prime\Big)"></div>
+  <p data-pid="8dacea">One table reads the settings straight off the step answer of footing 2. A second needs no model: switch off the remembered and early parts, raise the gain until the oven just swings steadily, neither growing nor dying, and note that gain and the swing’s period.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two tables for one oven">
+G = \tfrac{1.2 \times \text{climb}}{K \times \text{lag}} = \tfrac{1.2 \times 10}{30 \times 2.5} = 0.16 @@ kW per °C
+T_i = 2 \times \text{lag} = 5,\ \ T_d = 0.5 \times \text{lag} = 1.25 @@ minutes
+\text{edge: } G_e = 0.2,\ \ \text{period } P_e = 11 \text{ min} @@ from the swing test
+G = 0.6\,G_e = 0.12,\ \ T_i = \tfrac{P_e}{2},\ \ T_d = \tfrac{P_e}{8} @@ 5.5 and 1.4 min
+\htmlClass{new}{\text{the two tables roughly agree}} @@ 
+  </pre>
+  <p data-pid="c5f97c">Driving the oven to the edge of swinging can be risky, so the swing is often made safely by switching the heater 0.5 kW above and below its middle each time the temperature crosses the set point. The oven swings by 3.2 °C each way, and the edge gain is about four times the switch’s size over π times the swing. The 4/π, the size of the main swing inside a square wave, is carried by rung 32.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the switched test">
+G_e \approx \tfrac{4 \times 0.5}{\pi \times 3.2} \approx 0.20 @@ kW per °C
+  </pre>
+  <p data-pid="e8b338">Edge-and-table technique: <b>read a controller’s three settings from a recorded test: from the step answer, gain 1.2 times the climb over the process gain times the lag, reset time twice the lag, early time half the lag; or from the gain and period at the edge of steady swinging, found directly or by switching the push about its middle, gain 0.6 of the edge gain, reset time half the period, early time an eighth.</b> These settings are brisk, each swing about a quarter of the last, and are a start to be gentled on the real loop.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·elec4.3.1</span><span class="ph understand">understand</span>What two tests give a controller’s settings without its statement, and why is the switched test often preferred?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24elec44">
+  <h2 class="sthead"><span class="stno">24elec44</span>A Move Within Limits of Speed and Push</h2>
+  <p data-pid="0455fe">Mike’s placing arm moves a part 0.3 m. Its motor can reach 0.5 m/s and speed up or slow down at 2.5 m/s². The quickest move speeds up at full push, coasts at full speed and slows at full push. Its distance is the area under its speed (15a): a shape of a trapezium.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a long move">
+\text{ramp: } \tfrac{v}{a} = 0.2 \text{ s},\ \ \tfrac{v^2}{2a} = 0.05 \text{ m} @@ each end
+\text{coast: } 0.3 - 0.1 = 0.2 \text{ m in } 0.4 \text{ s} @@ 
+\htmlClass{new}{T = \tfrac{D}{v} + \tfrac{v}{a} = 0.6 + 0.2 = 0.8 \text{ s}} @@ 
+  </pre>
+  <p data-pid="19ab50">A short move of 0.08 m never reaches full speed, since two ramps need v²/a = 0.1 m. Its speed rises and falls as a triangle, and its peak is less than the limit.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a short move">
+D < \tfrac{v^2}{a}:\ \ T = 2\sqrt{D/a} \approx 0.36 \text{ s} @@ triangle
+\text{peak} = \sqrt{aD} \approx 0.45 \text{ m/s} @@ under 0.5
+  </pre>
+  <p data-pid="691360">A push switched on at once jars the arm. From here on, the <i>jerk</i> is the rate at which the push changes. Limit it to j, and each change of push takes a/j; for a long move this adds a/j to the time: with j = 50 m/s³, 0.05 s more, 0.85 s in all.</p>
+  <p data-pid="c4e5b6">Profile technique: <b>plan a move as full push, coast, full push back, with distance the area under the speed: a long move takes D/v + v/a, and a move shorter than v²/a never reaches full speed and takes 2√(D/a); limiting the jerk rounds each corner of the push and adds a/j to a long move.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·elec4.4.1</span><span class="ph understand">understand</span>When does a planned move reach its full speed, and what does a limit on the rate of change of push add to its time?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24elec45">
+  <h2 class="sthead"><span class="stno">24elec45</span>Two Half Pushes That Leave No Swing</h2>
+  <p data-pid="58264c">Terry’s workshop crane carries a crate on a rope 2.45 m long. When the trolley speeds up at a, the crate lags back. For small swings the angle obeys a pendulum’s statement (24phys3), with its resting angle moved back by a over g, small angles read off 23i3.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one push, one swing">
+\varphi^{\prime\prime} = -n^2\big(\varphi + \tfrac{a}{g}\big),\ \ n = \sqrt{g/L} = 2 @@ per second
+\varphi = -\tfrac{a}{g}\,(1 - \cos nt) @@ from rest (24h2)
+\htmlClass{new}{\text{swings between } 0 \text{ and } -\tfrac{2a}{g}} @@ for as long as it pushes
+  </pre>
+  <p data-pid="5d679b">Instead Terry pushes with a/2 at first and adds the other a/2 exactly half a swing later, at nt = π. By then the crate has swung to −a/g and stands still there for an instant; the new resting angle is −a/g, so it stays.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two half pushes">
+\varphi = -\tfrac{a}{2g}(1 - \cos nt) @@ first half
+nt = \pi:\ \varphi = -\tfrac{a}{g},\ \ \varphi^\prime = 0 @@ at the far end, still
+\htmlClass{new}{\text{rest moves to } -\tfrac{a}{g}: \text{ no swing}} @@ π/2 ≈ 1.57 s later
+  </pre>
+  <p data-pid="129077">Every change of push in a move, at its start, its coast and its end, can be split the same way. From here on, a command split like this is <i>shaped</i>.</p>
+  <p data-pid="816e3e">Shaping technique: <b>split each change of push on a swinging load into two equal halves, the second half a swing later; the first sets off a swing, the second moves the resting place to where the load stands still at the far end, and the load ends at rest, at a cost of half a period in time.</b> With friction in the swing the halves must be unequal, worked out with 24h3’s fading growths.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·elec4.5.1</span><span class="ph understand">understand</span>Why does splitting a push into two halves half a swing apart leave a swinging load at rest, and what does it cost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24elec46">
+  <h2 class="sthead"><span class="stno">24elec46</span>One Sensor Drifts, One Jolts</h2>
+  <p data-pid="36cfdc">Claire’s balancing robot needs its tilt. A spinning-rate sensor gives the tilt’s rate cleanly, but with a steady error of 0.5° per second; added up, it is 30° wrong after a minute, as 24nav2’s small steady error grew. A gravity sensor gives the tilt itself, with no drift, but every bump of the wheels jolts it.</p>
+  <p data-pid="419cca">She blends them. The estimate follows the rate sensor, and is pulled toward the gravity reading by the gap over a time τ. Let e be the estimate’s error, b the drift and j a jolt.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the blend">
+\hat\theta^\prime = \omega_r + \tfrac{1}{\tau}(\theta_g - \hat\theta) @@ follow rate, pulled to gravity
+e^\prime = b + \tfrac{1}{\tau}(j - e) @@ feed in both readings
+\htmlClass{new}{e \to b\,\tau + j} @@ chased slowly (24h1)
+\tau = 0.5 \text{ s}:\ \ b\,\tau = 0.25^\circ @@ the drift, held
+  </pre>
+  <p data-pid="2df307">The drift no longer grows: it is held at bτ. A jolt is followed only over a time τ, so a brief one is mostly ignored. A small τ holds the drift tighter and lets more jolt through; a large τ does the opposite. Read every h = 0.01 s, a backward step (24k4) gives the form used in practice.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the blend in steps">
+\hat\theta_{\text{new}} = \alpha(\hat\theta + h\,\omega_r) + (1 - \alpha)\,\theta_g @@ 
+\htmlClass{new}{\alpha = \tfrac{\tau}{\tau + h} = \tfrac{0.5}{0.51} \approx 0.98} @@ 
+  </pre>
+  <p data-pid="5bd351">Blending technique: <b>when one sensor gives a rate with a slow drift and another gives the quantity itself with quick noise, follow the rate and pull the estimate toward the direct reading by the gap over a time τ; the drift is held at its rate times τ instead of growing, and noise briefer than τ is mostly ignored, so τ trades one against the other.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·elec4.6.1</span><span class="ph understand">understand</span>Why does blending a drifting rate sensor with a noisy direct sensor hold the drift instead of letting it grow, and what does the time of the pull trade?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24elec47">
+  <h2 class="sthead"><span class="stno">24elec47</span>Two Fixed Gains for Place and Speed</h2>
+  <p data-pid="7b843c">Randy’s model railway has a sensor that reads the train’s place along the track every h = 0.5 s, with some error. He keeps an estimate of place and of speed. Each reading, he first predicts the place from the last estimate, then corrects place and speed by fixed shares of the miss.</p>
+  <p data-pid="af2a85">From here on, the <i>miss</i> is the reading less the prediction, α the place gain and β the speed gain.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one reading">
+\hat x = 10.0,\ \hat v = 2.0:\ \text{predict } 10.0 + 0.5 \times 2.0 = 11.0 @@ 
+\text{reading } 11.4:\ \text{miss } 0.4 @@ 
+\hat x = 11.0 + 0.5 \times 0.4 = 11.2 @@ α = 0.5
+\htmlClass{new}{\hat v = 2.0 + \tfrac{0.2}{0.5} \times 0.4 = 2.16} @@ β = 0.2
+  </pre>
+  <p data-pid="755692">A train at steady speed, once caught, gives a miss of 0 every time, so the estimate follows with no lag. A train speeding up steadily at a is followed with a fixed lag: the speed estimate must gain ah each reading, and only the miss can supply it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a train speeding up">
+\tfrac{\beta}{h}\times\text{miss} = a\,h @@ speed keeps pace
+\htmlClass{new}{\text{miss} = \tfrac{a\,h^2}{\beta} = \tfrac{0.4 \times 0.25}{0.2} = 0.5 \text{ m}} @@ a = 0.4 m/s²
+  </pre>
+  <p data-pid="2ec2f5">Two-gain technique: <b>to track place and speed from readings of place, predict the place from the last estimates, then add the share α of the miss to the place and β over h of it to the speed; a steady speed is followed with no lag, a steady speeding up with a predicted lag of a h² over β, and larger gains follow faster but pass on more of each reading’s error.</b> The estimates settle only when α and β are above 0 and 2α + β is below 4; why is rung 26’s, with growth and turning together.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·elec4.7.1</span><span class="ph understand">understand</span>With two fixed gains, why is a steady speed tracked with no lag, and what sets the lag behind a steady speeding up?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24elec48">
+  <h2 class="sthead"><span class="stno">24elec48</span>Does the Line Pass a Dip On?</h2>
+  <p data-pid="1f299a">Jean’s car keeps a time gap to the car ahead: a standing gap s₀ = 2 m plus h = 1.5 s of travel, 39.5 m at 25 m/s (14logi3’s headway). It speeds up or slows by a rule: k₁ times how far the gap is off, plus k₂ times how much faster the car ahead is going. At rest both are 0: the same speed, the wanted gap.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one follower">
+d^\prime = u - v @@ gap; u ahead, v own
+v^\prime = k_1(d - s_0 - h v) + k_2(u - v) @@ the rule
+v^{\prime\prime} + (k_2 + k_1 h)v^\prime + k_1 v = k_2 u^\prime + k_1 u @@ rate of the rule, d′ fed in
+s^2 + 1.05\,s + 0.2 = (s + 0.25)(s + 0.8) @@ k₁ = 0.2, k₂ = 0.75
+\htmlClass{new}{\text{step in } u:\ v = 1 - 0.09e^{-0.25t} - 0.91e^{-0.8t}} @@ by 24i and 24j1
+  </pre>
+  <p data-pid="4ba955">That answer climbs to the new speed and never passes it. Any record of the speed ahead is a staircase of small steps, and the follower’s speed is the same sum of climbs; so the follower’s speed is an average of speeds the car ahead has had, with weights that are never below 0. It can never dip lower than the car ahead did. So, by 14logi3’s ripple factor, no car down the line dips deeper.</p>
+  <p data-pid="875f0c">Drop the second part, k₂ = 0. The trial equation (24h3) has no real roots, and the answer to a step overshoots by about a third (24elec7). Then the average has weights below 0, and dips of some lengths grow from car to car; how fast is rung 26’s.</p>
+  <pre class="lines" data-k="ember" data-label="this page: gap alone">
+s^2 + 0.3\,s + 0.2:\ \ \zeta = \tfrac{0.3}{2\sqrt{0.2}} \approx 0.34 @@ no real roots
+\htmlClass{new}{\text{overshoot} \approx e^{-\pi \zeta/\sqrt{1 - \zeta^2}} \approx 0.33} @@ dips can grow
+  </pre>
+  <p data-pid="e170cf">Line-calm technique: <b>a car that keeps a time gap by a rule of gap error and speed difference settles at the same speed and the wanted gap; to test a line of such cars, find one follower’s answer to a step in the speed ahead, and if it climbs to the new speed without passing it, its speed is an average of the speeds ahead and no dip can grow down the line.</b> Passing it is a warning, not yet a proof that dips grow.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·elec4.8.1</span><span class="ph understand">understand</span>How does one follower’s answer to a step in the speed ahead show whether a dip can grow down a line, and what does a speed-difference term add?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24elec49">
+  <h2 class="sthead"><span class="stno">24elec49</span>Moves to Watch Out For</h2>
+  <p data-pid="66daa2">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a wider pulse turns the motor faster}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the width orders an angle; the motor’s speed comes from the gap (24elec41)
+\text{tangent drawn where the climb begins}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; draw it at the steepest point, then read lag and climb (24elec42)
+\text{edge gain read where the swing grows}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; read it where the swing neither grows nor dies (24elec43)
+\text{second half push a whole swing later}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; half a swing later, when the load stands still at the far end (24elec45)
+\text{rate sensor alone, added up carefully}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a steady drift grows without bound; blend with a direct reading (24elec46)
+\text{each car settles, so the line is calm}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a dip can still grow car to car; test the step answer for passing (24elec48)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·elec4.9.1</span><span class="ph understand">understand</span>Which move above trusts each follower settling as proof that a whole line is calm, and what test replaces it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">24·elec4.10.1</span><span class="tagq">do</span>For a process of two equal stages with a pure delay, read the lag and climb times off its step answer and check that the table returns the stages and the delay.</div>
+  <div class="chq"><span class="chid">24·elec4.10.2</span><span class="tagq">make</span>Make a shaped command for a move of your own with a coast in the middle, splitting every change of push, and say how much longer it takes than the unshaped move.</div>
+  <div class="chq"><span class="chid">24·elec4.10.3</span><span class="tagq">converse</span>A follower whose step answer never passes the new speed cannot let a dip grow. Decide whether a follower whose step answer passes the new speed must let some dip grow, and give a reason.</div>
+  <div class="chq"><span class="chid">24·elec4.10.4</span><span class="tagq">edge</span>Let the time of the pull in a blended estimate shrink toward nothing and grow very large, and say what the estimate becomes at each end.</div>
+  <div class="chq"><span class="chid">24·elec4.10.5</span><span class="tagq">open</span>Tuning tables give brisk settings that are then gentled by hand. Say what you would record on a real loop to decide how far to gentle them, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r24elec3.html">← 24·elec3 · how does a generator stay in step with the grid?</a><a href="r24eng.html">24·eng · how do you keep food and living cells safe in storage? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="ac6a49">The pulse-width order is <b>servo control</b> of a <b>hobby servo</b> or <b>RC servo</b>, a kind of <b>pulse-width modulation</b>; the potentiometer and the circuit form a <b>position servo</b>, and the push per unit of gap is its <b>stiffness</b>. Reading a model off a step is the <b>Strejc method</b>; the step answer is the <b>process reaction curve</b>, the tangent is drawn at the <b>inflection point</b>, the lag time is the <b>delay time</b> T_u and the climb time the <b>rise time</b> or <b>balance time</b> T_n, the stages are <b>first-order lags</b>, and the extra lag is <b>dead time</b>. The three-part controller is the <b>PID controller</b>: <b>proportional</b>, <b>integral</b> and <b>derivative</b> parts, with <b>integral time</b> T_i and <b>derivative time</b> T_d. The tables are the <b>Ziegler-Nichols method</b>, in its <b>step response</b> and <b>ultimate gain</b> forms; the edge gain is the <b>ultimate gain</b> K_u and its period the <b>ultimate period</b>; a swing a quarter of the last is <b>quarter amplitude decay</b>. Gentler tables include <b>Cohen-Coon</b>. The switched test is <b>relay auto-tuning</b>, and its 4/π comes from the <b>describing function</b>. Moves planned within limits are <b>motion profiles</b>, <b>trapezoidal</b> and <b>S-curve</b>; the rate of change of push is <b>jerk</b>. Splitting a push is <b>input shaping</b>, the two halves a <b>zero vibration (ZV) shaper</b>, an early form <b>posicast</b>. The blend is a <b>complementary filter</b>, a <b>low-pass</b> filter on the direct reading and a matching <b>high-pass</b> on the rate; the sensors are a <b>gyroscope</b> with <b>bias drift</b> and an <b>accelerometer</b>, together an <b>inertial measurement unit</b>. The two-gain tracker is the <b>alpha-beta filter</b> (also <b>g-h filter</b>); the miss is the <b>residual</b> or <b>innovation</b>. The car’s rule is <b>adaptive cruise control</b> with a <b>constant time headway</b> policy; a line that passes no dip on deeper is <b>string stable</b>. Its cousins in the same car are <b>lane keeping assist</b> and <b>hill descent control</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="c97551">John Ziegler and Nathaniel Nichols published their tuning tables in 1942; George Cohen and G. A. Coon gave theirs in 1953. Karl Johan Åström and Tore Hägglund proposed relay auto-tuning in 1984. Vladimír Strejc gave his stage-count method around 1959. Otto Smith described posicast around 1957, and Neil Singer and Warren Seering developed input shaping in 1990. Hobby servos driven by pulse width spread with radio-controlled models in the 1960s and 1970s. The alpha-beta tracker was set out by Jack Sklansky in 1957. Adaptive cruise control by radar or laser reached production cars in the 1990s, and the study of string stability in lines of vehicles grew from the 1960s onward.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

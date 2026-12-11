@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>28·nav4 · How Is an Orbit Found From a Few Sightings?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r28nav3.html">← 28·nav3 how does a spacecraft turn without pushing on anything?</a><a href="r28nav5.html">next: 28·nav5 what happens near the balance points of two bodies? →</a></p>
+  <div class="tags"><span class="tag vcls">orbits and space traffic</span><span class="tag nav">28·nav4 · navigation</span></div>
+  <h1>How Is an Orbit Found From a Few Sightings?</h1>
+  <p data-pid="5e05b2">How is an orbit found from a few sightings? An orbit is fixed by six numbers, 23nav35’s tilt, turn of the rising crossing, stretch, nearest point from the crossing, share of the turn and size. A radar gives a place and a speed, a telescope only a direction, each at a known time, and from a few of these the six numbers must be found, then corrected as more sightings come in. The same arithmetic, run the other way, finds the orbit that joins two places in a given time, which is how a trip to another planet is planned, and sightings of one satellite from two continents tie their maps together. This page turns a place and a velocity into the six numbers with 27phys2’s kept spin, 27phys7’s kept vector and 21nav18’s size rule, turns them back by 28nav5’s chain of frames, solves three places by 27l’s elimination, corrects a guess by 28r3, steps a single number by 13m, and draws a chart of costs with 28g1’s level curves.</p>
+  <p class="gesture" data-pid="f68c56">Find the kept vectors first: the spin h fixes the plane, the stretch arrow e fixes the ellipse inside it, and each place obeys one straight equation in e. Then every question, from three places, three directions, or two places and a time, becomes a few straight equations and one number to step until the answer fits.</p>
+</header>
+
+<section class="class step" data-step="28nav41">
+  <h2 class="sthead"><span class="stno">28nav41</span>Six Numbers From One Place and One Velocity</h2>
+  <p data-pid="fab9c5">Claire’s radar gives a satellite’s place r and velocity v at one moment in the earth frame (28nav1), in units where GM = 1. The spin for each kilogram, h = r × v, is kept (27phys2) and stands square to the orbit’s plane. The line where that plane cuts the equator’s plane is square to both their spins, so it runs along k × h, with k the earth frame’s up arrow; its angle round from the x arrow is the turn of the rising crossing.</p>
+  <pre class="lines" data-k="ember" data-label="this page: r = (1, 0, 0), v = (0.2, 0.9, 0.6)">
+h = r \times v = (0,\ -0.6,\ 0.9) @@ the cross technique (27k3)
+\cos(\text{tilt}) = 0.9/|h| = 0.9/1.082 @@ tilt ≈ 33.7°
+k \times h = (0.6,\ 0,\ 0) @@ the rising crossing
+\htmlClass{new}{\text{turn of the rising crossing} = 0°} @@ along x
+  </pre>
+  <p data-pid="a554cb">27phys7’s kept vector, divided by the mass and by GM, points to the nearest point and is as long as the stretch: e = v × h − r/|r|. From here on, e is the <i>stretch arrow</i>. The size comes from 21nav18’s 1/a = 2/|r| − |v|², and |h|² is 27phys7’s ℓ, which equals a(1 − e²) as a check.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the stretch arrow, the size and the angles">
+v \times h = (1.17,\ -0.18,\ -0.12) @@ 
+e = (0.17,\ -0.18,\ -0.12),\ |e| \approx 0.275 @@ the stretch
+1/a = 2 - 1.21 = 0.79,\ a \approx 1.266 @@ 21nav18
+\cos\omega = \hat n \cdot \hat e \approx 0.618,\ \omega \approx 308° @@ e lies below the equator
+\cos\nu = \hat e \cdot \hat r \approx 0.618,\ \nu \approx 51.8° @@ r · v > 0: moving out
+\htmlClass{new}{\text{share of the turn} \approx 30°} @@ by the circle angle (23nav3)
+  </pre>
+  <p data-pid="7c013e">Six-number technique: <b>from a place r and velocity v, with GM = 1, h = r × v gives the tilt by cos(tilt) = h_z/|h|; k × h points to the rising crossing; e = v × h − r/|r| points to the nearest point and has the stretch as its length; 1/a = 2/|r| − |v|² gives the size; the angle from the crossing to e places the nearest point, and the angle ν from e to r gives the share of the turn through the circle angle.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·nav4.1.1</span><span class="ph understand">understand</span>How do the spin vector and the stretch arrow of an orbit, found from one place and one velocity, give its tilt, its rising crossing and its nearest point?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28nav42">
+  <h2 class="sthead"><span class="stno">28nav42</span>The Orbit’s Own Frame, Turned Three Times</h2>
+  <p data-pid="2e2071">Going the other way, Joy has the six numbers and wants the place and velocity. In the orbit’s own frame, with x toward the nearest point and z along h, both are simple, from 27phys7’s ellipse |r| = ℓ/(1 + e cos ν), with ℓ = |h|² when GM = 1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: in the orbit’s own frame, GM = 1">
+r = \tfrac{\ell}{1 + e\cos\nu}\,(\cos\nu,\ \sin\nu,\ 0) @@ 
+v = \tfrac{1}{\sqrt{\ell}}\,(-\sin\nu,\ e + \cos\nu,\ 0) @@ 
+\htmlClass{new}{\ell = 1.17,\ e = 0.275,\ \nu = 51.8°:\ |r| = 1.00} @@ footing 1 again
+  </pre>
+  <p data-pid="37aac6">Three turns carry the own frame to the earth frame: about z by ω, the nearest point’s angle from the crossing; about x by the tilt i; about z by Ω, the turn of the rising crossing. By 28nav5, passing an arrow through a chain of frames is multiplying by their grids in turn, and coming back is multiplying by their side-turns in reverse order.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the chain of three turns">
+r_{\text{earth}} = R_z(\Omega)\,R_x(i)\,R_z(\omega)\,r_{\text{own}} @@ 
+R_z(\theta) = \begin{pmatrix} \cos\theta & -\sin\theta & 0 \\ \sin\theta & \cos\theta & 0 \\ 0 & 0 & 1 \end{pmatrix} @@ a turn about z (27o3)
+\htmlClass{new}{r_{\text{own}} = R_z(\omega)^{\mathsf T} R_x(i)^{\mathsf T} R_z(\Omega)^{\mathsf T} r_{\text{earth}}} @@ side-turns, reversed
+  </pre>
+  <p data-pid="926aba">From here on, the <i>own frame</i> of an orbit has x toward the nearest point, y along the motion there, and z along h. Own-frame technique: <b>in the own frame the place is ℓ/(1 + e cos ν) times (cos ν, sin ν, 0) and the velocity is (−sin ν, e + cos ν, 0) over √ℓ, with GM = 1; turning by ω about z, by the tilt about x and by Ω about z carries them to the earth frame, and the side-turns in reverse order carry them back.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·nav4.2.1</span><span class="ph understand">understand</span>Why are a satellite’s place and velocity simplest in the orbit’s own frame, and how do three turns carry them to the earth frame and back?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28nav43">
+  <h2 class="sthead"><span class="stno">28nav43</span>Centres Within Centres</h2>
+  <p data-pid="641afb">The moon goes round the earth while both go round the sun. Evita wants to write the three as one orbit of the moon about the earth and one orbit of the pair about the sun. So she places the moon from the earth, then the sun from the balance point of the earth and moon, each body from the balance point of all the bodies before it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: masses in moon masses, the moon 384 400 km away">
+r_1 = x_{\text{moon}} - x_{\text{earth}} @@ the inner pair
+c = (81.3\,x_{\text{earth}} + x_{\text{moon}})/82.3 @@ their balance point
+|c - x_{\text{earth}}| = 384\,400/82.3 \approx 4671 \text{ km} @@ inside the earth
+\htmlClass{new}{r_2 = x_{\text{sun}} - c} @@ the outer orbit
+  </pre>
+  <p data-pid="0bbf20">The balance point of the whole moves steadily and can be set aside. The change from the three places to r₁, r₂ and that balance point is a straight map with determinant 1 (27e), so nothing is lost, and the energy of motion splits into one part for r₁ and one for r₂ with no mixed terms. Each is pulled mostly as if by one body at its centre, so each nearly follows its own ellipse, found by footings 1 and 2, with small tugs added.</p>
+  <p data-pid="1ad647">From here on, <i>chained centres</i> are places taken this way. Chained-centre technique: <b>place the second body from the first, the third from the balance point of the first two, and so on, each from the balance point of all before it; with the balance point of the whole, which moves steadily, these places carry the same motion, the energy of motion splits into one part for each, and each nearly follows its own ellipse.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·nav4.3.1</span><span class="ph understand">understand</span>Why is each body placed from the balance point of the bodies before it, and not from one central body?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28nav44">
+  <h2 class="sthead"><span class="stno">28nav44</span>An Orbit Through Three Places</h2>
+  <p data-pid="e6d337">Randy’s radar gives three places r₁, r₂, r₃ of one satellite, without velocities. They must lie in one plane through the earth’s centre, so r₁ · (r₂ × r₃) = 0 (27k3), a check on the readings. Each place obeys |r| = ℓ/(1 + e cos ν), and e|r|cos ν is e · r, so each place gives one equation, straight in the stretch arrow and ℓ. In the orbit’s plane that is three unknowns.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three places in the plane, GM = 1">
+e \cdot r + |r| = \ell @@ straight in e and ℓ
+r_1 = (1, 0):\ e_x + 1 = \ell @@ 
+r_2 = (0, 1.2):\ 1.2\,e_y + 1.2 = \ell @@ 
+r_3 = (-1.5, 0):\ -1.5\,e_x + 1.5 = \ell @@ 
+\htmlClass{new}{e = (0.2,\ 0),\ \ell = 1.2} @@ by elimination (27l)
+  </pre>
+  <p data-pid="7f86b8">With ℓ and e found, the spin h has length √ℓ, square to the plane along r₁ × r₂. Since e = v × h − r/|r| and h is square to v, h × (e + r/|r|) = |h|²v, so each velocity follows.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the velocity at the second place">
+v = h \times (e + r/|r|)\,/\,\ell @@ 
+h = (0,\ 0,\ 1.095),\ e + \hat r_2 = (0.2,\ 1,\ 0) @@ 
+\htmlClass{new}{v_2 \approx (-0.913,\ 0.183)} @@ 
+  </pre>
+  <p data-pid="753479">Three-place technique: <b>three places of one orbit, in one plane through the centre, each give e · r + |r| = ℓ, three straight equations for the stretch arrow and ℓ, solved by elimination; then h has length √ℓ square to the plane, and each velocity is h × (e + r/|r|)/ℓ, with GM = 1.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·nav4.4.1</span><span class="ph understand">understand</span>Why does each place of an orbit give an equation that is straight in the stretch arrow, and why are three places enough?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28nav45">
+  <h2 class="sthead"><span class="stno">28nav45</span>Directions Only, and Correcting a Guess</h2>
+  <p data-pid="6a31a1">A telescope gives only directions. At three times Sarah measures unit arrows d₁, d₂, d₃ from her places o₁, o₂, o₃, which move with the turning earth. Each place of the satellite is rₖ = oₖ + ρₖdₖ, with three unknown distances ρₖ.</p>
+  <p data-pid="42b861">The three places lie in one plane through the centre, and over a short arc the middle one is a mix of the outer two, r₂ = c₁r₁ + c₃r₃, with shares close to the ratios of the times between sightings and corrected by a term in the pull, 1/|r₂|³. Putting rₖ = oₖ + ρₖdₖ into the mix leaves one equation in |r₂|, a polynomial of degree 8, solved by tangent steps (13m); then footing 4 gives the orbit.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the shape of the working">
+r_k = o_k + \rho_k\,d_k @@ three unknown distances
+r_2 = c_1 r_1 + c_3 r_3 @@ shares from the times and the pull
+\text{one equation in } |r_2| \text{, degree 8} @@ tangent steps (13m)
+\htmlClass{new}{\text{three places} \to \text{footing 4}} @@ 
+  </pre>
+  <p data-pid="9905f6">Then correct the guess. Predict each sighting from the orbit and take the misses. They are small, so to first order they are the slope grid J of the sightings by the orbit’s numbers times the change the numbers need, and 28r3 undoes it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two numbers and two misses, made up for the working">
+\Delta y = (0.002,\ -0.001) @@ misses, in radians
+J = \begin{pmatrix} 0.5 & 0.1 \\ 0.2 & 0.4 \end{pmatrix},\ \det J = 0.18 @@ 
+J^{-1}\Delta y = \tfrac{1}{0.18}(0.0009,\ -0.0009) @@ the stand-in grid (27g2)
+\htmlClass{new}{\Delta x = (0.005,\ -0.005)} @@ then predict again
+  </pre>
+  <p data-pid="bb76df">Repeat until the misses stop shrinking. With many more sightings than six numbers, the change is chosen to make the misses small together, as 13·stat chose its best line; that fit for many unknowns is carried by 30·nav’s least-squares fix and rung 31. From here on, <i>correcting a guess</i> is this predict, compare and undo. Guess-correcting technique: <b>from directions alone, write each place as the observer’s place plus an unknown distance along the sighting, ask that the middle place be a mix of the outer two with shares fixed by the times and the pull, and solve for the middle distance by tangent steps; then correct the orbit by predicting the sightings, taking the misses and undoing the slope grid of sightings by orbit numbers, repeated until the misses stop shrinking.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·nav4.5.1</span><span class="ph understand">understand</span>Why do three directions alone, without distances, still fix an orbit, and how is a first orbit then corrected from its misses?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28nav46">
+  <h2 class="sthead"><span class="stno">28nav46</span>The Orbit That Joins Two Places in a Given Time</h2>
+  <p data-pid="0b0da9">Terry plans a trip from the earth’s orbit to Mars’s: leave at r₁, arrive at r₂ a set time later. Which orbit round the sun joins them in that time? Work in sun distances and years, where GM = 4π², with |r₁| = 1, |r₂| = 1.524 and 120° between them.</p>
+  <p data-pid="0c2cfe">Guess ℓ. Then footing 4’s equation at the two places, e · r₁ + |r₁| = ℓ and e · r₂ + |r₂| = ℓ, fixes the stretch arrow, so the whole orbit, and the time from r₁ to r₂ follows from the circle angle and the share of the turn (23nav3). A larger ℓ is a faster orbit here, so the time falls as ℓ grows, and halving the bracket (12d) or tangent steps (13m) find the ℓ that takes the time wanted.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a trip of 200 days">
+\ell = 1.1:\ 204.4;\ \ \ell = 1.2:\ 172.1 \text{ days} @@ the answer lies between
+\ell = 1.15:\ 186.7 @@ too fast: go lower
+\ell = 1.125:\ 195.1;\ \ \ell = 1.1125:\ 199.6 @@ 
+\htmlClass{new}{\ell \approx 1.112,\ \text{stretch} \approx 0.27} @@ after more halvings
+  </pre>
+  <p data-pid="8b1da7">Footing 4’s velocity rule then gives the velocity on leaving; less the earth’s own velocity, it is what the rocket must add, here about 7.2 km/s. When the two places lie on one line through the sun, r₁ × r₂ = 0 and the plane of the orbit is not fixed, so the method needs care there.</p>
+  <p data-pid="1e1fe1">Two-place technique: <b>for a guessed ℓ, the two places fix the stretch arrow by e · r + |r| = ℓ at each, and so the orbit and its time from one to the other; the time falls as ℓ grows, so halving or tangent steps find the orbit that joins the two places in the time wanted; the plane is left loose when the two places lie on one line through the centre.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·nav4.6.1</span><span class="ph understand">understand</span>Why do two places and the time between them pick out one orbit, and how is it found by stepping a single number?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28nav47">
+  <h2 class="sthead"><span class="stno">28nav47</span>A Chart of Leaving and Arriving Dates</h2>
+  <p data-pid="6cdb49">Each leaving date puts the earth at one place and each arriving date puts Mars at another, so for each pair of dates footing 6 gives an orbit and the speed to add at the earth. Jean draws that speed as a height over a plane whose two inputs are the leaving date and the arriving date, and draws its level curves (28g1).</p>
+  <p data-pid="406ae4">The chart shows closed rings round two low points, one for trips of less than half a turn round the sun and one for trips of more. Between them runs a high ridge where the two places lie on one line through the sun: there the orbit’s plane is loose (footing 6), and since the planets’ planes differ a little, the craft’s plane must turn sharply, at great cost (25nav2). Any pair of dates inside a ring costs no more than that ring’s speed, so the ring a mission can afford marks its window. The pattern comes back each time the two planets return to the same places, about every 26 months for Mars.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the shape of the chart">
+\text{speed} = f(\text{leave},\ \text{arrive}) @@ a function of two inputs
+\text{level curves of } f @@ rings of equal cost
+\text{ridge: places half a turn apart} @@ the plane is loose
+\htmlClass{new}{\text{window: the dates inside a chosen ring}} @@ 
+  </pre>
+  <p data-pid="d0477f">From here on, a <i>date chart</i> is this map of the speed to add over leaving and arriving dates. Date-chart technique: <b>solve the two-place problem for every pair of leaving and arriving dates, draw the speed to add as level curves over the two dates, and choose dates inside the lowest affordable ring round one of its two low points, away from the ridge where the two places lie on one line through the sun.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·nav4.7.1</span><span class="ph understand">understand</span>Why does a chart of the speed to add over leaving and arriving dates show two low points with a ridge between them?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28nav48">
+  <h2 class="sthead"><span class="stno">28nav48</span>Tying Continents Together From Orbit</h2>
+  <p data-pid="f86a4b">No sight line crosses an ocean, so surveys on two continents could not be tied. Mike’s team on one shore and a team on the other photograph a bright balloon satellite at the same instant against the stars, which give each team its direction to the balloon, d_A and d_B. The stations and the balloon make a triangle, so the line between the stations lies in the plane of d_A and d_B, square to their cross (27k3).</p>
+  <p data-pid="36897b">A second flash, with the balloon elsewhere, gives a second plane. The line between the stations lies in both, so it runs along the cross of the two square arrows.</p>
+  <pre class="lines" data-k="ember" data-label="this page: d_B = (−0.6, 0, 0.8) both times; d_A = (0, ±0.6, 0.8)">
+n_1 = d_A \times d_B = (0.48,\ -0.48,\ 0.36) @@ first flash
+n_2 = d_A' \times d_B = (-0.48,\ -0.48,\ -0.36) @@ second flash
+n_1 \times n_2 = (0.3456,\ 0,\ -0.4608) @@ 
+\htmlClass{new}{\text{station line along } (0.6,\ 0,\ -0.8)} @@ 
+  </pre>
+  <p data-pid="4ce5ba">Directions give the line’s bearing, not its length; one measured length or ranges set the scale, and many flashes from many stations are fitted together as in footing 5. Over the sea a radar height reader does a like job: 14meas85 read the sea’s height as the satellite’s height less the distance down. Averaged over years, the sea’s height is a level surface of gravity, tilted by the pull of ridges and mountains on the sea floor. Where two tracks cross, the change of height along each gives the slope along it, and by 28m2 slopes along two directions not on one line fix the uphill vector.</p>
+  <pre class="lines" data-k="ember" data-label="this page: tracks along (0.6, 0.8) and (0.6, −0.8), slopes in millionths">
+0.6\,g_x + 0.8\,g_y = 3 @@ 
+0.6\,g_x - 0.8\,g_y = -1 @@ 
+g \approx (1.67,\ 2.5) @@ add, and take away
+\htmlClass{new}{|g| \approx 3.0 \text{ millionths}} @@ the tilt of the level
+  </pre>
+  <p data-pid="c8bf31">Sight-plane technique: <b>two stations that sight one satellite at one instant see it in two directions whose cross is square to the line between them; two such instants give two planes, and the line between the stations runs along the cross of their two square arrows; over the sea, slopes of the mean sea height along two crossing tracks fix its uphill vector, the tilt of gravity’s level.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·nav4.8.1</span><span class="ph understand">understand</span>How do sightings of one satellite at one instant from two stations fix the direction of the line between them, and how do two crossing tracks fix the tilt of the sea’s level?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28nav49">
+  <h2 class="sthead"><span class="stno">28nav49</span>Moves to Watch Out For</h2>
+  <p data-pid="1344ed">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{stretch} = |v \times h|\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; take away r/|r| first: e = v × h − r/|r| (28nav41)
+\text{back to the earth frame by the same order}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; coming back is the side-turns in reverse order (28nav42)
+\text{every body placed from the sun}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but chained centres split the energy with no mixed terms (28nav43)
+\text{three places not in one plane through the centre}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; they cannot be one orbit; check the readings (28nav44)
+\text{one correction, then stop}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the first-order undo is repeated until the misses stop shrinking (28nav45)
+\text{leave and arrive half a turn apart}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the places lie on one line through the sun: the plane is loose and costly (28nav47)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·nav4.9.1</span><span class="ph understand">understand</span>Which move above brings an arrow back to the earth frame by the same turns in the same order, and what order is right?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">28·nav4.10.1</span><span class="tagq">do</span>Choose a place and a velocity with GM equal to one, and find the tilt, the rising crossing, the stretch, the size and the angle from the nearest point.</div>
+  <div class="chq"><span class="chid">28·nav4.10.2</span><span class="tagq">make</span>Make up an ellipse in its own frame, pick three places on it, and recover the stretch arrow and ℓ from them by elimination.</div>
+  <div class="chq"><span class="chid">28·nav4.10.3</span><span class="tagq">converse</span>A larger ℓ makes a faster orbit between two given places. Decide whether a faster orbit between them must have a larger ℓ, and give a reason.</div>
+  <div class="chq"><span class="chid">28·nav4.10.4</span><span class="tagq">edge</span>Say what the three-place technique gives when the three places crowd close together on a short arc, and why.</div>
+  <div class="chq"><span class="chid">28·nav4.10.5</span><span class="tagq">open</span>Satellites tie continents together closely. Say what you would measure to find whether two continents are moving apart, and how long you would need to watch.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r28nav3.html">← 28·nav3 · how does a spacecraft turn without pushing on anything?</a><a href="r28nav5.html">28·nav5 · what happens near the balance points of two bodies? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="5f6edb">The six numbers are the <b>Keplerian orbital elements</b>: the <b>inclination</b>, the <b>right ascension</b> or <b>longitude of the ascending node</b>, the <b>eccentricity</b>, the <b>argument of periapsis</b> (of perigee, about the earth), the <b>mean anomaly</b> and the <b>semi-major axis</b>; ν is the <b>true anomaly</b>. h is the <b>specific angular momentum</b>, k × h the <b>node vector</b> along the <b>line of nodes</b>, the stretch arrow the <b>eccentricity vector</b>, a scaled form of the <b>Laplace-Runge-Lenz vector</b>, and 1/a = 2/r − v² the <b>vis-viva equation</b>; ℓ is the <b>semi-latus rectum</b> or <b>parameter</b>. The own frame is the <b>perifocal coordinate system</b> (PQW), and its three turns a 3-1-3 <b>Euler angle</b> sequence. Chained centres are <b>Jacobi coordinates</b>, and a balance point a <b>barycentre</b>. An orbit through three places is the problem solved by <b>Gibbs’s method</b>, whose vector formula gives the same answer as this page’s elimination; directions only is <b>angles-only orbit determination</b>, by <b>Gauss’s method</b> or <b>Laplace’s method</b>; correcting a guess is <b>differential correction</b>, and fitting many sightings <b>least squares</b> or <b>batch estimation</b>. The orbit joining two places in a given time is <b>Lambert’s problem</b>, stepping ℓ the <b>p-iteration method</b>, the date chart a <b>porkchop plot</b>, and the speed to add, squared, the <b>characteristic energy</b> C3; trips of less and more than half a turn are <b>type I</b> and <b>type II</b> transfers. Tying continents by sight lines is <b>satellite geodesy</b> by <b>satellite triangulation</b>, as with the balloon <b>PAGEOS</b>; the radar height reader is <b>satellite altimetry</b>, the averaged sea a <b>mean sea surface</b> close to the <b>geoid</b>, its tilt the <b>deflection of the vertical</b>, and the crossing places <b>crossover points</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="f4d338">Johann Heinrich Lambert found in 1761 that the time between two places of an orbit depends only on their distances from the centre, the chord between them and the size. Pierre-Simon Laplace gave a method from directions in 1780. Carl Friedrich Gauss recovered the lost dwarf planet Ceres from a few weeks of sightings in 1801 and published his method in 1809. Carl Jacobi used chained centres in the 1840s, and Josiah Willard Gibbs gave his three-place method in 1889. The balloon PAGEOS, launched in 1966, served a worldwide network of stations photographing it against the stars. Seasat carried a radar height reader in 1978, and TOPEX/Poseidon mapped the sea’s height from 1992.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

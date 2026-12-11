@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>24·econ2 · What Will Next Year Look Like if the Rule Stays the Same?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r24cvl2.html">← 24·cvl2 how far does a released gas or waste travel?</a><a href="r24econ3.html">next: 24·econ3 can players learn their way to an equilibrium? →</a></p>
+  <div class="tags"><span class="tag vcls">macroeconomics</span><span class="tag econ">24·econ2 · economics</span></div>
+  <h1>What Will Next Year Look Like if the Rule Stays the Same?</h1>
+  <p data-pid="6a8097">What will next year look like if the rule stays the same? A new kitchen gadget sells slowly, then fast, then slowly again. An insurer must hold money now for losses that come later. A country that fixes its currency to a neighbour’s loses reserves year by year, until one day the reserves are gone in an afternoon. Each is a quantity whose rate of change is written in terms of where it is now. This page writes the rate statement, solves it with rung twenty-four’s tools, and reads off a date: when sales peak, what premium keeps a pot whole, when a fixed rate breaks. Then it asks what changes when the rule itself changes, because people who see a new rule plan again, and it shows how a slump can be split into four gaps that say which part of the economy jammed.</p>
+  <p class="gesture" data-pid="a0c9ee">Write how fast the thing changes in terms of where it is now. Find its resting places, separate the letters or use a multiplying factor, and solve from the start. Read off the date or the level that matters. Then remember that the numbers in the statement were fitted while one rule held: if the rule changes, people re-plan, and the numbers change with it.</p>
+</header>
+
+<section class="class step" data-step="24econ21">
+  <h2 class="sthead"><span class="stno">24econ21</span>Sales That Feed on Sales</h2>
+  <p data-pid="19ff65">Claire’s firm launches a new kind of kitchen scale in a town where every household might one day buy one. Some households buy because they saw it advertised. Others buy because neighbours already have one. Let F be the share of households that have bought by year t. Each year a share p of those yet to buy are moved by the advertising, and a share q times F are moved by neighbours.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the rate statement, solved">
+F' = (p + qF)(1 - F),\quad F(0) = 0 @@ those left, times the pull
+\tfrac{1}{(p + qF)(1 - F)} = \tfrac{1}{p + q}\Big(\tfrac{q}{p + qF} + \tfrac{1}{1 - F}\Big) @@ split (17k)
+\ln\tfrac{p + qF}{1 - F} = (p + q)\,t + \ln p @@ side by side (24f1)
+\htmlClass{new}{F = \dfrac{1 - e^{-(p+q)t}}{1 + \frac{q}{p}\,e^{-(p+q)t}}} @@ put back to check (24f2)
+  </pre>
+  <p data-pid="4bc488">Sales in a year are F′. As a function of F it is a downturned parabola, highest where its slope in F is 0, at F = (q − p)/(2q). Putting that F into the solution gives the date. With p = 0.03 and q = 0.38, sales peak after about six years, when 46 households in 100 have one.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the peak">
+\tfrac{d}{dF}(p + qF)(1 - F) = q - p - 2qF = 0 @@ 
+p + qF^* = \tfrac{p + q}{2},\ \ 1 - F^* = \tfrac{p + q}{2q} @@ 
+\htmlClass{new}{t^* = \tfrac{\ln(q/p)}{p + q} = \tfrac{\ln 12.67}{0.41} \approx 6.2 \text{ years}} @@ 
+  </pre>
+  <p data-pid="5c1968">The shape fits early sales without the formula: F′/(1 − F) = p + qF is a straight line in F, so its height at launch gives p and its slope gives q. With p = 0 the statement is 24l’s logistic, whose resting place at 0 never starts (24f3); advertising is what lifts it off. If q is not above p, sales are highest at launch and only fall.</p>
+  <p data-pid="e4d2b4">Spread technique: <b>when buyers come from outside pull at a rate p and from imitation at a rate q times the share already in, the share solves F′ = (p + qF)(1 − F); it is the curve above, sales peak at the share (q − p)/(2q) and the date ln(q/p)/(p + q) when q > p, and the early record gives p and q as the height and slope of F′/(1 − F) against F.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·econ2.1.1</span><span class="ph understand">understand</span>Why does a product whose buyers copy one another sell slowly, then fast, then slowly, and how are the two pulls read from early sales?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24econ22">
+  <h2 class="sthead"><span class="stno">24econ22</span>A Reserve That Changes With Time</h2>
+  <p data-pid="a15d68">Randy’s insurer sells a twenty-year policy on a fishing boat. If the boat is lost, it pays S = 100 000, and the policy ends. The owner pays a level premium P a year, steadily. Money in the pot earns δ = 0.04 a year. The hazard of loss (24stat2) is 0.002 a year for ten years and 0.006 a year after that, as the hull ages. From here on, the <i>reserve</i> V(t) is the money the insurer must hold at time t for each policy still running.</p>
+  <p data-pid="39c17a">Four things change the reserve. It earns interest. Premiums come in. At the hazard μ the boat is lost, and the insurer pays S but no longer needs the V it held for that boat, so the cost is S − V. The reserve is 0 at the start, and 0 at the end, when no more can be claimed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the reserve’s rate statement">
+V' = \delta V + P - \mu\,(S - V) @@ interest, premium, expected cost
+V' = (\delta + \mu)\,V - (\mu S - P) @@ straight in V (24g)
+V^* = \tfrac{\mu S - P}{\delta + \mu} @@ its resting place (24h1)
+\htmlClass{new}{\mu \text{ steady, } P = \mu S:\ V = 0 \text{ for ever}} @@ nothing need be held
+  </pre>
+  <p data-pid="4f7779">Here the hazard steps up, so each ten years is solved by 24h1 and the two pieces are joined at year ten: forward from V(0) = 0, backward from V(20) = 0. The two answers for V(10) must agree, and that fixes P.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the level premium">
+V(10) = \tfrac{200 - P}{0.042}\,(1 - e^{0.42}) @@ forward from 0
+V(10) = \tfrac{600 - P}{0.046}\,(1 - e^{-0.46}) @@ back from 0 at year 20
+12.43\,(P - 200) = 8.02\,(600 - P) @@ 
+\htmlClass{new}{P \approx 357,\ \ V(10) \approx 1949} @@ built early, spent late
+  </pre>
+  <p data-pid="127d9d">Reserve technique: <b>a reserve for a policy that pays S on a loss at hazard μ obeys V′ = δV + P − μ(S − V): interest, plus premium, less the expected cost of a loss, which releases the reserve held; it is straight in V, so it is solved by a multiplying factor, or piece by piece toward resting places, from 0 at the start and 0 at the end, and the two ends together fix a level premium.</b> When the hazard rises, early premiums exceed the cost and the surplus is held in trust for the later years.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·econ2.2.1</span><span class="ph understand">understand</span>Why must an insurer hold a reserve when the hazard of loss rises over a policy’s life, and how do the two ends of the policy fix the premium?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24econ23">
+  <h2 class="sthead"><span class="stno">24econ23</span>A Fixed Rate That Runs Out of Reserves</h2>
+  <p data-pid="7fdaf9">A small country fixes its currency to a neighbour’s. Its central bank promises to swap at the fixed rate, so people hold a steady amount of money M̄ = 100. That money is backed partly by the bank’s loans to the state and banks at home, D, and partly by reserves of the neighbour’s currency, R = M̄ − D. Each year the bank lends 5% more at home: D grows at μ = 0.05 (17j). Every extra unit lent is swapped back by people who hold no more money, so the reserves fall.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the plain date">
+D = 60\,e^{0.05t},\ \ R = 100 - D @@ reserves now 40
+\htmlClass{new}{60\,e^{0.05\,T_0} = 100:\ T_0 = \tfrac{\ln(5/3)}{0.05} \approx 10.2 \text{ years}} @@ if no one acts early
+  </pre>
+  <p data-pid="cdda97">Traders act early. Ask what the currency would be worth if the bank had no reserves and let it float. From here on, that value is the <i>shadow rate</i>. People hold less money when they expect the currency to slide, because money loses value as it slides: in logs, money less the rate is −α times the rate of slide, with α = 2 years. A currency floating on loans growing at μ slides at μ, so the shadow rate sits αμ above the log of D.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the day of the run">
+m - s = -\alpha\,s',\ \ m = \ln D @@ floating, no reserves
+\tilde s = \ln D + \alpha\mu @@ try a slide at μ (24f2)
+\tilde s = \ln 100:\ \ D = 100\,e^{-\alpha\mu} = 90.5 @@ shadow meets the fixed rate
+\htmlClass{new}{T = T_0 - \alpha \approx 8.2 \text{ years}} @@ with 9.5 still in reserve
+  </pre>
+  <p data-pid="0c3863">Before T the shadow rate is below the fixed one, so buying the reserves would lose money. After T it would be above, and buying them would be a sure gain, so no one waits that long. On day T the last 9.5 of reserves go in one swap, the money people hold drops by αμ in logs at once, and the currency starts to slide with no jump in its value.</p>
+  <p data-pid="cd650e">Run-out technique: <b>under a fixed rate, home lending growing at a steady rate μ drains reserves; the fixed rate falls on the day the shadow rate, the value the currency would have floating with no reserves, rises to meet it, which comes earlier than the day the reserves would run out by the time α by which slide-expectation scales money held; on that day the remaining reserves go at once and the rate moves on with no jump.</b> No one needs to be foolish or to plot: the date follows from the rule.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·econ2.3.1</span><span class="ph understand">understand</span>Why does a fixed rate under steadily growing home lending fall before the reserves would run out, and why does its value not jump on that day?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24econ24">
+  <h2 class="sthead"><span class="stno">24econ24</span>Bands, Boards and Who Should Share a Currency</h2>
+  <p data-pid="bcaf25">Jean advises an island that trades mostly with one neighbour. Footing 3 says a fixed rate breaks only if home lending keeps growing. So one cure is a rule that forbids it: every unit of money the bank issues must be matched by a unit of the neighbour’s currency held in reserve. From here on, that rule is a <i>full-backing board</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a full-backing board">
+M = R,\ \ D = 0 @@ all money backed
+\text{exporters bring in } 10:\ M,\,R \text{ up } 10 @@ money follows trade
+\htmlClass{new}{\mu = 0:\ \text{no run-out date (footing 3)}} @@ but no lever left
+  </pre>
+  <p data-pid="fc31aa">The price is that the island can no longer lend to its own banks in a scare, or set its own rate. A softer rule lets the rate float inside a band round the centre, and the bank swaps only at the edges, as gold shipping set a band (10econ42). Inside the band the rate takes the swings, so reserves are spent less often.</p>
+  <p data-pid="3944e2">The strongest tie is to share the neighbour’s currency outright. Then no rate can move to soften a slump that hits one place and not the other, so something else must. Jean checks five things, and for the third she uses 8stat4’s correlation of the two places’ yearly output swings.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a checklist for sharing a currency">
+\text{workers move freely between them?} @@ 
+\text{wages and prices bend when work is short?} @@ 
+\text{slumps come together? } r \text{ near } 1 @@ 8stat4
+\text{a shared budget moves money to the one in a slump?} @@ 
+\htmlClass{new}{\text{they trade a lot with each other?}} @@ the gain from sharing
+  </pre>
+  <p data-pid="d8675a">Regime technique: <b>a full-backing board ties money to reserves one for one, so home lending cannot grow and the fixed rate has no run-out date, at the cost of every lever; a band lets the rate move between edges where reserves are used; sharing a currency gains most between places that trade a lot, and costs least when their slumps come together or when workers, wages or a shared budget can take the strain a rate would have taken.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·econ2.4.1</span><span class="ph understand">understand</span>What does a rule of full backing remove from a fixed rate, what does it cost, and what makes two places good candidates to share a currency?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24econ25">
+  <h2 class="sthead"><span class="stno">24econ25</span>A Fitted Slope That Moves When the Rule Moves</h2>
+  <p data-pid="62143a">For twenty years a central bank kept inflation near 2 a year, and people expected 2. Output rose above normal only when inflation came in above what was expected, as in 22econ28: y = a(π − π^e), with a = 0.5. Terry fits a line to those years. Every year sat on y = 0.5(π − 2), so the fit says: hold inflation at 6, and output stays 2 above normal.</p>
+  <p data-pid="d2297a">The bank tries it. People do not keep expecting 2. Say they move their expectation toward what they see, closing half the gap each year in the sense of 24h1: π^e′ = 0.5(π − π^e).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the gain fades">
+{\pi^e}' = 0.5\,(6 - \pi^e),\ \ \pi^e(0) = 2 @@ shift to rest (24h1)
+\pi^e = 6 - 4\,e^{-0.5t} @@ 
+y = 0.5\,(6 - \pi^e) = 2\,e^{-0.5t} @@ 
+\htmlClass{new}{y(4) \approx 0.27,\ \text{inflation still } 6} @@ the fitted line fails
+  </pre>
+  <p data-pid="3f5d25">If instead people read the new rule as soon as it is announced, they expect 6 at once, and output never rises at all. Then any part of policy that follows a known rule moves nothing; only surprises move output. Either way the slope Terry fitted belonged to the old rule, not to the economy.</p>
+  <p data-pid="0bbcfc">Re-plan technique: <b>a relation fitted to past years holds only while the rule that produced them holds; when the rule changes, people who see it change how they plan, so the fitted numbers change too; to forecast a new rule, model what people want and what they expect, and let the relation come out of that.</b> When expectations follow the rule exactly, a rule that is known in advance moves output not at all.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·econ2.5.1</span><span class="ph understand">understand</span>Why can a slope fitted to years under one policy mislead when the policy changes, and what happens when people expect exactly what a known rule will do?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24econ26">
+  <h2 class="sthead"><span class="stno">24econ26</span>Four Gaps That Split a Slump</h2>
+  <p data-pid="14c03b">Evita has a country’s figures for a normal year and a slump year, per head: output y, machines and buildings k, the share of time worked l, spending c, investment x and government buying g. Output is made from k and l by a common recipe, y = A k^(1/3) l^(2/3) (17g). From here on, a <i>gap</i> is a number backed out of the data that makes one of the economy’s rules hold exactly.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the making gap and the working gap">
+A = \tfrac{y}{k^{1/3}\,l^{2/3}} @@ how well inputs make output
+\tfrac{A_{\text{slump}}}{A_{\text{normal}}} = \tfrac{90/100}{(0.27/0.30)^{2/3}} \approx 0.966 @@ k the same
+\text{working gap} \propto \tfrac{c\,l}{(1 - l)\,y} @@ what work pays against what time is worth
+\htmlClass{new}{\tfrac{57 \times 0.27 / (0.73 \times 90)}{60 \times 0.30 / (0.70 \times 100)} \approx 0.91} @@ work held back
+  </pre>
+  <p data-pid="befc6d">The working gap compares what an hour’s work adds to output, two thirds of y over l, with what households want for giving up an hour, which grows with spending and with how little free time is left. In a normal year it is set to 1; in the slump people work as if every hour paid 9% less. The buying gap is government buying, the part of output neither spent nor invested.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the buying gap, and the fourth">
+g = y - c - x @@ 
+100 - 60 - 20 = 20;\ \ 90 - 57 - 14 = 19 @@ 
+\htmlClass{new}{\text{saving gap: today’s saving against next year’s return}} @@ in words, here
+  </pre>
+  <p data-pid="9ba84d">The fourth, the saving gap, compares how much is saved this year with what next year’s return on machines would justify. Feeding each gap back into a model one at a time, to see which alone remakes the slump, needs a growth model in which households look ahead over endless years, and that waits for a later rung.</p>
+  <p data-pid="0b24ea">Four-gap technique: <b>back out of each year’s data the making gap A = y/(k^(1/3) l^(2/3)), the working gap that makes households’ choice of hours fit the pay of an hour, the saving gap that makes their saving fit next year’s return, and the buying gap g = y − c − x; set them beside a normal year, and the gaps that moved most say which part of the economy jammed.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·econ2.6.1</span><span class="ph understand">understand</span>How are the four gaps of a slump backed out of the data, and what does each one measure?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24econ27">
+  <h2 class="sthead"><span class="stno">24econ27</span>Moves to Watch Out For</h2>
+  <p data-pid="dea9e6">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{sales peak when half the town has one}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the peak share is (q − p)/(2q), below a half (24econ21)
+\text{premium} = \text{the average hazard} \times S\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; interest and the timing of losses count; solve from both ends (24econ22)
+\text{the fixed rate holds until reserves reach } 0\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; it falls earlier, when the shadow rate meets it (24econ23)
+\text{a fixed rate with home lending growing is safe}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; lending growth drains reserves; only full backing removes the date (24econ24)
+\text{the fitted slope says hold inflation high}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the slope belonged to the old rule; people re-plan (24econ25)
+\text{output fell, so the making gap explains it all}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; back out all four gaps and see which moved (24econ26)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·econ2.7.1</span><span class="ph understand">understand</span>Which move above treats a relation fitted under one policy as if it would hold under another, and what should be modelled instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">24·econ2.8.1</span><span class="tagq">do</span>Choose an outside pull and an imitation pull, find the date and share at which sales peak, and check the share by finding where the sales rate is greatest as a function of the share.</div>
+  <div class="chq"><span class="chid">24·econ2.8.2</span><span class="tagq">make</span>Make up a fixed rate with home lending growing steadily and a slide-expectation time, find the day reserves would run out and the day the rate falls, and the reserves left on that day.</div>
+  <div class="chq"><span class="chid">24·econ2.8.3</span><span class="tagq">converse</span>A steady hazard with a premium equal to the hazard times the payout needs no reserve. Decide whether a policy that needs no reserve must have a steady hazard, and give a reason.</div>
+  <div class="chq"><span class="chid">24·econ2.8.4</span><span class="tagq">edge</span>Say what the spread statement gives when imitation is no stronger than the outside pull, and what the run-out date becomes when people do not change the money they hold as the currency slides.</div>
+  <div class="chq"><span class="chid">24·econ2.8.5</span><span class="tagq">open</span>Policies are judged by fitted relations that may move when the policy moves. Say how you would test whether a relation is stable enough to use for a new policy, and what could fool the test.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r24cvl2.html">← 24·cvl2 · how far does a released gas or waste travel?</a><a href="r24econ3.html">24·econ3 · can players learn their way to an equilibrium? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="c703d7">The spread statement is the <b>Bass diffusion model</b>, with p the <b>coefficient of innovation</b> and q the <b>coefficient of imitation</b>. The reserve’s rate statement is <b>Thiele’s differential equation</b>, the reserve the <b>policy reserve</b> or <b>prospective reserve</b>, the hazard the <b>force of mortality</b> in its original life insurance setting, and δ the <b>force of interest</b>. The run on a fixed rate is a <b>speculative attack</b>, the fixed rate a <b>currency peg</b>, the home lending <b>domestic credit</b>, and the shadow rate the <b>shadow exchange rate</b>. A full-backing board is a <b>currency board</b>; a band is a <b>currency band</b> or <b>target zone</b>; the checklist is that of an <b>optimum currency area</b>. The fitted slope that moves is the <b>Lucas critique</b>, and the claim that a known rule moves no output is the <b>policy-ineffectiveness proposition</b>, under <b>rational expectations</b>; expectations that close part of the gap each year are <b>adaptive expectations</b>. The four gaps are the <b>wedges</b> of <b>business cycle accounting</b>: the <b>efficiency wedge</b>, <b>labor wedge</b>, <b>investment wedge</b> and <b>government consumption wedge</b>; the recipe is a <b>Cobb-Douglas production function</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="7e0259">Frank Bass published the diffusion model in 1969. Thorvald Thiele wrote his equation for life insurance reserves around 1875; it was published by Jørgen Gram in 1910. Paul Krugman modelled the run on a fixed rate in 1979, and Robert Flood and Peter Garber worked the shadow rate and its date in the log form used here in 1984. Robert Mundell set out the optimum currency area in 1961. Robert Lucas made the critique in 1976; Thomas Sargent and Neil Wallace gave the policy-ineffectiveness result in 1975. V. V. Chari, Patrick Kehoe and Ellen McGrattan introduced business cycle accounting in 2007.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

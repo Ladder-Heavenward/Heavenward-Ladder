@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>27·comp3 · How Does a Screen Shade a Scene?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r27comp2.html">← 27·comp2 how does a machine solve a huge system?</a><a href="r27crypt3.html">next: 27·crypt3 where can a chain of blocks be bent? →</a></p>
+  <div class="tags"><span class="tag vcls">graphics and signals</span><span class="tag comp">27·comp3 · computing</span></div>
+  <h1>How Does a Screen Shade a Scene?</h1>
+  <p data-pid="757926">How does a screen shade a scene? 27comp moved every corner of a shape to its place on the screen; this page decides how bright each spot of the shape should be. The brightness of a dull surface is a dot product (27k1) of two vectors of length 1, one standing out of the surface and one pointing to the light. A cartoon cuts that dot into a few flat bands; a technical drawing blends from a cool colour to a warm one by it. A game with hundreds of lamps draws the scene once into stored lists per pixel and lights the pixels afterwards. And light arriving from every direction at once is caught in four numbers, or nine, so that a dull surface’s brightness is a short sum.</p>
+  <p class="gesture" data-pid="8c88d4">Brightness is a dot. Find the vector standing out of the surface, find the vector to the light, both of length 1, and take their dot: it is the cosine of the angle between them. Everything on this page is that dot, reshaped: cut into steps, blended, stored per pixel and paid for once, or summed over every direction into a few numbers.</p>
+</header>
+
+<section class="class step" data-step="27comp31">
+  <h2 class="sthead"><span class="stno">27comp31</span>Bands of Flat Colour</h2>
+  <p data-pid="de54d0">Sarah draws Gomez for a cartoon game. Each small triangle of his body gets one brightness. From here on, a triangle’s <i>outward vector</i> is the vector of length 1 standing at right angles to it, out of the body; she finds it as the cross product of two edges (27k3), divided by its length.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one triangle of Gomez">
+\text{corners } (0,0,0),\ (1,0,0),\ (0,1,1) @@ 
+u = (1, 0, 0),\ v = (0, 1, 1) @@ two edges
+u \times v = (0, -1, 1),\ |u \times v| = \sqrt2 @@ cross (27k3)
+\htmlClass{new}{n = (0, -0.707, 0.707)} @@ the outward vector
+  </pre>
+  <p data-pid="7dba47">A dull surface tilted away from the light catches the same light on more area, so each spot gets less: the share is the cosine of the angle between n and the vector l of length 1 toward the light, which is their dot (27k1). A surface facing away gets none, so the light term is the dot or 0, whichever is larger. With the sun straight overhead, l = (0, 0, 1), this triangle’s light term is 0.707.</p>
+<div class="eqline c6" data-tex="\text{light term} = \max(0,\ n \cdot l)"></div>
+  <p data-pid="6ac2fe">A cartoon does not want smooth fading. Sarah cuts the light term into three bands, each one flat colour, and draws a dark outline where the surface turns edge-on to the eye, where the dot of n with the vector v to the eye is near 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s three bands">
+n \cdot l > 0.5:\ \text{full colour} @@ within 60° of the light
+0 < n \cdot l \le 0.5:\ \text{half colour} @@ 
+n \cdot l \le 0:\ \text{shadow colour} @@ 
+\htmlClass{new}{0.707 \to \text{full};\ 0.28 \to \text{half}} @@ 
+  </pre>
+  <p data-pid="3314d4">Band technique: <b>a dull surface’s light term is max(0, n · l), with n the outward vector and l the vector to the light, both of length 1; a cartoon look replaces that smooth term by a step function of it, a few flat bands with chosen cut-off values, and draws an outline where n · v is near 0, v being the vector to the eye.</b> The cut-offs are an artist’s choice, often stored as a short strip of colours looked up by the dot.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·comp3.1.1</span><span class="ph understand">understand</span>Why is a dull surface’s brightness the dot of two vectors of length one, and what does a cartoon look do to that dot?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27comp32">
+  <h2 class="sthead"><span class="stno">27comp32</span>From Cool to Warm</h2>
+  <p data-pid="d2ae90">Terry draws a pump part for a repair manual. Dark shadows would hide its edges and holes. Instead each spot’s colour is blended between a cool blue and a warm yellow, by a weight that runs from 0 on the side facing away from the light to 1 on the side facing it.</p>
+<div class="eqline c6" data-tex="t = \tfrac{1 + n \cdot l}{2},\ \ \text{colour} = t\,W + (1 - t)\,C"></div>
+  <p data-pid="cad105">Colours are lists of three numbers, red, green and blue, each from 0 to 1, and they add and stretch as vectors do (27a2). So the blend is a mix of two vectors, and it changes along a straight line from C to W as n · l runs from −1 to 1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s part">
+C = (0.2, 0.3, 0.8),\ W = (0.9, 0.8, 0.3) @@ cool, warm
+n \cdot l = 1:\ t = 1,\ (0.9, 0.8, 0.3) @@ facing the light
+n \cdot l = 0:\ t = 0.5,\ (0.55, 0.55, 0.55) @@ edge-on
+\htmlClass{new}{n \cdot l = -1:\ t = 0,\ (0.2, 0.3, 0.8)} @@ facing away: blue, not black
+  </pre>
+  <p data-pid="c11153">Nothing is dark, so black outlines and white highlights stand out on every part of the shape, and a hole on the far side still reads by its change of hue. Warm colours seem to come forward and cool ones to sit back, so the shape reads as solid. The part’s own colour is usually mixed a little into both ends.</p>
+  <p data-pid="dab3ef">Cool-warm technique: <b>to show shape without dark shadows, blend each spot’s colour from a cool colour C to a warm colour W by t = (1 + n · l)/2, so the side facing away from the light is cool, not black, the side facing it warm, and the change is a straight line in colour between them; draw outlines in black and highlights in white on top.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·comp3.2.1</span><span class="ph understand">understand</span>Why does blending from a cool colour to a warm one by the light term show a shape without hiding any of it in shadow?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27comp33">
+  <h2 class="sthead"><span class="stno">27comp33</span>Draw Once, Light Later</h2>
+  <p data-pid="345335">Joy’s night street has two hundred lamps and two thousand objects, on a screen of 1920 by 1080 pixels. Drawn the plain way, every object is lit by every lamp as it is drawn. Objects in front cover objects behind, so each pixel is drawn about three times, and each time it adds up all two hundred lamps.</p>
+  <pre class="lines" data-k="ember" data-label="this page: counting the light sums">
+1920 \times 1080 \approx 2.07 \times 10^{6} \text{ pixels} @@ 
+\text{plain: } 2.07 \times 10^{6} \times 3 \times 200 \approx 1.2 \times 10^{9} @@ drawn three times over
+\text{once: } 2.07 \times 10^{6} \times 200 \approx 4.1 \times 10^{8} @@ only the front surface
+\htmlClass{new}{\text{each lamp on } \tfrac{1}{20} \text{ of the screen: } 2.1 \times 10^{7}} @@ sixty times fewer than plain
+  </pre>
+  <p data-pid="d6d843">So the scene is drawn in two passes. The first lights nothing: for each pixel it keeps only the nearest surface, and stores its depth, its outward vector and its own colour in lists one entry per pixel. The second pass lights each pixel once from those lists, and each lamp touches only the pixels within its reach.</p>
+  <p data-pid="8b910a">From here on, those lists are the <i>pixel store</i>. The light sums no longer depend on how many objects there are, only on pixels times the lamps that reach them. The price is memory, and some things that one entry per pixel cannot hold.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the price">
+4 + 4 + 4 + 4 = 16 \text{ bytes a pixel} @@ depth, outward vector, colour, shine
+\htmlClass{new}{16 \times 2.07 \times 10^{6} \approx 33 \text{ megabytes}} @@ read again for every lamp
+  </pre>
+  <p data-pid="63e69f">Light-later technique: <b>draw the scene once into a pixel store that keeps, for each pixel, the nearest surface’s depth, outward vector and colour, then light each pixel from the store, each lamp only over the pixels it reaches; the light sums go from objects drawn times lamps to pixels times lamps, and the cost is the store’s memory, read for every lamp.</b> See-through glass and smoke need more than one surface per pixel, so they are drawn the plain way afterwards, over the lit picture.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·comp3.3.1</span><span class="ph understand">understand</span>Why does storing the nearest surface for every pixel and lighting afterwards save work when there are many lights, and what does it cost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27comp34">
+  <h2 class="sthead"><span class="stno">27comp34</span>Light From All Round in Four Numbers</h2>
+  <p data-pid="ee879b">Evita’s scene is outdoors under a hazy sky. Light comes from every direction at once, brighter from overhead. For each direction ω of length 1 she writes the light coming from it as an even glow a plus a lean: the dot of a vector d with ω. The sky is a = 1 with d = (0, 0, 0.5): 1.5 from straight up, 1 from the horizon, 0.5 from below.</p>
+<div class="eqline c6" data-tex="L(\omega) \approx a + d \cdot \omega"></div>
+  <p data-pid="aa6f60">A dull surface with outward vector n gathers the light from every direction, each weighted by its light term max(0, n · ω). Because the light is a plus a dot, what is gathered is a fixed weight times a, plus a fixed weight times d · n. The weights are π and 2π/3; rung 32 carries the sums over every direction that fix them.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s sky on three surfaces">
+E(n) = \pi a + \tfrac{2\pi}{3}\, d \cdot n @@ 
+\text{roof, } n = (0, 0, 1):\ 3.14 + 1.05 = 4.19 @@ 
+\text{wall, } n = (1, 0, 0):\ 3.14 + 0 = 3.14 @@ 
+\htmlClass{new}{\text{floor, } n = (0, 0, -1):\ 3.14 - 1.05 = 2.09} @@ 
+  </pre>
+  <p data-pid="294a20">So four numbers, a and the three of d, light every dull surface in the scene, whatever its tilt, by one dot. The roof gets twice what the floor gets. A single sun is badly described by four numbers, since all its light comes from one spot; but the gathered light on a dull surface is smooth, and four numbers already catch most of it.</p>
+  <p data-pid="9284a1">Four-number technique: <b>write the light arriving from each direction ω as an even glow a plus a lean d · ω; then a dull surface with outward vector n gathers πa + (2π/3) d · n, so four numbers light every surface by one dot.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·comp3.4.1</span><span class="ph understand">understand</span>How do an even glow and a lean, four numbers in all, give the light gathered by a dull surface of any tilt?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27comp35">
+  <h2 class="sthead"><span class="stno">27comp35</span>Nine Numbers, a Two-Slot Reading</h2>
+  <p data-pid="4c643e">Evita’s haze is brightest at the horizon, which a lean cannot say. She adds a third part to the light: ωᵀQω, with Q a 3 × 3 grid equal to its side-turn and with middle sum 0, which leaves it five numbers of its own. Hers is Q with 0.2, 0.2, −0.4 down its middle: 1.1 from straight up, 1.2 from the horizon, 0.1 from below.</p>
+<div class="eqline c6" data-tex="L(\omega) \approx a + d \cdot \omega + \omega^{\top} Q\, \omega"></div>
+  <p data-pid="e459e7">The new part is gathered with weight π/4. Put n and a 1 into one list ñ of four numbers, and the gathered light is a two-slot reading of ñ with itself (27h2), by one 4 × 4 grid M equal to its side-turn: nine numbers light every dull surface.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the grid of the light">
+E(n) = \pi a + \tfrac{2\pi}{3}\, d \cdot n + \tfrac{\pi}{4}\, n^{\top} Q\, n @@ 
+= \tilde n^{\top} M \tilde n,\ \ \tilde n = (n_1, n_2, n_3, 1) @@ two-slot (27h2)
+M = \begin{pmatrix} \tfrac{\pi}{4} Q & \tfrac{\pi}{3} d \\ \tfrac{\pi}{3} d^{\top} & \pi a \end{pmatrix} @@ blocks
+\text{roof: } 4.19 - 0.31 = 3.87 @@ 
+\text{wall: } 3.14 + 0.16 = 3.30 @@ 
+\htmlClass{new}{\text{floor: } 2.09 - 0.31 = 1.78} @@ 
+  </pre>
+  <p data-pid="3f28e2">Why stop at nine? The light term max(0, n · ω) is smooth, and gathering by it all but wipes out every finer pattern in the sky: the next parts have weight 0 or a few hundredths of π. So nine numbers give a dull surface’s light to within a few parts in a hundred for any sky. The nine numbers of a real sky are read off a picture of it along directions at right angles, as 27k2 read a vector off, in a space of functions that rung 32 carries.</p>
+  <p data-pid="a2901d">Nine-number technique: <b>add to the light from each direction ω a part ωᵀQω, with Q equal to its side-turn and middle sum 0; then a dull surface gathers πa + (2π/3) d · n + (π/4) nᵀQn, which is ñᵀMñ for ñ = (n, 1) and one 4 × 4 grid M, nine numbers that light every surface to within a few parts in a hundred because gathering smooths away the finer parts of the sky.</b> Shiny surfaces need the finer parts, and nine numbers do not serve them.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·comp3.5.1</span><span class="ph understand">understand</span>Why does gathering by the light term let nine numbers stand in for light from every direction, and how do those nine numbers make a two-slot reading?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27comp36">
+  <h2 class="sthead"><span class="stno">27comp36</span>Moves to Watch Out For</h2>
+  <p data-pid="12178c">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{light term} = n \cdot l \text{ even when below } 0\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a surface facing away gets no light, not less than none: take max(0, n · l) (27comp31)
+n = u \times v \text{ as it comes}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the dot is the cosine only for vectors of length 1; divide by the length (27comp31)
+\text{the far side, shaded black}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the cool-warm blend sends the far side to the cool colour, so its edges still read (27comp32)
+\text{light later is always cheaper}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it saves light sums but pays in memory read for every lamp, and glass must still be drawn the plain way (27comp33)
+\text{nine numbers for a shiny surface}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; nine numbers serve dull surfaces only; a shine needs the finer parts of the sky (27comp35)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·comp3.6.1</span><span class="ph understand">understand</span>Which move above forgets that a dot of two vectors is a cosine only when both have length one, and what goes wrong on the screen?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">27·comp3.7.1</span><span class="tagq">do</span>Choose a light direction and a few outward vectors of your own, and give each a band under a cartoon rule of your own and a colour under a cool-warm blend.</div>
+  <div class="chq"><span class="chid">27·comp3.7.2</span><span class="tagq">make</span>Make up a sky with an even glow and a lean, and find which tilt of surface gathers the most light and which the least.</div>
+  <div class="chq"><span class="chid">27·comp3.7.3</span><span class="tagq">converse</span>The light gathered by a dull surface is fixed by nine numbers. Decide whether the light arriving from every direction is fixed by the light gathered by dull surfaces of every tilt.</div>
+  <div class="chq"><span class="chid">27·comp3.7.4</span><span class="tagq">edge</span>Say what the light-later pixel store holds when a pixel shows only empty sky, and what the second pass should do with it.</div>
+  <div class="chq"><span class="chid">27·comp3.7.5</span><span class="tagq">open</span>How many bands make a cartoon look best is a matter of taste, not proof. Say how you would test which band cut-offs viewers prefer, and what would count as a fair test.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r27comp2.html">← 27·comp2 · how does a machine solve a huge system?</a><a href="r27crypt3.html">27·crypt3 · where can a chain of blocks be bent? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="5e65c8">The outward vector is the <b>surface normal</b>, and the light term max(0, n · l) is <b>Lambertian</b> or diffuse shading, after <b>Lambert’s cosine law</b>. The cartoon bands are <b>cel shading</b> or toon shading, part of <b>non-photorealistic rendering</b>; the strip of colours is a ramp texture, and the edge-on outline a silhouette edge. The cool-warm blend is <b>Gooch shading</b>. Lighting later is <b>deferred shading</b>, the pixel store the <b>G-buffer</b>, the plain way <b>forward rendering</b>, and drawing a pixel more than once <b>overdraw</b>. The light from every direction is the <b>radiance</b> of an environment, what a surface gathers its <b>irradiance</b>; the glow, the lean and the third part are the first three bands of <b>spherical harmonics</b>, and lighting by nine of them is <b>spherical harmonic lighting</b> or an irradiance environment map; the weights π, 2π/3, π/4 come from the cosine lobe.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="946c60">Johann Heinrich Lambert stated the cosine law in 1760. Amy Gooch, Bruce Gooch, Peter Shirley and Elaine Cohen published the cool-warm blend in 1998. Cartoon shading spread with games around 2000. Michael Deering and colleagues described lighting after drawing in 1988, and Takafumi Saito and Tokiichiro Takahashi stored per-pixel lists for drawing in 1990; the name G-buffer is theirs. Ravi Ramamoorthi and Pat Hanrahan showed in 2001 that nine numbers give a dull surface’s light to within a few per cent, and wrote it as one 4 × 4 grid; Peter-Pike Sloan, Jan Kautz and John Snyder carried such numbers into shadows in 2002.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30·econ9 · How Likely Is One Vote to Decide It?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r30econ8.html">← 30·econ8 how likely is a borrower to default, and what is that worth?</a><a href="r30elec.html">next: 30·elec how faint a signal can still be found? →</a></p>
+  <div class="tags"><span class="tag vcls">voting and social choice</span><span class="tag econ">30·econ9 · economics</span></div>
+  <h1>How Likely Is One Vote to Decide It?</h1>
+  <p data-pid="af09cd">How likely is one vote to decide it? Randy’s vote changes the outcome only if everyone else splits exactly evenly, and 30n1’s coin walk says how often that happens. This page uses rung 30’s chances on the questions of rungs 4 and 6: how rarely one vote decides and when it is worth casting; how to weight a council of unequal bodies so every member below has the same sway; why a panel of fair judges is right more often than any one of them; how a computer tests voting rules on clubs it invents; and how district lines can be drawn by a rule with no settings, or judged against thousands of maps drawn at random.</p>
+  <p class="gesture" data-pid="5f3da1">Count the ways the others can split, as rung 4 counts parts, and weigh each way by its chance, as rung 30 weighs paths. A tie among n fair voters is a coin walk back at its start, about √(2/(πn)). A majority of n independent voters, each right with chance p, settles on the side p leans to. When the count is too tangled for the hand, let the computer draw the cases, and read every share with the run-count width of 30v4.</p>
+</header>
+
+<section class="class step" data-step="30econ91">
+  <h2 class="sthead"><span class="stno">30econ91</span>One Vote That Breaks a Tie</h2>
+  <p data-pid="59b755">Randy’s rowing club has 101 members, voting yes or no on buying a new boat. Randy’s vote decides only if the other 100 split exactly 50 to 50. If each of them is as likely to vote yes as no, independently, every pattern of 100 votes is equally likely (30l1), and the tie is 4k13’s count of the patterns with 50 yeses. It is also a fair coin walk of 100 steps back at 0, so 30n1’s back-at-start technique estimates it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one vote among a hundred others">
+P(\text{tie}) = \tbinom{100}{50} \big/ 2^{100} \approx 0.0796 @@ equal cases (30l1, 4k13)
+\approx 1/\sqrt{50\pi} = \sqrt{2/(100\pi)} @@ back at start (30n1)
+\htmlClass{new}{\text{a million others: } \approx 0.0008} @@ a hundred times rarer
+  </pre>
+  <p data-pid="b9a03f">From here on, a voter is <i>decisive</i> when the others tie, so that the one vote settles the outcome. The chance falls only as one over the square root of the number of others. It falls far faster once the others lean. If each of 10,000 votes yes with chance 0.51, the count of yeses is near a bell (30j3) with average 5,100 and width about 50, and the tie at 5,000 lies two widths out.</p>
+  <pre class="lines" data-k="ember" data-label="this page: ten thousand others who lean">
+\text{fair: } \sqrt{2/(10\,000\,\pi)} \approx 0.0080 @@ 
+\text{leaning: } \varphi(2)/50 \approx 0.054/50 @@ stretched bell (30m3)
+\htmlClass{new}{\approx 0.0011:\ \text{seven times rarer}} @@ 
+  </pre>
+  <p data-pid="c8965d">Randy goes to the meeting only if the chance of deciding, times what the boat is worth to him, beats the cost of going. Decisive-vote technique: <b>among n others who each vote yes or no with chance one half, independently, the chance of a tie is C(n, n/2)/2ⁿ, about √(2/(πn)); if they lean, it is about the bell’s height at the tie over the count’s width, far smaller; and a voter who counts only the chance of deciding votes when that chance times the worth of the result exceeds the cost of voting, which in a large vote it seldom does.</b> That so many vote anyway says they count more than deciding.</p>
+<div class="eqline c6" data-tex="\text{vote when } P \cdot B &gt; C"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·econ9.1.1</span><span class="ph understand">understand</span>Why does the chance that one vote decides fall as one over the square root of the number of other voters, and why does it fall much faster when they lean one way?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30econ92">
+  <h2 class="sthead"><span class="stno">30econ92</span>Equal Sway in a Two-Tier Council</h2>
+  <p data-pid="3bec8c">A federation of three clubs, with 100, 400 and 900 members, sends one delegate from each to a council, and each delegate casts the club’s weight as one bloc, as in 6econ21. A member sways the council only if two things happen: the member decides the club’s own vote, and the club’s bloc is pivotal in the council (6econ23). The two chances multiply.</p>
+  <pre class="lines" data-k="ember" data-label="this page: deciding at home">
+100 \text{ members: } \sqrt{2/(100\pi)} \approx 0.080 @@ decisive vote (30econ91)
+400 \text{ members: } \approx 0.040 @@ 
+\htmlClass{new}{900 \text{ members: } \approx 0.027} @@ a third of the smallest’s
+  </pre>
+  <p data-pid="1a38ba">A member of the biggest club is a third as likely to decide at home, so its bloc must be three times as likely to be pivotal. With many blocs, none very large, a bloc’s pivot share grows roughly as its weight, so the weights should go as the square root of membership: 10, 20 and 30 here, not 1, 4 and 9.</p>
+<div class="eqline c6" data-tex="\text{sway}_i \propto w_i / \sqrt{n_i}"></div>
+  <p data-pid="d1a9ab">The rough step needs checking by 6econ24’s count. With weights 10, 20 and 30 and a quota of 31, the passing groups are first with third, second with third, and all three, and the pivotal places come out 1, 1 and 3, not 1, 2 and 3. Three blocs are too few; the quota is tuned and the count redone until the shares come right. Square-root technique: <b>in a two-tier vote a citizen’s sway is the chance of deciding at home, about √(2/(πn)) for a body of n, times the chance that the body’s bloc is pivotal above; so equal sway for every citizen needs each bloc’s pivot share to grow as the square root of its membership, which with many blocs means weights in proportion to √n, checked and tuned by counting pivotal places.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·econ9.2.1</span><span class="ph understand">understand</span>Why must a body’s weight in the upper council grow as the square root of its membership for every citizen to have equal sway, and why must the weights still be checked by counting?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30econ93">
+  <h2 class="sthead"><span class="stno">30econ93</span>Sway Counted Among the Tightest Groups</h2>
+  <p data-pid="508690">6econ24 gave the committee with votes 4, 3, 2 and 1 and a quota of 6 the powers 5, 3, 3 and 1 twelfths. 6econ27’s arrival share, counted over all 24 orders, gives the same here: 10, 6, 6 and 2 of 24. Two other counts look only at the passing groups with nobody to spare (6econ22): AB, AC and BCD.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two counts over the three tightest groups">
+\text{groups holding A, B, C, D: } 2, 2, 2, 1 @@ 
+\text{share of them: } \tfrac27, \tfrac27, \tfrac27, \tfrac17 @@ tight-group count
+\text{each group } \tfrac13, \text{ split among its members} @@ 
+\htmlClass{new}{\tfrac{6}{18}, \tfrac{5}{18}, \tfrac{5}{18}, \tfrac{2}{18}} @@ split share
+  </pre>
+  <p data-pid="76d0d9">From here on, the <i>tight-group count</i> gives each bloc its share of the tightest passing groups that hold it, and the <i>split share</i> treats each tightest group as equally likely to form and splits it equally among its members. Both say a bloc matters only in a group that could not pass without it. They disagree with the pivot count and with each other: the tight-group count gives the bloc of 4 no more than the bloc of 2.</p>
+  <p data-pid="11001d">Tight-group technique: <b>a power count can look at every passing group (the pivot count), at every order of arrival (the arrival share), or only at the tightest passing groups, counting how many hold each bloc or splitting each equally among its members; all of them give 0 to a bloc in no tightest group, but they can rank the others differently, so a weighting tuned to one count, as the square-root rule tunes, must say which count it uses.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·econ9.3.1</span><span class="ph understand">understand</span>How do counts of power built on the tightest passing groups differ from the pivot count, and what do all the counts agree on?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30econ94">
+  <h2 class="sthead"><span class="stno">30econ94</span>Many Judges, Each a Little Better Than a Coin</h2>
+  <p data-pid="e66b48">Terry runs a cake contest. A panel decides by majority whether a cake earns the ribbon. Each judge alone is right with chance 0.7, and the judges decide independently. With three judges the majority is right when at least two are right: 30l2’s branches, counted by 4k13.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three judges, each right with chance 0.7">
+P(3 \text{ right}) = 0.7^3 = 0.343 @@ 
+P(2 \text{ right}) = 3 \times 0.7^2 \times 0.3 = 0.441 @@ three ways to choose the one wrong
+\htmlClass{new}{P(\text{majority right}) = 0.784} @@ better than any one judge
+  </pre>
+  <p data-pid="615fd1">With eleven judges the sum over six to eleven right is 0.922. With 101, the share right settles near 0.7 (30h2), far above one half, and the majority is wrong about once in a hundred thousand. Now let each judge be right with chance only 0.45. More judges then make it worse: 0.425 with three, 0.367 with eleven, 0.156 with 101.</p>
+  <pre class="lines" data-k="ember" data-label="any panel: n judges, each right with chance p">
+\text{right: average } np,\ \text{width } \sqrt{np(1 - p)} @@ spreads add (30g3)
+z = (p - \tfrac12)\sqrt{n} \big/ \sqrt{p(1 - p)} @@ widths above the half
+\htmlClass{new}{p = 0.7,\ n = 101:\ z \approx 4.4} @@ the bell’s area below z (30j3)
+  </pre>
+  <p data-pid="cad5a2">Many-judges technique: <b>if n judges decide independently and each is right with the same chance p, the majority is right with chance the sum, over every k above n/2, of C(n, k) pᵏ(1 − p)ⁿ⁻ᵏ; for p above one half this climbs to 1 as n grows, for p below one half it falls to 0, and for a large panel it is near the bell’s area below (p − ½)√n/√(p(1 − p)).</b> Both conditions bite: judges who copy one another are not independent, and the panel then acts like fewer judges.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·econ9.4.1</span><span class="ph understand">understand</span>Why does a growing panel of independent judges become almost surely right when each is right more often than not, and what happens when each is right less often than not?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30econ95">
+  <h2 class="sthead"><span class="stno">30econ95</span>Trying Rules on Random Voters</h2>
+  <p data-pid="948182">Jean wants to know how often “most first places” and 6econ5’s points for places choose the option that beats every other in pairs (6econ41). She cannot list every club, so she lets a computer draw them, as 30v4 drew splits. In each drawn club, 25 voters give each of three options a worth drawn evenly between 0 and 1, and rank the options by it.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>in 100,000 drawn clubs</th><th>most first places</th><th>points for places</th></tr>
+    <tr><th>picks the pair winner, when there is one</th><td>79%</td><td>91%</td></tr>
+    <tr><th>share of the best extra worth gained</th><td>77%</td><td>86%</td></tr>
+  </table></div>
+  <p data-pid="9c30a6">From here on, a rule’s <i>pair-winner rate</i> is the share of drawn clubs with a pair winner in which the rule picks it, and its <i>worth rate</i> is how far the total worth of its pick rises above a pick at random, as a share of how far the best pick rises above it. In 8.3% of the clubs no option beat both others, the majority going round of 6econ3. The run-count technique bounds the error of every share.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the worth rate, and the error">
+\text{worth rate} = \tfrac{W_{\text{rule}} - W_{\text{random}}}{W_{\text{best}} - W_{\text{random}}} @@ 
+\htmlClass{new}{\text{width} \le 1/\sqrt{4 \times 100\,000} \approx 0.0016} @@ run count (30v4)
+  </pre>
+  <p data-pid="24e1b4">Rule-trial technique: <b>to compare voting rules, draw many random clubs from a stated model of voters, apply every rule to each, and count how often each picks the pair winner and how much of the best total worth it gains; each share carries the run-count width, and the shares hold only for the model drawn, so a rule is tested under several models before it is trusted.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·econ9.5.1</span><span class="ph understand">understand</span>How does drawing many random groups of voters let two voting rules be compared, and what limits what such a comparison shows?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30econ96">
+  <h2 class="sthead"><span class="stno">30econ96</span>Halving by the Shortest Line</h2>
+  <p data-pid="cd7ef6">Sarah’s town must be cut into five districts of equal population for its council, and nobody wants the person cutting to choose. Picture the town as a rectangle 3 km by 2 km with homes spread evenly. Five districts split as three and two, so the first cut must split the homes 3 to 2, and among all straight cuts that do, the rule takes the shortest.</p>
+  <pre class="lines" data-k="ember" data-label="this page: five districts from a 3 by 2 rectangle">
+3{:}2:\ \text{a cut 2 long, 1.8 along} @@ across the short way
+1.2 \times 2,\ \text{halved: a cut 1.2 long} @@ the part for two
+1.8 \times 2,\ 2{:}1:\ \text{a cut 1.8 long} @@ the part for three
+1.8 \times 1.33,\ \text{halved: a cut 1.33 long} @@ 
+\htmlClass{new}{\text{five districts of } 1.2 \text{ km}^2} @@ equal homes
+  </pre>
+  <p data-pid="e83648">In a real town the homes are not even. Which homes lie on which side of a line is 18g2’s sign test; in each direction, slide the line until the count is in the right ratio, then compare the directions by the length of the cut inside the town. From here on, the <i>shortest-cut rule</i> is this splitting, repeated. Shortest-cut technique: <b>to cut a region into k districts of equal population, split it by the shortest straight line that leaves the populations in the ratio of the larger half of k to the smaller, and repeat on each part until every part holds one district; the rule has no settings, so nobody can tune it to help a side, though it ignores rivers, roads and neighbourhoods.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·econ9.6.1</span><span class="ph understand">understand</span>How does the shortest-cut rule divide a region into districts of equal population, and why can no one tune it to help a side?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30econ97">
+  <h2 class="sthead"><span class="stno">30econ97</span>One Map Among Thousands</h2>
+  <p data-pid="da21eb">Mike is shown a council map of ten districts on which side X wins 8 seats with 52% of the votes. Is that unusual for this town? The votes are fixed; only the lines move (4econ23). A computer draws 1,000 maps that obey the same rules, equal populations and every district in one piece, by a chain of small swaps of border blocks (30p1), and counts the seats X would win on each.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>seats for X</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8 or more</th></tr>
+    <tr><th>maps, of 1,000</th><td>41</td><td>402</td><td>431</td><td>123</td><td>3</td></tr>
+  </table></div>
+  <p data-pid="139848">Only 3 maps in 1,000 give X as many seats as the map shown. From here on, a map’s <i>outlier share</i> is the share of sampled maps at least as extreme as it. The share plays the part of 30s1’s surprise chance: the map is unusual among maps drawn without regard to sides. Other scores, such as 4econ25’s gap in wasted votes, are read the same way.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the outlier share, and its error">
+\text{outlier share} = 3/1000 = 0.003 @@ 
+\htmlClass{new}{\text{width} \approx \sqrt{0.003 \times 0.997/1000} \approx 0.0017} @@ run count (30v4)
+  </pre>
+  <p data-pid="233ddf">Outlier technique: <b>to judge a map, sample many maps that obey the same rules, keep the same votes, score every map the same way, and report the share at least as extreme as the map in question; a tiny share marks the map as an outlier among maps drawn without regard to sides, but it does not say why, and the answer depends on which maps the sampler can reach and how often.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·econ9.7.1</span><span class="ph understand">understand</span>What does it mean for a district map to be an outlier among sampled maps, and what can such a finding not tell you?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30econ98">
+  <h2 class="sthead"><span class="stno">30econ98</span>Moves to Watch Out For</h2>
+  <p data-pid="5d4ae8">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a large vote, so one vote never decides}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the chance is about √(2/(πn)), small but never 0; it is leaning voters that make it vanish (30econ91)
+\text{weights in proportion to members}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a member’s chance of deciding at home falls as one over √n, so the weights go as √n (30econ92)
+\text{weight share} = \text{power share}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; with three blocs of weights 10, 20, 30 the pivotal places are 1, 1, 3; count them (30econ92)
+\text{more judges, always more often right}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only when each is right more often than not, and the judges are independent (30econ94)
+\text{split five districts } 4{:}1 \text{ first}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the first cut splits the larger half of five against the smaller, 3 to 2 (30econ96)
+\text{an outlier map, so drawn to help a side}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the outlier share shows the map is unusual among sampled maps, not why it was drawn so (30econ97)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·econ9.8.1</span><span class="ph understand">understand</span>Which move above reads a share of weight as a share of power, and what count would correct it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">30·econ9.9.1</span><span class="tagq">do</span>Find the chance that a voter is decisive among an even number of others who each vote either way with chance one half, both exactly by counting and by the square-root estimate, and compare the two.</div>
+  <div class="chq"><span class="chid">30·econ9.9.2</span><span class="tagq">make</span>Make a two-tier council of your own with several member bodies of different sizes, set square-root weights and a quota, and check by counting pivotal places whether each citizen’s sway comes out nearly equal.</div>
+  <div class="chq"><span class="chid">30·econ9.9.3</span><span class="tagq">converse</span>A panel of independent judges, each right more often than not, is right more often as it grows. Must a panel that is right more often as it grows be made of judges who are each right more often than not? Find a case that tests it.</div>
+  <div class="chq"><span class="chid">30·econ9.9.4</span><span class="tagq">edge</span>What becomes of the decisive-vote chance when the number of other voters is odd, so that no exact tie is possible, and how should the technique be restated for that case?</div>
+  <div class="chq"><span class="chid">30·econ9.9.5</span><span class="tagq">open</span>Why do people vote in large votes when the chance of deciding is tiny? Propose a reason that fits into the comparison of chance, worth and cost, and say what measurement would test it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r30econ8.html">← 30·econ8 · how likely is a borrower to default, and what is that worth?</a><a href="r30elec.html">30·elec · how faint a signal can still be found? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="348fac">Being decisive is casting a <b>pivotal vote</b>; that a voter who counts only the chance of deciding seldom votes is the <b>paradox of voting</b>, and the comparison of chance times worth with cost is the <b>calculus of voting</b>, written PB + D > C with D for the satisfaction of voting itself. Square-root weights are the <b>Penrose square root law</b> or <b>Penrose method</b>; a citizen’s sway through two tiers is <b>two-tier voting power</b>, and square-root weights with a quota tuned to them are the <b>Jagiellonian compromise</b>. The pivot count is the <b>Banzhaf power index</b>, the arrival share the <b>Shapley-Shubik power index</b>, the tight-group count the <b>Holler index</b> or <b>public good index</b>, and the split share the <b>Deegan-Packel index</b>; the tightest groups are <b>minimal winning coalitions</b>. The many-judges rule is <b>Condorcet’s jury</b> result. Trying rules on drawn voters is <b>Monte Carlo simulation</b> of voting rules; drawing worths at random is a <b>random utility</b> model, and voters whose rankings are all equally likely form the <b>impartial culture</b>. The pair-winner rate is <b>Condorcet efficiency</b>, the worth rate <b>social utility efficiency</b>, also called <b>voter satisfaction efficiency</b>; most first places is <b>plurality</b> and points for places the <b>Borda count</b>. The shortest-cut rule is the <b>shortest splitline algorithm</b>. Sampled maps form a <b>redistricting ensemble</b>, drawn by <b>Markov chain Monte Carlo</b>, and judging a map against them is <b>outlier analysis</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="90a94a">The Marquis de Condorcet set out the many-judges rule in 1785, in his essay on the use of analysis for the chance of majority decisions. Anthony Downs pointed out in 1957 that a voter who weighs only the chance of deciding has little reason to vote, and William Riker and Peter Ordeshook wrote the calculus of voting in 1968. Lionel Penrose gave the square-root rule in 1946; Wojciech Słomczyński and Karol Życzkowski proposed the Jagiellonian compromise in 2004. Lloyd Shapley and Martin Shubik published their count in 1954, John Banzhaf his in 1965, John Deegan and Edward Packel theirs in 1978, and Manfred Holler his in 1982. Georges-Théodule Guilbaud found in 1952 that with three options and many voters of the impartial culture, no option beats both others about 8.8% of the time; Samuel Merrill compared rules by Condorcet efficiency and social utility efficiency in 1984. Warren D. Smith proposed the shortest splitline algorithm in the 2000s, and sampled ensembles of maps were developed from the 2010s by Jowei Chen, Jonathan Rodden and others.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

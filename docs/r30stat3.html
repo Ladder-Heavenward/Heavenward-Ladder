@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30·stat3 · When Does One Statistic Tell You Nothing About Another?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r30stat28.html">← 30·stat28 how much surprise is in a source?</a><a href="r30stat4.html">next: 30·stat4 can a chance be an area? →</a></p>
+  <div class="tags"><span class="tag vcls">estimation</span><span class="tag stat">30·stat3 · statistics</span></div>
+  <h1>When Does One Statistic Tell You Nothing About Another?</h1>
+  <p data-pid="a59a5f">When does one statistic tell you nothing about another? Weigh a parcel five times on a scale whose error you know. The average of the five readings guesses the parcel’s weight; how far the readings sit from each other says how the scale behaved today. Are those two numbers independent? Working it out from a joint density is long. This page does it in four lines, with no density at all. One number carries everything the data say about the knob, and has no blind spot; the other has a chance pattern the knob cannot move. Then they are independent, always. It builds on 30t3’s full summaries, 30f’s given chances and independence, 30g’s averages and 30o1’s waits.</p>
+  <p class="gesture" data-pid="39cbdf">Ask two questions of a pair of statistics. Does the first carry everything about the knob, with no function of it whose average is zero for every setting? Does the second have a chance pattern that is the same at every setting? If both, the pair is independent, and an average of their product splits into a product of averages, which turns hard averages of ratios into easy ones.</p>
+</header>
+
+<section class="class step" data-step="30stat31">
+  <h2 class="sthead"><span class="stno">30stat31</span>A Number the Knob Cannot Move</h2>
+  <p data-pid="bf02d9">Jean weighs a parcel five times on a kitchen scale. Each reading is the parcel’s true weight μ plus an error, and the errors are independent bells of a width the scale’s maker states. Jean wants μ. But first she looks at how far the readings sit from their own average.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the misses do not see the parcel">
+x_i = \mu + e_i @@ reading = weight + error
+\bar x = \mu + \bar e @@ the weight comes along
+x_i - \bar x = e_i - \bar e @@ the weight cancels
+\htmlClass{new}{S^2 = \tfrac{1}{n - 1}\textstyle\sum (e_i - \bar e)^2} @@ built from errors alone
+  </pre>
+  <p data-pid="b32620">A heavier parcel moves every reading up together, and leaves every miss from the average where it was. So the chance pattern of the sample spread S² (30q2) is the same whatever the parcel weighs. From here on, a statistic is <i>knob-free</i> when its chance pattern is the same at every setting of the knob.</p>
+  <p data-pid="34c5d7">A knob-free statistic alone says nothing about the knob: every setting gives it the same chances, so by 30u1 a belief about the knob is not moved by it. It can still say a great deal about the data, here how steady the scale was.</p>
+  <p data-pid="518ec2">Knob-free technique: <b>a statistic is knob-free when its chance pattern does not depend on the knob; when the knob only shifts every reading by the same amount, every statistic built from the differences between readings is knob-free, and when it only stretches every reading by the same factor, every statistic built from their ratios is.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat3.1.1</span><span class="ph understand">understand</span>What makes a statistic knob-free, and why are statistics built from differences knob-free when the knob only shifts every reading?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat32">
+  <h2 class="sthead"><span class="stno">30stat32</span>A Summary With No Blind Spot</h2>
+  <p data-pid="0b3b72">Randy sows two seeds of a new bean and counts how many come up. Each comes up with the same unknown chance p, independently, so the count K is 0, 1 or 2 with chances (1 − p)², 2p(1 − p) and p². He asks: could some score g, given to each count, have average 0 at every p without being 0 itself?</p>
+  <pre class="lines" data-k="ember" data-label="this page: a score with average 0 for every p">
+g(0)(1 - p)^2 + 2g(1)\,p(1 - p) + g(2)\,p^2 = 0 @@ for every p in (0, 1)
+p \to 0:\ \ g(0) = 0 @@ the other terms vanish
+\text{divide by } p:\ \ 2g(1)(1 - p) + g(2)\,p = 0 @@ 
+p \to 0:\ g(1) = 0;\ \ \text{then } g(2) = 0 @@ 
+\htmlClass{new}{g = 0 \text{ at every count}} @@ no blind spot
+  </pre>
+  <p data-pid="6f9fe4">The same argument works for n seeds: the average is a polynomial in p that is 0 on a whole interval, so every one of its terms is 0, one at a time from p near 0. From here on, a statistic T is <i>blind-spot-free</i> when the only function g with E g(T) = 0 at every setting of the knob is one with g(T) = 0 with chance 1.</p>
+  <p data-pid="e8d239">Not every summary is. A single bell reading X with average 0 and unknown spread has E X = 0 for every spread: X itself is a score with average 0 that is not 0. The knob is the spread, and the sign of X says nothing about it; |X| is the full summary (30t3), and it is blind-spot-free. Held in trust: the average of n bell readings of known spread, as a summary for their average, and the total of n waits (30o1), as a summary for their rate, are blind-spot-free. Their proofs are not on the Ladder.</p>
+  <p data-pid="3e384b">Blind-spot technique: <b>a statistic T is blind-spot-free when no function of it, other than one that is 0 with chance 1, has average 0 at every setting of the knob; for a count of successes in n independent tries of chance p this holds, because a polynomial in p that is 0 on an interval has every term 0.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat3.2.1</span><span class="ph understand">understand</span>What does it mean for a statistic to have no blind spot, and why does a count of successes in a fixed number of tries have none?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat33">
+  <h2 class="sthead"><span class="stno">30stat33</span>Full and Blind-Spot-Free, Then Independent of Every Knob-Free Statistic</h2>
+  <p data-pid="ffe237">Back to Jean’s parcel. The average x̄ is a full summary for μ (30t3), and blind-spot-free (footing 2, held in trust for the bell). The spread S² is knob-free (footing 1). Is learning x̄ any help in guessing S²? The answer comes without a single density.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why the two cannot share information">
+q(t) = P(A \in B \mid T = t) @@ free of θ: T is full (30t3)
+E_\theta\, q(T) = P_\theta(A \in B) = c @@ whole chance (30f); A knob-free
+E_\theta\,\big(q(T) - c\big) = 0 \text{ for every } \theta @@ average-adds (30g)
+q(T) = c \text{ with chance } 1 @@ no blind spot (footing 2)
+\htmlClass{new}{P(A \in B \mid T) = P(A \in B)} \quad \blacksquare @@ independent (30f2)
+  </pre>
+  <p data-pid="a183e3">Here T is the full, blind-spot-free statistic, A the knob-free one, and B any set of its values. The proof is written for a T with countably many values; for readings with densities the steps are the same with given densities, whose groundwork is not on the Ladder.</p>
+  <p data-pid="09704a">So x̄ and S² from bell readings are independent, at every μ; and since the spread was any fixed width, at every spread too. That is one of the facts beneath 30q4’s table held in trust: the top and bottom of T = (X̄ − μ)/(S/√n) wander independently.</p>
+  <p data-pid="ca0313">Free-of-the-full technique: <b>if T is a full summary for the knob and blind-spot-free, then T is independent of every knob-free statistic, at every setting of the knob; no joint chance pattern needs to be found.</b> Both conditions matter: a full summary with a blind spot, or a statistic whose pattern moves with the knob, can fail it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat3.3.1</span><span class="ph understand">understand</span>Which two properties of a pair of statistics make them independent by this technique, and where in the proof is each one used?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat34">
+  <h2 class="sthead"><span class="stno">30stat34</span>Averages of Ratios, Split</h2>
+  <p data-pid="21d17d">Mike times the waits between four buses at a stop where buses arrive as a rare-arrival stream of unknown rate λ (30o1). He wants the average share of the total time taken by the longest wait. A share is a ratio, and averages of ratios are usually hard.</p>
+  <p data-pid="5a7de6">The total T of the waits is a full summary for λ (30t3’s factor test on λ⁴e^(−λT)), and blind-spot-free (held in trust, footing 2). A faster rate shrinks every wait by the same factor, so the share M/T of the longest wait M is knob-free (footing 1). By footing 3 they are independent, so 30g3 lets the average of a product split.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the longest wait’s share of four">
+E\,M = E\big[\tfrac{M}{T}\cdot T\big] = E\big[\tfrac{M}{T}\big]\,E\,T @@ independent (30g3)
+E\,T = \tfrac{4}{\lambda} @@ four waits of average 1/λ
+E\,M = \tfrac1\lambda\big(\tfrac14 + \tfrac13 + \tfrac12 + 1\big) @@ first of four, then three, two, one (30o2)
+\htmlClass{new}{E\big[\tfrac{M}{T}\big] = \tfrac{25/12}{4} = \tfrac{25}{48} \approx 0.52} @@ free of λ, as it must be
+  </pre>
+  <p data-pid="7d8e11">The line for E M uses 30o2’s first-of-two technique: the first of four waits ends at rate 4λ, so after an average of 1/(4λ), and by forgetting (30m2) the three left start afresh, and so on. The longest of four waits takes about half the total, on average, whatever the buses’ rate.</p>
+  <p data-pid="c464fd">Ratio-split technique: <b>when T is full and blind-spot-free and the ratio R = U/T is knob-free, T and R are independent, so E U = E R · E T and E R = E U / E T; an average of a ratio becomes a ratio of averages, each easy.</b> Without the independence, the average of a ratio is not the ratio of averages.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat3.4.1</span><span class="ph understand">understand</span>When does the average of a ratio equal the ratio of the averages, and which footings supply what that needs?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat35">
+  <h2 class="sthead"><span class="stno">30stat35</span>Moves to Watch Out For</h2>
+  <p data-pid="f558a0">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+S^2 \text{ is knob-free, so it is useless}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it says nothing about the knob, but much about the data: how steady the readings were (30stat31)
+\text{a full summary always has no blind spot}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; readings even on an interval of fixed length: the full pair has a knob-free difference (30stat32)
+E\,X = 0 \text{ for every spread, so } X \text{ is blind-spot-free}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; X itself is a score with average 0 that is not 0: that is a blind spot (30stat32)
+\bar x, S^2 \text{ independent, found from a joint density first}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; legal, but full plus blind-spot-free plus knob-free gives it in four lines (30stat33)
+E\big[\tfrac{U}{T}\big] = \tfrac{E\,U}{E\,T} \text{ always}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only when the ratio and the bottom are independent (30stat34)
+\text{independent, so one is full and blind-spot-free}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the technique runs one way: independence can hold without those properties (30stat33)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat3.5.1</span><span class="ph understand">understand</span>Which move above treats a statistic whose chance pattern ignores the knob as if it carried no information at all, and what does it still tell?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">30·stat3.6.1</span><span class="tagq">do</span>Take independent waits of one unknown rate, and use the technique of this page to find the average share of the total taken by the first wait and by the shortest wait.</div>
+  <div class="chq"><span class="chid">30·stat3.6.2</span><span class="tagq">make</span>Make up a family of chance patterns in which the knob only stretches every reading, name a full summary and a knob-free ratio, and use them to split an average of a ratio.</div>
+  <div class="chq"><span class="chid">30·stat3.6.3</span><span class="tagq">converse</span>The technique says full and blind-spot-free implies independent of every knob-free statistic. Decide whether a statistic independent of every knob-free statistic must be full, and give a reason or a family that shows it need not.</div>
+  <div class="chq"><span class="chid">30·stat3.6.4</span><span class="tagq">edge</span>For readings landing evenly on an interval of fixed length whose position is the knob, say which statistics are full, which are knob-free, and why the technique cannot be used on them.</div>
+  <div class="chq"><span class="chid">30·stat3.6.5</span><span class="tagq">open</span>When no full summary is blind-spot-free, statisticians argue about what to hold fixed when building an interval. Say what you would want a statistic held fixed to do, and how you would test a proposed choice.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r30stat28.html">← 30·stat28 · how much surprise is in a source?</a><a href="r30stat4.html">30·stat4 · can a chance be an area? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="cf9727">A knob-free statistic is an <b>ancillary statistic</b>; a blind-spot-free one is a <b>complete statistic</b>, and a family whose full summary is complete is a <b>complete family</b>. A full summary is a <b>sufficient statistic</b> (30t3). The free-of-the-full technique is <b>Basu’s</b> independence result, on Wikipedia under Basu’s name; the knob that only shifts is a <b>location parameter</b> and the one that only stretches a <b>scale parameter</b>. Holding a knob-free statistic fixed when making an interval is <b>conditional inference</b>. The independence of x̄ and S² for bell readings is a step toward <b>Student’s t distribution</b>; that it holds only for the bell is a result of Geary and of Lukacs.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="153c0b">Debabrata Basu published the independence result in 1955, in Sankhyā. Erich Lehmann and Henry Scheffé set out completeness in 1950. Ronald Fisher introduced ancillary statistics in the 1920s and 1930s and argued that inference should hold them fixed. Robert Geary in 1936 and Eugene Lukacs in 1942 showed that x̄ and S² are independent only for bell readings.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

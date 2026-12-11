@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>24·phys4 · How Does a Laser Turn Pumping Into a Pulse?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r24phys3.html">← 24·phys3 how does light fade and spread over many bounces?</a><a href="r24phys5.html">next: 24·phys5 how do daughters build up from a decaying parent? →</a></p>
+  <div class="tags"><span class="tag vcls">light and optics</span><span class="tag phys">24·phys4 · physics</span></div>
+  <h1>How Does a Laser Turn Pumping Into a Pulse?</h1>
+  <p data-pid="f3dcb3">How does a laser turn pumping into a pulse? A lamp glows because its atoms are hot; a laser glows because its atoms have been pushed, by a pump, into a state no heat can make, and the light itself then pushes them to give up their energy in step. A laser pointer gives a steady beam once the pump passes a threshold; a marking laser stores energy and lets it go in a few billionths of a second; and the pulse is only as useful as the beam is tight. Each part is a balance of rates: light gained, light lost, atoms raised and atoms emptied, written as statements on rates and read at their resting places or followed through a burst. This page uses 17phys3’s lump law and weights, 17j1’s equal steps and equal factors, 24m1’s resting places, 13e’s chain technique, 16’s areas, 14f’s tops, 8’s straight lines, 13k4’s nearby line and 15i1’s geometric sums.</p>
+  <p class="gesture" data-pid="280b88">Count two things: atoms in the upper state, and light in the cavity. Write how fast each is gained and lost. In a steady laser both rates balance, and the balance clamps the atoms at the loss and makes the light a straight line in the pump. In a pulse the pump is too slow to matter; divide one rate by the other, and the ratio is a statement in the atoms alone, whose area gives the light at every stage of the burst.</p>
+</header>
+
+<section class="class step" data-step="24phys41">
+  <h2 class="sthead"><span class="stno">24phys41</span>Absorbed, Given Off, and Pushed Out</h2>
+  <p data-pid="e0e64b">Joy thinks about atoms with two states, a lower and an upper, the gap matching light of frequency f, inside a closed oven at temperature T, filled with glow of energy u per unit volume and frequency. An atom below can absorb, at a rate B u. An atom above can give off light by itself, at a rate A, or be pushed out by the glow, at a rate B′u. From here on, that third kind is <i>pushed glow</i>: it leaves in step and in the same direction as the light that pushed it. In a steady oven the three must balance, and 17phys3’s weight fixes the share of atoms in each state.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the balance in an oven">
+B\,N_1 u = A\,N_2 + B'\,N_2 u @@ absorbed = given off + pushed
+\tfrac{N_2}{N_1} = e^{-hf/kT} @@ 17phys3’s weight
+u = \tfrac{A}{B\,e^{hf/kT} - B'} @@ 
+\htmlClass{new}{u \text{ must be } \tfrac{8\pi h f^3/c^3}{e^{hf/kT} - 1} \text{ at every } T} @@ 17phys3’s lump law, per unit of frequency
+  </pre>
+  <p data-pid="9742e1">The two match at every temperature only if B′ = B and A/B = 8πhf³/c³. So pushed glow must exist, and an atom above is pushed out exactly as readily as an atom below absorbs. Three consequences follow.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what the rates force">
+\tfrac{\text{pushed}}{\text{by itself}} = \tfrac{B u}{A} = \tfrac{1}{e^{hf/kT} - 1} @@ in an oven
+589 \text{ nm at } 3000 \text{ K}:\ \tfrac{hf}{kT} \approx 8.1,\ \text{ratio} \approx 3 \times 10^{-4} @@ a lamp’s glow is almost all by itself
+\text{more pushed than absorbed} \iff N_2 > N_1 @@ never at any temperature
+\htmlClass{new}{A \propto f^3 B} @@ short waves leak away by themselves faster
+  </pre>
+  <p data-pid="b69bec">Pushed-glow technique: <b>balancing absorption against glow given off by itself and glow pushed out, in an oven whose atoms follow the e^(−hf/kT) weights, and asking for the lump law at every temperature, forces the pushed rate to equal the absorbed rate and A/B = 8πhf³/c³; so light gains on passing through atoms only when more of them are in the upper state than the lower, which no heating gives.</b> From here on, such atoms are <i>upside down</i>, and a laser’s pump is whatever puts them there.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·phys4.1.1</span><span class="ph understand">understand</span>Why does asking an oven’s glow to follow the lump law at every temperature force pushed glow to exist, and why can no temperature make light gain on passing through atoms?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24phys42">
+  <h2 class="sthead"><span class="stno">24phys42</span>Light Leaking From Two Mirrors</h2>
+  <p data-pid="905aa1">Randy sends a short flash into the space between two curved mirrors 0.50 m apart, each reflecting 99.99%, and watches the faint light that leaks through the far one. Each round trip of 1 m keeps the same share, so the light left after n trips is a geometric fade, and over many trips it is 17j1’s dying exponential.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the empty cavity">
+\text{after } n \text{ trips: } (R^2)^n @@ one trip takes 2L/c
+\ln R^2 \approx -2(1 - R) @@ nearby line (13k4)
+e^{-t/\tau_0},\ \ \tau_0 = \tfrac{L}{c(1 - R)} = \tfrac{0.5}{3 \times 10^8 \times 10^{-4}} @@ 
+\htmlClass{new}{\tau_0 \approx 16.7\ \mu\text{s};\ \text{path } c\,\tau_0 = 5 \text{ km}} @@ from a half-metre box
+  </pre>
+  <p data-pid="64bf63">From here on, τ is the cavity’s <i>keeping time</i>. Now Randy lets in a gas that absorbs a share α per metre at the flash’s colour. Each pass keeps e^(−αL) as well, so the losses add, and the keeping time shortens. Only the time of the fade is read, not its size, so a flash that is brighter or dimmer than the last changes nothing.</p>
+  <pre class="lines" data-k="ember" data-label="this page: with the gas">
+\tfrac{1}{\tau} = \tfrac{c}{L}\,\big(1 - R + \alpha L\big) @@ the losses add
+\alpha = \tfrac{1}{c}\Big(\tfrac{1}{\tau} - \tfrac{1}{\tau_0}\Big) @@ 
+\tau = 16.0\ \mu\text{s}:\ \tfrac{62\,500 - 60\,000}{3 \times 10^8} @@ per second, over c
+\htmlClass{new}{\alpha \approx 8.3 \times 10^{-6} \text{ per metre}} @@ 
+  </pre>
+  <p data-pid="b136b2">Ring-down technique: <b>light trapped between mirrors of reflection R a length L apart fades as e^(−t/τ) with τ = L/(c(1 − R)), a geometric fade over round trips; a gas absorbing α per metre adds αL to each pass’s loss, so α = (1/c)(1/τ − 1/τ₀), read from the fade’s time alone, whatever its starting brightness, along a path of length cτ₀.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·phys4.2.1</span><span class="ph understand">understand</span>Why does timing the fade of light between two mirrors measure a weak absorption, and why does it not matter how bright the flash was?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24phys43">
+  <h2 class="sthead"><span class="stno">24phys43</span>Threshold, and the Slope Above It</h2>
+  <p data-pid="d9facc">Jean’s small laser is pumped by a diode. Let N be the upside-down atoms and φ the light in the cavity. The pump adds atoms at a rate p; they leave by themselves at N/τ_a and are pushed out by the light at G N φ, each adding to the light, which leaks out at φ/τ (footing 2). Look for resting places with light in the cavity, as 24m1 did.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the two statements and their resting place">
+N' = p - \tfrac{N}{\tau_a} - G N \varphi @@ atoms
+\varphi' = G N \varphi - \tfrac{\varphi}{\tau} @@ light
+\varphi > 0:\ N = \tfrac{1}{G\tau} = N_{\text{th}} @@ the atoms are clamped at the loss
+\htmlClass{new}{\varphi = \tau\,\big(p - p_{\text{th}}\big),\ \ p_{\text{th}} = \tfrac{N_{\text{th}}}{\tau_a}} @@ a straight line above threshold
+  </pre>
+  <p data-pid="1b587a">Below the threshold pump no light builds; above it every extra atom pumped goes into light, and the output is a straight line (8). Jean reads 0.20, 0.50 and 0.80 W out at 2, 3 and 4 W in. With a gain g₀ per round trip at low light, a loss L inside and a share T let out by the output mirror, the threshold grows with L + T and the share let out is T/(L + T), so the output goes as T(g₀/(L + T) − 1), and has a top (14f).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s line, and the best output mirror">
+\text{slope} = \tfrac{0.80 - 0.20}{4 - 2} = 0.30 @@ the slope share
+0.20 = 0.30\,(2 - P_{\text{th}}):\ P_{\text{th}} \approx 1.33 \text{ W} @@ where the line meets zero
+\tfrac{d}{dT}\Big[\tfrac{g_0 T}{L + T} - T\Big] = \tfrac{g_0 L}{(L + T)^2} - 1 = 0 @@ 
+\htmlClass{new}{T = \sqrt{g_0 L} - L = \sqrt{0.002} - 0.02 \approx 2.5\%} @@ g₀ = 0.10, L = 0.02
+  </pre>
+  <p data-pid="3045a7">Threshold technique: <b>with light in the cavity the upside-down atoms rest at the number whose gain just meets the loss, so every pump above threshold goes into light and the output is a straight line in the pump; its slope is the slope share and the pump where it meets zero is the threshold; with gain g₀ and inside loss L, the output mirror that gives most is the one letting out T = √(g₀L) − L.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·phys4.3.1</span><span class="ph understand">understand</span>Why does the gain stop rising once a laser passes threshold, and why does that make its output a straight line in the pump?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24phys44">
+  <h2 class="sthead"><span class="stno">24phys44</span>Holding the Store, Then Letting Go</h2>
+  <p data-pid="cf12d1">Terry’s marking laser has a fast shutter inside the cavity. While it is shut, no light can build, and the pump raises atoms for about two tenths of a millisecond until there are three times the threshold number. Then the shutter opens in a few billionths of a second. The burst is over before the pump or the atoms’ own leaking matter, so drop them and divide one statement by the other (13e).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the burst, N falling from Nᵢ">
+N' = -G N\varphi,\ \ \varphi' = G N \varphi - \tfrac{\varphi}{\tau} @@ 
+\tfrac{d\varphi}{dN} = -1 + \tfrac{N_{\text{th}}}{N} @@ one over the other
+\varphi = N_i - N + N_{\text{th}} \ln\tfrac{N}{N_i} @@ areas (16), φ = 0 at the start
+\htmlClass{new}{\varphi_{\max} = N_i - N_{\text{th}} - N_{\text{th}}\ln\tfrac{N_i}{N_{\text{th}}}} @@ at N = N_th, where φ′ = 0
+  </pre>
+  <p data-pid="ec13bc">The light peaks just as the atoms fall through the threshold, and goes on emptying them below it until the light dies. Where it dies, φ = 0 again, and that gives the share of the store the pulse takes. The pulse’s energy over its peak power gives its length, in units of the keeping time.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Nᵢ = 3 N_th">
+\varphi_{\max} = (2 - \ln 3)\,N_{\text{th}} \approx 0.90\,N_{\text{th}} @@ 
+3 - n_f = \ln\tfrac{3}{n_f}:\ n_f \approx 0.18 @@ n_f in units of N_th
+\text{taken: } \tfrac{3 - 0.18}{3} \approx 94\% @@ of the store
+\htmlClass{new}{\text{length} \approx \tfrac{2.82}{0.90}\,\tau \approx 3\tau} @@ energy over peak power
+  </pre>
+  <p data-pid="bbaa5a">Store-and-release technique: <b>block the cavity while pumping so the upside-down atoms climb to Nᵢ far above threshold, then open it; in the burst the light obeys dφ/dN = −1 + N_th/N, so φ = Nᵢ − N + N_th ln(N/Nᵢ), peaking at N = N_th and ending where φ returns to 0; the higher Nᵢ is over N_th, the more of the store is taken and the shorter the pulse, a few keeping times long.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·phys4.4.1</span><span class="ph understand">understand</span>Why does the light in a released burst peak exactly as the stored atoms fall through the threshold number, and why does it keep emptying them after that?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24phys45">
+  <h2 class="sthead"><span class="stno">24phys45</span>Peak Power and the Damage Limit</h2>
+  <p data-pid="ffc252">Mike’s pulse carries 0.10 J in about 10 ns. Energy over length is the peak power. Focused by a lens to a spot 0.2 mm across, the energy per area, from here on the <i>fluence</i>, is far more than any surface can take; the centre of a smooth round beam carries about twice the spot’s average.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one pulse">
+P = \tfrac{0.10 \text{ J}}{10^{-8} \text{ s}} = 10^7 \text{ W} @@ ten megawatts, for ten billionths
+\text{spot area} = \pi (0.01 \text{ cm})^2 \approx 3.1 \times 10^{-4} \text{ cm}^2 @@ 
+\htmlClass{new}{\text{fluence} \approx \tfrac{0.10}{3.1 \times 10^{-4}} \approx 320 \text{ J/cm}^2} @@ the average over the spot
+  </pre>
+  <p data-pid="1ba78b">A good mirror coating takes about 20 J/cm² from pulses of this length before it is marked, and the limit falls roughly as the square root of the pulse length for pulses of a few billionths of a second (not yet revisited). So every mirror and window the beam crosses must see it spread wide enough, with room to spare.</p>
+  <pre class="lines" data-k="ember" data-label="this page: how wide on the mirrors">
+\text{area} \ge \tfrac{2 \times 0.10}{20} = 0.01 \text{ cm}^2 @@ twice the average at the centre
+\htmlClass{new}{\text{width} \ge \sqrt{\tfrac{4 \times 0.01}{\pi}} \approx 1.1 \text{ mm}} @@ and wider still, for margin
+  </pre>
+  <p data-pid="bec90d">A diode laser can make a short pulse without a shutter: a sudden strong current raises the atoms far past threshold before the light has time to build, and the light then empties them in one spike, the same burst as footing 4. To reach still larger pulses, a weak pulse is trapped in a second pumped cavity for many round trips and switched out when it has grown. And a long rod with a high gain cannot store without limit: its own glow, amplified along its length, empties it first.</p>
+  <p data-pid="07a618">Peak-power technique: <b>a pulse’s peak power is its energy over its length and its fluence is its energy over its area, about twice the average at the centre of a smooth round beam; each surface it crosses has a damage limit that falls with shorter pulses, so the beam must be spread wide enough on every mirror and window, and focused small only where it is meant to act.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·phys4.5.1</span><span class="ph understand">understand</span>Why does the same pulse energy that is safe on a wide mirror mark a surface at a focus, and how is the needed beam width found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24phys46">
+  <h2 class="sthead"><span class="stno">24phys46</span>How Tightly a Beam Focuses</h2>
+  <p data-pid="861663">Sarah measures her laser’s beam, 1.064 μm light, with a scanning slit at its narrowest point and 1 m and 2 m beyond. The narrowest possible beam of half-width w₀ spreads at the angle λ/(πw₀); why is carried by rung 27. A real beam spreads M² times faster, and its half-width squared grows as a hyperbola’s. Against the square of the distance, the square of the half-width is a straight line.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s beam, half-widths in mm">
+w^2 = w_0^2 + \Big(\tfrac{M^2\lambda}{\pi w_0}\Big)^2 z^2 @@ a line in z²
+z = 0, 1, 2:\ w = 0.50,\ 1.13,\ 2.09 @@ measured
+w^2 = 0.25,\ 1.28,\ 4.38:\ \text{slope} \approx 1.03 \text{ mm}^2/\text{m}^2 @@ straight line (8)
+\htmlClass{new}{M^2 = \tfrac{\pi w_0 \theta}{\lambda} = \tfrac{\pi \times 0.50 \times 1.016}{1.064} \approx 1.5} @@ θ = √1.03 mrad
+  </pre>
+  <p data-pid="d8d617">From here on, M² is the beam’s <i>spread number</i>: 1 for the best beam, never less, and larger for worse. If the narrowest point is not known, fit w² as a quadratic in z through three or more widths. A lens of focal length f, receiving a beam of half-width W, focuses it to a spot M² times wider than the best beam would make, so its brightness at the focus is M⁴ times less.</p>
+  <pre class="lines" data-k="ember" data-label="this page: focusing, f = 100 mm, W = 2 mm">
+w_f = \tfrac{M^2 \lambda f}{\pi W} = \tfrac{1.5 \times 0.001064 \times 100}{\pi \times 2} @@ 
+\htmlClass{new}{w_f \approx 0.025 \text{ mm, against } 0.017 \text{ for } M^2 = 1} @@ brightness 1/2.25 of the best
+  </pre>
+  <p data-pid="1a54a9">Other beams are made for other jobs: a flat-topped beam for even heating, which changes shape as it travels; a beam whose narrow core stays narrow over a long way, at the cost of rings round it; and several beams held in step and joined into one. Each is judged by how much brightness reaches where it is needed.</p>
+  <p data-pid="0212e6">Spread-number technique: <b>measure a beam’s half-width at several distances; its square is w₀² + (M²λ/(πw₀))²z², a straight line in z² from the narrowest point, so the slope gives the spread angle and M² = πw₀θ/λ, at least 1; a lens of focal length f then focuses a beam of half-width W to M²λf/(πW), and the brightness at the focus falls as M⁴.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·phys4.6.1</span><span class="ph understand">understand</span>Why is the square of a beam’s half-width a straight line in the square of the distance from its narrowest point, and what does the slope give?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24phys47">
+  <h2 class="sthead"><span class="stno">24phys47</span>Moves to Watch Out For</h2>
+  <p data-pid="736b26">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{heat it enough and light will gain}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; every temperature leaves fewer atoms above; gain needs a pump to turn them upside down (24phys41)
+\text{a brighter flash gives a longer fade}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the fade’s time depends only on the losses, not its size (24phys42)
+\text{pump twice as hard, twice the output}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only the pump above threshold goes into light (24phys43)
+\text{the more the mirror lets out, the more output}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; letting out raises the threshold; the best share is √(g₀L) − L (24phys43)
+\text{the burst stops at the threshold number}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the light peaks there and goes on emptying the store below it (24phys44)
+\text{damage set by peak power alone}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it is the energy per area, with the limit falling for shorter pulses (24phys45)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·phys4.7.1</span><span class="ph understand">understand</span>Which move above counts all the pump as making light, and what share of it actually does?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">24·phys4.8.1</span><span class="tagq">do</span>Choose a gain at low light and an inside loss, find the output mirror that gives most, and find how much output is lost by choosing one twice as large.</div>
+  <div class="chq"><span class="chid">24·phys4.8.2</span><span class="tagq">make</span>Make up a starting store as a multiple of the threshold number, find the share of it a released burst takes and the pulse length in keeping times, and check the share by putting it back in the equation for the end.</div>
+  <div class="chq"><span class="chid">24·phys4.8.3</span><span class="tagq">converse</span>A laser above threshold gives an output in a straight line in the pump. Decide whether an output that is a straight line in the pump proves the gain is clamped, and give a reason.</div>
+  <div class="chq"><span class="chid">24·phys4.8.4</span><span class="tagq">edge</span>Say what the released burst gives as the starting store comes down to just above the threshold number, for the share taken and for the pulse length.</div>
+  <div class="chq"><span class="chid">24·phys4.8.5</span><span class="tagq">open</span>A real beam focuses M² times wider than the best. Say what you would measure first to find where a beam’s extra spread comes from, and how you would test a fix.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r24phys3.html">← 24·phys3 · how does light fade and spread over many bounces?</a><a href="r24phys5.html">24·phys5 · how do daughters build up from a decaying parent? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="e1f0b5">The three rates are <b>absorption</b>, <b>spontaneous emission</b> and <b>stimulated emission</b>, and A, B and B′ the <b>Einstein coefficients</b>; with states of several kinds the weights carry <b>degeneracies</b> g₁ and g₂. Upside-down atoms are a <b>population inversion</b>, the pump is <b>laser pumping</b> and the atoms the <b>active laser medium</b> or <b>gain medium</b>. The fade between mirrors is <b>cavity ring-down</b>, its use <b>cavity ring-down spectroscopy</b>, and the keeping time the <b>ring-down time</b> or <b>photon lifetime</b>. The two statements are the <b>laser rate equations</b>; the threshold is the <b>lasing threshold</b>, the clamping <b>gain clamping</b>, the slope share the <b>slope efficiency</b>, the gain per trip the <b>round-trip gain</b>, the best output mirror the <b>optimum output coupling</b> and its share the <b>coupling parameter</b>. Holding and releasing the store is <b>Q-switching</b>, done with a <b>Pockels cell</b> or an <b>acousto-optic modulator</b>; the sudden current is <b>gain switching</b>, the trapped weak pulse <b>regenerative amplification</b>, and the rod emptied by its own amplified glow <b>amplified spontaneous emission</b>. The marking limit is the <b>laser damage threshold</b>, and in diodes <b>catastrophic optical damage</b>; fluence and peak power keep those names; making ever stronger lasers is <b>laser power scaling</b>. The spread number is the <b>M² factor</b> or <b>beam quality factor</b>, the best beam a <b>Gaussian beam</b>, its narrowest point the <b>beam waist</b>; the flat beam is a <b>top-hat beam</b>, the long narrow core a <b>Bessel beam</b>, beams joined in step <b>coherent beam combining</b>, one way of doing it in one cavity a <b>Talbot cavity</b>; the measuring rule is in the standard <b>ISO 11146</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="3bb28d">Albert Einstein introduced the A and B coefficients in 1916 and 1917. Theodore Maiman made the first laser, of ruby, in 1960. Robert Hellwarth proposed Q-switching in 1961, and he and Fred McClung made it work in 1962. Anthony O’Keefe and David Deacon introduced cavity ring-down spectroscopy in 1988. Anthony Siegman proposed the M² factor around 1990. Durnin and his colleagues showed the long narrow core of a Bessel beam in 1987.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

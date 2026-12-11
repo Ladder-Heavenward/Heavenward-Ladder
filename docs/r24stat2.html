@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>24·stat2 · What Does Surviving So Far Say About Surviving Longer?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r24space.html">← 24·space where can a spacecraft park?</a><a href="r24strc2.html">next: 24·strc2 how do long thin members bend, buckle and lean? →</a></p>
+  <div class="tags"><span class="tag vcls">risk and reliability</span><span class="tag stat">24·stat2 · statistics</span></div>
+  <h1>What Does Surviving So Far Say About Surviving Longer?</h1>
+  <p data-pid="6b5a64">What does surviving so far say about surviving longer? A part with a steady hazard has learned nothing by lasting: its next year is a new part’s next year (24stat2). A worn part that has lasted has used up some of its life. And a book that has stayed in print for fifty years is likelier to be in print in another fifty than one printed last spring. This page reads the average life as the area under 24stat1’s survival curve, finds the life still to come at each age, shows how a mixed group’s hazard falls although no member’s does, shares the failures out between rival causes, tests whether two curves differ, and stretches the time axis to carry a hot test back to a cool working life.</p>
+  <p class="gesture" data-pid="08098c">Keep the curve S(t) in view, the share still going. Its area is the average life, and the area beyond t, over S(t), is the life still to come at t. When the group is mixed, or the ways out compete, the curve of the whole is not the curve of any one member: weigh by who is still there. When a condition makes everything happen faster, it stretches the time axis, and logs of times turn the stretch into a line.</p>
+</header>
+
+<section class="class step" data-step="24stat21">
+  <h2 class="sthead"><span class="stno">24stat21</span>The Average Life Is the Area Under the Curve</h2>
+  <p data-pid="e48c13">Jean rolls a die until a six comes. The chance she is still rolling at the start of roll k is (5/6) to the power k − 1, and 15stat31 says she needs 6 rolls on average. Add the chances of still rolling, roll by roll: the geometric sum (15i) gives the same 6.</p>
+  <pre class="lines" data-k="ember" data-label="this page: still rolling, added">
+P(X \ge k) = (5/6)^{k-1} @@ still rolling at roll k
+\textstyle\sum_{k \ge 1} (5/6)^{k-1} = \dfrac{1}{1 - 5/6} @@ the geometric sum (15i)
+\htmlClass{new}{= 6 = \text{the average count}} @@ as 15stat31 found
+  </pre>
+  <p data-pid="8836ae">Why: a count of k is counted once in each of the sums P(X ≥ 1), P(X ≥ 2), up to P(X ≥ k), so the sum of those chances counts each value k times, weighted by its chance. That is the average (5stat3). For a waiting time, parts (16e) do the same job: the density is −S′, and the end term tS(t) goes to 0 when the average exists.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the same for a time">
+\textstyle\int_0^\infty t\,(-S\prime)\,dt @@ the average time
+= \big[-tS\big]_0^\infty + \textstyle\int_0^\infty S\,dt @@ parts (16e)
+\htmlClass{new}{= \textstyle\int_0^\infty S(t)\,dt} @@ when tS(t) goes to 0
+  </pre>
+  <p data-pid="f5dc8c">Area technique: <b>for a count that is never negative the average is the sum of the chances P(X ≥ k) over k from 1 up, and for a waiting time it is the area under the still-going curve S(t).</b> So 24stat2’s average life 1/h was this area for one curve; a worn part whose curve falls in a straight line from 1 to 0 at time T has average T/2, read off as a triangle.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·stat2.1.1</span><span class="ph understand">understand</span>Why is the average of a count that is never negative the sum of the chances of reaching each value, and what is the matching area for a waiting time?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24stat22">
+  <h2 class="sthead"><span class="stno">24stat22</span>The Life Still to Come, at Each Age</h2>
+  <p data-pid="2480d0">Claire keeps a bookshop. Of the titles in print, she notices, those that have lasted longest tend to last longest still. Take a made-up but typical rule for titles that have lasted at least a year: the share still in print at t years is 1/t².</p>
+  <p data-pid="5ae68b">From here on, the <i>life still to come</i> e(t) is the average further time of those still going at t. Only the curve beyond t matters, scaled by the share there: e(t) is the area under S beyond t, over S(t), by the area technique applied to the survivors.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three shapes of curve">
+e(t) = \tfrac{1}{S(t)}\textstyle\int_t^\infty S(u)\,du @@ the survivors’ own area
+S = e^{-ht}:\ e(t) = 1/h @@ no ageing (24stat2)
+S = 1 - t/T:\ e(t) = (T - t)/2 @@ wearing out: falls with age
+S = (t_0/t)^a:\ \textstyle\int_t^\infty \dfrac{t_0^a}{u^a}\,du = \dfrac{t_0^a\,t^{1-a}}{a - 1} @@ a power tail, a > 1 (16c)
+\htmlClass{new}{e(t) = \dfrac{t}{a - 1}} @@ grows in proportion to age
+  </pre>
+  <p data-pid="13a646">For Claire’s titles a = 2: a title in print for 10 years can expect 10 more, one in print for 40 years 40 more. The hazard of a power tail is a/t (24stat1), falling with age, so lasting is evidence of sturdiness. 17stat5 warns how hard such tails are to pin down from data.</p>
+  <p data-pid="425e25">Grows-with-age technique: <b>the life still to come at age t is the area under the survival curve beyond t, over the share still going at t; it stays fixed for a steady hazard, falls for things that wear out, and grows in proportion to age, as t/(a − 1), when the curve has a power tail (t₀/t)^a.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·stat2.2.1</span><span class="ph understand">understand</span>How is the life still to come found from the survival curve, and how does it change with age for a steady hazard, for wearing out and for a power tail?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24stat23">
+  <h2 class="sthead"><span class="stno">24stat23</span>A Mixed Group’s Hazard Falls</h2>
+  <p data-pid="3df661">Randy buys a box of lamps from two makers, unmarked. Six in ten are sturdy, with a steady hazard of 0.1 a year; four in ten are frail, with a steady hazard of 1 a year. No lamp ages. Yet the box’s hazard falls year by year.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s box">
+S(t) = 0.6\,e^{-0.1t} + 0.4\,e^{-t} @@ each kind its own curve
+h_{\text{box}} = \dfrac{0.1 \cdot 0.6e^{-0.1t} + 1 \cdot 0.4e^{-t}}{S(t)} @@ h = −S′/S (24stat1)
+t = 0:\ 0.46,\ \ t = 2:\ 0.19 @@ the frail leave first
+\htmlClass{new}{t = 5:\ 0.107 \to 0.1} @@ only the sturdy are left
+  </pre>
+  <p data-pid="b03dc9">15stat32 found this for tries: those still waiting have the poorer chances. The new step is that the box’s hazard is a weighted mean (5stat6) of the members’ hazards, and the weights are the shares of each kind among those still going, which shift toward the sturdy as the frail fail.</p>
+  <p data-pid="113fb8">Mixed-hazard technique: <b>the hazard of a mixed group is the mean of its members’ hazards, weighted by their shares among those still going; since the frail leave first, the group’s hazard falls even when no member’s does, and a falling hazard in data may mean a mixed group, not parts that improve with age.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·stat2.3.1</span><span class="ph understand">understand</span>Why does the hazard of a mixed group fall over time even when every member’s hazard is steady?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24stat24">
+  <h2 class="sthead"><span class="stno">24stat24</span>Rival Ways Out</h2>
+  <p data-pid="b93a92">Terry runs a fleet of pumps. A pump leaves service when its seal fails, at a steady hazard of 0.2 a year, or when its motor fails, at 0.3 a year, whichever comes first. A pump whose motor has gone will never have a seal failure. What share of pumps end by the seal within 5 years?</p>
+  <p data-pid="df7579">From here on, the <i>share by a cause</i> by time t is the share of the whole group whose end came by that cause before t. While still going, a pump faces both hazards, so the curve still going falls at their sum (24stat2). In each short time, the seal takes its hazard’s share of those still going: add that up.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s pumps over five years">
+S(t) = e^{-(0.2 + 0.3)t} @@ both ways out at once
+F_{\text{seal}}(t) = \textstyle\int_0^t 0.2\,S(u)\,du @@ the seal’s take, added up
+= \tfrac{0.2}{0.5}\big(1 - e^{-0.5t}\big) @@ area by antiderivative (16c)
+\htmlClass{new}{F_{\text{seal}}(5) \approx 0.37} @@ the share by the seal
+  </pre>
+  <p data-pid="f803dd">The tempting answer treats motor failures as pumps that left early, as in 24stat4, and gives 1 − e^{−0.2 · 5} ≈ 0.63. That answers a different question: the share that would fail by the seal if motors never failed. Done for both causes it gives 0.63 and 0.78, which add to more than 1.</p>
+  <p data-pid="f3fc90">Rival-cause technique: <b>when an end by one cause removes the chance of the others, the share ending by a cause by time t is the area up to t of that cause’s hazard times the share still going from every cause; treating the other causes as leaving early overstates it, and the shares by each cause add to the share gone.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·stat2.4.1</span><span class="ph understand">understand</span>Why does treating rival causes as early leavers overstate the share ending by one cause, and how is that share found instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24stat25">
+  <h2 class="sthead"><span class="stno">24stat25</span>Do Two Curves Differ?</h2>
+  <p data-pid="caa4d9">Mike tests bearings with two greases, six with each, and stops at 15 weeks. With the old grease they fail at weeks 2, 4, 5, 7 and 8, and one is still turning when it is taken off at 11. With the new grease they fail at 6, 9, 12 and 14; one is taken off at 10 and one is still turning at 15. Is the new grease better, or was it luck?</p>
+  <p data-pid="eb1aeb">At each failure, if the greases were alike, the failure would fall on an old-grease bearing with a chance equal to its share of those still turning. From here on, the <i>expected</i> count is that share, added over the failures; compare it with the <i>seen</i> count.</p>
+  <pre class="lines" data-k="ember" data-label="this page: old grease, seen against expected">
+\tfrac{6}{12} + \tfrac{5}{11} + \tfrac{4}{10} + \tfrac{3}{9} @@ weeks 2, 4, 5, 6
++\ \tfrac{3}{8} + \tfrac{2}{7} + \tfrac{1}{6} \approx 2.52 @@ weeks 7, 8, 9; none left after
+\text{seen} - \text{expected} = 5 - 2.52 = 2.48 @@ more failures than chance gives
+\text{spread}^2 \approx 1.54 @@ added over the failures
+\htmlClass{new}{2.48 / \sqrt{1.54} \approx 2.0} @@ a standard score (8stat6)
+  </pre>
+  <p data-pid="4ebdeb">Each failure’s spread is that of a draw from a known bag without putting back: with n turning, n₁ of them old, and d failing, it is d(n₁/n)(1 − n₁/n)(n − d)/(n − 1). Two spreads from the middle is reached by luck about one time in twenty (15stat7). Rung 30 carries the square of this score as a count in cells.</p>
+  <p data-pid="a40280">Seen-against-expected technique: <b>to compare two survival curves, at each failure give one group its share of those still in view as the expected failures, add seen less expected over all failures, add the spreads, and read the sum over the root of the summed spread as a standard score.</b> Leavers count while in view, as in 24stat4.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·stat2.5.1</span><span class="ph understand">understand</span>How are two survival curves compared by seen and expected failures, and what makes the result a standard score?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24stat26">
+  <h2 class="sthead"><span class="stno">24stat26</span>A Stretch of the Time Axis</h2>
+  <p data-pid="b95d83">Evita finds that glue joints kept in a hot room fail in the same pattern as joints in a cool room, only sooner: every time in the cool room’s record is twice the matching time in the hot room’s. The hot curve is the cool curve squeezed toward 0.</p>
+  <p data-pid="ff276e">From here on, a <i>stretch factor</i> φ is the number that every time on one curve is multiplied by to give the other: S₁(t) = S₀(t/φ). Medians, quartiles and the average all scale by φ, so on a log scale (17) every one moves by the same step, ln φ. A stretch is a line in log time.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a stretch against a ratio">
+S_1(t) = S_0(t/\varphi) @@ a stretch of time
+h_1(t) = h_0(t/\varphi)/\varphi @@ slope of ln S by the chain (13e)
+S_0 = \dfrac{1}{1 + (t/\alpha)^k}:\ \dfrac{h_0}{h_1} \to \varphi^{k} \text{ early},\ 1 \text{ late} @@ hazard rises, then falls
+\htmlClass{new}{\ln T_1 = \ln T_0 + \ln\varphi} @@ every time moves the same step in logs
+  </pre>
+  <p data-pid="e9b913">24stat5’s fixed ratio multiplies the hazard and leaves time alone; a stretch moves time and leaves the shape alone. For the curve 1/(1 + (t/α)^k), whose hazard rises and then falls, a stretch gives a hazard ratio that drifts from φ^k toward 1, so no fixed ratio fits. Only for curves of the form e^{−ct^k} are the two models one.</p>
+  <p data-pid="583058">Stretch technique: <b>a condition that makes everything happen faster by a factor φ stretches the survival curve, S₁(t) = S₀(t/φ), so every time in the record moves by ln φ on a log scale and the log of time is a line in the condition; it differs from a fixed hazard ratio except for curves of the form e^{−ct^k}.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·stat2.6.1</span><span class="ph understand">understand</span>What does it mean for a condition to stretch the time axis, and how does a stretch differ from a fixed ratio of hazards?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24stat27">
+  <h2 class="sthead"><span class="stno">24stat27</span>Hot Tests Carried Back to Cool Work</h2>
+  <p data-pid="7aba7a">Sarah must say how long a capacitor lasts at 45 °C, where it would take years to find out. She runs batches at 85, 105 and 125 °C and finds the median lives 5300, 1530 and 500 hours. Heat stretches time by 17chem71’s barrier law: the log of the life is a line in one over the kelvin temperature.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s capacitors">
+\ln L = c + \dfrac{E_a}{R\,T} @@ the barrier law (17chem71)
+\dfrac{\ln 5300 - \ln 500}{1/358 - 1/398} = \dfrac{2.36}{0.000281} \approx 8410 @@ slope from the outer two
+378 \text{ K}:\ 6.215 + 8410 \times 0.000133 \approx 7.33 @@ checks 1530 (e⁷·³³)
+318 \text{ K}:\ 6.215 + 8410 \times 0.000632 \approx 11.53 @@ carried back to 45 °C
+\htmlClass{new}{L \approx 101\,000 \text{ h} \approx 11.5 \text{ years}} @@ and E_a ≈ 70 kJ per mole
+  </pre>
+  <p data-pid="9227ff">The middle batch checks the line; with only two it could not be checked. The carry back is long, from 2.5 to 3.1 on the axis of 1000/T, so a small error in the slope grows large. And it assumes the same way of failing at every temperature: a hot test that melts a seal tells nothing about a cool part that dries out. Load or voltage is carried back the same way with a power rule, a line on log paper as in 17strc21.</p>
+  <p data-pid="983635">Hot-test technique: <b>run batches at several raised stresses, find a typical life at each, fit the life’s log as a line in the stress’s measure, one over the kelvin temperature for heat or the log of the load for a power rule, check it on a batch not used in the fit, and carry it back to working conditions, trusting it less the further it is carried and only while the way of failing is the same.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·stat2.7.1</span><span class="ph understand">understand</span>How is a life at working conditions found from tests at raised stress, and what must stay true for the carry back to be trusted?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24stat28">
+  <h2 class="sthead"><span class="stno">24stat28</span>Moves to Watch Out For</h2>
+  <p data-pid="1198f4">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{average life} = \text{the time when half are gone}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the average is the area under S; the median is where S is a half (24stat21)
+\text{it has lasted long, so it is due to fail}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; that holds only for wearing out; with a power tail the life still to come grows with age (24stat22)
+\text{the group’s hazard falls, so each part improves}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a mixed group’s hazard falls as the frail leave (24stat23)
+\text{share by a cause} = 1 - e^{-h_{\text{cause}}t}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the other causes remove the chance; weigh by the share still going (24stat24)
+\text{compare the two curves only at the last week}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it throws away every earlier failure; add seen less expected at each one (24stat25)
+\text{carry a hot test back by a line through two points}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; check the line on a third batch, and check the way of failing first (24stat27)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·stat2.8.1</span><span class="ph understand">understand</span>Which move above treats rival causes of failure as early leavers, and what does it overstate?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">24·stat2.9.1</span><span class="tagq">do</span>Find the average life and the life still to come at every age for a part whose survival curve falls as a straight line to zero, and say how long a part halfway through that time can expect.</div>
+  <div class="chq"><span class="chid">24·stat2.9.2</span><span class="tagq">make</span>Make a mixed group of two kinds with steady hazards, and find the age by which its hazard is within a tenth of the sturdier kind’s.</div>
+  <div class="chq"><span class="chid">24·stat2.9.3</span><span class="tagq">converse</span>A steady hazard gives a life still to come that never changes. Decide whether a life still to come that never changes must come from a steady hazard.</div>
+  <div class="chq"><span class="chid">24·stat2.9.4</span><span class="tagq">edge</span>Find what happens to the life still to come of a power tail when the tail’s power falls to one or below, and say what that means for the average.</div>
+  <div class="chq"><span class="chid">24·stat2.9.5</span><span class="tagq">open</span>A falling hazard in data may come from a mixed group or from members that really improve with age. Say what records could tell the two apart, and whether any record of one ending per member can.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r24space.html">← 24·space · where can a spacecraft park?</a><a href="r24strc2.html">24·strc2 · how do long thin members bend, buckle and lean? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="6abcc0">The area technique is the <b>tail-sum formula</b> for an <b>expected value</b>, and the area under S the <b>mean lifetime</b>. The life still to come is the <b>mean residual life</b>, and its growth with age under a power tail the <b>Lindy effect</b>; the power tail is a <b>Pareto</b> tail. A mixed group of hidden kinds is <b>frailty</b> or <b>unobserved heterogeneity</b> in <b>duration models</b>. Rival ways out are <b>competing risks</b>, and the share by a cause the <b>cumulative incidence function</b>; one minus the product of 24stat4 with other causes treated as leaving early is the biased estimate it replaces. Seen against expected is the <b>log-rank test</b>, also the <b>Mantel-Cox test</b>; its spread is that of the <b>hypergeometric distribution</b>, and its square is read on the <b>chi-squared distribution</b>. A stretch of time is the <b>accelerated failure time model</b>, and 1/(1 + (t/α)^k) the <b>log-logistic distribution</b>; e^{−ct^k} is the <b>Weibull distribution</b>, the one family that is both a stretch and a fixed hazard ratio. Hot tests carried back are <b>accelerated life testing</b>, the barrier law there the <b>Arrhenius</b> model, and the power rule the <b>inverse power law</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="4d8d75">Nathan Mantel proposed the seen-against-expected test in 1966, and Richard and Julian Peto named it the log-rank test in 1972. Major Greenwood and G. Udny Yule studied mixed groups with different chances in 1920, and James Vaupel, Kenneth Manton and Eric Stallard named frailty in 1979. The share by a cause goes back to work on rival causes by Daniel Bernoulli in 1760; Jason Fine and Robert Gray gave its standard model in 1999. The Lindy effect was named by Albert Goldman in 1964 after a New York delicatessen, and given its power-law form by Benoit Mandelbrot in 1982 and Nassim Nicholas Taleb in 2012. Svante Arrhenius gave the barrier law in 1889.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

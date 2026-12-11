@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>29·math9 · What Shape Does a Soap Film or Balloon Take?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r29math8.html">← 29·math8 what is the best way to pack coins in a tray?</a><a href="r29mech3.html">next: 29·mech3 how does a power station squeeze out more work? →</a></p>
+  <div class="tags"><span class="tag vcls">analysis and calculus</span><span class="tag math">29·math9 · mathematics</span></div>
+  <h1>What Shape Does a Soap Film or Balloon Take?</h1>
+  <p data-pid="9d012d">What shape does a soap film or balloon take? A paper bag blown up and sealed, a foil party balloon made of two flat discs, a drop of water held between two rings and a soap film stretched on a bent wire all settle into the shape that does best at something: most volume for the sheet they have, or least area for the volume or the edge they must hold. This page estimates the bag with a fitted rule (15), finds the foil balloon with 29g1’s best-path equation and 28g2’s price, finds every spun surface of one average bend by rolling a conic along a line with 29p1’s no-x technique, and builds soap films without any symmetry from two functions with complex slopes (26d, 26e).</p>
+  <p class="gesture" data-pid="a23064">Say what the surface is trying to do, and what holds it back. A sheet that cannot stretch holds the most it can for its length; a surface with a pull in it holds the least area for what it must enclose. Write the best-path equation with a price for the side condition; the price turns out to be the pressure, and the shape is the curve that keeps the no-x quantity fixed.</p>
+</header>
+
+<section class="class step" data-step="29math91">
+  <h2 class="sthead"><span class="stno">29math91</span>A Flat Bag Blown Up</h2>
+  <p data-pid="83b8ef">Joy seals a square paper bag of side 20 cm on all four edges, blows it up through a straw and tapes the hole. Paper hardly stretches; it creases and puckers instead. How much air can the bag hold at most? First guess: let the middle bulge into a round tube. Its two faces together go 40 cm round it, and the tube is 20 cm long.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the tube guess">
+2\pi R = 2w \Rightarrow R = \tfrac{w}{\pi} @@ both faces go round
+V \approx \pi R^2 h = \tfrac{h\,w^2}{\pi} @@ width w, length h
+\htmlClass{new}{w = h = 20 \text{ cm}:\ V \approx 2546 \text{ cm}^3} @@ too much
+  </pre>
+  <p data-pid="6ec14d">The guess is too big: each end of the bag must close flat along its seam, so the tube pinches there and loses volume. A fitted rule (15) takes off a loss for the two pinched ends that is near 0.142 w³ for a long bag and fades for a short one.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the fitted rule">
+V \approx w^3\Big(\tfrac{h}{\pi w} - 0.142\,(1 - 10^{-h/w})\Big) @@ 
+h = w:\ V \approx (0.318 - 0.128)\,w^3 = 0.190\,w^3 @@ the square bag
+w = 20:\ V \approx 1524 \text{ cm}^3 @@ about 1.5 litres
+\htmlClass{new}{h = 3w:\ 7639 - 1136 \approx 6503 \text{ cm}^3} @@ tube less two ends
+  </pre>
+  <p data-pid="686907">Pinched-tube technique: <b>a sealed bag of flat sheets that do not stretch, width w and length h, holds less than the tube its faces would roll into, h w²/π, because each end must pinch flat to its seam; a fitted rule takes off a loss near 0.142 w³ for a long bag, fading for a short one, and gives about 0.19 w³ for a square.</b> Careful computer searches find a little more for the square, so the rule is an estimate and not a ceiling.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·math9.1.1</span><span class="ph understand">understand</span>Why does a sealed bag of flat sheets hold less than the tube its faces would roll into, and what does a fitted rule take off?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29math92">
+  <h2 class="sthead"><span class="stno">29math92</span>Two Discs Sealed at the Rim</h2>
+  <p data-pid="0b67aa">Randy’s party balloon is two flat discs of foil, each of radius a, sealed round the rim and filled with gas. Foil does not stretch: each line from the centre to the rim keeps its length a, while the circles round the centre shrink by puckering. Take the top half’s profile z(x), from the centre x = 0 to the rim at x = r. Both halves hold 2∫ 2πx z dx, and the profile has length a. So this is a best path with a side condition: 29g1’s equation, used on the volume less a price λ times the length (28g2).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the best profile">
+L = 4\pi x\,z - \lambda\sqrt{1 + p^2} @@ volume less price times length
+\tfrac{d}{dx}\Big(\tfrac{-\lambda p}{\sqrt{1 + p^2}}\Big) = 4\pi x @@ the best-path equation (29g1)
+\tfrac{p}{\sqrt{1 + p^2}} = -\tfrac{x^2}{k^2} @@ flat at the centre, so no constant
+\text{straight down at the rim: } k = r @@ no ridge at the seam
+\htmlClass{new}{z^{\prime} = -\tfrac{x^2}{\sqrt{r^4 - x^4}}} @@ the profile
+  </pre>
+  <p data-pid="4c5cc7">The rim’s place is free. If the two halves met at a slant they would make a ridge, and rounding off a ridge holds more for the same foil, so the best profile turns straight down at the rim. From here on, a <i>root-of-four total</i> is a total such as ∫ dt/√(1 − t⁴), which no function of the earlier rungs undoes; it is found by adding slivers (15).</p>
+  <pre class="lines" data-k="ember" data-label="this page: size and volume">
+a = \int_0^r \tfrac{r^2\,dx}{\sqrt{r^4 - x^4}} = r\int_0^1 \tfrac{dt}{\sqrt{1 - t^4}} @@ length of the profile
+a \approx 1.3110\,r,\ \ \text{thickness} \approx 1.1981\,r @@ root-of-four totals
+V = 2\pi r^3 \int_0^1 \tfrac{t^4\,dt}{\sqrt{1 - t^4}} @@ by parts (16)
+\big(t\sqrt{1 - t^4}\big)^{\prime} = \tfrac{1 - 3t^4}{\sqrt{1 - t^4}} @@ so the t⁴ total is a third
+V = \tfrac{2\pi}{3}\,a\,r^2 \approx 2.746\,r^3 @@ 
+\htmlClass{new}{a = 50:\ r \approx 38.1,\ V \approx 152 \text{ litres}} @@ in cm, then litres
+  </pre>
+  <p data-pid="2f18be">Unstretched-disc technique: <b>two flat discs of radius a, sealed at the rim and filled without stretching, take the volume-best profile of fixed length, z′ = −x²/√(r⁴ − x⁴), flat at the centre and straight down at the rim; its rim radius is r = a/1.3110 ≈ 0.763a, its thickness about 1.198r and its volume (2π/3) a r², the numbers coming from root-of-four totals.</b> A sphere as wide would hold half as much again.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·math9.2.1</span><span class="ph understand">understand</span>Why does an envelope of two sealed flat discs come out flat in the middle and upright at the rim, and why are its sizes found by adding slivers?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29math93">
+  <h2 class="sthead"><span class="stno">29math93</span>Rolling an Ellipse Along the Axis</h2>
+  <p data-pid="8807bd">Evita holds a drop of water as a bridge between two small rings. The surface pulls (21chem71), and where it has two main bends κ₁ and κ₂ (29e3) the pressure inside beats the outside by γ(κ₁ + κ₂). From here on, a surface’s <i>average bend</i> is H = (κ₁ + κ₂)/2. In a small drop the pressure is the same throughout, so H is the same all over: Δp = 2γH. For a sphere this is 21chem71’s 2γ/R.</p>
+  <p data-pid="9b061c">The same surface is the one of least area holding a fixed volume. For a curve y(x) spun about the axis, area less a price times volume has no x in it, and 29p1’s no-x technique gives a kept quantity; the price is H. Delaunay found the curves by rolling: roll an ellipse with half-axes α and b along the axis and follow one focus.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the focus of a rolling ellipse">
+L = y\sqrt{1 + p^2} - H y^2 @@ area less price times volume
+\tfrac{y}{\sqrt{1 + y^{\prime 2}}} - H y^2 = c @@ the no-x technique (29p1)
+\tfrac{y}{\sqrt{1 + y^{\prime 2}}} = d_1 \cos\theta @@ the focus turns about the touching point
+\cos\theta = \tfrac{d_1}{r_1} = \tfrac{d_2}{r_2} = \tfrac{d_1 + d_2}{2\alpha} @@ mirror property; r₁ + r₂ = 2α (18e2)
+d_1 d_2 = b^2 @@ foci to a touching line (18h4)
+\htmlClass{new}{\tfrac{y}{\sqrt{1 + y^{\prime 2}}} = \tfrac{y^2 + b^2}{2\alpha}} @@ d₁ = y
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s bridge">
+H = \tfrac{1}{2\alpha},\ \ c = \tfrac{b^2}{2\alpha} @@ matched with the kept quantity
+\alpha = 5,\ b = 4 \text{ mm}:\ y = \alpha \pm \sqrt{\alpha^2 - b^2} @@ where y′ = 0
+\text{neck } 2 \text{ mm},\ \text{bulge } 8 \text{ mm} @@ 
+\htmlClass{new}{\Delta p = 2\gamma H = 2 \times 0.072 \times 100 = 14.4 \text{ Pa}} @@ H = 100 per metre
+  </pre>
+  <p data-pid="309e2e">Rolled-conic technique: <b>a spun surface has one average bend H all over exactly when its curve keeps y/√(1 + y′²) − Hy² fixed, the best-path equation for least area at fixed volume, with the price set by the pressure, Δp = 2γH; the focus of an ellipse rolled along the axis traces such a curve, with H = 1/(2α) and c = b²/(2α).</b> A circle gives a cylinder, an ellipse squashed flat a row of spheres, a parabola (H = 0) 29p3’s soap film between rings, and a hyperbola a curve with loops whose surface crosses itself.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·math9.3.1</span><span class="ph understand">understand</span>How does a pressure difference across a liquid surface fix its average bend, and how does rolling a conic produce the spun surfaces of one average bend?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29math94">
+  <h2 class="sthead"><span class="stno">29math94</span>Soap Films From Two Complex Functions</h2>
+  <p data-pid="1f806f">Sarah bends a wire into a wavy loop and dips it in soap. The film has the same air on both sides, so Δp = 0 and H = 0 at every point (footing 3). From here on, a <i>least-area surface</i> is one with average bend 0 everywhere. Without symmetry, 29p1 does not help. A recipe does: choose two functions f and g with complex slopes (26d) on a region with no holes, and take three totals along a path from a fixed point (26e2, 26f2).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the two-function recipe">
+\varphi_1 = \tfrac12 f(1 - g^2),\ \ \varphi_2 = \tfrac{i}{2} f(1 + g^2) @@ 
+\varphi_3 = f g @@ 
+x_k = \text{floor part of } \int \varphi_k\,dz @@ the point of the surface over z
+\htmlClass{new}{\varphi_1^2 + \varphi_2^2 + \varphi_3^2 = 0} @@ multiply out
+  </pre>
+  <p data-pid="3b6b4b">Why it works: each coordinate is the floor part of a function with a complex slope, and 26d3’s two-ways technique makes its second slopes along the floor and along the upright cancel. The three squares adding to 0 make the grid keep angles, E = G and F = 0 in 29d2’s ruler. On such a grid, coordinates whose second slopes cancel give average bend 0; that last step is a longer sum with 29e’s L, M and N, not done here.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two films from one pair">
+f = e^{-z},\ g = e^{z}:\ \varphi = (-S(z),\ iC(z),\ 1) @@ C and S of 29p3
+x = (-C(u)\cos v,\ -C(u)\sin v,\ u) @@ growth and turn (26b2)
+\text{radius } C(u):\ \text{the film between rings} @@ 29p3
+\htmlClass{new}{i f:\ x = (S(u)\sin v,\ -S(u)\cos v,\ -v)} @@ a spiral ramp
+  </pre>
+  <p data-pid="6c5a6c">With f = 1 and g = z the totals are polynomials and the surface is a saddle that folds over itself; with f = 4/(1 − z⁴) and g = z they bring in the logarithms of 26c, and the height comes out as the log of a ratio of two cosines, a checkerboard of saddles. Two-function technique: <b>for f and g with complex slopes on a region with no holes, the floor parts of the totals of ½f(1 − g²), ½i f(1 + g²) and f g are the coordinates of a least-area surface: the squares of the three add to 0, so the grid keeps angles, and floor parts of functions with complex slopes have second slopes that cancel, which on such a grid means average bend 0.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·math9.4.1</span><span class="ph understand">understand</span>How do two functions with complex slopes give a surface of average bend zero, and what does the condition on the three squares secure?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29math95">
+  <h2 class="sthead"><span class="stno">29math95</span>Moves to Watch Out For</h2>
+  <p data-pid="20d730">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{sealed bag holds } h w^2/\pi\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the ends pinch flat to their seams and lose volume (29math91)
+\text{two flat discs fill out to a ball}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the foil keeps its length from centre to rim: flat middle, upright rim (29math92)
+\text{filled rim radius} = a\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the profile’s length is a, so the rim sits at a/1.311 (29math92)
+H = \kappa_1 \kappa_2\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the product is 29e3’s K; the average bend is half the sum (29math93)
+\text{film on a wire: both bends } 0\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only their average is 0: the bends are equal and opposite (29math94)
+\text{any three } \varphi_k \text{ give a film}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; their squares must add to 0, as the recipe in f and g makes them (29math94)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·math9.5.1</span><span class="ph understand">understand</span>Which move above takes the average of a surface’s two main bends for their product, and what does each of the two measure?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">29·math9.6.1</span><span class="tagq">do</span>Choose a long sealed bag of flat sheets, estimate its volume with the tube guess and with the fitted rule, and say how much of the difference belongs to the ends.</div>
+  <div class="chq"><span class="chid">29·math9.6.2</span><span class="tagq">make</span>Make up two functions with complex slopes, write the three ingredients of the two-function recipe, and check that their squares add to zero.</div>
+  <div class="chq"><span class="chid">29·math9.6.3</span><span class="tagq">converse</span>A surface of least area for its edge has average bend zero. Decide whether every spun curve that obeys the soap-film equation between two rings gives the least area, and give a reason.</div>
+  <div class="chq"><span class="chid">29·math9.6.4</span><span class="tagq">edge</span>Say what the rolled-conic family gives as the ellipse grows rounder and as it flattens toward a segment, and what happens to the pressure inside in each case.</div>
+  <div class="chq"><span class="chid">29·math9.6.5</span><span class="tagq">open</span>The greatest volume a sealed square bag of flat sheets can hold is known only from estimates and computer searches. Say what you would compute or measure first to pin it down.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r29math8.html">← 29·math8 · what is the best way to pack coins in a tray?</a><a href="r29mech3.html">29·mech3 · how does a power station squeeze out more work? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="023dfe">The bag is the <b>paper bag problem</b>, also the <b>teabag problem</b>, and the fitted rule <b>Robin’s approximation</b>. The foil balloon is the <b>Mylar balloon</b> of geometry; its totals are <b>elliptic integrals</b>, and 1.3110 is half the <b>lemniscate constant</b>. The average bend is the <b>mean curvature</b>, the pressure rule Δp = 2γH the <b>Young-Laplace equation</b>, and a surface of one average bend a <b>constant-mean-curvature surface</b>. The spun ones are the <b>Delaunay surfaces</b>: the <b>unduloid</b> from the ellipse, the <b>nodoid</b> from the hyperbola, and the <b>cylinder</b>, <b>sphere</b> and <b>catenoid</b>; the curve traced by a point carried by a rolling curve is a <b>roulette</b>. A least-area surface is a <b>minimal surface</b>; the recipe is the <b>Weierstrass-Enneper parameterization</b>, f and g its <b>Weierstrass data</b>, an angle-keeping grid <b>isothermal</b> or <b>conformal coordinates</b>, and a function whose second slopes cancel <b>harmonic</b>. The films are the <b>catenoid</b>, the <b>helicoid</b>, <b>Enneper’s surface</b> and <b>Scherk’s surface</b>; multiplying f by i moves along the <b>associate family</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="7597dd">Leonhard Euler found the catenoid in 1744, and Jean Baptiste Meusnier the helicoid and the idea of average bend in 1776. Thomas Young in 1805 and Pierre-Simon Laplace in 1806 gave the pressure across a curved surface. Heinrich Scherk found his surface in 1834. Charles-Eugène Delaunay showed in 1841 that the spun surfaces of one average bend are traced by the foci of rolling conics. Alfred Enneper in 1864 and Karl Weierstrass in 1866 gave the two-function recipe. Joseph Plateau studied soap films on wire frames and published his long study in 1873. William Paulsen worked out the shape of the foil balloon in 1994. Anthony Robin published the fitted rule for the bag in 2004.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>29·nav10 · Which Orbit Sees What, and When?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r29mech4.html">← 29·mech4 how is a wing shaped for speed?</a><a href="r29nav3.html">next: 29·nav3 where on the horizon will the sun rise? →</a></p>
+  <div class="tags"><span class="tag vcls">orbits and space traffic</span><span class="tag nav">29·nav10 · navigation</span></div>
+  <h1>Which Orbit Sees What, and When?</h1>
+  <p data-pid="8518df">Which orbit sees what, and when? A satellite sees a round cap of the earth, spends part of each turn in the earth’s shadow, and passes over the ground on a track that may or may not come back. All three are geometry on a sphere: caps and triangles of rung 29 (29m1). And all three change slowly, because the earth is not a perfect ball: its bulge at the equator turns the orbit’s plane, and can turn the orbit’s nearest point too. This page counts the satellites needed to cover the earth, times the shadow pass, writes how a small push changes the orbit number by number, derives the bulge’s turning of the plane that 24space3 took as given, and uses it to hold a far point over the north and to hold an orbit’s shape still.</p>
+  <p class="gesture" data-pid="8453ec">Draw the orbit on the sphere of directions round the earth’s centre, and every question becomes a triangle or a cap: how far a satellite sees, how long the shadow lasts, how the sun stands to the plane. For the slow changes, find the push, split it along the track and across the plane, and average its effect over one turn: what survives the average is the drift.</p>
+</header>
+
+<section class="class step" data-step="29nav101">
+  <h2 class="sthead"><span class="stno">29nav101</span>The Cap a Satellite Sees, and How Many Fill the Sky</h2>
+  <p data-pid="23f9e8">Joy plans phones that talk to satellites anywhere on earth. Her satellites fly at 800 km, and a phone can use one only when it stands at least 10° above the horizon. With no such floor, the sight line grazes the earth (23nav1) and cos λ₀ = R/(R + h). With the floor ε, the triangle of the earth’s centre, the phone and the satellite has the angle 90° + ε at the phone, and the flat sine technique (21h3) gives the angle η at the satellite.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one satellite’s cap">
+\cos\lambda_0 = \tfrac{6371}{7171} \approx 0.888,\ \ \lambda_0 \approx 27.3^\circ @@ the grazing line (23nav1)
+\sin\eta = \tfrac{R\cos\varepsilon}{R + h} \approx 0.875,\ \ \eta \approx 61.0^\circ @@ the flat sine technique (21h3)
+\lambda = 90^\circ - \varepsilon - \eta \approx 19.0^\circ @@ the triangle’s angles make 180°
+\text{share} = \tfrac{1 - \cos\lambda}{2} \approx 0.027 @@ the cap (22nav22) over the whole skin, 4πR² (21o4)
+\htmlClass{new}{\text{at least } 37 \text{ satellites, and in fact many more}} @@ round caps cannot cover a sphere without overlap
+  </pre>
+  <p data-pid="8a5c4d">From here on, a satellite’s <i>cap</i> is the part of the earth that sees it above the floor, of radius λ measured at the centre. Satellites are laid in rings, n evenly round each. Neighbouring caps overlap and keep a strip along the ring’s track always covered; from here on, that is the ring’s <i>band</i>, of half-width c. At the band’s edge, midway between two satellites, a triangle with a right angle has sides c and 180°/n and long side λ, so 29m1’s sphere-cosine technique with cos 90° = 0 gives cos λ = cos c cos(180°/n).</p>
+  <pre class="lines" data-k="ember" data-label="this page: rings over the poles">
+n = 11:\ \cos c = \tfrac{\cos 19.0^\circ}{\cos 16.4^\circ} \approx 0.986 @@ 29m1 with a right angle
+c \approx 9.7^\circ @@ the band’s half-width
+(p - 1)(\lambda + c) + 2c \ge 180^\circ @@ p rings side by side
+\htmlClass{new}{p \ge 6.6:\ 7 \text{ rings of } 11,\ 77 \text{ satellites}} @@ 
+  </pre>
+  <p data-pid="32cfa0">Rings over the poles all cross there. Two rings moving the same way can stand λ + c apart, because their satellites are staggered half a step and each one’s caps fill the other’s gaps; at the one seam where a ring going north meets a ring going south, the stagger cannot hold, and they stand only 2c apart. Cap-and-band technique: <b>a satellite at height h, used above a floor ε, sees a cap of radius λ = 90° − ε − η, with sin η = R cos ε/(R + h), a share (1 − cos λ)/2 of the globe; n satellites round a ring keep a band of half-width c covered, cos λ = cos c cos(180°/n); rings over the poles stand λ + c apart, and 2c at the seam; for middle latitudes, rings of equal tilt are spread evenly round the equator, each ring’s satellites set a fixed step ahead of the last.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·nav10.1.1</span><span class="ph understand">understand</span>Why does a floor above the horizon shrink a satellite’s cap, and why can rings moving the same way stand farther apart than the two at the seam?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29nav102">
+  <h2 class="sthead"><span class="stno">29nav102</span>How Long in the Earth’s Shadow?</h2>
+  <p data-pid="45c860">Claire’s satellite circles at 500 km, and 14space2 sized its wings for about 36 minutes of shadow in each turn. The sun is so far off that its light arrives parallel, so the earth casts a shadow shaped like a cylinder of radius R behind it, if its soft edge is ignored. With the sun in the orbit’s plane, the craft is in shadow on the night side while it is nearer the cylinder’s axis than R: an arc of half-angle ρ about midnight, with sin ρ = R/(R + h).</p>
+  <pre class="lines" data-k="ember" data-label="this page: with the sun in the plane">
+\sin\rho = \tfrac{6371}{6871},\ \ \rho \approx 68.0^\circ @@ 
+T = 2\pi\sqrt{r^3/GM} \approx 94.5 \text{ min} @@ the period-and-size law (23nav35)
+\htmlClass{new}{\text{shadow} = \tfrac{2\rho}{360^\circ}\,T \approx 35.7 \text{ min}} @@ 14space2’s 36 minutes
+  </pre>
+  <p data-pid="4b96bb">From here on, the <i>sun’s tilt</i> β is the angle between the sun’s direction and the orbit’s plane. Put the orbit in the floor of a frame with x toward the sun’s side of the plane, and let θ be the craft’s angle from x.</p>
+  <pre class="lines" data-k="ember" data-label="this page: with the sun off the plane">
+\text{craft} = r(\cos\theta,\ \sin\theta,\ 0),\ \ \text{sun} = (\cos\beta,\ 0,\ \sin\beta) @@ 
+\text{distance}^2 \text{ from the axis} = r^2(1 - \cos^2\theta\cos^2\beta) @@ take away the part along the sun line
+\text{shadow while } |\cos\theta| > \tfrac{\cos\rho}{\cos\beta} @@ nearer than R, on the night side
+\beta = 50^\circ:\ \ \psi = \arccos\tfrac{0.375}{0.643} \approx 54.4^\circ @@ 28.5 min
+\htmlClass{new}{\text{no shadow at all once } \beta > \rho} @@ 
+  </pre>
+  <p data-pid="6785ce">β itself comes from a sky triangle: the sky’s pole, the orbit’s pole, i from it, and the sun, 90° − δ from it. With Ω the orbit’s rising crossing (28nav41) and α the sun’s place round the sky’s equator, the sphere-cosine technique gives sin β = cos i sin δ + sin i cos δ sin(Ω − α). For a station at 400 km tilted 51.6°, β reaches 51.6° at an equinox but 75.0° near a solstice, past its ρ of 70.2°: then it flies for days without a shadow. Shadow-time technique: <b>a craft on a circle of radius r is in the earth’s shadow over the arc about midnight where |cos θ| > cos ρ / cos β, with sin ρ = R/r and β the sun’s tilt to the orbit; at β = 0 the shadow takes 2ρ of the 360°, it shrinks as β grows and vanishes once β passes ρ; β comes from the triangle of the sky’s pole, the orbit’s pole and the sun.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·nav10.2.1</span><span class="ph understand">understand</span>How does the sun’s tilt to an orbit shorten the shadow pass, and when does the shadow vanish altogether?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29nav103">
+  <h2 class="sthead"><span class="stno">29nav103</span>A Small Push, Number by Number</h2>
+  <p data-pid="48af37">Terry’s satellite carries a small electric thruster (17space4) that pushes for weeks. At each moment its place and velocity give the six numbers of an orbit (28nav41). From here on, the <i>touching orbit</i> at a moment is the orbit the craft would follow if every push stopped then; a small push carries the craft slowly from one touching orbit to the next. Split the push per kilogram into F_t along the track and F_n square to the plane.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a push along the track">
+\tfrac{d}{dt}\Big(-\tfrac{GM}{2a}\Big) = F_t\,v @@ the push’s work each second changes the energy (21nav18)
+\htmlClass{new}{\tfrac{da}{dt} = \tfrac{2a^2 v}{GM}\,F_t} @@ 21space72’s sink rate, with the push forward
+  </pre>
+  <p data-pid="aaa697">A push across the plane changes the kept vector h = r × v (27phys7) by r × F each second. That is a turn of h, at r F_n / h, about the craft’s own radius line. Let u be the craft’s angle along the orbit from the rising crossing; the radius line lies along the crossing line by the share cos u.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a push across the plane">
+\tfrac{dh}{dt} = r \times F @@ the turning effect (27phys7)
+\text{plane turns at } \tfrac{r F_n}{h} \text{ about the radius} @@ F_n is square to both r and h
+\tfrac{di}{dt} = \tfrac{r\cos u}{h}\,F_n @@ the part about the crossing line tips the tilt
+\htmlClass{new}{\tfrac{d\Omega}{dt} = \tfrac{r\sin u}{h\sin i}\,F_n} @@ the rest swings the crossing round the pole
+  </pre>
+  <p data-pid="4356d3">So a push at a crossing changes only the tilt, and a push a quarter turn past it only swings the crossing; to tip the tilt, push north at one crossing and south at the other, so the pushes add. When a push repeats every turn, the touching orbit wobbles within each turn and drifts from turn to turn, and the drift is the rate averaged over one turn (28p1). The rates of the stretch and of the nearest point come the same way with longer working, and are not worked here. Number-rate technique: <b>a small push moves the touching orbit: its part along the track changes the size by da/dt = 2a²vF_t / GM; its part across the plane turns the plane about the radius line at rF_n / h, tipping the tilt by r cos u F_n / h and swinging the rising crossing by r sin u F_n /(h sin i); for a push that repeats each turn, the slow drift is these rates averaged over one turn.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·nav10.3.1</span><span class="ph understand">understand</span>Why does a push across the plane change the tilt at one place in the orbit and swing the crossing at another, and how is a slow drift found from a push that repeats every turn?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29nav104">
+  <h2 class="sthead"><span class="stno">29nav104</span>The Bulge Turns the Plane</h2>
+  <p data-pid="3f6bdd">24space3 took as given the rate at which the earth’s bulge turns an orbit’s plane. The number-rate technique derives it. Measured from orbits, the bulge adds to each kilogram’s energy a small term in z, its height above the equator’s plane, with R the equator’s radius, 6378 km, and J₂ ≈ 1.0826 × 10⁻³. The push is downhill, against the uphill vector (28g1), and across the plane only the z² part counts.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the bulge’s sideways push, averaged">
+\Delta V = \tfrac{GM J_2 R^2}{2}\Big(\tfrac{3z^2}{r^5} - \tfrac{1}{r^3}\Big) @@ measured
+F_n = -\tfrac{3GMJ_2R^2 z}{r^5}\cos i @@ downhill along z, share cos i across the plane
+z = r\sin i\sin u @@ the craft’s height above the equator
+\tfrac{d\Omega}{dt} = -\tfrac{3GMJ_2R^2}{r^3 h}\cos i\,\sin^2 u @@ the number-rate technique (29nav103)
+\overline{\sin^2 u} = \tfrac12,\ \ \tfrac{GM}{r^3} = n^2,\ \ h = nr^2 @@ average over one turn
+\htmlClass{new}{\dot\Omega = -\tfrac32 J_2 \big(\tfrac{R}{r}\big)^2 n\cos i} @@ 24space3’s rate, derived
+  </pre>
+  <p data-pid="6da615">The tilt rate carries sin u cos u, which averages to 0: the bulge does not tip the orbit down to the equator, it swings the crossing round the pole, west for a tilt under 90°, east past it. A station at 420 km, tilted 51.6°, swings about 5° a day. 24space3 chose 98.2° at 700 km to swing east 0.9856° a day, with the sun.</p>
+  <p data-pid="46f0c8">A sun-turning orbit keeps pace with the sun, so the ground turns under its plane once each solar day, and its track repeats when k turns take exactly j days. Jean wants k = 233 turns in j = 16 days.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a track that repeats">
+T = \tfrac{16 \times 1440}{233} \approx 98.88 \text{ min} @@ 
+a = \big(GM\,T^2/4\pi^2\big)^{1/3} \approx 7083 \text{ km} @@ the period-and-size law: about 705 km up
+\text{tilt} \approx 98.2^\circ @@ 24space3’s condition at this size
+\htmlClass{new}{\text{each turn lands } 24.72^\circ \text{ further west}} @@ 360° × 98.88/1440, filled in over 16 days
+  </pre>
+  <p data-pid="c8ae59">Bulge-turn technique: <b>the bulge pushes an orbit sideways by an amount in sin u, and the number-rate technique averaged over one turn swings the rising crossing at −(3/2)J₂(R/r)² n cos i while leaving the tilt unchanged; choosing the height and tilt sets the swing, to match the sun or to make the ground track come back after k turns in j days.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·nav10.4.1</span><span class="ph understand">understand</span>Why does the bulge swing an orbit’s crossing round the pole without changing its tilt, and how is a height chosen so that the ground track repeats?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29nav105">
+  <h2 class="sthead"><span class="stno">29nav105</span>A Far Point That Stays Over the North</h2>
+  <p data-pid="56795b">Sarah wants television relayed to towns in the far north, where a satellite over the equator stands only about 11° above the horizon at 70° N. A stretched orbit with its far point high over the north would do, since a craft moves slowly near its far point. But the bulge also turns the nearest point round in the plane. Its rate comes from the same averaging applied to the stretch arrow (28nav41), with longer working, and is taken as given here, with p = a(1 − e²).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the tilt that holds the far point">
+\dot\omega = \tfrac34 J_2 \big(\tfrac{R}{p}\big)^2 n\,(5\cos^2 i - 1) @@ taken as given
+5\cos^2 i = 1 @@ the turning stops
+\cos i = \tfrac{1}{\sqrt5}:\ \ i \approx 63.4^\circ \ \text{or}\ 116.6^\circ @@ 
+\htmlClass{new}{a \approx 26\,560 \text{ km},\ e = 0.74:\ 530 \text{ to } 39\,840 \text{ km up}} @@ a period of half a star day (23nav35)
+  </pre>
+  <p data-pid="6edeb6">How long near the far point? 23nav31 put the circle angle E back into itself: the time angle is E − e sin E. The craft is a quarter turn from its nearest point where cos E = e.</p>
+  <pre class="lines" data-k="ember" data-label="this page: time in the far half">
+\cos E = 0.74:\ \ E \approx 42.3^\circ @@ a quarter turn from the nearest point
+M = E - e\sin E \approx 13.8^\circ @@ 23nav31
+\text{near half: } \tfrac{2 \times 13.8^\circ}{360^\circ} \approx 7.6\% @@ 
+\htmlClass{new}{\text{far half: about 11 h of every 12}} @@ 
+  </pre>
+  <p data-pid="deda0f">Fixed-far-point technique: <b>the bulge turns an orbit’s nearest point at a rate in 5 cos² i − 1, so at a tilt of 63.4° or 116.6° it stays put; a stretched orbit at that tilt, with a period of half a star day, keeps its far point high over the same latitude and over the same two longitudes each day, and, moving slowly there, spends most of each turn in its far half.</b> A few such craft, spaced in time, keep one always high.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·nav10.5.1</span><span class="ph understand">understand</span>Why does a tilt of one particular size stop the nearest point from turning, and why does a stretched orbit spend most of its time near its far point?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29nav106">
+  <h2 class="sthead"><span class="stno">29nav106</span>Holding an Orbit’s Shape Still</h2>
+  <p data-pid="fc16c9">Mike’s satellite measures the height of the sea by radar from about 700 km, tilted 98.2°, and he wants it to pass over each latitude at the same height every turn. At this tilt the bulge turns the nearest point steadily round, so a slightly stretched orbit would carry its low point to a new latitude week by week. The earth is also slightly pear-shaped, with a second figure J₃ ≈ −2.53 × 10⁻⁶. Its pull, again taken as given, changes the stretch at a rate in cos ω and turns the nearest point by a part that grows as the stretch shrinks.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the stretch that holds">
+\dot e \ \text{is in step with}\ J_3 \sin i \cos\omega @@ the pear’s pull, taken as given
+\omega = 90^\circ:\ \ \dot e = 0 @@ nearest point at the track’s most northerly part
+e = -\tfrac{J_3}{2J_2}\,\tfrac{R}{a}\,\sin i @@ the pear’s turning cancels the bulge’s
+= \tfrac{2.53 \times 10^{-6}}{2.165 \times 10^{-3}} \times 0.901 \times 0.990 @@ R/a = 6378/7078
+\htmlClass{new}{e \approx 0.0010} @@ the far point only about 15 km higher than the near one
+  </pre>
+  <p data-pid="99b2ea">From here on, a <i>held-shape orbit</i> is one whose stretch and nearest point stay still under the bulge and the pear together. A craft that misses the held values a little does not run away: its stretch arrow circles round them once for each turn the bulge alone would give the nearest point, so the miss stays as small as it began.</p>
+  <p data-pid="c570cd">Held-shape technique: <b>set the nearest point over the most northerly or most southerly part of the track, ω = 90° or 270°, and the stretch at which the pear’s turning of the nearest point cancels the bulge’s, near e = −(J₃/2J₂)(R/a) sin i; then stretch and nearest point stay still, the height over each latitude repeats every turn, and a small miss circles round the held values instead of growing.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·nav10.6.1</span><span class="ph understand">understand</span>Which two drifts must cancel for an orbit’s shape to hold still, and why does a small miss not run away?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29nav107">
+  <h2 class="sthead"><span class="stno">29nav107</span>Moves to Watch Out For</h2>
+  <p data-pid="988b01">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{share of the globe} = \tfrac{\text{cap}}{\pi R^2}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the whole skin is 4πR², so the share is (1 − cos λ)/2 (29nav101)
+\text{in shadow for half of every turn}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only over the arc of half-angle ρ about midnight, and less as the sun’s tilt grows (29nav102)
+\text{a push across the plane always changes the tilt}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a quarter turn from the crossing it swings the crossing instead (29nav103)
+\text{the bulge tips orbits down to the equator}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; averaged over a turn the tilt holds and the crossing swings round the pole (29nav104)
+\text{any tilt keeps a far point over the north}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only 63.4° or 116.6°, where 5 cos² i − 1 = 0 (29nav105)
+\text{a perfectly round orbit holds its shape best}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the pear’s pull stretches it; the held stretch is small but not zero (29nav106)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·nav10.7.1</span><span class="ph understand">understand</span>Which move above reads the effect of a push at one moment as its effect over many turns, and how does averaging over one turn correct it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">29·nav10.8.1</span><span class="tagq">do</span>Find the shadow time in each turn for a satellite at a height of your choosing, with the sun in its plane and with the sun well off it.</div>
+  <div class="chq"><span class="chid">29·nav10.8.2</span><span class="tagq">make</span>Make a ring-and-band plan for satellites that cover the whole earth from a height and floor you choose, and count them.</div>
+  <div class="chq"><span class="chid">29·nav10.8.3</span><span class="tagq">converse</span>A tilt of one particular size stops the nearest point turning. Must a nearest point that stays still mean that tilt? Test a round orbit and a held-shape orbit.</div>
+  <div class="chq"><span class="chid">29·nav10.8.4</span><span class="tagq">edge</span>Follow the bulge-turn technique to an orbit over the equator and to one straight over the poles, and say what the rising crossing does in each.</div>
+  <div class="chq"><span class="chid">29·nav10.8.5</span><span class="tagq">open</span>The fewest satellites at a given height that keep every point of the earth always in view of at least one is not known in general. Choose a height, find a good pattern, and say what would show that no smaller one exists.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r29mech4.html">← 29·mech4 · how is a wing shaped for speed?</a><a href="r29nav3.html">29·nav3 · where on the horizon will the sun rise? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="87e7f4">The cap is a satellite’s <b>coverage footprint</b>, the floor its <b>minimum elevation angle</b>, η the <b>nadir angle</b> and λ the <b>earth central angle</b>. A band is a <b>street of coverage</b>, and rings of equal tilt spread evenly with a fixed step are a <b>Walker constellation</b>, written t/p/f for satellites, planes and phasing. The sun’s tilt is the <b>beta angle</b>, and the shadow pass an <b>eclipse</b> of the satellite. The touching orbit is the <b>osculating orbit</b>; the number-rate technique is the <b>Gauss form of the planetary equations</b>, or <b>Gauss’s variational equations</b>, and the turn-averaged drift is a <b>secular perturbation</b>. J₂ is the <b>second zonal harmonic</b> of the earth’s gravity, or its oblateness term, and J₃ the third, its pear shape. The swing of the crossing is <b>nodal precession</b>, or <b>nodal regression</b>; the sun-turning orbit is <b>sun-synchronous</b>, and a track that comes back is a <b>repeat ground track</b>. The fixed far point is the <b>Molniya orbit</b>, its tilt the <b>critical inclination</b>, and the turning of the nearest point <b>apsidal precession</b>. The held-shape orbit is a <b>frozen orbit</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="2c00bc">Carl Friedrich Gauss wrote orbit changes in terms of a push’s parts along, across and out of the track early in the 1800s, after Joseph-Louis Lagrange’s rates of the 1780s. Siegfried Lüders described streets of coverage in 1961, and John Walker his patterns in 1970. The first Molniya satellite was launched in 1965. Landsat 1 flew a sun-synchronous orbit in 1972. Frozen orbits were worked out for the sea-height satellite Seasat, launched in 1978. The Iridium phone network was first planned with 77 satellites, the number of electrons of the metal it is named for, and flies 66, in 6 rings of 11, near 780 km.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

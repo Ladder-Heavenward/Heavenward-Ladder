@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>28·stat · How Can a Few Runs Test Many Knobs?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r28phys7.html">← 28·phys7 which heat quantities hang together?</a><a href="r28strc.html">next: 28·strc how do rubbery materials stretch and creep? →</a></p>
+  <div class="tags"><span class="tag vcls">design of experiments</span><span class="tag stat">28·stat · statistics</span></div>
+  <h1>How Can a Few Runs Test Many Knobs?</h1>
+  <p data-pid="ef9243">How can a few runs test many knobs? A baker with three knobs, oven heat, proving time and yeast, could change one at a time and learn little about how they work together. Setting every knob high or low in every combination, eight runs read all three knobs and every way they work together, from the same eight loaves. The columns of plus and minus signs are vectors at right angles (27k2), so each effect is a dot product. This page reads effects from a sign table, picks out the real ones on a half-bell plot, runs half the table and works out what that costs, climbs uphill along 28g’s uphill vector, fits a bowl near the top and tests it with 28n’s grid test, draws a two-knob answer on one sheet, nudges a running machine toward better settings, chooses where to put the readings for a line, and turns the same sign rows on a survey to measure its spread.</p>
+  <p class="gesture" data-pid="b4fe39">Code every knob as −1 or +1. Write every run as a row of signs, multiply columns to get the columns for knobs working together, and read each effect as the signed sum of the results over half the runs. When the table is cut in half, multiply signs to see which effects now share a column. When the effects point uphill, step along them; near the top, fit a bowl and test its grid.</p>
+</header>
+
+<section class="class step" data-step="28stat1">
+  <h2 class="sthead"><span class="stno">28stat1</span>Every Combination, Read as Signs</h2>
+  <p data-pid="930878">Sarah tests three knobs on her loaves: A the oven heat, B the proving time, C the yeast. Each is set low (−) or high (+), and she bakes one loaf at every one of the eight combinations, in a random order (6stat), and measures each loaf’s height in centimetres. She lists them in a standard order: A switches every row, B every two rows, C every four.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>run</th><th>A</th><th>B</th><th>C</th><th>AB</th><th>height</th></tr>
+    <tr><th>1</th><td>−</td><td>−</td><td>−</td><td>+</td><td>8.3</td></tr>
+    <tr><th>2</th><td>+</td><td>−</td><td>−</td><td>−</td><td>9.6</td></tr>
+    <tr><th>3</th><td>−</td><td>+</td><td>−</td><td>−</td><td>8.9</td></tr>
+    <tr><th>4</th><td>+</td><td>+</td><td>−</td><td>+</td><td>13.1</td></tr>
+    <tr><th>5</th><td>−</td><td>−</td><td>+</td><td>+</td><td>8.2</td></tr>
+    <tr><th>6</th><td>+</td><td>−</td><td>+</td><td>−</td><td>9.9</td></tr>
+    <tr><th>7</th><td>−</td><td>+</td><td>+</td><td>−</td><td>8.7</td></tr>
+    <tr><th>8</th><td>+</td><td>+</td><td>+</td><td>+</td><td>13.4</td></tr>
+  </table></div>
+  <p data-pid="3dba99">From here on, a knob’s <i>effect</i> is the average result with it high less the average with it low: the dot product of its sign column with the heights, over 4. The AB column is the product of the A and B signs, row by row. Its effect, the <i>together effect</i> of A and B, is half the gap between B’s effect with A high and B’s effect with A low.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the effects as dot products">
+A:\ \tfrac{-8.3 + 9.6 - 8.9 + 13.1 - 8.2 + 9.9 - 8.7 + 13.4}{4} @@ A’s column, over 4
+A = 2.98,\ B = 2.03,\ C = 0.08 @@ the three knobs
+AB = 1.48,\ AC = 0.23,\ BC = -0.03 @@ products of columns
+\htmlClass{new}{ABC = 0.03} @@ seven effects from eight loaves
+  </pre>
+  <p data-pid="b1d1d1">Every column has four + and four −, and the products of any two columns add to 0: they are at right angles (27k2). So each effect is read without the others leaking in, and every loaf is used in every effect. One knob at a time would need more loaves for each effect and could never see AB: high heat helps far more with long proving.</p>
+  <p data-pid="5e788d">Sign-table technique: <b>with k knobs each set at two levels, run all 2ᵏ combinations; code each run as a row of signs, form the column of every product of knobs, and read each effect as the dot product of its column with the results over 2ᵏ⁻¹; the columns are at right angles, so every effect uses every run and none leaks into another.</b> The standard order, the first knob switching fastest, lets a hand calculation add and subtract in pairs.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·stat.1.1</span><span class="ph understand">understand</span>Why does running every combination of high and low settings read each knob’s effect, and every together effect, from the same runs without one leaking into another?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28stat2">
+  <h2 class="sthead"><span class="stno">28stat2</span>Which Effects Are Real?</h2>
+  <p data-pid="b6a3e6">Sarah baked each combination once, so she has no repeats to measure the noise. She has seven effects, and most real processes are run by a few big effects and a few together effects; the rest are noise. If they are noise, their sizes behave like readings from a bell curve with no sign: a half-bell.</p>
+  <p data-pid="e08ee3">Sort the sizes of the seven effects. Against the iᵗʰ smallest, put the half-bell value with (i − ½)/7 of the half-bell below it, read from 15stat7’s table at ½ + (i − ½)/14. Plot the sizes against those values. Noise lies on a line through the corner; real effects sit above it.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>effect</th><th>BC</th><th>ABC</th><th>C</th><th>AC</th><th>AB</th><th>B</th><th>A</th></tr>
+    <tr><th>size</th><td>0.03</td><td>0.03</td><td>0.08</td><td>0.23</td><td>1.48</td><td>2.03</td><td>2.98</td></tr>
+    <tr><th>half-bell value</th><td>0.09</td><td>0.27</td><td>0.46</td><td>0.67</td><td>0.92</td><td>1.24</td><td>1.80</td></tr>
+  </table></div>
+  <p data-pid="928598">The four smallest climb about 0.3 for each unit of half-bell value. On that line the fifth would be about 0.3, but AB is 1.48; B and A are further off still. So A, B and their together effect are real; the yeast did nothing that the noise could not.</p>
+  <p data-pid="8e4eca">Half-bell technique: <b>when a two-level table is run once, sort the sizes of its effects and plot them against the half-bell values with (i − ½)/m of the half-bell below; draw the line through the corner and the small ones, which are noise, and call real only the effects that leave it.</b> It works because few effects are usually real; when many are, the line has nothing to stand on, and repeats are needed.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·stat.2.1</span><span class="ph understand">understand</span>With no repeated runs, how can the sizes of the effects themselves show which are noise and which are real, and what does the method rely on?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28stat3">
+  <h2 class="sthead"><span class="stno">28stat3</span>Half the Runs, Effects Tied in Pairs</h2>
+  <p data-pid="491ca8">Suppose Sarah had baked only rows 2, 3, 5 and 8, the four where the product of the A, B and C signs is +. In those rows the C column equals the AB column, sign for sign. Their dot products with the heights are then the same number, and four loaves cannot say which of the two caused it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the half where ABC is +">
+\text{rows } 2, 3, 5, 8:\ 9.6,\ 8.9,\ 8.2,\ 13.4 @@ 
+C + AB = \tfrac{-9.6 - 8.9 + 8.2 + 13.4}{2} = 1.55 @@ one column, two names
+A + BC = 2.95,\ \ B + AC = 2.25 @@ 
+\htmlClass{new}{\text{credited to yeast, it is } AB} @@ the full table said C = 0.08
+  </pre>
+  <p data-pid="102452">From here on, two effects are <i>tied</i> when the cut-down table gives them one column. To find the ties, multiply signs. Every sign times itself is +, so A·A acts as 1, arithmetic on a clock of 2. The half was chosen by ABC = +; multiply each effect by ABC to find its partner.</p>
+  <pre class="lines" data-k="ember" data-label="this page: ties by multiplying signs">
+I = ABC @@ the rule that chose the half
+A \cdot ABC = A^2BC = BC @@ A tied to BC
+\htmlClass{new}{C \cdot ABC = AB} @@ C tied to AB
+  </pre>
+  <p data-pid="62600a">Tie technique: <b>a half, quarter or smaller share of a two-level table, chosen by rules that set some products of signs to +, ties each effect to every effect it becomes when multiplied by those products, using A·A = 1; choose the rules so that the effects thought large are tied only to ones thought small, and the shortest product in the rules sets how badly effects are mixed.</b> Other tables of signs at right angles exist for any multiple of four runs, such as twelve runs for eleven knobs, at the price of each together effect being spread in part over many columns.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·stat.3.1</span><span class="ph understand">understand</span>When only a share of the combinations is run, how are the effects that can no longer be told apart found, and how should the share be chosen?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28stat4">
+  <h2 class="sthead"><span class="stno">28stat4</span>Uphill From a Small Square</h2>
+  <p data-pid="4aec9f">Randy fires clay tiles and wants them stronger. Two knobs: kiln heat, now 1000 °C, and firing time, now 60 minutes. He codes them x₁ and x₂, with ±1 meaning ±20 °C and ±10 minutes, fires the four corners of the square, and two tiles at the centre. Strengths come out 30, 36, 33 and 39 at the corners, in footing 1’s order, and 34.4 and 34.6 at the centre.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a flat sheet over the square">
+b_1 = \tfrac{-30 + 36 - 33 + 39}{4} = 3 @@ half x₁’s effect
+b_2 = \tfrac{-30 - 36 + 33 + 39}{4} = 1.5 @@ half x₂’s effect
+b_{12} = 0;\ \text{corners and centre both } 34.5 @@ no bend yet
+\htmlClass{new}{y \approx 34.5 + 3x_1 + 1.5x_2} @@ a sheet (28m1)
+  </pre>
+  <p data-pid="86867e">The sheet’s uphill vector is (3, 1.5) in coded units (28g1): the strength climbs fastest if every step of 20 °C goes with half a step of time, 5 minutes. Randy fires one tile at each step along that line: 1020 °C and 65 minutes, then 1040 °C and 70 minutes, and so on. The strengths rise, 37.4, 40.1, 42.0, 42.6, then fall to 41.5 at the fifth step. He stops at the fourth, 1080 °C and 80 minutes, and fires a new square there.</p>
+<div class="eqline c6" data-tex="\text{step} \propto (b_1, b_2) \text{ in coded units}"></div>
+  <p data-pid="fc15c8">Uphill-run technique: <b>fit a flat sheet to a two-level square with centre runs, its slopes being half the effects; if the together effect is small and the centre agrees with the corners, step along the uphill vector in coded units, one run per step, until the result stops rising, then fit a new square there.</b> The direction depends on the coding: a different choice of what ±1 means gives a different path, so code each knob by a step thought to matter about as much.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·stat.4.1</span><span class="ph understand">understand</span>How does a flat sheet fitted to a small square of runs show which way to move the knobs, and when should the climb stop?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28stat5">
+  <h2 class="sthead"><span class="stno">28stat5</span>A Bowl Near the Top</h2>
+  <p data-pid="79010d">At 1080 °C and 80 minutes the new square shows a bend: its centre runs sit above its corners, so a flat sheet no longer fits. Randy adds four runs on the axes, each knob alone moved further than ±1, and more centre runs. From here on, that pattern, square plus axes plus centre, is a <i>star design</i>; the axis runs let a bend in each knob be seen apart from the together effect.</p>
+  <p data-pid="597b1e">He fits a polynomial of degree 2 to the runs: 28n1’s hug, found from data. Its columns are no longer at right angles, so the fit needs the undoing grid of rung 31; here the result is given. Then the flat point is where both slopes are 0 (28g1), and 28n2’s grid test says whether it is a top.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the bowl and its top">
+y = 42.8 + 0.6x_1 + 0.4x_2 @@ the fitted hug
+\quad - 1.2x_1^2 - 0.8x_2^2 - 0.4x_1x_2 @@ 
+0.6 - 2.4x_1 - 0.4x_2 = 0,\ \ 0.4 - 0.4x_1 - 1.6x_2 = 0 @@ both slopes 0
+x_1 \approx 0.22,\ x_2 \approx 0.20 @@ 27l’s elimination
+A = -2.4,\ B = -0.4,\ C = -1.6 @@ second slopes
+\htmlClass{new}{D = 3.84 - 0.16 > 0,\ A < 0:\ \text{a top}} @@ 28n2
+  </pre>
+  <p data-pid="7f29b9">Coded 0.22 and 0.20 are about 1084 °C and 82 minutes, where the bowl tops out near 42.9. Had D come out below 0, the flat point would be a saddle, and the best setting would lie on the edge of the region tried. With three knobs, a design that skips the corners and sets each pair of knobs at ±1 with the third at its centre also fits a hug, and never runs every knob at an extreme at once.</p>
+  <p data-pid="7e96bc">Bowl-fit technique: <b>near the top, add axis runs and centre runs to the square, fit a polynomial of degree 2 in the coded knobs, solve for the point where its slopes are 0, and classify it by the grid test: a top is the best setting, a saddle or a bottom says the best lies on the edge of the region.</b> The fitted top is only as good as the region it was fitted in; confirm it with runs there.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·stat.5.1</span><span class="ph understand">understand</span>Why does a flat sheet stop being enough near the best setting, and how does a fitted polynomial of degree two find and test the top?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28stat6">
+  <h2 class="sthead"><span class="stno">28stat6</span>A Mesh That Reads Two Knobs at Once</h2>
+  <p data-pid="5c2944">Randy’s crew wants one sheet that gives the tile strength at any heat and time near the top, without a formula. A surface drawn in perspective is hard to read. Draw instead, for three times, the strength against heat, a family of curves; then slide each curve right by an amount in proportion to its time.</p>
+  <pre class="lines" data-k="ember" data-label="this page: placing every point">
+\text{across: } x_1 + k\,x_2 @@ no scale is read across
+\text{up: } y(x_1, x_2) @@ the strength
+\htmlClass{new}{\text{lines of fixed } x_1 \text{ and fixed } x_2} @@ a mesh
+  </pre>
+  <p data-pid="039da7">Now the points of fixed heat also lie on curves, crossing the curves of fixed time. To read a setting, find where its heat curve crosses its time curve, by eye between drawn lines in both directions, and read the strength up the side. The slide k is chosen so the mesh opens out and no lines bunch; it carries no meaning.</p>
+  <p data-pid="9af3b7">Mesh technique: <b>to show a quantity that depends on two knobs on one flat chart, draw it against the first knob for several values of the second, then slide each curve sideways in proportion to its second knob, so that curves of fixed first knob and fixed second knob form a mesh; read a setting at the crossing of its two curves, interpolating by eye in both.</b> A mesh of evenly spaced, parallel lines shows no together effect; a mesh that fans or bends shows one.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·stat.6.1</span><span class="ph understand">understand</span>How does sliding a family of curves sideways let one flat chart be read for two knobs at once, and what does the shape of the mesh show?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28stat7">
+  <h2 class="sthead"><span class="stno">28stat7</span>Nudging a Machine That Is Running</h2>
+  <p data-pid="64dceb">Evita runs a plastic pipe extruder making sellable pipe all day. She cannot run big trials, but she may move two knobs, barrel heat and screw speed, by a little: ±2 °C and ±1 turn a minute. Each cycle, she runs the four corners of that small square and the centre, and records the share of scrap.</p>
+  <p data-pid="6d74c4">An effect from one cycle is the average of two corners less the average of two others. If one run’s noise has spread σ, each average of two has spread σ/√2, and the difference has spread σ, adding squares (10meas). Averaged over n cycles, the spread is σ/√n.</p>
+  <pre class="lines" data-k="ember" data-label="this page: how many cycles">
+\sigma = 0.4\%,\ \text{true effect } 0.2\% @@ 
+\text{spread after } n:\ \tfrac{0.4}{\sqrt{n}} @@ 10meas, n cycles
+2\cdot\tfrac{0.4}{\sqrt n} < 0.2 \Rightarrow \sqrt n > 4 @@ twice the spread
+\htmlClass{new}{n > 16 \text{ cycles}} @@ then move the centre
+  </pre>
+  <p data-pid="68c7fa">Once an effect stands clear of twice its spread, Evita moves the centre of the square to the better corner and starts again. The plant never makes bad pipe on purpose: the nudges are too small to hurt, and many cycles make them large enough to read.</p>
+  <p data-pid="6acfa0">Nudging technique: <b>during normal running, move two knobs round a square too small to spoil the product, repeat the square cycle after cycle, and average; an effect’s spread falls as one over the square root of the cycles, so once it stands clear of twice its spread, move the centre toward the better corner and begin again.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·stat.7.1</span><span class="ph understand">understand</span>How can changes too small to spoil a running process still find a better setting, and how does the number of cycles needed depend on the noise?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28stat8">
+  <h2 class="sthead"><span class="stno">28stat8</span>Where to Put the Readings</h2>
+  <p data-pid="3fd8a1">Mike calibrates a spring balance. He may hang six known weights anywhere from 0 to 10 kg and fit the best line (13stat2) to read its slope. Where should they go? The slope is a sum of the readings, each times (xᵢ − x̄)/S, with S the sum of the squared gaps (xᵢ − x̄)². Each reading has noise σ, and the noises are unrelated.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the spread of the slope">
+\text{slope} = \sum \tfrac{x_i - \bar x}{S}\,y_i @@ 13stat2
+\text{spread}^2 = \sigma^2\sum \tfrac{(x_i - \bar x)^2}{S^2} = \tfrac{\sigma^2}{S} @@ add squares (10meas)
+0, 2, 4, 6, 8, 10:\ S = 70 @@ even spacing
+\htmlClass{new}{0, 0, 0, 10, 10, 10:\ S = 150} @@ half at each end
+  </pre>
+  <p data-pid="bff77e">The spread of the slope goes as one over √S, so S should be as large as the range allows: every reading as far from the middle as it can be, half at each end. Even spacing would need 150/70, more than twice as many readings, for the same spread. A sign table does the same in two knobs: its runs sit at the corners. The price is blindness: readings only at the ends cannot see a bend, so careful workers add one or two in the middle.</p>
+  <p data-pid="dcfaa8">Reading-placement technique: <b>the slope of a fitted line has spread σ over the square root of the sum of squared gaps of the x values from their mean, so to pin the slope, place the readings as far apart as the range allows, half at each end; for a line this is the best placement, and checking for a bend costs a few readings in the middle.</b> For several fitted numbers at once, the spread of each comes from the undoing of a grid of sums of products, carried by rung 31.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·stat.8.1</span><span class="ph understand">understand</span>Why does putting the readings at the two ends of the range give the most exact slope for a line, and what does it give up?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28stat9">
+  <h2 class="sthead"><span class="stno">28stat9</span>Halves of a Survey, Chosen by the Signs</h2>
+  <p data-pid="17af90">Joy surveys the water used by homes in four neighbourhoods, sorting before she picks (10stat) and picking two homes in each. Litres a day: 310 and 290, 420 and 380, 250 and 270, 500 and 440. The neighbourhoods are the same size, so the estimate is the mean of the four neighbourhood means, 357.5. How far might it be off?</p>
+  <p data-pid="b2e2a6">Take half-samples: one home from each neighbourhood, the first if a row of signs says + and the second if −. Use rows whose columns are at right angles, so every pair of neighbourhoods is chosen alike in half the rows and unlike in the other half. Recompute the estimate on each half-sample.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four balanced halves">
+++++:\ 370 \qquad +-+-:\ 345 @@ mean of the four chosen
+++--:\ 360 \qquad +--+:\ 365 @@ 
+\text{gaps from } 357.5:\ 12.5,\ -12.5,\ 2.5,\ 7.5 @@ 
+\tfrac{156.25 + 156.25 + 6.25 + 56.25}{4} = 93.75 @@ mean square gap
+\htmlClass{new}{\text{spread} \approx 9.7 \text{ litres}} @@ 
+  </pre>
+  <p data-pid="cf9fa3">Each half-sample’s gap is a sum, over neighbourhoods, of ± a quarter of half the gap between that neighbourhood’s two homes. Squared and averaged over the rows, the cross products cancel because the columns are at right angles, leaving the usual sorted-sample formula, Σ (¼)²(gap)²/4 = 93.75. For a mean the formula was available anyway; the point is that the same recipe works for a median or a ratio, where no formula is handy.</p>
+  <p data-pid="01e104">Balanced-halves technique: <b>with two members picked in each group, form half-samples by choosing one member per group from the rows of a sign table whose columns are at right angles, recompute the estimate on each, and take the mean square of their gaps from the full estimate as its spread squared; the balance makes the cross terms cancel, so for a mean it matches the formula and for other estimates it serves where no formula exists.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·stat.9.1</span><span class="ph understand">understand</span>How do half-samples chosen by rows of signs at right angles measure the spread of a survey’s estimate, and why must the columns be at right angles?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28stat10">
+  <h2 class="sthead"><span class="stno">28stat10</span>Moves to Watch Out For</h2>
+  <p data-pid="cb0e2a">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{one knob at a time, the rest held}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; legal, but more runs per effect and no together effects seen (28stat1)
+\text{every effect above } 0 \text{ is real}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; noise gives effects too; keep only those off the half-bell line (28stat2)
+\text{half the runs, so } C = 1.55 \text{ is yeast}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; in that half C is tied to AB; the full table gave C near 0 (28stat3)
+\text{step along } (b_1, b_2) \text{ in °C and minutes}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the uphill vector is in coded units, not raw ones (28stat4)
+\text{flat point found, so the best setting}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; test the grid first: it may be a saddle (28stat5)
+\text{six readings evenly spread pin the slope best}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; half at each end gives S = 150 against 70 (28stat8)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·stat.10.1</span><span class="ph understand">understand</span>Which move above credits an effect to one knob when the cut-down table cannot tell it from a together effect, and how are such ties found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">28·stat.11.1</span><span class="tagq">do</span>Choose a task at home with three knobs you can set high or low, run all eight combinations in a random order, and read every effect from the sign table.</div>
+  <div class="chq"><span class="chid">28·stat.11.2</span><span class="tagq">make</span>Make a quarter of a table for five knobs with two rules of signs, and list which effects are tied to each knob.</div>
+  <div class="chq"><span class="chid">28·stat.11.3</span><span class="tagq">converse</span>Columns at right angles make every effect read cleanly. Decide whether a table in which every effect reads cleanly must have its columns at right angles, and give a reason.</div>
+  <div class="chq"><span class="chid">28·stat.11.4</span><span class="tagq">edge</span>Say what the half-bell plot shows when every knob and together effect is real, and what must be done instead.</div>
+  <div class="chq"><span class="chid">28·stat.11.5</span><span class="tagq">open</span>An uphill climb depends on how each knob is coded. Say how you would choose the coding so that the climb reaches the top in the fewest runs, and what you would need to know first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r28phys7.html">← 28·phys7 · which heat quantities hang together?</a><a href="r28strc.html">28·strc · how do rubbery materials stretch and creep? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="184b4b">Running every combination is a <b>factorial experiment</b>, here a <b>2ᵏ factorial design</b>; the standard order is <b>Yates’s order</b> and the pairwise adding and subtracting the <b>Yates algorithm</b>; an effect is a <b>main effect</b>, a together effect an <b>interaction</b>, and columns at right angles make the design <b>orthogonal</b>. The half-bell plot is the <b>half-normal plot</b> of effects, resting on the <b>sparsity-of-effects principle</b>. A cut-down table is a <b>fractional factorial design</b>, the rule I = ABC its <b>defining relation</b> or <b>generator</b>, tied effects <b>aliases</b> and the tying <b>aliasing</b> or <b>confounding</b>, and the length of the shortest word its <b>resolution</b>; twelve runs for eleven knobs is a <b>Plackett-Burman design</b>, and the tables named L8, L16 and so on are <b>Taguchi orthogonal arrays</b>. Climbing is the <b>method of steepest ascent</b> in <b>response surface methodology</b>; the star design is a <b>central composite design</b>, the corner-free one a <b>Box-Behnken design</b>, and the flat point the <b>stationary point</b>. The mesh is a <b>carpet plot</b>. Nudging a running plant is <b>evolutionary operation</b> (EVOP). Choosing where to put readings is <b>optimal design</b>, and the rule of footing 8 makes the design <b>D-optimal</b> for a line. Balanced half-samples are <b>balanced repeated replication</b>, the sign tables <b>Hadamard matrices</b>, and the sorted sample a <b>stratified sample</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="f4ec10">Ronald Fisher argued for varying several factors at once in 1926 and set out factorial designs in <i>The Design of Experiments</i> in 1935; Frank Yates gave his order and algorithm in 1937. David Finney set out fractional factorials in 1945, and Robin Plackett and J. P. Burman their twelve-run and larger designs in 1946. Genichi Taguchi spread orthogonal arrays in industry from the 1950s. Cuthbert Daniel introduced the half-normal plot in 1959. George Box and K. B. Wilson introduced response surface methods in 1951, Box proposed evolutionary operation in 1957, and Box and Donald Behnken gave their designs in 1960. Kirstine Smith worked out best placements for polynomial fits in 1918, and Jack Kiefer and Jacob Wolfowitz built the general theory around 1959 and 1960. Philip McCarthy introduced balanced repeated replication for surveys in 1966.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

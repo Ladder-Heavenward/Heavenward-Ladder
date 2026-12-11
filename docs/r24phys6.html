@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>24·phys6 · Is It a Solid or a Liquid?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r24phys5.html">← 24·phys5 how do daughters build up from a decaying parent?</a><a href="r24phys7.html">next: 24·phys7 how does a hot gas of charges shield itself? →</a></p>
+  <div class="tags"><span class="tag vcls">matter and materials</span><span class="tag phys">24·phys6 · physics</span></div>
+  <h1>Is It a Solid or a Liquid?</h1>
+  <p data-pid="aa5ccc">Is it a solid or a liquid? Pitch shatters under a hammer yet drips from a funnel once a decade. A glacier cracks at its surface yet flows down its valley. Putty bounces off the floor and then sags into a puddle on the table. The answer depends on how long you watch. This page builds materials out of two parts, a spring that stores a stretch and a damper that lets it go, and solves them with rung 24’s straight statements (24h). It then reads how warmth thins a liquid, how ice flows, how thin films coat and burst, and why long chains are so slow, with 14meas7’s thickness and 21chem8’s chains.</p>
+  <p class="gesture" data-pid="fc3b7f">Ask two questions of a material. How stiff is it, and how thick? Their ratio, thickness over stiffness, is a time: the time the material takes to let go of a stress. Watch for much less than that time and it acts as a solid; watch for much longer and it flows. Then write the rate statement for the parts in a row or side by side, and solve it.</p>
+</header>
+
+<section class="class step" data-step="24phys61">
+  <h2 class="sthead"><span class="stno">24phys61</span>Slow and Strong: Two Estimates</h2>
+  <p data-pid="36864c">Jean watches a famous funnel of pitch that has dripped about once a decade since 1927. Each drop is about 5 cubic centimetres. The pitch flows down a stem about 1 centimetre wide and 2 centimetres long, pushed by the weight of a column about 10 centimetres tall. 9bio62’s tube rule, turned round, gives the thickness.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the thickness of pitch, to a tenfold">
+Q = \tfrac{5 \times 10^{-6}}{2.8 \times 10^{8}} \approx 1.8 \times 10^{-14} \text{ m}^3/\text{s} @@ one drop in nine years
+\Delta p = \rho g h \approx 1100 \times 9.8 \times 0.1 \approx 1100 \text{ Pa} @@ 
+\mu = \tfrac{\pi r^4 \Delta p}{8 Q L} @@ tube rule turned round (9bio62)
+\htmlClass{new}{\mu \approx \tfrac{3.14 \times 6.3 \times 10^{-10} \times 1100}{8 \times 1.8 \times 10^{-14} \times 0.02} \approx 8 \times 10^{8}} @@ Pa s
+  </pre>
+  <p data-pid="f79aab">A careful fit of the funnel’s whole shape gave about 2 × 10⁸ pascal seconds: our rough tube is within a factor of four, and pitch is some hundred thousand million times thicker than water. Thickness spans so many tenfolds that a guess good to a tenfold is already useful.</p>
+  <p data-pid="229b85">Mike repeats an old lecture show: a thick iron bar is heated, a nut is screwed tight against a cast-iron pin, and the bar cools. It shrinks by its stretch share α per degree (8meas5), and held at its ends it pulls with its stiffness E times that share times its area.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a cooling bar, held at its ends">
+\varepsilon = \alpha\,\Delta T = 1.2 \times 10^{-5} \times 100 = 1.2 \times 10^{-3} @@ a hundred degrees of cooling
+\sigma = E\,\varepsilon = 2 \times 10^{11} \times 1.2 \times 10^{-3} = 2.4 \times 10^{8} \text{ Pa} @@ 
+\htmlClass{new}{F = \sigma A = 2.4 \times 10^{8} \times 4.9 \times 10^{-4} \approx 1.2 \times 10^{5} \text{ N}} @@ a bar 25 mm across
+  </pre>
+  <p data-pid="1c6101">A pull of the weight of twelve tonnes snaps the pin. Cooling further adds nothing, since the bar starts to yield near this stress. Estimate technique: <b>for a very slow flow, turn the tube rule round, μ = πr⁴Δp/(8QL), from the volume that flows in a known time, and expect only the right tenfold; for a held bar that cools or warms, the force is stiffness times the stretch share per degree times the change in warmth times the area, up to the stress at which the bar yields.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·phys6.1.1</span><span class="ph understand">understand</span>How is a thickness estimated from a very slow flow through a tube, and why does a part held fast at both ends pull so hard when it cools?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24phys62">
+  <h2 class="sthead"><span class="stno">24phys62</span>A Spring and a Damper, in a Row or Side by Side</h2>
+  <p data-pid="2c46ab">Sarah rolls bouncing putty into a ball. Dropped, it bounces like rubber; left on the table for an hour, it spreads into a puddle. From here on, a <i>damper</i> is a piston in oil: its pull per area σ is a thickness η times the rate of its stretch share. A spring’s pull per area is its stiffness E times its stretch share ε.</p>
+  <p data-pid="91247a">Put the two in a row. They carry one pull, and their stretch rates add. Hold the stretch fixed, and the pull lets go along 24h’s fall to rest. Put them side by side instead. They share one stretch, and their pulls add. Hang a fixed pull on them, and the stretch creeps up toward the spring’s share.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two pairs, two rate statements">
+\text{row}:\ \varepsilon' = \tfrac{\sigma'}{E} + \tfrac{\sigma}{\eta} @@ stretch rates add
+\varepsilon \text{ held}:\ \sigma = \sigma_0\,e^{-t/\tau} @@ the pull lets go (24h)
+\text{side by side}:\ \sigma = E\varepsilon + \eta\varepsilon' @@ pulls add
+\sigma \text{ held}:\ \varepsilon = \tfrac{\sigma}{E}\big(1 - e^{-t/\tau}\big) @@ the stretch creeps (24h)
+\htmlClass{new}{\tau = \tfrac{\eta}{E}} @@ thickness over stiffness, a time
+  </pre>
+  <p data-pid="fb862c">From here on, τ is a material’s <i>letting-go time</i>. A bounce lasts a few thousandths of a second, far less than the putty’s τ of about a second, so it acts as a spring; an hour on the table is far longer, so it flows. Pitch has about 2 × 10⁸ over 10⁹, a fifth of a second, so a hammer shatters it. Earth’s deep rock has about 10²¹ over 10¹¹, some three hundred years: it rings with earthquakes yet flows over millions of years (not yet revisited). 17chem97 slid such slow curves along log time to join them.</p>
+  <p data-pid="ba28f8">Spring-and-damper technique: <b>a spring and a damper in a row share one pull and add their stretch rates, so a held stretch lets its pull go as e^(−t/τ); side by side they share one stretch and add their pulls, so a held pull makes the stretch creep up as (σ/E)(1 − e^(−t/τ)); in both τ = η/E, and a material watched for much less than τ acts as a solid, for much longer as a liquid.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·phys6.2.1</span><span class="ph understand">understand</span>What does each way of joining a spring and a damper do under a held stretch and under a held pull, and how does the letting-go time decide whether a material looks solid?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24phys63">
+  <h2 class="sthead"><span class="stno">24phys63</span>Pastes With a Threshold, Liquids That Bend</h2>
+  <p data-pid="a3a42c">Randy spreads tile paste on a wall. It stays where he puts it, yet it flows easily under his trowel. Like 9bio63’s cell walls, it does not yield at all below a threshold slide push; above it, it slides at a rate set by the push in excess.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a paste on a wall">
+\tau < \tau_y:\ \text{no flow};\ \ \tau > \tau_y:\ \dot\gamma = \tfrac{\tau - \tau_y}{\mu_p} @@ slide rate from the excess
+\text{at the wall}:\ \tau = \rho g h @@ the layer’s weight per area
+\htmlClass{new}{h_{\max} = \tfrac{\tau_y}{\rho g} = \tfrac{200}{1300 \times 9.8} \approx 16 \text{ mm}} @@ thicker than this, it sags
+  </pre>
+  <p data-pid="c3e24f">Sarah’s cream in 14meas75 read 1270 mPa s at one speed and 800 at twice the speed. Many such liquids follow one power: slide push equals K times the slide rate to the power n, so the reading, push over rate, goes as the rate to the n − 1. On log axes that is a straight line (17chem9).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the cream’s power">
+\tfrac{800}{1270} = 2^{\,n - 1} @@ twice the rate
+n - 1 = \tfrac{\ln 0.63}{\ln 2} \approx -0.67 @@ 
+\htmlClass{new}{n \approx 0.33} @@ below 1: thins as stirred
+  </pre>
+  <p data-pid="245f38">A power below 1 thins when stirred, like paint and cream; above 1 it thickens, like cornflour stirred in water; 1 is plain water. Threshold-and-power technique: <b>a paste with a threshold does not flow below its threshold slide push and slides at the excess over a plastic thickness above it, so a layer on a wall holds up to a thickness of threshold over density times g; a liquid that bends follows push = K times rate to the n, read as a straight line on log axes, thinning when n is below 1 and thickening when above.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·phys6.3.1</span><span class="ph understand">understand</span>How does a paste with a threshold hold on a wall yet spread under a blade, and how is the power of a liquid that thins when stirred read?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24phys64">
+  <h2 class="sthead"><span class="stno">24phys64</span>Thinner When Warm, and Blended on Logs</h2>
+  <p data-pid="24e13b">Terry’s gear oil has a stickiness figure of 46 at 40 °C and 6.8 at 100 °C, in square millimetres a second. For many liquids the log of the thickness is a straight line in one over the kelvin temperature, so two readings fix the line.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a line through two warmths">
+\ln \nu = A + \tfrac{B}{T} @@ T in kelvin
+B = \tfrac{\ln 46 - \ln 6.8}{\tfrac{1}{313.15} - \tfrac{1}{373.15}} \approx 3720 @@ 
+A = \ln 46 - \tfrac{3720}{313.15} \approx -8.06 @@ 
+\htmlClass{new}{20\,°\text{C}:\ \ln \nu \approx 4.63,\ \nu \approx 100} @@ about twice as thick as at 40 °C
+  </pre>
+  <p data-pid="6e89e0">Oils bend away from this line when cold, so oil charts use logs taken twice; and grades of engine oil are set by limits at a hot and a cold test. To blend two oils to a target, the log of the blend is close to the share-weighted average of the logs.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two oils blended">
+\ln \nu = x \ln \nu_1 + (1 - x) \ln \nu_2 @@ 
+\nu_1 = 30,\ \nu_2 = 300,\ \text{target } 100 @@ 
+\htmlClass{new}{x = \tfrac{\ln 3}{\ln 10} \approx 0.48 \text{ of the thin oil}} @@ not a half
+  </pre>
+  <p data-pid="719d6e">Flow cups and funnels (14meas76) turn seconds into a stickiness figure by a chart of their own. Some liquids also thin with the time they are stirred and thicken again at rest, so a reading needs its time as well. Warmth-and-blend technique: <b>fit the log of thickness as A + B/T from two readings and read it at other warmths, within the range; blend by averaging logs weighted by the shares; and for a liquid that changes with stirring time, report the time with the reading.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·phys6.4.1</span><span class="ph understand">understand</span>Why are two readings at different warmths enough to place a liquid’s thickness at a third, and why is a blend averaged on logs?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24phys65">
+  <h2 class="sthead"><span class="stno">24phys65</span>How Ice Flows Down a Valley</h2>
+  <p data-pid="7babb1">Claire measures a valley glacier 200 metres thick on a surface slope of one in twenty, as 21phys5’s stakes did. Ice is not a plain liquid. Its slide rate grows as the cube of the slide push: double the push, eight times the rate. At depth z, the push is the weight of ice above, along the slope.</p>
+  <pre class="lines" data-k="ember" data-label="this page: summing the slide down the depth">
+\tau = \rho g s\,z @@ push at depth z, slope s
+\tfrac{du}{dz} = 2A\,\tau^3 = 2A(\rho g s)^3 z^3 @@ the flow law of ice
+u_s - u_b = \int_0^H 2A(\rho g s)^3 z^3\,dz @@ add the slides, bed to top
+\htmlClass{new}{= \tfrac{A}{2}(\rho g s)^3 H^4} @@ the fourth power of thickness
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s glacier">
+\rho g s = 900 \times 9.8 \times 0.05 = 441 @@ Pa per metre
+1.2 \times 10^{-24} \times 441^3 \times 200^4 \approx 1.6 \times 10^{-7} @@ m/s
+\htmlClass{new}{\approx 5 \text{ m a year}} @@ A for ice near melting
+  </pre>
+  <p data-pid="f8c3cd">Twice the thickness flows sixteen times faster, which is why thick ice in the middle of a valley outruns the thin edges. Sliding over a wet bed adds to this and is harder to predict. Ice-flow technique: <b>with slide rate 2Aτ^n and push ρgs times depth, integrate the slide rate from the bed to the surface to get the surface speed over the bed’s, (2A/(n + 1))(ρgs)^n H^(n + 1); for ice n is about 3, so the speed grows as the fourth power of thickness and the cube of slope.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·phys6.5.1</span><span class="ph understand">understand</span>Why does a slide rate that grows as the cube of the push make a slab’s surface speed grow as the fourth power of its thickness?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24phys66">
+  <h2 class="sthead"><span class="stno">24phys66</span>Films Drawn Up and Films That Burst</h2>
+  <p data-pid="52632e">Evita pulls a glass slide straight up out of oil at a steady speed U, and a film comes up with it. The faster she pulls, the thicker the film. Thickness pulls it along; surface pull (21chem2) holds it in a curved meniscus whose size is the length where weight matches surface pull. From here on, the <i>drag number</i> is thickness times speed over surface pull.</p>
+  <pre class="lines" data-k="ember" data-label="this page: matching the film to the meniscus">
+\ell = \sqrt{\gamma / \rho g},\ \ \text{Ca} = \tfrac{\mu U}{\gamma} @@ meniscus length, drag number
+\tfrac{\mu U}{h^2} \sim \tfrac{\gamma h}{L^3} @@ drag against surface pull, over L
+\tfrac{h}{L^2} \sim \tfrac{1}{\ell} @@ the meniscus curve
+\htmlClass{new}{h \approx 0.94\,\ell\,\text{Ca}^{2/3}} @@ for a small drag number
+  </pre>
+  <p data-pid="320320">The scaling gives the power two thirds; the 0.94 comes from solving the film’s shape in full, by steps like 24k’s. For an oil of 0.1 Pa s and surface pull 0.02 N/m pulled at 1 cm a second, Ca is 0.05, ℓ is 1.5 mm and h is about 0.19 mm.</p>
+  <p data-pid="3942b1">Joy pops a soap film 1 micrometre thick. The hole’s edge gathers the film into a rim that races outward. The pull of the two faces, 2γ per metre of edge, equals the rate at which the rim gains motion, ρ h v² per metre.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the bursting edge">
+2\gamma = \rho h v^2 @@ pull equals motion gained
+\htmlClass{new}{v = \sqrt{\tfrac{2 \times 0.03}{1000 \times 10^{-6}}} \approx 7.7 \text{ m/s}} @@ 
+  </pre>
+  <p data-pid="71fd9b">The same surface pull and thickness explain why a slow pour clings round a spout’s lip and runs down its outside, cured by a sharp or water-shedding lip, and why a thin stream of syrup falling on a plate coils like a rope. Film technique: <b>a film drawn from a bath at a small drag number is about 0.94 times the meniscus length times the drag number to the two thirds; a bursting film’s edge runs at √(2γ/(ρh)); both come from setting thickness, surface pull, weight and motion against each other.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·phys6.6.1</span><span class="ph understand">understand</span>Why does a film drawn from a bath thicken with the speed of drawing, and what sets the speed of a bursting film’s edge?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24phys67">
+  <h2 class="sthead"><span class="stno">24phys67</span>Beads and Springs Along a Chain</h2>
+  <p data-pid="6d0dca">Jean melts a plastic made of short chains and watches it flow. 21chem81 found a chain’s coil size grows as the root of its links N, and 21chem85 timed wandering by a wander constant D. Picture the chain as N beads, each dragged by the liquid, joined by springs.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the time to forget a shape">
+R^2 \propto N @@ coil size squared (21chem81)
+D = \tfrac{kT}{N\zeta} @@ the drags of N beads add
+\htmlClass{new}{\tau \approx \tfrac{R^2}{D} \propto N \cdot N = N^2} @@ wander its own size
+  </pre>
+  <p data-pid="fc877a">Twice the chain takes four times as long to forget its shape, and the melt’s thickness grows in step with N. Longer chains tangle: 21chem82 sent each chain sliding along a tube and found N³. Measured melts follow N up to a tangling length and close to N^3.4 beyond it. The chain’s full set of swinging patterns waits for rung 31.</p>
+  <p data-pid="4c328b">Bead-and-spring technique: <b>model a chain as N beads, each with its own drag, joined by springs; the chain wanders with D = kT/(Nζ) over a coil of size squared in proportion to N, so it forgets its shape in a time growing as N²; tangled chains slide along a tube and take a time growing as N³.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·phys6.7.1</span><span class="ph understand">understand</span>Why does a chain of beads and springs take a time growing as the square of its length to forget its shape, and what changes when chains tangle?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24phys68">
+  <h2 class="sthead"><span class="stno">24phys68</span>Moves to Watch Out For</h2>
+  <p data-pid="99f3ec">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{it shatters, so it is a solid}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; solid or liquid depends on the time watched against η/E (24phys62)
+\text{row: the stretch creeps toward } \sigma/E\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; that is side by side; in a row a held pull flows on without end (24phys62)
+\text{a paste flows a little under any push}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; below its threshold it does not flow at all (24phys63)
+\text{blend half and half for the middle}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; average the logs, not the figures (24phys64)
+\text{double the ice, double the speed}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the fourth power: sixteen times (24phys65)
+\text{tube rule gives pitch to a tenth}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a rough tube gives the tenfold only (24phys61)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·phys6.8.1</span><span class="ph understand">understand</span>Which move above swaps the two ways of joining a spring and a damper, and what does each way do under a held pull?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">24·phys6.9.1</span><span class="tagq">do</span>Pick a material you can handle, estimate its stiffness and thickness, find its letting-go time, and say over what times it should act as a solid.</div>
+  <div class="chq"><span class="chid">24·phys6.9.2</span><span class="tagq">make</span>Make a material of three parts, a spring in a row with a spring and damper side by side, write its rate statement, and find how its stretch creeps under a held pull.</div>
+  <div class="chq"><span class="chid">24·phys6.9.3</span><span class="tagq">converse</span>A liquid that obeys a power law gives a straight line on log axes. Decide whether a straight line on log axes over a narrow range shows that a liquid obeys a power law, and give a reason.</div>
+  <div class="chq"><span class="chid">24·phys6.9.4</span><span class="tagq">edge</span>Say what the spring-and-damper techniques give as the damper’s thickness grows without end and as it falls to zero.</div>
+  <div class="chq"><span class="chid">24·phys6.9.5</span><span class="tagq">open</span>How fast ice slides over a wet bed is not well understood. Say what you would measure on a real glacier to separate sliding from flow, and what you would expect to see.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r24phys5.html">← 24·phys5 · how do daughters build up from a decaying parent?</a><a href="r24phys7.html">24·phys7 · how does a hot gas of charges shield itself? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="9af443">The funnel is the <b>pitch drop experiment</b>, and the cooling bar <b>Tyndall’s bar breaker</b>; the stretch share per degree is the <b>coefficient of thermal expansion</b> and stiffness <b>Young’s modulus</b>. The study of flow is <b>rheology</b>, and a material that is part spring and part damper is <b>viscoelastic</b>. The damper is a <b>dashpot</b>; a spring and dashpot in a row are a <b>Maxwell model</b>, side by side a <b>Kelvin-Voigt model</b>; letting go of a held stretch is <b>stress relaxation</b>, creeping under a held pull <b>creep</b>, the letting-go time the <b>relaxation time</b>, and its ratio to the time watched the <b>Deborah number</b>. Bouncing putty is <b>Silly Putty</b>. A paste with a threshold is a <b>Bingham plastic</b> with a <b>yield stress</b> and <b>plastic viscosity</b>; push as a power of rate is the <b>power-law fluid</b> or <b>Ostwald-de Waele</b> model, with <b>shear thinning</b> below 1 and <b>shear thickening</b> above. The line in one over temperature is the <b>Andrade equation</b> (a form of the <b>Arrhenius</b> law), the oil chart’s double logs the <b>Walther equation</b>, blending on logs the <b>Arrhenius blending rule</b>, and engine oil grades <b>SAE J300</b>. Flow cups include the <b>Ford</b> and <b>Zahn cups</b>, the <b>Marsh funnel</b> for drilling mud, and the <b>Mooney viscometer</b> for rubber; thinning with stirring time is <b>thixotropy</b>. Ice’s law is the <b>Glen-Nye flow law</b> with <b>rate factor</b> A and <b>exponent</b> n. The drawn film is the <b>Landau-Levich problem</b>, the drag number the <b>capillary number</b>, the meniscus length the <b>capillary length</b>, the bursting edge the <b>Taylor-Culick speed</b>, the clinging pour the <b>teapot effect</b>, and coiling syrup <b>liquid rope coiling</b>. The bead chain is the <b>Rouse model</b>, its time the <b>Rouse time</b>, the tube slide <b>reptation</b>, the tangling length the <b>entanglement molecular weight</b>, and 21chem82’s swollen power the <b>Flory exponent</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="dea7f2">Thomas Parnell set up the pitch drop at the University of Queensland in 1927; John Mainstone kept it for decades, and the pair shared an Ig Nobel Prize in 2005. John Tyndall showed the bar breaker in his lectures on heat in the 1860s. James Clerk Maxwell proposed the row model in 1867; Lord Kelvin and Woldemar Voigt described the side-by-side model later in the century. Eugene Bingham described his plastics in 1916 and coined the word rheology with Markus Reiner, who named the Deborah number in 1964. Edward Andrade gave his thickness law in 1930. John Nye worked out glacier flow in 1952 and 1953, and John Glen measured the law of ice in 1955. Lev Landau and Benjamin Levich solved the drawn film in 1942; Geoffrey Taylor in 1959 and Fred Culick in 1960 found the bursting speed. Prince Rouse gave the bead chain in 1953, and Pierre-Gilles de Gennes the tube slide in 1971.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

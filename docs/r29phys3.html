@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>29·phys3 · How Far Can the Least-Action Method Stretch?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r29phys10.html">← 29·phys10 what can a thought experiment prove about space and time?</a><a href="r29phys4.html">next: 29·phys4 how does a spinning body wobble? →</a></p>
+  <div class="tags"><span class="tag vcls">mechanics</span><span class="tag phys">29·phys3 · physics</span></div>
+  <h1>How Far Can the Least-Action Method Stretch?</h1>
+  <p data-pid="a09bd5">How far can the least-action method stretch? 29·then wrote mechanics as a path that makes one total level, and drew it in a plane of places and pushes. But a car’s shock absorber turns motion into heat, a trail over a ridge has a sharp turn at the top, a bead on a wire is held by a push nobody wrote down, and a puck in a groove has knobs that are not free. This page takes the slope of a total along a whole path, finds where a best path may turn a corner, adds friction through one function, finds the push of a constraint by a least miss, tries an action that holds accelerations and sees its energy lose its floor, and builds the bracket that tests what is kept, then corrects it for constraints. It reads each with 29then’s action and two laws, 29g1’s best-path equation, 16e’s parts, 28h’s bowls and 28e’s undone grids.</p>
+  <p class="gesture" data-pid="35193f">Treat a whole path as a point with endlessly many knobs, one for each moment, and take slopes along it as 28a took slopes along one knob. Whatever the method cannot hold directly, such as heat, a wall or a groove, give it its own function: a loss function, a miss to make least, a constraint to correct the bracket by. Then check what is kept by a bracket, without solving the motion, and check that the energy still has a floor.</p>
+</header>
+
+<section class="class step" data-step="29phys31">
+  <h2 class="sthead"><span class="stno">29phys31</span>A Slope Taken Along a Whole Path</h2>
+  <p data-pid="a77149">Evita throws a ball straight up and catches it two seconds later, as in 29then1. Every path y(t) between the throw and the catch has an action, one number. Push the path up by a small, narrow bump near one moment s, zero at the throw and the catch, and ask how much the action changes.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a narrow bump near one moment">
+A[y + \varepsilon\eta] - A[y] \approx \varepsilon\textstyle\int (L_y\,\eta + L_{y^\prime}\,\eta^\prime)\,dt @@ first order (28a)
+= \varepsilon\textstyle\int \big(L_y - (L_{y^\prime})^\prime\big)\,\eta\,dt @@ parts (16e); η is 0 at the ends
+\eta \text{ narrow near } s, \text{ of area } b @@ 
+\htmlClass{new}{\approx \varepsilon\,b\,\big(L_y - (L_{y^\prime})^\prime\big)(s)} @@ change per unit of bump area
+  </pre>
+  <p data-pid="845e34">From here on, the <i>path slope</i> of a total at the moment s is its change per unit of bump area, as the bump narrows round s. Each moment of the path is a knob, and the path slope is the slope along that one knob, as 28a’s partial slope is along one input.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two paths of the ball">
+L = \tfrac12 m y^{\prime 2} - m g y @@ kinetic less stored
+\text{path slope} = -mg - m y^{\prime\prime} @@ 
+\text{the toss}, y^{\prime\prime} = -g:\ 0 \text{ at every moment} @@ level
+\htmlClass{new}{y = 0 \text{ throughout}:\ -mg} @@ a bump up lowers the action
+  </pre>
+  <p data-pid="85240b">Path-slope technique: <b>a total A = ∫L(t, y, y′) dt changes under a small bump εη that is 0 at the ends by ε times the total of (L_y − (L_{y′})′)η, to first order; so its path slope at each moment is L_y − (L_{y′})′, and a path makes the total level exactly when its path slope is 0 at every moment, which is the best-path equation (29g1).</b> The path slope is to a whole path what the uphill vector (28g1) is to a point.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·phys3.1.1</span><span class="ph understand">understand</span>What is the path slope of a total at one moment, and why is a level path one whose path slope is zero at every moment?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29phys32">
+  <h2 class="sthead"><span class="stno">29phys32</span>Where a Best Path May Turn a Corner</h2>
+  <p data-pid="44023c">Terry lays a trail over a ridge between two gates at one height. Walkers like one grade, up or down, and dislike every other: the discomfort of a stretch is the total of (y′² − 1)², with heights and distances measured so that the liked grade is 1. A tent of a trail, up at grade 1 and down at grade −1, costs nothing at all, yet it has a corner at the top, where 29g1’s best-path equation says nothing.</p>
+  <p data-pid="d83945">Let the corner slide a little, up or along, keep each side a best path, and ask that the total stay level. Working each side as in footing 1, the terms left at the corner must cancel, one for each way the corner can slide. From here on, a <i>corner</i> is a point where a best path’s rate jumps.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what must match across a corner">
+L_{y^\prime} \text{ the same on both sides} @@ from sliding the corner up
+y^\prime L_{y^\prime} - L \text{ the same on both sides} @@ from sliding it along
+L = (p^2 - 1)^2:\ L_p = 4p(p^2 - 1) @@ p the grade
+p = \pm 1:\ L_p = 0,\ \ pL_p - L = 0 @@ both tests pass
+\htmlClass{new}{\text{a corner may join grade } 1 \text{ to } -1} @@ and no other pair
+  </pre>
+  <p data-pid="d4dbfb">For a body, L = ½my′² − V, so L_{y′} = my′, and the first test says the speed cannot jump: a body in a smooth field never turns a corner. A corner needs an L whose slope in the rate takes one value at two different rates, which a bowl in the rate (28h1) never does.</p>
+  <p data-pid="6a6732">Corner technique: <b>where a best path has a corner, L_{y′} and y′L_{y′} − L each take the same value on both sides; so where L is a bowl in the rate no corner can occur, and elsewhere corners can join only pairs of rates that pass both tests.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·phys3.2.1</span><span class="ph understand">understand</span>What two quantities must match across a corner of a best path, and why can a body in a smooth field never turn one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29phys33">
+  <h2 class="sthead"><span class="stno">29phys33</span>Friction Added Through One Function</h2>
+  <p data-pid="b6964d">A car’s wheel rides on a spring and a shock absorber. Take the body’s share above one wheel as 300 kg, the spring as 20 000 N/m, and the absorber pushing back with 1500 N for each metre a second of bounce. 29then1’s action has no place for the absorber: its push turns motion into heat, and no stored energy gives it.</p>
+  <p data-pid="22d998">From here on, the <i>loss function</i> F is half the absorber’s strength b times the square of the rate. Its slope in the rate is the absorber’s push, and it joins the best-path equation on the side of the force.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the bouncing wheel">
+L = \tfrac12 m x^{\prime 2} - \tfrac12 k x^2,\ \ F = \tfrac12 b x^{\prime 2} @@ 
+(L_{x^\prime})^\prime - L_x = -F_{x^\prime} @@ the best-path equation with a loss
+\htmlClass{new}{m x^{\prime\prime} + b x^\prime + k x = 0} @@ 
+E^\prime = -x^\prime F_{x^\prime} = -2F @@ the energy of 29then4 drains
+x^\prime = 0.5:\ 2F = 1500 \times 0.25 = 375 \text{ W} @@ heat in the absorber
+  </pre>
+  <p data-pid="31f470">With several knobs and several dampers, F is one sum ½Σ b_ij x_i′x_j′ for all of them, and each knob’s statement gains −∂F/∂x_i′. Each term of F holds two rates, so the rates times F’s slopes give 2F, and the energy drains at 2F whatever the knobs.</p>
+  <p data-pid="45365f">Loss-function technique: <b>friction that pushes back in proportion to the rates joins the best-path equations through one loss function F = ½Σ b_ij x_i′x_j′: each knob’s statement becomes (L_{x_i′})′ − L_{x_i} = −∂F/∂x_i′, and the energy drains at the rate 2F.</b> Rubbing that does not grow with the rate, such as a block’s dry sliding, does not fit this form.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·phys3.3.1</span><span class="ph understand">understand</span>How does a loss function add friction to the best-path equations, and how fast does it drain the energy?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29phys34">
+  <h2 class="sthead"><span class="stno">29phys34</span>The Push That Bends Free Motion Least</h2>
+  <p data-pid="4259ba">A bead slides without rubbing down a straight wire tilted at 30° to the level. Gravity alone would give it the acceleration g, straight down. The wire allows only accelerations along itself. From here on, the <i>miss</i> of a choice of accelerations is the total of each mass times the square of the gap between its acceleration and what the forces alone would give.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the bead on the wire">
+a = s\,u,\ \ u \text{ along the wire} @@ what the wire allows
+\text{miss} = m\,|s u - g|^2 @@ a bowl in s (28h1)
+\text{slope}:\ 2m(s - g\cdot u) = 0 @@ 
+\htmlClass{new}{s = g \sin 30^\circ = 4.905 \text{ m/s}^2} @@ the incline’s answer
+  </pre>
+  <p data-pid="d8c2f0">A rod or a wire, worked twice for rates, gives a rule that is straight in the accelerations, with the places and speeds as fixed numbers. For a pendulum on a rod, the part of the bob’s acceleration toward the pivot must be v²/ℓ; the least miss then leaves the part along the swing equal to gravity’s part along it, the pendulum’s law. The miss is a bowl and the allowed accelerations are a flat, so the least point is one (28h).</p>
+  <pre class="lines" data-k="ember" data-label="this page: with no force at all">
+\text{miss} = m|a|^2 @@ the forces alone give 0
+\text{part of } a \text{ square to the surface: fixed} @@ to stay on it
+\htmlClass{new}{a \text{ square to the surface}} @@ a straightest path (29g3)
+  </pre>
+  <p data-pid="8b6636">Least-miss technique: <b>of all the accelerations the constraints allow at an instant, a system takes the one that makes the total of m|a − F/m|² least; the miss is a bowl and the allowed set a flat, so the least point is one, and with no forces it is the least bend that stays on the surface, so the body runs along a straightest path.</b> Written in the knobs’ second rates, the slopes of ½Σm|a|² give the laws knob by knob, a route that suits rolling bodies.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·phys3.4.1</span><span class="ph understand">understand</span>What does a system make least among the accelerations its constraints allow, and why is that least point unique?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29phys35">
+  <h2 class="sthead"><span class="stno">29phys35</span>When the Total Holds the Acceleration</h2>
+  <p data-pid="1d5834">Jean tries a new law for a spring: besides 29then1’s action, a small cost on sharp acceleration, L = ½x′² − ½ω²x² − ½εx″² for each kilogram, with ε small. Footing 1’s working with one more step of parts gives its statement.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s spring">
+\text{path slope} = L_x - (L_{x^\prime})^\prime + (L_{x^{\prime\prime}})^{\prime\prime} @@ parts twice (16e)
+-\omega^2 x - x^{\prime\prime} - \varepsilon x^{\prime\prime\prime\prime} = 0 @@ of fourth order
+x = A\cos\nu t:\ \varepsilon\nu^4 - \nu^2 + \omega^2 = 0 @@ 
+\htmlClass{new}{\nu \approx \omega \text{ and } \nu \approx 1/\sqrt{\varepsilon}} @@ a slow swing and a fast one
+  </pre>
+  <p data-pid="5b4199">A start now needs x, x′, x″ and x‴. From here on, Jean’s place knobs are q₁ = x and q₂ = x′, with pushes p₁ = L_{x′} − (L_{x″})′ and p₂ = L_{x″}, and the energy is H = p₁q₂ + p₂x″ − L.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s energy">
+p_2 = -\varepsilon x^{\prime\prime},\ \ p_1 = x^\prime + \varepsilon x^{\prime\prime\prime} @@ 
+H = p_1 q_2 - \tfrac{p_2^2}{2\varepsilon} - \tfrac12 q_2^2 + \tfrac12\omega^2 q_1^2 @@ 
+\text{at rest, one swing}:\ H = \tfrac12 A^2(2\omega^2 - \nu^2) @@ 
+\htmlClass{new}{\text{slow}: \approx \tfrac12 A^2\omega^2;\ \text{fast}: \approx -\tfrac{A^2}{2\varepsilon}} @@ one above 0, one below
+  </pre>
+  <p data-pid="057aaf">H is straight in p₁, so with the other knobs held it takes every value: it has no floor. Each swing keeps its own energy while they run apart, but add the smallest pull between them and the slow swing can grow as the fast one sinks, both without limit, the total kept.</p>
+  <p data-pid="72131b">Higher-rate technique: <b>if L holds x″, the best-path equation gains the term (L_{x″})″ and is of fourth order; with knobs x and x′ and pushes p₁ = L_{x′} − (L_{x″})′ and p₂ = L_{x″}, the energy p₁x′ + p₂x″ − L is straight in p₁, so it has no floor, and some motions carry energy below any bound.</b> This is one reason the laws of motion are trusted at second order.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·phys3.5.1</span><span class="ph understand">understand</span>Why does the energy built from an action that holds accelerations have no floor?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29phys36">
+  <h2 class="sthead"><span class="stno">29phys36</span>One Bracket Tests What Is Kept</h2>
+  <p data-pid="b8924f">Sarah watches a ball slide without rubbing in a round dish. Its knobs are x, y, p_x and p_y, and H = (p_x² + p_y²)/(2m) + V(r), with r the distance from the middle. Is its spin xp_y − yp_x kept? Take the slope of any quantity f along the motion with the two laws (29then5).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the slope of a quantity along the motion">
+f^\prime = \textstyle\sum (f_{x_i}x_i^\prime + f_{p_i}p_i^\prime) @@ roads add (28c)
+\htmlClass{new}{= \textstyle\sum (f_{x_i}H_{p_i} - f_{p_i}H_{x_i})} @@ the two laws
+  </pre>
+  <p data-pid="7bba74">From here on, the <i>bracket</i> {f, g} is Σ(f_{x_i}g_{p_i} − f_{p_i}g_{x_i}). So f′ = {f, H}, and a quantity is kept exactly when its bracket with H is 0, found without solving the motion.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the spin in the dish">
+\ell = x p_y - y p_x @@ 
+\tfrac{p_y p_x}{m} - \tfrac{p_x p_y}{m} = 0 @@ the H_p parts
+-y\,\tfrac{V^\prime x}{r} + x\,\tfrac{V^\prime y}{r} = 0 @@ the H_x parts
+\htmlClass{new}{\{\ell, H\} = 0:\ \text{the spin is kept}} @@ 
+  </pre>
+  <p data-pid="0b743e">On a spring, {xp, H} = p²/m − kx², not 0, so xp is not kept. For one knob, {X, P} = X_xP_p − X_pP_x is 29then6’s determinant, so a change keeps the two laws exactly when {X, P} = 1. Writing out the second slopes shows that the bracket of two kept quantities is kept. In the mechanics of atoms, each quantity becomes a grid and the bracket becomes, up to a fixed factor, 29l2’s grid bracket XY − YX; that is carried by rung 35.</p>
+  <p data-pid="d63b99">Bracket technique: <b>for an energy H(x, p) and any quantity f(x, p), f changes along the motion at the rate {f, H} = Σ(f_{x_i}H_{p_i} − f_{p_i}H_{x_i}); so f is kept exactly when its bracket with H is 0, the bracket of two kept quantities is kept, and a change of knobs keeps the two laws exactly when {X, P} = 1.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·phys3.6.1</span><span class="ph understand">understand</span>How does the bracket of a quantity with the energy test whether it is kept, without solving the motion?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29phys37">
+  <h2 class="sthead"><span class="stno">29phys37</span>A Bracket That Respects the Constraints</h2>
+  <p data-pid="c84564">Murphy’s toy puck slides in a straight groove across a table. Written with the plane’s knobs x, y, p_x and p_y, the groove holds y = 0 and p_y = 0 at every moment. The plain bracket ignores that: {y, p_y} = 1, though both are held at 0.</p>
+  <p data-pid="5387c0">From here on, a <i>constraint</i> is a function φ of the knobs that the motion holds at 0. Build the grid C of the constraints’ brackets, C_ij = {φ_i, φ_j}. If C is undoable (28e), correct every bracket by it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the puck in its groove">
+\{f, g\}_* = \{f, g\} - \textstyle\sum \{f, \varphi_i\}(C^{-1})_{ij}\{\varphi_j, g\} @@ the corrected bracket
+\varphi_1 = y,\ \varphi_2 = p_y:\ C = \begin{pmatrix}0 & 1\\ -1 & 0\end{pmatrix} @@ 
+C^{-1} = \begin{pmatrix}0 & -1\\ 1 & 0\end{pmatrix} @@ 
+\{y, p_y\}_* = 1 - \{y, \varphi_2\}(C^{-1})_{21}\{\varphi_1, p_y\} = 0 @@ 
+\htmlClass{new}{\{x, p_x\}_* = 1} @@ the free knobs keep their bracket
+  </pre>
+  <p data-pid="c9d196">Every constraint has corrected bracket 0 with every quantity, since the sum undoes C against itself, so motion run by the corrected bracket never leaves the constraints. Some constraints come from the action itself: if L does not hold a knob’s rate, that knob’s push is 0 at every moment. Where C cannot be undone, some constraints mark freedoms in how the motion is described, not in the motion, and need another treatment.</p>
+  <p data-pid="b0f36e">Corrected-bracket technique: <b>when the motion is held to φ₁ = φ₂ = … = 0 and the grid C_ij = {φ_i, φ_j} is undoable, replace the bracket by {f, g} − Σ{f, φ_i}(C⁻¹)_ij{φ_j, g}; every constraint then has bracket 0 with everything, so the motion stays on the constraints and the free knobs keep their plain brackets.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·phys3.7.1</span><span class="ph understand">understand</span>Why does the plain bracket mislead when the knobs are held by constraints, and how does the correction use the undone grid of constraint brackets?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29phys38">
+  <h2 class="sthead"><span class="stno">29phys38</span>Moves to Watch Out For</h2>
+  <p data-pid="8bbdf0">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{path slope} = L_y\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the bump’s rate counts too: L_y − (L_{y′})′, by parts (29phys31)
+\text{a best path is smooth everywhere}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; corners may join rates where L_{y′} and y′L_{y′} − L both match (29phys32)
+\text{the absorber’s push put into } V\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; no stored energy gives a push that drains; use a loss function (29phys33)
+\text{energy drains at the rate } F\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the rates times F’s slopes give 2F (29phys33)
+\text{accelerations in } L, \text{ energy still bounded below}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the energy is straight in p₁ and has no floor (29phys35)
+\{y, p_y\} = 1 \text{ in the groove}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the constraints come first: correct the bracket by them (29phys37)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·phys3.8.1</span><span class="ph understand">understand</span>Which move above puts a friction push into the stored energy, and what does the method use instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">29·phys3.9.1</span><span class="tagq">do</span>Choose a pendulum swinging in oil, write its action and loss function, find its statement, and find how fast it loses energy as it passes the bottom.</div>
+  <div class="chq"><span class="chid">29·phys3.9.2</span><span class="tagq">make</span>Make up a thing to total whose slope in the rate is not a bowl, find which pairs of rates a corner may join, and draw a best path with corners.</div>
+  <div class="chq"><span class="chid">29·phys3.9.3</span><span class="tagq">converse</span>A quantity whose bracket with the energy is zero is kept. Decide whether every kept quantity that does not hold the time must have bracket zero with the energy, and give a reason.</div>
+  <div class="chq"><span class="chid">29·phys3.9.4</span><span class="tagq">edge</span>Say what happens to the slow and fast swings of an action that holds accelerations as the cost on acceleration shrinks toward nothing, and what that says about treating it as a small correction.</div>
+  <div class="chq"><span class="chid">29·phys3.9.5</span><span class="tagq">open</span>Whether a law whose action holds higher rates can be made safe is still argued. Say what you would look for in such a law to stop its energy running off, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r29phys10.html">← 29·phys10 · what can a thought experiment prove about space and time?</a><a href="r29phys4.html">29·phys4 · how does a spinning body wobble? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="ac9bfe">The path slope is the <b>functional derivative</b>, δA/δy, and the first-order change the <b>first variation</b>; the best-path equation is the <b>Euler-Lagrange equation</b>. The corner tests are the <b>Weierstrass-Erdmann corner conditions</b>, and a path with corners a <b>broken extremal</b>. The loss function is the <b>Rayleigh dissipation function</b>, and the absorber a <b>viscous damper</b> or <b>dashpot</b>. The least miss is <b>Gauss’s principle of least constraint</b>, the miss itself the <b>constraint</b> in Gauss’s sense; the no-force case is <b>Hertz’s principle of least curvature</b>, and the slopes of ½Σm|a|² in the second rates are the <b>Gibbs-Appell equations</b>, ½Σm|a|² being the <b>acceleration energy</b>. An action holding accelerations is a <b>higher-derivative Lagrangian</b>; its knobs and pushes are <b>Ostrogradsky’s construction</b>, the lost floor the <b>Ostrogradsky instability</b>, and Jean’s spring the <b>Pais-Uhlenbeck oscillator</b>. The bracket is the <b>Poisson bracket</b>; that two kept quantities have a kept bracket is a result of <b>Poisson</b>, resting on the <b>Jacobi identity</b>; the grid bracket is the <b>commutator</b>, and the passage between them <b>canonical quantization</b>. A constraint the action brings is a <b>primary constraint</b>, ones the motion then forces <b>secondary constraints</b>; constraints with an undoable C are <b>second-class</b>, the others <b>first-class</b>, marking <b>gauge freedom</b>; the corrected bracket is the <b>Dirac bracket</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="65d107">Siméon Denis Poisson introduced his bracket in 1809, and Carl Jacobi found the identity behind Poisson’s result in the 1830s and 1840s. Carl Friedrich Gauss set out the principle of least constraint in 1829. Mikhail Ostrogradsky built the energy for actions holding higher rates in 1850. Karl Weierstrass taught the corner tests in his lectures from the 1860s, and Georg Erdmann published them in 1877. Lord Rayleigh introduced the dissipation function in The Theory of Sound in 1877. Josiah Willard Gibbs in 1879 and Paul Appell in 1899 wrote the laws through the acceleration energy, and Heinrich Hertz stated least curvature in 1894. Vito Volterra developed slopes of quantities that depend on whole curves from 1887. Paul Dirac read the commutator as the twin of the Poisson bracket in 1925 and built the corrected bracket in 1950, with Peter Bergmann working on constraints in the same years. Abraham Pais and George Uhlenbeck studied the spring with a cost on acceleration in 1950.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

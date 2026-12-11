@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30·phys6 · How Far Does a Molecule Get Before It Hits Another?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r30phys5.html">← 30·phys5 what do simple random rules make in a crowd?</a><a href="r30phys7.html">next: 30·phys7 how many ways can the particles be arranged? →</a></p>
+  <div class="tags"><span class="tag vcls">heat and thermodynamics</span><span class="tag phys">30·phys6 · physics</span></div>
+  <h1>How Far Does a Molecule Get Before It Hits Another?</h1>
+  <p data-pid="ea2d59">How far does a molecule get before it hits another? 30chem1 worked it out: a free path of 1/(√2 σn), about 66 nm in room air and 6.6 mm at 1 Pa, as 17meas5 had quoted. This page asks what follows from that one length and 30then3’s molecular speeds. Why a gas’s stickiness does not change when half of it is pumped away; how a pinhole leak sorts molecules by mass, stage after stage; when a gas in a pipe stops flowing and starts wandering; why a light mill turns the wrong way; how slowly a molecule in a liquid turns, and so how large it is; how a gas’s stickiness comes from letting it relax toward the bell; and how to write the motion of a crowd so large that each member feels only the average of the rest. It uses 30then3’s speeds, 30then4’s jiggle, 30chem4’s hits on a wall, 24a’s own-rate growth, 28a’s partial slopes and 29then5’s kept area.</p>
+  <p class="gesture" data-pid="ea755e">Compare the free path with the size of the thing. Much shorter, and the gas is a crowd that carries momentum, heat and itself across a free path at a time; much longer, and each molecule flies alone from wall to wall, and only hits on walls count. Between the two lie the surprises: the light mill, the gas that creeps from cold to hot, and the corrections that make a crowd’s laws from its molecules.</p>
+</header>
+
+<section class="class step" data-step="30phys61">
+  <h2 class="sthead"><span class="stno">30phys61</span>Carried One Free Path at a Time</h2>
+  <p data-pid="d34cf2">Mike hangs a disc on a wire between two fixed plates in a jar of air, twists it, and times how fast its swing dies out. Then he pumps out half the air, and half again. The swing dies at the same rate, down to a few hundred pascals. Fewer molecules should mean less drag. Why not?</p>
+  <p data-pid="d53cc2">Picture the air between the moving disc and a still plate as layers sliding over each other, faster nearer the disc. A molecule crossing a level last hit another about a free path λ away, so it carries the sideways speed of that layer. About n v̄/6 cross each way through each square metre each second, a rough share; 30chem4 counted n v̄/4 for those heading toward a wall.</p>
+  <pre class="lines" data-k="ember" data-label="this page: drag across a level">
+\text{drag} \approx \tfrac{n\bar v}{6} \cdot 2m\lambda\,\tfrac{du}{dy} = \tfrac13 n m \bar v \lambda\,\tfrac{du}{dy} @@ u: the layers’ speed
+\eta \approx \tfrac13 n m \bar v \lambda,\ \ \lambda = \tfrac{1}{\sqrt2\,\sigma n} @@ 30chem1
+\eta \approx \tfrac{m\bar v}{3\sqrt2\,\sigma} @@ n cancels
+\text{nitrogen, } 20\,^\circ\text{C}:\ \tfrac13 \times 1.16 \times 471 \times 6.6 \times 10^{-8} @@ nm in kg/m³, v̄ (30then3)
+\htmlClass{new}{\eta \approx 1.2 \times 10^{-5} \text{ Pa s}} @@ measured: 1.8 × 10⁻⁵
+  </pre>
+  <p data-pid="5b2243">Half the molecules each carry their difference twice as far, so the drag stays. It fails when the free path reaches the gap between disc and plate (footing 3). Heat and the gas itself are carried the same way: a molecule brings the warmth or the kind of the place where it last hit.</p>
+  <p data-pid="393984">Free-path technique: <b>a gas carries momentum, heat and itself across a level by molecules that bring what they had a free path away, so its stickiness is about ⅓ n m v̄ λ, its heat flow about ⅓ n c v̄ λ for a heat capacity c a molecule, and its spreading about ⅓ v̄ λ; since λ goes as 1/n, stickiness and heat flow do not change with pressure while the free path is short beside the vessel.</b> The ⅓ is a rough share; a careful count changes it by a factor near one.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·phys6.1.1</span><span class="ph understand">understand</span>Why does a gas’s stickiness not change with pressure while the free path is short, and when does that stop being true?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30phys62">
+  <h2 class="sthead"><span class="stno">30phys62</span>Sorting by Mass, One Leak at a Time</h2>
+  <p data-pid="a343b4">Randy wants neon richer in its lighter kind, of mass 20, than in its heavier kind, of mass 22. He lets the gas leak through a wall of pores far narrower than the free path, as 9chem56 asked, into a pumped space. Each kind leaks as 30chem4’s hits on a patch of wall, n v̄/4, and v̄ goes as 1/√m (30then3). So each kind leaks in step with its share over the root of its mass.</p>
+  <pre class="lines" data-k="ember" data-label="this page: neon through pores">
+\tfrac{\text{light}}{\text{heavy}}\Big|_{\text{out}} = \tfrac{\text{light}}{\text{heavy}}\Big|_{\text{in}} \times \sqrt{\tfrac{22}{20}} @@ 
+\alpha = \sqrt{1.1} \approx 1.049 @@ one stage
+\alpha^{s} = 10 \iff s = \tfrac{\ln 10}{\ln 1.049} \approx 48 @@ stages for a tenfold rise
+\htmlClass{new}{\text{a row of stages, each feeding the next}} @@ 
+  </pre>
+  <p data-pid="83840f">The gain per stage is small because masses enter only as their root. A real stage does less than α, since only part of the gas is let through and some leaks back, so a real row needs more stages than the ideal count. The pores must stay narrow beside the free path, or the gas streams through as a whole and the sorting stops.</p>
+  <p data-pid="e6d17e">Leak-sorting technique: <b>gas leaking through pores narrow beside the free path comes out with the ratio of a light kind to a heavy kind raised by α = √(m_heavy/m_light) in each stage, since each leaks in step with n v̄/4 and v̄ goes as 1/√m; s ideal stages raise it by α^s, so a ratio change R needs ln R / ln α stages, and real stages need more.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·phys6.2.1</span><span class="ph understand">understand</span>Why does a leak through narrow pores raise the share of the lighter kind only a little each stage, and how is the number of stages for a given rise found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30phys63">
+  <h2 class="sthead"><span class="stno">30phys63</span>When a Gas Stops Flowing and Starts Wandering</h2>
+  <p data-pid="fa4a7b">Evita joins a pump that removes 500 litres a second to her chamber through a tube 5 cm wide and 50 cm long, and pumps down to 10⁻³ Pa. There the free path is about 6.6 m (17meas5), far longer than the tube is wide. From here on, the <i>free-path number</i> is the free path over the width of the passage. Under about 0.01 the gas is a crowd and flows; above about 10 each molecule wanders alone, and a tube passes only those that happen to wander through.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s tube, room air, v̄ ≈ 463 m/s">
+\text{hole: } C = A\,\tfrac{\bar v}{4} \approx 11.6 \text{ L/s per cm}^2 @@ hits on a patch (30chem4)
+\text{long tube: share } \tfrac{4d}{3L} \text{ gets through} @@ a count of wall bounces, quoted
+C = \tfrac{\pi}{12}\,\bar v\,\tfrac{d^3}{L} \approx 12.1\,\tfrac{d^3}{L} \text{ L/s} @@ d, L in cm
+= 12.1 \times \tfrac{125}{50} \approx 30 \text{ L/s} @@ 
+\htmlClass{new}{\tfrac{1}{S} = \tfrac{1}{500} + \tfrac{1}{30}:\ S \approx 28 \text{ L/s}} @@ the tube spoils the pump
+  </pre>
+  <p data-pid="99a4cd">This passing rate does not change with pressure, since each molecule wanders alone; a crowd’s flow through the same tube grows with pressure. Near any wall, within about a free path, even a crowd is not quite a crowd: it slips along the wall instead of sticking to it.</p>
+  <p data-pid="e5e554">Two vessels at warmths T₁ and T₂, joined by a hole narrow beside the free path, settle when the hits through the hole match, P/√(2πmkT) each way (30chem4), so the pressures differ: a gauge at room warmth reading a vessel cooled in liquid nitrogen reads about twice the vessel’s pressure.</p>
+<div class="eqline c6" data-tex="\tfrac{P_1}{\sqrt{T_1}} = \tfrac{P_2}{\sqrt{T_2}}:\ \ \sqrt{\tfrac{77}{300}} \approx 0.51"></div>
+  <p data-pid="ca76f4">Free-path-number technique: <b>compare the free path with the passage’s width; under about 0.01 use the crowd’s flow laws, above about 10 count molecules: a hole passes A v̄/4 in volume a second and a long tube a share 4d/3L of that, whatever the pressure, passages in a row add as reciprocals, and vessels at different warmths joined by a narrow hole settle at pressures in the ratio of the roots of their warmths.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·phys6.3.1</span><span class="ph understand">understand</span>How does the free-path number decide between a crowd’s flow and wandering molecules, and why does a narrow hole leave a warm and a cold vessel at different pressures?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30phys64">
+  <h2 class="sthead"><span class="stno">30phys64</span>The Light Mill That Turns the Wrong Way</h2>
+  <p data-pid="24e4b9">Terry puts a light mill on a sunny sill: four vanes on a pivot in a glass bulb pumped to about 1 Pa, each vane black on one face and silvered on the other. It spins with the black faces moving away from the light. Is light pushing the vanes? Light carries momentum E/c (29phys5), so it pushes harder on a face that throws it back than on one that soaks it up.</p>
+  <pre class="lines" data-k="ember" data-label="this page: sunlight, 1000 W/m²">
+\text{black: } \tfrac{I}{c} \approx 3.3 \times 10^{-6} \text{ Pa} @@ soaked up
+\text{silver: } \tfrac{2I}{c} \approx 6.7 \times 10^{-6} \text{ Pa} @@ thrown back
+\htmlClass{new}{\text{light alone: silver faces move away}} @@ the opposite of what is seen
+  </pre>
+  <p data-pid="32d9e5">So the gas wins. The black face soaks up the light and warms a few kelvin. Gas near it is warmed, and at the vane’s rim gas creeps along the surface from the cold face to the hot one, as footing 3’s warm and cold vessels settle at different pressures. The hot face gets the higher pressure and is pushed back. The push is about P times the warmth difference over T, from the band within a free path of the rim.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>pressure</th><th>free path beside a vane</th><th>which wins</th></tr>
+    <tr><th>open air</th><td>far shorter</td><td>neither: drag stops the vanes</td></tr>
+    <tr><th>about 1 Pa</th><td>about the vane’s size</td><td>gas, by thousands of times</td></tr>
+    <tr><th>10⁻⁴ Pa and below</th><td>far longer</td><td>light: too few molecules to push</td></tr>
+  </table></div>
+  <p data-pid="4d5a46">Light-mill technique: <b>a vane black on one face and bright on the other, in a thin gas, feels light’s push of I/c on the black and 2I/c on the bright face, and a gas push toward the cold face, about P ΔT/T, that is largest when the free path is near the vane’s size; at a pascal or so the gas wins by far and the black faces retreat, and only in a hard vacuum does light win.</b> Instruments that measured light’s push used a hard vacuum and polished vanes for this reason.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·phys6.4.1</span><span class="ph understand">understand</span>Why does a light mill turn with its dark faces retreating, and at what pressures would light’s own push win instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30phys65">
+  <h2 class="sthead"><span class="stno">30phys65</span>How Fast a Molecule Turns in a Liquid</h2>
+  <p data-pid="7a28cd">Claire wants the size of a protein molecule in water at 20 °C. She tags it with a dye that glows, and lights it with polarised light, shaking in one direction as 16meas53’s filters make it. Molecules lined up with the light soak it up, and glow polarised along their own line about 4 ns later. If they have turned in between, the glow’s polarisation fades. From here on, the <i>kept polarisation</i> r is the glow along the light less the glow across it, over the whole glow; a molecule that never turns keeps 0.40.</p>
+  <p data-pid="6068bf">Turning in a liquid is 30then4’s jiggle, in angle. A ball of radius a turned at rate ω is held back by 8πηa³ω, a measured law beside 6πηa. So the average square of the angle turned about one line grows as 2D_r t, with D_r = kT/(8πηa³). Averaged over the directions a glow can point, the polarisation fades with a turning time 1/(6D_r), quoted here.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s molecule">
+\tau_{\text{turn}} = \tfrac{1}{6D_r} = \tfrac{4\pi\eta a^3}{3kT} = \tfrac{\eta V}{kT} @@ V: the ball’s volume
+\tfrac{0.40}{r} = 1 + \tfrac{\tau_{\text{glow}}}{\tau_{\text{turn}}}:\ \tfrac{0.40}{0.32} = 1.25 @@ kept r = 0.32
+\tau_{\text{turn}} = \tfrac{4.0}{0.25} = 16 \text{ ns} @@ 
+V = \tfrac{kT\,\tau}{\eta} = \tfrac{4.05 \times 10^{-21} \times 1.6 \times 10^{-8}}{10^{-3}} @@ 
+\htmlClass{new}{V \approx 6.5 \times 10^{-26} \text{ m}^3:\ a \approx 2.5 \text{ nm}} @@ 
+  </pre>
+  <p data-pid="4483e9">Turning-time technique: <b>a ball of radius a in a liquid of stickiness η turns at random with D_r = kT/(8πηa³), so the glow of a tagged molecule loses polarisation with a turning time ηV/kT; from the kept polarisation r, the polarisation r₀ it would keep unturned, and the glow’s life, 0.40/r = 1 + τ_glow/τ_turn when r₀ = 0.40, gives the turning time and so the volume and size.</b> The turning time grows as the cube of the size, so it tells sizes apart far more sharply than 30then4’s spreading does.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·phys6.5.1</span><span class="ph understand">understand</span>Why does the turning time of a molecule in a liquid grow as the cube of its size, and how does the polarisation of its glow give that time?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30phys66">
+  <h2 class="sthead"><span class="stno">30phys66</span>Relaxing Toward the Bell</h2>
+  <p data-pid="b4d423">Jean models a gas between two plates, one sliding past the other. Collisions keep pulling the spread of speeds back toward 30then3’s bell, centred on the local flow speed u(y). The simplest way to write that: the speed pattern f relaxes toward the bell f₀ at rate 1/τ, with τ the time between hits, λ/v̄. It is 24a’s own-rate growth, toward rest.</p>
+  <pre class="lines" data-k="ember" data-label="this page: relaxing, then flowing">
+\tfrac{\partial f}{\partial t} = -\tfrac{f - f_0}{\tau}:\ \ f - f_0 \propto e^{-t/\tau} @@ 24a3, toward rest
+v_y\,\tfrac{\partial f}{\partial y} = -\tfrac{f - f_0}{\tau} @@ steady, molecules crossing layers
+f \approx f_0 - \tau\,v_y\,\tfrac{\partial f_0}{\partial y} @@ small slopes: put f₀ on the left
+  </pre>
+  <p data-pid="ea374c">The bell’s centre moves with y, so its slope is du/dy times m(v_x − u)/kT times itself (28a, 30then3). The sideways drag on a level is the momentum carried across it, m v_x v_y averaged over f.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the drag">
+\text{drag} = -\tau\,\tfrac{m^2}{kT}\,\tfrac{du}{dy}\;n\,\overline{(v_x - u)^2}\;\overline{v_y^2} @@ the bell’s parts are independent
+= -\tau\,\tfrac{m^2}{kT}\,n\,\big(\tfrac{kT}{m}\big)^2\,\tfrac{du}{dy} = -nkT\tau\,\tfrac{du}{dy} @@ spread kT/m each (30then3)
+\htmlClass{new}{\eta = nkT\tau = P\tau} @@ footing 1’s ⅓, made exact for this model
+P = 10^5,\ \tau \approx 1.4 \times 10^{-10} \text{ s}:\ \eta \approx 1.4 \times 10^{-5} @@ measured: 1.8 × 10⁻⁵
+  </pre>
+  <p data-pid="91e99b">Relaxation technique: <b>write collisions as the speed pattern relaxing toward the local bell at rate 1/τ; for small slopes the pattern is the bell less τ times its change along each molecule’s path, and averaging the momentum, warmth or kind carried gives the gas’s stickiness Pτ, and its heat flow and spreading likewise.</b> The model puts heat flow and stickiness in a fixed ratio that real gases miss by about a third; carrying the correction to higher powers of τ, and counting collisions properly, is carried by later physics.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·phys6.6.1</span><span class="ph understand">understand</span>What does it mean to write collisions as relaxing toward the bell, and how does the first correction to the bell give a gas’s stickiness?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30phys67">
+  <h2 class="sthead"><span class="stno">30phys67</span>A Crowd That Feels Only the Average</h2>
+  <p data-pid="a84bc4">Mike models the stars of a galaxy’s disc. There are a hundred thousand million of them, and a close pass between two is so rare that each star moves in the smooth pull of all the rest. So follow not stars but a density f(x, v, t) of stars over place and speed. Every star follows its path, and 29then5 showed a crowd of such points keeps its area as it moves, so the density riding with each path does not change.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the density, kept along paths">
+\tfrac{d}{dt}\,f\big(x(t), v(t), t\big) = 0 @@ kept area (29then5)
+\tfrac{\partial f}{\partial t} + v\,\tfrac{\partial f}{\partial x} + \tfrac{F}{m}\,\tfrac{\partial f}{\partial v} = 0 @@ partial slopes (28a)
+F(x) \text{ from all of } f \text{ at once} @@ the smooth pull
+  </pre>
+  <p data-pid="d2e1a6">That last line hides a step. The pull on one star depends on where the others are, so the exact equation for one star’s density needs the density of pairs; the pairs’ equation needs that of threes, and so on. From here on, that is the <i>chain of crowds</i>. It closes only by a guess. Taking the pairs as independent (30f), so the pair density is f times f, leaves only the smooth pull: the equation above. For molecules, which feel each other only in short hard hits, the guess is made only for pairs about to meet, and gives a count of collisions instead, for which footing 6’s relaxation stands in.</p>
+  <pre class="lines" data-k="ember" data-label="this page: closing the chain">
+f_1 \text{ needs } f_2,\ f_2 \text{ needs } f_3,\ \ldots @@ the chain of crowds
+\htmlClass{new}{f_2 \approx f_1\,f_1} @@ independent: the smooth pull
+  </pre>
+  <p data-pid="7cf80d">Smooth-pull technique: <b>when each member of a crowd feels many others at once and close passes are rare, follow the density f over place and speed: it is kept along each path, so ∂f/∂t + v ∂f/∂x + (F/m) ∂f/∂v = 0, with F the pull of the whole of f; this closes the chain of crowds by taking pairs as independent, and it fits stars in a galaxy and charges in a thin hot gas.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·phys6.7.1</span><span class="ph understand">understand</span>Why does the exact equation for one member of a crowd need the density of pairs, and what guess closes the chain when each member feels many others at once?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30phys68">
+  <h2 class="sthead"><span class="stno">30phys68</span>Moves to Watch Out For</h2>
+  <p data-pid="4be636">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{half the gas, half the stickiness}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; each molecule carries its difference twice as far: ⅓ n m v̄ λ does not change (30phys61)
+\text{one leak sorts the kinds}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; one stage raises the ratio only by √(m_heavy/m_light) (30phys62)
+\text{more pressure, more passed through a tube in high vacuum}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; lone molecules: 12.1 d³/L L/s whatever the pressure (30phys63)
+\text{the light mill is turned by light’s push}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; light would turn it the other way; gas creeping toward the warm face wins (30phys64)
+\tau_{\text{turn}} \propto a\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; turning friction goes as a³, so the turning time does too (30phys65)
+\text{the smooth-pull equation counts every collision}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it takes pairs as independent and keeps only the smooth pull (30phys67)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·phys6.8.1</span><span class="ph understand">understand</span>Which move above expects the stickiness of a gas to fall when some of the gas is pumped away, and why does it not?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">30·phys6.9.1</span><span class="tagq">do</span>Choose a gas, a warmth and a pressure, work out its free path and its stickiness by the free-path technique, and say over what range of pressure the stickiness stays the same in a vessel of your choosing.</div>
+  <div class="chq"><span class="chid">30·phys6.9.2</span><span class="tagq">make</span>Make up a row of pumps and passages for a vacuum chamber, and find the speed the chamber actually sees at a pressure where molecules wander alone.</div>
+  <div class="chq"><span class="chid">30·phys6.9.3</span><span class="tagq">converse</span>Gas leaking through narrow pores is richer in the lighter kind. Decide whether gas that comes out richer in a lighter kind must have leaked through pores narrow beside the free path, and give a reason.</div>
+  <div class="chq"><span class="chid">30·phys6.9.4</span><span class="tagq">edge</span>Say what the free-path technique predicts for a gas’s stickiness as the free path grows to the size of the vessel, and what the drag on a moving plate does then.</div>
+  <div class="chq"><span class="chid">30·phys6.9.5</span><span class="tagq">open</span>The chain of crowds is closed here by a guess. Say what you would measure in a crowd of stars or charges to test whether taking pairs as independent is good enough, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r30phys5.html">← 30·phys5 · what do simple random rules make in a crowd?</a><a href="r30phys7.html">30·phys7 · how many ways can the particles be arranged? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="3a126b">The free path is the <b>mean free path</b>, and carrying across a free path the <b>elementary kinetic theory of transport</b>, giving <b>viscosity</b>, <b>thermal conductivity</b> and the <b>self-diffusion coefficient</b>; stickiness that does not change with pressure is <b>Maxwell’s result</b>. A pinhole leak is <b>effusion</b>, its root law <b>Graham’s law</b>, α the ideal <b>separation factor</b>, and a row of stages a <b>cascade</b>; separation through porous walls is <b>gaseous diffusion</b>. The free-path number is the <b>Knudsen number</b>; the ranges are <b>continuum</b>, <b>slip</b>, <b>transition</b> and <b>free molecular flow</b>, the passing rate a <b>conductance</b>, the long-tube share a <b>transmission probability</b> or <b>Clausing factor</b>, the tube law <b>Knudsen’s formula</b>, the layer near a wall the <b>Knudsen layer</b>, and the two pressures at two warmths <b>thermal transpiration</b>. The light mill is the <b>Crookes radiometer</b>; light’s push is <b>radiation pressure</b>, the creep round the rim <b>thermal creep</b>, and the hard-vacuum instrument the <b>Nichols radiometer</b>. Turning at random is <b>rotational diffusion</b> or <b>rotational Brownian motion</b>, 8πηa³ the <b>rotational friction</b> of the <b>Stokes-Einstein-Debye relation</b>, the turning time the <b>rotational correlation time</b>, the kept polarisation the <b>fluorescence anisotropy</b>, 0.40/r = 1 + τ/θ the <b>Perrin equation</b>, and the corrections for shapes other than balls <b>Perrin friction factors</b>. Relaxing toward the bell is the <b>BGK operator</b> or <b>relaxation-time approximation</b> to the <b>Boltzmann equation</b>; independence of pairs about to meet is <b>molecular chaos</b>, the fixed ratio of heat flow to stickiness a <b>Prandtl number</b> of one, and carrying the correction further the <b>Chapman-Enskog expansion</b>. The smooth-pull equation is the <b>Vlasov equation</b>, for stars the <b>collisionless Boltzmann equation</b>; the kept density is <b>Liouville’s</b> result on phase space, the chain of crowds the <b>BBGKY hierarchy</b>, and closing it by independence a <b>mean-field</b> closure.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="bdd6ff">Rudolf Clausius set out the mean free path in 1858. James Clerk Maxwell found in 1860 that a gas’s viscosity should not change with pressure, and confirmed it in 1866 with discs swinging in a pumped jar. Thomas Graham gave the root law of effusion in 1846. Martin Knudsen measured flow in tubes at low pressure in 1909, and Osborne Reynolds set out thermal transpiration in 1879. William Crookes built the radiometer in 1873 to 1874; Reynolds and Maxwell explained it by the gas in 1879; Pyotr Lebedev in 1900 and Ernest Nichols and Gordon Hull in 1901 measured light’s own push. Peter Debye gave rotational diffusion of molecules in 1929, and Francis Perrin related it to the polarisation of fluorescence in 1926 and gave friction factors for other shapes in 1934. Ludwig Boltzmann wrote his equation with molecular chaos in 1872; Sydney Chapman in 1916 and David Enskog in 1917 worked out its corrections; Prabhu Lal Bhatnagar, Eugene Gross and Max Krook gave the relaxation model in 1954. James Jeans used the smooth-pull equation for stars in 1915, and Anatoly Vlasov for charges in 1938. Jacques Yvon in 1935, and Nikolay Bogolyubov, Max Born and Herbert Green, and John Kirkwood in 1946, set out the chain.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>23·comp · How Does a Machine Take Slopes and Areas?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r23aero.html">← 23·aero what happens near the speed of sound?</a><a href="r23cvl2.html">next: 23·cvl2 how hard does soil push on a wall? →</a></p>
+  <div class="tags"><span class="tag vcls">algorithms</span><span class="tag comp">23·comp · computing</span></div>
+  <h1>How Does a Machine Take Slopes and Areas?</h1>
+  <p data-pid="862c56">How does a machine take slopes and areas? It can only ask for heights: a program that works out e^t, or a sensor read once a frame, gives values and nothing else. This page takes slopes from nearby heights and finds the step that balances the error of the formula against the rounding of 8·comp; looks both ways, for a slope that exists even at a bounce; then takes areas that check their own error, halving only where the curve is rough, reusing heights already paid for, crowding heights toward awkward ends, and handling a smooth curve times a fast wiggle and an average over every direction. It builds on 13a’s chord slopes, 23b’s error of a match, 8comp3’s half gap and 23l’s trapezoids, parabolas and best points.</p>
+  <p class="gesture" data-pid="0ad593">Every formula is a match: replace the curve by a polynomial near the point or across the strip, and 23b says how wrong that is. Work out two answers of different accuracy from the same heights, and their difference measures the error of the worse one; spend more heights only where that difference is large. And on a machine every height comes back rounded, so never let a small step turn the rounding into the answer.</p>
+</header>
+
+<section class="class step" data-step="23comp1">
+  <h2 class="sthead"><span class="stno">23comp1</span>A Slope From the Next Height</h2>
+  <p data-pid="1fdc65">Joy’s program values money that grows without a break, worth e^t after t years (17a). She wants its rate of growth at t = 1, and the program can only give values. The chord slope from t to t + h (13a) heads to the slope as h shrinks, but a program has to stop at some h.</p>
+  <pre class="lines" data-k="ember" data-label="this page: e^t at t = 1, true slope e ≈ 2.718282">
+h = 0.1:\ \tfrac{e^{1.1} - e}{0.1} \approx 2.858842 @@ off by 0.14
+h = 0.01:\ \approx 2.731919 @@ off by 0.014
+\htmlClass{new}{h = 0.001:\ \approx 2.719641} @@ off by 0.0014
+  </pre>
+  <p data-pid="93baa2">The error shrinks in proportion to h. 23b1 says why: match f by its tangent line at w, and the leftover is f″(c)h²/2 for some c between w and w + h; divide by h.</p>
+  <pre class="lines" data-k="ember" data-label="any f with two slopes near w">
+f(w + h) = f(w) + f^{\prime}(w)h + \tfrac{f^{\prime\prime}(c)}{2}h^2 @@ 23b1
+\tfrac{f(w + h) - f(w)}{h} - f^{\prime}(w) = \tfrac{f^{\prime\prime}(c)}{2}\,h @@ 
+\htmlClass{new}{|\text{error}| \le \tfrac{K}{2}\,h} @@ if |f″| ≤ K near w (23b2)
+  </pre>
+  <p data-pid="0cc209">For Joy’s curve f″ is close to e near 1, so the error is close to eh/2: 0.0136 at h = 0.01, as the rows show. From here on, the chord slope with a step forward is the <i>step-forward slope</i>. Step-forward technique: <b>the slope of f at w is estimated by (f(w + h) − f(w))/h, and if |f″| ≤ K near w its error is at most Kh/2: it shrinks in proportion to the step.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·comp.1.1</span><span class="ph understand">understand</span>Why does the error of a slope taken from a step forward shrink in proportion to the step, and what fixes its size?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23comp2">
+  <h2 class="sthead"><span class="stno">23comp2</span>Too Small a Step</h2>
+  <p data-pid="dd5ecc">Joy shrinks h much further on the 53-bit machine of 8·comp. The error falls to about a hundred-millionth near h = 10⁻⁸, then climbs again.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>step h</th><th>error of the step-forward slope</th></tr>
+    <tr><th>10⁻⁴</th><td>1.4 × 10⁻⁴</td></tr>
+    <tr><th>10⁻⁶</th><td>1.4 × 10⁻⁶</td></tr>
+    <tr><th>10⁻⁸</th><td>6.6 × 10⁻⁹</td></tr>
+    <tr><th>10⁻¹⁰</th><td>1.5 × 10⁻⁶</td></tr>
+    <tr><th>10⁻¹²</th><td>4.3 × 10⁻⁴</td></tr>
+  </table></div>
+  <p data-pid="9d84c2">Each height comes back rounded, off by up to half a gap, at most |f| · 2⁻⁵³ (8comp3). The two heights nearly agree, so their difference keeps both rounding errors whole while it shrinks itself, and dividing by a tiny h magnifies them. Write ε for 2⁻⁵³.</p>
+  <pre class="lines" data-k="ember" data-label="any f, heights rounded within ε|f|">
+|\text{error}| \le \tfrac{K}{2}h + \tfrac{2\varepsilon|f|}{h} @@ the formula, then the rounding
+\ge 2\sqrt{\varepsilon |f| K} @@ middle and root (8g)
+\htmlClass{new}{\text{best } h = 2\sqrt{\varepsilon |f| / K}} @@ where the two parts are equal
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: e^t at t = 1, |f| = K = e">
+h \approx 2\sqrt{1.1 \times 10^{-16}} \approx 2 \times 10^{-8} @@ 
+\htmlClass{new}{|\text{error}| \lesssim 6 \times 10^{-8}} @@ about eight places of sixteen
+  </pre>
+  <p data-pid="391146">Best-step technique: <b>a slope from nearby heights carries the formula’s error, which shrinks with the step, and the rounding of the heights divided by the step, which grows as the step shrinks; the best step makes the two equal, near the square root of the machine’s half gap for the step-forward slope, and even then only about half the places survive.</b> A careful program also sets the step so that w + h less w is exactly h on the machine, so that it divides by the step it really took.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·comp.2.1</span><span class="ph understand">understand</span>Why does shrinking the step past a point make a slope taken from nearby heights worse, and where is the best step?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23comp3">
+  <h2 class="sthead"><span class="stno">23comp3</span>Look Both Ways</h2>
+  <p data-pid="20cc1d">Terry films a ball bouncing on a hard floor and reads its height from the frames. Just before the bounce it falls at 4 m/s; just after, it rises at 4 m/s. Near the bounce its height is close to 4|t|, with t in seconds from the bounce. At the bounce the chords forward have slope 4 and the chords backward −4, so there is no slope (13f1).</p>
+  <p data-pid="fc1a39">Look both ways at once: take the chord from t − h to t + h.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the ball at the bounce">
+\tfrac{4|h| - 4|-h|}{2h} = 0 @@ for every h
+\htmlClass{new}{\text{both-ways slope at the bounce} = 0} @@ the average of falling and rising
+  </pre>
+  <p data-pid="4e9e69">From here on, the <i>both-ways slope</i> of f at w is the limit of (f(w + h) − f(w − h))/2h as h heads to 0. Where f has a slope, the both-ways slope exists and agrees with it: the quotient is the average of the forward chord slope and the backward one, and each heads to f′(w) (10e). The converse fails, as the bounce shows, and fails badly: a function that is 1 everywhere except 0 at w has a gap at w, yet its both-ways slope there is 0, since f(w) never enters.</p>
+  <pre class="lines" data-k="ember" data-label="any f with a slope at w">
+\tfrac{f(w + h) - f(w - h)}{2h} @@ 
+= \tfrac12\Big(\tfrac{f(w + h) - f(w)}{h} + \tfrac{f(w - h) - f(w)}{-h}\Big) @@ add and take away f(w)
+\htmlClass{new}{\to \tfrac12\big(f^{\prime}(w) + f^{\prime}(w)\big) = f^{\prime}(w)} @@ sums of limits (10e)
+  </pre>
+  <p data-pid="248c4b">Both-ways technique: <b>the both-ways slope, the limit of (f(w + h) − f(w − h))/2h, equals the slope wherever the slope exists, and can exist where the slope does not, at a corner or even at a gap, since it never uses f(w); so a both-ways slope alone proves neither a slope nor continuity.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·comp.3.1</span><span class="ph understand">understand</span>Why does the both-ways slope agree with the slope wherever the slope exists, and why does its existence not prove that the slope exists?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23comp4">
+  <h2 class="sthead"><span class="stno">23comp4</span>The Both-Ways Formula on a Machine</h2>
+  <p data-pid="de12ae">Back to Joy’s program. As a formula, the both-ways quotient is far better than the step forward: with h = 0.01 it is off by 0.000045, not 0.014. Match each side to degree two with 23b1’s leftover, and the terms of even degree cancel.</p>
+  <pre class="lines" data-k="ember" data-label="any f with three slopes near w">
+f(w \pm h) = f(w) \pm f^{\prime}(w)h + \tfrac{f^{\prime\prime}(w)}{2}h^2 @@ 23b1, each side
+\qquad \pm\, \tfrac{f^{\prime\prime\prime}(c_\pm)}{6}h^3 @@ c₊ and c₋ between
+\tfrac{f(w + h) - f(w - h)}{2h} - f^{\prime}(w) @@ the even terms cancel
+= \tfrac{f^{\prime\prime\prime}(c_+) + f^{\prime\prime\prime}(c_-)}{12}\,h^2 @@ 
+\htmlClass{new}{|\text{error}| \le \tfrac{K_3}{6}\,h^2} @@ if |f‴| ≤ K₃ near w
+  </pre>
+  <p data-pid="c4e11e">The rounding is as in footing 2, but now the error K₃h²/6 + ε|f|/h is least near h = (3ε|f|/K₃)^(1/3), about 7 × 10⁻⁶ for Joy, where the error is near 6 × 10⁻¹¹: ten places, not eight. The error also has a known shape, a number times h² plus smaller terms, so 23l2’s blend cancels it as it did for trapezoids.</p>
+  <pre class="lines" data-k="ember" data-label="this page: e^t at t = 1, D(h) the both-ways quotient">
+D(0.01):\ \text{off by } 4.5 \times 10^{-5} @@ 
+D(10^{-5}):\ \text{off by } 6 \times 10^{-11} @@ near the best step
+\htmlClass{new}{\tfrac{4D(0.05) - D(0.1)}{3}:\ \text{off by } 6 \times 10^{-7}} @@ the blend of 23l2
+  </pre>
+  <p data-pid="f0b9f4">A third formula steps off the line of reals into numbers whose square is negative, and gets the slope with no subtraction at all, so with nothing lost to rounding; rung 25 builds those numbers and carries it. Both-ways formula technique: <b>the both-ways quotient (f(w + h) − f(w − h))/2h has error at most K₃h²/6, so on a machine its best step is near the cube root of the half gap and it keeps about two thirds of the places; blending as (4D(h/2) − D(h))/3 cancels the h² part.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·comp.4.1</span><span class="ph understand">understand</span>Why is the error of the both-ways quotient smaller than that of the step-forward slope, and how does that move the best step on a machine?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23comp5">
+  <h2 class="sthead"><span class="stno">23comp5</span>Halve Only Where It Is Rough</h2>
+  <p data-pid="fa9b7e">Terry cuts a steel plate whose edge follows y = √x for x from 0 to 1 m, and his program must find its area, 2/3 m². Near 0 the edge stands straight up, so 23l2’s parabolas fit badly there and well everywhere else. With evenly spaced heights the parabola technique needs over a thousand of them to come within three millionths.</p>
+  <p data-pid="1565d0">Take the parabola sum S₁ on a strip, and S₂ on its two halves: five heights, three of them reused. On a smooth curve halving cuts the error by sixteen (23l2), so the two sums differ by about fifteen times the error of S₂. That difference is the estimate. Accept the strip if it is small; if not, do the same on each half, each allowed half the error.</p>
+  <pre class="lines" data-k="ember" data-label="any strip: S₁ on the whole, S₂ on its two halves, I the area">
+S_1 - I \approx 16\,(S_2 - I) @@ the error falls by sixteen
+S_2 - I \approx \tfrac{S_2 - S_1}{15} @@ take one from the other
+\htmlClass{new}{\text{accept if } |S_2 - S_1| \le 15 \times \text{allowed}} @@ else halve, each half allowed half
+  </pre>
+  <p data-pid="f8e73f">Terry allows an error of 10⁻⁴. The right half is accepted at once. The left is halved again and again, ending in nine pieces, the narrowest from 0 to 1/256. With 37 heights the area comes within 3 × 10⁻⁶.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>piece</th><th>difference S₂ − S₁</th></tr>
+    <tr><th>½ to 1</th><td>2.8 × 10⁻⁵</td></tr>
+    <tr><th>¼ to ½</th><td>1.0 × 10⁻⁵</td></tr>
+    <tr><th>⅛ to ¼</th><td>3.5 × 10⁻⁶</td></tr>
+    <tr><th>five more, halving</th><td>below 1.3 × 10⁻⁶</td></tr>
+    <tr><th>0 to 1/256</th><td>4.5 × 10⁻⁶</td></tr>
+  </table></div>
+  <p data-pid="f9fd05">Halving technique: <b>compare a rule on a strip with the same rule on its two halves; their difference, divided by fifteen for parabolas, estimates the error, so accept the strip when that is within its share of the allowed error, and otherwise halve it and repeat on each half with half the share; the heights then gather where the curve is rough.</b> The estimate trusts the curve to be smooth on the strip; where it is not, as at the plate’s upright edge, the true error can exceed the estimate, so careful programs also cap how small a piece may get.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·comp.5.1</span><span class="ph understand">understand</span>How does comparing a rule on a strip with the same rule on its halves estimate the error, and why does that put the heights where the curve is rough?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23comp6">
+  <h2 class="sthead"><span class="stno">23comp6</span>Reuse the Heights You Have</h2>
+  <p data-pid="50b1ae">Sarah’s program finds the area under the bell-shaped curve e^(−x²) from 0 to 1, about 0.746824, the area 23l3 used. Two best points (23l3) give 0.746595. To estimate the error she needs a second rule, and a best-point rule with more heights shares none of the old ones. So she keeps the two heights and adds three: the middle and two near the ends, at ±√(6/7) on [−1, 1], with weights chosen to make the five exact for every polynomial of degree 7 or less.</p>
+  <pre class="lines" data-k="ember" data-label="on [−1, 1]: heights at 0, ±1/√3, ±√(6/7)">
+\tfrac{28}{45}f(0) + \tfrac{27}{55}\Big(f\big(\tfrac{-1}{\sqrt3}\big) + f\big(\tfrac{1}{\sqrt3}\big)\Big) @@ 
++\ \tfrac{98}{495}\Big(f\big(-\sqrt{6/7}\big) + f\big(\sqrt{6/7}\big)\Big) @@ 
+\htmlClass{new}{\text{exact for } 1,\ t^2,\ t^4,\ t^6 \text{ and every odd power}} @@ so up to degree 7
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: the bell curve on [0, 1]">
+\text{two best points: } 0.7465947 @@ off by 2.3 × 10⁻⁴
+\text{five, two reused: } 0.7468240 @@ off by 1.1 × 10⁻⁷
+\htmlClass{new}{\text{difference: } 2.3 \times 10^{-4}} @@ the error of the two, estimated
+  </pre>
+  <p data-pid="e6a1cf">The difference estimates the error of the poorer rule, and the richer rule’s answer is kept, usually far closer than the estimate says. Working programs keep seven best points and add eight, fifteen heights on each strip, and halve strips as in footing 5. Reused-heights technique: <b>keep the heights of a best-point rule and add new ones, placed and weighted so that the larger rule is exact to a higher degree; the difference of the two answers estimates the error at the cost of the added heights only, and the larger rule’s answer is the one kept.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·comp.6.1</span><span class="ph understand">understand</span>Why does keeping a best-point rule’s heights and adding new ones give an error estimate cheaply, and which answer is kept?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23comp7">
+  <h2 class="sthead"><span class="stno">23comp7</span>Heights Crowded Toward the Ends</h2>
+  <p data-pid="ee58ee">Evita’s window is a half circle of radius 1 m, so its area is π/2. Its edge stands straight up at both ends, as the plate’s did at one. One way is to put x = cos θ (16d), so the heights go at cos(kπ/n), evenly spaced in angle and crowded toward the ends. With n = 2 the heights are at −1, 0 and 1 and the weights are 23l2’s 1/3, 4/3, 1/3; with n = 4 the weights are 1/15, 8/15, 12/15, 8/15, 1/15; and each doubling of n keeps every old height, so footing 6’s estimate comes free.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the half circle, true area ≈ 1.570796">
+\text{parabolas, five heights: off by } 0.083 @@ 
+\text{spaced by angle, five heights: off by } 0.017 @@ 
+\htmlClass{new}{\text{squeezed ends, 25 heights: off by } 5 \times 10^{-12}} @@ the change below
+  </pre>
+  <p data-pid="26b9f1">The last row squeezes much harder. It builds two functions from e^t (17a), sinh t = (e^t − e^(−t))/2 and tanh u = (e^u − e^(−u))/(e^u + e^(−u)), and puts x = tanh(½π sinh t). As t runs over the whole line, x runs from −1 to 1, creeping toward the ends as an exponential of an exponential. The new curve in t, f(x(t)) times x′(t) (13e, 16d), dies away so fast at both ends that plain trapezoids in t (23l1) are enough.</p>
+  <pre class="lines" data-k="ember" data-label="any f on [−1, 1]">
+x = \tanh\big(\tfrac{\pi}{2}\sinh t\big) @@ every real t
+\int_{-1}^{1} f\,dx = \int_{-\infty}^{\infty} f\big(x(t)\big)\,x^{\prime}(t)\,dt @@ substitution (16d), improper (16i)
+\htmlClass{new}{\approx h \textstyle\sum_k f\big(x(kh)\big)\,x^{\prime}(kh)} @@ trapezoids in t, tails dropped
+  </pre>
+  <p data-pid="a3f5f7">For the window, a step of ½ in t gives 13 heights and an error of 10⁻⁴; a step of ¼ gives 25 heights and 5 × 10⁻¹². Each halving of the step nearly doubles the correct places. Crowded-ends technique: <b>where a curve misbehaves at the ends of its interval, change the variable so that the heights crowd toward the ends: x = cos θ gives heights evenly spaced in angle, nested as their number doubles; x = tanh(½π sinh t) makes the new curve die away so fast that plain trapezoids in t, with the step halved each time, nearly double the correct places at each halving.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·comp.7.1</span><span class="ph understand">understand</span>Why do heights crowded toward the ends help a curve that misbehaves there, and what does each of the two changes of variable do?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23comp8">
+  <h2 class="sthead"><span class="stno">23comp8</span>A Smooth Curve Times a Fast Wiggle</h2>
+  <p data-pid="2d89e4">Mike’s program measures how strongly a fading sound holds one fast tone: the area under e^(−x) sin 50x for x from 0 to 1 second, about eight swings under a fading envelope. The true area is about 0.012934. Ordinary rules must follow every swing: parabolas with nine heights are still wrong in the first place, and they need about 65 heights to come within three hundred-thousandths.</p>
+  <p data-pid="ea03a1">Split the work. The fading part e^(−x) is smooth, so match only it by parabolas through its heights (23l2) and keep the sine exact. Each piece is then a parabola times a sine, whose area 16e’s parts gives exactly, used twice.</p>
+  <pre class="lines" data-k="ember" data-label="on a pair [m − h, m + h], f matched by α + βt + γt²">
+\int_{-h}^{h} (\alpha + \beta t + \gamma t^2)\sin\big(k(m + t)\big)\,dt @@ parts twice (16e)
+\text{weights depend on } kh;\ \text{as } kh \to 0 \text{ they become 23l2’s} @@ 
+\htmlClass{new}{\text{three heights of } e^{-x}:\ \text{off by } 2 \times 10^{-7}} @@ this page
+  </pre>
+  <p data-pid="7f1200">Wiggle technique: <b>for the area under a smooth f times sin kx or cos kx with k large, match only f by parabolas on pairs of strips and integrate each parabola times the sine exactly by parts; the heights needed then follow how smooth f is, not how fast the sine swings, and as kh shrinks the weights become the parabola technique’s.</b> Finding the strength of every tone at once is rung 32’s work.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·comp.8.1</span><span class="ph understand">understand</span>Why does matching only the smooth part of a curve times a fast wiggle need far fewer heights than matching the whole product?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23comp9">
+  <h2 class="sthead"><span class="stno">23comp9</span>An Average Over Every Direction</h2>
+  <p data-pid="46cf66">Claire wants a microphone’s room share (21phys92): the average, over every direction, of the power it picks up from that direction. Each direction costs a measurement, so she wants few. Take the six directions along the axes, front, back, left, right, up and down, each with weight 1/6, and write x, y, z for the parts of a direction of length 1.</p>
+  <p data-pid="a27d20">Every odd power averages to 0, over the sphere and over the six alike, by symmetry. x² averages to 1/3 over the sphere, since x² + y² + z² = 1 and the three are alike (21phys92’s b²/3), and over the six as well: two directions give 1 and four give 0.</p>
+  <pre class="lines" data-k="ember" data-label="six directions along the axes, weight 1/6 each">
+x^2:\ \tfrac{1 + 1 + 0 + 0 + 0 + 0}{6} = \tfrac13 @@ the sphere’s average
+x,\ xy,\ x^3,\ x^2 y:\ 0 @@ both ways, by symmetry
+\htmlClass{new}{\text{exact for every polynomial of degree 3 or less}} @@ 
+x^4:\ \tfrac13 \text{ against the sphere’s } \tfrac15 @@ fails at degree 4
+  </pre>
+  <p data-pid="713fe6">A heart-shaped microphone picks up power ((1 + x)/2)², of degree 2, so six turns give its room share of 1/3 exactly. A finer pattern needs more directions. Add the eight corners of a cube, (±1, ±1, ±1)/√3, with weight 3/40 each, and give the axes 1/15: the fourteen are exact up to degree 5, matching x⁴ at 1/5 and x²y² at 1/15. Rung 28’s angles give those sphere averages and carry the rest; sets of the same symmetry run to thousands of directions. Sphere-points technique: <b>average over every direction with a few directions that share the cube’s symmetry: the six along the axes, weight 1/6 each, are exact for every polynomial of degree 3 or less, and adding the eight corners, with weights 1/15 on the axes and 3/40 on the corners, is exact to degree 5; symmetry makes the odd terms vanish both ways, so only a few even averages need checking.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·comp.9.1</span><span class="ph understand">understand</span>Why does symmetry let a few directions give the exact average of a polynomial over every direction, and what limits the degree?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23comp10">
+  <h2 class="sthead"><span class="stno">23comp10</span>Moves to Watch Out For</h2>
+  <p data-pid="699c1e">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a smaller } h \text{ is always better}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; past the best step, the rounding divided by h grows (23comp2)
+\text{a both-ways slope, so a slope}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; at a corner or a gap the both-ways slope exists and the slope does not (23comp3)
+\text{error of } S_2 = S_2 - S_1\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; about a fifteenth of it, for a smooth curve (23comp5)
+\text{a fresh best-point rule as the check}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; legal, but reusing the old heights costs only the added ones (23comp6)
+\text{parabolas through } e^{-x}\sin 50x\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; match only the smooth part and keep the sine exact (23comp8)
+\text{six directions exact for } x^4\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; they give 1/3 against 1/5; six are exact only to degree 3 (23comp9)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·comp.10.1</span><span class="ph understand">understand</span>Which move above trusts a smaller step without limit, and what pulls the other way on a machine?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">23·comp.11.1</span><span class="tagq">do</span>Choose a function you can work out on a machine, take its slope at a point by the step-forward and the both-ways formulas over a range of steps, and find where each is best and how many places it keeps.</div>
+  <div class="chq"><span class="chid">23·comp.11.2</span><span class="tagq">make</span>Make up weights for heights at the middle and the ends of a strip and two more of your choosing, exact to as high a degree as you can, and say what error estimate they give against the parabola technique.</div>
+  <div class="chq"><span class="chid">23·comp.11.3</span><span class="tagq">converse</span>A function with a slope at a point has a both-ways slope there. Decide whether a function that is continuous at a point and has a both-ways slope there must have a slope there, and give a reason.</div>
+  <div class="chq"><span class="chid">23·comp.11.4</span><span class="tagq">edge</span>Say what the halving test does on a curve with a jump inside a strip, and how a program should stop it from halving without end.</div>
+  <div class="chq"><span class="chid">23·comp.11.5</span><span class="tagq">open</span>Find the fewest directions, with weights, that give the exact average over every direction of every polynomial up to a chosen degree. Say what you would try first and why it is hard.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r23aero.html">← 23·aero · what happens near the speed of sound?</a><a href="r23cvl2.html">23·cvl2 · how hard does soil push on a wall? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="11cc2b">Taking slopes from heights is <b>numerical differentiation</b> by <b>finite differences</b>; the step-forward slope is the <b>forward difference</b>, its error from the formula the <b>truncation error</b>, the rounding’s share the <b>round-off error</b>, and the loss from subtracting near-equal heights <b>catastrophic cancellation</b>; ε is half the <b>machine epsilon</b>, and the best step the <b>optimal step size</b>. The both-ways slope is the <b>symmetric derivative</b>, and the both-ways quotient the <b>central difference</b>; the blend is <b>Richardson extrapolation</b>, and the formula that steps into numbers with negative squares the <b>complex-step derivative</b>. Halving where rough is <b>adaptive quadrature</b>, here <b>adaptive Simpson’s method</b>. Reusing best points is <b>Gauss-Kronrod quadrature</b>, the added heights the <b>Kronrod extension</b>, and seven plus eight the <b>G7-K15</b> rule. Heights spaced by angle give <b>Clenshaw-Curtis quadrature</b>, at the <b>Chebyshev points</b>; the hard squeeze is <b>tanh-sinh</b> or <b>double exponential</b> quadrature. Matching only the smooth part is <b>Filon quadrature</b>. Directions sharing the cube’s symmetry give <b>Lebedev quadrature</b>, the symmetry the <b>octahedral group</b>, and point sets that average low-degree polynomials exactly with equal weights <b>spherical designs</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="c32c14">Thomas Simpson published the parabola rule in 1743. Lewis Fry Richardson used the blend of two step sizes from 1911, and set it out in 1927. James Lyness and Cleve Moler gave slopes from complex steps in 1967, and William Squire and George Trapp turned it into the simple formula in 1998. Adaptive Simpson programs appeared around 1962. Aleksandr Kronrod published his added heights in 1964. Charles Clenshaw and Alan Curtis gave their rule in 1960, and Hidetosi Takahasi and Masatake Mori the double exponential change in 1974. Louis Filon gave his rule in 1928, and Vyacheslav Lebedev his directions on the sphere in the 1970s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

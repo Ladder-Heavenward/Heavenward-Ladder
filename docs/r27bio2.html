@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>27·bio2 · How Does a Crowd of Neurons Point the Way?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r27bio.html">← 27·bio how does an age table predict the future?</a><a href="r27bio3.html">next: 27·bio3 how do you solve for many unknown flows at once? →</a></p>
+  <div class="tags"><span class="tag vcls">animals</span><span class="tag bio">27·bio2 · biology</span></div>
+  <h1>How Does a Crowd of Neurons Point the Way?</h1>
+  <p data-pid="9ee3f4">How does a crowd of neurons point the way? One nerve cell (26then6) fires faster or slower, a single number. Yet an animal reaching for food, or turning its eyes, needs a direction. Many cells together carry it: each has a direction it likes best, and adding arrows, each weighted by how fast its cell fires, points the way. This page builds that sum, asks how steady a cell’s count is from one try to the next, finds what a cell is waiting for by averaging what came just before each spike, shows how multiplying two tunings moves a place from the eye’s frame to the head’s, and writes a whole body’s movement as angles on spheres. It reads each with 27k1’s angles between vectors, 21k3’s sums and products of sines, 22j’s counts of rare events and 8stat1’s spread.</p>
+  <p class="gesture" data-pid="0827b6">Give each cell an arrow for the direction it likes best. Weight each arrow by the cell’s firing above its rest and add them: the sum points the way. To learn what a cell likes, average what happened just before its spikes; to judge how much one count says, compare its spread with its mean. And where the brain must change frames, multiply one tuning by another and add, so that only the sum of the two angles is left.</p>
+</header>
+
+<section class="class step" data-step="27bio21">
+  <h2 class="sthead"><span class="stno">27bio21</span>Each Cell Has a Favourite Direction</h2>
+  <p data-pid="fdcc40">In recordings from the part of a monkey’s brain that plans arm movements, each cell fires fastest when the arm reaches in one direction, less for nearby directions, and least for the opposite one. From here on, that direction is the cell’s <i>favourite</i>, and its firing against direction its <i>tuning curve</i>.</p>
+  <p data-pid="9151ac">Many such curves are close to a cosine riding on a resting rate: r₀ when the reach is square to the favourite, r₀ + k along it and r₀ − k against it. Written with vectors, the cosine is the dot product of the reach’s direction with the favourite (27k1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: a cosine tuning">
+r(\theta) = r_0 + k\cos(\theta - \varphi) @@ φ: the favourite
+= r_0 + k\,(\mathbf{u}_\theta\cdot\mathbf{u}_\varphi) @@ directions of length 1 (27k1)
+\htmlClass{new}{\text{one cell: the reach is } \varphi \pm \text{ an angle}} @@ two directions give one rate
+  </pre>
+  <p data-pid="0a2173">One cell cannot tell two reaches the same angle either side of its favourite apart, and its rate wobbles from try to try. So the direction must be read from many cells at once.</p>
+  <p data-pid="9c5cb4">Tuning technique: <b>a cell that fires fastest for one favourite direction often fires at r₀ + k cos(θ − φ), its resting rate plus k times the dot product of the direction with its favourite; one cell gives a rate, which two directions share, so a direction must be read from many cells.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·bio2.1.1</span><span class="ph understand">understand</span>Why can one cell with a cosine tuning curve not say which direction was meant?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27bio22">
+  <h2 class="sthead"><span class="stno">27bio22</span>Adding Arrows Weighted by Firing</h2>
+  <p data-pid="9ba5c1">Take four such cells, with favourites to the east, north, west and south. Draw each favourite as an arrow of length 1, weight it by the cell’s firing above its rest, and add. From here on, the sum is the <i>crowd arrow</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four cells, a reach at θ">
+k\cos\theta\,(1, 0) + k\sin\theta\,(0, 1) @@ east and north
++\,({-k\cos\theta})({-1}, 0) + ({-k\sin\theta})(0, {-1}) @@ west and south
+\htmlClass{new}{= 2k\,(\cos\theta, \sin\theta)} @@ points along the reach
+  </pre>
+  <p data-pid="37b701">The same holds for any N cells, three or more, with favourites evenly spread. By 21k3 each piece cos(θ − φ) cos φ is half of cos θ plus half of cos(θ − 2φ), and the second halves, at evenly spread angles, add to 0; the north part goes the same way.</p>
+  <pre class="lines" data-k="ember" data-label="this page: N favourites evenly spread">
+\textstyle\sum_j \cos(\theta - \varphi_j)\cos\varphi_j @@ the east part
+= \tfrac{N}{2}\cos\theta + \tfrac12\textstyle\sum_j \cos(\theta - 2\varphi_j) @@ products into sums (21k3)
+\textstyle\sum_j \cos(\theta - \varphi_j)\sin\varphi_j @@ the north part
+= \tfrac{N}{2}\sin\theta - \tfrac12\textstyle\sum_j \sin(\theta - 2\varphi_j) @@ 
+\htmlClass{new}{\text{sum} = \tfrac{N}{2}(\cos\theta, \sin\theta)} @@ N ≥ 3: the doubled angles are evenly spread too, and add to 0
+  </pre>
+  <p data-pid="9464b8">With hundreds of cells, each with its own favourite and its own wobble, the crowd arrow points within a few degrees of the reach, though no one cell does. Favourites that are not evenly spread bend the arrow, and are corrected by weighting each cell.</p>
+  <p data-pid="43d404">Crowd-arrow technique: <b>weight each cell’s favourite direction, as an arrow of length 1, by its firing above its rest, and add; for cosine tunings with favourites evenly spread, three or more, the sum is N k/2 times the direction, so it points the way, and the wobbles of single cells largely cancel in the sum.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·bio2.2.1</span><span class="ph understand">understand</span>Why does adding favourites weighted by firing point along the direction, and what is needed of the favourites for this to work?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27bio23">
+  <h2 class="sthead"><span class="stno">27bio23</span>How Steady Is a Count?</h2>
+  <p data-pid="165e92">Jean shows a cell the same moving bar a hundred times and counts its spikes in the half second after each showing. The counts are not the same: 7, 4, 6, 9, 5 and so on. To judge how much one count says, she compares their spread with their mean. From here on, the spread squared over the mean is the count’s <i>wobble ratio</i>.</p>
+  <p data-pid="e38f15">If spikes came as rare events, each moment with a small chance and no memory, the counts would follow 22j2’s chances, and their wobble ratio would be exactly 1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: counts of rare events">
+p_j = e^{-\lambda}\lambda^j/j! @@ the chance of j spikes (22j2)
+\textstyle\sum j(j - 1)\,p_j = \lambda^2\sum p_{j-2} = \lambda^2 @@ the chances add to one (22j3)
+\text{mean of } j^2 = \lambda^2 + \lambda,\ \ \sigma^2 = \lambda @@ the squared-misses technique (8stat1)
+\htmlClass{new}{\sigma^2/\lambda = 1} @@ the wobble ratio
+  </pre>
+  <p data-pid="1ce80a">A ratio below 1 means the cell fires more regularly than rare events, as a cell that must rest after each spike does. A ratio above 1 means some showings drive it more than others. Many cells in the brain give ratios near 1 or a little above, so a single count in a short window says little, and a crowd is needed.</p>
+  <p data-pid="5ebc35">Wobble-ratio technique: <b>count a cell’s spikes in a fixed window over many showings of the same thing, and divide the spread squared of the counts by their mean; for spikes that come as rare events without memory the ratio is 1, below 1 the cell fires more regularly, above 1 its drive varies from showing to showing.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·bio2.3.1</span><span class="ph understand">understand</span>Why do counts of spikes that come as rare events have a wobble ratio of one, and what does a ratio below or above one say about the cell?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27bio24">
+  <h2 class="sthead"><span class="stno">27bio24</span>What Comes Just Before a Spike</h2>
+  <p data-pid="fdf9e3">Claire flickers a small light between bright and dark in front of a fly, at random, one step at a time, and records a cell in the fly’s path from the eye. To learn what the cell waits for, she takes the two steps just before each spike and averages them over all spikes. From here on, that average is the <i>lead-up average</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: flicker, bright +1 and dark −1">
+\text{steps: } {-}\,{+}\,{+}\,{-}\,{+}\,{-}\,{-}\,{+}\,{-}\,{+} @@ ten steps
+\text{spikes after steps } 2, 5, 7, 10 @@ 
+\text{lead-ups: } (-,+),\ (-,+),\ (-,-),\ (-,+) @@ the two steps before each
+\htmlClass{new}{\text{average: } (-1,\ 0.5)} @@ dark, then bright
+  </pre>
+  <p data-pid="fe18c8">The average says the cell fires when dark gives way to bright. Because the flicker is random, every step is as likely bright as dark, so any lean in the average comes from the cell, not from the light. With thousands of spikes the average draws the cell’s favourite pattern in time, as the crowd arrow drew a direction.</p>
+  <p data-pid="30c9bd">Lead-up technique: <b>drive a cell with a random signal, take the stretch of signal just before each spike, and average them; since the signal alone averages to nothing, the average is the pattern the cell fires for, and with enough spikes it draws the cell’s favourite in time.</b> A cell that fires for a pattern and its opposite averages to nothing, so the average can miss it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·bio2.4.1</span><span class="ph understand">understand</span>Why must the signal be random for the lead-up average to show what a cell waits for, and what kind of cell would it miss?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27bio25">
+  <h2 class="sthead"><span class="stno">27bio25</span>A Product That Changes Frames</h2>
+  <p data-pid="35049e">Gomez the dog sees a ball. Its image falls at an angle x from the centre of his gaze, and his eyes are turned by an angle e in his head. To snap at it he needs the angle from his head, x + e. Some cells are tuned to x, and the eyes’ angle scales their firing: a tuning in x times a gain in e. From here on, that gain is a <i>gain field</i>.</p>
+  <p data-pid="30d7d8">Take two such cells, as a model with cosine tunings and cosine gains. A reader cell adds the first and takes away the second. By 21k3’s formula for the cosine of a sum, only x + e is left.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two cells, one reader">
+\text{cell 1: } \cos(x - p)\,\cos(e - q) @@ tuned to x, scaled by e
+\text{cell 2: } \sin(x - p)\,\sin(e - q) @@ shifted a quarter turn in both
+\text{cell 1} - \text{cell 2} = \cos\big((x - p) + (e - q)\big) @@ the cosine of a sum (21k3)
+\htmlClass{new}{= \cos\big((x + e) - (p + q)\big)} @@ tuned to the angle from the head
+  </pre>
+  <p data-pid="6f029b">Neither cell alone is tuned to x + e, yet the reader is, with favourite p + q. Real gains are more often ramps in e, and real readers add many cells with weights; the idea is the same: products of a tuning and a gain, added, leave a tuning to the sum of the two angles.</p>
+  <p data-pid="1a67bd">Gain-field technique: <b>cells whose firing is a tuning to the place on the eye times a gain set by the eyes’ angle can be added, with weights, so that the sum is tuned only to the place from the head, the sum of the two angles; for cosine tunings and gains, the difference of two cells shifted a quarter turn in both is already tuned to the sum.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·bio2.5.1</span><span class="ph understand">understand</span>How can adding cells that multiply a tuning by a gain give a cell tuned to the sum of two angles, when no one of them is?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27bio26">
+  <h2 class="sthead"><span class="stno">27bio26</span>Limbs Written as Angles on a Sphere</h2>
+  <p data-pid="30b852">Joy wants to write down how her cat Serena moves her front leg as she bats at a string. Take the upper leg as a rod turning about the shoulder: its free end lies on a sphere round the joint, so two angles fix it. One goes round the upright in eight steps of 45°, 0 to 7; the other goes from straight down, 0, through level, 2, to straight up, 4.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two angles to a direction">
+\theta = 45^\circ \times \text{round},\ \ \phi = 45^\circ \times \text{up} @@ 
+\mathbf{d} = (\sin\phi\cos\theta,\ \sin\phi\sin\theta,\ -\cos\phi) @@ length 1
+(\text{up } 2, \text{ round } 0) \to (1, 0, 0) @@ level, forward
+\htmlClass{new}{(3, 0) \to (0.71,\ 0,\ 0.71)} @@ forward and halfway up
+  </pre>
+  <p data-pid="6aa2e2">Each part of each limb gets a row, and time runs along the rows, one column for each beat. A part that keeps its up angle while its round angle changes sweeps a circle about the upright, a cone; one that keeps its round angle sweeps half a circle in an upright plane. How far a part moved between two beats is the angle between the two directions, from their dot product (27k1).</p>
+  <p data-pid="343a42">A lower leg can be written against the room, or against the upper leg it hangs from; the second keeps the same row when the whole leg turns. From here on, these rows are a <i>sphere score</i>.</p>
+  <p data-pid="8e2c68">Sphere-score technique: <b>take each part of a limb as a rod turning about its joint, write the direction of its free end as two angles on the sphere round the joint, round the upright and up from straight down, in steps of 45°, one row per part against time; a kept up angle traces a cone, a kept round angle an upright half circle, and the angle moved between beats comes from the dot product of the two directions.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·bio2.6.1</span><span class="ph understand">understand</span>Why do two angles fix the position of a rod turning about a joint, and what path does the rod trace when one of them is kept?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27bio27">
+  <h2 class="sthead"><span class="stno">27bio27</span>Moves to Watch Out For</h2>
+  <p data-pid="6813c0">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{one cell’s rate gives the direction}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; two directions either side of the favourite share one rate (27bio21)
+\text{add favourites weighted by full rate}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; weight by firing above the resting rate; otherwise the resting rates add an arrow of their own wherever the favourites are not evenly spread (27bio22)
+\text{two cells, opposite favourites, enough}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the evenly spread sum needs three or more favourites to point the way (27bio22)
+\text{wobble ratio } 1, \text{ so the count is steady}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a ratio of 1 is the wobble of rare events, which is large for small counts (27bio23)
+\text{lead-up average with a patterned flicker}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the signal must be random first, or its own pattern shows in the average (27bio24)
+\text{gain field} = \text{a tuning to the sum}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; each cell is tuned to the eye’s place; only the weighted sum is tuned to the head’s (27bio25)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·bio2.7.1</span><span class="ph understand">understand</span>Which move above weights each favourite by the whole firing rate, and what goes wrong with the sum?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">27·bio2.8.1</span><span class="tagq">do</span>Choose a number of cells with cosine tunings and favourites evenly spread, and check that the crowd arrow points along the direction for a reach of your choosing.</div>
+  <div class="chq"><span class="chid">27·bio2.8.2</span><span class="tagq">make</span>Make up a random flicker and a rule for when a cell fires, and find the lead-up average; then make up a rule the average would miss.</div>
+  <div class="chq"><span class="chid">27·bio2.8.3</span><span class="tagq">converse</span>Spikes that come as rare events give a wobble ratio of one. Decide whether a wobble ratio of one proves that spikes come as rare events, and give a reason.</div>
+  <div class="chq"><span class="chid">27·bio2.8.4</span><span class="tagq">edge</span>Say what happens to the crowd arrow when all the favourites crowd into one half of the circle, and how weighting the cells could put it right.</div>
+  <div class="chq"><span class="chid">27·bio2.8.5</span><span class="tagq">open</span>Gain fields are seen in many parts of the brain. Say how you would test whether a reader really adds such cells, rather than the place from the head being computed some other way.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r27bio.html">← 27·bio · how does an age table predict the future?</a><a href="r27bio3.html">27·bio3 · how do you solve for many unknown flows at once? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="d8b88d">A favourite is a <b>preferred direction</b>, its curve a <b>tuning curve</b>, the cosine form <b>cosine tuning</b>, and the crowd arrow the <b>population vector</b>; the whole subject is <b>neural coding</b>. The wobble ratio is the <b>Fano factor</b>, rare-event spikes a <b>Poisson process</b>, and the rest after a spike the <b>refractory period</b>. The lead-up average is the <b>spike-triggered average</b>, also called <b>reverse correlation</b>, and the random flicker <b>white noise</b>. A gain field is <b>gain-field encoding</b>, the eye’s frame <b>retinotopic</b> and the head’s <b>head-centred</b> coordinates. The sphere score is <b>Eshkol-Wachman movement notation</b>, its round angle the <b>horizontal</b> and its up angle the <b>vertical</b> coordinate, and the cone and half circle <b>conical</b> and <b>plane movements</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="087c41">Edgar Adrian showed in the 1920s that a nerve signals strength by how fast it fires. David Hubel and Torsten Wiesel found cells tuned to the slant of edges in 1959. Apostolos Georgopoulos and colleagues described cosine tuning of arm-movement cells in 1982 and the population vector in 1986. Ugo Fano introduced his ratio for counts of charged particles in 1947. Egbert de Boer and P. Kuyper used triggered averages on hearing nerves in 1968. Richard Andersen and Vernon Mountcastle reported gain fields in 1983, and David Zipser and Andersen modelled them in 1988. Noa Eshkol and Abraham Wachman published their notation in 1958, and Ilan Golani used it to record how animals move from the 1970s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>24·phys3 · How Does Light Fade and Spread Over Many Bounces?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r24phys2.html">← 24·phys2 what else swings like a pendulum?</a><a href="r24phys4.html">next: 24·phys4 how does a laser turn pumping into a pulse? →</a></p>
+  <div class="tags"><span class="tag vcls">light and optics</span><span class="tag phys">24·phys3 · physics</span></div>
+  <h1>How Does Light Fade and Spread Over Many Bounces?</h1>
+  <p data-pid="3fb2c8">How does light fade and spread over many bounces? A pair of facing mirrors shows a tunnel of lights that dims into the distance, a white ball with a lamp inside glows evenly all over, a cloud lets through a grey light with no sun in it, a coat of paint hides what is under it, and a distant haze tells the size of its specks by its colour. A skipping stone, which loses a little at each bounce, is the same arithmetic in water. Each bounce keeps a fixed share. So repeated passes make a geometric sum, and when light runs both ways through a layer, two streams, one down and one up, feed each other and obey two linked statements on rates. This page uses 15i1’s and 22d1’s geometric sums, 17j1’s equal steps and equal factors, 17meas164’s line in the air mass, 21·phys’s range of a throw, 24h3’s tried growth, 13k4’s nearby line and 17c’s logs.</p>
+  <p class="gesture" data-pid="51843e">Follow one share of the light through one pass: how much is kept, how much turned back, how much lost. If the passes repeat the same way, the total is a geometric sum, settled at the first over one less the ratio. If the light is turned at every depth, write one statement for the stream going down and one for the stream coming up; what one stream loses to turning, the other gains. Solve them together, then read the share that comes out of each face.</p>
+</header>
+
+<section class="class step" data-step="24phys31">
+  <h2 class="sthead"><span class="stno">24phys31</span>A Stone That Skips</h2>
+  <p data-pid="b37d95">Randy throws a flat stone low over a pond at 12 m/s, spinning so that it stays level. Each time it touches, the water pushes it up and drags it back. Trials with a throwing machine found the least loss when the stone’s face meets the water at about 20° (not yet revisited). Suppose each touch keeps a share r of the speed, and the stone sinks once its speed falls below 2 m/s.</p>
+  <pre class="lines" data-k="ember" data-label="this page: how many skips, r = 0.9">
+12 \times 0.9^{\,n} < 2 @@ a share kept at each touch
+n > \tfrac{\ln 6}{\ln(1/0.9)} = \tfrac{1.792}{0.105} @@ logs (17c)
+\htmlClass{new}{n \approx 17 \text{ skips}} @@ 
+  </pre>
+  <p data-pid="de64e7">Each hop is a short throw, and 21·phys’s range v² sin 2θ/g says its length goes as the square of the speed. So the hops shrink by the share r² each time, and the whole path is a geometric sum (15i1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: how far, first hop 3.0 m">
+D = 3\,\big(1 + 0.81 + 0.81^2 + \cdots + 0.81^{16}\big) @@ hops shrink by r² = 0.81
+= 3 \times \tfrac{1 - 0.81^{17}}{1 - 0.81} \approx 3 \times \tfrac{0.972}{0.19} @@ 
+\htmlClass{new}{D \approx 15 \text{ m}} @@ never more than 3/0.19 ≈ 15.8 m
+  </pre>
+  <p data-pid="f91fdb">Another account says each touch takes a fixed amount of energy, not a share of the speed. Then the count goes as the square of the speed, and the hops shrink by equal steps. The two tell apart by doubling the throw: a fixed share adds only ln 2 / ln(1/r), about seven skips; a fixed energy makes about four times as many. Careful trials favour the square (not yet revisited).</p>
+  <p data-pid="98143e">Kept-share technique: <b>when each bounce keeps a share r of the speed, n bounces leave v₀rⁿ, so the count before the speed falls to a floor is ln(v₀/v_min)/ln(1/r), and quantities that go as the square of the speed shrink by r² a bounce and add to a geometric sum, settled below the first over 1 − r²; when each bounce instead takes a fixed energy, the count goes as v₀²; doubling the speed tells the two apart.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·phys3.1.1</span><span class="ph understand">understand</span>If each bounce keeps a fixed share of the speed, how does the number of bounces grow with the starting speed, and how does that differ when each bounce takes a fixed energy?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24phys32">
+  <h2 class="sthead"><span class="stno">24phys32</span>A Tunnel of Lights</h2>
+  <p data-pid="85d920">Sarah builds a mirror box. A ring of small lamps sits just behind a front glass that reflects 60% and lets through 30%; a full mirror, reflecting 95%, stands 4 cm behind it. Looking in, she sees the ring again and again down a tunnel. The first image comes off the back mirror and out through the front glass. Each later one has gone once more back and forth, so it lies a further 8 cm deep, twice the gap, and keeps 0.60 × 0.95 of the light of the one before.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the images’ light, as shares of the lamps’ backward light">
+k\text{th image: } 0.95 \times 0.30 \times (0.57)^{k} @@ k = 0, 1, 2, ...
+\text{depths } 8, 16, 24, \ldots \text{ cm} @@ twice the gap each time
+\text{all images: } \tfrac{0.285}{1 - 0.57} \approx 0.66 @@ endless geometric sum (22d1)
+\htmlClass{new}{0.57^{\,k} < 0.01:\ k > \tfrac{\ln 100}{\ln(1/0.57)} \approx 8} @@ about eight images worth seeing
+  </pre>
+  <p data-pid="1fc73e">Each image also looks smaller in proportion to one over its depth, so the tunnel narrows as it dims. The tunnel looks endless only when the ratio, the front glass’s reflection times the mirror’s, is near 1, and that front glass then lets very little out.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a better front glass">
+0.90 \times 0.95 = 0.855 @@ reflects 90%
+\htmlClass{new}{k > \tfrac{\ln 100}{\ln(1/0.855)} \approx 29} @@ some thirty images, each far dimmer
+  </pre>
+  <p data-pid="d74296">Mirror-tunnel technique: <b>between a part-silvered glass of reflection R₁ and transmission t and a mirror of reflection R₂ a gap d behind it, a lamp is seen again and again at depths that step by 2d, each image R₁R₂ times as bright as the last, so the images together hold the first one’s light over 1 − R₁R₂, and the number brighter than a share s of the first is ln(1/s)/ln(1/(R₁R₂)).</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·phys3.2.1</span><span class="ph understand">understand</span>In a pair of facing mirrors, what sets how fast the images dim and how many can be seen, and why does a deeper tunnel cost brightness?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24phys33">
+  <h2 class="sthead"><span class="stno">24phys33</span>A White Ball That Adds Up Every Bounce</h2>
+  <p data-pid="b3a687">Jean needs the total light a lamp gives in all directions. She puts it in a hollow ball 0.50 m across, painted inside with a matte white that reflects 95%, and reads the wall’s brightness through a small window, shaded from the lamp by a little screen. A matte wall sends light to another patch in proportion to the cosines of the two angles the line makes with the surfaces, over the distance squared. Inside a ball the line between two patches makes equal angles at both ends, so every patch lights every other patch evenly.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why a ball spreads light evenly">
+\cos\theta_1 = \cos\theta_2 = \tfrac{d}{2R} @@ chord d, radius R
+\tfrac{\cos\theta_1\cos\theta_2\,a}{\pi d^2} = \tfrac{a}{4\pi R^2} @@ the matte share to a patch of area a
+\htmlClass{new}{\text{share} = \tfrac{a}{A}:\ \text{the same from every patch}} @@ A the ball’s whole area
+  </pre>
+  <p data-pid="c04147">So after the first bounce the light is spread over the whole wall, whatever the lamp’s shape. Each later bounce keeps the share ρ and spreads it again. Windows and the screen take a share f of the area and return nothing, so each bounce keeps ρ(1 − f). The wall’s brightness is the sum of all the bounces after the first.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the ball’s multiplier, ρ = 0.95, f = 0.02">
+E = \tfrac{\Phi}{A}\big(\rho + \rho\,q + \rho\,q^2 + \cdots\big),\ \ q = \rho(1 - f) @@ 
+= \tfrac{\Phi}{A}\cdot\tfrac{\rho}{1 - \rho(1 - f)} = \tfrac{\Phi}{A} \times \tfrac{0.95}{0.069} @@ 
+\text{multiplier} \approx 13.8;\ \ \rho = 0.96:\ \approx 16.2 @@ 1% more white, 17% brighter
+\htmlClass{new}{\Phi = \Phi_{\text{known}} \times \tfrac{E}{E_{\text{known}}}} @@ swap in a known lamp: ρ and f cancel
+  </pre>
+  <p data-pid="1dd95a">Even-ball technique: <b>inside a matte white ball every patch lights every other patch evenly, so after the first bounce the light spreads over the whole wall, and the wall’s brightness is the lamp’s total light over the area times ρ/(1 − ρ(1 − f)), a geometric sum of bounces; because that multiplier is so sensitive to ρ, a lamp or a sample is always read against a known one swapped into the same ball, so the coating cancels.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·phys3.3.1</span><span class="ph understand">understand</span>Why does every patch inside a matte white ball light every other patch evenly, and why is an unknown always read against a known one in the same ball?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24phys34">
+  <h2 class="sthead"><span class="stno">24phys34</span>Two Streams Through a Cloud</h2>
+  <p data-pid="38a22e">Evita stands under a thick white cloud. Its droplets hardly absorb, but they turn the light again and again. Replace light going every way by two streams: I going down, J coming up, each measured as a share of the sunlight on top. In each small depth dz, a share S dz of each stream is turned into the other. From here on, S is the cloud’s <i>turning rate</i>, per kilometre of depth.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the two statements, depth z downward, no loss">
+I' = -S\,I + S\,J @@ down: loses to turning, gains from J
+J' = -S\,I + S\,J @@ up, read downward: the same
+(I - J)' = 0:\ I - J = F @@ the net flow down is the same at every depth
+\htmlClass{new}{I' = -S F:\ I = 1 - S F z} @@ a straight line
+  </pre>
+  <p data-pid="9b8163">At the top, I = 1 and J is the share reflected. At the bottom, depth D, nothing comes up from a dark ground, so J = 0 and I is the share let through, T. Then F = T, and the straight line gives T at once.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what the cloud lets through">
+T = 1 - S\,T\,D @@ I at the bottom
+T = \tfrac{1}{1 + S D},\ \ R = \tfrac{S D}{1 + S D} @@ 
+S D = 9:\ T = 10\%;\ \ S D = 18:\ T \approx 5.3\% @@ double the depth, about half the light
+\htmlClass{new}{\text{one over the depth, not a dying exponential}} @@ 
+  </pre>
+  <p data-pid="1a38a8">Two-stream technique: <b>replace light going every way in a layer by a stream down and a stream up, each losing a share S dz to the other in each depth; with no loss the net flow down is the same at every depth, the streams are straight lines, and a layer of depth D over a dark ground lets through 1/(1 + SD) and reflects SD/(1 + SD), falling as one over the depth.</b> Light turned many times is not used up by turning, only sent back, so a thick cloud is grey beneath and white on top. Rung 26 carries linked statements in general.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·phys3.4.1</span><span class="ph understand">understand</span>Why does a layer that turns light but absorbs none let through a share falling as one over its depth and not as a dying exponential?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24phys35">
+  <h2 class="sthead"><span class="stno">24phys35</span>Paint That Hides</h2>
+  <p data-pid="069243">Claire mixes paint. Its specks turn light, at a rate S, and its pigment absorbs, at a rate K, both per millimetre. Now each stream also loses K dz. Solve the first statement for J and put it in the second, as for any two linked statements: what is left is one statement of the second order, and 24h3 solves it with two growths.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the two streams with loss">
+I' = -(K + S)I + S J @@ 
+J' = -S I + (K + S)J @@ 
+I'' = K(K + 2S)\,I @@ J from the first, into the second
+\htmlClass{new}{I = C_1 e^{bSz} + C_2 e^{-bSz},\ \ b = \sqrt{a^2 - 1},\ a = 1 + \tfrac{K}{S}} @@ 24h3
+  </pre>
+  <p data-pid="9473a4">In a coat too thick to see through, the paint below any depth is itself too thick to see through, so the up stream is the same share R∞ of the down stream at every depth. Put J = R∞ I into both statements and they must agree, which leaves a quadratic for R∞.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the thick coat, and a mix">
+R_\infty^2 - 2a R_\infty + 1 = 0:\ R_\infty = a - \sqrt{a^2 - 1} @@ the root below 1
+\tfrac{K}{S} = \tfrac{(1 - R_\infty)^2}{2R_\infty} @@ read from a measured R∞
+\text{white } R_\infty = 0.90:\ \tfrac{K}{S} = 0.0056 @@ 
+\text{a tint with } \tfrac{K}{S} = 0.20:\ R_\infty \approx 0.54 @@ 
+\htmlClass{new}{\text{twice the tint: } \tfrac{K}{S} \approx 0.39,\ R_\infty \approx 0.42} @@ K/S adds by amount
+  </pre>
+  <p data-pid="e380b8">When the white base does nearly all the turning, each pigment adds its own K, so K/S of a mix is the sum of each pigment’s share times its own K/S: that is how a colour is matched from a few measured pigments. Over a black ground, a coat of depth X reflects (1 − e^(−2bSX)) over ((a + b) − (a − b)e^(−2bSX)), climbing to R∞. From here on, a coat <i>hides</i> when over black it reaches 98% of what it gives over white.</p>
+  <p data-pid="a72c50">Absorb-and-turn technique: <b>in a layer that absorbs at K and turns at S, the two streams give one statement of the second order, I″ = K(K + 2S)I, solved by two growths at ±bS, b = √(a² − 1), a = 1 + K/S; a coat too thick to see through reflects R∞ = a − b, so K/S = (1 − R∞)²/(2R∞), and in a strongly turning base the K/S of pigments add by amount; a thinner coat over black climbs toward R∞, and hides once it nearly reaches it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·phys3.5.1</span><span class="ph understand">understand</span>Why is the reflection of a coat too thick to see through the same at every depth, and how does that fix its ratio of absorbing to turning?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24phys36">
+  <h2 class="sthead"><span class="stno">24phys36</span>What a Haze Says by Its Colour</h2>
+  <p data-pid="c547eb">Mike points a small sun meter, with blue and near-red filters, at the sun all morning. As 17meas164 did for a star, the log of each reading is a straight line in the air mass; its slope is the haze’s dimming per air mass in that colour, taken here after the air’s own share is removed. From here on, that dimming is the haze’s <i>thickness</i> τ in that colour.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two colours, 440 nm and 870 nm">
+\tau_{440} = 0.30,\ \ \tau_{870} = 0.12 @@ from the two slopes
+\tau \propto \lambda^{-\alpha} @@ a straight line on log paper in both
+\alpha = \tfrac{\ln(0.30/0.12)}{\ln(870/440)} = \tfrac{0.916}{0.682} @@ 
+\htmlClass{new}{\alpha \approx 1.3} @@ specks smaller than the wavelength
+  </pre>
+  <p data-pid="931f39">From here on, α is the haze’s <i>colour slope</i>. Specks much larger than the wavelength, such as dust or droplets, dim every colour alike, so α is near 0; fine smoke gives 1 to 2; the air itself gives 4 (not yet revisited). A second reading, of the sky’s glow round the sun, gives the share of the dimming that is turned rather than absorbed. From here on, that share is the <i>turned share</i> ω. Whether the haze brightens or darkens the scene from above depends on it and on the ground.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a thin haze τ over ground reflecting a; β the share turned upward">
+\text{sent up by the haze: } \tau\omega\beta @@ on the way down
+\text{lost on two passes: } 2a\,\tau\big((1 - \omega) + \omega\beta\big) @@ what the ground would have sent
+\Delta R \approx \tau\big[\omega\beta(1 - a)^2 - 2a(1 - \omega)\big] @@ with a²τωβ sent back down and up
+\htmlClass{new}{\beta = 0.2:\ \text{sea } \omega > 0.40;\ \text{snow } \omega > 0.995} @@ for the haze to brighten
+  </pre>
+  <p data-pid="f9ea04">Haze-colour technique: <b>read a haze’s thickness τ in two colours from the slopes of its log readings against air mass; its colour slope α = ln(τ₁/τ₂)/ln(λ₂/λ₁) is near 0 for specks larger than the wavelength and rises toward 4 for the smallest; the turned share ω of its dimming decides, with the ground’s reflection a, whether a thin haze sends more light back up than it takes, which happens when ωβ(1 − a)² exceeds 2a(1 − ω), so the same haze brightens a dark sea and darkens snow.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·phys3.6.1</span><span class="ph understand">understand</span>How does a haze’s dimming in two colours tell the size of its specks, and why can the same haze brighten one ground and darken another?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24phys37">
+  <h2 class="sthead"><span class="stno">24phys37</span>Moves to Watch Out For</h2>
+  <p data-pid="926f3a">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{double the throw, double the skips}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; with a fixed share kept, doubling adds ln 2 / ln(1/r) skips; with a fixed energy taken, it quadruples (24phys31)
+\text{facing mirrors: endless images, all bright}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; each image keeps R₁R₂ of the last: a geometric fade (24phys32)
+\text{ball’s brightness} = \tfrac{\rho\,\Phi}{A}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; every bounce adds: the multiplier is ρ/(1 − ρ(1 − f)) (24phys33)
+\text{cloud lets through } e^{-SD}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; turning sends light back, not away: T = 1/(1 + SD) (24phys34)
+\text{mix two paints: average their } R_\infty\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; it is K/S that adds by amount, not the reflection (24phys35)
+\text{any haze darkens the ground below, so cools}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; over a dark sea a haze that mostly turns light sends more back up (24phys36)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·phys3.7.1</span><span class="ph understand">understand</span>Which move above treats light that is turned back as if it were used up, and what share actually gets through?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">24·phys3.8.1</span><span class="tagq">do</span>Choose a front glass and a back mirror for a mirror tunnel, and find how many images are brighter than a chosen share of the first and how much light all the images hold together.</div>
+  <div class="chq"><span class="chid">24·phys3.8.2</span><span class="tagq">make</span>Make up a turning rate and an absorbing rate for a paint, find its reflection when too thick to see through, and check that the ratio read back from that reflection is the one you chose.</div>
+  <div class="chq"><span class="chid">24·phys3.8.3</span><span class="tagq">converse</span>A layer that absorbs nothing lets through a share falling as one over its depth. Decide whether a layer whose transmission falls as one over its depth must absorb nothing, and give a reason.</div>
+  <div class="chq"><span class="chid">24·phys3.8.4</span><span class="tagq">edge</span>Say what the two-stream account gives as a layer becomes very thin, and compare it with a single straight beam crossing the same layer.</div>
+  <div class="chq"><span class="chid">24·phys3.8.5</span><span class="tagq">open</span>Two streams stand in for light going every way. Say how you would test how far a two-stream answer for a cloud can be trusted, and what you would compare it with.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r24phys2.html">← 24·phys2 · what else swings like a pendulum?</a><a href="r24phys4.html">24·phys4 · how does a laser turn pumping into a pulse? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="200bbe">The skipping stone is <b>stone skipping</b> or ducks and drakes, and the best tilt the <b>magic angle</b>; quantities that shrink by a share each step make a <b>geometric series</b>. The mirror box is an <b>infinity mirror</b>, its front glass a <b>one-way mirror</b> or <b>half-silvered mirror</b>. The white ball is an <b>integrating sphere</b> or <b>Ulbricht sphere</b>, the little screen a <b>baffle</b>, the windows its <b>ports</b> and their share the <b>port fraction</b>, the multiplier the <b>sphere multiplier</b>, the matte law <b>Lambert’s cosine law</b> and the share to a patch the <b>view factor</b>; swapping in a known lamp is the <b>substitution method</b>, and the total light the <b>luminous flux</b>. The two streams are the <b>two-stream approximation</b> of <b>radiative transfer</b>; the cloud’s total thickness is its <b>optical depth</b>. For paint the same model is the <b>Kubelka-Munk theory</b>, K and S the <b>absorption</b> and <b>scattering coefficients</b>, R∞ the <b>reflectance at infinite thickness</b>, K/S the <b>Kubelka-Munk function</b>, adding K/S the <b>single-constant</b> mixing rule, and hiding measured as the <b>contrast ratio</b> or <b>hiding power</b>. The sun meter is a <b>sun photometer</b>, the line in the air mass a <b>Langley plot</b>, the haze’s thickness its <b>aerosol optical depth</b>, the colour slope the <b>Ångström exponent</b>, the turned share the <b>single-scattering albedo</b>, β the <b>upscatter fraction</b>, and the warming or cooling the aerosol’s <b>direct radiative effect</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="12aa3d">Lazzaro Spallanzani studied skipping stones in the eighteenth century; Christophe Clanet, Fabien Hersen and Lydéric Bocquet measured the magic angle with a launcher in 2004. Richard Ulbricht described the integrating sphere about 1900. Arthur Schuster wrote light in a hazy atmosphere as two streams in 1905, and Karl Schwarzschild used such streams for the sun’s outer layers in 1906. Paul Kubelka and Franz Munk gave their paint model in 1931. Anders Ångström introduced the colour slope of haze in 1929.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30·comp4 · How Does a Picture Travel in Fewer Bits?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r30comp3.html">← 30·comp3 how short can a message be written?</a><a href="r30comp5.html">next: 30·comp5 how does a camera tell shapes from background? →</a></p>
+  <div class="tags"><span class="tag vcls">graphics and signals</span><span class="tag comp">30·comp4 · computing</span></div>
+  <h1>How Does a Picture Travel in Fewer Bits?</h1>
+  <p data-pid="f0f233">How does a picture travel in fewer bits? A picture is a grid of dots, each a grey or a colour, and the first picture wires sent every dot in turn, dark or light, as a pen swept the page. Most dots are close to their neighbours, and most of a film frame is the frame before it moved a little. So a good sender guesses each dot from what the receiver already has and sends only the miss, and 30comp1’s surprise says the misses cost few bits when the guesses are good. This page sweeps a picture down a wire, keeps a block’s average and spread in two greys, guesses dots from their neighbours, codes a black-and-white page dot by dot from its surroundings and a scanned page in three layers, orders the dots so a rough picture comes first, and builds a film frame from moved blocks of the last one.</p>
+  <p class="gesture" data-pid="a480c9">Ask what the receiver can already work out, and send only what it cannot. A guess both ends can make from dots already sent costs nothing; the miss is small, and small misses have short codes (30comp2).</p>
+</header>
+
+<section class="class step" data-step="30comp41">
+  <h2 class="sthead"><span class="stno">30comp41</span>Sweeping a Picture Down a Wire, in Step</h2>
+  <p data-pid="167fbf">An old drum fax wraps the page round a drum. A spot of light reads one ring of the page each turn while a screw carries it along, and at the far end a pen draws on a paper drum that turns in step. Say the wire passes tones up to 1,200 cycles a second. The fastest pattern of dots, dark, light, dark, light, is a tone of one cycle for every two dots, so the wire carries about 2,400 dots a second. With 1,200 dots round a ring that is 2 rings a second, and a page of 1,000 rings takes 500 seconds.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the drum’s rates">
+2 \times 1200 = 2400 \text{ dots a second} @@ two dots each cycle
+2400 / 1200 = 2 \text{ rings a second} @@ dots per ring
+\htmlClass{new}{1000 / 2 = 500 \text{ seconds a page}} @@ just over 8 minutes
+  </pre>
+  <p data-pid="aa7626">From here on, a <i>swept picture</i> is one sent as a run of lines, each line a run of dots, with sender and receiver keeping the same pace. Sweep-rate technique: <b>a wire that passes tones up to f cycles a second carries about 2f dots a second, so a swept picture of L lines of n dots takes about Ln / 2f seconds; finer dots or more lines cost time in proportion.</b></p>
+<div class="eqline c6" data-tex="\text{time} \approx \dfrac{L\,n}{2f}"></div>
+  <p data-pid="b878b3">Now let the far drum turn slow by 1 part in 10,000. Each ring takes a little longer there, so each line starts 0.12 of a dot later than the one before. The lag adds up line by line, the same amount each time, so a straight upright edge comes out as a straight slanted edge, 120 dots over after 1,000 lines. Slant technique: <b>a pace mismatch of a fraction e between the two ends shifts each line by e times a line’s length, the same each line, so the picture is slanted, as a ratio of the two paces, and never scrambled.</b> A text printer of the 1930s printed each column twice, one above the other, so a slant still left one whole copy of every letter.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the slant">
+1200 \times \tfrac{1}{10000} = 0.12 \text{ dot a line} @@ the lag per line
+\htmlClass{new}{0.12 \times 1000 = 120 \text{ dots}} @@ the lag adds the same each line
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·comp4.1.1</span><span class="ph understand">understand</span>How does the range of tones a wire passes fix how fast a swept picture can be sent, and why does a mismatch of pace slant the picture without scrambling it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30comp42">
+  <h2 class="sthead"><span class="stno">30comp42</span>Two Greys for Each Block</h2>
+  <p data-pid="90e446">A grey picture with 256 greys spends 8 bits a dot. Cut it into blocks of 4 by 4 dots and look at one block, where a dark stripe meets a light one. Its four columns read 3, 9, 11, 17, the same in every row.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one block">
+\mu = \tfrac14(3 + 9 + 11 + 17) = 10 @@ the block’s average
+\sigma^2 = \tfrac14(49 + 1 + 1 + 49) = 25 @@ its spread (30g)
+q = 8 \text{ dots at or above } 10 @@ mark these 1, the rest 0
+  </pre>
+  <p data-pid="4678ec">Send a map of 16 bits, 1 for a dot at or above the average and 0 for one below, and two greys: a for the 0 dots and b for the 1 dots. Choose a and b so the rebuilt block has the same average and the same spread as the true one. Two-grey technique: <b>for a block of m dots with average μ and spread width σ, and q dots marked 1, the greys that keep both are a = μ − σ√(q/(m − q)) and b = μ + σ√((m − q)/q).</b> They come from two equations: the total stays mμ, and the total of squares stays m(σ² + μ²) (30g2).</p>
+  <pre class="lines" data-k="ember" data-label="this page: why those greys">
+(m - q)\,a + q\,b = m\mu @@ the average kept
+(m - q)\,a^2 + q\,b^2 = m(\sigma^2 + \mu^2) @@ the spread kept
+q = 8,\ m = 16:\ a = 10 - 5 = 5 @@ 
+\htmlClass{new}{b = 10 + 5 = 15} @@ 
+  </pre>
+  <p data-pid="8a8633">The block now costs 16 bits for the map and 8 for each grey, 32 bits in all, against 128: two bits a dot. The stripe’s edge stays sharp, because each dot is still on its own side; only the greys inside each side are flattened.</p>
+<div class="eqline c6" data-tex="\tfrac{16 + 8 + 8}{16} = 2 \text{ bits a dot}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·comp4.2.1</span><span class="ph understand">understand</span>Which two features of a block does the two-grey method keep, and why does an edge inside the block stay sharp?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30comp43">
+  <h2 class="sthead"><span class="stno">30comp43</span>Guessing Each Dot From Its Neighbours</h2>
+  <p data-pid="1d651c">Most photographs change slowly from dot to dot. Read a grey picture row by row and, at each dot, look at three dots already sent: a on its left, b above it, c above and to the left. Where the picture is smooth, the dot is close to a + b − c, the value that would make the four corners a flat slope.</p>
+  <p data-pid="3a7980">From here on, a <i>neighbour guess</i> is a rule that both ends work out from dots already sent, and the <i>miss</i> is the true value less the guess. Neighbour-guess technique: <b>send the misses instead of the dots; the receiver makes the same guess and adds the miss back, so nothing is lost, and the misses gather near 0, where short codes serve them (30comp2).</b> A careful guess watches for edges: if c is at or above both a and b, an edge runs along, so take the smaller of a and b; if c is at or below both, take the larger; otherwise take a + b − c.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the edge-watching guess">
+a = 100,\ b = 40,\ c = 100:\ \text{guess } 40 @@ c at or above both: the smaller
+a = 60,\ b = 70,\ c = 64:\ \text{guess } 66 @@ between: a + b − c
+\htmlClass{new}{\text{true } 67 \Rightarrow \text{miss } 1} @@ one small number to send
+  </pre>
+  <p data-pid="446030">Misses are kept to 8 bits by working modulo 256: a miss of −248 is sent as 8, and the receiver adds 8 to its guess and drops the 256. A row of greys 100, 102, 103, 103, 103, 250, 2, with each dot guessed as the one on its left, becomes 100, 2, 1, 0, 0, 147, 8.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one row, guessed from the left">
+102 - 100 = 2,\ 103 - 102 = 1 @@ small misses
+250 - 103 = 147 @@ an edge: a big miss
+\htmlClass{new}{2 - 250 = -248 \equiv 8 \pmod{256}} @@ the receiver adds 8 to 250
+  </pre>
+  <p data-pid="24bcbf">A fast picture format spells the misses out with a few kinds of code. A run code says “the same as the last dot, k times”, so the three 103s cost one code. A small-difference code fits a miss from −2 to 1 in each of red, green and blue into one byte. A recent-colour code points into a table of 64 colours seen lately, so a colour that comes back costs one byte. Anything else is sent in full.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·comp4.3.1</span><span class="ph understand">understand</span>How can a receiver rebuild every dot exactly when it is sent only the misses, and why do the misses cost fewer bits than the dots?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30comp44">
+  <h2 class="sthead"><span class="stno">30comp44</span>Guessing a Black or White Dot From Ten Seen Dots</h2>
+  <p data-pid="399fa7">A fax of a typed letter is black or white, dot by dot, and mostly white. Coding each dot as one bit wastes most of the bits, because a dot in the middle of white paper is white nearly every time.</p>
+  <p data-pid="327aeb">From here on, a dot’s <i>setting</i> is the pattern of ten nearby dots already sent: some in the two rows above, some to its left in its own row. Ten dots of two colours give 1,024 settings. Both ends keep, for every setting, a count of how often the next dot was black and how often white, so far, and read the given chance of black off the counts (30f2).</p>
+<div class="eqline c6" data-tex="2^{10} = 1024 \text{ settings}"></div>
+  <p data-pid="0bbfc2">Setting-count technique: <b>code each dot with the surprise its setting’s counts give it, −log₂ of its given chance; an arithmetic coder spends very nearly that many bits, so a page costs about the total surprise of its dots, and the guess improves as the counts grow.</b> In the all-white setting a dot may be white 999 times in 1,000.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the all-white setting">
+-\log_2 0.999 \approx 0.0014 \text{ bits} @@ a white dot
+-\log_2 0.001 \approx 10 \text{ bits} @@ a black dot, a surprise
+\htmlClass{new}{\approx 0.011 \text{ bits a dot on average}} @@ the surprise average (30comp1)
+  </pre>
+  <p data-pid="ee6530">An edge of a letter has its own settings, where black and white come in more even shares, and there each dot costs nearer a bit. The counts learn the page as they go, so the method needs no table agreed in advance.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·comp4.4.1</span><span class="ph understand">understand</span>Why does guessing a black or white dot from the pattern of dots already sent cost less than one bit a dot, and where on a page does a dot cost most?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30comp45">
+  <h2 class="sthead"><span class="stno">30comp45</span>Three Layers for a Scanned Page</h2>
+  <p data-pid="63b5ba">A scanned magazine page has sharp black text over a soft colour photo. A coder for smooth photos blurs the letters; a coder for black and white cannot hold the photo. Each part wants a different method.</p>
+  <p data-pid="06ab10">Split the page into three pictures. The <i>mask</i>, from here on, is a black-and-white picture saying, for each dot, which of the other two layers it takes. The text layer holds the colour of the letters, and the background layer holds the photo and the paper.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the three layers">
+\text{mask: one bit a dot, full detail} @@ coded by settings (30comp44)
+\text{text colour: coarse grid} @@ letters are mostly one colour
+\text{background: coarse, smooth coder} @@ the photo, holes filled in
+  </pre>
+  <p data-pid="3ed0db">Layer technique: <b>split a mixed page into a mask and the layers it chooses between, and code each layer by the method that suits it; the mask keeps the edges sharp, so the colour layers can be coarse.</b> Under the letters, the background’s holes are filled with nearby colours so the smooth coder meets no edges.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·comp4.5.1</span><span class="ph understand">understand</span>Why does splitting a scanned page into a mask and two colour layers shrink it more than coding the page as one picture, and which layer keeps the edges sharp?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30comp46">
+  <h2 class="sthead"><span class="stno">30comp46</span>A Rough Picture First, Detail Later</h2>
+  <p data-pid="f39e8c">A picture arriving slowly row by row shows its top in full and nothing below. Better to see the whole picture rough at once, then sharper. One web picture format sends its dots in seven passes, on a pattern of 8 by 8 that repeats over the picture.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>row</th><th>passes, left to right</th></tr>
+    <tr><th>1</th><td>1 6 4 6 2 6 4 6</td></tr>
+    <tr><th>2</th><td>7 7 7 7 7 7 7 7</td></tr>
+    <tr><th>3</th><td>5 6 5 6 5 6 5 6</td></tr>
+    <tr><th>4</th><td>7 7 7 7 7 7 7 7</td></tr>
+    <tr><th>5</th><td>3 6 4 6 3 6 4 6</td></tr>
+    <tr><th>6</th><td>7 7 7 7 7 7 7 7</td></tr>
+    <tr><th>7</th><td>5 6 5 6 5 6 5 6</td></tr>
+    <tr><th>8</th><td>7 7 7 7 7 7 7 7</td></tr>
+  </table></div>
+  <p data-pid="23037e">Count each pass in the 64 dots of the pattern: 1, 1, 2, 4, 8, 16, 32. After pass 1 the receiver has one dot in 64, and paints it over its whole 8 by 8 square; every pass after that doubles what has arrived, halving the size of the squares one way or the other.</p>
+  <pre class="lines" data-k="ember" data-label="this page: shares after each pass">
+\tfrac{1}{64},\ \tfrac{2}{64},\ \tfrac{4}{64},\ \tfrac{8}{64} @@ passes 1 to 4
+\tfrac{16}{64},\ \tfrac{32}{64},\ 1 @@ passes 5 to 7
+\htmlClass{new}{\text{pass 7 is half the dots}} @@ every second row
+  </pre>
+  <p data-pid="b762a6">Coarse-first technique: <b>order the dots so each pass fills a regular grid twice as fine as the last, in one direction or the other; then the first small share of the data already draws the whole picture coarsely.</b> The cost is a little size: neighbours in a pass are farther apart, so neighbour guesses (30comp43) miss by more.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·comp4.6.1</span><span class="ph understand">understand</span>How does sending dots in passes on a repeating pattern let a rough whole picture appear early, and what does it cost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30comp47">
+  <h2 class="sthead"><span class="stno">30comp47</span>A Film Frame Made of Moved Blocks</h2>
+  <p data-pid="282ba4">In a film of Gomez running across a lawn, each frame is mostly the frame before with the dog moved a little. So cut the new frame into blocks, and for each block find where it was in the last frame: send that move and the small difference.</p>
+  <p data-pid="81963d">Take one row of a block, three dots wide, to see the search. The last frame’s row reads 10, 10, 10, 50, 80, 50, 10, 10; in the new frame the bright patch sits one dot to the right and a little brighter, and the block covering it reads 52, 82, 52. Score each candidate move by the sum of the squared misses.</p>
+  <pre class="lines" data-k="ember" data-label="this page: scoring the moves">
+\text{no move: } 80, 50, 10 \to 784 + 1024 + 1764 @@ 3572
+\text{move 2: } 10, 50, 80 \to 1764 + 1024 + 784 @@ 3572
+\htmlClass{new}{\text{move 1: } 50, 80, 50 \to 4 + 4 + 4 = 12} @@ the best
+  </pre>
+  <p data-pid="4849e2">From here on, a block’s <i>move</i> is how far, across and down, its content has shifted since the last frame; the receiver copies the block from that far back. Moved-block technique: <b>for each block, search the last frame for the move whose copy has the least sum of squared misses, then send the move and the misses; the receiver copies the block from its own last frame and adds the misses.</b> Here the misses are 2, 2, 2.</p>
+<div class="eqline c6" data-tex="\text{block} = \text{last frame, moved} + \text{misses}"></div>
+  <p data-pid="81b295">The misses are small and near 0, so they shrink well, and blocks next to each other usually move alike, so each move can be sent as its difference from its neighbour’s. Searching every move in a wide window is slow, so senders try a few large steps first and refine near the best.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·comp4.7.1</span><span class="ph understand">understand</span>How is the best move for a block chosen, and what does the receiver need to rebuild the block?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30comp48">
+  <h2 class="sthead"><span class="stno">30comp48</span>Moves to Watch Out For</h2>
+  <p data-pid="fb869a">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a slow far drum scrambles the picture}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the lag is the same each line, so the picture only slants (30comp41)
+\text{two greys: the darkest and lightest dots}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the greys are chosen to keep the block’s average and spread (30comp42)
+\text{sending misses loses detail}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the receiver makes the same guess and adds the miss back exactly (30comp43)
+\text{guess from dots not yet sent}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the receiver can only guess from dots it already has (30comp44)
+\text{move with the smallest single miss}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the score is the sum of squared misses over the whole block (30comp47)
+\text{send pass 7 first, it is half the data}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the small coarse passes come first so the whole picture shows early (30comp46)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·comp4.8.1</span><span class="ph understand">understand</span>Which move above forgets that the receiver must make exactly the same guess as the sender, and what does the receiver use to make it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">30·comp4.9.1</span><span class="tagq">do</span>Take a short row of greys of your own, send it as misses from the left neighbour modulo the number of greys, and rebuild it as the receiver would.</div>
+  <div class="chq"><span class="chid">30·comp4.9.2</span><span class="tagq">make</span>Make a pattern of passes for a square of four by four dots in which each pass doubles what has arrived, and say what share of the dots each pass carries.</div>
+  <div class="chq"><span class="chid">30·comp4.9.3</span><span class="tagq">converse</span>The two-grey greys keep a block’s average and spread. Decide whether any two greys that keep the average must also keep the spread, and show why or give a block that shows they need not.</div>
+  <div class="chq"><span class="chid">30·comp4.9.4</span><span class="tagq">edge</span>Say what the moved-block method gains on a frame where the whole scene changes at once, and what a sender should do with such a frame.</div>
+  <div class="chq"><span class="chid">30·comp4.9.5</span><span class="tagq">open</span>Every guessing rule fits some pictures better than others. Say what it would mean for one rule to be best for all photographs, and why that may have no answer.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r30comp3.html">← 30·comp3 · how short can a message be written?</a><a href="r30comp5.html">30·comp5 · how does a camera tell shapes from background? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="d9efaf">A swept picture sent by wire is <b>facsimile</b> or <b>fax</b>, and older machines carry the names <b>pantelegraph</b>, <b>telautograph</b> and <b>Fultograph</b>; the text printer that printed each column twice is the <b>Hellschreiber</b>, and the slant is a loss of <b>synchronisation</b>. The rate of two dots a cycle is the <b>Nyquist rate</b>. Two greys for each block is <b>block truncation coding</b>. Guessing from neighbours is <b>predictive coding</b> or <b>lossless JPEG</b>; the misses are <b>prediction residuals</b>, the a + b − c guess is the <b>planar predictor</b> and the PNG <b>Paeth filter</b> a near cousin, and the edge-watching guess is the <b>median edge detector</b> of <b>JPEG-LS</b> (LOCO-I). The fast format with run, difference and recent-colour codes is the <b>Quite OK Image format</b> (QOI); PNG names its guesses <b>filters</b>. The setting of ten dots is the <b>context template</b> of <b>JBIG</b>, coded by an <b>adaptive arithmetic coder</b> (the QM coder). Three layers is <b>mixed raster content</b> (MRC), used by <b>DjVu</b> and some PDF scanners. The seven passes are <b>Adam7 interlacing</b>, one kind of <b>progressive coding</b>. Moved blocks are <b>motion compensation</b>, the move is a <b>motion vector</b>, the search is <b>block matching</b>, and the misses are the <b>residual</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="62d44e">Alexander Bain patented a scanning telegraph in 1843. Giovanni Caselli’s pantelegraph carried a public service between Paris and Lyon from 1865. Elisha Gray patented the telautograph in 1888. Rudolf Hell patented his Hellschreiber in 1929, and Otho Fulton’s Fultograph sent pictures by radio from 1928. Edward Delp and Robert Mitchell published block truncation coding in 1979. Alan Paeth described his guess in 1991, and PNG adopted it in 1996 with Adam Costello’s seven-pass pattern. Marcelo Weinberger, Gadiel Seroussi and Guillermo Sapiro built LOCO-I at Hewlett-Packard, made JPEG-LS in 1999. Dominic Szablewski published QOI in 2021. JBIG became a standard in 1993; the layered page was standardised by the ITU as T.44 in 1999, and DjVu came from AT&T Labs in 1996. Block motion compensation was used in the H.261 video standard of 1988 and in MPEG-1 of 1993.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

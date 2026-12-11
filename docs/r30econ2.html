@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30·econ2 · How Do You Price an Option Down a Tree of Chances?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r30crypt2.html">← 30·crypt2 can a small bias break a big cipher?</a><a href="r30econ3.html">next: 30·econ3 how does an insurer know it will not run dry? →</a></p>
+  <div class="tags"><span class="tag vcls">accounting and finance</span><span class="tag econ">30·econ2 · economics</span></div>
+  <h1>How Do You Price an Option Down a Tree of Chances?</h1>
+  <p data-pid="a6504f">How do you price an option down a tree of chances? 8econ46 rolled a right to sell back through a tree of two years, and said that trees of many short steps would wait for rung 30. They have waited long enough. This page lets the steps shrink until the last price is a bell (30j3) and reads off one price for options on futures and currencies, prices a choice between a call and a put by parity, prices payoffs on several prices by simulation, rolls a bond the issuer may repay back through a tree of interest rates and in their logs, values a project’s later choices by simulation, and splits a day’s change in a book of options into its parts.</p>
+  <p class="gesture" data-pid="f15ec6">Price by copying, as rung 8 did: weight each branch so that what can be traded is a fair game, take the weighted average of the payoff, and bring it back to today. With many short steps the weighted last price is a bell; with several prices or a whole path, draw the paths and average; and at every fork where someone may choose, take the choice before rolling back.</p>
+</header>
+
+<section class="class step" data-step="30econ21">
+  <h2 class="sthead"><span class="stno">30econ21</span>Many Short Steps Make a Bell</h2>
+  <p data-pid="7495ff">Sarah runs a flour mill. She buys the right, a year from now, to agree a wheat future at 100, when the futures price is 100 today. The bank pays 5% a year, added without pause (17), and the futures price moves with spread width σ = 20% a year in its log. Agreeing a future costs nothing and pays the change in the futures price, so the copying weights (8econ45) are those that make the futures price’s weighted change 0: the bank factor is replaced by 1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s option on trees of n steps">
+u = e^{\sigma\sqrt{1/n}},\ d = \tfrac1u,\ q = \tfrac{1 - d}{u - d} @@ steps that shrink
+n = 1:\ 9.48,\ \ n = 2:\ 6.72 @@ rolled back (8econ46)
+n = 10:\ 7.39,\ \ n = 100:\ 7.56 @@ 
+\htmlClass{new}{n \to \infty:\ 7.58} @@ the bell price
+  </pre>
+  <p data-pid="c16adf">Why a bell: the log of the last price is today’s log plus n independent steps, whose spreads add to σ²T, and by 30j3 such sums head to a bell. The weights make the futures price a fair game (30k1), so its average stays F; the bell’s average-function (30j2) then fixes the middle at −σ²T/2. Shifting the bell by σ√T, by completing the square in its density (30m1), gives the average over the branch where the option pays.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the price in the limit">
+\log F_T = \log F - \tfrac12\sigma^2T + \sigma\sqrt T\,Z @@ average of F_T is F
+E[e^{sZ};\ Z > a] = e^{s^2/2}\,P(Z > a - s) @@ complete the square
+E[F_T;\ F_T > K] = F\,\Phi(d_1) @@ s = σ√T
+P(F_T > K) = \Phi(d_2) @@ 
+\htmlClass{new}{C = e^{-rT}\big[F\Phi(d_1) - K\Phi(d_2)\big]} @@ brought back to today
+  </pre>
+<div class="eqline c6" data-tex="d_1 = \tfrac{\ln(F/K) + \sigma^2T/2}{\sigma\sqrt T},\ \ d_2 = d_1 - \sigma\sqrt T"></div>
+  <p data-pid="8935d5">Bell-price technique: <b>let a two-way tree’s steps shrink, with up and down factors e to the ±σ√step and weights that make the forward price a fair game; the log of the last price heads to a bell of spread σ²T, and an option to buy at K on anything whose forward price is F costs e^{−rT}[FΦ(d₁) − KΦ(d₂)].</b> For Sarah, d₁ = 0.1 and d₂ = −0.1, so C = 0.951 × 100 × (0.540 − 0.460) = 7.58. For a share paying nothing, F = Se^{rT}; 33·then reaches the same price from the heat statement.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·econ2.1.1</span><span class="ph understand">understand</span>Why does the log of the last price on a tree of many short steps head to a bell, and how does the forward price enter the price of an option to buy?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30econ22">
+  <h2 class="sthead"><span class="stno">30econ22</span>A Currency Pays Its Own Rate</h2>
+  <p data-pid="c3d216">Claire’s firm will be paid one million units of a foreign currency in a year. It buys the right to sell them then at 1.10 home units each. Today one unit costs 1.10, the home bank pays 5% and the foreign bank 3%, both added without pause, and the rate’s spread width is 10% a year.</p>
+  <p data-pid="fa03fc">A unit of foreign currency held earns the foreign rate, as a share might pay a steady dividend. Borrowing at home, changing the money and lending abroad copies a promise to buy the currency in a year, so the forward price that leaves no sure win (8econ44) carries the gap between the two rates.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s right to sell">
+F = 1.10\,e^{(0.05 - 0.03)} = 1.1222 @@ the forward rate
+d_1 = \tfrac{0.020 + 0.005}{0.10} = 0.25,\ d_2 = 0.15 @@ 
+P = e^{-rT}\big[K\Phi(-d_2) - F\Phi(-d_1)\big] @@ the paying branch is below K
+= 0.951\,(0.4844 - 0.4503) = 0.0324 @@ 
+\htmlClass{new}{\text{about } 32\,400 \text{ for the million}} @@ 
+  </pre>
+  <p data-pid="69bddf">Forward-swap technique: <b>to price an option on a future, a currency or anything with a steady yield, put its forward price into the bell price: for a currency F = Se^{(r − r_f)T}, the foreign rate playing the part of a dividend.</b></p>
+  <p data-pid="ff48b1">A payoff can also be paid in a currency other than its own: an index of foreign shares paid out at one home unit per point, with no change of money. The copying weights are then the home currency’s, and they tilt the index’s drift by the co-spread c of its log change with that of the rate, counted as home units per foreign unit (30g2): the forward to use is Se^{(r_f − c)T}, still brought back at the home rate. Why it is c, and not something else, waits for rung 33’s wandering chain (33d2).</p>
+<div class="eqline c6" data-tex="F_{\text{paid at home}} = S\,e^{(r_f - c)T}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·econ2.2.1</span><span class="ph understand">understand</span>Why does a foreign currency’s own interest rate enter its forward price, and what changes when a payoff is paid in a currency other than its own?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30econ23">
+  <h2 class="sthead"><span class="stno">30econ23</span>A Choice Later, Priced by Parity</h2>
+  <p data-pid="611702">Randy is offered, on a share at 100, the right to choose in six months whether his option is a right to buy or a right to sell, both at 100 and both ending in a year. The bank pays 5% and the share’s spread width is 20% a year.</p>
+  <p data-pid="249397">A right to buy held with a right to sell given, at the same price and date, pays S − K whatever happens, which the share less K in the bank copies. So at the choice date the larger of the two is the call plus a put, ending then, at K brought back to that date.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s choice">
+\max(S - K, 0) - \max(K - S, 0) = S - K @@ every branch
+C - P = S - Ke^{-rT} @@ the copy
+\max(C_t, P_t) = C_t + \max(0,\ Ke^{-r(T-t)} - S_t) @@ at the choice date
+10.45 + 3.40 = 13.85 @@ a call to a year, a put to six months at 97.53
+\htmlClass{new}{\text{call alone } 10.45,\ \text{put alone } 5.57} @@ the choice is worth more than either
+  </pre>
+  <p data-pid="91833b">An option on an option goes on the tree twice. On 8econ46’s tree, a right to buy at 100 in two years is worth 24.76 at the upper fork of year one and 3.81 at the lower. A right, at year one, to buy that option for 5 is worth 19.76 and 0 there, so 0.5 × 19.76 / 1.05 = 9.41 today, against 13.61 for the option itself.</p>
+  <p data-pid="4b864a">Parity technique: <b>a right to buy less a right to sell, at one price and date, is worth the share less the price brought back to today; so a choice between them later is a call to the end plus a put to the choice date at the price brought back to that date, and an option on an option is rolled back to its own date, its gain taken there, and rolled back again.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·econ2.3.1</span><span class="ph understand">understand</span>Why is a right to buy less a right to sell worth the share less the price brought back, and how does that turn a later choice between them into two plain options?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30econ24">
+  <h2 class="sthead"><span class="stno">30econ24</span>Payoffs on Many Prices, Priced by Simulation</h2>
+  <p data-pid="0014e9">Jean’s employer promises her, in six months, a right to buy a share at whatever its price is then, ending a year from now. The bell price scales: double the share and the price and the option doubles. So at the start it is worth S times the option with share and price both 1, and the share copies that today.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a start set later">
+c(1, 1, \tfrac12) = 0.0689 @@ bell price, half a year
+\text{at six months: } S_{1/2} \times 0.0689 @@ 
+\htmlClass{new}{\text{today: } 100 \times 0.0689 = 6.89} @@ the share is its own copy
+  </pre>
+  <p data-pid="be64d3">Other payoffs depend on several prices or a whole path: the average of a basket of shares, the best or worst of several, the gap between two prices, a run of starts set later with each period’s gain capped, or a payoff that comes due once a price’s own wobble, added up, reaches a budget. No two-way tree fits several prices that move partly together. Terry simulates instead: the computer as coin (30v4) draws each path under the copying weights, the payoff is found and brought back, and the average is the price.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s gap between two prices">
+n = 10\,000 \text{ paths: average } 8.12 @@ payoffs brought back
+\text{sample width } 11.0 @@ 30q2
+\text{width of the estimate } \tfrac{11.0}{\sqrt{10\,000}} = 0.11 @@ 30q1
+\htmlClass{new}{8.12 \pm 0.22} @@ covers at 95% (30q3)
+  </pre>
+  <p data-pid="ab3dfb">Simulation technique: <b>price a payoff on several prices or on a whole path by drawing many paths under the copying weights, averaging the payoffs and bringing the average back to today; the estimate’s width falls like one over the root of the number of paths, so each extra digit costs a hundred times the paths, and a payoff that scales with the price, like a start set later, is priced by scaling instead.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·econ2.4.1</span><span class="ph understand">understand</span>How is a payoff on several prices priced by drawing paths, and how fast does the estimate sharpen as the number of paths grows?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30econ25">
+  <h2 class="sthead"><span class="stno">30econ25</span>A Tree of Rates, and a Bond the Issuer Can Call</h2>
+  <p data-pid="8de887">Evita holds a bond of face 100, paying 6% a year for two years, which the issuer may repay at 100 after the first year’s coupon. Today’s one-year rate is 4%, and a payment of 100 in two years sells for 91.58 (15econ24).</p>
+  <p data-pid="64ab37">From here on, a <i>rate tree</i> is a two-way tree whose forks carry one-year rates, with weights one half. Take the rates for year one as m + 1% and m − 1%, and fit m so the tree gives the two-year payment its price.</p>
+  <pre class="lines" data-k="ember" data-label="this page: fit, then roll back">
+\tfrac{\frac12 \cdot \frac{100}{1.06} + \frac12 \cdot \frac{100}{1.04}}{1.04} = 91.58 @@ m = 5%: rates 6% and 4%
+\text{at } 6\%:\ \tfrac{106}{1.06} = 100.00 @@ not worth calling
+\text{at } 4\%:\ \tfrac{106}{1.04} = 101.92 \to 100 @@ called: capped
+\tfrac{\frac12(100 + 6) + \frac12(100 + 6)}{1.04} = 101.92 @@ today
+\htmlClass{new}{\text{without the call: } 102.85} @@ the call is worth 0.93 to the issuer
+  </pre>
+  <p data-pid="aa1c7c">The market pays 100.50, less than the tree’s 101.92. From here on, the <i>spread after the option</i> is the one amount that, added to every rate in the tree, makes the rolled-back price equal the market’s. Here it is about 1.0%: what the market asks for the issuer’s credit and the bond’s other risks, with the call already priced out. A bond the holder may sell back is the same with a floor at the selling price in place of a cap.</p>
+  <p data-pid="4efb73">Rate-tree technique: <b>fit a tree of short rates to today’s prices for each date, roll a bond back through it, capping its value at the call price wherever the issuer may repay and flooring it at the put price wherever the holder may sell back, and find the one spread that, added to every rate, makes the tree give the market price.</b> Steps of a fixed size, as here, are one family of rate trees; steps of a fixed ratio are footing 6’s.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·econ2.5.1</span><span class="ph understand">understand</span>How is a tree of short rates fitted to today’s prices and used to price a bond the issuer may repay, and what does the spread after the option measure?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30econ26">
+  <h2 class="sthead"><span class="stno">30econ26</span>Rates in Logs</h2>
+  <p data-pid="c9a019">Mike notices two faults in footing 5’s tree. Steps of a fixed 1% from a rate of 1% reach −1% in one step, and nothing pulls a rate that has wandered high back toward its usual level. He builds the tree in the log of the rate instead.</p>
+  <pre class="lines" data-k="ember" data-label="this page: steps in logs, width 0.2">
+4\% \times e^{0.2} = 4.89\%,\ \ 4\% \times e^{-0.2} = 3.27\% @@ above 0, however far
+\text{from } 8\%:\ \text{halfway in logs to } 5\% @@ the pull
+\sqrt{8 \times 5} = 6.32\% @@ halfway in logs is the root of the product (17c)
+\htmlClass{new}{6.32\% \times e^{\pm 0.2} = 7.72\%,\ 5.18\%} @@ then up or down
+  </pre>
+  <p data-pid="050e3f">Log-rate technique: <b>build the rate tree in the log of the rate: at each step move the log part of the way toward a middle level, then up or down by a fixed width, and fit the middle levels date by date to today’s prices as footing 5 fitted m; rates then stay above 0, wobble in proportion to their size, and are pulled back toward the middle.</b></p>
+  <p data-pid="e95345">The fit is done one date at a time, outward, as 15econ24 stripped rates: each new date’s middle level is the one number that prices that date’s payment. A tree in logs with no separate pull, the pull coming only from how the widths change with the date, is an older member of the same family. Rates below 0, which some central banks set in the 2010s, are out of reach of any tree in logs; a fixed-step tree can give them.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·econ2.6.1</span><span class="ph understand">understand</span>Why does building a rate tree in the log of the rate keep rates above zero and let them be pulled toward a middle level, and what can such a tree never give?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30econ27">
+  <h2 class="sthead"><span class="stno">30econ27</span>A Project’s Choices, by Simulation</h2>
+  <p data-pid="d10c29">Mike may launch a new bakery line in two years for 100 thousand, paid then, and need not launch at all. The worth at launch of the line’s takings is uncertain: a bell with middle 110 thousand and width 30. He brings takings back at 10% a year, a rate for risky money, and the launch cost at the bank’s 5%.</p>
+  <pre class="lines" data-k="ember" data-label="this page: worth today, in thousands">
+\tfrac{110}{1.10^2} = 90.91,\ \text{width } \tfrac{30}{1.21} = 24.79 @@ takings
+\tfrac{100}{1.05^2} = 90.70 @@ the launch cost
+90.91 - 90.70 = 0.21 @@ launch for sure
+\htmlClass{new}{E\max(\text{takings} - \text{cost},\ 0) \approx 10.0} @@ launch only if it pays
+  </pre>
+  <p data-pid="3d8f0d">Mike finds the 10.0 by drawing many worths of the takings, keeping on each draw the greater of the gain and 0, and averaging. For a bell the average has a closed form too (30m1): the middle times Φ of the middle over the width, plus the width times the bell’s height there. The right to walk away is worth almost all of it.</p>
+  <p data-pid="849ead">Simulated-choice technique: <b>value a project with a later choice by simulating its takings, taking on each path the better of acting and not acting, averaging, and bringing back to today; the average of the better choice is never less than the plain worth, and the gap is the worth of the choice.</b> A plant that may switch between two fuels takes the cheaper on each path and each period; a plant that may shrink takes the saving where shrinking pays.</p>
+  <p data-pid="1511c4">When to act is a further question: the level at which waiting and acting are worth the same and change at the same rate. Finding that level needs rung 33’s statements of the second order.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·econ2.7.1</span><span class="ph understand">understand</span>How is a project’s later choice valued by simulating its takings, and why is the project with the choice never worth less than the plain worth?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30econ28">
+  <h2 class="sthead"><span class="stno">30econ28</span>A Day’s Change, Explained</h2>
+  <p data-pid="d61e20">Joy runs a book of options on one share. Each evening she must say why the book’s worth changed. Today the share rose by 2, the market’s width for it rose by half a point, and one day passed; the book gained 125.</p>
+  <p data-pid="7f4cc3">The book’s worth V depends on the share price, the width and the time. From here on, its <i>slope in price</i> Δ, <i>bend in price</i> Γ, <i>slope in width</i> ν and <i>slope in time</i> θ are its partial slopes and second slope in price. The matching polynomial of the second order (23a2) in several inputs (28m2) splits the change.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s day">
+\Delta\,dS = 50 \times 2 = 100 @@ slope in price
+\tfrac12\Gamma\,dS^2 = \tfrac12 \times 4 \times 4 = 8 @@ bend in price
+\nu\,d\sigma = 30 \times 0.5 = 15 @@ slope in width, per point
+\theta\,dt = -2 @@ one day
+\htmlClass{new}{125 - 121 = 4 \text{ unexplained}} @@ 
+  </pre>
+  <p data-pid="e09833">Explain technique: <b>split a day’s change in a book’s worth into its slope in price times the price move, half its bend times the move squared, its slope in width times the width’s move, and its slope in time times the time passed; what is left over is unexplained, and a large leftover means a missing slope, a move too large for a second-order sum, or a wrong model.</b></p>
+<div class="eqline c6" data-tex="dV \approx \Delta\,dS + \tfrac12\Gamma\,dS^2 + \nu\,d\sigma + \theta\,dt"></div>
+  <p data-pid="6adc72">The cross slope of price and width, left out here, is the usual first suspect. A desk watches the leftover every day: small and wandering about 0 is good; large, or always of one sign, means the book is not what its model says.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·econ2.8.1</span><span class="ph understand">understand</span>How is a day’s change in a book of options split into parts by its slopes and bend, and what does a large unexplained leftover tell you?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30econ29">
+  <h2 class="sthead"><span class="stno">30econ29</span>Moves to Watch Out For</h2>
+  <p data-pid="a93284">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{option on a future: weights use the bank factor}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; agreeing a future costs nothing, so the weights make its change average 0 (30econ21)
+\text{currency forward} = S\,e^{rT}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the foreign rate is taken away, as a dividend is (30econ22)
+\text{choice later} = \text{call} + \text{put, both to the end}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the put runs to the choice date at the price brought back (30econ23)
+\text{a hundred paths, quoted to the cent}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the width falls only like one over the root of the paths (30econ24)
+\text{roll the bond back, then cap at today}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; cap at the call price at every fork before rolling back (30econ25)
+dV = \Delta\,dS\ \text{alone}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; half the bend times the move squared, and the width and time terms, belong too (30econ28)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·econ2.9.1</span><span class="ph understand">understand</span>Which move above caps a bond only after it has been rolled back, and why must the cap come at every fork?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">30·econ2.10.1</span><span class="tagq">do</span>Price an option to buy on a future by trees of one, two and four steps, and watch the prices close in on the bell price.</div>
+  <div class="chq"><span class="chid">30·econ2.10.2</span><span class="tagq">make</span>Make up a bond the holder may sell back after one year, fit a two-way rate tree to prices of your choosing, and find what the right to sell back is worth.</div>
+  <div class="chq"><span class="chid">30·econ2.10.3</span><span class="tagq">converse</span>Parity says a right to buy less a right to sell is the share less the price brought back. Decide whether parity still holds for rights that may be used early, and give a reason or a tree that breaks it.</div>
+  <div class="chq"><span class="chid">30·econ2.10.4</span><span class="tagq">edge</span>Let the width of a future’s log go to zero in the bell price. Say what the price of an option to buy becomes, and why.</div>
+  <div class="chq"><span class="chid">30·econ2.10.5</span><span class="tagq">open</span>Real prices have worse days than a bell allows. Say what you would compare, and over what data, to decide whether a tree of many short steps prices options close to what a market pays.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r30crypt2.html">← 30·crypt2 · can a small bias break a big cipher?</a><a href="r30econ3.html">30·econ3 · how does an insurer know it will not run dry? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="06a4b0">A tree whose steps shrink is the <b>Cox-Ross-Rubinstein binomial model</b>, and the bell price the <b>Black-Scholes formula</b>; on a forward it is the <b>Black model</b> (Black-76), on a currency the <b>Garman-Kohlhagen</b> formula, and a payoff paid in another currency is a <b>quanto</b>, its tilt the <b>quanto adjustment</b>. Φ is the standard normal distribution function. Parity is <b>put-call parity</b>; the choice later is a <b>chooser option</b>, an option on an option a <b>compound option</b>, a start set later a <b>forward-start option</b>, and a run of them with caps a <b>cliquet</b> or <b>ratchet</b>. Payoffs on several prices are <b>basket</b>, <b>rainbow</b> and <b>spread options</b>; the wobble budget is a <b>timer option</b>; pricing by drawing paths is the <b>Monte Carlo method</b>. A rate tree is a <b>short-rate lattice</b>; fixed steps are the <b>Ho-Lee</b> model, fixed ratios the <b>Black-Derman-Toy</b> model, and logs with a pull the <b>Black-Karasinski</b> model. The bonds are <b>callable</b> and <b>puttable bonds</b>, and the spread after the option the <b>option-adjusted spread</b>. A project’s choices are <b>real options</b>, valued by simulation in the <b>Datar-Mathews method</b>, with <b>switching</b> and <b>contraction options</b>; the level found at rung 33 comes from <b>value matching</b> and <b>smooth pasting</b>. Splitting the day’s change is <b>P&amp;L explain</b>, its slopes the <b>Greeks</b>: <b>delta</b>, <b>gamma</b>, <b>vega</b> and <b>theta</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="74ea46">Fischer Black and Myron Scholes, with Robert Merton, published the bell price in 1973; Black gave the version on futures in 1976, and Mark Garman and Steven Kohlhagen the currency version in 1983. John Cox, Stephen Ross and Mark Rubinstein published the shrinking tree in 1979. Hans Stoll set out put-call parity in 1969. Robert Geske priced compound options in 1979, and Rubinstein wrote on chooser options in 1991. Phelim Boyle priced options by simulation in 1977. Thomas Ho and Sang-Bin Lee built their rate tree in 1986; Black, Emanuel Derman and William Toy theirs in 1990; Black and Piotr Karasinski theirs in 1991. Stewart Myers coined “real options” in 1977, and Vinay Datar and Scott Mathews published their method in 2004.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

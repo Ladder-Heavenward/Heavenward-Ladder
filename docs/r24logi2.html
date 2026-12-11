@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>24·logi2 · Which Loop Decides a Contest or a Spread?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r24eng.html">← 24·eng how do you keep food and living cells safe in storage?</a><a href="r24math.html">next: 24·math how do you approximate a hard equation by series? →</a></p>
+  <div class="tags"><span class="tag vcls">planning and project management</span><span class="tag logi">24·logi2 · logistics</span></div>
+  <h1>Which Loop Decides a Contest or a Spread?</h1>
+  <p data-pid="382ea7">Which loop decides a contest or a spread? Two cafés on one street raise their spending on adverts because the other did. A new kitchen gadget sells slowly, then fast, then slowly again as nearly everyone who wants one has one. A kind of lamp improves for years and then stalls while a newer kind races past it. In each, one quantity’s change is set by another’s, and the change comes back round. This page writes such loops as rate statements of rung twenty-four, finds the line between a contest that escalates and one that dies down, fits and reads the curve of a spread, judges when a newer technology will pass an older one, names the common loop patterns, and asks where a push does most.</p>
+  <p class="gesture" data-pid="a7df5b">Follow each link and give it a sign: more here makes more there, or less. A loop whose signs multiply to plus feeds on itself; one whose signs multiply to minus holds itself back. Then write the links as rate statements and let rung twenty-four say which loop rules: the product of the feeding rates against the product of the holding rates, the share already reached against the share left, the gain per unit of effort on each curve.</p>
+</header>
+
+<section class="class step" data-step="24logi21">
+  <h2 class="sthead"><span class="stno">24logi21</span>Two Sides That Push Each Other Up</h2>
+  <p data-pid="a62265">Joy’s café and Mike’s café share a street. Each week, each raises its spending on adverts in proportion to the other’s spending, and trims its own in proportion to its own, since money is short. Let x and y be their weekly spends above what each would spend alone.</p>
+  <p data-pid="9b13eb">From here on, a <i>loop</i> is a chain of influences that comes back to where it started, and its <i>sign</i> is the product of the signs of its links. A plus loop feeds on itself; a minus loop holds itself back. Here the long loop, Joy to Mike and back, has two plus links; each café’s trimming is a short minus loop on itself.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the contest">
+x^\prime = a\,y - m_1 x,\ \ y^\prime = b\,x - m_2 y @@ each answers the other
+x^{\prime\prime} + (m_1 + m_2)x^\prime + (m_1 m_2 - ab)\,x = 0 @@ feed one into the other
+r^2 + (m_1 + m_2)r + (m_1 m_2 - ab) = 0 @@ trial equation (24h3)
+\text{roots always real; one above } 0 \iff ab > m_1 m_2 @@ a growth survives
+  </pre>
+  <p data-pid="e83386">Joy answers with a = 0.5 and Mike with b = 0.32, and each trims at 0.3 a week. The roots are −0.3 ± 0.4, and the larger is 0.1: the contest grows, doubling about every 7 weeks.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the cafés">
+ab = 0.16 > 0.09 = m_1 m_2 @@ the plus loop wins
+\htmlClass{new}{r = 0.1:\ \text{doubling in } \tfrac{\ln 2}{0.1} \approx 7 \text{ weeks}} @@ 
+  </pre>
+  <p data-pid="4da14d">Contest technique: <b>when two sides each raise their effort in proportion to the other’s and trim it in proportion to their own, the contest escalates exactly when the product of the two raising rates is above the product of the two trimming rates, and dies down when it is below; the long plus loop then outweighs the two short minus loops.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·logi2.1.1</span><span class="ph understand">understand</span>When two sides each answer the other’s effort and trim their own, what decides whether the contest escalates or dies down?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24logi22">
+  <h2 class="sthead"><span class="stno">24logi22</span>A New Product Spreads</h2>
+  <p data-pid="07a843">Sarah’s firm launches a kitchen gadget into a market of M = 100 000 households. Some buy from adverts alone, a share p of those yet to buy each year. Others buy because they have seen one, a share that grows with the share F who have bought, q times F. Two loops run at once: buying makes more buyers by word of mouth, a plus loop, and buying leaves fewer to buy, a minus loop.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the spread">
+F^\prime = (p + qF)(1 - F) @@ adverts and word of mouth
+F = \tfrac{1 - e^{-(p+q)t}}{1 + \tfrac{q}{p}\,e^{-(p+q)t}} @@ separate (24f1), put back (24f2)
+F^\prime \text{ greatest at } F = \tfrac{q - p}{2q} @@ top of a parabola in F
+\text{peak sales} = M\tfrac{(p + q)^2}{4q},\ \ t^* = \tfrac{\ln(q/p)}{p + q} @@ 
+  </pre>
+  <p data-pid="ea1a41">With p = 0 this is 24l1’s logistic. Sarah fits p and q from two years of sales, since sales over those yet to buy is a straight line in the number bought. In the launch year, with almost none bought, 3000 of 100 000 bought; in a later year, with 50 000 bought, 11 000 of the 50 000 left bought.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s gadget">
+\tfrac{\text{sales}}{M - N} = p + \tfrac{q}{M}N @@ a straight line in N
+p = 0.03,\ \ \tfrac{0.22 - 0.03}{50\,000} = \tfrac{q}{M}:\ q = 0.38 @@ two points
+\text{peak} = 100\,000 \times \tfrac{0.41^2}{1.52} \approx 11\,000 \text{ a year} @@ 
+\htmlClass{new}{t^* = \tfrac{\ln 12.7}{0.41} \approx 6.2 \text{ years},\ \ F^* \approx 0.46} @@ before half have bought
+  </pre>
+  <p data-pid="0373a6">Spread technique: <b>when buyers come from a fixed share p of those yet to buy plus a share q times the share who have bought, the share bought rises along an S whose sales peak when the share bought is (q − p)/(2q), at M(p + q)²/(4q) a year, after ln(q/p)/(p + q); p and q come from sales over those yet to buy, a straight line in the number bought, and at the peak the plus loop of word of mouth hands over to the minus loop of running out.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·logi2.2.1</span><span class="ph understand">understand</span>How do the two loops of a spread decide when its sales peak, and why is that peak reached before half the market has bought?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24logi23">
+  <h2 class="sthead"><span class="stno">24logi23</span>When the Next Curve Will Pass</h2>
+  <p data-pid="55d465">Claire’s workshop makes bicycle lamps. Each year of work improves the light per watt of her present kind less than the year before: it stands at 19 against a ceiling near 20. A new kind gives only 5, but its ceiling is near 200. Performance against effort spent follows 24l1’s logistic, with effort in place of time.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two lamps">
+P = \tfrac{K}{1 + C e^{-rE}},\ \ P^\prime = rP\big(1 - \tfrac{P}{K}\big) @@ gain per unit of effort
+\text{old: } 0.1 \times 19 \times 0.05 \approx 0.1 @@ r = 0.1, near its ceiling
+\text{new: } 0.2 \times 5 \times 0.975 \approx 1 @@ r = 0.2, near its start
+200 / (1 + 39e^{-0.2E}) = 20 @@ new reaches the old ceiling
+\htmlClass{new}{E = 5\ln\tfrac{39}{9} \approx 7.3 \text{ units of effort}} @@ then it passes
+  </pre>
+  <p data-pid="4e4b0a">Today the new lamp is far worse, yet a unit of effort buys ten times as much on it. The decision to move effort comes first, from the gains per unit; the new kind passing the old in performance comes later.</p>
+  <p data-pid="210ae5">Talk about a new technology often follows another curve: hopes rise far faster than performance, fall when results lag, then climb slowly as the performance curve catches up. That pattern is drawn from many cases, but it does not hold for every technology, and the performance curve, not the talk, decides when to move.</p>
+  <p data-pid="ec28e5">Next-curve technique: <b>performance against effort climbs a logistic S, with gain per unit of effort greatest at half its ceiling and shrinking toward it; place each technology by its share of its ceiling, move effort to the newer one when its gain per unit of effort passes the older one’s, and find when it will pass in performance by setting the two curves equal.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·logi2.3.1</span><span class="ph understand">understand</span>How is a technology placed on its curve of performance against effort, and why does the decision to move effort come before the newer kind performs better?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24logi24">
+  <h2 class="sthead"><span class="stno">24logi24</span>Patterns of Loops</h2>
+  <p data-pid="c8a25e">Terry’s delivery firm keeps missing promised days. Each time, he pays for a rush courier, and the late orders go out. But the money spent on couriers is not spent on fixing the stock planning that makes orders late, and the planners, never asked, stop trying. The lateness returns, worse.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>link</th><th>sign</th></tr>
+    <tr><th>lateness to couriers</th><td>+</td></tr>
+    <tr><th>couriers to lateness</th><td>−</td></tr>
+    <tr><th>lateness to fixing the planning</th><td>+</td></tr>
+    <tr><th>fixing the planning to lateness</th><td>−</td></tr>
+    <tr><th>couriers to fixing the planning</th><td>−</td></tr>
+  </table></div>
+  <p data-pid="877e73">Count the minus links round each loop. The courier loop has one: it holds lateness back quickly. The planning loop has one: it holds lateness back slowly but for good. The loop from couriers through the planning back to lateness and couriers has two minus links, so it is a plus loop: each courier weakens the lasting fix and so calls for more couriers.</p>
+  <p data-pid="135bbd">From here on, a <i>loop pattern</i> is an arrangement of loops that recurs across many fields. Three are common. In an escalation, two sides’ minus loops of answering join into one plus loop, as in footing 1. In growth meeting a limit, a plus loop of growth runs into a minus loop that strengthens as a limit nears, as in footings 2 and 3. In a shifted burden, a quick fix and a lasting fix both act on a problem, and the quick fix weakens the lasting one.</p>
+  <p data-pid="1e8e0b">Pattern technique: <b>a loop is a plus loop when it has an even number of minus links and a minus loop when it has an odd number; read a diagram for the recurring patterns, escalation where two answering sides form one plus loop, growth meeting a limit where a plus loop meets a strengthening minus loop, and a shifted burden where a quick fix starves a lasting one through a plus loop.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·logi2.4.1</span><span class="ph understand">understand</span>How does counting minus links give a loop’s sign, and how is a shifted burden told apart from growth meeting a limit?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24logi25">
+  <h2 class="sthead"><span class="stno">24logi25</span>Where a Push Does Most</h2>
+  <p data-pid="13355f">Joy and Mike agree to cut both advert budgets by half, once. The contest of footing 1 keeps its growing part; halving the start only delays it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three pushes on the contest">
+\text{halve both spends once: delay } \tfrac{\ln 2}{0.1} \approx 7 \text{ weeks} @@ then the same climb
+\text{trim at } 0.45:\ \ ab = 0.16 < 0.2025 @@ the contest dies down
+\htmlClass{new}{\text{Joy answers half as strongly: } ab = 0.08 < 0.09} @@ dies down too
+  </pre>
+  <p data-pid="ef8d47">A one-off change to a quantity leaves the loops as they were. A change to a rate that carries the system across the line of footing 1 changes which loop rules, and that changes the whole future. Stronger still are changes to the links themselves: a new piece of information, such as both cafés seeing their joint takings, can add a minus loop that was not there.</p>
+  <p data-pid="087b9e">Terry’s firm is the same: more couriers is a bigger push on the quick fix; giving the planners the lateness figures each week adds a link and restores the lasting loop.</p>
+  <p data-pid="ddd671">Push technique: <b>a one-off change to a quantity only delays what the loops will do; a change to a rate does most when it carries the system across the line where another loop takes over, and a change to the links, a new flow of information, a new rule or a new goal, does more still, because it changes which loops exist.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·logi2.5.1</span><span class="ph understand">understand</span>Why does a one-off change to a quantity only delay what a system of loops will do, and what kinds of change do more?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24logi26">
+  <h2 class="sthead"><span class="stno">24logi26</span>Moves to Watch Out For</h2>
+  <p data-pid="476902">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{cut both spends once to end the contest}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a one-off cut only delays the climb; change a rate or a link (24logi25)
+\text{escalates when } a > m_1 \text{ and } b > m_2\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the products decide: ab against m₁m₂ (24logi21)
+\text{sales peak when half have bought}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; they peak at (q − p)/(2q), before half (24logi22)
+\text{the old kind still improves, so stay with it}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; compare gains per unit of effort, not today’s performance (24logi23)
+\text{two minus links, so a holding loop}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; an even count of minus links makes a plus loop (24logi24)
+\text{the quick fix worked, so keep paying for it}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; it starves the lasting fix, and the problem returns worse (24logi24)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·logi2.6.1</span><span class="ph understand">understand</span>Which move above counts the minus links of a loop wrongly, and what is the rule for a loop’s sign?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">24·logi2.7.1</span><span class="tagq">do</span>Choose raising and trimming rates for two sides in a contest, find whether it escalates and how fast, and find the trimming rate that would just stop it.</div>
+  <div class="chq"><span class="chid">24·logi2.7.2</span><span class="tagq">make</span>Make up two years of sales for a new product, fit the two shares of a spread, and find when its sales will peak and how high.</div>
+  <div class="chq"><span class="chid">24·logi2.7.3</span><span class="tagq">converse</span>A contest whose raising rates multiply to more than its trimming rates escalates. Decide whether a contest that escalates must have raising rates that multiply to more than its trimming rates, and give a reason.</div>
+  <div class="chq"><span class="chid">24·logi2.7.4</span><span class="tagq">edge</span>Let the share who buy from adverts alone shrink toward nothing in a spread, and say what happens to the time of the peak and to the start of the spread.</div>
+  <div class="chq"><span class="chid">24·logi2.7.5</span><span class="tagq">open</span>Talk about new technologies is said to follow a common curve of rising and falling hopes. Say what records you would gather to test whether it does, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r24eng.html">← 24·eng · how do you keep food and living cells safe in storage?</a><a href="r24math.html">24·math · how do you approximate a hard equation by series? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="b932db">Diagrams of signed links are <b>causal loop diagrams</b>, and the field that writes them as rate statements is <b>system dynamics</b>, with <b>stocks and flows</b>. A plus loop is a <b>reinforcing loop</b>, a minus loop a <b>balancing loop</b>, and which one rules at a time is <b>loop dominance</b>. The two cafés follow the <b>escalation</b> archetype; a contest written this way is a pair of linked <b>linear differential equations</b>. The spread is the <b>Bass diffusion model</b>, p the <b>coefficient of innovation</b> and q the <b>coefficient of imitation</b>; it rests on the <b>diffusion of innovations</b>. Performance against effort is the <b>technology S-curve</b> or <b>technology life cycle</b>, and the leap to a new curve a <b>disruptive</b> change; the curve of hopes is the <b>hype cycle</b>, with its <b>peak of inflated expectations</b> and <b>trough of disillusionment</b>. The loop patterns are <b>system archetypes</b>: <b>escalation</b>, <b>limits to growth</b>, <b>shifting the burden</b>, and others such as <b>fixes that fail</b>, <b>success to the successful</b> and <b>tragedy of the commons</b>. Where to push is the list of <b>twelve leverage points</b>, from <b>parameters</b> and <b>buffers</b> up through <b>feedback loops</b>, <b>information flows</b>, <b>rules</b> and <b>goals</b> to <b>paradigms</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="553485">Jay Forrester founded system dynamics at the Massachusetts Institute of Technology in the late 1950s. Frank Bass published his model of new-product spread in 1969. Everett Rogers set out the diffusion of innovations in 1962. Peter Senge popularised system archetypes in The Fifth Discipline in 1990, drawing on work by Michael Goodman, Jennifer Kemeny and others. Donella Meadows wrote her list of leverage points in 1997 and published it as Leverage Points: Places to Intervene in a System in 1999. Richard Foster wrote of technology S-curves in Innovation: The Attacker’s Advantage in 1986. The hype cycle was introduced by the research firm Gartner in 1995.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

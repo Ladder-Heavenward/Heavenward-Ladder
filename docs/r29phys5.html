@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>29·phys5 · What Stays Fixed When a Motion Changes Slowly?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r29phys4.html">← 29·phys4 how does a spinning body wobble?</a><a href="r29phys6.html">next: 29·phys6 what can a spacetime diagram settle? →</a></p>
+  <div class="tags"><span class="tag vcls">mechanics</span><span class="tag phys">29·phys5 · physics</span></div>
+  <h1>What Stays Fixed When a Motion Changes Slowly?</h1>
+  <p data-pid="1f3a6b">What stays fixed when a motion changes slowly? Pull up the string of a swinging weight, slowly, and the swing quickens and its energy grows, yet one thing about it stays put. Hang a long pendulum in a museum and its swing turns against the floor through the day, by an amount set by the latitude alone. Wind a glass fibre into a coil, and light’s line of shaking comes out turned by an amount set by the coil’s shape alone. This page finds the area inside a swing’s loop in the plane of places and pushes, shows that a slow turn of a knob keeps it, sets a sudden change against a slow one, and then carries a direction slowly round a loop and finds the turn left over, for a pendulum on the turning Earth and for light in a coil. It reads each with 29then5’s plane of places and pushes, 29then6’s kept knob, 21n’s averages, 28o3’s ball measures and 29math3’s carried arrow.</p>
+  <p class="gesture" data-pid="247c05">When something changes slowly against the motion it carries, look for what the change cannot reach. A swing’s energy follows the knob, but the area of its loop does not; a carried direction is never turned on the spot, so what it gains over a loop is fixed by the loop’s shape. Then ask how slow is slow enough, and where slowness fails.</p>
+</header>
+
+<section class="class step" data-step="29phys51">
+  <h2 class="sthead"><span class="stno">29phys51</span>The Area Inside a Swing’s Loop</h2>
+  <p data-pid="ff523e">Mike hangs a weight on a string and lets it swing a little. In 29then5’s plane of places and pushes, each swing traces a closed loop, and for a small swing the loop is an ellipse. From here on, the <i>loop area</i> of a swing is the area its loop encloses in that plane.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the loop of a small swing">
+\tfrac{p^2}{2m} + \tfrac12 m\omega^2 x^2 = E @@ the loop is one level curve
+\text{half-widths } \sqrt{\tfrac{2E}{m\omega^2}} \text{ and } \sqrt{2mE} @@ where p = 0 and where x = 0
+\htmlClass{new}{\text{loop area} = \pi\sqrt{\tfrac{2E}{m\omega^2}}\sqrt{2mE} = \tfrac{2\pi E}{\omega}} @@ an ellipse’s area πab
+  </pre>
+  <p data-pid="619117">For any swing, the loop area is the total of p along x once round the loop. 29then6 changed the spring’s knobs so that P was kept and X turned steadily; that P is E/ω, the loop area over 2π. So the loop area is the knob a swing keeps, written as an area.</p>
+  <p data-pid="2728c0">Loop-area technique: <b>a swing traces a closed loop in the plane of places and pushes, enclosing the area ∮p dx; for a spring or a small pendulum it is an ellipse of area 2πE/ω, so the loop area over 2π is 29then6’s kept knob P = E/ω.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·phys5.1.1</span><span class="ph understand">understand</span>What is the loop area of a swing, and how does it tie the swing’s energy to its pace?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29phys52">
+  <h2 class="sthead"><span class="stno">29phys52</span>A Slow Turn of the Knob Keeps the Area</h2>
+  <p data-pid="388ca6">Mike now draws the string up through a small hole in the beam while the weight swings, so slowly that the string halves over a hundred swings. The pace ω = √(g/ℓ) rises, and his pull does work on the swing, so the energy rises. From here on, a knob is turned <i>slowly</i> when it changes by a small share in one swing. Take a swing whose pace ω(t) is turned slowly.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the energy follows the knob">
+E^\prime = \tfrac{\partial H}{\partial t} = m\omega\omega^\prime x^2 @@ only the knob alters E (29then4)
+\text{average of } x^2 \text{ over a swing} = \tfrac{E}{m\omega^2} @@ cos² averages ½ (21n)
+E^\prime \approx E\,\tfrac{\omega^\prime}{\omega} @@ averaged over a swing
+\htmlClass{new}{(E/\omega)^\prime \approx 0} @@ the loop area is kept
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s string halved">
+E = \tfrac12 mg\ell\theta_0^2,\ \ \omega \propto \ell^{-1/2} @@ a small swing of angle θ₀
+E/\omega \propto \ell^{3/2}\theta_0^2 \Rightarrow \theta_0 \propto \ell^{-3/4} @@ 
+\htmlClass{new}{\ell \text{ halved}:\ \theta_0 \times 2^{3/4} \approx 1.68} @@ 0.10 rad becomes 0.17 rad
+  </pre>
+  <p data-pid="a9ef42">From here on, a quantity kept under slow change is a <i>slow keeper</i>. 28phys33’s field mirror used one: a charge circling in a slowly changing field keeps the flux through its loop.</p>
+  <p data-pid="5acbf9">Slow-keeper technique: <b>when a knob of a swing is turned slowly, a small share in each swing, the energy changes but the loop area ∮p dx is kept, the more nearly the slower the turn; for a spring or a small pendulum E/ω is kept, so a pendulum whose string is slowly shortened to half swings through 2^(3/4) times the angle.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·phys5.2.1</span><span class="ph understand">understand</span>When a knob of a swing is turned slowly, why is the loop area kept while the energy changes?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29phys53">
+  <h2 class="sthead"><span class="stno">29phys53</span>Slow Against Sudden</h2>
+  <p data-pid="dc075a">Terry shortens a string to half all at once instead, by pinching it at half its length at the moment the weight passes the bottom. At that moment the speed does not change, so neither does the energy; only the pace jumps.</p>
+  <pre class="lines" data-k="ember" data-label="this page: pinched at the bottom, and at the end">
+\text{at the bottom}:\ E \text{ kept},\ \omega \times \sqrt2 @@ 
+E = \tfrac12 mg\ell\theta_0^2,\ \ell \text{ halved}:\ \theta_0 \times \sqrt2 \approx 1.41 @@ 
+\text{at the end of a swing}:\ \theta_0 \text{ kept},\ \times 1 @@ at rest there
+\htmlClass{new}{\text{sudden: from } 1 \text{ to } 1.41;\ \text{slow: } 1.68} @@ by timing, or always
+  </pre>
+  <p data-pid="8ba338">A sudden change keeps the swing’s place and push at that moment, not its loop area, so its result hangs on the timing. A slow one fixes the result whatever the timing. Slowness also fails in two other ways: a knob worked in step with the swing, at twice its pace, pumps it up, as a child pumps a playground swing by standing and crouching; and near the swing that just reaches the top, one swing takes longer and longer, so no change is slow against it.</p>
+  <p data-pid="71835e">Slow-or-sudden technique: <b>a sudden change of a knob keeps the swing’s place and push at that moment, so the new swing depends on when it is made; only a change slow against every swing keeps the loop area, and it fails when the knob is worked in step with the swing and near the swing that just reaches the top, whose time grows without bound.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·phys5.3.1</span><span class="ph understand">understand</span>Why does a sudden change of a swing’s knob give an answer that depends on its timing, and when does a slow keeper fail?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29phys54">
+  <h2 class="sthead"><span class="stno">29phys54</span>A Pendulum Carried Round by the Earth</h2>
+  <p data-pid="d770de">In a museum at latitude 47.6°, a long pendulum swings, and its swing turns slowly against the floor. 27phys6 gave the rate, 15.04° times the sine of the latitude each hour, and held its proof in trust. The swing is fast and the Earth’s turn is slow, so the direction of swing is never turned along the ground, only taken round with it, as Jean carried her stick (29math34).</p>
+  <p data-pid="8dd050">In one turn of the Earth the floor is taken once round its circle of latitude, and 29math34 found the carried direction comes back turned by 2π sin φ against the meridians. From here on, the <i>solid angle</i> of a loop on a ball of radius one is the area it encloses; for a circle of latitude, the area of the cap above it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the cap and the turn">
+\textstyle\int_0^{2\pi}\int_0^{\pi/2 - \varphi}\sin u\,du\,dv = 2\pi(1 - \sin\varphi) @@ ball measures (28o3)
+2\pi\sin\varphi = 2\pi - 2\pi(1 - \sin\varphi) @@ a full turn less the cap
+\tfrac{360^\circ}{23.93 \text{ h}}\sin\varphi = 15.04^\circ\sin\varphi \text{ an hour} @@ one turn of the Earth
+\htmlClass{new}{\varphi = 47.6^\circ:\ 11.1^\circ \text{ an hour}} @@ a full turn in 32.4 hours
+  </pre>
+  <p data-pid="98f766">The turn left over is set by the shape of the loop alone, not by how fast the floor is carried, so long as it is slow against the swing. From here on, a turn left over after a slow loop is a <i>loop turn</i>.</p>
+  <p data-pid="4cfb40">Loop-turn technique: <b>a direction carried slowly round a closed loop on a surface, never turned along it, comes back with a loop turn set by the loop’s shape and not its speed; on the turning Earth a pendulum’s swing comes back each day turned against the floor by 2π sin φ, a full turn less the solid angle 2π(1 − sin φ) of the cap its circle of latitude bounds.</b> That pays what 27phys6 held in trust.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·phys5.4.1</span><span class="ph understand">understand</span>Why is the turn left over after a direction is carried slowly round a loop set by the loop’s shape, and what area measures it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29phys55">
+  <h2 class="sthead"><span class="stno">29phys55</span>Light Turned by a Coiled Fibre</h2>
+  <p data-pid="dc7d32">Sarah winds a long glass fibre in an even coil round a tube, so that its direction makes the same angle θ with the tube’s axis all along. Light shakes square to its path, along a line. She sends in light shaking along one line, and it comes out shaking along a line turned by an amount set by the coil’s angle, the same for every colour.</p>
+  <p data-pid="0981e5">As the light runs along the fibre, its direction of travel moves on the ball of directions: in one turn of the coil, once round a circle at the angle θ from the axis. The line of shaking stays square to the travel and is never turned about it: it is carried, as footing 4’s swing was, on the ball of directions.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one turn of the coil">
+\text{directions of travel}:\ \text{a circle at } \theta \text{ from the axis} @@ 
+\text{its cap}:\ 2\pi(1 - \cos\theta) @@ ball measures (28o3)
+\theta = 30^\circ:\ 2\pi(1 - 0.866) \approx 0.84 \text{ rad} @@ 
+\htmlClass{new}{\text{turned about } 48^\circ \text{ a turn of the coil}} @@ whatever the colour
+  </pre>
+  <p data-pid="e5dcfc">A spin in the mechanics of atoms, carried round a loop by a slowly turned field, gains the same loop turn in its phase, as its spin size times the solid angle; that is carried by rung 35.</p>
+  <p data-pid="0a070d">Solid-angle technique: <b>an arrow kept square to a direction that is turned slowly round a closed loop, and never turned about that direction, comes back turned by the solid angle the direction encloses on the ball of directions; so light’s line of shaking in an even coil turns by 2π(1 − cos θ) for each turn, whatever its colour and however fast it runs.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·phys5.5.1</span><span class="ph understand">understand</span>Why does an arrow kept square to a slowly turned direction come back turned by the solid angle that direction encloses?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29phys56">
+  <h2 class="sthead"><span class="stno">29phys56</span>Moves to Watch Out For</h2>
+  <p data-pid="7c08ca">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{string slowly shortened: same swing angle}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; E/ω is kept, so the angle grows as ℓ^(−3/4) (29phys52)
+\text{a slow change keeps the energy}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the energy follows the knob; the loop area is kept (29phys52)
+\text{a sudden change keeps the loop area}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it keeps place and push, so the result hangs on the timing (29phys53)
+\text{the swing turns once a day everywhere}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; 2π sin φ a day: a full turn only at a pole (29phys54)
+\text{faster carrying, bigger loop turn}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the loop turn is set by the loop’s shape alone (29phys54)
+\text{the fibre’s turn depends on the colour}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it is the solid angle of the loop of directions (29phys55)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·phys5.6.1</span><span class="ph understand">understand</span>Which move above makes the turn left over after a slow loop depend on how fast the loop is run, and what does it depend on instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">29·phys5.7.1</span><span class="tagq">do</span>Hang a weight on a string through a small hole, start a small swing, draw the string up slowly to a shorter length, and compare the new swing angle with the slow-keeper prediction.</div>
+  <div class="chq"><span class="chid">29·phys5.7.2</span><span class="tagq">make</span>Make up a swing whose knob is turned slowly, find its loop area before and after, and from it find the new energy and the new size of swing.</div>
+  <div class="chq"><span class="chid">29·phys5.7.3</span><span class="tagq">converse</span>A slowly turned knob keeps the loop area. Decide whether a swing whose loop area came back unchanged must have been turned slowly, and give a reason.</div>
+  <div class="chq"><span class="chid">29·phys5.7.4</span><span class="tagq">edge</span>Say what a pendulum’s swing does over a day at a pole and on the equator, and what the solid angle of the cap is at each.</div>
+  <div class="chq"><span class="chid">29·phys5.7.5</span><span class="tagq">open</span>How slow is slow enough for a swing to keep its loop area to a chosen accuracy has many partial answers. Say how you would measure the leftover change for a real pendulum, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r29phys4.html">← 29·phys4 · how does a spinning body wobble?</a><a href="r29phys6.html">29·phys6 · what can a spacetime diagram settle? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="d5d4d3">The loop area over 2π is the <b>action variable</b>, J = (1/2π)∮p dq, the partner of the steadily turning <b>angle variable</b>; together they are <b>action-angle variables</b>. A slow change is an <b>adiabatic change</b>, and a slow keeper an <b>adiabatic invariant</b>; the charge’s kept flux is the <b>first adiabatic invariant</b>, the magnetic moment. Pumping a swing by working a knob at twice its pace is <b>parametric resonance</b>, and the swing that just reaches the top lies on the <b>separatrix</b>. Carrying a direction without turning it is <b>parallel transport</b>, and the turn left over its <b>holonomy</b>; a loop turn in general is a <b>geometric phase</b>, the <b>Berry phase</b> in quantum mechanics and the <b>Hannay angle</b> for classical swings, of which the <b>Foucault pendulum</b> is the plainest case. The ball of radius one’s area is <b>solid angle</b>, measured in <b>steradians</b>. The turn of light in a coiled fibre is the <b>spin redirection phase</b>, or the <b>Rytov-Vladimirskii rotation</b>; the line of shaking is the light’s <b>polarization</b>, and a phase from changing polarization along a loop is the <b>Pancharatnam phase</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="cacdb7">Léon Foucault showed the turning swing in Paris in 1851. Lord Rayleigh worked out how a slowly changed swing keeps its energy over its pace in 1902. At the Solvay meeting of 1911 Hendrik Lorentz asked what happens to a pendulum whose string is slowly shortened, and Albert Einstein answered that its energy over its frequency is kept. Paul Ehrenfest made slow keepers a guide to the early quantum rules in 1916. Tullio Levi-Civita defined parallel transport in 1917. Sergei Rytov in 1938 and Vladimir Vladimirskii in 1941 found the turn of light’s polarization along a bent path, and Shivaramakrishnan Pancharatnam a phase from changing polarization in 1956. Michael Berry set out the quantum loop phase in 1984, John Hannay its classical twin in 1985, and Akira Tomita and Raymond Chiao measured the turn of light in a coiled fibre in 1986.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

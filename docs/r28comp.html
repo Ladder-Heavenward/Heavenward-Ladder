@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>28·comp · How Does a Search Find the Bottom Without Slopes?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r28chem3.html">← 28·chem3 what makes a plastic swell, heal or fail?</a><a href="r28comp2.html">next: 28·comp2 how is a 3d model stored and simplified? →</a></p>
+  <div class="tags"><span class="tag vcls">algorithms</span><span class="tag comp">28·comp · computing</span></div>
+  <h1>How Does a Search Find the Bottom Without Slopes?</h1>
+  <p data-pid="1617e0">How does a search find the bottom without slopes? Some quantities can only be tried, not differentiated: the time of a ride, the rise of a loaf, the shape a card takes when pressed. Each try costs a ride, a bake or an hour of a machine, and no formula gives a slope. This page shrinks a bracket round a bottom by comparing values alone, reusing one try at every step; tests a minimiser on landscapes whose bottoms are known; follows a curve of answers round a fold where stepping a knob fails; and totals a function of many inputs on a grid that is fine in only one direction at a time. It uses 12f1’s trap, 13comp3’s tangent program, 18nav32’s height lines in triangles, 23l’s trapezoids and parabolas, and rung 28’s slope grid (28b2), uphill vector (28g1) and step size (28q2).</p>
+  <p class="gesture" data-pid="258c5f">Spend tries where they shrink the doubt most. Keep what you have already paid for: a try that still lies inside the new bracket, a point already on the curve, a coarse grid already totalled. And before trusting a search on a problem whose answer you do not know, run it on problems whose answer you do.</p>
+</header>
+
+<section class="class step" data-step="28comp1">
+  <h2 class="sthead"><span class="stno">28comp1</span>Shrinking a Bracket Without Slopes</h2>
+  <p data-pid="d1638d">Randy wants the saddle height that gets him up his hill fastest. Each ride gives one time, takes ten minutes, and comes with no slope. He knows the best height lies between 60 and 80 cm, and that his time falls and then rises across that range.</p>
+  <p data-pid="9af451">From here on, a <i>dip bracket</i> is an interval inside which a function falls and then rises. Try two heights inside it. The bottom cannot lie beyond the slower one, so that end can be dropped. Trying at the thirds drops a third each time, but both tries are new every step. Placed well, the faster try lands where one of the next pair must go, so each step costs one ride.</p>
+  <pre class="lines" data-k="ember" data-label="this page: placing the tries">
+\text{tries at } a + (1 - r)L,\ \ a + rL @@ L the width, r a share
+\text{keep } [a,\ a + rL];\ \text{old try at } a + r^2L @@ it must be the new upper try
+r^2 = 1 - r,\ \ r = \tfrac{\sqrt5 - 1}{2} \approx 0.618 @@ the self-repeating rectangle (18math43)
+\htmlClass{new}{60 + 0.382 \times 20 = 67.6,\ \ 72.4} @@ Randy’s first two rides
+  </pre>
+  <p data-pid="b79963">Golden-share technique: <b>to close in on the bottom of a dip bracket by values alone, try two points that cut it at the shares 0.382 and 0.618, drop the part beyond the worse try, and make one new try placed so that the old better try is again at the share 0.382 or 0.618; each try shrinks the bracket by the factor 0.618.</b> To shrink it a hundredfold takes 11 tries this way and 24 by thirds.</p>
+  <p data-pid="8af6b9">Once the bracket is small and the dip looks smooth, three tries can do better. Pass a parabola through them and try its lowest point next. Randy’s rides at 68, 72 and 76 cm took 190, 182 and 186 seconds.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the parabola step">
+N = (b - a)^2(f_b - f_c) - (b - c)^2(f_b - f_a) @@ 
+D = (b - a)(f_b - f_c) - (b - c)(f_b - f_a) @@ 
+x = b - \tfrac12\,N/D @@ where its slope is 0 (rung 13)
+= 72 - \tfrac12 \cdot \tfrac{-64 + 128}{-16 - 32} @@ 
+\htmlClass{new}{= 72 + \tfrac23 \approx 72.7 \text{ cm}} @@ the next ride
+\text{outside the bracket?\ take a golden try} @@ kept safe, as 13comp5
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·comp.1.1</span><span class="ph understand">understand</span>Why can a well placed pair of tries reuse one of them at every step, and what share does that force?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28comp2">
+  <h2 class="sthead"><span class="stno">28comp2</span>Landscapes With Known Answers</h2>
+  <p data-pid="836d8a">Joy has written a downhill walker (28q1) for a costly problem whose bottom nobody knows. Before trusting it, she runs it on three landscapes whose bottoms are known, each hard in one way: a narrow curved valley, a hill with four bottoms, and a field of ripples.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three test landscapes">
+(1 - x)^2 + 100(y - x^2)^2 @@ one bottom, 0 at (1, 1)
+(x^2 + y - 11)^2 + (x + y^2 - 7)^2 @@ four bottoms of 0, one at (3, 2)
+20 + x^2 + y^2 - 10\cos 2\pi x - 10\cos 2\pi y @@ one bottom of 0 at (0, 0)
+  </pre>
+  <p data-pid="0cbb02">The valley’s floor is a curve, steep across and nearly flat along. At its bottom the grid of second slopes stretches one way about 2500 times as much as the other. By 28q2 the step must stay below 2 over the larger stretch, and then each step closes the gap along the floor by a factor of at most 0.9992.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the valley at (1, 1)">
+f_{xx} = 802,\ \ f_{xy} = -400,\ \ f_{yy} = 200 @@ the one-knob technique (28a2)
+\lambda_1 + \lambda_2 = 1002,\ \ \lambda_1\lambda_2 = 400 @@ middle sum and determinant (27n1)
+\lambda_1 \approx 1001.6,\ \ \lambda_2 \approx 0.4 @@ 
+\htmlClass{new}{\tfrac{\lambda_1 - \lambda_2}{\lambda_1 + \lambda_2} \approx 0.9992} @@ about 5800 steps to close a hundredfold
+  </pre>
+  <p data-pid="b9d3c1">On the four-bottom hill the bottom found depends on the start, and a walk started at the one top, near (−0.27, −0.92), may wander to any of them. On the ripples there are 121 dips in the square from −5.12 to 5.12 each way; a downhill walk stops in the nearest, where the value is about 1, not 0.</p>
+  <p data-pid="f44d42">Test-landscape technique: <b>before trusting a minimiser, run it from many starts on standard landscapes whose bottoms are known, each hard in one way, a narrow curved valley, several bottoms, many ripples, and report how many tries it spends and how often it finds the true bottom.</b> A minimiser that passes all three can still fail on a new problem; one that fails any of them will.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·comp.2.1</span><span class="ph understand">understand</span>What three kinds of difficulty should a minimiser be tested on, and why is a landscape with a known bottom needed for each?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28comp3">
+  <h2 class="sthead"><span class="stno">28comp3</span>Following a Curve Round a Fold</h2>
+  <p data-pid="972b5e">Evita presses down on a shallow arch of card. Take as a premise that the height x of its middle and the push λ obey x³ − x + λ = 0. She starts at x = 1 with no push and raises the push in small steps, finding x each time by the tangent program (13comp3) from the last x. Near a push of 0.385 the tangent program stops finding a nearby answer, and the card snaps through.</p>
+  <pre class="lines" data-k="ember" data-label="this page: where stepping the push fails">
+F(x, \lambda) = x^3 - x + \lambda,\ \ F_x = 3x^2 - 1 @@ 
+F_x = 0:\ \ x = \tfrac{1}{\sqrt3} \approx 0.577 @@ the fold
+\htmlClass{new}{\lambda = x - x^3 \approx 0.385} @@ past it, no answer nearby (28f1)
+  </pre>
+  <p data-pid="2dcda5">The curve of answers goes on round the fold; only the push cannot be its knob there. So treat x and λ both as unknowns and step along the curve itself. The curve runs at right angles to the uphill vector of F (28g1). From here on, a <i>predict-and-correct step</i> moves a set distance along that direction, then pulls back onto the curve by the tangent program in two unknowns: solve the slope grid (28b2) times the change equal to minus the misses, keeping the change at right angles to the direction just taken.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one step at the fold">
+\nabla F = (0,\ 1),\ \text{direction } (-1,\ 0) @@ at (0.577, 0.385)
+\text{predict: } (0.477,\ 0.385),\ \ F \approx 0.017 @@ a step of 0.1
+\begin{pmatrix} -0.32 & 1 \\ -1 & 0 \end{pmatrix}\binom{dx}{d\lambda} = \binom{-0.017}{0} @@ undoable (27d3)
+\htmlClass{new}{(0.477,\ 0.369)} @@ past the fold, the push falling
+  </pre>
+  <p data-pid="86d6ab">Curve-following technique: <b>to follow the answers of F(x, λ) = 0 as a knob λ changes, step a set distance along the curve, at right angles to the uphill vector of F, then correct by the tangent program in all the unknowns with the step held at right angles to the direction; the slope grid stays undoable at a fold, where stepping the knob alone fails.</b></p>
+  <p data-pid="77f705">Where F has no slope to use, cover the plane of x and λ with triangles, mark each corner by the sign of F, and follow the triangles whose corners disagree. It is 18nav32’s height line at height 0, walked one triangle to its neighbour across the edge where the line leaves.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·comp.3.1</span><span class="ph understand">understand</span>Why does stepping the knob fail at a fold, and what does stepping along the curve change so that the correction can still be done?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28comp4">
+  <h2 class="sthead"><span class="stno">28comp4</span>Grids Fine in One Direction at a Time</h2>
+  <p data-pid="e54aea">Jean’s bakery wants the average rise of a loaf over six inputs, each between known limits: flour, water, yeast, salt, warmth and time. A computer bake for one set of inputs takes a minute. The average is the total over a box in six dimensions over its volume, the totals of 28j taken one input at a time. Nine points on each input means nine to the sixth power of bakes.</p>
+  <p data-pid="aee8ec">From here on, a <i>level</i> of points along one input is one middle point at level 1, then 3, 5, 9 points with trapezoids between (23l1), each level holding the last. A full grid uses the finest level on every input at once. The fine-one-way grid adds the grids whose levels sum to L + 1 and takes away those whose levels sum to L, so no grid is fine in two directions at once.</p>
+  <pre class="lines" data-k="ember" data-label="this page: x² y² over the unit square, levels 1 and 2">
+Q_1(x^2) = 0.25,\ \ Q_2(x^2) = 0.375 @@ one point; three, weights ¼, ½, ¼
+Q_1Q_2 + Q_2Q_1 - Q_1Q_1 = 0.125 @@ 5 points
+Q_2Q_2 \approx 0.141 @@ 9 points
+\htmlClass{new}{\text{true total } \tfrac19 \approx 0.111} @@ either order (28j2)
+  </pre>
+  <p data-pid="2f600a">Fine-one-way technique: <b>to total a smooth function of many inputs, combine grids that are fine along few inputs and coarse along the rest: in two inputs, add the grids whose levels sum to L + 1 and take away those that sum to L; in more, the same idea runs with signs that alternate; the points needed grow little faster than the finest level along one input, not as its power.</b></p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>inputs</th><th>full grid, 9 a side</th><th>fine one way</th></tr>
+    <tr><th>2</th><td>81</td><td>29</td></tr>
+    <tr><th>3</th><td>729</td><td>69</td></tr>
+    <tr><th>4</th><td>6 561</td><td>137</td></tr>
+    <tr><th>6</th><td>531 441</td><td>389</td></tr>
+  </table></div>
+  <p data-pid="ec8077">Jean’s average takes 389 bakes, not 531 441. Here the fewer points happened to give the closer total; in general they give a little less accuracy than the full grid, for far less work, as long as the function is smooth. A ridge running slantwise across the inputs undoes it. How fast its error shrinks needs 23l’s error counts in several inputs at once, and is not shown here.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·comp.4.1</span><span class="ph understand">understand</span>Why does a grid fine in only one direction at a time need so many fewer points than a full grid, and what kind of function does it need?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28comp5">
+  <h2 class="sthead"><span class="stno">28comp5</span>Moves to Watch Out For</h2>
+  <p data-pid="d5e975">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{try at the thirds: one new try a step}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; thirds need two new tries each step; only the golden share reuses one (28comp1)
+\text{the parabola’s low point, wherever it falls}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a parabola step can leave the bracket; fall back to a golden try (28comp1)
+\text{it found the bottom once, so it works}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; test from many starts on valleys, several bottoms and ripples (28comp2)
+\text{bigger steps cross the valley faster}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; past 2 over the larger stretch the walk runs away (28comp2)
+\text{the answer ends where stepping the knob fails}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the curve turns at a fold; step along it, not along the knob (28comp3)
+\text{add the fine-one-way grids, no take-away}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the coarse grids are counted twice and must be taken away (28comp4)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·comp.5.1</span><span class="ph understand">understand</span>Which move above stops a curve of answers too soon, and what does stepping along the curve do that stepping the knob cannot?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">28·comp.6.1</span><span class="tagq">do</span>Find the lowest point of a function that falls then rises on an interval of your choice, by golden tries alone, and count the tries needed to shrink the bracket a thousandfold.</div>
+  <div class="chq"><span class="chid">28·comp.6.2</span><span class="tagq">make</span>Make a test landscape of your own that is hard for a downhill walker in a way the three standard ones are not, and say what its known bottom is.</div>
+  <div class="chq"><span class="chid">28·comp.6.3</span><span class="tagq">converse</span>A dip bracket lets golden tries close in on the bottom. Say whether golden tries closing in on one point show that the function had only one dip in the bracket, and why.</div>
+  <div class="chq"><span class="chid">28·comp.6.4</span><span class="tagq">edge</span>Follow the curve of answers of an equation with a knob through a point where its uphill vector is zero, and say what happens to the predict-and-correct step there.</div>
+  <div class="chq"><span class="chid">28·comp.6.5</span><span class="tagq">open</span>For totals over many inputs, nobody has a grid known to be best for every smooth function. Say what you would measure to compare two ways of choosing points, and what would count as winning.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r28chem3.html">← 28·chem3 · what makes a plastic swell, heal or fail?</a><a href="r28comp2.html">28·comp2 · how is a 3d model stored and simplified? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="ec1acb">A dip bracket is a bracket round a minimum of a <b>unimodal function</b>. Golden tries are <b>golden-section search</b>, tries at the thirds <b>ternary search</b>, and the parabola step <b>successive parabolic interpolation</b>; kept safe inside the bracket it is <b>Brent’s method</b> for minimisation. The test landscapes are <b>test functions for optimization</b>: the curved valley is the <b>Rosenbrock function</b> or banana function, the four bottoms the <b>Himmelblau function</b>, the ripples the <b>Rastrigin function</b>. The ratio of the largest stretch to the smallest is the <b>condition number</b>. Following a curve of answers is <b>numerical continuation</b>; the fold is a <b>turning point</b> or <b>saddle-node bifurcation</b>; the predict-and-correct step is <b>pseudo-arclength continuation</b> with a tangent <b>predictor</b> and a Newton <b>corrector</b>; following signs through triangles is <b>piecewise linear</b> or <b>simplicial continuation</b>. Fine-one-way grids are <b>sparse grids</b>, the add-and-take-away rule the <b>combination technique</b>, and the construction <b>Smolyak’s</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="0c9868">Jack Kiefer gave golden-section search in 1953. Richard Brent published his safeguarded parabola method in 1973. Howard Rosenbrock published his valley in 1960, David Himmelblau his four-bottom function in 1972, and Leonard Rastrigin his ripples in 1974. Herbert Keller set out pseudo-arclength continuation in 1977; Eugene Allgower and Kurt Georg wrote the standard account of continuation, simplicial methods included, in 1990. Sergei Smolyak gave the construction in 1963; Christoph Zenger named sparse grids in 1991, and Michael Griebel, Michael Schneider and Zenger gave the combination technique in 1992.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

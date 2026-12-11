@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>22·bio3 · Are the Animals Scattered at Random?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r22bio2.html">← 22·bio2 what does a count of zero tell you?</a><a href="r22chem2.html">next: 22·chem2 how long are the chains in a batch of plastic? →</a></p>
+  <div class="tags"><span class="tag vcls">ecology</span><span class="tag bio">22·bio3 · biology</span></div>
+  <h1>Are the Animals Scattered at Random?</h1>
+  <p data-pid="910a06">Are the animals scattered at random? Limpets on a rock gather in damp cracks, terns space their nests a peck apart, and ant nests in a field keep their distance from one another. Before an ecologist can ask why, she must say which of the three she is looking at: clumped, spaced, or scattered at random. Random scatter has a fingerprint. The count in a square is then a rare count, so its variance equals its mean (22stat3), and the chance of no neighbour within a distance is a zero term. This page turns that fingerprint into a ratio for counts in squares and an index for distances to the nearest neighbour, draws the range an animal uses, finds how the spread of counts grows with their mean from place to place, and reads how clumped a species is from how its occupied area shrinks as the map’s squares are made finer.</p>
+  <p class="gesture" data-pid="c604ff">Hold the data up against random scatter at the same density. If the variance of the counts is the mean, if the nearest neighbours are as far as chance puts them, the animals are scattered at random. A bigger variance or nearer neighbours means clumps; a smaller variance or farther neighbours means spacing. And every answer depends on the size of the squares, so state it, or better, measure across several sizes.</p>
+</header>
+
+<section class="class step" data-step="22bio31">
+  <h2 class="sthead"><span class="stno">22bio31</span>Variance Against Mean in Squares</h2>
+  <p data-pid="601508">Jean lays fifty squares on a rocky shore and counts the limpets in each. The mean is 3 a square and the variance 7.5. On a beach nearby she counts tern nests in fifty squares of the same size: mean 2, variance 0.6.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two shores">
+\text{limpets: } \tfrac{7.5}{3} = 2.5 @@ well above 1: clumped
+\text{nests: } \tfrac{0.6}{2} = 0.3 @@ well below 1: spaced
+\htmlClass{new}{\text{random: about } 1 \pm 0.2} @@ for fifty squares (30s4)
+  </pre>
+  <p data-pid="43e973">If each animal settled apart from the others, the count in a square would be a rare count, and 22stat3 says its variance would equal its mean. Clumps put many animals in some squares and none in others, so the variance grows; spacing evens the squares out, so it shrinks. From here on, the <i>spread ratio</i> of counts in squares is their variance over their mean.</p>
+  <p data-pid="ce50fa">Spread-ratio technique: <b>count the animals in many equal squares and divide the variance of the counts by their mean; about 1 means random scatter, well above 1 means clumps, well below 1 means spacing.</b> How far from 1 chance alone can push the ratio, about 0.2 either way for fifty squares, is proved with the counts-in-cells test of rung 30 (30s4).</p>
+  <p data-pid="8cff4d">The answer depends on the squares. Limpets in clumps a hand across look clumped in squares a hand across, but random in squares ten metres across, each holding many clumps. So the ratio is always reported with the size of square that gave it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·bio3.1.1</span><span class="ph understand">understand</span>What does the variance of counts in squares over their mean show about how animals are scattered, and why must the size of the squares be stated with it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22bio32">
+  <h2 class="sthead"><span class="stno">22bio32</span>How Far to the Nearest Neighbour</h2>
+  <p data-pid="b0c731">Terry maps the 40 ant nests in a field of a hectare, 10 000 square metres, and measures from each nest to the nest nearest it. The distances average 12 metres. Is that farther than chance would put them?</p>
+  <p data-pid="77c85c">Suppose the nests were scattered at random at density ρ. The nests within a distance r of a given nest are then a rare count with expected number ρ times the circle’s area, πr². So the chance that no nest lies within r is the zero term, and half the nests would have their nearest neighbour within the distance where that chance is a half.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s field, if scattered at random">
+P(\text{none within } r) = e^{-\rho\pi r^2} @@ the zero term (22stat1)
+\rho = \tfrac{40}{10\,000} = 0.004 @@ nests per square metre
+e^{-\rho\pi r^2} = \tfrac12 \iff r = \sqrt{\tfrac{\ln 2}{\pi\rho}} \approx 7.4 @@ the middle distance, metres
+\text{mean} = \tfrac{1}{2\sqrt{\rho}} \approx 7.9 @@ the mean distance (30j1)
+\htmlClass{new}{R = \tfrac{12}{7.9} \approx 1.5} @@ farther than chance: spaced
+  </pre>
+  <p data-pid="c71f90">From here on, the <i>neighbour index</i> is the mean distance to the nearest neighbour over 1/(2√ρ), the mean it would be under random scatter. Neighbour technique: <b>for animals or nests at density ρ, the chance of no neighbour within r under random scatter is e^(−ρπr²), and the mean distance to the nearest is 1/(2√ρ); a neighbour index of 1 means random scatter, below 1 clumps, and above 1 spacing, up to about 2.15 for a perfect even grid.</b> Adding up the distances to get that mean needs the bell’s total, which rung 30 finds (30j1).</p>
+  <p data-pid="5d0e89">Nests near the edge of the field have neighbours outside it that Terry did not map, so their measured distances are too long. The usual fix is to measure only from nests in an inner part, keeping a strip round the edge where nests count as neighbours but not as starting points.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·bio3.2.1</span><span class="ph understand">understand</span>How does random scatter at a known density fix how far, on average, each animal is from its nearest neighbour, and how is a measured mean distance compared with it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22bio33">
+  <h2 class="sthead"><span class="stno">22bio33</span>The Fence Round a Range</h2>
+  <p data-pid="a71414">Claire follows a fox wearing a radio collar and marks where it is at set times over a month. To say how much ground it uses, she draws the smallest fence with no dents that holds every mark. The corners, in hundreds of metres from a fixed post, are (0, 0), (6, 0), (8, 3), (5, 7), (1, 6) and (−1, 3).</p>
+  <p data-pid="eaacba">21comp21’s band technique finds the corners: sort the marks from left to right, walk along them, and drop the middle one of the last three whenever they do not turn left. 18g5’s shoelace gives the area inside.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the fox’s fence">
+0 + 18 + 41 + 23 + 9 + 0 = 91 @@ the shoelace’s cross products (18g5)
+\tfrac12 \times 91 = 45.5 @@ squares of a hundred metres
+\htmlClass{new}{45.5 \text{ hectares}} @@ the range, by its fence
+  </pre>
+  <p data-pid="ccd631">From here on, an animal’s <i>range</i> is the ground it uses in its daily round. Fence technique: <b>mark where an animal is at many set times, wrap the marks in the smallest fence with no dents, and take the area inside as its range; drop the outermost few marks first, peeling the outer ring as in 18stat2, so that one long trip does not stretch the fence, and compare animals only with like numbers of marks.</b> The fence grows with every mark and takes in ground the animal never visits between its corners, so it is a quick first reading, not the last word.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·bio3.3.1</span><span class="ph understand">understand</span>How is an animal’s range drawn from the places it was seen, and why must ranges be compared only when they rest on like numbers of sightings?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22bio34">
+  <h2 class="sthead"><span class="stno">22bio34</span>Spread Grows With the Mean</h2>
+  <p data-pid="3d0452">Sarah counts aphids on bean plants in four fields, many plants in each. Where they are few the counts per plant are close together; where they are many, a few plants hold huge colonies. The means are 0.5, 2, 8 and 32 a plant; the variances 0.7, 5.7, 45 and 360.</p>
+  <p data-pid="750f18">Each fourfold step in the mean multiplies the variance about eightfold. 17math5’s log chart turns that into a straight line: plot the log of the variance against the log of the mean, and a slope b means the variance goes as the mean to the power b (9bio2). 13stat2’s best line fits it through many fields.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s fields">
+\tfrac{\ln(360/0.7)}{\ln(32/0.5)} = \tfrac{\ln 514}{\ln 64} \approx 1.5 @@ the slope, b
+0.7 = a \times 0.5^{1.5} \Rightarrow a \approx 2 @@ the height, a
+\htmlClass{new}{\text{variance} \approx 2 \times \text{mean}^{1.5}} @@ clumped, more so where dense
+  </pre>
+  <p data-pid="139ed7">Random scatter gives a = 1 and b = 1, the variance equal to the mean (22stat3). A slope above 1 means clumping grows with density. The line also plans the work. The mean of n plants has variance the plants’ variance over n (14stat23), so to know the mean to a chosen share D of itself takes n = a m to the b − 2 over D² plants: at a mean of 8 and a share of a tenth, about 71 plants, at a mean of 2, about 141.</p>
+<div class="eqline c6" data-tex="n = \tfrac{a\,m^{b-2}}{D^2}"></div>
+  <p data-pid="c71748">Spread-line technique: <b>across many places or times, plot the log of the variance of the counts against the log of their mean; the points fall near a straight line, variance = a · mean to the power b, whose slope b measures how clumping changes with density, 1 for random scatter, above 1 for clumping that grows; the line then tells how many units to count for a chosen precision at any mean.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·bio3.4.1</span><span class="ph understand">understand</span>What does the slope of the log of the variance against the log of the mean show about clumping, and how does the line plan how many units to count?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22bio35">
+  <h2 class="sthead"><span class="stno">22bio35</span>Occupied Area as the Squares Shrink</h2>
+  <p data-pid="5cd8d9">An atlas of plants maps a region 128 kilometres square in squares 32 kilometres across, and marks the squares where a fern was found. It holds 12 of the 16. Remapped in squares 16 kilometres across, it holds 30 of 64; in squares 8 kilometres across, 70 of 256. From here on, a species’ <i>occupied area</i> at a grain is the number of squares it holds times the area of one square.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the fern at three grains">
+32:\ 12 \times 1024 = 12\,288 @@ km² occupied
+16:\ 30 \times 256 = 7\,680 @@ 
+8:\ 70 \times 64 = 4\,480 @@ 
+\tfrac{\ln(12\,288/4\,480)}{\ln(1024/64)} = \tfrac{\ln 2.74}{\ln 16} \approx 0.36 @@ the slope on log scales
+\htmlClass{new}{4:\ \tfrac{4\,480}{4^{0.36}} \approx 2\,700 \approx 169 \text{ squares}} @@ one step finer, forecast
+  </pre>
+  <p data-pid="7d0c0d">The slope reads how the fern is scattered at these grains. Single plants far apart act like points: halve the area of each square and the squares held stay the same in number, so the occupied area halves, a slope of 1. A species filling solid patches keeps its area whatever the squares, a slope of 0. The fern, at 0.36, lives in patches within patches.</p>
+  <p data-pid="03bf26">For random scatter at density ρ, 22bio21’s held-share rule gives the curve outright: a share 1 − e^(−ρa) of squares of area a is held. A survey that falls away from that curve faster as the squares shrink is clumped at that scale.</p>
+  <p data-pid="0c2cd8">Grain technique: <b>count the squares a species holds at several square sizes and plot the log of its occupied area against the log of the square’s area; the slope, between 1 for scattered points and 0 for solid patches, measures how clumped it is across those scales, and extending the line a short way forecasts the occupied area at a finer grain from coarse atlases.</b> The line must bend at both ends, since the area can never pass the whole region nor fall below one square per plant, so it is extended only a step or two.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·bio3.5.1</span><span class="ph understand">understand</span>What does the slope of occupied area against square size on log scales show about how a species is scattered, and why may the line be extended only a short way?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22bio36">
+  <h2 class="sthead"><span class="stno">22bio36</span>Moves to Watch Out For</h2>
+  <p data-pid="3f3403">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{variance} > \text{mean, so the counts are wrong}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; a variance above the mean is the mark of clumping, not of a mistake (22bio31)
+\text{spread ratio } 1 \text{ in big squares, so random}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; clumps smaller than the squares vanish from the ratio; try smaller squares (22bio31)
+\text{mean neighbour distance alone shows spacing}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it must be set against 1/(2√ρ) at the same density (22bio32)
+\text{nests at the field’s edge measured as the rest}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; their neighbours outside were not mapped, so their distances run long (22bio32)
+\text{more sightings, a bigger fence, a bigger range}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the fence grows with every mark; compare like numbers of marks (22bio33)
+\text{one line from atlas squares down to single plants}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the line bends at both ends; extend it only a step or two (22bio35)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·bio3.6.1</span><span class="ph understand">understand</span>Which move above reads a spread ratio near one as random scatter without asking about the size of the squares, and what would show the clumps it missed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">22·bio3.7.1</span><span class="tagq">do</span>Choose a kind of animal you can count, plan a set of squares and a size for them, and say which result of the spread ratio would show clumps and which would show spacing.</div>
+  <div class="chq"><span class="chid">22·bio3.7.2</span><span class="tagq">make</span>Make up maps of points, one clumped, one random and one spaced, and work out the neighbour index of each by measuring.</div>
+  <div class="chq"><span class="chid">22·bio3.7.3</span><span class="tagq">converse</span>Random scatter gives a spread ratio of one. Make a pattern of counts in squares whose ratio is one but which is plainly not random scatter, and say what other check would catch it.</div>
+  <div class="chq"><span class="chid">22·bio3.7.4</span><span class="tagq">edge</span>Say what the spread-line technique gives for a species whose counts never vary from unit to unit, and why its points cannot lie on the line for random scatter.</div>
+  <div class="chq"><span class="chid">22·bio3.7.5</span><span class="tagq">open</span>Why the slope of variance against mean comes out between one and two for so many living things is still argued. Say what counts you would collect to test one explanation of it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r22bio2.html">← 22·bio2 · what does a count of zero tell you?</a><a href="r22chem2.html">22·chem2 · how long are the chains in a batch of plastic? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="df15f9">The spread ratio is the <b>variance-to-mean ratio</b> or <b>index of dispersion</b>, and its test the <b>dispersion test</b>; clumped, random and spaced are <b>aggregated</b> (<b>contagious</b>), <b>random</b> (<b>Poisson</b>) and <b>regular</b> (<b>uniform</b>) <b>spatial patterns</b>, studied in squares called <b>quadrats</b>. The neighbour index is the <b>Clark-Evans aggregation index</b> R, and the strip round the edge a <b>buffer zone</b> or <b>edge correction</b>. The range is the <b>home range</b>, and the fence round it the <b>minimum convex polygon</b>, a <b>convex hull</b>; dropping the outermost marks gives a <b>95% MCP</b>. The spread line is <b>Taylor’s power law</b>, and planning the count from it gives <b>sequential sampling</b> plans. The occupied area at a grain is the <b>area of occupancy</b>, and its slope against grain the <b>scaling pattern of occupancy</b>, related to the <b>box-counting dimension</b> of the range.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="f67d2d">The variance-to-mean test for counts goes back to Wilhelm Lexis in the 1870s and to R. A. Fisher in the 1920s (not yet revisited). Philip Clark and Francis Evans published the nearest-neighbour index in 1954. William Burt described the home range in 1943, and the minimum convex polygon was put to use by Dwain Mohr in 1947. Lionel Roy Taylor published his power law in 1961. William Kunin showed in 1998 that occupied area at coarse grains forecasts it at fine ones.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

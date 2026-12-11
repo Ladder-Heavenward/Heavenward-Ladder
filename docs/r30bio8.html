@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30·bio8 · Is the Pattern on the Map Real?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r30bio7.html">← 30·bio7 how do you know a species is in trouble?</a><a href="r30chem.html">next: 30·chem what can counting molecules say about meeting and mixing? →</a></p>
+  <div class="tags"><span class="tag vcls">lab and field methods</span><span class="tag bio">30·bio8 · biology</span></div>
+  <h1>Is the Pattern on the Map Real?</h1>
+  <p data-pid="88f963">Is the pattern on the map real? Two birds never seem to share an island; two lakes far apart have good and bad years together. Either could be a sign of something at work, a rival pushing the other out, a shared sky, or a pattern that chance alone would draw. This page scores how strongly pairs of species avoid each other on a grid of islands, tests the score against shuffled grids that keep every total, works out how closely two separate populations must swing together when they share their weather, and checks the answer by running two islands on a computer. It reads each with 30stat3’s shuffled labels, 30g’s co-spread and 30v4’s computer as a coin.</p>
+  <p class="gesture" data-pid="281508">Ask what chance alone would draw, and make the chance keep everything the question does not test. For a grid of islands, shuffle the marks but keep how many islands each species holds and how many species each island holds; for two populations, let them share nothing but their weather. Then the pattern seen is real only if it stands out from what those restricted shuffles and models give.</p>
+</header>
+
+<section class="class step" data-step="30bio81">
+  <h2 class="sthead"><span class="stno">30bio81</span>Pairs That Avoid Each Other</h2>
+  <p data-pid="f00912">Joy has surveyed six small islands for four kinds of ground finch, A to D, and marked which kinds breed on which islands. A and C breed only on the first three islands, B and D only on the last three. It looks as if the two pairs keep apart.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>kind</th><th>isl. 1</th><th>isl. 2</th><th>isl. 3</th><th>isl. 4</th><th>isl. 5</th><th>isl. 6</th></tr>
+    <tr><td>A</td><td>●</td><td>●</td><td>●</td><td>·</td><td>·</td><td>·</td></tr>
+    <tr><td>B</td><td>·</td><td>·</td><td>·</td><td>●</td><td>●</td><td>●</td></tr>
+    <tr><td>C</td><td>●</td><td>●</td><td>●</td><td>·</td><td>·</td><td>·</td></tr>
+    <tr><td>D</td><td>·</td><td>·</td><td>·</td><td>●</td><td>●</td><td>●</td></tr>
+  </table></div>
+  <p data-pid="6bbc1f">For each pair of kinds, count the islands where the first breeds without the second, and those where the second breeds without the first. Their product counts every pair of islands on which the two swap places. From here on, a pair’s <i>avoidance count</i> is that product, and the grid’s <i>avoidance score</i> is its average over all pairs.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s grid">
+(r_i - S_{ij})(r_j - S_{ij}) @@ r: islands held; S: islands shared
+\text{A with B: } (3 - 0)(3 - 0) = 9 @@ and likewise A with D, C with B, C with D
+\text{A with C: } (3 - 3)(3 - 3) = 0 @@ and likewise B with D
+\htmlClass{new}{\tfrac{4 \times 9 + 2 \times 0}{6} = 6} @@ the avoidance score
+  </pre>
+  <p data-pid="28a33f">Avoidance-score technique: <b>on a grid of species against sites, give each pair of species the product of the sites holding the first but not the second and the sites holding the second but not the first, and average over all pairs; a high score means pairs that replace each other from site to site, but the score also depends on how common each species is and how rich each site is, so it means nothing until it is set against grids that chance would draw.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·bio8.1.1</span><span class="ph understand">understand</span>What does a pair’s avoidance count measure, and why can a high avoidance score not be read on its own?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30bio82">
+  <h2 class="sthead"><span class="stno">30bio82</span>Shuffles That Keep the Totals</h2>
+  <p data-pid="1d2c00">Could Joy’s grid arise by chance? A plain shuffle of the marks, 30stat3’s shuffled labels, would also change how many islands each kind holds and how many kinds each island holds. Those are decided by things the question is not about: big islands hold more kinds, and some kinds spread widely. So the shuffle must keep every row total and every column total. The list of row totals, how many kinds breed on how many islands, stays as it was.</p>
+  <p data-pid="386481">One move keeps every total: find two kinds and two islands that form a small checkerboard, one kind on the first island only and the other on the second only, and swap them. Repeated many times with the computer choosing the swaps (30v4), it wanders evenly through every grid with the same totals. Joy’s grid is small enough to count them all outright.</p>
+  <pre class="lines" data-k="ember" data-label="this page: every grid with Joy’s totals">
+1860 \text{ grids keep every row and column total} @@ 
+\text{score } 4:\ 720,\ \ \tfrac{14}{3}:\ 1080,\ \ 6:\ 60 @@ 
+\htmlClass{new}{P(\text{score} \ge 6) = \tfrac{60}{1860} \approx 0.032} @@ the surprise chance (30stat3)
+  </pre>
+  <p data-pid="ec1ba2">A score as high as Joy’s comes in about 3 grids in 100 that keep her totals, so it stands out at the 5% level (30s1). It says the kinds sort into two groups more than chance would place them; it does not say why. A rival pushing the other out, two kinds of island that suit different finches, or a history of which kind arrived first would all draw it.</p>
+  <p data-pid="e6f557">Fixed-totals technique: <b>to ask whether species are arranged across sites beyond chance, compare the score seen with the scores of all grids, or of many found by checkerboard swaps, that keep every row total and every column total; the share at least as extreme is the surprise chance, and a small one says the arrangement is not chance, without saying which cause made it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·bio8.2.1</span><span class="ph understand">understand</span>Why must the shuffled grids keep every row total and every column total, and what does a small surprise chance fail to tell you?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30bio83">
+  <h2 class="sthead"><span class="stno">30bio83</span>Two Islands Under One Sky</h2>
+  <p data-pid="799923">Mike counts a beetle on two lake islands far apart; no beetle crosses between them. Yet their numbers rise and fall together. Both islands get the same summers, more or less. From here on, a population’s <i>departure</i> x is its log size less its resting level. Each year x becomes ax + e: a, between 0 and 1, is the share of this year’s departure that carries into the next, crowding pulling back the rest, and e is the weather’s push, of spread σ², independent of the present size and of other years. The two islands’ pushes have correlation ρ.</p>
+  <pre class="lines" data-k="ember" data-label="this page: steady spreads and co-spreads">
+\operatorname{Var} x = a^2 \operatorname{Var} x + \sigma^2 @@ steady; e independent of x (30g3)
+\operatorname{Var} x = \tfrac{\sigma^2}{1 - a^2} @@ 
+\operatorname{Cov}(x_1, x_2) = a^2 \operatorname{Cov}(x_1, x_2) + \rho\sigma^2 @@ co-spread of the pushes
+\htmlClass{new}{\tfrac{\operatorname{Cov}}{\operatorname{Var}} = \tfrac{\rho\sigma^2/(1 - a^2)}{\sigma^2/(1 - a^2)} = \rho} @@ the correlation (30g)
+  </pre>
+  <p data-pid="0aac5d">Whatever a is, the two islands end up correlated exactly as much as their weather. If the islands carry their departures differently, a₁ and a₂, the same steps give a smaller correlation.</p>
+  <pre class="lines" data-k="ember" data-label="this page: islands that differ">
+\rho\,\tfrac{\sqrt{(1 - a_1^2)(1 - a_2^2)}}{1 - a_1 a_2} @@ 
+\htmlClass{new}{a_1 = 0.5,\ a_2 = 0.9,\ \rho = 0.6:\ \ 0.41} @@ 
+  </pre>
+  <p data-pid="ac739c">Shared-weather technique: <b>two populations that do not exchange members, each carrying a share a of its departure from rest into the next year and pushed by weather whose pushes are correlated, settle to a correlation exactly equal to the weather’s when they carry the same share, and to less than it when the shares differ.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·bio8.3.1</span><span class="ph understand">understand</span>Why do two separate populations with the same yearly rule end up correlated exactly as much as their weather, and what happens when their rules differ?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30bio84">
+  <h2 class="sthead"><span class="stno">30bio84</span>Two Islands on a Computer</h2>
+  <p data-pid="a5db2c">Mike checks the result by letting the computer toss the weather (30v4). Each year it draws two bell pushes with correlation 0.6, carries half of each island’s departure forward, and adds the push, then finds the correlation of the two runs of departures.</p>
+  <pre class="lines" data-k="ember" data-label="this page: simulated islands">
+a = 0.5 \text{ both, } 5000 \text{ years}:\ 0.606,\ 0.611 @@ two runs; footing 3 says 0.6
+a_1 = 0.5,\ a_2 = 0.9,\ 20\,000 \text{ years}:\ 0.417 @@ footing 3 says 0.41
+\htmlClass{new}{30 \text{ years}:\ 0.61,\ 0.43,\ 0.71} @@ three runs of a field record’s length
+  </pre>
+  <p data-pid="6c14ad">Long runs agree with footing 3. Short ones wander widely, so two thirty-year counts that swing together say little by themselves. The same runs show where the rule fails: let crowding bend the response, or let a few beetles cross, or let the weather act a year late on one island, and the correlation of the sizes moves away from the weather’s, by an amount the simulation measures.</p>
+  <p data-pid="2cb00e">Two-island technique: <b>check a rule about how populations swing together by simulating them: draw correlated weather each year, apply each population’s yearly rule, and correlate the runs; long runs test the rule, many short runs show how far a field record of that length can wander, and changed rules show how far the answer moves when its conditions fail.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·bio8.4.1</span><span class="ph understand">understand</span>What do long and short simulated runs each tell you about a rule for how two populations swing together?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30bio85">
+  <h2 class="sthead"><span class="stno">30bio85</span>Moves to Watch Out For</h2>
+  <p data-pid="efd6e7">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{score high, so the species compete}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a high score says the arrangement is not chance, not which cause made it (30bio82)
+\text{shuffle every mark freely}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; keep every row and column total, or richness and spread pass for avoidance (30bio82)
+\text{score read without a null}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the score depends on how common species are; compare with shuffled grids first (30bio81)
+\text{sizes correlated, so animals move between}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; shared weather alone correlates separate populations, as much as the weather is (30bio83)
+\text{thirty years at } 0.7 \text{, so the weather is } 0.7\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; short runs wander widely; simulate records of that length (30bio84)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·bio8.5.1</span><span class="ph understand">understand</span>Which move above reads a correlation between two populations as proof that animals move between them, and what else can make it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">30·bio8.6.1</span><span class="tagq">do</span>Draw a small grid of species against sites, find its avoidance score, and count every grid with the same row and column totals to find the surprise chance.</div>
+  <div class="chq"><span class="chid">30·bio8.6.2</span><span class="tagq">make</span>Make up two yearly rules for two separate populations and a weather correlation, find the correlation of their sizes, and check it by simulation.</div>
+  <div class="chq"><span class="chid">30·bio8.6.3</span><span class="tagq">converse</span>Shared weather makes separate populations swing together. Decide whether two populations that swing together must share their weather, and give a reason.</div>
+  <div class="chq"><span class="chid">30·bio8.6.4</span><span class="tagq">edge</span>Say what the correlation of two populations becomes as the share each carries forward heads to one, and what the fixed-totals shuffle can test when every site holds every species.</div>
+  <div class="chq"><span class="chid">30·bio8.6.5</span><span class="tagq">open</span>Whether species are arranged on islands by rivals or by chance has been argued for decades. Say what record you would want to tell the causes apart, and why a shuffle alone cannot.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r30bio7.html">← 30·bio7 · how do you know a species is in trouble?</a><a href="r30chem.html">30·chem · what can counting molecules say about meeting and mixing? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="8c2514">The grid is a <b>presence-absence matrix</b> or <b>incidence matrix</b>; the avoidance count is the number of <b>checkerboard units</b>, and the avoidance score the <b>checkerboard score</b> or <b>C-score</b>. The list of how many species hold how many sites is the <b>occupancy frequency distribution</b>. Shuffled grids are a <b>null model</b>, here one with <b>fixed row and column totals</b> (fixed-fixed), and the checkerboard swap is the <b>swap algorithm</b>; a test against them is a <b>permutation test</b>. Species spread over sites by how well each site suits them is <b>species sorting</b>, one view of a <b>metacommunity</b>; the rules for which species can live together are <b>assembly rules</b>. The departure is the <b>log abundance</b> about its <b>equilibrium</b>, the yearly rule a <b>first-order autoregressive model</b> (AR(1)), and the share carried forward its <b>autocorrelation</b>. Swinging together is <b>population synchrony</b> or <b>spatial synchrony</b>, and that shared weather gives synchrony equal to its own correlation is the <b>Moran effect</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="dcb5b7">Jared Diamond proposed assembly rules from the birds of islands near New Guinea in 1975, and Edward Connor and Daniel Simberloff answered in 1979 that shuffled grids drew many of the same patterns, starting a long argument over null models. Lewi Stone and Alan Roberts defined the checkerboard score in 1990, and Nicholas Gotelli set out tests with fixed totals around 2000. Patrick Moran showed in 1953, studying the swings of the Canadian lynx, that populations with the same straight-line rule are correlated as much as their weather.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

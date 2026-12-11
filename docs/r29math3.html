@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>29·math3 · How Does an Arrow Turn on a Curved Surface?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r29math2.html">← 29·math2 how do you fill space or a dome with faces?</a><a href="r29math4.html">next: 29·math4 what can cross-ratios measure? →</a></p>
+  <div class="tags"><span class="tag vcls">geometry</span><span class="tag math">29·math3 · mathematics</span></div>
+  <h1>How Does an Arrow Turn on a Curved Surface?</h1>
+  <p data-pid="60654d">How does an arrow turn on a curved surface? Carry a walking stick from the north pole down to the equator, a quarter of the way round the equator and back up to the pole, never turning it along the ground, and it comes home pointing a quarter turn away from where it started. Rung 29 found the ruler of a surface (29d1), its bend (29e4) and its straightest paths (29g2). This page uses the ruler to choose coordinates that read angles true, to turn arrows into readings and back, and to find the spread on a curved surface. Then it carries arrows along paths, by formula and by a ladder of string, finds a second kept number on some surfaces, and asks which rulers and bending grids come from a real surface at all.</p>
+  <p class="gesture" data-pid="64b68d">The ruler does all the work. Its grid turns arrows into readings and its undone grid turns them back; its square root of the determinant weighs every total. An arrow is carried when its change has no part along the surface, and the ruler’s slopes say exactly how much the coordinates must turn to keep it so.</p>
+</header>
+
+<section class="class step" data-step="29math31">
+  <h2 class="sthead"><span class="stno">29math31</span>Coordinates That Read Angles True</h2>
+  <p data-pid="2d7ec8">A ship’s chart that keeps every heading draws latitude φ at height R ln(sec φ + tan φ) (22nav2). Read with 29d1’s ruler, the reason shows: the height y = ln(sec φ + tan φ) has slope sec φ, and the ruler becomes one scale times the flat one.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the heading chart’s ruler">
+ds^2 = R^2\,d\varphi^2 + R^2\cos^2\varphi\,d\lambda^2 @@ the sphere’s ruler (29d1)
+dy = \sec\varphi\,d\varphi @@ slope of the chart’s height (22nav2)
+ds^2 = R^2\cos^2\varphi\,\big(dy^2 + d\lambda^2\big) @@ put dφ = cos φ dy
+\htmlClass{new}{\text{one scale, } R\cos\varphi, \text{ both ways}} @@ east and north stretched alike
+  </pre>
+  <p data-pid="232ec4">From here on, coordinates (u, v) are <i>true-angle coordinates</i> when the ruler is ds² = λ²(du² + dv²), one positive scale λ times the flat ruler. 29d4’s disc ruler, with λ = 2/(1 − |z|²), and 29n2’s half-plane, with λ = 1/y, are already of this kind. True-angle technique: <b>in true-angle coordinates, every angle between two directions on the surface equals the angle between them on the flat map of the coordinates; and a map w = f(z) with a complex slope that is never 0 carries true-angle coordinates to true-angle coordinates, with the scale divided by |f′|.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: why the angles read true">
+E = G = \lambda^2,\ \ F = 0 @@ the true-angle ruler
+\cos\theta = \frac{\lambda^2(ac + bd)}{\lambda\sqrt{a^2 + b^2}\;\lambda\sqrt{c^2 + d^2}} @@ ruler-angle (29d2)
+= \frac{ac + bd}{\sqrt{a^2 + b^2}\,\sqrt{c^2 + d^2}} @@ λ cancels: the flat angle (27k1)
+|dz| = |dw|\,/\,|f^{\prime}| @@ complex slope (26d)
+\htmlClass{new}{\lambda^2|dz|^2 = (\lambda/|f^{\prime}|)^2\,|dw|^2} @@ true-angle again
+  </pre>
+  <p data-pid="039575">Lengths do not read true: a step on the chart is worth λ times its flat length, and λ changes from place to place. That every smooth surface has true-angle coordinates near each point is held in trust here; the proof solves an equation in partial slopes of a kind later rungs take up.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·math3.1.1</span><span class="ph understand">understand</span>What are true-angle coordinates, and why do angles read true in them while lengths do not?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29math32">
+  <h2 class="sthead"><span class="stno">29math32</span>Arrows and Readings, Swapped by the Ruler</h2>
+  <p data-pid="f34165">Evita walks due east at latitude φ. How fast does her longitude grow per kilometre? Her step ds east changes λ by ds/(R cos φ), so the rate is 1/(R cos φ), larger near the poles. Yet the partial slopes of the longitude are just (0, 1), the same everywhere. The partial slopes alone do not give the uphill arrow; the ruler must be used too.</p>
+  <p data-pid="70ad36">The partial slopes of f make a reading of arrows (27h1): it sends the arrow (a, b) to f_u a + f_v b, the change of f per unit of time along a path with that velocity. The ruler is a two-slot reading of arrows that loses nothing, since EG − F² > 0 (27h2, 27h5). From here on, <i>lowering</i> an arrow X is taking the reading Y ↦ g(X, Y), whose row is gX, and <i>raising</i> a reading with row a is taking the arrow g⁻¹a. Raise-lower technique: <b>lowering and raising undo each other; and the uphill arrow of f on a surface is the raised reading of its partial slopes, g⁻¹(f_u, f_v), whose length by the ruler is the greatest rate of change of f per unit length.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: the uphill arrow from the ruler">
+g^{-1} = \tfrac{1}{EG - F^2}\begin{bmatrix} G & -F \\ -F & E \end{bmatrix} @@ the ruler grid undone: stand-in (27g2)
+df(Y) = (f_u, f_v)\cdot Y = g\big(g^{-1}(f_u, f_v),\,Y\big) @@ raised, then lowered
+\nabla f = g^{-1}(f_u, f_v) @@ the uphill arrow
+g(\nabla f, Y) \le |\nabla f|\,|Y| @@ angle-between, with the ruler’s dot (27k1)
+\htmlClass{new}{\text{equal when } Y \text{ points along } \nabla f} @@ uphill (28g1), on the surface
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s longitude">
+g = \mathrm{diag}(R^2,\ R^2\cos^2\varphi),\ \ (f_\varphi, f_\lambda) = (0, 1) @@ f = λ
+\nabla f = \big(0,\ \tfrac{1}{R^2\cos^2\varphi}\big) @@ raise
+\htmlClass{new}{|\nabla f| = R\cos\varphi \cdot \tfrac{1}{R^2\cos^2\varphi} = \tfrac{1}{R\cos\varphi}} @@ length by the ruler: √G times the second place
+  </pre>
+  <p data-pid="bc5737">In flat coordinates g is the identity, and raising changes nothing; that is why 28g1 could take the partial slopes as the uphill arrow. On any other ruler the two differ.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·math3.2.1</span><span class="ph understand">understand</span>What do lowering and raising do, and why are the partial slopes of a function not its uphill arrow on a general surface?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29math33">
+  <h2 class="sthead"><span class="stno">29math33</span>The Spread on a Curved Surface</h2>
+  <p data-pid="48b159">Claire’s round griddle is hottest at the middle, with temperature falling as the square of the distance r from the centre. Heat flows down the uphill arrow, and how much more leaves a small patch than enters it is the spread of that arrow (28l2). In polar coordinates the ruler is dr² + r² dθ², and the answer must be the flat one, f_xx + f_yy.</p>
+  <p data-pid="345d8f">From here on, W = √(EG − F²), as in 29e4. For an arrow field X = X¹ r_u + X² r_v on the surface, the amount crossing a short edge r_v dv in a time dt fills the parallelogram on r_v dv and X dt. Its area is X¹ W dv dt, since the part of X along r_v adds nothing. Surface-spread technique: <b>an arrow field X¹ r_u + X² r_v has spread (1/W)((W X¹)_u + (W X²)_v); and the spread of the uphill arrow of f is (1/W) Σ ∂_i(W g^{ij} ∂_j f), with g^{ij} the entries of g⁻¹.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: the flux out of a small box">
+|r_v\,dv \times X\,dt| = X^1\,|r_v \times r_u|\,dv\,dt = X^1 W\,dv\,dt @@ cross technique (27k3)
+\text{out} - \text{in, across } u = \text{const} \approx (W X^1)_u\,du\,dv\,dt @@ the two edges, a step du apart
+\text{net out} = \big((W X^1)_u + (W X^2)_v\big)\,du\,dv\,dt @@ and the other pair
+\text{area} = W\,du\,dv @@ ruler-area (29d2)
+\htmlClass{new}{\text{spread} = \tfrac{1}{W}\big((W X^1)_u + (W X^2)_v\big)} @@ per unit area and time (28l3)
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: three checks">
+\text{griddle: } W = r,\ \ \tfrac{1}{r}\big(r\,(r^2)_r\big)_r = \tfrac{1}{r}(2r^2)_r = 4 @@ f = r²; f_xx + f_yy = 2 + 2
+\text{true-angle: } W = \lambda^2,\ \ \tfrac{1}{\lambda^2}(f_{uu} + f_{vv}) @@ g⁻¹ = I/λ² (29math31)
+\text{sphere, } f = \sin\varphi:\ \ \tfrac{(\cos\varphi\cdot\cos\varphi)_\varphi}{R^2\cos\varphi} @@ W = R² cos φ, g^φφ = 1/R²
+\htmlClass{new}{= -\tfrac{2\sin\varphi}{R^2}} @@ the height above the equator, spread −2/R² times itself
+  </pre>
+  <p data-pid="e223d9">The flat spread f_xx + f_yy is the case W = 1, g = I. On a sphere the height above the equator’s plane is a function whose spread is a fixed multiple of itself, as the sine is for its second slope (21g).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·math3.3.1</span><span class="ph understand">understand</span>How is the spread of an arrow field found on a curved surface, and where do the square-root factors come from?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29math34">
+  <h2 class="sthead"><span class="stno">29math34</span>Carrying an Arrow Along a Path</h2>
+  <p data-pid="488955">Jean starts at the north pole holding a stick pointing down a meridian. She walks down it to the equator, a quarter turn east along the equator and back up another meridian, never turning the stick along the ground. At the pole the stick points a quarter turn from where it started. Her route is a triangle with three right angles, excess π/2 (29b3).</p>
+  <p data-pid="adb763">Write the coordinates as u₁ = u, u₂ = v and the ruler’s entries as g₁₁ = E, g₁₂ = g₂₁ = F, g₂₂ = G. From here on, an arrow V(t) = V¹ r_u + V² r_v along a path is <i>carried</i> when its rate of change has no part along the surface, only along n; and the <i>turning numbers</i> are Γ^k_ij = ½ Σ_l g^{kl}(∂_i g_jl + ∂_j g_il − ∂_l g_ij). Carried-arrow technique: <b>an arrow is carried along a path u(t) exactly when V^k′ + Σ Γ^k_ij u_i′ V^j = 0 for k = 1, 2; carried arrows keep their lengths and the angles between them; and a straightest path is one whose own velocity is carried: u_k″ + Σ Γ^k_ij u_i′ u_j′ = 0.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: the turning numbers from the ruler">
+V^{\prime} = \textstyle\sum_j V^{j\prime} r_j + \sum_{i,j} V^j u_i^{\prime}\,r_{ij} @@ chains (28c)
+r_{ij}\cdot r_l = \tfrac12(\partial_i g_{jl} + \partial_j g_{il} - \partial_l g_{ij}) @@ moving-dot (27k4), as in 29e4
+V^{\prime}\cdot r_l = 0 \text{ for } l = 1, 2 @@ no part along the surface
+\htmlClass{new}{V^{k\prime} + \textstyle\sum_{i,j}\Gamma^k_{ij}\,u_i^{\prime}V^j = 0} @@ multiply by g⁻¹ (raise)
+(V\cdot W)^{\prime} = V^{\prime}\cdot W + V\cdot W^{\prime} = 0 @@ both changes along n alone
+  </pre>
+  <p data-pid="730053">Check on the ruler du² + g² dv² of 29e5, writing g for √G there. Its only turning numbers not 0 are Γ^u_vv = −g g_u, Γ^v_uv = Γ^v_vu = g_u/g and Γ^v_vv = g_v/g, and the straightest-path equations are 29g2’s. Carried round a circle at distance u from the pole of a sphere, the arrow turns against the coordinates at the rate g_u per unit of v.</p>
+  <pre class="lines" data-k="ember" data-label="this page: round a circle of latitude">
+u^{\prime\prime} = g\,g_u\,v^{\prime 2},\ \ v^{\prime\prime} + \tfrac{2g_u}{g}u^{\prime}v^{\prime} + \tfrac{g_v}{g}v^{\prime 2} = 0 @@ the same as 29g2, multiplied out
+a = V^u,\ b = g\,V^v:\ \ a^{\prime} = g_u\,b,\ \ b^{\prime} = -g_u\,a @@ u fixed, v = t
+g = R\sin\tfrac{u}{R},\ \ g_u = \cos\tfrac{u}{R} = \sin\varphi @@ φ the latitude
+\htmlClass{new}{\text{one lap: turned by } 2\pi\sin\varphi} @@ a whole turn less 2π(1 − sin φ), the cap’s area over R²
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·math3.4.1</span><span class="ph understand">understand</span>When is an arrow carried along a path, and what equation does the ruler give for it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29math35">
+  <h2 class="sthead"><span class="stno">29math35</span>A Ladder of Straight Strings</h2>
+  <p data-pid="81b4c9">Terry is on a broad grassy dome with a reel of string, pulled taut to make straightest paths, and a way to find the middle of a string. She wants to carry a short pointer along a winding path without any formula.</p>
+  <p data-pid="cca400">Ladder technique: <b>to carry a short arrow from A, with tip X₀, to a nearby point A₁ of the path, find the midpoint M of the straightest path from X₀ to A₁, run the straightest path from A through M on to twice the length of AM, reaching X₁; the arrow from A₁ to X₁ is the carried arrow, with an error that shrinks faster than the step; repeat, rung by rung, along the path.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: one rung">
+M = \text{midpoint of } X_0 A_1 @@ a taut string, halved
+X_1 \text{ on } AM \text{ beyond } M,\ \ |AX_1| = 2|AM| @@ the diagonal, doubled
+\text{flat: } M = \tfrac12(X_0 + A_1),\ \ X_1 = 2M - A @@ vectors
+\htmlClass{new}{X_1 - A_1 = X_0 - A} @@ the same arrow: a parallelogram
+  </pre>
+  <p data-pid="7fe2b0">On the flat plane it is exact: the diagonals of a parallelogram halve each other, so A, A₁, X₁, X₀ close up into one. On a curved surface the four sides are straightest paths and the figure only nearly closes; with many short rungs the errors add to the carried arrow of 29math34, a fact held in trust here. The ladder needs only straightest paths and midpoints, never the turning numbers, so it works in any space where straightest paths can be drawn.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·math3.5.1</span><span class="ph understand">understand</span>How does the ladder of straight strings carry an arrow, and why is each rung exact on a flat plane?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29math36">
+  <h2 class="sthead"><span class="stno">29math36</span>A Second Kept Number</h2>
+  <p data-pid="62b51c">Terry winds a taut string up a smooth vase. 29nav2 kept cos φ sin h along a great circle. On the vase, made by spinning a curve (29f2), let ρ be the reach from the axis and θ the angle between the string and the curve that was spun. Then ρ sin θ stays the same all along the string, so the string turns back where ρ falls to that value.</p>
+  <p data-pid="5c90d6">Write the spun ruler du² + ρ² dv² in true-angle form: with dt = du/ρ it is ρ²(dt² + dv²). This is one case of a ruler λ(du² + dv²) with λ = U(u) + V(v), a sum of a function of u alone and one of v alone. Second-number technique: <b>on a ruler (U(u) + V(v))(du² + dv²), along every straightest path U sin² θ − V cos² θ stays the same, θ being the angle from the u-direction; calling that number c, the path obeys du/√(U − c) = ± dv/√(V + c), two single totals.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: the kept number">
+\Lambda = \sqrt{\lambda(u^{\prime 2} + v^{\prime 2})} = 1 @@ speed 1
+(\lambda u^{\prime})^{\prime} = \tfrac{\lambda_u}{2}(u^{\prime 2} + v^{\prime 2}) = \tfrac{U^{\prime}}{2\lambda} @@ best-path (29g1), Λ = 1 put in after
+p = \lambda u^{\prime}:\ \ (p^2)^{\prime} = 2\lambda u^{\prime}\tfrac{U^{\prime}}{2\lambda} = U^{\prime}u^{\prime} = (U)^{\prime} @@ chains (13)
+p^2 = \lambda\cos^2\theta @@ √λ u′ = cos θ at speed 1
+\htmlClass{new}{p^2 - U = V\cos^2\theta - U\sin^2\theta \text{ is kept}} @@ λ = U + V
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: the vase and the sphere">
+U = \rho^2,\ V = 0:\ \ \rho^2\sin^2\theta \text{ kept} @@ the spun ruler
+\rho\sin\theta \text{ kept} @@ θ from the spun curve
+\htmlClass{new}{\text{sphere: } \rho = R\cos\varphi,\ \theta = h} @@ 29nav2’s cos φ sin h
+  </pre>
+  <p data-pid="1e9fc1">A spun surface keeps this number for a plain reason: turning about the axis keeps the ruler. The surprise is that some surfaces with no such turning keep one too. The egg shape with three different axes is one; in a suitable choice of coordinates its ruler takes this form, a fact held in trust here, and its straightest paths come out of the two totals.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·math3.6.1</span><span class="ph understand">understand</span>What number is kept along every straightest path when the ruler is a sum of a function of each coordinate times the flat ruler, and how does that find the paths?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29math37">
+  <h2 class="sthead"><span class="stno">29math37</span>Which Rulers and Bends Make a Surface?</h2>
+  <p data-pid="9a1e6d">Sarah is sent a design for a bent sheet: the flat ruler du² + dv², so nothing stretches, and a bending grid with L = N = 1, M = 0, bending like a ball both ways. It cannot be made: by 29e4 the flat ruler has surface bend 0, but this grid gives (LN − M²)/(EG − F²) = 1. A second design keeps N = M = 0 and lets L = v. That passes the first check, since LN − M² = 0, and still fails.</p>
+  <p data-pid="423640">Along a patch, n has length 1, so n_u and n_v lie along the surface; their parts are read off by n_u · r_u = −L, n_u · r_v = −M, and the same for v. Take coordinates with F = M = 0. Fit technique: <b>a ruler and a bending grid come from a surface only if, first, (LN − M²)/(EG − F²) equals the surface bend computed from the ruler alone (29e4), and second, where F = M = 0, L_v = ½E_v(L/E + N/G) and N_u = ½G_u(L/E + N/G).</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: the second check">
+n_u = -\tfrac{L}{E}\,r_u,\ \ n_v = -\tfrac{N}{G}\,r_v @@ n · n = 1; F = M = 0
+(r_{uu})_v = (r_{uv})_u @@ mixed slopes agree (28d)
+n\cdot r_{uuv} = L_v - n_v\cdot r_{uu} = L_v - \tfrac{N}{G}\tfrac{E_v}{2} @@ r_uu · r_v = F_u − ½E_v (29e4)
+n\cdot r_{uvu} = M_u - n_u\cdot r_{uv} = \tfrac{L}{E}\tfrac{E_v}{2} @@ r_uv · r_u = ½E_v
+\htmlClass{new}{L_v = \tfrac12 E_v\big(\tfrac{L}{E} + \tfrac{N}{G}\big)} @@ the two lines are equal; N_u the same way
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: designs and a ring">
+E = G = 1,\ L = v:\ \ L_v = 1 \ne 0 @@ Sarah’s second design fails
+E = G = 1,\ L = \tfrac1r,\ N = 0:\ \ \text{both checks pass} @@ a tube of radius r
+\text{ring: } (\rho z^{\prime})^{\prime} = \rho\rho^{\prime}\big(L + \tfrac{z^{\prime}}{\rho}\big) @@ 29o3: E = 1, G = ρ², N = ρz′
+\htmlClass{new}{\rho z^{\prime\prime} = \rho\rho^{\prime}(\rho^{\prime}z^{\prime\prime} - z^{\prime}\rho^{\prime\prime})} @@ true, since ρ′ρ″ = −z′z″ and ρ′² + z′² = 1
+  </pre>
+  <p data-pid="56848f">Without F = M = 0 the same steps give two longer equations, with the turning numbers of 29math34 in place of the E_v/2E terms. That the checks are also enough, so that on a patch with no holes every ruler and bending grid passing them comes from a surface, fixed up to a slide and a turn, is held in trust here.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·math3.7.1</span><span class="ph understand">understand</span>What two checks must a ruler and a bending grid pass to come from a real surface, and where does the second one come from?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29math38">
+  <h2 class="sthead"><span class="stno">29math38</span>Moves to Watch Out For</h2>
+  <p data-pid="bd7fc0">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the uphill arrow’s parts are } (f_u, f_v)\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only on a flat ruler; raise the reading with the undone grid (29math32)
+\text{true-angle coordinates read lengths true}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only angles; every step is scaled by λ, which changes from place to place (29math31)
+\text{spread} = f_{uu} + f_{vv} \text{ in any coordinates}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the ruler weighs the flux: (1/W) Σ ∂_i(W g^{ij} ∂_j f) (29math33)
+\text{a carried arrow comes home unchanged}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; round a loop it comes back turned; round a circle of latitude by 2π sin φ (29math34)
+\text{a few long rungs carry the arrow well}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; each rung only nearly closes on a curved surface; shorter rungs shrink the error (29math35)
+\text{any ruler with any bending grid makes a sheet}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it must pass the bend check and the mixed-slope check (29math37)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·math3.8.1</span><span class="ph understand">understand</span>Which move above takes the partial slopes of a function as its uphill arrow, and what must be done to them first?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">29·math3.9.1</span><span class="tagq">do</span>Find the turning numbers of the half-plane ruler, and write the equations of its straightest paths.</div>
+  <div class="chq"><span class="chid">29·math3.9.2</span><span class="tagq">make</span>Make a true-angle chart of a cylinder and of a cone, and say what the scale is at each point.</div>
+  <div class="chq"><span class="chid">29·math3.9.3</span><span class="tagq">converse</span>A straightest path has its velocity carried. Is every path whose velocity keeps a fixed length a straightest path? Say what more is needed.</div>
+  <div class="chq"><span class="chid">29·math3.9.4</span><span class="tagq">edge</span>Carry an arrow round a small loop on a surface and say how the angle it comes back turned by relates to the total bend inside, when the loop shrinks to a point.</div>
+  <div class="chq"><span class="chid">29·math3.9.5</span><span class="tagq">open</span>Which rulers on a closed surface keep a second number along straightest paths that is a polynomial of higher degree in the velocity? Choose a ruler and say what you would have to show.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r29math2.html">← 29·math2 · how do you fill space or a dome with faces?</a><a href="r29math4.html">29·math4 · what can cross-ratios measure? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="b13457">True-angle coordinates are <b>isothermal</b> or <b>conformal coordinates</b>, and the heading chart is the <b>Mercator projection</b>. Lowering and raising are <b>lowering and raising indices</b>, the <b>musical isomorphisms</b> written ♭ and ♯; the raised reading of the partial slopes is the <b>gradient</b> on a Riemannian surface. The surface spread is the <b>divergence</b>, and the spread of the uphill arrow is the <b>Laplace-Beltrami operator</b>, with W the square root of the <b>determinant of the metric</b>. The turning numbers are the <b>Christoffel symbols</b>; a carried arrow is <b>parallel transport</b> by the <b>Levi-Civita connection</b>; the straightest-path equation is the <b>geodesic equation</b>, and the turn an arrow brings home from a loop is <b>holonomy</b>. The ladder of strings is <b>Schild’s ladder</b>. A ruler (U + V)(du² + dv²) makes a <b>Liouville surface</b>; the kept ρ sin θ is <b>Clairaut’s relation</b>, and a kept number is a <b>first integral</b>. The two checks are the <b>Gauss equation</b> and the <b>Codazzi-Mainardi equations</b>, together the <b>Gauss-Codazzi equations</b>; that they suffice is <b>Bonnet’s fundamental result</b> for surfaces.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="2c84c3">Gerardus Mercator drew his chart in 1569. Carl Friedrich Gauss found true-angle coordinates for surfaces given by power sums in 1822; Arthur Korn in 1914 and Leon Lichtenstein in 1916 proved they exist far more widely. Eugenio Beltrami wrote the spread on a curved surface in 1864. Elwin Bruno Christoffel introduced the turning numbers in 1869, and Tullio Levi-Civita defined parallel transport in 1917. Alfred Schild described his ladder in lectures around 1970, and it was printed in the book Gravitation by Misner, Thorne and Wheeler in 1973. Alexis Clairaut found the kept product on spun surfaces in 1733; Carl Jacobi solved the straightest paths of the egg shape with three axes in 1838 and 1839; Joseph Liouville described the surfaces now named after him in 1846. Gauss gave the bend check in 1827; Karl Peterson found the second check in 1853, Gaspare Mainardi in 1856 and Delfino Codazzi in 1868; Pierre Ossian Bonnet showed in 1867 that the checks suffice.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

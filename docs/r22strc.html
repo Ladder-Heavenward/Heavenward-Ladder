@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>22·strc · How Do Repeated Corrections Settle a Structure?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r22stat4.html">← 22·stat4 how do you watch a process for trouble?</a><a href="r22concl.html">next: 22·∎ a total is where the running totals settle →</a></p>
+  <div class="tags"><span class="tag vcls">beams and frames</span><span class="tag strc">22·strc · structural engineering</span></div>
+  <h1>How Do Repeated Corrections Settle a Structure?</h1>
+  <p data-pid="10e1dd">How do repeated corrections settle a structure? A beam on two supports, or a truss with just enough bars, is solved by balance alone (12strc2, 18strc4). Put a third post under a deck joist, or cast a floor beam solid into its walls, and balance runs out: there are more unknown pushes than balance can find, the case 12·strc’s cellar named and set aside. This page finds them from how the beam bends. It takes a support away and asks what push puts it back; it writes one line for each support of a beam over many; it turns a stiff joint and asks what that costs each member; then it locks every joint and lets them go in turn, sharing and carrying moments until the corrections die away as a geometric sum (15i, 22d). Last, water on a flat roof sags it, the sag holds more water, and the same sum says when that settles and when it runs away. It uses 16strc24’s sag, 16strc25’s areas and 22a’s settling.</p>
+  <p class="gesture" data-pid="440818">Balance gives too few equations, so ask the beam for the rest: wherever it is held, its sag or its turn there is fixed, and the bending must agree with that. Guess, find the misfit, and put in the force that cancels it. When each correction disturbs a neighbour by a fixed share of itself, the corrections form a geometric sum, and they settle exactly when that share is below one.</p>
+</header>
+
+<section class="class step" data-step="22strc1">
+  <h2 class="sthead"><span class="stno">22strc1</span>Take a Support Away, Then Put It Back</h2>
+  <p data-pid="48bd56">Jean’s deck has a joist 6 m long resting on three posts, one at each end and one in the middle, and carrying 1.5 kN on each metre. Balance gives two equations, up and down and turning, for three unknown pushes (12strc2). So she takes the middle post away on paper. The joist is then one span of 6 m, and its middle sags by 16strc24’s amount. Then she pushes the middle back up with an unknown force R until it is level with the posts again.</p>
+  <pre class="lines" data-k="ember" data-label="any joist of two equal spans L, even load w">
+s_w = \tfrac{5w(2L)^4}{384\,EI} @@ post taken away (16strc24)
+s_R = \tfrac{R(2L)^3}{48\,EI} @@ the push R alone, lifting
+s_R = s_w @@ the post does not move
+\htmlClass{new}{R = \tfrac54\,wL} @@ five quarters of one span’s load
+  </pre>
+  <p data-pid="50c302">The second row comes from 16strc25. Under a push at its middle the joist stays level there, by symmetry, so each half is a plank held level at the middle with R/2 at its far end, and that end moves by (R/2)L³/3EI. With L = 3 m and w = 1.5 kN/m, the middle post takes 5.6 kN of the 9 kN; cutting the joist into two separate spans would have given it only 4.5.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s joist">
+R = 1.25 \times 1.5 \times 3 \approx 5.6 \text{ kN} @@ middle post
+\tfrac{9 - 5.6}{2} \approx 1.7 \text{ kN} @@ each end post
+\htmlClass{new}{M_{\text{mid}} = \tfrac{wL^2}{8} \approx 1.7 \text{ kN m}} @@ hogging, over the middle post
+  </pre>
+  <p data-pid="47c8cc">From here on, a support that balance cannot account for is a <i>spare support</i>, and its push a <i>spare force</i>. Each spare support gives one gap to close, so the count of spare supports is the count of equations to add. Release technique: <b>take away each spare support, find the gap that opens there under the load, find the gap each spare force alone would close, and choose the spare forces so that every gap is closed; one spare support gives one equation, several give one equation each, solved together.</b> Many equations at once wait for rung 27; this page keeps to one or two, or to chains in which each equation touches only its neighbours.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·strc.1.1</span><span class="ph understand">understand</span>Why does a beam with a spare support need more than balance, and how does closing the gap at the removed support give the missing force?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22strc2">
+  <h2 class="sthead"><span class="stno">22strc2</span>Three Moments in a Row</h2>
+  <p data-pid="a42eb9">Evita’s footbridge deck runs over four supports, with spans of 4, 5 and 4 m, and carries 20 kN on each metre. Taking two posts away gives two gaps, each moved by both spare forces. There is a tidier cut. Cut the deck over each inner support instead, so every span is a simple beam (12strc), and put back the bending moment that was there as the unknown. The deck does not kink over a support, so the turn of the left span there must equal the turn of the right span.</p>
+  <pre class="lines" data-k="ember" data-label="any simple span L, stiffness EI">
+\text{even load } w:\ \text{each end turns } \tfrac{wL^3}{24\,EI} @@ C₁ of 16strc24
+\text{moment } M \text{ at one end: } \tfrac{ML}{3\,EI} \text{ there} @@ a triangle of M/EI (16strc25)
+\text{and } \tfrac{ML}{6\,EI} \text{ at the far end} @@ its balance point, a third along
+  </pre>
+  <p data-pid="f0c35b">Set the two turns at an inner support equal. With one stiffness throughout, the moments over that support and its two neighbours fall into one line, and the stiffness cancels.</p>
+  <pre class="lines" data-k="ember" data-label="supports A, B, C; spans L₁, L₂; hogging taken as negative">
+M_A L_1 + 2M_B(L_1 + L_2) + M_C L_2 @@ turns at B agree
+= -\tfrac{w_1 L_1^3}{4} - \tfrac{w_2 L_2^3}{4} @@ even loads on each span
+\text{deck: } M_A = M_D = 0,\ M_B = M_C = M @@ free ends; the deck is symmetric
+2M \cdot 9 + 5M = -320 - 625 @@ the line at B
+\htmlClass{new}{M = -\tfrac{945}{23} \approx -41.1 \text{ kN m}} @@ over each inner support
+  </pre>
+  <p data-pid="512639">Alone, the middle span would bend 62.5 kN m at its middle (12strc5’s wL²/8). Held by its neighbours it bends only 62.5 − 41.1 ≈ 21.4 there: continuity moves bending from the middle of a span to its supports. Three-moment technique: <b>cut a continuous beam over each inner support and put back the bending moment there as an unknown; the beam does not kink at a support, so the turns of the two spans there agree, which links each moment to its two neighbours: M_A L₁ + 2M_B(L₁ + L₂) + M_C L₂ = −w₁L₁³/4 − w₂L₂³/4 for even loads and one stiffness, one line for each inner support.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·strc.2.1</span><span class="ph understand">understand</span>Why must the turns of two spans agree over an inner support, and how does that link each support’s moment to its neighbours’?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22strc3">
+  <h2 class="sthead"><span class="stno">22strc3</span>What It Costs to Turn a Joint</h2>
+  <p data-pid="f05bed">Randy’s concrete floor beam is cast solid into a wall at each end and runs over a column between them, with spans of 4 and 6 m, at 20 kN on each metre. The walls hold the ends from turning. The column stops the beam dropping but lets it turn. So there is one unknown: the turn θ of the beam over the column. From here on, a moment on the end of a member counts as positive when it turns that end clockwise.</p>
+  <p data-pid="27f20b">First, what does a turn cost? Hold the far end of a span from turning and put a moment M on the near end. The far end must stay level, so it takes a moment of its own, and footing 2’s end turns say how much.</p>
+  <pre class="lines" data-k="ember" data-label="any span L, far end held from turning">
+\tfrac{M_{\text{far}}\,L}{3\,EI} = \tfrac{M L}{6\,EI} @@ the far end stays level
+M_{\text{far}} = \tfrac M2 @@ half is carried over
+\theta = \tfrac{ML}{3\,EI} - \tfrac{M_{\text{far}}\,L}{6\,EI} = \tfrac{ML}{4\,EI} @@ the near end’s turn
+\htmlClass{new}{M = \tfrac{4EI}{L}\,\theta} @@ the cost of a turn
+\text{far end on a pin: } M = \tfrac{3EI}{L}\,\theta @@ nothing carried over
+  </pre>
+  <p data-pid="471f82">From here on, the moments that a member’s own load leaves on its ends when both ends are held level are its <i>held-end moments</i>. For an even load they are wL²/12 at each end, since the two end turns of footing 2 must then cancel, and wL²/8 at the held end of a span pinned at the other, which is footing 1’s answer at its level middle post. Each member end’s moment is its held-end moment plus what the turns cost.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s beam, one stiffness EI">
+M_{BA} = \tfrac{4EI}{4}\theta + \tfrac{20 \cdot 16}{12} = EI\theta + 26.7 @@ left span at the column
+M_{BC} = \tfrac{4EI}{6}\theta - \tfrac{20 \cdot 36}{12} = \tfrac23 EI\theta - 60 @@ right span at the column
+M_{BA} + M_{BC} = 0:\ EI\theta = 20 @@ the joint balances
+\htmlClass{new}{M_{BA} = 46.7,\ M_{AB} = -16.7,\ M_{CB} = 66.7} @@ kN m; walls get the half carries
+  </pre>
+  <p data-pid="86ca20">Turn-a-joint technique: <b>each member end’s moment is its held-end moment plus 4EI/L times its own turn plus 2EI/L times its far end’s turn, or 3EI/L times its own turn when the far end is on a pin; write that for every member, make the moments at each free joint balance, and solve for the turns.</b> A frame that can sway takes the sideways shift Δ as one more unknown, and each column end loses 6EIΔ/L².</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·strc.3.1</span><span class="ph understand">understand</span>Why does a moment on one end of a span with its far end held bring half of itself to the far end, and how do the joint turns become the unknowns?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22strc4">
+  <h2 class="sthead"><span class="stno">22strc4</span>Lock Every Joint, Then Let Go in Turn</h2>
+  <p data-pid="ee12d4">Back to Evita’s deck (footing 2), and this time with no equations to solve. Lock B and C so they cannot turn. Each span then carries its held-end moments: the end spans, pinned at A and D, carry 20 · 16/8 = 40 kN m at B and at C; the middle span carries 20 · 25/12 ≈ 41.7 at each end. At B these pull opposite ways and do not balance: 1.7 is left over.</p>
+  <p data-pid="010eb7">Release B and C together, Hardy Cross’s way. Each turns until it balances, and the left-over moment is shared among its members in proportion to their cost of turning (footing 3): 3EI/4 for the end span, pinned at its far end, and 4EI/5 for the middle span. The middle span’s share carries half of itself to the far joint, which is locked again; that carry is the next round’s left-over, and it comes back the same way.</p>
+  <pre class="lines" data-k="ember" data-label="this page: shares and carries at B">
+\tfrac34 : \tfrac45 = 15 : 16 @@ shares by cost of turning
+\tfrac12 \cdot \tfrac{16}{31} = \tfrac{8}{31} \approx 0.26 @@ each round’s share of the last
+1.67\big(1 + 0.26 + 0.26^2 + \cdots\big) @@ all the corrections at B
+= \tfrac{1.67}{1 - 8/31} \approx 2.25 @@ a geometric sum (22d)
+\htmlClass{new}{M_B = 40 + \tfrac{15}{31} \cdot 2.25 \approx 41.1} @@ kN m: footing 2’s answer
+  </pre>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>round</th><th>balanced at B, kN m</th><th>carried back to B</th></tr>
+    <tr><th>1</th><td>1.667</td><td>0.430</td></tr>
+    <tr><th>2</th><td>0.430</td><td>0.111</td></tr>
+    <tr><th>3</th><td>0.111</td><td>0.029</td></tr>
+    <tr><th>4</th><td>0.029</td><td>0.007</td></tr>
+    <tr><th>sum</th><td>2.24</td><td></td></tr>
+  </table></div>
+  <p data-pid="b4fa6e">It always settles. The shares at a joint add up to its left-over, and each carry is half a share, so the carries leaving a joint add up to at most half its left-over. Added over all the joints, the left-overs at least halve every round: 22h2’s pull-together with k = ½. Lock-and-release technique: <b>lock every joint and take each member’s held-end moments; then, round after round, release each joint, share what is left over among its members in proportion to their cost of turning, 4EI/L, or 3EI/L toward a pin, and carry half of each share to the member’s far end; the left-overs shrink by a share below one each round, so the corrections form a geometric sum and settle at the answer of footing 3.</b> Designers stop when the carries fall below what the loads are known to, which takes few rounds.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·strc.4.1</span><span class="ph understand">understand</span>Why does each round of locking and releasing leave a smaller left-over than the last, and what sum do the corrections at one joint form?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22strc5">
+  <h2 class="sthead"><span class="stno">22strc5</span>Water That Makes Room for More Water</h2>
+  <p data-pid="a2a6e6">Claire’s workshop has a nearly flat roof on steel joists 10 m long and 1.2 m apart. In a storm a drain blocks and 20 mm of water stands on the roof. Each joist carries that water as an even load and sags by 16strc24’s amount. But the sag is a hollow, more water runs in to fill it, that water sags the joist further, and the hollow deepens.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the first sag, EI = 4000 kN m²">
+w_0 = 9.81 \times 1.2 \times 0.02 \approx 0.235 \text{ kN/m} @@ water on one joist
+\htmlClass{new}{s_0 = \tfrac{5 w_0 L^4}{384\,EI} \approx 7.7 \text{ mm}} @@ 16strc24
+  </pre>
+  <p data-pid="d44b2b">A hollow of middle depth s holds about two thirds of s of water, spread across the span: a parabola’s area is two thirds of its box (16c). That water sags the joist by a fixed share r of s, and the extra sag holds more water in turn.</p>
+  <pre class="lines" data-k="ember" data-label="any joist, span L, spacing a, water weighing γ per m³">
+\text{extra load} \approx \tfrac23\,\gamma a s @@ the hollow’s water
+\text{extra sag} \approx \tfrac{5 \cdot \tfrac23 \gamma a s L^4}{384\,EI} = r\,s @@ 16strc24 again
+r \approx \tfrac{\gamma a L^4}{115\,EI} @@ 
+\htmlClass{new}{s = s_0(1 + r + r^2 + \cdots) = \tfrac{s_0}{1 - r}} @@ when r < 1 (15i, 22d)
+  </pre>
+  <p data-pid="614c7e">The two thirds treats the hollow’s water as even, and the true hollow holds more of it near the middle. Drawing the sag as a sine curve replaces 115 by π⁴ ≈ 97; rung 32 carries that reckoning. With it, Claire’s joists have r ≈ 0.30, and the sag settles at 1.43 times the first. A lighter joist sags more and gains water faster. At r = 1 the sum passes every ceiling (22d2): the roof sags until it fails, however little rain began it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two joists, r = γaL⁴/(π⁴EI)">
+EI = 4000:\ r \approx 0.30,\ s \approx \tfrac{7.7}{0.70} \approx 11 \text{ mm} @@ 
+EI = 1600:\ r \approx 0.76,\ s \approx \tfrac{19.2}{0.24} \approx 78 \text{ mm} @@ 
+\htmlClass{new}{EI > \tfrac{\gamma a L^4}{\pi^4} \approx 1210 \text{ kN m}^2} @@ or the sags run away
+  </pre>
+  <p data-pid="7f818a">Ponding technique: <b>water on a flat roof sags it and the hollow holds more water, so each sag adds a fixed share r of itself, about γaL⁴/(π⁴EI) for a joist of span L at spacing a; the sags form a geometric sum that settles at the first sag over 1 − r when r is below one and runs away when it is not, so a flat roof needs EI above γaL⁴/π⁴ whatever the rain, and well above it for a small multiplier.</b> The girders that carry the joists sag too and add their share, so designers check the two together, slope or camber the roof toward its drains, and give every low area an overflow outlet set above the drain.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·strc.5.1</span><span class="ph understand">understand</span>Why does water on a flat roof sag it by a geometric sum, and why does the stiffness needed not depend on how much rain falls?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22strc6">
+  <h2 class="sthead"><span class="stno">22strc6</span>Moves to Watch Out For</h2>
+  <p data-pid="af7c44">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the middle post takes half of each span}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; closing the gap gives five quarters of one span’s load, not one (22strc1)
+\text{over a support, each span bends alone}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the turns of the two spans agree there; that is the missing equation (22strc2)
+\text{a held far end takes the whole moment}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it takes half, and the near end’s turn costs 4EI/L (22strc3)
+\text{share a joint’s left-over by lengths}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; share by the cost of turning, 4EI/L, or 3EI/L toward a pin (22strc4)
+\text{stop after the first release}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; legal once the carries are small; each round cuts them only by its share (22strc4)
+\text{twice the rain, twice the danger}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; r does not depend on the rain; at one or above the roof runs away whatever falls (22strc5)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·strc.6.1</span><span class="ph understand">understand</span>Which move above judges a flat roof’s danger by how much rain falls, and what share decides whether its sags settle?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">22·strc.7.1</span><span class="tagq">do</span>Choose a continuous beam over three spans of your own lengths and loads, find the moments over its inner supports by the three-moment line, and check them by locking and releasing joints until the carries are small.</div>
+  <div class="chq"><span class="chid">22·strc.7.2</span><span class="tagq">make</span>Make up a beam on three supports whose spare support is not at the middle, and find the spare force by closing the gap there.</div>
+  <div class="chq"><span class="chid">22·strc.7.3</span><span class="tagq">converse</span>The right moments in a continuous beam balance every joint. Decide whether a set of moments that balances every joint must be the right one, and give a reason.</div>
+  <div class="chq"><span class="chid">22·strc.7.4</span><span class="tagq">edge</span>Say what happens to the shares, the carries and the speed of settling when one member at a joint is far stiffer than the others, and what happens to a roof’s sag as its share in ponding comes close to one.</div>
+  <div class="chq"><span class="chid">22·strc.7.5</span><span class="tagq">open</span>A roof that ponds is checked joist by joist and girder by girder. Say what would be needed to judge a roof whose deck, joists and girders all sag together under water, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r22stat4.html">← 22·stat4 · how do you watch a process for trouble?</a><a href="r22concl.html">22·∎ · a total is where the running totals settle →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="eb6c6f">Taking spare supports away and closing the gaps is the <b>force method</b> or <b>flexibility method</b>; a spare support or spare force is a <b>redundant</b>, closing the gap a <b>compatibility condition</b>, and the count of spare supports the <b>degree of static indeterminacy</b>; such a structure is <b>statically indeterminate</b>. A beam over many supports is a <b>continuous beam</b>, and the line of footing 2 is Clapeyron’s <b>three-moment equation</b>. Footing 3 is the <b>slope-deflection method</b>: 4EI/L is the <b>rotational stiffness</b> of a member end, the half the <b>carry-over factor</b>, the held-end moments the <b>fixed-end moments</b>, and the sideways shift <b>sidesway</b>. Locking and releasing is the <b>moment distribution method</b>, or the <b>Hardy Cross method</b>; the shares are <b>distribution factors</b> and the left-over the <b>unbalanced moment</b>. Water that gathers in its own sag is <b>ponding</b>; the share r is the <b>flexibility constant</b>, written C_p for the joists and C_s for the girders that carry them, and 1/(1 − r) the <b>amplification factor</b>. The overflow outlet is a <b>secondary drain</b> or <b>scupper</b>, and a beam built with a slight upward bow is <b>cambered</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="90c173">Émile Clapeyron published the three-moment equation in 1857. James Clerk Maxwell in 1864 and Otto Mohr in 1874 set out the way of finding spare forces from the gaps they close. Axel Bendixsen in 1914 and George Maney in 1915 wrote member end moments in terms of joint turns. Hardy Cross published moment distribution in 1930, and it was the everyday way of working out building frames until computers took over the many equations. Frank Marino gave the check for ponding of joists and girders together in 1966, and it entered the American steel design rules.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

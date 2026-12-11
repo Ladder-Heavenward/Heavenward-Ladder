@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>22·math · Can a Stack of Books Lean Out Forever?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r22logi3.html">← 22·logi3 when should the old lorry be replaced?</a><a href="r22math2.html">next: 22·math2 can a weight show a goal is out of reach? →</a></p>
+  <div class="tags"><span class="tag vcls">analysis and calculus</span><span class="tag math">22·math · mathematics</span></div>
+  <h1>Can a Stack of Books Lean Out Forever?</h1>
+  <p data-pid="c3fdd6">Can a stack of books lean out forever? Randy stacks books at the edge of a table, each pushed out as far as it will go without the stack tipping. With four books the top one is clear of the table, and with enough books any lean at all can be had. The reason is 22d3’s harmonic sum, which passes every ceiling however slowly it climbs. This page stacks books, sends an ant along a rope that keeps stretching, carries fodder across a waste, adds counts weighted by shrinking chances, proves that no searcher of a line beats nine, fills a horn with paint it cannot cover, and asks again why the night is dark.</p>
+  <p class="gesture" data-pid="b9318b">Find the endless sum hiding in the question. If its pieces shrink like 1/n, it passes every ceiling, and the goal is reached, though slowly. If they shrink like the powers of a fixed ratio, it settles, and the goal has a limit. Then ask which assumption made the sum endless, and what happens when it is cut short.</p>
+</header>
+
+<section class="class step" data-step="22math1">
+  <h2 class="sthead"><span class="stno">22math1</span>Books That Lean Out Forever</h2>
+  <p data-pid="781bb3">Randy has a pile of equal books, each one unit long, and wants the top book to reach as far past the table’s edge as it can. He builds from the top down. The top book can sit on the second with its middle right over the second’s edge, and no further: past that, the tipping technique (15phys6) says it falls.</p>
+  <p data-pid="9f4c59">Then the top two books, as one load, sit on the third with their joint balance point over the third’s edge, and so on down. Measure from the right edge of book k + 1, the one under the top k. The top k books balance at 0. Book k + 1 has its own middle half a unit in. The balance formula (12phys5) gives the balance of all k + 1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one book more under the stack">
+\text{top } k \text{ books: balance at } 0 @@ over the edge below (15phys6)
+\text{book } k + 1:\ \text{middle at } -\tfrac12 @@ half a unit in
+\tfrac{k \cdot 0 + 1 \cdot (-\frac12)}{k + 1} = -\tfrac{1}{2(k + 1)} @@ weighted average (12phys5)
+\htmlClass{new}{\text{book } k + 1 \text{ juts } \tfrac{1}{2(k + 1)} \text{ past the next}} @@ set that balance over the next edge
+  </pre>
+  <p data-pid="2f1ecc">So the top book juts out ½ past the second, the second ¼ past the third, the third ⅙ past the fourth. With n books on the table the lean is half the harmonic sum.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s leans">
+\tfrac12\big(1 + \tfrac12 + \tfrac13 + \tfrac14\big) = \tfrac{25}{24} @@ four books: clear of the table
+\tfrac12 H_{31} \approx 2.01 @@ thirty one books: two lengths
+\tfrac12 H_{227} \approx 3.002 @@ three lengths need 227
+\htmlClass{new}{\tfrac12 H_n \text{ passes every ceiling}} @@ the grouping technique (22d3)
+  </pre>
+  <p data-pid="377653">Lean-out technique: <b>with one block on each level, the top k blocks balance on the edge of the block below them, so that block juts 1/(2(k + 1)) past the next; the whole lean of n blocks is half the harmonic sum, which passes every ceiling, so any lean can be had, at a count of blocks that grows like e to twice the lean (22f4).</b> No stack with one block on each level leans further. With several blocks side by side on some levels, used as counterweights, far more lean is possible for the same count.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·math.1.1</span><span class="ph understand">understand</span>Why does each block in the leaning stack jut out by a smaller share than the one above it, and why can the lean still pass any length?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22math2">
+  <h2 class="sthead"><span class="stno">22math2</span>An Ant on a Stretching Rope</h2>
+  <p data-pid="1a527f">Jean pegs out a rubber rope 1 m long. An ant sets off from one end at 1 cm each second. At the end of every second Jean stretches the rope evenly by another metre. The rope runs away far faster than the ant walks. Does the ant ever reach the far end?</p>
+  <p data-pid="bac358">Watch the share of the rope behind the ant, not the distance. An even stretch carries the ant with the rubber under its feet, so the share behind it does not change. In second k the rope is k metres long, so the ant adds a share of 1/(100k). The shares add.</p>
+  <pre class="lines" data-k="ember" data-label="this page: shares of the rope">
+\text{second } k:\ \tfrac{1 \text{ cm}}{k \text{ m}} = \tfrac{1}{100k} @@ the share walked
+\text{after } n \text{ seconds: } \tfrac{1}{100}\,H_n @@ stretching keeps shares
+H_n \ge 100 \Rightarrow \text{arrived} @@ a whole share of one
+\htmlClass{new}{n \approx e^{100 - \gamma} \approx 1.5 \times 10^{43} \text{ s}} @@ Hₙ is about ln n + γ (22f4)
+  </pre>
+  <p data-pid="39dbb1">From here on, a <i>stretch share</i> is the share of an evenly stretching path that a walker covers in one step. Stretch-share technique: <b>on a path that stretches evenly, add the stretch shares, not the distances, since stretching keeps shares; the walker arrives exactly when the shares add to one, so when they shrink like 1/n the sum wanders and arrival is certain, however slow.</b></p>
+  <p data-pid="2db61d">The ant arrives, after some ten million million million million times the age of the universe. Change the rule and it need not. If Jean doubled the rope each second, the shares would be 1/(100 · 2ᵏ⁻¹), a geometric sum (15i) that settles at 2/100: the ant would never get past one fiftieth of the way.</p>
+<div class="eqline c6" data-tex="\textstyle\sum_{k \ge 1} \tfrac{1}{100 \cdot 2^{k-1}} = \tfrac{2}{100} &lt; 1"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·math.2.1</span><span class="ph understand">understand</span>Why does a path that stretches evenly call for adding shares rather than distances, and what decides whether the walker ever arrives?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22math3">
+  <h2 class="sthead"><span class="stno">22math3</span>Fodder Carried Ahead, and a Load to Market</h2>
+  <p data-pid="a4e1a9">17logi22 carried fodder ahead in stages: a mule with n loads, eating as it walks, reaches 1 + 1/3 + 1/5 + ⋯ + 1/(2n − 1) spans, because each stretch is walked once more for every load still to move. That page fenced the reach by logs. Rung 22 sees at once that it has no ceiling: each piece is more than half the matching piece of the harmonic sum.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the reach has no ceiling">
+\tfrac{1}{2k - 1} > \tfrac{1}{2k} = \tfrac12 \cdot \tfrac1k @@ piece by piece
+R_n > \tfrac12 H_n @@ comparison (22e1)
+\htmlClass{new}{R_n \text{ passes every ceiling}} @@ the grouping technique (22d3)
+  </pre>
+  <p data-pid="a93585">Mike’s question is the other way round. He has 3000 apples to take to a market 1000 km away. His mule carries at most 1000 apples and eats one apple for each kilometre it walks, loaded or not. How many apples can reach the market?</p>
+  <p data-pid="468d7c">While three loads are left, each kilometre is walked five times, so the pile falls by five apples a kilometre; after 200 km it is down to two loads, and he leaves no part load behind. Then each kilometre is walked three times, until one load is gone. Then one walk to the end.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s apples">
+3000 \to 2000:\ \tfrac{1000}{5} = 200 \text{ km} @@ five walks a kilometre
+2000 \to 1000:\ \tfrac{1000}{3} = 333\tfrac13 \text{ km} @@ three walks a kilometre
+1000 - 200 - 333\tfrac13 = 466\tfrac23 \text{ km left} @@ one walk
+\htmlClass{new}{1000 - 466\tfrac23 = 533\tfrac13 \text{ apples}} @@ reach the market
+  </pre>
+  <p data-pid="e9f413">Staged-carry technique: <b>with n full loads, each stretch costs one walk for every load still to move and one back for every load but the last, so the reach 1 + 1/3 + ⋯ + 1/(2n − 1) passes every ceiling; over a fixed distance, move the pile forward until it falls by one whole load, then go on with one load fewer, and what arrives is one load less the last stretch.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·math.3.1</span><span class="ph understand">understand</span>Why must the reach of carrying in stages pass every ceiling, and how is the amount that arrives over a fixed distance found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22math4">
+  <h2 class="sthead"><span class="stno">22math4</span>Counts Weighted by a Shrinking Chance</h2>
+  <p data-pid="ad83b9">Claire tosses a fair coin until the first head. The first head comes on toss k with chance (½)ᵏ: k − 1 tails, then a head. On average, how many tosses does she make? The mean (22stat3) is each count times its chance, added.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the average wait for a head">
+S = 1 \cdot \tfrac12 + 2 \cdot \tfrac14 + 3 \cdot \tfrac18 + \cdots @@ counts times chances
+\tfrac12 S = 1 \cdot \tfrac14 + 2 \cdot \tfrac18 + \cdots @@ half, shifted one place
+S - \tfrac12 S = \tfrac12 + \tfrac14 + \tfrac18 + \cdots = 1 @@ pair off: a geometric sum (15i)
+\htmlClass{new}{S = 2} @@ two tosses on average
+  </pre>
+  <p data-pid="58ff80">From here on, a <i>count-and-power sum</i> is a sum of pieces k · rᵏ: a count times a power. Subtract r times it from itself, shifted one place, and the counts differ by 1 in every pair. Do it on a finite sum first, so nothing is moved that might not settle.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the general count-and-power sum">
+S_n = \textstyle\sum_{k=1}^{n} k\,r^k @@ 
+S_n - rS_n = r + r^2 + \cdots + r^n - n\,r^{n+1} @@ one place apart
+S_n = \tfrac{r(1 - r^n)}{(1 - r)^2} - \tfrac{n\,r^{n+1}}{1 - r} @@ the finite sum (15i), r ≠ 1
+|r| < 1:\ n\,r^{n+1} \to 0 @@ standard sequences (22h2)
+\htmlClass{new}{\textstyle\sum_{k \ge 1} k\,r^k = \tfrac{r}{(1 - r)^2}} @@ r = ½ gives 2
+  </pre>
+  <p data-pid="c91c6a">Shift-and-subtract technique: <b>to add pieces k · rᵏ, subtract r times the sum from itself one place along; the pieces pair off into a geometric sum and one end piece, and for |r| < 1 the end piece heads to 0, so Σ k rᵏ = r/(1 − r)².</b> A fair die thrown until the first six waits Σ k (5/6)ᵏ⁻¹(1/6) = (1/6) · 36 = 6 throws on average.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·math.4.1</span><span class="ph understand">understand</span>How does subtracting a shifted copy turn a sum of counts times powers into a geometric sum, and what must the end piece do for the endless sum to settle?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22math5">
+  <h2 class="sthead"><span class="stno">22math5</span>No Searcher Beats Nine</h2>
+  <p data-pid="a0924e">In 17comp21 Sarah searched a fence in fog for a gate at least one metre away, on an unknown side. Turning points that double, swapping sides, kept her walk within nine times the distance to the gate. That page said that no plan does better, and left the proof. Rung 22 can give it.</p>
+  <p data-pid="495ae3">Take any plan that swaps sides each trip and goes further each time, with turning points x₁, x₂, x₃, …, and running totals Sₖ = x₁ + ⋯ + xₖ. The worst gate sits just past xₖ: she turns a hair short of it, makes trip k + 1 on the other side, and finds it on trip k + 2. Her walk over the distance tends to 1 + 2Sₖ₊₁/xₖ.</p>
+  <pre class="lines" data-k="ember" data-label="this page: if a plan did better than nine">
+S_{k+1} \le c\,x_k = c\,(S_k - S_{k-1}),\ c < 4 @@ every walk under 1 + 2c
+q_k = \tfrac{S_{k+1}}{S_k} > 1:\ \ q_k \le c - \tfrac{c}{q_{k-1}} @@ divide by Sₖ
+q - \big(c - \tfrac cq\big) = \tfrac{q^2 - cq + c}{q} > 0 @@ c² − 4c < 0: no root (8i4)
+q_k < q_{k-1}:\ \text{falls, floor } 1 @@ settles at some L (22a2)
+L \le c - \tfrac cL @@ limits keep ≤ (22a4)
+\htmlClass{new}{\text{but } L > c - \tfrac cL} @@ no such plan
+  </pre>
+  <p data-pid="293302">No-better-than-nine technique: <b>if a plan that swaps sides kept every walk under 1 + 2c times the distance with c < 4, the ratios of its running totals of turning points would fall forever and settle at a number q with q ≤ c − c/q, which has no answer; so some gate costs a walk of at least nine times its distance, less any margin you like.</b> Doubling reaches nine in the long run, so nine is the best.</p>
+  <p data-pid="f78413">A near cousin asks how to leave a forest of known shape when lost at an unknown spot, facing an unknown way: the shortest path sure to leave is known for a strip and a few other shapes, and for most shapes it is not known.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·math.5.1</span><span class="ph understand">understand</span>Why would a plan whose walks all stayed below nine times the distance force the ratios of its running totals to fall and settle, and why can they not settle?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22math6">
+  <h2 class="sthead"><span class="stno">22math6</span>A Horn You Can Fill but Not Paint</h2>
+  <p data-pid="c17a4b">Sarah makes glass horns on a lathe. Each is the curve y = 1/x, from x = 1 to x = b, spun about the floor, in decimetres; she makes them longer and longer. How much water does a horn hold, and how much paint does its outside need?</p>
+  <pre class="lines" data-k="ember" data-label="this page: the water inside">
+V = \textstyle\int_1^b \pi \cdot \tfrac{1}{x^2}\,dx @@ disc stack (21o1)
+= \pi\big(1 - \tfrac1b\big) @@ area-is-a-change (16c)
+\htmlClass{new}{V < \pi \text{ for every } b} @@ about 3.14 litres at most (16i)
+  </pre>
+  <p data-pid="95352e">For the skin, follow 21o4: the skin is how fast the volume grows as the solid swells. Lay paint outward to radius 1/x + t. That layer is t thick measured upright, and no thicker measured square to the glass, so the skin is at least the paint’s volume over t. The washer technique (21o2) gives the paint’s volume.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the paint outside">
+\textstyle\int_1^b \pi\Big(\big(\tfrac1x + t\big)^2 - \tfrac{1}{x^2}\Big)dx @@ washers (21o2)
+= 2\pi t \ln b + \pi t^2 (b - 1) @@ the log as an area (17a)
+\text{skin} \ge 2\pi \ln b + \pi t (b - 1) @@ divide by t
+\htmlClass{new}{\text{skin} \ge 2\pi \ln b \text{ : no ceiling}} @@ let t shrink; ln has none (17d1)
+  </pre>
+  <p data-pid="927c89">Thin-horn technique: <b>a solid spun from a curve of height f has volume from the area under π f² and skin at least the area under 2π f; when f is 1/x the first settles and the second passes every ceiling, so a solid can hold a finite volume inside a skin with no ceiling.</b> It is 22f2’s line between p = 2 and p = 1, met in a shape.</p>
+  <p data-pid="96fb6b">Fill the horn with π litres of paint, and its inside is painted, though no tin holds enough to paint the outside. There is no clash. The paint inside lies in a layer that thins to nothing far out, while a coat of fixed thickness t would need more width than the horn has past x = 1/t, where its radius falls below t.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·math.6.1</span><span class="ph understand">understand</span>How can a spun solid hold a finite volume inside a skin with no ceiling, and why does filling it not paint more than a coat could?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22math7">
+  <h2 class="sthead"><span class="stno">22math7</span>Shells of Stars That Hide Each Other</h2>
+  <p data-pid="cfd724">17phys55 cut space round the Earth into thin shells of stars, n stars in each unit of volume, each giving out light L. Every shell of thickness Δr sends the same light, nL Δr, so endless shells make a sum that passes every ceiling. That page said near stars hide those behind them. Rung 22 can put the hiding into the sum.</p>
+  <p data-pid="fa106c">A star of radius R hides a disc of area πR². A shell of thickness Δr holds n · 4πr²Δr stars spread over a sphere of area 4πr², so it hides a share p = nπR²Δr of whatever lies behind it. The light of shell k, counted outward, gets through k shells in front of it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: light that gets through">
+p = n\pi R^2\,\Delta r @@ share each shell hides
+\text{shell } k:\ n L\,\Delta r\,(1 - p)^k @@ k shells in front of it
+\textstyle\sum_{k \ge 0} nL\,\Delta r\,(1 - p)^k = \tfrac{nL\,\Delta r}{p} @@ geometric sum (15i)
+\htmlClass{new}{= \tfrac{L}{\pi R^2}} @@ the light of a star’s face
+  </pre>
+  <p data-pid="5cae9e">Hiding-shells technique: <b>if each shell hides a fixed share of what lies behind it, the light of endless equal shells becomes a geometric sum and settles, at the light a star sends through each unit of its face; so hiding alone does not darken the sky, and a dark sky needs the sum cut much sooner.</b></p>
+  <p data-pid="92fcf5">The cut is the distance light has had time to travel, about 1.4 × 10¹⁰ light years, against the 7 × 10²⁴ light years a line of sight runs before it meets a star (17phys55). Only the first few shells count, and they cover a tiny share of the sky.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the shells we can see">
+1 - (1 - p)^{k} \approx kp @@ p small
+kp \approx \tfrac{1.4 \times 10^{10}}{7 \times 10^{24}} @@ shells out to the light’s reach
+\htmlClass{new}{\approx 2 \times 10^{-15} \text{ of the sky}} @@ covered by stars
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·math.7.1</span><span class="ph understand">understand</span>How does letting near shells hide far ones turn the endless sum of equal shells into one that settles, and why does that still not make the sky dark?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22math8">
+  <h2 class="sthead"><span class="stno">22math8</span>Moves to Watch Out For</h2>
+  <p data-pid="99b5d2">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{each book juts less, so the lean has a limit}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the jut shrinks like 1/k, and half the harmonic sum has no ceiling (22math1)
+\text{the rope outruns the ant, so it never arrives}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; stretching keeps shares; the ant’s shares add like the harmonic sum (22math2)
+\textstyle\sum k\,r^k = \tfrac{r}{1 - r}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the shifted copy leaves a geometric sum still to be divided by 1 − r (22math4)
+\text{some clever plan searches in under nine}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; its running totals’ ratios would fall and settle where nothing can (22math5)
+\text{finite volume, so a finite skin}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the volume adds f², the skin adds f; under 1/x only one settles (22math6)
+\text{far stars are hidden, so the sky is dark}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; hiding makes the sum settle at a star’s face, still bright (22math7)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·math.8.1</span><span class="ph understand">understand</span>Which move above trusts shrinking pieces to give a total with a ceiling, and which test of this rung catches it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">22·math.9.1</span><span class="tagq">do</span>Find how many equal blocks a stack with one block on each level needs before its top block reaches past the table by four of its lengths, and check the count with the gap between the harmonic sum and the log.</div>
+  <div class="chq"><span class="chid">22·math.9.2</span><span class="tagq">make</span>Make a rule for stretching a path evenly under which the walker never arrives, and one under which it arrives, and say what in the sums of stretch shares decides it.</div>
+  <div class="chq"><span class="chid">22·math.9.3</span><span class="tagq">converse</span>Doubling keeps every search walk within about nine times the distance. Must every plan that does as well in the long run have turning points that grow by a factor near two far out? Argue from the falling ratios of running totals.</div>
+  <div class="chq"><span class="chid">22·math.9.4</span><span class="tagq">edge</span>Allow several blocks side by side on a level, as counterweights. Build a stack that leans further than the one with one block on each level and the same count of blocks, and say where its counterweights sit.</div>
+  <div class="chq"><span class="chid">22·math.9.5</span><span class="tagq">open</span>For stacks that may put several blocks on a level, the greatest lean is known only roughly as the count of blocks grows. Say what you would have to show to know the greatest lean exactly for a given count.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r22logi3.html">← 22·logi3 · when should the old lorry be replaced?</a><a href="r22math2.html">22·math2 · can a weight show a goal is out of reach? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="bf70a6">The leaning stack is the <b>block-stacking problem</b> or <b>book-stacking problem</b>, its one-per-level answer the <b>harmonic stack</b>, and the lean the <b>overhang</b>. The ant is the <b>ant on a rubber rope</b>. Carrying ahead in stages is the <b>jeep problem</b> (17logi2), and Mike’s market trip the <b>camel and bananas puzzle</b>. A count-and-power sum is an <b>arithmetico-geometric series</b>, and the coin’s wait is the mean of a <b>geometric distribution</b>. The search of a line is the <b>linear search problem</b> or <b>cow path problem</b>, and the forest version the <b>lost in a forest problem</b>. The horn is <b>Gabriel’s horn</b> or <b>Torricelli’s trumpet</b>, and the paint puzzle the <b>painter’s paradox</b>. The dark sky is <b>Olbers’ paradox</b>, and the share a shell hides is tied to the <b>mean free path</b> of a line of sight.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="62fc6b">The leaning stack appears in mechanics books of the 1800s, and Paul Johnson’s 1955 note “Leaning Tower of Lire” made it widely known; Mike Paterson and Uri Zwick showed in 2006 that stacks with counterweights lean much further, and with Yuval Peres, Mikkel Thorup and Peter Winkler found how the best lean grows. The ant on a rubber rope was set by Denys Wilquin in 1972. Nathan Fine solved the jeep problem in 1947. Nicole Oresme added 1/2 + 2/4 + 3/8 + ⋯ = 2 around 1350. Richard Bellman posed the lost in a forest problem in 1956 and the linear search problem in 1963; Anatole Beck and others proved by the middle 1960s that nine is best. Evangelista Torricelli found the horn’s finite volume in 1641. Johannes Kepler argued in 1610 that a dark sky means the stars do not go on for ever; Edmond Halley raised it in 1721, Heinrich Olbers in 1823, Edgar Allan Poe guessed in 1848 that light from far away has not had time to arrive, and Lord Kelvin worked the numbers in 1901.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

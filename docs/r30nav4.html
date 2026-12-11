@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30·nav4 · How Should a Map Shade Its Numbers?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r30nav3.html">← 30·nav3 how does a search map update as you look?</a><a href="r30phys2.html">next: 30·phys2 how do you measure free energy by simulation? →</a></p>
+  <div class="tags"><span class="tag vcls">charts and maps</span><span class="tag nav">30·nav4 · navigation</span></div>
+  <h1>How Should a Map Shade Its Numbers?</h1>
+  <p data-pid="165ac7">How should a map shade its numbers? A county map shaded by district can make the same figures look calm or alarming, depending on what was divided by what, and where the shades were cut. 5math24 already said to shade a rate, never a count. This page goes further: it puts each count only on the land where it can be, cuts the rates into classes by equal steps, by equal shares and by classes that are alike inside, splits a list of many small values and a few huge ones at its average again and again, redraws a map so that area means people, maps a plant or animal by grid squares and corrects for how hard each square was searched, and reads a climate off one chart of rain and warmth. It uses 8stat’s squared misses, 15stat52’s least-miss buckets, 30g’s spread and 13stat2’s best line.</p>
+  <p class="gesture" data-pid="71f5ac">Divide first, then cut. Divide each count by the area, the homes or the search effort it really belongs to. Then choose class limits so that the districts in one class are as alike as possible and the classes as unlike as possible, and write the limits in the key, because a different cut tells a different story.</p>
+</header>
+
+<section class="class step" data-step="30nav41">
+  <h2 class="sthead"><span class="stno">30nav41</span>Divide by the Land the Count Lives On</h2>
+  <p data-pid="87a6df">Claire maps how crowded the districts of her county are. The lake district covers 40 km² and holds 8,000 people; the market district covers 10 km² and holds 6,000. Shaded by people for each square kilometre of the whole district (5math24), the market district is three times as crowded.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two districts, whole area">
+\tfrac{8000}{40} = 200 \text{ per km}^2 @@ the lake district
+\tfrac{6000}{10} = 600 \text{ per km}^2 @@ the market district
+  </pre>
+  <p data-pid="21c44a">But 30 km² of the lake district is water and forest where nobody lives. A land-use map shows it. Spread the 8,000 people only over the 10 km² of houses and the lake district is more crowded where people actually are.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the lake district, homes only">
+40 - 30 = 10 \text{ km}^2 \text{ of houses} @@ from the land-use map
+\htmlClass{new}{\tfrac{8000}{10} = 800 \text{ per km}^2} @@ shaded on the houses only; water and forest left blank
+  </pre>
+  <p data-pid="c9b5f6">From here on, a <i>land-placed map</i> is a shaded map that uses a second map to move each district’s count onto the parts of the district where the thing can be, and leaves the rest unshaded.</p>
+  <p data-pid="7b5a3f">Divide-first technique: <b>before shading, divide each count by the size of what it belongs to, area, homes or effort; and where a second map shows that part of an area cannot hold the thing, divide by the part that can and shade only that part.</b> A rate over the whole district mixes the crowding of the houses with the emptiness of the lake.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·nav4.1.1</span><span class="ph understand">understand</span>Why does dividing a count by the whole area of a district mislead when much of it cannot hold the thing counted, and what does a land-placed map do instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30nav42">
+  <h2 class="sthead"><span class="stno">30nav42</span>Equal Steps and Equal Shares</h2>
+  <p data-pid="66c8cb">Jean has cats per hundred homes for twelve districts, sorted: 2, 3, 3, 4, 5, 5, 6, 7, 9, 14, 22, 40. She wants four shades. The first way she tries cuts the range from least to greatest into four equal steps.</p>
+  <pre class="lines" data-k="ember" data-label="this page: equal steps">
+\tfrac{40 - 2}{4} = 9.5 @@ the width of each step
+2 \text{ to } 11.5:\ \text{nine districts} @@ 
+11.5 \text{ to } 21,\ 21 \text{ to } 30.5,\ 30.5 \text{ to } 40 @@ one district each
+\htmlClass{new}{\text{nine of twelve in the palest shade}} @@ the map looks almost blank
+  </pre>
+  <p data-pid="b719e1">The second way puts the same number of districts in each shade, three, the way the running total of 9stat3 cuts a sorted list into equal shares.</p>
+  <pre class="lines" data-k="ember" data-label="this page: equal shares">
+\{2, 3, 3\},\ \{4, 5, 5\},\ \{6, 7, 9\},\ \{14, 22, 40\} @@ three in each shade
+\htmlClass{new}{14 \text{ and } 40 \text{ share a shade};\ 9 \text{ and } 14 \text{ do not}} @@ the map looks busy everywhere
+  </pre>
+  <p data-pid="f0a2d3">From here on, <i>equal-step classes</i> cut the range into steps of one width, and <i>equal-share classes</i> put the same count of areas in each class. Equal steps suit values spread evenly over their range; equal shares make every shade appear equally often, whatever the values do.</p>
+  <p data-pid="5f221d">Step-or-share technique: <b>equal-step classes cut the range into equal widths and can leave most areas in one class when a few values are far out; equal-share classes give each class the same number of areas and can split near values while joining far ones; neither looks at where the values bunch.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·nav4.2.1</span><span class="ph understand">understand</span>What does each of the two simple ways of cutting classes look at, and what does each ignore?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30nav43">
+  <h2 class="sthead"><span class="stno">30nav43</span>Classes That Are Alike Inside</h2>
+  <p data-pid="34482d">Jean wants classes in which the districts are as alike as possible. 15stat52 grouped neighbouring values into buckets so that the total of squared misses from each bucket’s average was least, filling a table of best costs. A class of sorted rates is such a bucket, so the same table finds the best four classes.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the twelve rates, squared misses">
+\text{all twelve as one class: } 1334 @@ about the average 10 (8stat)
+\text{equal shares: } 360.7 @@ 
+\text{equal steps: } 38.9 @@ 
+\htmlClass{new}{\{2..7\},\ \{9, 14\},\ \{22\},\ \{40\}:\ 32.4} @@ the least of every split
+  </pre>
+  <p data-pid="f9acb4">From here on, a set of classes’ <i>fit share</i> is one less the total squared misses inside the classes over the squared misses of the whole list. It runs from 0, no better than one class, to 1, every class without spread.</p>
+<div class="eqline c6" data-tex="\text{fit share} = 1 - \tfrac{32.4}{1334} \approx 0.976"></div>
+  <p data-pid="2f8b6a">The best classes beat equal shares by far and equal steps by a little here, because these rates have a few far values that equal steps already isolate. On other lists the order changes. The best split is found again whenever the data change, so two years’ maps cut this way may not share limits; to compare years, fix the limits once and keep them.</p>
+  <p data-pid="4fff32">Alike-inside technique: <b>choose class limits for a shaded map that make the total of squared misses from each class’s average least, by the least-miss table over the sorted values; one less that total over the whole list’s squared misses measures how well the classes fit.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·nav4.3.1</span><span class="ph understand">understand</span>What do the best classes make least, and how is their fit measured against the whole list?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30nav44">
+  <h2 class="sthead"><span class="stno">30nav44</span>Split at the Average, Then Split the Top</h2>
+  <p data-pid="8c844a">Mike maps the lakes of a moorland, sized in hectares: 1, 1, 1, 1, 1, 2, 2, 2, 3, 3, 4, 5, 6, 8, 12, 20, 28, 60. Most are small and a very few are big. Four equal steps would put all but three in the palest shade.</p>
+  <p data-pid="af886c">He splits at the average. Lakes above it are the head, the rest the tail. The head is a small share, so he splits the head again at its own average, and stops when the head is no longer a small share or holds only one lake.</p>
+  <pre class="lines" data-k="ember" data-label="this page: head and tail, eighteen lakes">
+\text{average of } 18:\ \tfrac{160}{18} \approx 8.9 @@ head: 12, 20, 28, 60, four of 18
+\tfrac{4}{18} \approx 22\% \text{ is a small share} @@ split the head again
+\text{average of the head: } \tfrac{120}{4} = 30 @@ new head: 60 alone
+\htmlClass{new}{1 \text{ to } 8.9,\ \ 8.9 \text{ to } 30,\ \ \text{above } 30} @@ three classes
+  </pre>
+  <p data-pid="45e581">The number of classes is not chosen; the data give it. A list with many levels of bigness, a few huge lakes, more big ones, many middling and a crowd of small, gives many classes. A list with no long tail stops at the first split, because its head is not a small share.</p>
+  <p data-pid="49edd8">From here on, <i>head-and-tail classes</i> split a list at its average, then split the part above at its own average, and so on while that part is a small share of what was split, the usual mark being under four in ten.</p>
+  <p data-pid="3bc26b">Head-and-tail technique: <b>for a list of many small values and a few large ones, split at the average, keep the values above it as the head, and split the head again at its own average, while the head stays a small share; each split adds a class, so the list itself sets how many classes there are.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·nav4.4.1</span><span class="ph understand">understand</span>When does the head-and-tail way stop splitting, and why does it give a list with a long tail more classes than a list without one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30nav45">
+  <h2 class="sthead"><span class="stno">30nav45</span>A Map Redrawn So Area Means People</h2>
+  <p data-pid="8b5987">Sarah maps the share of homes that put out food scraps for collection. The big rural district, 200 km² and 2,000 people, has a low share; the small town district, 10 km² and 20,000 people, has a high one. Shaded on the ordinary map, the county looks mostly pale, though most of its people live where the share is high.</p>
+  <p data-pid="408278">She redraws the map so that each district’s area is in proportion to its people, keeping each district touching its neighbours and roughly in its place. The town swells and the countryside shrinks.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two districts, redrawn by people">
+\tfrac{\text{town area}}{\text{rural area}} = \tfrac{20000}{2000} = 10 @@ area in proportion to people
+\text{sides in the ratio } \sqrt{10} \approx 3.2 @@ if both are drawn as squares (5math25)
+\htmlClass{new}{\text{the dark shade fills ten elevenths}} @@ 
+  </pre>
+  <p data-pid="d7043d">From here on, a <i>resized map</i> is a map whose areas are drawn in proportion to a count, not to the land. It trades true shapes and distances for areas that can be compared by eye. A resized map shows counts by area, so its shading should still be a rate or a kind, as 5math25 kept counts and rates apart.</p>
+  <p data-pid="a58f0a">Resized-map technique: <b>when the thing that matters is people or another count, not land, redraw each area in proportion to that count, keeping neighbours touching where possible; then a shade spread over many people takes much of the map and a shade over empty land takes little.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·nav4.5.1</span><span class="ph understand">understand</span>What does a resized map give up, and what does it gain, against an ordinary map shaded the same way?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30nav46">
+  <h2 class="sthead"><span class="stno">30nav46</span>Grid Squares, and the Search Behind Each Dot</h2>
+  <p data-pid="94b9de">Randy helps with a county atlas of wild flowers. The county is laid out in grid squares 10 km on a side, and for each kind of plant the atlas puts a dot in every square where it was found, and nothing where it was not. A dot says only “found here”, never how many.</p>
+  <p data-pid="aa4caf">From here on, a <i>grid-dot map</i> marks each square of a fixed grid as found or not found for one kind. Its natural number is the share of searched squares with a dot.</p>
+  <p data-pid="d3e9f7">Twenty years later the survey is done again, but with fewer volunteers, so each square is searched less. Bluebell had dots in 30% of the squares the first time and 30% the second. Is it holding steady? Over all the kinds, the share of squares with a dot fell, roughly by a fifth, since fewer searchers find less of everything.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one kind against all kinds">
+\text{all kinds: second share} \approx 0.8 \times \text{first} @@ best line through every kind (13stat2)
+\text{bluebell expected: } 0.8 \times 0.30 = 0.24 @@ 
+\text{bluebell found: } 0.30 @@ 
+\htmlClass{new}{0.30 - 0.24 = +0.06} @@ above the line: gaining against the rest
+  </pre>
+  <p data-pid="1ec383">Bluebell has stayed level while the search thinned, so against the other kinds it has spread. A kind that held its raw share is doing better than most. The line through all kinds carries the change in effort, and each kind’s miss from the line is its own change. The accepted index fits the line to the log odds of each share, ln(p/(1 − p)) from 30l4’s odds, so that shares near 0 or 1 are not squeezed.</p>
+  <p data-pid="422efb">Effort-allowed change technique: <b>to compare a grid-dot map at two times when the search effort differed, plot every kind’s second share of squares against its first, fit the best line through all kinds, and read each kind’s change as its miss from that line, not its raw rise or fall; the line soaks up the change in effort, which touches every kind alike.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·nav4.6.1</span><span class="ph understand">understand</span>Why can a raw comparison of two grid-dot surveys mislead when the effort differed, and how does the line through all kinds correct for it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30nav47">
+  <h2 class="sthead"><span class="stno">30nav47</span>Rain and Warmth on One Chart</h2>
+  <p data-pid="e88fbd">Evita draws a chart for the town where she will spend a year. Along the bottom go the twelve months. Each month’s rain is a bar, read on a scale on the left in millimetres; each month’s average warmth is a point, joined into a line, read on a scale on the right in degrees.</p>
+  <p data-pid="337f1f">From here on, a <i>rain-and-warmth chart</i> is this chart: twelve rain bars and a warmth line on one set of months, with two scales. The two scales are chosen together, often so that a gap of 10 °C matches 20 mm of rain, so that where the bars rise above the line the month is wet for its warmth and where they fall below it is dry.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>shape on the chart</th><th>what it says</th></tr>
+    <tr><th>line high and flat all year, tall bars every month</th><td>hot and wet the year round</td></tr>
+    <tr><th>line high all year, bars tall half the year and near nothing the other half</th><td>hot, with a wet and a dry season</td></tr>
+    <tr><th>line peaks in summer, bars tallest in winter and short in summer</th><td>warm dry summers and mild wet winters</td></tr>
+    <tr><th>line swings far from summer to winter, bars short all year</th><td>dry, with hot summers and cold winters</td></tr>
+    <tr><th>line below freezing for half the year</th><td>long cold winters</td></tr>
+  </table></div>
+  <p data-pid="f6bc58">Evita’s chart has a summer peak in the line and tall bars only in the cool months: dry summers and wet winters. Formal climate types use limits on the same two series, such as the warmth of the coldest month and the rain of the driest, read straight off the chart.</p>
+  <p data-pid="24426b">Rain-and-warmth technique: <b>plot twelve months of rain as bars and of average warmth as a line on one chart with two matched scales, then read the climate from the shapes: how high the line sits and how far it swings, and which months the bars fill.</b> Each series is an average over many years; one year’s chart is weather, not climate.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·nav4.7.1</span><span class="ph understand">understand</span>What do the height and swing of the warmth line, and the pattern of the rain bars, each tell about a climate?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30nav48">
+  <h2 class="sthead"><span class="stno">30nav48</span>Moves to Watch Out For</h2>
+  <p data-pid="8883bc">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{shade people per km}^2 \text{ of the whole district} @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; water and forest dilute the rate; divide by the land that holds people (30nav41)
+\text{equal shares, so the classes are fair}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; equal shares can join far values and split near ones (30nav42)
+\text{best classes this year, same limits next year}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the least-miss limits move with the data; fix limits to compare years (30nav43)
+\text{choose five classes, then split head and tail} @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the head-and-tail way lets the list set the number of classes (30nav44)
+\text{same share of squares, so no change}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; with less search every kind falls; compare against the line through all kinds (30nav46)
+\text{one year’s chart names the climate} @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a climate chart uses averages over many years (30nav47)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·nav4.8.1</span><span class="ph understand">understand</span>Which move above reads a steady raw share in a resurvey as no change, and what correction does it miss?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">30·nav4.9.1</span><span class="tagq">do</span>Take a list of rates for several areas, cut it into a few classes by equal steps, equal shares and least squared misses, and give the fit share of each.</div>
+  <div class="chq"><span class="chid">30·nav4.9.2</span><span class="tagq">make</span>Make up a list of values for which equal steps and equal shares give exactly the same classes.</div>
+  <div class="chq"><span class="chid">30·nav4.9.3</span><span class="tagq">converse</span>The best classes make the squared misses inside classes least. Decide whether they must also make the squared misses between the class averages greatest, and give a reason.</div>
+  <div class="chq"><span class="chid">30·nav4.9.4</span><span class="tagq">edge</span>Say what the head-and-tail way does with a list whose values are all equal, and with a list that has one huge value and all the rest equal.</div>
+  <div class="chq"><span class="chid">30·nav4.9.5</span><span class="tagq">open</span>A resized map cannot always keep every area true, every neighbour touching and every shape recognisable at once. Say what you would test to decide which of the three to give up for a given map.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r30nav3.html">← 30·nav3 · how does a search map update as you look?</a><a href="r30phys2.html">30·phys2 · how do you measure free energy by simulation? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="64c8c2">A shaded map is a <b>choropleth map</b>, and placing its counts by a land-use map makes it a <b>dasymetric map</b>. Equal steps are <b>equal interval</b> classification, equal shares <b>quantile</b> classification, and the least-miss classes <b>Jenks natural breaks</b> (the <b>Jenks optimisation method</b>, also <b>Fisher’s natural breaks</b>), whose fit share is the <b>goodness of variance fit</b> (GVF). Head-and-tail classes are <b>head/tail breaks</b>, made for <b>heavy-tailed distributions</b>. A resized map is a <b>cartogram</b>: a <b>contiguous</b> one keeps neighbours touching, a <b>Dorling cartogram</b> uses circles. The grid-dot map is a <b>distribution atlas</b> or <b>dot distribution map</b> on the <b>hectad</b> (10 km square) grid, as in the <b>Atlases of the flora and fauna of Great Britain and Ireland</b>; the effort-allowed change is the <b>Telfer change index</b>. The rain-and-warmth chart is a <b>climograph</b> (climate diagram), and the matched scales of 10 °C to 20 mm are the <b>Walter and Lieth</b> layout; the climate types are those of the <b>Köppen climate classification</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="b3cbfe">George Jenks published his natural breaks in 1967, building on Walter Fisher’s 1958 grouping method. Bin Jiang proposed head/tail breaks in 2013. John Kirtland Wright named the dasymetric method in 1936. The Atlas of the British Flora by Franklyn Perring and Max Walters appeared in 1962 on the 10 km grid, and its successor in 2002; Mark Telfer, Christopher Preston and Philip Rothery gave the change index in 2002. Heinrich Walter and Helmut Lieth published their climate diagram atlas from 1960 to 1967, and Wladimir Köppen set out his climate types from 1884 to 1936.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

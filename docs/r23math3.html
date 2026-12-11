@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>23·math3 · How Do You Squeeze Out the Digits of π?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r23math2.html">← 23·math2 how do you squeeze more from a few terms?</a><a href="r23nav2.html">next: 23·nav2 how do the stars give north and longitude? →</a></p>
+  <div class="tags"><span class="tag vcls">analysis and calculus</span><span class="tag math">23·math3 · mathematics</span></div>
+  <h1>How Do You Squeeze Out the Digits of π?</h1>
+  <p data-pid="281fbd">How do you squeeze out the digits of π? 21a fenced π with strips, 23e4 gave a sum for π/4 that settles slowly, and 23g proved no fraction is π. This page computes π from a product of nested square roots, proves with one positive area that 22/7 is too big and by how much, measures the rim of an oval, which has no formula at all, by an endless sum and by two closed estimates good to parts in a million, and sums a fast series to thousands of digits by merging halves as fractions. It spends 21k2’s half arcs, 21math34’s folded products, 9g2’s division, 21n1’s arctan, 23h2’s binomial sum, 23e3’s term-by-term areas and 22l2’s three-product split.</p>
+  <p class="gesture" data-pid="1ff12f">Turn the number into something exact that you can grind: a product, an area, a sum. Then fence what is left over, so that you know how many places are earned. When a quantity has no formula, say so, and estimate it by a sum or a closed expression whose error you can measure against the sum.</p>
+</header>
+
+<section class="class step" data-step="23math31">
+  <h2 class="sthead"><span class="stno">23math31</span>Doubling the Polygon, as a Product of Roots</h2>
+  <p data-pid="03fcc3">Evita has an old calculator with the four sums and a square-root key, and nothing else. She wants π. She takes √2, then √(2 + √2), then √(2 + √(2 + √2)), and so on, halves each one, and multiplies the halves together. Twice one over the product closes in on π.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s nested roots">
+c_1 = \sqrt2,\ \ c_{n+1} = \sqrt{2 + c_n} @@ 
+P_n = \tfrac{c_1}{2}\cdot\tfrac{c_2}{2}\cdots\tfrac{c_n}{2} @@ 
+\tfrac{2}{P_n}:\ 2.8284,\ 3.0615,\ 3.1214,\ 3.1365 @@ n = 1 to 4
+\htmlClass{new}{n = 7:\ \tfrac{2}{P_7} = 3.14151} @@ four places
+  </pre>
+  <p data-pid="1be3e2">Why: twice a half-arc cosine is a nested root, by 21k2. So cₙ is 2cos(π/2ⁿ⁺¹), and the product is 21math34’s folded product of cosines with α = π/2ⁿ⁺¹.</p>
+  <pre class="lines" data-k="ember" data-label="the proof">
+2\cos\tfrac{\theta}{2} = \sqrt{2 + 2\cos\theta} @@ half arc (21k2)
+c_n = 2\cos\tfrac{\pi}{2^{n+1}} @@ induction (4c) from c₁ = 2cos(π/4)
+P_n = \cos\alpha\cos2\alpha\cdots\cos2^{n-1}\alpha = \tfrac{1}{2^n\sin\alpha} @@ folded product (21math34)
+2^n\sin\alpha = \tfrac{\pi}{2}\cdot\tfrac{\sin\alpha}{\alpha},\ \ \alpha = \tfrac{\pi}{2^{n+1}} @@ 
+\htmlClass{new}{P_n \to \tfrac{2}{\pi}} @@ sin α over α heads to 1
+  </pre>
+  <p data-pid="47da4d">Nested-root technique: <b>with c₁ = √2 and cₙ₊₁ = √(2 + cₙ), the product of the halves c₁/2 ⋯ cₙ/2 is (2/π)·α/sin α with α = π/2ⁿ⁺¹, so it settles at 2/π; since sin α is α to within α³/6 (23i3), its share of error is about α²/6, and each new factor cuts the error to a quarter.</b> A quarter is about 0.6 of a decimal place, so twenty factors give twelve places.</p>
+  <p data-pid="42faad">Seen another way, 2/Pₙ = 2ⁿ⁺¹sin(π/2ⁿ⁺¹) is half the rim of the regular polygon with 2ⁿ⁺¹ corners in a circle of radius 1 (21math41). Evita is doubling the corners, from a square to an octagon and on, as 21a’s fence did.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·math3.1.1</span><span class="ph understand">understand</span>How do repeated half arcs turn a product of nested square roots into a value for π, and how fast does each new factor close the gap?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23math32">
+  <h2 class="sthead"><span class="stno">23math32</span>An Area That Is 22/7 Less π</h2>
+  <p data-pid="a6071c">Randy’s old ruler has “π = 22/7” printed on the back. 5c guessed that number, and 21a’s fence can show it is too big only with many strips. One area does it in a few lines.</p>
+  <p data-pid="321e8b">Take x⁴(1 − x)⁴/(1 + x²) on [0, 1]. Its top and bottom are never below 0, so its area is above 0. Divide by 9g2: the remainder is a constant, and its area is 4 arctan 1 = π (21n1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the division and the area">
+x^4(1 - x)^4 = x^8 - 4x^7 + 6x^6 - 4x^5 + x^4 @@ 
+= (1 + x^2)(x^6 - 4x^5 + 5x^4 - 4x^2 + 4) - 4 @@ division (9g2)
+\textstyle\int_0^1 (x^6 - 4x^5 + 5x^4 - 4x^2 + 4)\,dx @@ 
+= \tfrac17 - \tfrac23 + 1 - \tfrac43 + 4 = \tfrac{22}{7} @@ antiderivatives (16c)
+\textstyle\int_0^1 \tfrac{4}{1 + x^2}\,dx = 4\arctan 1 = \pi @@ 21n1
+\htmlClass{new}{0 < \textstyle\int_0^1 \tfrac{x^4(1 - x)^4}{1 + x^2}\,dx = \tfrac{22}{7} - \pi} @@ 
+  </pre>
+  <p data-pid="f690bf">The same area also says by how much. On [0, 1] the bottom 1 + x² lies between 1 and 2, so the area lies between half and all of the area of x⁴(1 − x)⁴, which is 1/630.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a fence for the gap">
+\textstyle\int_0^1 x^4(1 - x)^4\,dx = \tfrac19 - \tfrac48 + \tfrac67 - \tfrac46 + \tfrac15 = \tfrac{1}{630} @@ 
+\tfrac{1}{1260} < \tfrac{22}{7} - \pi < \tfrac{1}{630} @@ 
+\htmlClass{new}{3.14127 < \pi < 3.14207} @@ 
+  </pre>
+  <p data-pid="96d6f5">Positive-area technique: <b>to show that a fraction is above π, find a function that is never below 0 on an interval and whose area, worked out exactly by division and antiderivatives, is the fraction less π; then fence the function between simple multiples of a polynomial to fence the gap.</b> Higher powers, x⁸(1 − x)⁸ over 1 + x² and on, give fractions nearer π in the same way.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·math3.2.1</span><span class="ph understand">understand</span>How does one area that is never below zero prove that a fraction is larger than π, and how does the same area fence the gap?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23math33">
+  <h2 class="sthead"><span class="stno">23math33</span>The Rim of an Oval as an Endless Sum</h2>
+  <p data-pid="3286d4">Claire is edging an oval flower bed with half-axes 5 m and 3 m and must buy the edging by the metre. The rim runs x = 5 cos t, y = 3 sin t, and its length is the area under the speed (18i), as 21a found the circle’s.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s rim as an area">
+\text{speed}^2 = 25\sin^2 t + 9\cos^2 t = 25(1 - 0.64\cos^2 t) @@ 
+e^2 = 1 - \tfrac{b^2}{a^2} = 1 - \tfrac{9}{25} = 0.64 @@ 
+\htmlClass{new}{\text{rim} = 4 \cdot 5\textstyle\int_0^{\pi/2}\sqrt{1 - 0.64\sin^2 t}\,dt} @@ a quarter, times four
+  </pre>
+  <p data-pid="cee42d">No antiderivative made of powers, roots, logs and trig functions exists for this area, a new function in 16f’s sense; that is held in trust here. So the rim of an oval has no formula. But the root is a binomial sum (23h2) in u = e² sin² t, and u stays at most 0.64, inside its reach, so its areas may be taken one piece at a time (23e3). Each piece needs the area of an even power of sine over a quarter turn (21n2, 16h4).</p>
+  <pre class="lines" data-k="ember" data-label="the pieces">
+\sqrt{1 - u} = 1 - \tfrac12 u - \tfrac18 u^2 - \tfrac1{16} u^3 - \cdots @@ binomial sum (23h2)
+\textstyle\int_0^{\pi/2}\sin^{2k} t\,dt = \tfrac{\pi}{2}\cdot\tfrac{1\cdot3\cdots(2k - 1)}{2\cdot4\cdots2k} @@ 16h4, 21n2
+\text{rim} = 2\pi a\Big[1 - \big(\tfrac12\big)^2 e^2 - \big(\tfrac{1\cdot3}{2\cdot4}\big)^2\tfrac{e^4}{3} @@ 
+\qquad - \big(\tfrac{1\cdot3\cdot5}{2\cdot4\cdot6}\big)^2\tfrac{e^6}{5} - \cdots\Big] @@ term by term (23e3)
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s rim, piece by piece">
+31.42,\ 26.39,\ 25.79,\ 25.63,\ 25.57,\ 25.55 @@ metres
+\htmlClass{new}{\text{true rim} \approx 25.527 \text{ m}} @@ slow: e² is 0.64
+  </pre>
+  <p data-pid="800dff">Rim-sum technique: <b>an oval with half-axes a ≥ b and e² = 1 − b²/a² has rim 4a∫₀^(π/2) √(1 − e² sin² t) dt, an area with no antiderivative of the usual kinds, equal to 2πa times 1 less the sum of ((1·3⋯(2k − 1))/(2·4⋯2k))² e^(2k)/(2k − 1) over k ≥ 1; the sum settles for every oval, fast for an oval near a circle and slowly for a long thin one.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·math3.3.1</span><span class="ph understand">understand</span>Why does the rim of an oval have no formula, and how does the binomial sum still give it as an endless sum?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23math34">
+  <h2 class="sthead"><span class="stno">23math34</span>Closed Estimates for the Rim</h2>
+  <p data-pid="dd2bbc">Claire’s sum crawls because e² = 0.64 is far from 0. A better measure of how far the oval is from a circle is h = ((a − b)/(a + b))², here (2/8)² = 1/16. The rim is also a sum in h, whose pieces are the squares of 23h2’s binomial numbers for the power ½; that sum is held in trust here, but it settles far faster.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the sum in h">
+\text{rim} = \pi(a + b)\big(1 + \tfrac{h}{4} + \tfrac{h^2}{64} + \tfrac{h^3}{256} + \cdots\big) @@ 
+25.1327,\ 25.5254,\ 25.52697,\ 25.526998 @@ h = 1/16
+\htmlClass{new}{\text{rim} \approx 25.526999 \text{ m}} @@ 
+  </pre>
+  <p data-pid="784c7a">Two closed estimates agree with that sum through its first pieces. The first is short by a share that grows like h³; the second by one that grows like h⁵.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two closed estimates">
+\pi\big[3(a + b) - \sqrt{(3a + b)(a + 3b)}\big] @@ the first
+= \pi(24 - \sqrt{252}) \approx 25.526986 @@ short by 0.000013 m
+\pi(a + b)\Big(1 + \frac{3h}{10 + \sqrt{4 - 3h}}\Big) @@ the second
+\htmlClass{new}{\approx 25.5269989} @@ short by under a millionth of a mm
+  </pre>
+  <p data-pid="bb9b12">With a + b = 1, the first estimate is π(3 − √(4 − h)), and the binomial sum (23h2) of √(4 − h) gives 1 + h/4 + h²/64 + h³/512 + ⋯ times π: right through h², and short by about h³/512 of the whole. Closed-estimate technique: <b>with h = ((a − b)/(a + b))², the rim of an oval is close to π[3(a + b) − √((3a + b)(a + 3b))], short by a share of about h³/512, and closer to π(a + b)(1 + 3h/(10 + √(4 − 3h))), short by a share that grows like h⁵; both are best for ovals near a circle, and the first is within half a percent even for an oval squashed flat.</b> For Claire’s bed the first is good to half a part in a million.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·math3.4.1</span><span class="ph understand">understand</span>What measure of an oval’s stretch makes its rim easy to estimate, and how is a closed estimate checked against the endless sum?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23math35">
+  <h2 class="sthead"><span class="stno">23math35</span>Many Digits by Merging Halves</h2>
+  <p data-pid="42ca49">Joy wants e to a hundred thousand places on her computer. Adding 1 + 1/1! + 1/2! + ⋯ one piece at a time means a long division at full length for every piece, and there are tens of thousands of pieces. Instead she keeps whole numbers and divides once. From here on, S(a, b) is the stretch of pieces 1/(a + 1) + 1/((a + 1)(a + 2)) + ⋯ + 1/((a + 1)⋯b), so that e = 1 + S(0, N) plus a tiny leftover. Each stretch is kept as one fraction T/Q in whole numbers. Two neighbouring stretches merge into one.</p>
+  <pre class="lines" data-k="ember" data-label="the merge">
+S(a, b) = S(a, m) + \tfrac{1}{Q(a, m)}\,S(m, b) @@ the second stretch carries the first’s bottom
+Q(a, b) = Q(a, m)\,Q(m, b) @@ 
+\htmlClass{new}{T(a, b) = T(a, m)\,Q(m, b) + T(m, b)} @@ one term each: T = 1, Q = a + 1
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: eight pieces, merged in halves">
+\tfrac32,\ \ \tfrac{5}{12},\ \ \tfrac{7}{30},\ \ \tfrac{9}{56} @@ pairs: T over Q
+\tfrac{3\cdot12 + 5}{24} = \tfrac{41}{24},\ \ \tfrac{7\cdot56 + 9}{1680} = \tfrac{401}{1680} @@ fours
+\tfrac{41\cdot1680 + 401}{40\,320} = \tfrac{69\,281}{40\,320} @@ all eight
+\htmlClass{new}{e \approx 1 + \tfrac{69\,281}{40\,320} = 2.718279} @@ off by 0.000003 (22i2)
+  </pre>
+  <p data-pid="348531">The cost is a split of the kind 22l2 counts. At each level the merges multiply pairs of whole numbers of equal size, and the sizes halve going down while the count doubles. With the three-product split (22l2), multiplying numbers of n digits costs about n to the power 1.585, so each level costs two thirds of the level above, and the top merge sets the cost: about three times one multiplication at full length. Piece by piece costs about the square of the length.</p>
+  <pre class="lines" data-k="ember" data-label="the cost, by the master technique">
+a = 2,\ b = 2,\ d \approx 1.585 @@ three-product split (22l2)
+r = \tfrac{2}{2^{1.585}} = \tfrac23 < 1 @@ the top wins
+\htmlClass{new}{T(n) \sim \tfrac{n^{1.585}}{1 - \frac23} = 3n^{1.585}} @@ 
+  </pre>
+  <p data-pid="4dc2a1">Merge technique: <b>a sum whose pieces are fractions of whole numbers, each piece the one before times a small fraction, is summed by splitting its range in halves, keeping each half as one fraction T/Q, and merging by Q = Q₁Q₂ and T = T₁Q₂ + T₂, with one division at the end; the merges at each level multiply numbers of equal size, so with a fast multiplication the top merge sets the cost.</b> Sums for π, such as the arctan blend of 23i’s build question, merge the same way with a third whole number for the tops of the pieces.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·math3.5.1</span><span class="ph understand">understand</span>Why is a sum of fractions faster to compute by merging halves than piece by piece, and which merge sets the cost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="23math36">
+  <h2 class="sthead"><span class="stno">23math36</span>Moves to Watch Out For</h2>
+  <p data-pid="20161e">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\pi = \tfrac{22}{7}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; an area never below 0 equals 22/7 less π, so 22/7 is too big by between 1/1260 and 1/630 (23math32)
+\text{twenty nested roots give twenty places}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; each factor cuts the error to a quarter, about 0.6 of a place (23math31)
+\text{rim of an oval} = \pi(a + b)\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; exact only for a circle; for half-axes 5 and 3 it is 1.5% short (23math34)
+\text{the rim has a formula we have not found}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; its area has no antiderivative of the usual kinds; every closed form is an estimate (23math33)
+\text{sum in } e^2 \text{ for a long thin oval}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it settles slowly as e² nears 1; use the sum in h or a closed estimate (23math33)
+\text{divide each piece, then add}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; keep whole numbers, merge in halves, and divide once at the end (23math35)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">23·math3.6.1</span><span class="ph understand">understand</span>Which move above treats an estimate of an oval’s rim as exact, and how is its error measured?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">23·math3.7.1</span><span class="tagq">do</span>Compute the product of nested root halves to a handful of factors and give twice its reciprocal, with the fence on its error.</div>
+  <div class="chq"><span class="chid">23·math3.7.2</span><span class="tagq">make</span>Make the area that proves a second fraction above π, using higher powers of x and of one less x over one plus x squared, and find the fraction and its fence.</div>
+  <div class="chq"><span class="chid">23·math3.7.3</span><span class="tagq">converse</span>An area never below zero shows a fraction is above π. Could an area of the same kind show that a fraction is below π? Find what must change.</div>
+  <div class="chq"><span class="chid">23·math3.7.4</span><span class="tagq">edge</span>Find the rim of an oval squashed flat to a segment exactly, and compare both closed estimates with it.</div>
+  <div class="chq"><span class="chid">23·math3.7.5</span><span class="tagq">open</span>Nobody knows whether every digit appears equally often in π. Say what computing many digits by merging halves can and cannot tell you about that question.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r23math2.html">← 23·math2 · how do you squeeze more from a few terms?</a><a href="r23nav2.html">23·nav2 · how do the stars give north and longitude? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="a6bc93">The product of nested roots is <b>Viète’s formula</b>, an early <b>infinite product</b>; the folded product of cosines behind it is sometimes called <b>Morrie’s law</b> in its finite form. The area that is 22/7 less π is the <b>proof that 22/7 exceeds π</b>, and its family with higher powers is due to <b>Lucas</b>. The oval is an <b>ellipse</b>, e its <b>eccentricity</b>, and the rim its <b>perimeter</b> or circumference; the area for it is a <b>complete elliptic integral of the second kind</b>. The sum in h is the <b>Gauss-Kummer series</b>, and the two closed estimates are <b>Ramanujan’s approximations</b>. Merging halves as fractions is <b>binary splitting</b>; the three-product split is <b>Karatsuba multiplication</b>, and the arctan blend is <b>Machin’s formula</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="3f4729">François Viète published his product in 1593, the first exact infinite product in European mathematics. Archimedes had doubled polygons to 96 sides about 250 BC. D. P. Dalzell published the area proof that 22/7 is too big in 1944, and Stephen Lucas gave the family with higher powers in 2005. Colin Maclaurin and Leonhard Euler wrote the rim as a sum in the eccentricity in the 1740s; James Ivory gave a fast sum in 1798, and Ernst Kummer the sum in h in 1837. Srinivasa Ramanujan published his two estimates in 1914. Joseph Liouville’s work of the 1830s and 1840s showed that such areas have no antiderivative of the usual kinds. Binary splitting was described by Richard Brent in 1976 and set out in general by Bruno Haible and Thomas Papanikolaou in 1997; record computations of π use it with fast multiplication.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

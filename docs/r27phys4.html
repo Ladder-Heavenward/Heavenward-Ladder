@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>27·phys4 · What Happens When Two Swings Are Tied Together?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r27phys3.html">← 27·phys3 how do matrices carry light through a lens system?</a><a href="r27phys5.html">next: 27·phys5 what shapes can an orbit take? →</a></p>
+  <div class="tags"><span class="tag vcls">mechanics</span><span class="tag phys">27·phys4 · physics</span></div>
+  <h1>What Happens When Two Swings Are Tied Together?</h1>
+  <p data-pid="748e72">What happens when two swings are tied together? A pendulum hung below another pendulum, a spring that bounces and twists, a row of light pendulums on one cord with a heavy one, even two kinds of particle that turn into each other in flight: each is two or more swings joined so that energy can pass between them. 27then1 found the key: every small motion is a sum of normal modes, each a stretched vector of one grid swinging at its own pace. This page uses that with 27f’s stretch test, 24h’s steady swings, 26phys6’s pushed swing and 27phys2’s kept spin, and finds how much energy passes, how fast, and when a pattern comes back.</p>
+  <p class="gesture" data-pid="1bb0fd">Write the small motion as x″ = −Kx. Find the stretches and stretched vectors of K: they are the paces and shapes of the modes. Start the motion as a mix of modes, let each run at its own pace, and add them back up. The share that passes from one swing to the other is set by the angle the modes make with the swings, and the time it takes by the gap between the paces.</p>
+</header>
+
+<section class="class step" data-step="27phys41">
+  <h2 class="sthead"><span class="stno">27phys41</span>A Pendulum Hung Below a Pendulum</h2>
+  <p data-pid="72a89a">Evita hangs a second bob from the bob of a pendulum, both rods 0.5 m long and both bobs of one mass. She lets them go from small angles θ₁ and θ₂. Mass times acceleration for each bob, kept to first order in the small angles as in 24phys3, gives two statements, and 27f’s stretch test does the rest.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the two modes of the double pendulum">
+2\theta_1'' + \theta_2'' = -2\tfrac{g}{L}\theta_1 @@ upper bob, small angles
+\theta_1'' + \theta_2'' = -\tfrac{g}{L}\theta_2 @@ lower bob
+\theta'' = -\tfrac{g}{L}A\theta,\ \ A = \begin{pmatrix}2 & -1\\ -2 & 2\end{pmatrix} @@ solved for the two slopes
+(2 - \lambda)^2 - 2 = 0,\ \ \lambda = 2 \mp \sqrt2 @@ stretch test (27f1)
+(1, \sqrt2):\ \omega^2 = (2 - \sqrt2)\tfrac gL @@ slow mode, bobs together
+\htmlClass{new}{(1, -\sqrt2):\ \omega^2 = (2 + \sqrt2)\tfrac gL} @@ fast mode, bobs opposed
+  </pre>
+  <p data-pid="d278f6">For Evita’s rods the slow mode takes 1.85 s and the fast one 0.77 s. Their paces are in the ratio 1 + √2, which is not a fraction, so a mix of the two never repeats exactly. The grid A is not equal to itself turned on its side, but its two stretches are different and above 0, so its stretched vectors are free (27f2) and 27then1’s normal-mode technique still holds.</p>
+  <p data-pid="bfe741">Let go from large angles, the first-order statements fail, and two starts that differ by a hair soon swing quite differently, the kind of behaviour 24m4 met as chaos. Writing the full statements from the energy in the two angles is carried by rung 29 (29then1).</p>
+  <p data-pid="7866a9">Double-pendulum technique: <b>for small swings of a pendulum hung from a pendulum, keep each statement to first order in the angles, write θ″ = −(g/L)Aθ, and find the modes as the stretched vectors of A; with equal rods and bobs they are (1, √2) and (1, −√2) at ω² = (2 ∓ √2)g/L, every small motion is a mix of the two, and large swings leave this picture for chaos.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·phys4.1.1</span><span class="ph understand">understand</span>How are the modes of a pendulum hung from a pendulum found for small swings, and why does a mix of them not repeat?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27phys42">
+  <h2 class="sthead"><span class="stno">27phys42</span>A Spring That Bounces and Twists</h2>
+  <p data-pid="77855f">Randy hangs a bob with two threaded arms from a long coil spring. Pulled down and let go, it bounces; a few seconds later it hardly bounces and twists hard instead; then it bounces again. A coil spring twists a little as it stretches, so the bounce z and the twist φ are joined. Scaled by the square roots of the mass and of the turning inertia, so the grid is equal to itself turned on its side, the statements are x″ = −Kx.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the grid and its turned modes">
+K = \begin{pmatrix}\omega_z^2 & c\\ c & \omega_\varphi^2\end{pmatrix} @@ c from the joining
+v_1 = (\cos\theta, \sin\theta),\ \ v_2 = (-\sin\theta, \cos\theta) @@ modes square (27phys4)
+\tan 2\theta = \tfrac{2c}{\omega_z^2 - \omega_\varphi^2} @@ the angle of the modes
+x(0) = (1, 0) = \cos\theta\,v_1 - \sin\theta\,v_2 @@ all bounce, no twist
+x_2 = \sin\theta\cos\theta\,(\cos\omega_1t - \cos\omega_2t) @@ the twist part
+\htmlClass{new}{= \sin2\theta\,\sin\bar\omega t\,\sin\tfrac{(\omega_2 - \omega_1)t}{2}} @@ products into sums (21k3)
+  </pre>
+  <p data-pid="a53c7e">The twist swings at the mean pace inside an outline of size sin 2θ sin((ω₂ − ω₁)t/2). Energy goes as the square of a swing’s size (24phys2), so that square is the share of the energy in the twist. Randy turns nuts on the arms until the twist pace equals the bounce pace. Then θ is half a right angle, sin 2θ = 1, and all the energy passes. With both paces 6.0 a second and c = 2.4, the mode paces are 5.80 and 6.20, and the bounce has passed wholly into twist after π/0.40 ≈ 7.9 s. With the nuts moved so that the twist’s ω² is 38.4 against the bounce’s 36, tan 2θ = 2 in size, sin²2θ = 0.8, and only four fifths ever passes.</p>
+<div class="eqline c6" data-tex="\text{share passed} = \sin^2 2\theta\,\sin^2\tfrac{(\omega_2 - \omega_1)t}{2}"></div>
+  <p data-pid="7b8757">From here on, the <i>mixing angle</i> is the angle θ between the modes and the swings you started. Mixing technique: <b>when two swings are joined so that x″ = −Kx with K equal to itself turned on its side, its modes are the swings turned by the mixing angle θ, with tan 2θ = 2c over the difference of the two own ω²; started in one swing, the other holds a share sin²2θ sin²((ω₂ − ω₁)t/2) of the energy, so all of it passes only when the two own paces are tuned equal, and it passes back every 2π/(ω₂ − ω₁).</b> A bob on a spring that also swings sideways trades bounce for swing in the same way when the bounce pace is twice the swing pace; that joining is not straight, and this page leaves it there.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·phys4.2.1</span><span class="ph understand">understand</span>When two joined swings start with all the energy in one, what fixes the largest share that ever passes to the other, and what fixes how long it takes?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27phys43">
+  <h2 class="sthead"><span class="stno">27phys43</span>Particles That Change Kind in Flight</h2>
+  <p data-pid="9d79b6">Particles called neutrinos are made in the air high above the ground when fast particles from space strike it, most of them of one kind, the muon kind. A detector deep underground counts those arriving from above, which have flown about 15 km, and those arriving from below, which have crossed the whole earth, about 12 700 km. From below, about half the muon kind is missing.</p>
+  <p data-pid="1d14de">A neutrino of one kind is a mix of two states of definite mass, turned by a mixing angle θ, just as Randy’s bounce was a mix of two modes. Each mass state carries a wave whose phase turns at a pace set by its energy, and for the same momentum a heavier state turns a little faster. Why a particle’s state turns like a swing, and why the chance of finding a kind is the square of its size, is carried by rung 35 (35phys2); here take it as given. Then the share passed is footing 2’s share again.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the chance of changing kind">
+E_j \approx pc + \tfrac{m_j^2c^4}{2pc} @@ first term of √(1 + x) (23h2)
+P = \sin^2 2\theta\,\sin^2\tfrac{\Delta m^2 L}{4E} @@ natural units, footing 2’s share
+= \sin^2 2\theta\,\sin^2\big(1.27\,\tfrac{\Delta m^2 L}{E}\big) @@ eV², km, GeV
+\Delta m^2 = 0.0025,\ E = 1:\ \ 1.27 \times 0.0025 \times 15 \approx 0.048 @@ from above
+\sin^2 0.048 \approx 0.002 @@ almost none changed
+\htmlClass{new}{L = 12\,700:\ \text{phase} \approx 40 \text{ rad, averages to } \tfrac12} @@ from below, θ near 45°
+  </pre>
+  <p data-pid="8d46c0">From below, the phase runs through many turns over the spread of energies, so sin² averages to a half and, with θ near half a right angle, half are missing. The first full change comes at L/E ≈ 495 km for each GeV. Only the difference of the squared masses appears, so the count shows that the masses differ, and by how much, but not how large either is.</p>
+  <p data-pid="5b1741">Kind-change technique: <b>a particle made as one kind that is a mix of two mass states at mixing angle θ is found as the other kind after a distance L with chance sin²2θ sin²(Δm²L/4E), which is 1.27 Δm²L/E with Δm² in eV², L in km and E in GeV; the change needs the masses to differ, and fixes only the difference of their squares and the angle.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·phys4.3.1</span><span class="ph understand">understand</span>What do the chance of a particle changing kind and the share of energy passed between joined swings have in common, and what does the chance reveal about the masses?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27phys44">
+  <h2 class="sthead"><span class="stno">27phys44</span>A Heavy Partner Makes a Light One</h2>
+  <p data-pid="26ff12">The masses found by footing 3 are tiny: the neutrino states weigh less than about a millionth of the electron. One way to make a tiny number from ordinary ones is a mass grid in which the light kind has no mass of its own, a heavy unseen partner has a huge mass M, and the two are joined by an ordinary mass m. Its stretches are the masses of the two states.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the stretches of the mass grid">
+\begin{pmatrix}0 & m\\ m & M\end{pmatrix}:\ \ \lambda^2 - M\lambda - m^2 = 0 @@ stretch test (27f1)
+\lambda = \tfrac M2\Big(1 \pm \sqrt{1 + \tfrac{4m^2}{M^2}}\Big) @@ 
+\sqrt{1 + \tfrac{4m^2}{M^2}} \approx 1 + \tfrac{2m^2}{M^2} @@ first term (23h2)
+\lambda \approx M + \tfrac{m^2}{M},\ \ \lambda \approx -\tfrac{m^2}{M} @@ heavy and light
+\tan 2\theta = \tfrac{2m}{M}:\ \ \theta \approx \tfrac mM @@ the light state is nearly pure
+\htmlClass{new}{m = 100 \text{ GeV},\ M = 10^{15}:\ \tfrac{m^2}{M} = 10^{-11} \text{ GeV}} @@ a hundredth of an eV
+  </pre>
+  <p data-pid="2f42d3">The bigger the partner, the lighter the light state: one rises and the other sinks, as on a seesaw. With m near the size of the heaviest known particles and M near a scale at which forces are thought to merge, the light mass comes out near a hundredth of an electron volt, the size footing 3’s Δm² points to. Only the size of the light stretch is a mass; its sign is removed by a choice of phase, taken as given here.</p>
+  <p data-pid="760d15">Seesaw technique: <b>a mass grid with entries 0, m, m and M, with M much larger than m, has one stretch near M and one of size m²/M, by the first term of the square root; so a heavy partner joined by an ordinary mass makes a light state, nearly pure, whose mass falls as the partner’s grows.</b> Whether neutrinos get their masses this way is not known.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·phys4.4.1</span><span class="ph understand">understand</span>Why does a two by two mass grid with a zero corner and one huge entry have one very small stretch, and how does that stretch change as the huge entry grows?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27phys45">
+  <h2 class="sthead"><span class="stno">27phys45</span>One Heavy Pendulum Drives Many Light Ones</h2>
+  <p data-pid="93230b">Sarah strings a slack cord between two posts and hangs from it one heavy bob on 0.50 m of thread and a row of paper cones on threads from 0.25 m to 1.0 m. She sets the heavy bob swinging. The cord carries a small push at the heavy bob’s pace to every cone. Soon the cone on 0.50 m swings widest, its neighbours less, the far ones hardly at all.</p>
+  <p data-pid="a6093c">Each cone is a damped swing pushed at pace ω: y″ + 2by′ + ω₀²y = F cos ωt. Try y as the floor part of Y e^(iωt), as 26phys2 did for a circuit, and the size and the lag fall out of one complex number.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the steady swing of each cone">
+Y = \tfrac{F}{\omega_0^2 - \omega^2 + 2ib\omega} @@ tried turning (26phys2)
+|Y| = \tfrac{F}{\sqrt{(\omega_0^2 - \omega^2)^2 + 4b^2\omega^2}} @@ the size
+b = 0.1:\ \ 0.45 \text{ m}:\ 38\%,\ \ 0.55 \text{ m}:\ 44\% @@ share of the matched cone’s size
+0.25 \text{ m}:\ 4.5\%,\ \ 1.0 \text{ m}:\ 9\% @@ 
+\htmlClass{new}{\text{lags}:\ 22^\circ,\ 90^\circ,\ 154^\circ} @@ at 0.45, 0.50, 0.55 m: short in step, long opposed
+  </pre>
+  <p data-pid="62a953">The sizes trace 26phys5’s tuning curve, peaked at the matched cone and as narrow as the damping is light. The lags tell the rest: short cones swing in step with the heavy bob, long ones against it, and the matched one a quarter turn behind, which is the lag at which a push feeds a swing most.</p>
+  <p data-pid="c7a80c">Driven-row technique: <b>light swings of different own paces ω₀, pushed together at one pace ω, settle to sizes F/√((ω₀² − ω²)² + 4b²ω²) and lags that run from near 0 for the fast ones through a quarter turn for the matched one to near a half turn for the slow ones; so a row of them draws the tuning curve and its lag at a glance.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·phys4.5.1</span><span class="ph understand">understand</span>When one push drives a row of swings of different own paces, which swing goes widest, and how do the lags differ on either side of it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27phys46">
+  <h2 class="sthead"><span class="stno">27phys46</span>A Row of Pendulums Tuned to a Pattern</h2>
+  <p data-pid="0256c8">Mike builds fifteen pendulums in a row. He wants the longest to make 51 swings in one minute, the next 52, and so on to 65. Then every pendulum is back at its start together after a minute, and between those moments the row draws snakes, then two rows, then three. The period of each fixes its length by 24phys3’s small-swing technique.</p>
+  <pre class="lines" data-k="ember" data-label="this page: lengths for a one-minute pattern">
+T_k = \tfrac{\Gamma}{N + k},\ \ L_k = g\Big(\tfrac{T_k}{2\pi}\Big)^2 @@ k = 0 to 14
+\Gamma = 60 \text{ s},\ N = 51:\ \ L_0 \approx 0.344 \text{ m} @@ the longest
+L_{14} \approx 0.212 \text{ m} @@ the shortest
+\text{phase}_k = \tfrac{2\pi(N + k)t}{\Gamma} @@ all start together
+\text{neighbours differ by } \tfrac{2\pi t}{\Gamma} @@ a wave down the row
+\htmlClass{new}{t = \tfrac{\Gamma}{2}:\ \text{even counts at start, odd opposite}} @@ two rows
+  </pre>
+  <p data-pid="050872">The lengths do not step evenly: they go as one over the square of N + k. The swings must be small, or the wide-swing slowing of 24phys4 throws the timing off unequally. At a third of the minute the row splits into three, and at the whole minute it lines up again. These pendulums are not joined at all; the pattern is made only by choosing their paces.</p>
+  <p data-pid="bc24c7">Pattern-row technique: <b>to make a row of free pendulums come back into line every Γ seconds, give pendulum k exactly N + k swings in that time, so its length is g(Γ/(2π(N + k)))²; neighbours then drift apart in phase by 2πt/Γ, drawing waves and, at t = Γ/j, j rows.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·phys4.6.1</span><span class="ph understand">understand</span>How are the lengths of a row of pendulums chosen so that the whole row comes back into line, and why do they not step evenly?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27phys47">
+  <h2 class="sthead"><span class="stno">27phys47</span>A Pendulum Free to Swing Any Way</h2>
+  <p data-pid="027ce5">Claire’s pendulum hangs from a point by a thread and may swing in any direction. Two things are kept. The thread pulls toward the pivot and the weight is upright, so neither turns the bob about the upright line through the pivot, and 27phys2 keeps the upright part of its spin. And energy is kept.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the bob’s two kept amounts">
+L_z = m\,(L\sin\alpha)^2\,\phi' @@ α from the upright, φ round it
+E = \tfrac12 mL^2\alpha'^2 + U(\alpha) @@ φ′ written by L_z
+U = \tfrac{L_z^2}{2mL^2\sin^2\alpha} - mgL\cos\alpha @@ an energy curve in α alone
+\alpha' = 0 \text{ at two angles} @@ it rises and falls between them
+\text{steady circle}:\ \omega^2 = \tfrac{g}{L\cos\alpha} @@ a tilted circle (21phys3)
+\htmlClass{new}{L = 1 \text{ m},\ \alpha = 30^\circ:\ 1.87 \text{ s against } 2.01 \text{ s}} @@ a circle is quicker than a small swing
+  </pre>
+  <p data-pid="476047">With φ′ written by the kept spin, the energy depends on α and α′ only, so the bob rises and falls between the two angles where α′ = 0 while it goes round, tracing a rosette. A small swing that is slightly oval does not keep its line: its long axis turns slowly the way the bob goes round. The Griffith pendulum of 27phys6, 12.2 m long, swinging 2 m each way, would turn on its own by about 1.9° an hour if its oval were only 2 mm wide, against the earth’s 8.4°. So such a pendulum is started with no sideways speed at all.</p>
+  <p data-pid="ac8eca">Free-swing technique: <b>a pendulum free to swing any way keeps its energy and the upright part of its spin, m(L sin α)²φ′; writing φ′ by that spin leaves the energy in α alone, so the bob rises and falls between two angles, goes round a steady circle at ω² = g/(L cos α), and turns an oval swing’s long axis slowly the way it goes round.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·phys4.7.1</span><span class="ph understand">understand</span>Which two amounts does a pendulum free to swing any way keep, and why does that make it rise and fall between two angles?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27phys48">
+  <h2 class="sthead"><span class="stno">27phys48</span>Moves to Watch Out For</h2>
+  <p data-pid="7964f1">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{two joined swings always trade all their energy}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; all passes only when the own paces are tuned equal; otherwise sin²2θ (27phys42)
+\text{a stronger joining makes the trade take longer}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the paces part further, so the trade takes 2π/(ω₂ − ω₁), less time (27phys42)
+\text{a kind change measures each mass}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only the difference of the squares appears (27phys43)
+\text{the light state weighs the joining mass } m\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; its size is m²/M, far smaller (27phys44)
+\text{the matched cone swings in step with the driver}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it lags a quarter turn; the short ones are in step (27phys45)
+\text{pattern lengths in equal steps}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the counts step evenly, so the lengths go as 1/(N + k)² (27phys46)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·phys4.8.1</span><span class="ph understand">understand</span>Which move above forgets that a full trade of energy needs the two own paces tuned equal, and what share passes when they are not?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">27·phys4.9.1</span><span class="tagq">do</span>Choose own paces and a joining for two swings, find the mixing angle, the mode paces, the largest share that passes and the time it takes, and check the share against the stretched vectors.</div>
+  <div class="chq"><span class="chid">27·phys4.9.2</span><span class="tagq">make</span>Make up a row of pendulums that lines up again after a time of your choosing, give their lengths, and say when the row splits into two and into three.</div>
+  <div class="chq"><span class="chid">27·phys4.9.3</span><span class="tagq">converse</span>Joined swings tuned to equal own paces trade all their energy. Decide whether a full trade means the own paces must be equal, and give a reason from the mixing share.</div>
+  <div class="chq"><span class="chid">27·phys4.9.4</span><span class="tagq">edge</span>Say what happens to the trade of energy between joined swings as the joining shrinks toward nothing, and what happens to the time it takes.</div>
+  <div class="chq"><span class="chid">27·phys4.9.5</span><span class="tagq">open</span>Whether light neutral particles get their masses from heavy partners is not known. Say what a measurement would need to show to make that likely, and what you would look for first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r27phys3.html">← 27·phys3 · how do matrices carry light through a lens system?</a><a href="r27phys5.html">27·phys5 · what shapes can an orbit take? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="cc041b">The pendulum hung from a pendulum is the <b>double pendulum</b>, and its first-order picture <b>small oscillations</b> or <b>linearisation</b>; its large swings are <b>chaotic</b>, with <b>sensitive dependence on initial conditions</b>. A bob on a spring that also swings is the <b>elastic</b> or <b>spring pendulum</b>, and its trade at a pace of two to one an <b>autoparametric resonance</b>. The spring that bounces and twists is the <b>Wilberforce pendulum</b>, the joining <b>coupling</b>, and the trade <b>beating</b> between <b>normal modes</b>; tuning the two paces equal is <b>degeneracy</b>, and the mixing angle is the same angle that diagonalises a symmetric 2 × 2 matrix. The change of kind is <b>neutrino oscillation</b> among <b>flavour states</b> and <b>mass eigenstates</b>, with the <b>mixing angle</b> θ and the <b>mass-squared difference</b> Δm²; the kinds seen from the air are <b>atmospheric neutrinos</b>, and the full three-kind mixing grid is the <b>PMNS matrix</b>. The heavy partner is a <b>right-handed</b> or <b>sterile neutrino</b>, the grid the <b>seesaw mechanism</b>, and a mass whose sign is a phase belongs to a <b>Majorana</b> particle. The row on a cord is <b>Barton’s pendulums</b>, showing <b>resonance</b> and the <b>phase lag</b> of a <b>driven damped oscillator</b>. The tuned row is a <b>pendulum wave</b>, its patterns <b>aliasing</b>. The free pendulum is the <b>spherical pendulum</b>, its steady circle the <b>conical pendulum</b>, and the turning of an oval swing <b>Airy precession</b>, a known nuisance for a <b>Foucault pendulum</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="03d2ee">Daniel Bernoulli worked out the modes of joined pendulums and hanging chains in the 1730s. Christiaan Huygens studied the conical pendulum in 1673. George Airy gave the turning of an oval swing in 1851, soon after Léon Foucault showed his pendulum. Lionel Robert Wilberforce described his spring pendulum in 1894. Edwin Henry Barton showed his row of pendulums about 1918. Aleksandr Vitt and Gersh Gorelik studied the spring pendulum’s two to one trade in 1933. Richard Berg described the pendulum wave in 1991. Bruno Pontecorvo proposed that neutrinos might change kind in 1957, and Ziro Maki, Masami Nakagawa and Shoichi Sakata wrote the mixing of kinds in 1962. The Super-Kamiokande detector reported the missing muon kind from below in 1998, and the Sudbury Neutrino Observatory the change of the Sun’s neutrinos in 2001 and 2002; Takaaki Kajita and Arthur McDonald shared the Nobel Prize in Physics in 2015. Peter Minkowski proposed the seesaw in 1977, followed by Murray Gell-Mann, Pierre Ramond and Richard Slansky, by Tsutomu Yanagida, and by Rabindra Mohapatra and Goran Senjanović in 1979 and 1980.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

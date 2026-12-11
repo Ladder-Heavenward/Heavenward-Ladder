@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>27·eng · How Do You Weigh Criteria by Comparing Pairs?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r27elec.html">← 27·elec how do three wires share one load?</a><a href="r27logi2.html">next: 27·logi2 how do you weigh things that cannot be added? →</a></p>
+  <div class="tags"><span class="tag vcls">design methods</span><span class="tag eng">27·eng · engineering</span></div>
+  <h1>How Do You Weigh Criteria by Comparing Pairs?</h1>
+  <p data-pid="c0529f">How do you weigh criteria by comparing pairs? 6eng5 scored designs against a yardstick with weights, and 7eng210 found how far a weight could move before the winner changed. Neither said where the weights come from. Nobody can say that strength deserves 0.65 of the decision, but most people can say that strength matters about three times as much as mass. This page turns such pair judgements into weights with the vector a grid only stretches (27n2), measures how far the judgements disagree with each other, and then uses a second grid, jobs against settings, to keep a design from tangling, with 27m1’s staircases.</p>
+  <p class="gesture" data-pid="d10dde">Ask the small question many times instead of the big question once. A grid of “how many times as important” is, when the answers agree, a list times its own upside-down copy, and only that list is stretched by it. When they disagree, the largest stretch says by how much. For the design itself, give each job its own setting where you can, and where you cannot, arrange the settings so that each is set once, in order.</p>
+</header>
+
+<section class="class step" data-step="27eng1">
+  <h2 class="sthead"><span class="stno">27eng1</span>Weights From a Grid of Pairs</h2>
+  <p data-pid="0d0327">Sarah is designing a footbridge over the stream at the end of her garden and must weigh three criteria: strength, mass and cost. She cannot say what share each deserves. She can answer pairs: strength matters three times as much as mass and five times as much as cost; mass matters twice as much as cost.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>row over column</th><th>strength</th><th>mass</th><th>cost</th></tr>
+    <tr><th>strength</th><td>1</td><td>3</td><td>5</td></tr>
+    <tr><th>mass</th><td>1/3</td><td>1</td><td>2</td></tr>
+    <tr><th>cost</th><td>1/5</td><td>1/2</td><td>1</td></tr>
+  </table></div>
+  <p data-pid="5883e7">From here on, a <i>comparison grid</i> holds in row i, column j the number of times criterion i matters more than criterion j, on a scale from 1 (as much) to 9 (overwhelmingly more); each answer below the middle is one over its mirror above, and the middle is all 1. If the answers agreed exactly, with weights w, each entry would be wᵢ/wⱼ. Then the grid is the column w times the row of 1/wⱼ, so Aw is w times (w₁/w₁ + ⋯ + wₙ/wₙ): the grid only stretches w, by the number of criteria n.</p>
+  <p data-pid="898628">Sarah’s answers do not agree exactly: three times two is six, not five. So she takes the vector of the largest stretch, by rounds: multiply by the grid, scale the list to add to 1, repeat (27n2’s leading-stretch technique).</p>
+  <pre class="lines" data-k="ember" data-label="this page: rounds from an even start">
+A(1, 1, 1) = (9,\ 3.33,\ 1.70) @@ row sums
+\to (0.641,\ 0.238,\ 0.121) @@ scaled to add to 1
+\text{round two: } (0.649,\ 0.230,\ 0.122) @@ 
+\htmlClass{new}{\text{round three: } (0.648,\ 0.230,\ 0.122)} @@ settled; stretch about 3.004
+  </pre>
+  <p data-pid="95f46d">Pair-weights technique: <b>fill a comparison grid with judged ratios, each below the middle one over its mirror, and take as weights the vector of its largest stretch, scaled to add to 1, found by multiplying by the grid round after round; when the judgements agree exactly, this is the list they came from and the stretch is the number of criteria.</b> A grid with every entry above 0 has a largest stretch that is a positive number, with a vector whose places are all positive; 27·now proved this for grids whose columns add to 1, and the general case is proved, though not on the Ladder.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·eng.1.1</span><span class="ph understand">understand</span>Why does a comparison grid whose judgements agree exactly stretch the list of weights by the number of criteria, and how are weights found when they do not agree?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27eng2">
+  <h2 class="sthead"><span class="stno">27eng2</span>How Far the Judgements Disagree</h2>
+  <p data-pid="83ff5d">Sarah adds a fourth criterion, look, and answers all six pairs again. Strength matters twice as much as mass, four times as much as cost, three times as much as look. Mass is twice cost. Cost is half of look. And look, she says, is four times mass. Her rounds give the weights (0.465, 0.150, 0.100, 0.285) and the stretch 4.348.</p>
+  <p data-pid="3b6c2f">From here on, the <i>strain</i> of a pair is xᵢⱼ = aᵢⱼwⱼ/wᵢ: the judged ratio over the ratio the weights imply. It is 1 when the two agree, and the strain of j over i is 1/xᵢⱼ. Each row of Aw = λw, divided by wᵢ, says the strains in row i add to λ.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the stretch is never below n">
+\textstyle\sum_j x_{ij} = \lambda \text{ for each row } i @@ row i of Aw = λw, over wᵢ
+n\lambda = n + \textstyle\sum_{i<j}\big(x_{ij} + \tfrac{1}{x_{ij}}\big) @@ add the rows; pair each strain with its mirror
+x + \tfrac1x \ge 2,\ \text{equal only at } x = 1 @@ 8g
+\htmlClass{new}{n\lambda \ge n + n(n - 1) = n^2} @@ so λ ≥ n, equal only when all agree
+  </pre>
+  <p data-pid="c83a73">From here on, the <i>strain score</i> is (λ − n)/(n − 1); by the second line it is the average, over all pairs, of half of x + 1/x − 2. The <i>chance strain</i> is the average strain score of grids filled with answers at random: about 0.58 for three criteria, 0.90 for four and 1.12 for five. The <i>strain ratio</i> is the one over the other, and below 0.1 is the usual mark of judgements fit to use.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s four criteria">
+\tfrac{4.348 - 4}{3} = 0.116,\ \ \tfrac{0.116}{0.90} = 0.129 @@ above 0.1
+\text{mass over look: } x = 0.47,\ \tfrac12\big(x + \tfrac1x\big) - 1 = 0.29 @@ the largest strain
+\text{asked again: mass twice look} @@ 
+\htmlClass{new}{\lambda = 4.046,\ \text{ratio } 0.017} @@ weights (0.472, 0.256, 0.108, 0.164)
+  </pre>
+  <p data-pid="33d3f0">Strain technique: <b>the largest stretch λ of a comparison grid of n criteria is never below n, and equals n only when every judgement agrees with the weights; score the disagreement by (λ − n)/(n − 1), divide by the average score of grids filled at random, and when the ratio is above about one tenth, ask again about the pair whose strain is furthest from 1.</b> A small ratio says the answers agree with each other; it cannot say they are wise.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·eng.2.1</span><span class="ph understand">understand</span>Why is the largest stretch of a comparison grid never below the number of criteria, and how is the pair to ask again about chosen?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27eng3">
+  <h2 class="sthead"><span class="stno">27eng3</span>One Setting for Each Job</h2>
+  <p data-pid="e5a9ab">Mike is choosing a kitchen tap. On the old one, with a hot handle and a cold handle, turning either changes both how much water flows and how warm it is: to get more water at the same warmth he must turn both, then adjust again. A single lever does better: lifting it sets the flow, swinging it sets the warmth, and neither move disturbs the other.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two taps, jobs down the side">
+\text{two handles: } \begin{pmatrix}\times&\times\\ \times&\times\end{pmatrix} @@ flow, warmth against hot, cold
+\text{one lever: } \begin{pmatrix}\times&0\\ 0&\times\end{pmatrix} @@ flow, warmth against lift, swing
+  </pre>
+  <p data-pid="c06969">From here on, a <i>job</i> is something the design must deliver, stated as a quantity to set, and a <i>setting</i> is a choice in the design that can be adjusted. The <i>job-setting grid</i> has the jobs down the side, the settings across the top, and a mark where a setting moves a job. With a mark only on the middle, each job has its own setting. With every mark on or below the middle, the grid is a <i>staircase</i>. Otherwise the design is <i>tangled</i>.</p>
+  <p data-pid="246435">One-job-one-setting technique: <b>list the jobs and the settings, mark which settings move which jobs, and change the design, not the tuning, until each job has a setting of its own, or failing that until the grid is a staircase; a tangled design makes every adjustment upset some job already set.</b> With fewer settings than jobs the grid cannot be made untangled at all, since the settings cannot reach every list of jobs (27c2); a setting to spare should be fixed, or it becomes a mark that moves something.</p>
+  <p data-pid="43a031">7eng28’s interface grid put the same parts down the side and across the top, and its marks were flows between them. Here the two lists are different things, jobs and settings, and the marks are causes: a design with an untangled interface grid can still have a tangled job-setting grid.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·eng.3.1</span><span class="ph understand">understand</span>What do the three kinds of job-setting grid say about how a design can be adjusted, and why can a design with fewer settings than jobs never be untangled?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27eng4">
+  <h2 class="sthead"><span class="stno">27eng4</span>Set in Order Down the Stairs</h2>
+  <p data-pid="93c6e5">Terry builds a machine that makes cups of cocoa. The jobs are the cup’s volume, its strength and its warmth. The settings are the heater time, the scoop of powder and the amount of water. Water changes all three jobs; powder changes only strength; the heater changes only warmth.</p>
+  <pre class="lines" data-k="ember" data-label="this page: rows and columns reordered">
+\text{heater, powder, water: } \begin{pmatrix}0&0&\times\\ 0&\times&\times\\ \times&0&\times\end{pmatrix} @@ volume, strength, warmth
+\text{water, powder, heater: } \begin{pmatrix}\times&0&0\\ \times&\times&0\\ \times&0&\times\end{pmatrix} @@ columns reordered
+\htmlClass{new}{\text{water first; then powder and heater}} @@ a staircase
+  </pre>
+  <p data-pid="fbe057">So Terry sets the water for a 250 mL cup first. Then he sets the powder for 4 g in every 100 mL, which is 10 g, and the heater for the warmth of that much water. Had he set the powder first, at the old 200 mL, and then added water, the strength would have fallen to 3.2 g in every 100 mL and the powder would need setting again.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a straight model, worked down the stairs">
+\begin{pmatrix}1&0\\ -0.04&1\end{pmatrix}\begin{pmatrix}\Delta W\\ \Delta P\end{pmatrix} = \begin{pmatrix}\Delta V\\ 0\end{pmatrix} @@ more volume, same strength
+\Delta W = \Delta V @@ row one alone
+\htmlClass{new}{\Delta P = 0.04\,\Delta V} @@ row two, with ΔW known
+  </pre>
+  <p data-pid="ad9c50">Staircase technique: <b>reorder the jobs and, separately, the settings until every mark is on or below the middle; then set the settings in that order, each fixing the job of its row with the earlier settings already fixed; with a straight model this is working down the stairs, and every list of targets is reached exactly once when no entry down the middle is 0, since the determinant of a staircase is the product down its middle (27m1).</b> The rows and columns move separately here, unlike 7eng28’s grid, because jobs and settings are two different lists.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·eng.4.1</span><span class="ph understand">understand</span>Why must the settings of a staircase design be set in the order its rows give, and when can every list of targets be reached?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27eng5">
+  <h2 class="sthead"><span class="stno">27eng5</span>Moves to Watch Out For</h2>
+  <p data-pid="abf2f6">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+a_{ji} = a_{ij}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the mirror answer is one over the first: if i is three times j, j is a third of i (27eng1)
+\text{weights} = \text{the first row, scaled}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; exact only when the answers agree; otherwise take the vector of the largest stretch (27eng1)
+\lambda < n \text{ means very consistent}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the largest stretch is never below n; it equals n only when all agree (27eng2)
+\text{strain ratio small, so the weights are right}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it measures agreement among the answers, not their wisdom (27eng2)
+\text{tangled design: tune it more carefully}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; every adjustment upsets a job already set; change the design (27eng3)
+\text{staircase settings in any order}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; a later setting moves the earlier jobs; set them in the order of the rows (27eng4)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·eng.5.1</span><span class="ph understand">understand</span>Which move above treats a small strain ratio as proof that the weights are right, and what does the ratio actually measure?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">27·eng.6.1</span><span class="tagq">do</span>Choose a design you know and several criteria for it, fill a comparison grid, find its weights by rounds and its strain ratio, and ask again about the most strained pair if the ratio is too high.</div>
+  <div class="chq"><span class="chid">27·eng.6.2</span><span class="tagq">make</span>Make a comparison grid whose strain ratio vanishes but whose judgements you would not trust, and say what a strain check can and cannot catch.</div>
+  <div class="chq"><span class="chid">27·eng.6.3</span><span class="tagq">converse</span>Judgements that agree exactly give a largest stretch equal to the number of criteria. Turn it round: if the largest stretch equals the number of criteria, must every judgement agree? Prove your answer from the strains.</div>
+  <div class="chq"><span class="chid">27·eng.6.4</span><span class="tagq">edge</span>Find a design with more settings than jobs, and say what the spare settings should be used for, and what goes wrong if they are left free to drift.</div>
+  <div class="chq"><span class="chid">27·eng.6.5</span><span class="tagq">open</span>Nobody has shown which way of turning a comparison grid into weights is best: the vector of the largest stretch, or the average of each row’s ratios taken by multiplying, or another. Compare two ways on a grid of your own and say what would settle the question.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r27elec.html">← 27·elec · how do three wires share one load?</a><a href="r27logi2.html">27·logi2 · how do you weigh things that cannot be added? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="639128">Weighing criteria by pairs is the <b>analytic hierarchy process</b> (AHP); the comparison grid is the <b>pairwise comparison matrix</b>, which is <b>reciprocal</b>, and the scale from 1 to 9 is the <b>fundamental scale</b>. Answers that agree exactly make a <b>consistent</b> matrix; the weights are the <b>priority vector</b> or <b>principal eigenvector</b>, the largest stretch <b>λ_max</b> or the <b>principal eigenvalue</b>, and finding it by rounds is the <b>power method</b>. The strain score is the <b>consistency index</b> (CI), the chance strain the <b>random index</b> (RI), and the strain ratio the <b>consistency ratio</b> (CR). Taking the average by multiplying of each row is the <b>geometric mean method</b> or <b>logarithmic least squares</b>. That a grid with every entry positive has a positive leading vector is the result of Perron and Frobenius. Jobs and settings are <b>functional requirements</b> (FRs) and <b>design parameters</b> (DPs), the job-setting grid the <b>design matrix</b>, and one setting per job the <b>independence axiom</b> of <b>axiomatic design</b>. A diagonal grid is an <b>uncoupled</b> design, a staircase a <b>decoupled</b> one and a tangled grid a <b>coupled</b> one; the second rule of axiomatic design, keep the least information, is the <b>information axiom</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="d20a22">Thomas L. Saaty developed the analytic hierarchy process at the Wharton School in the 1970s and set it out in his book of 1980, with the consistency ratio and the random index. Its weights by the leading vector are close kin to older work on ranking by vectors, such as Edmund Landau’s of 1895 on scoring tournaments. Nam P. Suh, at the Massachusetts Institute of Technology, began axiomatic design in the late 1970s and set it out in <i>The Principles of Design</i> in 1990; the tap with two handles and the single lever is one of his own examples.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

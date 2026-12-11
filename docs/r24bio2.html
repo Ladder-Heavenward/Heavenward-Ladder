@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>24·bio2 · Where Does a Population Settle?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r24auto.html">← 24·auto how do springs and dampers smooth a road?</a><a href="r24bio3.html">next: 24·bio3 how does the body hold itself steady? →</a></p>
+  <div class="tags"><span class="tag vcls">growth and populations</span><span class="tag bio">24·bio2 · biology</span></div>
+  <h1>Where Does a Population Settle?</h1>
+  <p data-pid="aca76d">Where does a population settle? A fish stock that breeds once a year, a seabird that needs a crowd to nest, deer whose food regrows slowly, a pest flooded with sterile males, frogs that win and lose ponds, wasps that lay in caterpillars and snails eaten by colour each follow a rule that gives the next count from this one. Each rule has resting counts, and whether a population settles at one, swings past it by turns, or crashes is read from one number: the slope of the rule at the rest. This page reads each rule with 22h4’s slope test for a yearly rule, 24m1’s sign-of-slope technique for a rate statement, 24l’s logistic equation and 22j2’s chance of a count of nought.</p>
+  <p class="gesture" data-pid="d0fa27">Write the rule that gives the next count from this one, or the rate of change from the count. Find the rests, where the count stays put. Take the slope there: for a yearly rule a slope between −1 and 1 pulls the count in, smoothly if positive and by turns if negative; for a rate statement a negative slope holds. Then run the rule a few steps to see what the slope foretold.</p>
+</header>
+
+<section class="class step" data-step="24bio21">
+  <h2 class="sthead"><span class="stno">24bio21</span>Next Year’s Fish From This Year’s</h2>
+  <p data-pid="77a67c">Joy counts the salmon that come up her river to spawn each autumn. Their young go to sea and come back as next year’s spawners, and young crowded on the gravel beds eat each other’s food. From here on, a <i>stock rule</i> gives next year’s spawners from this year’s. Two shapes are used. In one, crowding cuts the young so hard that too many spawners leave fewer young than a moderate number. In the other, the young level off at a ceiling.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two stock rules, K = 1000">
+N_{t+1} = N_t\,e^{\,r(1 - N_t/K)} @@ crowding that cuts hard
+N_{t+1} = \tfrac{R\,N_t}{1 + (R - 1)N_t/K} @@ young that level off
+\text{both rest at } N = K @@ put N_t = K
+  </pre>
+  <p data-pid="1148c3">By 22h4 the slope of the rule at the rest decides. For the first rule the slope at K is 1 − r, so the stock settles for r below 2, by turns once r passes 1, and past 2 it swings for good. For the second the slope at K is 1/R, between 0 and 1, so the stock climbs to K without ever passing it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: runs from a low start">
+r = 1.5:\ 200,\ 664,\ 1099,\ 947,\ 1025,\ 987 @@ slope −0.5: by turns, settling
+r = 2.5:\ 500,\ 1745,\ 271,\ 1677,\ 309,\ 1739 @@ slope −1.5: a swing of two
+\htmlClass{new}{R = 3:\ 200,\ 429,\ 692,\ 871,\ 953,\ 984} @@ slope one third: a smooth climb
+  </pre>
+  <p data-pid="299c18">Joy may take a catch each year and leave the rest to spawn. Drawn against this year’s stock, the rule stands above the diagonal N_{t+1} = N_t wherever the stock makes more than it needs, and the gap is the catch that leaves it where it was. The largest such catch comes where the rule’s slope is 1, parallel to the diagonal.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the best lasting catch, R = 3">
+\tfrac{3}{(1 + 2N/1000)^2} = 1 @@ slope of the rule equals 1
+1 + \tfrac{2N}{1000} = \sqrt3,\ \ N \approx 366 @@ 
+\htmlClass{new}{\text{catch} \approx 634 - 366 = 268 \text{ a year}} @@ the gap to the diagonal
+  </pre>
+  <p data-pid="971585">Stock-rule technique: <b>a population that breeds once a year follows a stock rule N_{t+1} = f(N_t); it rests where the rule meets the diagonal, and the slope there decides: between 0 and 1 a smooth climb, between −1 and 0 a settling by turns, beyond −1 a lasting swing; the hard-crowding rule has slope 1 − r at its rest and the levelling rule 1/R; a steady catch is the gap between the rule and the diagonal, largest where the rule’s slope is 1.</b> 24then5 found the same largest catch for a stock that grows all year round.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·bio2.1.1</span><span class="ph understand">understand</span>How does the slope of a stock rule at its rest decide whether a population climbs smoothly, settles by turns or swings, and where on the rule is the largest lasting catch?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24bio22">
+  <h2 class="sthead"><span class="stno">24bio22</span>A Floor Below Which It Fails</h2>
+  <p data-pid="8d1f48">Mike watches a seabird that nests on a cliff in a dense crowd. Many eyes spot gulls coming, so a big colony raises its chicks; a small one loses most of them. Below some size the colony shrinks even with room to spare. From here on, the <i>floor</i> A is that size.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a colony with a floor">
+P' = r\,P\big(\tfrac{P}{A} - 1\big)\big(1 - \tfrac{P}{K}\big) @@ A = 50, K = 1000 pairs
+\text{rests: } P = 0,\ A,\ K @@ each factor 0
+  </pre>
+  <p data-pid="2f8cf4">Three rests, and 24m1’s sign of the slope at each. The middle one falls apart, so it is a line the colony must stay above. Between neighbouring rests the rate keeps one sign (24m1), so a colony above the floor climbs all the way to K and one below falls all the way to nothing.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the slope at each rest, r = 0.2">
+F'(0) = -r = -0.2 @@ holds: empty stays empty
+F'(A) = r\big(1 - \tfrac{A}{K}\big) = 0.19 @@ falls apart
+\htmlClass{new}{F'(K) = -r\big(\tfrac{K}{A} - 1\big) = -3.8} @@ holds, firmly
+  </pre>
+  <p data-pid="649529">So a colony brought down to forty pairs, by a storm or a fox, need not come back, though the cliff has room for a thousand. Animals that hunt in packs, plants that need a pollinator to find them, and fish that school show floors too. A rescue must lift the count past the floor, not merely protect what is left.</p>
+  <p data-pid="cb3dbc">Floor technique: <b>when a population needs company to breed or survive, its rate of growth turns negative at small counts, giving three rests: nought and the ceiling hold, and the floor between falls apart; a population above the floor climbs to the ceiling and one below it falls to nothing, however much room there is.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·bio2.2.1</span><span class="ph understand">understand</span>Why does a population that needs company have a middle rest that falls apart, and what does that mean for one brought low?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24bio23">
+  <h2 class="sthead"><span class="stno">24bio23</span>Crowding That Answers Late</h2>
+  <p data-pid="0af3d5">Sarah studies deer on an island. The shrubs they browse take years to grow back, so today’s crowding cuts the deer’s breeding only some years later. From here on, the <i>lag</i> τ (little tau) is that delay. Near the ceiling, write the count as K plus a small x.</p>
+  <pre class="lines" data-k="ember" data-label="this page: crowding felt late">
+P'(t) = r\,P(t)\big(1 - \tfrac{P(t - \tau)}{K}\big) @@ a logistic with a lag
+x'(t) \approx -r\,x(t - \tau) @@ near K: P ≈ K, P(t − τ) = K + x(t − τ)
+  </pre>
+  <p data-pid="b9bd79">Without the lag, x′ = −rx shrinks x steadily (24h1). With it, the push back answers an old x, and can overshoot. Is there a lag at which a steady swing x = cos ωt just keeps going?</p>
+  <pre class="lines" data-k="ember" data-label="this page: the lag that keeps a swing">
+-\omega\sin\omega t = -r\cos(\omega t - \omega\tau) @@ put x = cos ωt in
+= -r\big(\cos\omega t\cos\omega\tau + \sin\omega t\sin\omega\tau\big) @@ the difference technique (21e)
+\cos\omega\tau = 0,\ \ \omega = r\sin\omega\tau @@ match the cos and sin parts
+\htmlClass{new}{\omega\tau = \tfrac{\pi}{2},\ \ \omega = r:\ \ r\tau = \tfrac{\pi}{2}} @@ period 2π/r, four lags
+  </pre>
+  <p data-pid="653e1a">Below that lag a disturbance dies away; above it the swings grow, until the count booms far past K and crashes far below it. That the swing dies or grows on each side is taken here as found by running the rule; the proof needs growth rates beyond the real line, which 26·cb24 carries. Sarah runs a yearly version with r = 0.5, where the boundary lag is π, about three years.</p>
+  <pre class="lines" data-k="ember" data-label="this page: N_{t+1} = N_t + 0.5 N_t (1 − N_{t−d}/1000)">
+d = 2:\ 900,\ 1042,\ 1075,\ 1015,\ 952,\ 955,\ 1006,\ 1039 @@ swings die, about ten years each
+d = 4:\ 900,\ 1094,\ 1185,\ 1023,\ 777,\ 728,\ 901,\ 1159 @@ 
+\htmlClass{new}{d = 4:\ \ldots,\ 1495,\ 1157,\ 685,\ 426,\ 393,\ 589,\ 1279} @@ boom and crash, growing
+  </pre>
+  <p data-pid="ee4e0c">Lag technique: <b>when crowding acts on breeding only after a lag τ, a population near its ceiling pushes back on an old count; a steady swing exists exactly when rτ = π/2, with a period of four lags; shorter lags let disturbances die and longer ones give growing booms and crashes, which a lagged yearly rule shows when run.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·bio2.3.1</span><span class="ph understand">understand</span>Why can a population whose crowding acts late boom and crash, and what product of growth rate and lag marks the boundary?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24bio24">
+  <h2 class="sthead"><span class="stno">24bio24</span>Sterile Males and Genes That Copy Themselves</h2>
+  <p data-pid="080100">Evita’s valley grows oranges, and a fruit fly lays its eggs in them. Each season the growers release flies raised in a factory, all males, made sterile. A wild female mates once; if her mate was sterile, her eggs never hatch. From here on, the <i>release</i> S is the number of sterile males set free each generation, and R is how many times a wild population multiplies with no release.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the release rule">
+N_{t+1} = R\,N_t \cdot \tfrac{N_t}{N_t + S} @@ the fertile share of matings
+\text{rest: } \tfrac{R N}{N + S} = 1,\ \ N^* = \tfrac{S}{R - 1} @@ 
+f'(N^*) = 2 - \tfrac{1}{R} > 1 @@ falls apart (22h4)
+  </pre>
+  <p data-pid="86d9e0">The rest falls apart, so it is a threshold, like 9bio85’s. A wild count below S/(R − 1) falls, and as it falls the same release outnumbers it more each season, so it falls faster.</p>
+  <pre class="lines" data-k="ember" data-label="this page: R = 5, nine million released each generation">
+N^* = 9\,000\,000 \div 4 = 2\,250\,000 @@ the threshold
+1\,000\,000,\ 500\,000,\ 131\,579,\ 9\,480 @@ generations 0 to 3
+\htmlClass{new}{\to 50 \to \text{none}} @@ gone in five generations
+  </pre>
+  <p data-pid="25e8f4">Release works best on a population already low, after a cold season or on an island, and fails against one above the threshold. 9bio85 found the other tool’s threshold: a gene form that copies itself into its partner spreads only past a resting share, there one third, where the slope of its rule is 1.2, so that rest too falls apart. A form whose copying more than makes up for its cost, two times the young left above one while it is rare, has no threshold and spreads from a few carriers, its share rising each generation though it costs every carrier.</p>
+  <p data-pid="044ac2">Release technique: <b>releasing S sterile males each generation into a wild population that multiplies by R gives N_{t+1} = R N_t · N_t/(N_t + S), whose rest S/(R − 1) has slope above 1 and so is a threshold: below it the wild count collapses, faster each generation; a self-copying gene form is read the same way, by its rests and their slopes.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·bio2.4.1</span><span class="ph understand">understand</span>Why is the rest of a population flooded with sterile males a threshold rather than a level it settles at, and why does the collapse speed up?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24bio25">
+  <h2 class="sthead"><span class="stno">24bio25</span>Patches Won and Lost</h2>
+  <p data-pid="2b9232">Terry surveys the ponds of a valley each spring. A frog reaches empty ponds from occupied ones, and a pond’s frogs sometimes die out. From here on, the <i>held share</i> p is the share of ponds occupied, c the rate at which occupied ponds settle empty ones, and e the rate at which a pond is lost.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one kind of frog">
+p' = c\,p\,(1 - p) - e\,p @@ settled from occupied into empty
+p^* = 1 - \tfrac{e}{c} = 1 - \tfrac{0.1}{0.5} = 0.8 @@ a logistic in disguise
+F'(p^*) = -(c - e) = -0.4 @@ holds (24m1)
+  </pre>
+  <p data-pid="420152">Now a second frog. The stronger one takes over any pond it reaches; the weaker can settle only in ponds empty of both, and is pushed out where the stronger arrives. The stronger behaves as if alone and holds 0.8. Can the weaker get started?</p>
+  <pre class="lines" data-k="ember" data-label="this page: the weaker frog, while rare">
+p_2' \approx p_2\big(c_2(1 - p_1) - e - c_1 p_1\big) @@ its rate while rare
+c_2\,\tfrac{e}{c_1} > e + c_1\big(1 - \tfrac{e}{c_1}\big) = c_1 @@ grows when positive
+\htmlClass{new}{c_2 > \tfrac{c_1^2}{e} = \tfrac{0.25}{0.1} = 2.5} @@ five times the stronger’s rate
+  </pre>
+  <p data-pid="17c10f">So a weaker kind lasts by being quicker to arrive, and many weak, quick kinds can share a valley with one strong, slow one. A last change: if empty ponds near occupied ones are often refilled before they die out, the loss falls as the held share grows, e(1 − p). Then p′ = (c − e)p(1 − p), whose only rests are nought and one: a kind either holds nearly every pond or nearly none. Common kinds that are everywhere and rare kinds that are scattered are what such valleys show.</p>
+  <p data-pid="1fadc4">Patch technique: <b>the held share of patches obeys p′ = c p(1 − p) − e p and rests at 1 − e/c; a weaker kind displaced by a stronger one persists only if it colonises faster than c₁²/e, so quickness pays for weakness; and when nearby settlers rescue patches from loss, the only rests are nought and all, so kinds tend to be either nearly everywhere or nearly nowhere.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·bio2.5.1</span><span class="ph understand">understand</span>How does a kind that loses every contest for a patch still persist, and why does rescue from loss push kinds toward being almost everywhere or almost nowhere?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24bio26">
+  <h2 class="sthead"><span class="stno">24bio26</span>Hosts and the Wasps That Lay in Them</h2>
+  <p data-pid="106e22">Randy studies a tiny wasp that lays an egg in a moth caterpillar; the caterpillar does not become a moth, and next year one wasp comes out of it. The wasps search at random, so a caterpillar meets on average aP of them, and by 22j2 it is missed by all of them with chance e to the minus that.</p>
+  <pre class="lines" data-k="ember" data-label="this page: hosts H and wasps P each year">
+H_{t+1} = \lambda\,H_t\,e^{-aP_t} @@ missed caterpillars breed
+P_{t+1} = H_t\big(1 - e^{-aP_t}\big) @@ one wasp from each found
+e^{-aP^*} = \tfrac{1}{\lambda}:\ P^* = \tfrac{\ln\lambda}{a} @@ the rest
+\htmlClass{new}{\lambda = 2,\ a = 0.01:\ P^* \approx 69,\ H^* \approx 139} @@ 
+  </pre>
+  <p data-pid="7e345c">Randy starts the pair just off the rest and runs the rule.</p>
+  <pre class="lines" data-k="ember" data-label="this page: (hosts, wasps) each year">
+(150, 70),\ (149, 76),\ (140, 79),\ (127, 76) @@ 
+(118, 68),\ (120, 58),\ (134, 53),\ (157, 55) @@ 
+\htmlClass{new}{(181, 67),\ (186, 88),\ (154, 109),\ (103, 102)} @@ the swing grows
+  </pre>
+  <p data-pid="82041c">The wasps lag the caterpillars: plenty of hosts this year makes plenty of wasps next year, which crush the hosts, which starves the wasps. The swing grows for every λ and a, but proving it needs the slope of a rule in two counts at once, which rung 27 carries. Real pairs of host and wasp last because wasps search unevenly and some hosts hide, which gives the hosts a refuge and calms the rule.</p>
+  <p data-pid="d79936">Host-wasp technique: <b>when wasps search at random, the share of hosts missed is e to the minus a times the wasps, so hosts next year are λ H e^(−aP) and wasps next year H(1 − e^(−aP)); the rest has P* = ln λ / a, and from near it the swings of hosts and wasps grow, the wasps a year behind; uneven searching or a refuge for hosts is what lets real pairs last.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·bio2.6.1</span><span class="ph understand">understand</span>Why do hosts and the insects that develop inside them swing in growing cycles when the searchers hunt at random, and what lets real pairs last?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24bio27">
+  <h2 class="sthead"><span class="stno">24bio27</span>The Rare Form Is Spared</h2>
+  <p data-pid="084c43">Jean finds snails of two colours in a hedge, brown and yellow. Thrushes learn the look of whichever colour they have been finding, and hunt for it, so the common colour is eaten more. From here on, a form whose survival falls as it grows common is <i>spared when rare</i>. With p the brown share, Jean takes brown survival 1 − 0.4p and yellow 1 − 0.4(1 − p).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the brown share next year">
+p_{t+1} = \tfrac{p_t(1 - 0.4p_t)}{p_t(1 - 0.4p_t) + (1 - p_t)(1 - 0.4(1 - p_t))} @@ 
+\text{rest at } p = \tfrac12;\ \text{slope there} = 0.75 @@ pulls in smoothly (22h4)
+\htmlClass{new}{0.9,\ 0.857,\ 0.807,\ 0.754,\ 0.704,\ 0.66} @@ a run from mostly brown
+  </pre>
+  <p data-pid="75253f">14bio33 found a stable mix where two behaviours earn the same; here the run shows how the mix is reached, step by step. Whether a predator spares the rare is read from its diet. If it ate each prey in proportion to what is on offer, with a fixed liking c, the odds in its diet would be c times the odds on offer. A predator that switches takes the common prey more than that and the rare one less.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a thrush that switches, c = 1">
+\tfrac{d}{1 - d} = c\,\tfrac{o}{1 - o} @@ no switching: d the share in the diet, o on offer
+o = 0.2:\ \text{no switching gives } d = 0.2 @@ 
+\htmlClass{new}{\text{diet shows } d = 0.1} @@ the rare prey is under-eaten: spared
+  </pre>
+  <p data-pid="8929fd">Spared-rare technique: <b>when a form’s survival falls as its share grows, the share next generation is p times its survival over the average survival; the rule rests at a mix, and a slope there between −1 and 1 pulls the share back from either side; a predator that takes a prey less than its share on offer, odds for odds, spares the rare and so holds the mix.</b> The same rule keeps two flower forms or two mating types at a mix (14bio310).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·bio2.7.1</span><span class="ph understand">understand</span>How does survival that falls as a form grows common hold two forms at a mix, and how does a predator’s diet show whether it spares the rare?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24bio28">
+  <h2 class="sthead"><span class="stno">24bio28</span>Moves to Watch Out For</h2>
+  <p data-pid="43c9c9">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a rest exists, so the stock settles there}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the slope there decides; past −1 the stock swings for good (24bio21)
+\text{room for a thousand, so forty will recover}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; below the floor the rate is negative and the count falls to nothing (24bio22)
+\text{steady crowding, so a steady count}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; crowding that acts late overshoots once the growth rate times the lag passes π/2 (24bio23)
+\text{release the same number, the effect stays the same}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; as the wild count falls the same release outnumbers it more: the collapse speeds up (24bio24)
+\text{the weaker kind always loses}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it persists if it colonises faster than the stronger’s rate squared over the loss rate (24bio25)
+\text{wasps and hosts settle at their rest}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; with random search the swings grow; refuges calm them (24bio26)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·bio2.8.1</span><span class="ph understand">understand</span>Which move above takes the existence of a rest as proof that a population will settle there, and what must be checked instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">24·bio2.9.1</span><span class="tagq">do</span>Choose a growth rate and a ceiling for the hard-crowding stock rule, find the slope at its rest, run it from a low start, and find the largest catch that leaves the stock where it was.</div>
+  <div class="chq"><span class="chid">24·bio2.9.2</span><span class="tagq">make</span>Make up a pest’s multiplying rate and a release of sterile males, find the threshold, and run the rule from just below and just above it.</div>
+  <div class="chq"><span class="chid">24·bio2.9.3</span><span class="tagq">converse</span>A population whose rest has a slope between nought and one climbs to it without passing it. Decide whether a population that climbs to its rest without passing it must have such a slope there, and give a reason.</div>
+  <div class="chq"><span class="chid">24·bio2.9.4</span><span class="tagq">edge</span>Say what the lagged logistic gives as the lag shrinks to nothing, and what the patch rule gives as the loss rate rises to meet the colonising rate.</div>
+  <div class="chq"><span class="chid">24·bio2.9.5</span><span class="tagq">open</span>How much of the swing seen in real counts of hosts and the insects that lay in them comes from the rule and how much from weather is still argued. Say what records you would gather to tell them apart.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r24auto.html">← 24·auto · how do springs and dampers smooth a road?</a><a href="r24bio3.html">24·bio3 · how does the body hold itself steady? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="ade791">A stock rule is a <b>stock-recruitment relationship</b>; the hard-crowding one is the <b>Ricker model</b> and the levelling one the <b>Beverton-Holt model</b>; the gap to the diagonal is the <b>surplus production</b>, and the largest lasting catch the <b>maximum sustainable yield</b>. A floor is an <b>Allee effect</b>, strong when the growth turns negative, and the floor itself the <b>Allee threshold</b>. Crowding that acts late is <b>delayed density dependence</b>; the lagged logistic is <b>Hutchinson’s equation</b>, and a boom and crash is <b>irruptive growth</b>. Release of sterile males is the <b>sterile insect technique</b>, and a gene form that copies itself a <b>gene drive</b>. The held share of patches is <b>metapopulation</b> occupancy in the <b>Levins model</b>; quickness paying for weakness is the <b>competition-colonization trade-off</b>, and refilling before loss the <b>rescue effect</b>, which gives the <b>core-satellite hypothesis</b>. The wasp is a <b>parasitoid</b>, and the host-wasp rule the <b>Nicholson-Bailey model</b>. Sparing the rare is <b>negative frequency-dependent selection</b>, by predators <b>apostatic selection</b>, held by a learned <b>search image</b> and <b>prey switching</b>, and a kept mix is <b>balancing selection</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="16c9ec">William Ricker published his stock rule from salmon in 1954, and Raymond Beverton and Sidney Holt theirs in 1957. Warder Clyde Allee described the benefit of company in animal groups in the 1930s. G. Evelyn Hutchinson put a lag into the logistic in 1948. Edward Knipling proposed releasing sterile males in the 1930s and 1950s, and the method cleared a fly pest of cattle from the island of Curaçao in 1954. Austin Burt proposed spreading genes that copy themselves in 2003. Richard Levins wrote the patch rule in 1969; David Tilman worked out the trade-off between competing and colonising in 1994; Ilkka Hanski set out the core-satellite idea in 1982, and James Brown and Astrid Kodric-Brown the rescue effect in 1977. Alexander Nicholson and Victor Bailey published their host-wasp rule in 1935. Bryan Clarke named apostatic selection in 1962, and Luuk Tinbergen proposed the search image around 1960.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>28·mech2 · How Does Heat Leave Through Fins and Glow?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r28math4.html">← 28·math4 what rules hold among partial slopes?</a><a href="r28nav2.html">next: 28·nav2 what can calculus read off a map? →</a></p>
+  <div class="tags"><span class="tag vcls">heat machines</span><span class="tag mech">28·mech2 · mechanical engineering</span></div>
+  <h1>How Does Heat Leave Through Fins and Glow?</h1>
+  <p data-pid="59124f">How does heat leave through fins and glow? A heat sink bristles with metal pins, a thin wire is wrapped in plastic and runs cooler for it, a patio heater warms a table it does not touch, a flask keeps coffee hot behind two silvered walls, desert pools froze on nights when the air stayed above freezing, and a district stores summer sun in a pit of water for the winter. 13mech2 sent heat through layers and across gaps as glow. This page solves rung 24’s second-order statement along a fin, finds the radius at which lagging stops helping, shares a surface’s glow out among others by a double total, solves a closed space of glowing walls as a circuit, balances a pool against the night sky, and sizes a store that keeps more the bigger it grows.</p>
+  <p class="gesture" data-pid="e96941">Cut the body into thin slices and balance the heat in and out of each, or treat each path for heat as a resistance and add them in a row. For glow, ask first what share of one surface’s glow reaches the other.</p>
+</header>
+
+<section class="class step" data-step="28mech21">
+  <h2 class="sthead"><span class="stno">28mech21</span>A Fin That Sheds Heat Along Its Length</h2>
+  <p data-pid="3da051">Joy’s heat sink has aluminium pins 5 mm across and 50 mm long on a plate 60 K above the air. The air takes heat from the metal at h = 25 W per m² per K, a face’s shedding rate (13mech3). The pin cools along its length, so its far end sheds less than its root. How much does one pin shed?</p>
+  <p data-pid="7934a2">Cut the pin into slices dx. With θ its temperature above the air, k its heat figure (17mech4), A its cross section and P its distance round, the heat conducted in less the heat conducted out of a slice is what its side sheds: kAθ″ dx = hPθ dx. From here on, on this page, m is the number with m² = hP/(kA), and th(u) is (eᵘ − e⁻ᵘ)/(eᵘ + e⁻ᵘ), which climbs from 0 towards 1; rung 29 names it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the fin statement">
+\theta^{\prime\prime} = m^2\theta @@ the slice balance
+\theta = C_1e^{mx} + C_2e^{-mx} @@ tried growth (24h)
+\theta(0) = \theta_b,\ \ \theta^{\prime}(L) = 0 @@ root hot, tip sheds little
+\htmlClass{new}{q = -kA\,\theta^{\prime}(0) = \sqrt{hPkA}\,\theta_b\operatorname{th}(mL)} @@ kAm = √(hPkA)
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: one pin">
+m = \sqrt{4h/(kD)} \approx 9.88 \text{ per m} @@ k = 205, D = 0.005
+mL \approx 0.49,\ \ \operatorname{th}(0.49) \approx 0.457 @@ L = 0.05
+q \approx 0.0398 \times 60 \times 0.457 \approx 1.09\ \text{W} @@ per pin
+\text{share of an all-hot pin} = \tfrac{0.457}{0.494} \approx 93\% @@ nearly all hot
+\htmlClass{new}{L = 0.15:\ 2.15\ \text{W},\ \text{share } 61\%} @@ three times the metal, twice the heat
+  </pre>
+  <p data-pid="7be0b5">Fin technique: <b>along a fin the temperature above the air obeys θ″ = m²θ with m² = hP/(kA); a fin whose tip sheds little sheds √(hPkA) θ_b th(mL) in all, and its share of what it would shed if it were all at the root temperature is th(mL)/(mL).</b> Since th is already 0.96 at 2, a fin longer than about 2/m adds metal and almost no heat. Good fins are made of metal with a high heat figure, thin, and short.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·mech2.1.1</span><span class="ph understand">understand</span>What statement does the temperature along a fin obey, and why does making a fin longer soon stop adding heat?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28mech22">
+  <h2 class="sthead"><span class="stno">28mech22</span>Lagging That Makes a Wire Lose More</h2>
+  <p data-pid="e36194">Evita has a bare wire 1 mm in radius, 30 K above the air, which takes heat at h = 10 W per m² per K. She sheathes it in plastic with heat figure k = 0.16 W per m per K. A sheath is a row of thin rings, so their resistances add (13mech22); a ring of radius ρ and thickness dρ, a metre long, has resistance dρ/(2πkρ). Outside, the face sheds through 1/(2πrh), and the face grows as the sheath thickens.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one metre of wire">
+R(r) = \tfrac{\ln(r/r_1)}{2\pi k} + \tfrac{1}{2\pi r h} @@ rings in a row, then the face
+R^{\prime}(r) = \tfrac{1}{2\pi k r} - \tfrac{1}{2\pi h r^2} = 0 @@ slope 0 (13)
+r = \tfrac kh = 0.016\ \text{m} @@ least resistance
+\text{bare: } 1.9\ \text{W},\ \ r = 16\ \text{mm}: 8.0\ \text{W} @@ q = 30/R
+\htmlClass{new}{r = 200\ \text{mm}: 5.6\ \text{W}} @@ still more than bare
+  </pre>
+  <p data-pid="7b963f">Critical-radius technique: <b>lagging round a wire or pipe whose radius is below k/h makes it lose more heat, not less, because the outer face grows faster than the lagging’s resistance; the loss is greatest when the outer radius is k/h, and lagging cuts the loss only once the outer radius is well past it.</b> Cables use this: the sheath keeps a thin wire cooler. A thin steam pipe needs a lagging with a small k, so that k/h sits below the pipe’s own radius. A flat wall has no such radius, since its face does not grow (13mech2).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·mech2.2.1</span><span class="ph understand">understand</span>Why can lagging a thin wire make it lose more heat, and at what outer radius is the loss greatest?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28mech23">
+  <h2 class="sthead"><span class="stno">28mech23</span>What Share of a Glow Reaches a Patch</h2>
+  <p data-pid="b4ee00">Claire’s patio heater is a glowing disc 0.25 m in radius, facing down, 0.5 m above a table. What share of the glow leaving a small patch of the table straight below lands on the disc? By the symmetry shown below, the same share fixes how much of the disc’s glow the patch receives.</p>
+  <p data-pid="0a7bd2">From here on, the <i>view share</i> F₁₂ is the share of all the glow leaving surface 1 that lands on surface 2. A dull surface glows by 24phys33’s cosine law, so a patch dA₁ sends to a patch dA₂ at distance s the share cos θ₁ cos θ₂ dA₂/(πs²), with θ₁, θ₂ the angles each makes with the line joining them.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a patch below a disc, in rings">
+F = \textstyle\int_0^R \tfrac{d}{s}\cdot\tfrac{d}{s}\cdot\tfrac{2\pi\rho\,d\rho}{\pi s^2},\ \ s^2 = d^2 + \rho^2 @@ cos θ = d/s on both
+= \textstyle\int_0^R \tfrac{2d^2\rho}{(d^2 + \rho^2)^2}\,d\rho @@ collect
+= \tfrac{R^2}{R^2 + d^2} @@ undo the slope (16)
+\htmlClass{new}{R = 0.25,\ d = 0.5:\ F = 0.2} @@ a fifth
+  </pre>
+  <p data-pid="e4249e">View-share technique: <b>the share of one dull surface’s glow that reaches another is F₁₂ = (1/A₁) times the double total, over both surfaces, of cos θ₁ cos θ₂/(πs²); since that total is the same read from either side, A₁F₁₂ = A₂F₂₁, and the shares from one surface to all the walls of a closed space add to 1, so most shares follow from a few worked ones.</b> A small body inside a closed room sends all its glow to the room: its share is 1.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·mech2.3.1</span><span class="ph understand">understand</span>What is a view share, why does the share one way times its area equal the share back times the other area, and what do the shares from one surface add to?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28mech24">
+  <h2 class="sthead"><span class="stno">28mech24</span>Two Walls as a Circuit</h2>
+  <p data-pid="1e1e03">Mike’s flask has two silvered walls facing each other across a vacuum, the inner at 363 K and the outer at 293 K, each glowing at a share ε = 0.03 of a black surface (13mech23). 13mech24 worked black sheets. A shiny wall reflects most of what lands on it, and the glow bounces to and fro. Count all the bounces at once as a circuit.</p>
+  <p data-pid="2f0e0f">From here on, a surface’s <i>outflow</i> J is all it sends out per area: its own glow εσT⁴ plus what it reflects. Each surface puts a resistance (1 − ε)/(εA) between its σT⁴ and its outflow, and each pair of surfaces puts 1/(A₁F₁₂) between their outflows. Then 13mech22’s rule holds: resistances in a row add.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two facing walls, F = 1">
+q = \tfrac{\sigma(T_1^4 - T_2^4)}{\frac{1 - \varepsilon_1}{\varepsilon_1A} + \frac{1}{A} + \frac{1 - \varepsilon_2}{\varepsilon_2A}} @@ three in a row
+\tfrac qA = \tfrac{\sigma(T_1^4 - T_2^4)}{1/\varepsilon_1 + 1/\varepsilon_2 - 1} @@ collect
+\text{black}:\ 567\ \text{W per m}^2 @@ ε = 1
+\htmlClass{new}{\varepsilon = 0.03:\ 8.6\ \text{W per m}^2} @@ divided by about 66
+  </pre>
+  <p data-pid="586309">Glow-circuit technique: <b>glow in a closed space of dull grey surfaces is a circuit: each surface puts (1 − ε)/(εA) between its σT⁴ and its outflow, each pair puts 1/(A₁F₁₂) between their outflows, and the heat follows the rules for resistances in a row and side by side.</b> A small pipe in a large room loses ε₁A₁σ(T₁⁴ − T₂⁴), because the room’s two resistances are tiny beside the pipe’s.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·mech2.4.1</span><span class="ph understand">understand</span>How is glow among grey surfaces solved as a circuit, and why do two shiny facing walls pass so little?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28mech25">
+  <h2 class="sthead"><span class="stno">28mech25</span>Ice Made Under a Clear Night Sky</h2>
+  <p data-pid="4d4e44">In the deserts of Iran, ice was once made in winter in shallow pools shaded by a tall wall, on clear nights when the air stayed above freezing, and stored through the summer in thick-walled domed pits. Jean does the sum for a pool. Its water sees only the sky, a view share of 1; a wall that blocks the low sky lowers it, as 17phys78’s deep streets do. A clear dry sky glows back like a black surface far colder than the air, taken here as 240 K.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one square metre of pool at freezing">
+\varepsilon\sigma(T_f^4 - T_s^4) = 0.96\,\sigma(273^4 - 240^4) @@ glow lost to the sky
+\approx 122\ \text{W per m}^2 @@ σ = 5.67 × 10⁻⁸
+h\,(T_a - T_f) < 122,\ \ h \approx 20 @@ air and ground bring heat in
+\htmlClass{new}{T_a - 273 < 6:\ \text{ice in air up to about } 6\,^\circ\text{C}} @@ a model, with assumed h and T_s
+  </pre>
+  <p data-pid="03b9a5">Night-sky technique: <b>a surface open to a clear night sky freezes while εσ(T_f⁴ − T_s⁴), its glow lost to the sky at the freezing temperature, exceeds h(T_a − T_f), the heat that the air and ground bring in; still air, a dry sky, and a wall that blocks the wind but not the sky raise the air temperature it can stand.</b> The same balance sizes a pond that cools a load by night: its area is the load over the net loss per square metre, so about 100 W per m² sheds a 12 kW load from about 120 m².</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·mech2.5.1</span><span class="ph understand">understand</span>When does a surface under a clear night sky freeze although the air is above freezing, and what raises the air temperature it can stand?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28mech26">
+  <h2 class="sthead"><span class="stno">28mech26</span>Summer Sun Kept for Winter</h2>
+  <p data-pid="f013f4">Sarah’s district of 50 homes needs 500 MWh of heat over a winter. Collectors on the roofs gather sun all summer into a large insulated store of water, which is drawn down from 90 °C to 40 °C through the winter. How big must the store be, and why does a bigger store keep a larger share of what it holds?</p>
+  <pre class="lines" data-k="ember" data-label="this page: the store’s size">
+500\ \text{MWh} = 1.8 \times 10^{12}\ \text{J} @@ the winter’s need
+V = \tfrac{1.8 \times 10^{12}}{4.19 \times 10^6 \times 50} \approx 8600\ \text{m}^3 @@ heat = mcΔT, per volume
+\htmlClass{new}{\text{a cube about } 20\ \text{m on a side}} @@ before any loss
+  </pre>
+  <p data-pid="68b23a">The store leaks through its surface A at U times its excess over the ground, so its excess falls by e every holding time, ρcV/(UA), as 17mech44’s brick core did. For a cube of side s, A/V = 6/s: the holding time grows in step with the side.</p>
+  <pre class="lines" data-k="ember" data-label="this page: kept over half a year, U = 0.2">
+s = 10\ \text{m}:\ \text{holding time } 404\ \text{days},\ e^{-183/404} \approx 64\% @@ small
+s = 20\ \text{m}:\ 808\ \text{days},\ \approx 80\% @@ twice the side
+\htmlClass{new}{s = 40\ \text{m}:\ 1617\ \text{days},\ \approx 89\%} @@ loss share keeps falling
+  </pre>
+  <p data-pid="d1e962">Seasonal-store technique: <b>size the store by the winter’s heat over water’s heat per volume per degree times the usable swing, and the collectors by that heat plus the store’s loss, over the summer’s yield per square metre; the store’s loss share falls as it grows, because its surface over its volume falls like one over its size, so stores that carry summer into winter pay only when large.</b> At an assumed 0.4 MWh per m² a summer and a quarter more for losses, Sarah’s district needs about 1600 m² of collectors.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·mech2.6.1</span><span class="ph understand">understand</span>How are a seasonal store and its collectors sized, and why does a bigger store lose a smaller share of its heat?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28mech27">
+  <h2 class="sthead"><span class="stno">28mech27</span>Moves to Watch Out For</h2>
+  <p data-pid="df33b0">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{three times the length, three times the heat}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; past a length of about 2/m the extra metal adds almost nothing (28mech21)
+\text{lagging always cuts the loss}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; below an outer radius of k/h it raises the loss (28mech22)
+F_{12} = F_{21}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the areas weight them: A₁F₁₂ = A₂F₂₁ (28mech23)
+\text{surface resistances side by side}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; each surface’s resistance sits in a row with the space between (28mech24)
+\text{air above freezing, so no ice}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; glow lost to a clear sky can outrun the air’s heat (28mech25)
+\text{a small store keeps the same share}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; its surface over volume is larger, so it loses a larger share (28mech26)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·mech2.7.1</span><span class="ph understand">understand</span>Which move above treats view shares as the same both ways, and what rule ties a share to the share back?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">28·mech2.8.1</span><span class="tagq">do</span>Choose a pin fin, its metal and the air’s shedding rate, and find the heat it sheds and its share of what it would shed if it were all at the root temperature.</div>
+  <div class="chq"><span class="chid">28·mech2.8.2</span><span class="tagq">make</span>Make a lagged pipe whose loss first rises and then falls as the lagging thickens, and find the outer radius where the loss peaks.</div>
+  <div class="chq"><span class="chid">28·mech2.8.3</span><span class="tagq">converse</span>A small body inside a closed room has a view share of one to the room. Decide whether a view share of one from one surface to another means the second must enclose the first.</div>
+  <div class="chq"><span class="chid">28·mech2.8.4</span><span class="tagq">edge</span>Let the surface’s share of black glow fall towards zero in the night-sky balance. Say what happens to the warmest air in which ice can still form, and why a shiny surface makes no ice.</div>
+  <div class="chq"><span class="chid">28·mech2.8.5</span><span class="tagq">open</span>Films and paints have been made that glow strongly through the band of colours in which a clear sky lets heat out to space and reflect almost all sunlight, so that they cool below the air by day. How far that can be pushed in damp, cloudy climates is still being worked out. Say what a balance like this page’s would need to know to tell.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r28math4.html">← 28·math4 · what rules hold among partial slopes?</a><a href="r28nav2.html">28·nav2 · what can calculus read off a map? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="6f4f3f">A fin is an <b>extended surface</b>, θ″ = m²θ the <b>fin equation</b>, m the <b>fin parameter</b>, a tip that sheds little an <b>adiabatic tip</b>, and the share th(mL)/(mL) the <b>fin efficiency</b>; th is the <b>hyperbolic tangent</b>, tanh. The radius k/h is the <b>critical radius of insulation</b>, and ln(r₂/r₁)/(2πkL) the <b>thermal resistance of a cylindrical shell</b>. The view share is the <b>view factor</b>, also <b>configuration factor</b> or <b>shape factor</b>; A₁F₁₂ = A₂F₂₁ is the <b>reciprocity relation</b> and the shares adding to 1 the <b>summation rule</b>; the cosine law is <b>Lambert’s cosine law</b>. The outflow is the <b>radiosity</b>, the circuit the <b>radiation network</b> with its <b>surface resistances</b> and <b>space resistances</b>, and dull grey surfaces are <b>diffuse grey surfaces</b>; σT⁴ is the <b>Stefan-Boltzmann law</b>. The ice houses are <b>yakhchāl</b>; freezing under a clear sky is <b>night sky radiative cooling</b>, T_s the <b>effective sky temperature</b>, and the band through which heat escapes the <b>atmospheric window</b>; cooling by day is <b>daytime passive radiative cooling</b>. The store is <b>seasonal thermal energy storage</b> in a <b>central solar heating</b> plant, as a <b>pit store</b>, tank or <b>borehole store</b>; the share of heat from the sun is the <b>solar fraction</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="866c02">Johann Heinrich Lambert gave the cosine law in his Photometria of 1760. D. R. Harper and W. B. Brown worked out fin cooling for aircraft engines in a report of 1922, and Ernst Schmidt found the best fin shape in 1926. Wilhelm Nusselt gave a way to read view shares off a half sphere in 1928, and A. K. Oppenheim drew glowing surfaces as a circuit in 1956. Ice houses were built in Persia from ancient times, and ice pools shaded by walls were still worked in Iran in the twentieth century. The Drake Landing Solar Community in Okotoks, Alberta, opened in 2007 with 52 homes heated mostly by summer sun kept in boreholes, and Danish towns such as Marstal and Vojens have kept summer heat in large lined pits of water since the 2010s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

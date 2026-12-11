@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30·nav2 · How Unlikely Is Unlikely Enough?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r30math2.html">← 30·math2 how do coupons, urns and duels play out?</a><a href="r30nav3.html">next: 30·nav3 how does a search map update as you look? →</a></p>
+  <div class="tags"><span class="tag vcls">air navigation</span><span class="tag nav">30·nav2 · navigation</span></div>
+  <h1>How Unlikely Is Unlikely Enough?</h1>
+  <p data-pid="c62bda">How unlikely is unlikely enough? An airliner’s systems, a radar watching for a small aircraft, an approach flown to a narrow path, two spacecraft passing in orbit, a rock whose path may cross the earth’s: each carries a small chance of failure, a miss or a hit. None of these chances can be made zero, so each is held under a ceiling set in advance. This page sets ceilings by how bad the outcome is and splits them among parts, turns a chance per look into a chance over many looks, shows why fades that come together defeat repeated looks, states a route’s accuracy as a width that holds 95 times in 100, and finds the chance that two bodies in space meet.</p>
+  <p class="gesture" data-pid="1ead66">Three rules combine small chances. Things that must all go wrong, independently, multiply. Things any one of which is enough add, at most. And over many independent looks, the chance of never is the product of the misses: 1 − (1 − p)ⁿ is the chance of at least once (30l2). Before multiplying, ask what the parts share: a common cause is added whole, not multiplied.</p>
+</header>
+
+<section class="class step" data-step="30nav21">
+  <h2 class="sthead"><span class="stno">30nav21</span>A Ceiling for Each Kind of Failure</h2>
+  <p data-pid="8b6ac8">Jean designs the system that shows an airliner’s speed to its pilots. Losing the speed display alone is bad; showing a wrong speed that looks right could lead to a loss of the aircraft. From here on, a <i>failure class</i> sorts a failure by its effect, and each class has a <i>ceiling</i>: the most chance it may have in each hour of flight.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>class</th><th>effect</th><th>ceiling per flight hour</th></tr>
+    <tr><th>minor</th><td>a little more work for the crew</td><td>may be expected</td></tr>
+    <tr><th>major</th><td>a large rise in work, some discomfort</td><td>1 in 100 000</td></tr>
+    <tr><th>hazardous</th><td>safety margins cut deeply, crew near its limit</td><td>1 in 10 million</td></tr>
+    <tr><th>catastrophic</th><td>loss of the aircraft</td><td>1 in 1000 million</td></tr>
+  </table></div>
+  <p data-pid="1c61b6">The worst ceiling comes from a budget. Take a serious accident from any cause at about one in a million flight hours, allow a tenth of that to the systems, and suppose about a hundred failures in one airliner could each be catastrophic: each gets a hundredth of the tenth.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s speed system">
+10^{-6} \times \tfrac{1}{10} \times \tfrac{1}{100} = 10^{-9} @@ the catastrophic ceiling, per hour
+\text{one channel: } 10^{-4} \text{ per hour} @@ a probe, a computer, a display
+\text{three, independent: } (10^{-4})^3 = 10^{-12} @@ all must fail: multiply (30f2)
+\text{shared icing of probes: } 10^{-10} @@ a common cause, added whole
+\htmlClass{new}{10^{-12} + 10^{-10} \approx 10^{-10} < 10^{-9}} @@ the shared cause sets the answer
+  </pre>
+  <p data-pid="a34e84">Ceiling technique: <b>class each failure by how bad its effect is and hold it under that class’s ceiling per flight hour; a failure that needs several independent parts all to fail has the product of their chances, a failure that any one of several routes can cause has at most the sum of theirs (1 − ∏(1 − pᵢ) ≤ Σ pᵢ), and a cause shared by the copies is added whole, not multiplied.</b> 20aero6 made the copies unlike each other for exactly this reason: unlike copies share fewer causes.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·nav2.1.1</span><span class="ph understand">understand</span>Why does a failure that needs several parts to fail together get the product of their chances, and why can a shared cause undo that product?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30nav22">
+  <h2 class="sthead"><span class="stno">30nav22</span>Seeing It at Least Once</h2>
+  <p data-pid="a6980f">Claire watches an airport radar whose dish turns 15 times a minute. Its beam is 1.4° wide and it sends 1000 pulses a second. As the beam sweeps past a small aircraft, a few of those pulses hit it; together they make a blip on her screen, or fail to.</p>
+  <pre class="lines" data-k="ember" data-label="this page: pulses in one sweep">
+\text{beam on target} = \tfrac{1.4^\circ}{360^\circ} \times 4 \text{ s} \approx 0.0156 \text{ s} @@ one turn takes 4 s
+\text{hits} \approx 0.0156 \times 1000 \approx 15.6 @@ 
+\htmlClass{new}{\text{hits} = \tfrac{\theta \cdot f}{6 \cdot \text{turns a minute}}} @@ θ in degrees, f pulses a second
+  </pre>
+  <p data-pid="c0c654">From here on, the <i>blip share</i> is the share of sweeps that show a blip for a given aircraft. At long range Claire’s small aircraft shows a blip share of 0.6. If the sweeps are independent, the chance of at least one blip in n sweeps is 1 − 0.4ⁿ (30l2), and 17stat83 turned that round to find the sweeps needed. A screen that starts a track only on two blips in three sweeps asks for more.</p>
+  <pre class="lines" data-k="ember" data-label="this page: sweeps">
+1 - 0.4^3 = 0.936 @@ at least one in three
+n \ge \tfrac{\ln 0.01}{\ln 0.4} \approx 5.03:\ 6 \text{ sweeps} @@ for 99 in 100 (17stat83)
+3 \cdot 0.6^2 \cdot 0.4 + 0.6^3 = 0.648 @@ two or three of three
+\htmlClass{new}{\text{false: } 3q^2 \text{ for a rare false blip } q} @@ the same rule starves false tracks
+  </pre>
+  <p data-pid="7ea277">Many-looks technique: <b>count the pulses on a target in one sweep as the beam width over the turning rate times the pulse rate; if each sweep shows a blip with chance p, independently, then at least one blip in n sweeps has chance 1 − (1 − p)ⁿ, and at least m of n has the sum of the binomial terms from m up; asking for m of n costs some true detections and removes far more false ones, whose chances enter as a power.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·nav2.2.1</span><span class="ph understand">understand</span>How does a chance of a blip in one sweep become a chance of seeing a target over many sweeps, and why does asking for several blips remove false ones faster than true ones?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30nav23">
+  <h2 class="sthead"><span class="stno">30nav23</span>Fades That Come Together</h2>
+  <p data-pid="8fd3b0">Claire’s small aircraft does not echo steadily. Its echo is the sum of echoes from its wings, engine and tail, at slightly different distances, and as it turns their phases slide past each other (26nav4): sometimes they add, sometimes they cancel. When the echo has faded, every pulse at that frequency in the sweep finds it faded together.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one frequency or two">
+\text{faded with chance } 0.3;\ \text{else } 16 \text{ pulses see it w.p. } 0.95 @@ one frequency
+P(\text{blip}) = 0.7 \times 0.95 = 0.665 @@ more pulses cannot mend a fade
+\text{two frequencies, } 8 \text{ pulses each: } 0.8 \text{ if not faded} @@ fades independent
+P(\text{miss one}) = 0.3 + 0.7 \times 0.2 = 0.44 @@ whole-chance (30f3)
+\htmlClass{new}{P(\text{blip}) = 1 - 0.44^2 \approx 0.806} @@ the misses multiply
+  </pre>
+  <p data-pid="dc5ec8">Why a new frequency gives a new fade: the phase between two parts a distance L apart along the beam, out and back, is 2L over the wavelength in turns. Changing the frequency by c/(2L) changes it by a whole turn between the nearest and farthest parts, so the pattern of adding and cancelling is reshuffled. For an aircraft 30 m long, that is a step of about 5 MHz.</p>
+  <p data-pid="5ef2ee">Spread-the-looks technique: <b>when a fade is shared by every look, more looks inside it add nothing; spread the looks over frequencies, or times, whose fades are independent, so that the chance of missing them all is the product of the separate misses; for an echo from parts spread over a length L, frequencies c/(2L) apart fade nearly independently.</b> It is the shared cause of 30nav21, met again.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·nav2.3.1</span><span class="ph understand">understand</span>Why can more pulses at one frequency fail to find a fading echo, and what makes looks at different frequencies fade independently?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30nav24">
+  <h2 class="sthead"><span class="stno">30nav24</span>A Width That Holds Nineteen Times in Twenty</h2>
+  <p data-pid="751c41">Randy flies an approach that requires the aircraft to stay within 0.3 nautical miles of its path 95 times in 100, as 10nav5 counted. Three independent errors add up to the aircraft’s distance off the path: the path stored in the computer, the computer’s estimate of where the aircraft is, and the steering that follows the path.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s budget">
+\sigma_{\text{path}} = 0.01,\ \sigma_{\text{fix}} = 0.05,\ \sigma_{\text{steer}} = 0.1 @@ widths, nautical miles
+\sigma = \sqrt{0.01^2 + 0.05^2 + 0.1^2} \approx 0.112 @@ independent spreads add (30g3)
+1.96\,\sigma \approx 0.22 < 0.3 @@ the bell’s 95 in 100 (30q3): passes
+\htmlClass{new}{\sigma_{\text{steer}} = 0.25:\ 1.96\,\sigma \approx 0.50 > 0.3} @@ steered by hand: fails
+  </pre>
+  <p data-pid="f802e0">From here on, a <i>holding width</i> is the half-width that holds the aircraft 95 times in 100. Routes also set an outer edge at twice the holding width, where leaving without a warning must be rarer than 1 in 100 000 per hour. For a bell across the path, twice 1.96σ is 3.92σ, and the bell leaves about 1 in 11 000 outside it: not enough. Round bells do better, by 30nav4’s circle chance.</p>
+  <pre class="lines" data-k="ember" data-label="this page: twice the holding width">
+P(|Z| > 3.92) \approx 8.9 \times 10^{-5} @@ one bell across the path
+r_{95} = \sigma\sqrt{2\ln 20} \approx 2.45\,\sigma @@ circle chance (30nav4)
+\htmlClass{new}{P(r > 2r_{95}) = e^{-4\ln 20} = 20^{-4}} @@ 1 in 160 000
+  </pre>
+  <p data-pid="73b17a">Holding-width technique: <b>state a route’s accuracy as the half-width that holds the aircraft 95 times in 100, found from the bell of the total error, whose spread is the sum of its independent parts’ spreads; the outer edge at twice that width needs a chance of leaving far smaller than the bell alone gives, so the system must also check its own error and warn the crew when it may be too large.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·nav2.4.1</span><span class="ph understand">understand</span>How is a route’s accuracy figure built from the errors of its independent parts, and why is the bell alone not enough for its outer edge?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30nav25">
+  <h2 class="sthead"><span class="stno">30nav25</span>Two Spacecraft Passing</h2>
+  <p data-pid="0bfd0f">Mike runs a small satellite. A tracked piece of debris will pass 200 m from it, both moving so fast that near the pass their paths are straight lines. 16space45 took the chance of a hit as an area over the area where the piece could be; here the places are bells, and the chance is weighted by them.</p>
+  <p data-pid="2886cb">From here on, the <i>passing plane</i> is the plane through the satellite square to the two bodies’ relative velocity. Every chance that matters is in it: a hit is the piece crossing the plane within R of the satellite, where R is the two sizes added. The two place errors are independent, so their spreads add along each axis of the plane (30g3), and the piece’s crossing point is a bell about the predicted one.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s pass">
+f(x, y) = \tfrac{1}{2\pi\sigma^2}\,e^{-((x - d)^2 + y^2)/(2\sigma^2)} @@ two independent bells (30m3)
+P \approx \pi R^2 f(0, 0) = \tfrac{R^2}{2\sigma^2}\,e^{-d^2/(2\sigma^2)} @@ R far smaller than σ
+R = 10,\ \sigma = 100,\ d = 200:\ P \approx 6.8 \times 10^{-4} @@ metres
+\htmlClass{new}{\sigma = 1000:\ P \approx 4.9 \times 10^{-5}} @@ knowing less gives a smaller chance
+  </pre>
+  <p data-pid="effdb2">That last line is a trap. A wider bell spreads the same chance thinner, so a poorly known pass looks safe. For a given miss d, the chance is largest at σ = d/√2, where it is R²/(e d²); a chance far below that comes from a wide bell, and says only that the pass is poorly known. Many operators move a craft when the chance passes about 1 in 10 000.</p>
+  <p data-pid="7fe68f">Passing-chance technique: <b>in the plane square to the relative velocity, add the two bodies’ place spreads along each axis and their sizes, and the chance of a hit is the bell’s total over the disc of the joined size about the satellite, about πR² times the bell’s height there when R is small; for a miss d it never exceeds R²/(e d²), and a chance far below that from a wide bell means the pass needs better tracking, not that it is safe.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·nav2.5.1</span><span class="ph understand">understand</span>How is the chance that two bodies in orbit collide found from their place errors and sizes, and why can a very uncertain pass show a misleadingly small chance?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30nav26">
+  <h2 class="sthead"><span class="stno">30nav26</span>How Close Two Orbits Come, and the Keyhole</h2>
+  <p data-pid="987d9b">Sarah tracks a newly found rock. Its orbit has half-long-axis 1.2 times the earth’s distance from the sun and stretch 0.3, and it crosses the plane of the earth’s orbit with its nearest point 120° past the rising crossing. The first question ignores timing: how close do the two paths themselves ever come?</p>
+  <pre class="lines" data-k="ember" data-label="this page: gaps at the two crossings">
+\ell = 1.2\,(1 - 0.3^2) = 1.092 @@ in earth distances
+r = \tfrac{\ell}{1 + e\cos\nu},\ \ \nu = -120^\circ,\ 60^\circ @@ own frame (28nav42), at the crossings
+r_{\text{rising}} \approx 1.285,\ \ r_{\text{falling}} \approx 0.950 @@ 
+\htmlClass{new}{\text{least gap} \le 0.050 \approx 7.5 \text{ million km}} @@ the earth’s path is at 1
+  </pre>
+  <p data-pid="a5e912">From here on, the <i>least gap</i> is the least distance between the two orbits as curves. It is at most the smaller crossing gap, and near it when the orbits cross steeply. A rock whose least gap exceeds the earth’s capture radius cannot hit on these orbits. The capture radius is larger than the earth, because the earth’s pull bends the path in: with speed v far off and leaving speed vₑ, energy kept gives v_p² = v² + vₑ² at the closest point, and equal areas (23nav32) give b v = R v_p.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a pass that might hit">
+b = R\sqrt{1 + v_e^2/v^2} = 6371\sqrt{1 + 11.2^2/10^2} \approx 9570 @@ km, for v = 10 km/s
+\sigma = 50\,000 \text{ km along the line},\ \text{earth } 3\sigma \text{ off} @@ the error region is long and thin
+P \approx 2b \cdot \tfrac{\varphi(3)}{\sigma} \approx 1.7 \times 10^{-3} @@ width times the bell’s height
+\htmlClass{new}{\text{keyhole } 1 \text{ km wide},\ 0.5\sigma \text{ off}: \approx 8.8 \times 10^{-6}} @@ an earlier pass, σ = 40 000 km
+  </pre>
+  <p data-pid="2d7baf">From here on, a <i>keyhole</i> is a small window in the passing plane of an earlier close pass that bends the rock onto an orbit returning to hit years later. Keyholes are narrow, so their chances are small, but they can sit near the middle of the error. As sightings shrink σ, a chance first rises, while the bell narrows onto the earth, then falls to zero if the earth is outside it: the trap of 30nav25 again.</p>
+  <p data-pid="8025c8">Keyhole technique: <b>first find the least gap between the two orbits; if it exceeds the capture radius b = R√(1 + vₑ²/v²), no hit is possible on these orbits; otherwise the error region, stretched along the orbit, crosses the passing plane as a long thin bell, and the chance of a hit is about the capture disc’s width across it times the bell’s height there; a keyhole at an earlier pass is a narrower window whose chance is found the same way.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·nav2.6.1</span><span class="ph understand">understand</span>How do the least gap between two orbits and the bell of the error region together give the chance that a rock hits the earth, and what is a keyhole?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30nav27">
+  <h2 class="sthead"><span class="stno">30nav27</span>Moves to Watch Out For</h2>
+  <p data-pid="5f034f">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{three copies, so cube the chance}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only if they share no cause; a shared cause is added whole (30nav21)
+\text{at least one blip in } n = np\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; np can pass 1; the chance is 1 − (1 − p)ⁿ (30nav22)
+\text{more pulses always find a faded echo}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a shared fade hides every pulse at once; change frequency (30nav23)
+\sigma_{\text{total}} = \sigma_1 + \sigma_2 + \sigma_3\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; independent spreads add, not widths (30nav24)
+\text{tiny chance from a wide bell, so safe}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a wide bell thins the chance; track better (30nav25)
+\text{the paths come close, so it will hit}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the least gap ignores timing; the bell along the orbit decides (30nav26)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·nav2.7.1</span><span class="ph understand">understand</span>Which move above reads a small chance as reassurance when it comes only from knowing little, and what check catches it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">30·nav2.8.1</span><span class="tagq">do</span>Set a failure budget for a system with two independent channels and one shared cause, and find which term decides whether it meets its ceiling.</div>
+  <div class="chq"><span class="chid">30·nav2.8.2</span><span class="tagq">make</span>Make a rule of the form “at least so many blips in so many sweeps” that keeps true detections high while making false tracks rarer than a ceiling you choose, and say what it costs.</div>
+  <div class="chq"><span class="chid">30·nav2.8.3</span><span class="tagq">converse</span>Independent copies multiply their failure chances. Say whether a product of small chances proves the copies independent, and what evidence would.</div>
+  <div class="chq"><span class="chid">30·nav2.8.4</span><span class="tagq">edge</span>Find what happens to the chance of a hit when the joined size is no longer small beside the spread, and how the approximation by the bell’s height must change.</div>
+  <div class="chq"><span class="chid">30·nav2.8.5</span><span class="tagq">open</span>Nobody has agreed how small a chance of collision is small enough for a crowded orbit, where every move to dodge one piece changes the risk from others. Propose a rule and say what it would need to show.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r30math2.html">← 30·math2 · how do coupons, urns and duels play out?</a><a href="r30nav3.html">30·nav3 · how does a search map update as you look? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="e03781">Failure classes and their ceilings are the <b>failure condition classifications</b> of <b>AC 25.1309-1</b> and <b>CS 25.1309</b>: <b>minor</b>, <b>major</b>, <b>hazardous</b> and <b>catastrophic</b>, with the catastrophic ceiling called <b>extremely improbable</b>; splitting it among parts is a <b>fault tree</b> under <b>ARP4754</b> and <b>ARP4761</b>, and a shared cause is a <b>common cause</b> or <b>common mode failure</b>. The blip share is the <b>blip-to-scan ratio</b>, the pulses on a target the <b>hits per scan</b> during the <b>dwell time</b>, and the m-of-n rule a <b>track initiation</b> or <b>M-of-N detection</b> rule. A fading echo is <b>radar scintillation</b> or <b>target fluctuation</b>, modelled by the <b>Swerling models</b>; looks at several frequencies are <b>frequency diversity</b> or <b>frequency agility</b>, and c/(2L) is the <b>decorrelation frequency</b>. The holding width is the <b>RNP value</b> of <b>performance-based navigation</b>, the three errors the <b>path definition error</b>, <b>navigation system error</b> and <b>flight technical error</b>, adding to the <b>total system error</b>, and the outer edge the <b>containment limit</b>, watched by <b>on-board performance monitoring and alerting</b>. The passing plane is the <b>encounter plane</b> or <b>B-plane</b>, the passing chance the <b>probability of collision</b>, and its trap <b>probability dilution</b>. The least gap is the <b>minimum orbit intersection distance</b> (MOID), the capture radius comes from <b>gravitational focusing</b>, the long thin error region lies along the <b>line of variations</b>, and a keyhole is a <b>gravitational keyhole</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="2ee204">The ceilings per flight hour come from British airworthiness work of the 1960s and were set out for transport aircraft in the United States in AC 25.1309-1 of 1982, revised as 25.1309-1A in 1988. Peter Swerling classed fading echoes in 1954. Performance-based navigation was set out by the International Civil Aviation Organization in its manual of 2008. Ernst Öpik worked out impact chances for crossing orbits in 1951 and Andrea Milani and colleagues developed keyholes and the line of variations from the 1990s. James Foster in the 1990s and Salvatore Alfano in the 2000s developed collision chances in the encounter plane.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30·stat8 · How Do You Summarise Data Without Trusting the Bell?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r30stat7.html">← 30·stat7 what new shapes do waits and counts take?</a><a href="r30stat9.html">next: 30·stat9 how do you find order hidden in a table? →</a></p>
+  <div class="tags"><span class="tag vcls">describing data</span><span class="tag stat">30·stat8 · statistics</span></div>
+  <h1>How Do You Summarise Data Without Trusting the Bell?</h1>
+  <p data-pid="0e7492">How do you summarise data without trusting the bell? 30stat2 tested a difference with ranks alone, because one wild value can drag an average anywhere and small samples give no reason to believe in a bell. Testing is half the job. The other half is saying how big a difference is, how spread out a list is, and which way it leans, in numbers that mean the same whatever the shape. This page averages a rule over every pair of readings, reports a difference as the chance one group beats the other, scores ordered grades against a reference group, summarises place, spread and lean from the sorted list, and fits a line that is only allowed to rise. Each uses 30g’s averages, 30stat23’s ranks and 15stat65’s middle places, and nothing more.</p>
+  <p class="gesture" data-pid="20d94e">Do not ask what one reading is; ask what happens between two, or among three, drawn from the data, and average over every way of drawing them. A difference becomes a chance of beating, a spread becomes an average gap, a lean becomes how the top of a triple sits against the bottom. Where the answer must rise, pool neighbours that break the order into their average until none does.</p>
+</header>
+
+<section class="class step" data-step="30stat81">
+  <h2 class="sthead"><span class="stno">30stat81</span>Average Over Every Pair</h2>
+  <p data-pid="d4f223">Terry measures five cucumbers from his garden: 18, 21, 22, 25 and 34 cm. Take any two different cucumbers and half the square of their gap. Two separate draws X and Y with spread σ² have E(X − Y)² = 2σ² (30g3), so half the square gap averages σ². Average it over all ten pairs.</p>
+  <pre class="lines" data-k="ember" data-label="this page: spread and gap from pairs">
+\binom52 = 10 \text{ pairs} @@ counting (4)
+\text{average of } \tfrac12(x_i - x_j)^2 = 37.5 @@ the same as 30q2’s S², with n − 1
+\text{average of } |x_i - x_j| = 7.2 \text{ cm} @@ the average gap
+\htmlClass{new}{\text{each pair with itself too: } \tfrac{750}{25} = 30} @@ 30r3’s v̂, with n
+  </pre>
+  <p data-pid="fdca3c">From here on, a <i>pair average</i> is the average of a rule over every pair of different readings, and the rule is its <i>kernel</i>. The average of a pair average is the kernel’s average for one pair, by 30g1’s adding of averages, so a pair average never leans; that is why S² divides by n − 1. Counting each reading with itself as well brings in zero gaps and leans low, as 30r3’s v̂ does. For a bell the average gap is 2σ/√π, about 1.13σ, but its meaning needs no bell: how far apart two readings typically are.</p>
+  <p data-pid="92a2f9">Pair-average technique: <b>to estimate the average of a rule applied to two separate draws, average the rule over every pair of different readings; the result does not lean, its spread falls like one over the number of readings, and with the kernel ½(x − y)² it is the sample spread S², with |x − y| the average gap; counting pairs of a reading with itself makes it lean.</b> Triples and larger sets work the same way.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat8.1.1</span><span class="ph understand">understand</span>Why does averaging a rule over every pair of different readings give a summary that does not lean, and what changes when each reading is also paired with itself?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat82">
+  <h2 class="sthead"><span class="stno">30stat82</span>One Group Against Another</h2>
+  <p data-pid="94ebcc">Sarah drives to work by two routes and times five days of each. Route A: 31, 34, 35, 38, 42 minutes; route B: 33, 39, 40, 41, 44. The averages differ by 3.4 minutes, but that number means little to someone deciding tomorrow. She asks instead: on a random day by each, how likely is A to be faster?</p>
+  <p data-pid="d1598c">Count the pairs, one day from each route, in which A is faster, with a tie counting half, and divide by the number of pairs. The count is the rank sum of 30stat23 shifted: rank all ten, add the ranks of A, and take away the smallest that sum could be.</p>
+  <pre class="lines" data-k="ember" data-label="this page: route A against route B">
+5 \times 5 = 25 \text{ pairs} @@ 
+\text{A ranks } 1, 3, 4, 5, 9:\ \text{sum } 22 @@ from shortest (30stat23)
+22 - (1 + 2 + 3 + 4 + 5) = 7 @@ pairs in which A is longer
+\htmlClass{new}{\tfrac{25 - 7}{25} = 0.72} @@ A faster on 72% of pairs
+  </pre>
+  <p data-pid="de2c55">From here on, this is the <i>chance of beating</i>. It is ½ when the groups do not differ, and runs from 0 to 1. A pair average across two groups, it does not lean, and it is unchanged by any rescaling or bending of the measure that keeps the order, minutes or hours or their logs. For two bells of the same spread it is the bell’s area below the gap in averages over √2 σ.</p>
+  <p data-pid="b15969">Beating technique: <b>report a difference between two groups as the share of all cross-group pairs in which a member of the first beats a member of the second, ties counted half; this is the rank sum of the first group less n₁(n₁ + 1)/2, over n₁n₂, read the right way round, and it needs no bell and no units.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat8.2.1</span><span class="ph understand">understand</span>How is the chance that a member of one group beats a member of another found from the rank sum, and why does it need no bell and no units?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat83">
+  <h2 class="sthead"><span class="stno">30stat83</span>Scores From a Reference Group</h2>
+  <p data-pid="a315dc">Mike’s packing house grades apples as cull, fair, good, fancy or extra fancy. The grades are in order, but no one can say fancy is twice good. Last year’s crop, the reference, had shares 0.10, 0.20, 0.40, 0.20 and 0.10. Score each grade by its middle place in the reference’s running share, as 15stat65 placed each ranked group.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a grade’s score">
+\text{score} = \text{share below} + \tfrac12 \text{ own share} @@ middle of its stretch (15stat65)
+0.05,\ \ 0.20,\ \ 0.50,\ \ 0.80,\ \ 0.95 @@ cull to extra fancy
+\text{reference average score} = \tfrac12 @@ always
+  </pre>
+  <p data-pid="944f39">This year’s crop has shares 0.05, 0.15, 0.40, 0.25 and 0.15. Its average score is the weighted average of the grade scores. It is the chance that a random apple from this year grades above a random apple from the reference, ties counted half: footing 2’s chance of beating, against the reference.</p>
+  <pre class="lines" data-k="ember" data-label="this page: this year’s crop">
+0.05(0.05) + 0.15(0.20) + 0.40(0.50) @@ 
++\ 0.25(0.80) + 0.15(0.95) = 0.575 @@ 
+\htmlClass{new}{\text{beats last year’s apple } 57.5\% \text{ of the time}} @@ ties half
+  </pre>
+  <p data-pid="28bbef">From here on, a grade’s <i>reference score</i> is its middle place in the reference group. Reference-score technique: <b>score each ordered grade by the reference group’s share below it plus half its own share; the reference averages ½, and any other group’s average score is the chance that its member beats a reference member, ties counted half, so ordered grades are compared without pretending they are evenly spaced.</b> The answer depends on the reference chosen, which should be named.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat8.3.1</span><span class="ph understand">understand</span>How is an ordered grade scored against a reference group, and what does a group’s average score mean?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat84">
+  <h2 class="sthead"><span class="stno">30stat84</span>Summaries From the Sorted List</h2>
+  <p data-pid="b6e8e5">Randy has five years of the largest yearly flow on a creek: 210, 250, 270, 320 and 450. Footing 1 averaged over pairs; now let the pairs and triples be sorted. Half the average gap between the larger and smaller of a pair measures spread. For a triple, the top less twice the middle plus the bottom is positive when the upper gap is wider: a lean to the right.</p>
+  <pre class="lines" data-k="ember" data-label="this page: place, spread and lean">
+\ell_1 = \bar x = 300 @@ place
+\ell_2 = \tfrac12 \times \text{average of (larger − smaller)} = 55 @@ over the 10 pairs
+\ell_3 = \tfrac13 \times \text{average of (top} - 2\,\text{middle + bottom)} = 21 @@ over the 10 triples
+\htmlClass{new}{\text{lean} = \ell_3/\ell_2 \approx 0.38} @@ always between −1 and 1
+  </pre>
+  <p data-pid="846631">From here on, these are the <i>sorted-list summaries</i>. Each is a weighted sum of the sorted readings, so a reading pulls on them in proportion to how far out it is, not to its square or cube. If the 450 had been 900, ℓ₂ would rise by a fifth of the change, to 145, while the sample spread S² would grow from 8600 to about 82 900, nearly tenfold. The lean ℓ₃/ℓ₂ goes from 0.38 to 0.77, still inside its fixed range, so leans from records of different lengths can be set side by side.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one wild year">
+450 \to 900:\ \ \ell_2:\ 55 \to 145 @@ up by 450/5
+S^2:\ 8600 \to 82\,850 @@ squares magnify it
+\htmlClass{new}{\text{lean}:\ 0.38 \to 0.77} @@ inside −1 to 1
+  </pre>
+  <p data-pid="b67d07">Sorted-list technique: <b>summarise place, spread and lean by ℓ₁, the average; ℓ₂, half the average gap within sorted pairs; and ℓ₃, a third of the average of top less twice middle plus bottom within sorted triples; each is a weighted sum of the sorted readings, so wild values pull in proportion to their distance, and the lean ℓ₃/ℓ₂ lies between −1 and 1.</b> For a bell ℓ₂ is σ/√π; fitting a pattern to a short record by matching these summaries is steadier than matching averages of squares and cubes.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat8.4.1</span><span class="ph understand">understand</span>How are spread and lean measured from sorted pairs and triples, and why does a wild value move them less than it moves the average square?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat85">
+  <h2 class="sthead"><span class="stno">30stat85</span>A Line That Never Falls</h2>
+  <p data-pid="79c6e9">Joy stores pears and each day cuts open twenty fresh ones to see what share is ripe. Ripeness only advances, so the true share never falls; but each day’s twenty are a fresh sample, and the shares wobble: 0.10, 0.35, 0.25, 0.15, 0.50, 0.80. She wants the never-falling list closest to them.</p>
+  <p data-pid="9c35c0">Walk along the list. Whenever a value is above the one after it, replace both by their average, which is the single level with the least summed square miss for a block (14a). If that pooled block is now above the value before it, pool again backwards. Continue until no neighbour is out of order.</p>
+  <pre class="lines" data-k="ember" data-label="this page: pooling the pears">
+0.35 > 0.25:\ \text{pool to } 0.30,\ 0.30 @@ 
+0.30 > 0.15:\ \text{pool three to } 0.25 @@ (0.35 + 0.25 + 0.15)/3
+0.10 \le 0.25 \le 0.50 \le 0.80 @@ in order: stop
+\htmlClass{new}{0.10,\ 0.25,\ 0.25,\ 0.25,\ 0.50,\ 0.80} @@ the fitted shares
+  </pre>
+  <p data-pid="1acba7">When days have different numbers of pears, pool by weighted averages, each day weighted by its count (5stat6). The order of the pooling does not change the result, and the result is the never-falling list with the least summed square miss, among all never-falling lists. No shape is assumed beyond the rise: not a straight line, not an S.</p>
+  <p data-pid="8c2d7d">Pooled-rise technique: <b>to fit the never-falling list closest to a list of readings, pool any neighbouring pair that is out of order into its weighted average, pool backwards whenever a pooled block breaks the order with the one before, and repeat until none does; the result has the least weighted square miss of all never-falling lists, and assumes nothing about the shape of the rise.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat8.5.1</span><span class="ph understand">understand</span>How does pooling neighbours that are out of order give the closest never-falling fit, and why must a pooled block sometimes be pooled again backwards?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat86">
+  <h2 class="sthead"><span class="stno">30stat86</span>Moves to Watch Out For</h2>
+  <p data-pid="33447f">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+S^2 = \tfrac1n\textstyle\sum (x - \bar x)^2 \text{ without lean}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; pairing each reading with itself adds zero gaps; divide by n − 1 (30stat81)
+\text{chance of beating} = \tfrac{\text{rank sum}}{n_1 n_2}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; first take away n₁(n₁ + 1)/2, the least rank sum (30stat82)
+\text{grades scored } 1, 2, 3, 4, 5 \text{ and averaged}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; even spacing is assumed; score by the reference’s middle places (30stat83)
+\text{lean from cubes of misses on five years}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; one wild year rules the cubes; use ℓ₃/ℓ₂ (30stat84)
+\text{pool one out-of-order pair, then stop}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a pooled block may break the order behind it; pool again (30stat85)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat8.6.1</span><span class="ph understand">understand</span>Which move above stops pooling after the first pair that breaks the order, and what must be checked after each pooling?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">30·stat8.7.1</span><span class="tagq">do</span>Take a short list of your own, find its sample spread as a pair average and its average gap, and check the spread against the usual formula with one less than the count.</div>
+  <div class="chq"><span class="chid">30·stat8.7.2</span><span class="tagq">make</span>Make up two groups whose averages differ a lot while the chance of beating is near one half, and say what that tells someone choosing between them.</div>
+  <div class="chq"><span class="chid">30·stat8.7.3</span><span class="tagq">converse</span>Two groups that do not differ have a chance of beating of one half. Decide whether a chance of beating of one half means the groups do not differ, and give a case or a reason.</div>
+  <div class="chq"><span class="chid">30·stat8.7.4</span><span class="tagq">edge</span>Say what the reference scores become when one grade holds the whole reference group, and what every other group’s average score then means.</div>
+  <div class="chq"><span class="chid">30·stat8.7.5</span><span class="tagq">open</span>The never-falling fit assumes only a rise. Say how you would give it a range of uncertainty without assuming a shape, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r30stat7.html">← 30·stat7 · what new shapes do waits and counts take?</a><a href="r30stat9.html">30·stat9 · how do you find order hidden in a table? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="ecb886">A pair average is a <b>U-statistic</b> with its <b>kernel</b>; counting each reading with itself gives a <b>V-statistic</b>. The average gap is <b>Gini’s mean difference</b>, and S² as a pair average is the <b>unbiased sample variance</b>. The chance of beating is the <b>probability of superiority</b> or <b>common-language effect size</b>, also the <b>area under the ROC curve</b>; the count of pairs is the <b>Mann-Whitney U statistic</b>. Scoring by middle places is <b>ridit scoring</b>, a grade’s score its <b>ridit</b> (relative to an identified distribution), and the reference the <b>identified distribution</b>. The sorted-list summaries are <b>L-moments</b>, ℓ₂ the <b>L-scale</b>, ℓ₃/ℓ₂ the <b>L-skewness</b>, and fitting by them the <b>method of L-moments</b>; weighted sums of sorted readings are <b>L-estimators</b>, and the lean from cubes is the <b>skewness</b>. The never-falling fit is <b>isotonic regression</b> (monotonic regression), and pooling neighbours the <b>pool adjacent violators algorithm</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="019d81">Corrado Gini gave the mean difference in 1912. Wassily Hoeffding set out U-statistics in 1948, and Richard von Mises the V-statistics in 1947. Henry Mann and Donald Whitney gave the pair count in 1947. Kenneth McGraw and S. P. Wong named the common-language effect size in 1992. Irwin Bross introduced ridit scoring in 1958. J. R. M. Hosking set out L-moments in 1990. Miriam Ayer and coworkers gave the pooling of neighbours in 1955, and the theory of fitting under order was gathered by Richard Barlow and coworkers in 1972.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

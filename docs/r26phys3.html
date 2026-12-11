@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>26·phys3 · Why Do Some Things Start Shaking on Their Own?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r26nav4.html">← 26·nav4 how do phases and beams point and measure?</a><a href="r26phys4.html">next: 26·phys4 how sharp is a resonance? →</a></p>
+  <div class="tags"><span class="tag vcls">mechanics</span><span class="tag phys">26·phys3 · physics</span></div>
+  <h1>Why Do Some Things Start Shaking on Their Own?</h1>
+  <p data-pid="783727">Why do some things start shaking on their own? A bow drawn steadily across a string makes it sing; a pipe with a hot gauze inside howls; a cello has one note that stutters; a rocket can pump its own fuel in time with its own shaking; a train’s wheels sway faster and faster as it speeds up; and a nerve cell fed a steady current fires again and again. Nothing pushes any of them at a pace. This page builds on 26·cb24’s damped spring, 26phys6’s spring pushed at its own pace and the brake that turns negative in 26phys’s standing question, 24nav31’s push in step with the swing, 24math1’s slow clock, 21rail1’s coned wheels, 21phys81’s open tube, 24l’s logistic statement and 24e2’s solution that runs off.</p>
+  <p class="gesture" data-pid="004212">A steady source feeds a swing only if what it gives arrives in step with the motion. Then the damping turns negative and a tiny wobble grows, until something that grows faster with the size, a sticking, a stronger loss, a reset, holds it at one size. So for each case find the term that acts like a brake, find when its sign turns, and find what stops the growth.</p>
+</header>
+
+<section class="class step" data-step="26phys31">
+  <h2 class="sthead"><span class="stno">26phys31</span>Rubbing That Weakens as It Speeds</h2>
+  <p data-pid="705852">Evita draws her bow across a violin string at a steady speed V. Take the bit of string under the bow as a mass m on a spring k, the string’s pull back to the middle. The bow drags it with a rubbing force F that depends on the slip speed, the bow’s speed less the string’s. Rosin grips hardest at rest and less as the slip grows, so F falls as the slip speed rises.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a small wobble about steady sliding">
+m x'' = -k x + F(V - x') @@ the string’s mass and spring
+F(V - x') \approx F(V) - F'(V)\,x' @@ nearby line (13k4)
+y = x - \tfrac{F(V)}{k}:\ m y'' + F'(V)\,y' + k y = 0 @@ about the dragged rest
+\htmlClass{new}{2b = \tfrac{F'(V)}{m} < 0 \text{ when } F \text{ falls}} @@ a brake that turns negative
+  </pre>
+  <p data-pid="6c6aab">With b below zero, 26·cb24.2’s solution e^(−bt) times a swing grows instead of fading. Evita’s string has m = 1 g, and near her bow speed the rubbing falls by 0.1 N for each metre a second of slip. Then b = −50 a second, so a wobble grows by a factor e every 20 ms and the note sounds almost at once.</p>
+  <p data-pid="51482a">The growth stops when the string’s own speed reaches the bow’s: the slip is zero, the string sticks and rides with the bow, until the spring’s pull beats the grip and it slips back. Stick and slip repeat at nearly the string’s own pace, at one size whatever the first wobble. From here on, such a swing is a <i>self-made swing</i>. Drawing its loop in a plane of place and speed waits for 27·cb24.5. If the string has a damping c of its own, the brake is c + F′(V), and a self-made swing needs F′(V) below −c.</p>
+  <pre class="lines" data-k="ember" data-label="this page: reading the rubbing curve">
+F'(V) < -c:\ \text{self-made swing} @@ stick and slip
+\htmlClass{new}{F'(V) > -c:\ \text{steady sliding}} @@ a squeal stopped by oil
+  </pre>
+  <p data-pid="030eff">Falling-rub technique: <b>where rubbing falls as the slip speed rises, a body dragged on a spring obeys a damped spring whose brake is its own damping plus the slope of the rubbing curve at the dragging speed; if that slope is more negative than the damping can match, the brake is negative, a small wobble grows, and sticking caps it at a steady self-made swing; read the cure off the curve: a rubbing that rises with speed, or more damping.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·phys3.1.1</span><span class="ph understand">understand</span>Why does rubbing that falls as the slip speed rises make a brake that pushes instead of slows, and what stops the swing from growing for ever?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26phys32">
+  <h2 class="sthead"><span class="stno">26phys32</span>Heat Added When the Pressure Is High</h2>
+  <p data-pid="a1113b">Mike holds a steel tube 1 m long upright, open at both ends, with a wire gauze inside a quarter of the way up. He heats the gauze red, takes the flame away, and the tube howls for several seconds at its open-tube note, about v/2L ≈ 175 Hz in the warm air (21phys81). Hot air rising through the tube carries a steady flow up past the gauze.</p>
+  <p data-pid="9806e6">In the note, the pressure swing is zero at the open ends and largest in the middle, and the air is pushed along by the fall of pressure along the tube. The gauze gives more heat when air rushes past it faster, a little late. Take x up the tube, k = π/L, and τ the lag.</p>
+  <pre class="lines" data-k="ember" data-label="this page: pressure, air speed and extra heat">
+p = P\sin kx\cos\omega t @@ zero at both open ends
+\rho\,u_t = -p_x:\ u = -U\cos kx\sin\omega t @@ the air pushed by the fall of p
+q = \beta\,u(t - \tau) @@ more heat with more speed, late
+\overline{p\,q} = \tfrac{P\beta U}{4}\sin 2kx\,\sin\omega\tau @@ products into sums (21k3)
+  </pre>
+  <p data-pid="940860">Heat added while the air is squeezed makes it push harder just as it is pushing hardest: a push in step with the motion (24nav31). Heat added while it is stretched does the opposite. So the note gains on average when the average of p times q is above zero. With a small lag, sin ωτ is above zero; sin 2kx is above zero in the lower half and largest at a quarter of the way up.</p>
+  <pre class="lines" data-k="ember" data-label="this page: where the gauze sings">
+\sin\tfrac{2\pi x}{L} > 0 \text{ for } x < \tfrac{L}{2} @@ the lower half feeds
+\htmlClass{new}{\text{largest at } x = \tfrac{L}{4}} @@ the upper half damps
+  </pre>
+  <p data-pid="7e3fd2">Laid on its side, the tube falls silent: with no steady flow, the heat follows the size of the air’s speed, which swells twice a cycle, so it has no part at the note’s pace. The rule reaches further. Heat engines with no moving parts use it in a tube of stacked plates, and it warns that burners can make the chambers around them howl. In-step-heat technique: <b>heat added to a swinging gas feeds the swing when, on average over a cycle, it is added while the pressure is high, the average of pressure times extra heat being above zero; in an open tube with an upward flow, heat that follows the air’s speed with a small lag feeds the note in the lower half, most at a quarter of the way up, and damps it in the upper half.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·phys3.2.1</span><span class="ph understand">understand</span>How does the timing of added heat against the pressure swing decide whether a heated tube sings, and why does the best place sit a quarter of the way up?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26phys33">
+  <h2 class="sthead"><span class="stno">26phys33</span>Two Paces That Push Each Other Apart</h2>
+  <p data-pid="b72f31">Claire’s cello has one note that stutters and growls instead of singing. Its string, bowed at that note, sits close to the body’s strongest own pace, and the bridge joins the two. Take the string’s swing x with own pace ω₁ and the body’s swing y with own pace ω₂, each pushed by the other through a coupling κ.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two joined swings">
+x'' = -\omega_1^2 x + \kappa y,\ \ y'' = -\omega_2^2 y + \kappa x @@ 
+\text{try } e^{i\omega t}:\ (\omega_1^2 - \omega^2)(\omega_2^2 - \omega^2) = \kappa^2 @@ (26·cb24.1)
+\omega_1 = \omega_2 = \omega_0:\ \omega^2 = \omega_0^2 \pm \kappa @@ 
+\htmlClass{new}{\text{gap} \approx \tfrac{\kappa}{\omega_0}} @@ two paces where there was one
+  </pre>
+  <p data-pid="bf1e5e">Joined, the two swings no longer have their own paces: they share two, pushed apart. The string sounding the note excites both, and two close paces added swell and fade at their difference (21k3). Claire’s pair split about 3 Hz either side of 175 Hz, so the note throbs six times a second, the growl. A light, lively top joins the body to the string strongly, which is why fine instruments can have a strong wolf.</p>
+  <pre class="lines" data-k="ember" data-label="this page: pulled apart">
+\omega_1 \ne \omega_2:\ \text{shift} \approx \tfrac{\kappa^2}{\omega_1^2 - \omega_2^2} @@ small when the paces are far apart
+\htmlClass{new}{\text{a small mass on the string behind the bridge}} @@ moves the clash between notes
+  </pre>
+  <p data-pid="0af187">Clamping a small weight on the short length of string behind the bridge, or adding mass to the top, moves one of the paces, so the clash falls between two notes, where the split is small. Joined-pace technique: <b>two swings joined by a coupling κ, with own paces close together, share two paces whose squares differ by 2κ when the paces are equal; a note driven there sounds both and throbs at their gap; detuning one swing by a small added mass pushes the paces apart, and the shift each makes on the other shrinks as κ² over the difference of their squares.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·phys3.3.1</span><span class="ph understand">understand</span>Why do two joined swings with nearly equal own paces sound two paces instead of one, and how does a small added mass tame the throb?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26phys34">
+  <h2 class="sthead"><span class="stno">26phys34</span>A Loop Through the Fuel</h2>
+  <p data-pid="8282b6">Sarah studies a launcher whose first stage shakes lengthwise as it climbs. Each shake squeezes the liquid in the long fuel line; the line’s liquid, a mass on the spring of its own squeeze and the pipe’s give, swings at its own pace; the pressure at the pump rises and falls; the thrust rises and falls with it; and the thrust pushes the stage. The loop closes.</p>
+  <p data-pid="ca9d63">Each link answers its push with a size and a turn (26phys6). A swing pushed well below its own pace answers nearly in step; at its own pace it answers a quarter turn behind and largest; well above, a half turn behind. The loop feeds itself when the thrust it returns arrives in step with the stage’s speed, a push in step with the motion, and is large enough to beat the stage’s own loss.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s stage and line">
+\text{stage } 16 \text{ Hz},\ \ \text{line } 18 \text{ Hz} @@ close: large and turned
+\text{gas pocket: softness} \times 4 @@ softnesses add (21phys86)
+\text{line} = \sqrt{\tfrac{k}{m}} \to \tfrac{18}{\sqrt 4} = 9 \text{ Hz} @@ 
+\htmlClass{new}{\text{far below } 16:\ \text{answers in step, small}} @@ the loop loses its timing
+  </pre>
+  <p data-pid="e1d40e">When the line’s pace sits near the stage’s, the line answers large and swings through a half turn of timing across that span, so somewhere the loop lines up. A pocket of gas at the pump inlet adds a soft spring to the line, its softness adding to the line’s own. The line’s pace falls well below the stage’s, its answer shrinks and comes in step, and the loop no longer feeds.</p>
+  <p data-pid="74b300">Feeding-loop technique: <b>a swing that pushes a second swing, which pushes back, feeds itself when what returns arrives in step with the first swing’s speed and beats its loss; the danger is greatest where the two own paces meet, where the second answers largest and its timing turns fastest; detune by moving one pace far away, as a soft gas pocket lowers a liquid line’s pace, so that the return comes small and in step with the place, not the speed.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·phys3.4.1</span><span class="ph understand">understand</span>When does a loop of two swings pushing each other feed itself, and why does moving one own pace far from the other stop it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26phys35">
+  <h2 class="sthead"><span class="stno">26phys35</span>A Coned Wheelset’s Sway</h2>
+  <p data-pid="69f23a">Randy watches a wheelset run down straight track at speed V. 21rail1 gave its treads cone slope λ, rolling radius r₀ at the middle and contacts a half-spacing a from the middle. Shifted sideways by y, the outer wheel rolls on r₀ + λy and the inner on r₀ − λy, so the faster wheel turns the axle back toward the middle. Its heading ψ in turn carries it sideways.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the sway from the cones alone">
+y' = V\psi @@ the heading carries it across
+\psi' = -\tfrac{V}{2a}\cdot\tfrac{2\lambda y}{r_0} = -\tfrac{\lambda V}{a r_0}\,y @@ the wheels’ speeds differ
+y'' = -\tfrac{\lambda V^2}{a r_0}\,y @@ a steady swing (24h2)
+\htmlClass{new}{\text{wavelength} = 2\pi\sqrt{\tfrac{a r_0}{\lambda}}} @@ the same at every speed
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s wheelset">
+2\pi\sqrt{\tfrac{0.75 \times 0.45}{0.05}} = 2\pi \times 2.60 @@ 
+\htmlClass{new}{\approx 16.3 \text{ m};\ 40 \text{ m/s}: 2.45 \text{ Hz}} @@ the sway quickens with speed
+  </pre>
+  <p data-pid="f6d2a9">The cones alone give a steady snaking whose wavelength is fixed by the shape and whose pace grows in step with the speed. Real treads slip a little against the rail, which gives a loss that weakens as the speed rises, and the wheelset’s own mass makes those forces lag the sway. Past a certain speed the lag puts the push in step with the motion and the sway grows until the flanges knock: hunting. Finding that speed needs four rate statements solved together, which waits for 27·cb24. Yaw dampers (16rail3), stiffer axle guides and gentler cones raise it; gentler cones curve worse (21rail1). A trolley’s castor or a bicycle’s front fork can shimmy the same way past a speed, and friction at the swivel or a hand on the bars damps it.</p>
+  <p data-pid="213889">Cone-sway technique: <b>a wheelset with tread cones of slope λ snakes as a steady swing of wavelength 2π√(ar₀/λ), fixed by the shape, at a pace that rises in step with the speed; the slip forces add a loss that weakens with speed and lags the sway, so above a critical speed the sway feeds itself into hunting, raised by dampers, stiffer guidance and gentler cones.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·phys3.5.1</span><span class="ph understand">understand</span>Why is a coned wheelset’s sway wavelength the same at every speed, and why does the sway start to grow only above a certain speed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26phys36">
+  <h2 class="sthead"><span class="stno">26phys36</span>How Big a Self-Made Swing Grows</h2>
+  <p data-pid="d45ae3">Terry builds a buzzer: a coil and a store with an amplifier that feeds them a push in step with their current while the swing is small, and falls short as it grows. In scaled units it obeys x″ − ε(1 − x²)x′ + x = 0, with ε small: a negative brake for sizes below 1 and a positive one above. 24math1 let the size drift on a slow clock T = εt and removed the push in time with the swing. Do the same here.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the size on the slow clock">
+x_0 = A(T)\cos(t + \varphi) @@ T = εt
+(1 - x_0^2)x_0' = -(A - \tfrac{A^3}{4})\sin\psi + \tfrac{A^3}{4}\sin 3\psi @@ ψ = t + φ; cos² sin as sums (26k3)
+2A' - A + \tfrac{A^3}{4} = 0 @@ no push in time with the swing
+\htmlClass{new}{u = A^2:\ u' = u\big(1 - \tfrac{u}{4}\big)} @@ the logistic statement (24l1)
+  </pre>
+  <p data-pid="44f0e4">The square of the size obeys the logistic statement with ceiling 4, so from any start, small or large, the size settles at 2 (24l2). Energy says the same: over one swing the amplifier’s gain must equal the loss, and with x = A cos t the average of x′² is A²/2 while the average of x²x′² is A⁴/8.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the balance over a swing">
+\overline{(1 - x^2)\,x'^2} = \tfrac{A^2}{2} - \tfrac{A^4}{8} = 0 @@ 
+\htmlClass{new}{A = 2} @@ whatever the start
+  </pre>
+  <p data-pid="92de2f">To this order the pace does not move. For a swing whose spring softens, 24math1 found that the pace drifts with the size instead: a pendulum let go from a small angle θ₀ takes longer by a share θ₀²/16, so this page adds nothing to that. Settling-size technique: <b>for a swing with a small brake that is negative at small sizes and positive at large ones, write the size on a slow clock and remove the push in time with the swing; the size then obeys its own slow statement, here logistic in the square of the size, whose resting place that holds is the size of the self-made swing, reached from every start; the same size follows from balancing gain and loss over one swing.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·phys3.6.1</span><span class="ph understand">understand</span>How does writing the size on a slow clock give the size a self-made swing settles at, and why is it the same from every start?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26phys37">
+  <h2 class="sthead"><span class="stno">26phys37</span>A Cell That Runs Off and Starts Again</h2>
+  <p data-pid="75d9f1">Joy models a nerve cell in a computer. Its voltage v, in scaled units, obeys v′ = v² + I, where I is a steady current fed in. When v runs off to very large values the cell fires, and v is set back to very large negative values to start again.</p>
+  <pre class="lines" data-k="ember" data-label="this page: below and above the edge">
+I < 0:\ v = \pm\sqrt{-I} \text{ at rest} @@ the lower one holds (24m1)
+I > 0:\ \int \tfrac{dv}{v^2 + I} = \tfrac{1}{\sqrt I}\arctan\tfrac{v}{\sqrt I} @@ parting the letters (24f1), 21m3
+v = \sqrt I\,\tan\big(\sqrt I\,(t - t_0)\big) @@ runs off in a finite time (24e2)
+\htmlClass{new}{\text{period} = \tfrac{\pi}{\sqrt I},\ \text{rate} = \tfrac{\sqrt I}{\pi}} @@ from −∞ to +∞
+  </pre>
+  <p data-pid="4669f4">Below the edge the cell rests. Just above it, it fires, but slowly: the rate rises as the square root of the current past the edge, so any slow rate is possible. With time in milliseconds, I = 0.01 gives a period of 31.4 ms; four times the current, 0.04, gives 15.7 ms, twice the rate.</p>
+  <p data-pid="5af275">Running to infinity and back is awkward to compute. Put v = tan(θ/2), so that v = ±∞ is θ = π, one point on a circle. From here on, θ is the cell’s <i>firing angle</i>, and a firing is one pass through π.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the voltage as an angle">
+v' = \tfrac12(1 + v^2)\,\theta' @@ the slope of tan (21g3)
+1 + v^2 = \tfrac{2}{1 + \cos\theta},\ \ v^2 = \tfrac{1 - \cos\theta}{1 + \cos\theta} @@ halves (21k2)
+\htmlClass{new}{\theta' = (1 - \cos\theta) + (1 + \cos\theta)\,I} @@ no infinity left
+  </pre>
+  <p data-pid="7e6628">Run-off-and-reset technique: <b>a cell whose voltage obeys v′ = v² + I rests at the lower of two resting places while I is below zero; above zero it has none, runs off to infinity in the finite time π/√I and is reset to start again, so it fires at a rate √I/π that starts from zero at the edge; writing v = tan(θ/2) turns the run-off and reset into a steady pass of an angle round a circle.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·phys3.7.1</span><span class="ph understand">understand</span>Why does a cell obeying a squared rate statement fire at a rate that starts from zero at the edge, and what does writing the voltage as an angle on a circle remove?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26phys38">
+  <h2 class="sthead"><span class="stno">26phys38</span>Shaking From the Spin, and a Pendulum Tuned to It</h2>
+  <p data-pid="99a6a5">Mike runs an engine of mass M = 200 kg on a test stand on rubber mounts of stiffness k = 2 × 10⁵ N/m. Its turning parts carry a small off-centre mass: m at a distance e from the axis, with me = 0.002 kg m. Spinning at Ω, that mass pulls on the bearings with me Ω², a force that turns with the shaft, so each direction feels a push swinging at Ω (26phys6).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the engine on its mounts">
+X = \tfrac{m e \Omega^2}{|k - M\Omega^2 + ic\Omega|} @@ a pushed swing
+\Omega \text{ far above } \sqrt{k/M}:\ X \to \tfrac{me}{M} @@ it spins about its balance point
+3000 \text{ turns a minute}:\ \Omega \approx 314,\ \sqrt{k/M} \approx 31.6 @@ 
+\htmlClass{new}{X \approx \tfrac{0.002}{200} = 10\ \mu\text{m}} @@ adding m opposite removes it
+  </pre>
+  <p data-pid="7d62ed">The firing pushes are another matter: a four-cylinder engine fires twice a turn, so its shaft is pushed at 2Ω, and the pace moves whenever the engine speeds up. Hang a small pendulum on the shaft’s carrier, pivot at radius R, length l. Spinning with the carrier, it feels the pull Ω²R in place of g, so its own pace is √(Ω²R/l) (24phys3).</p>
+  <pre class="lines" data-k="ember" data-label="this page: a pendulum in the spin">
+\text{pace} = \Omega\sqrt{\tfrac{R}{l}} @@ grows in step with Ω
+\sqrt{\tfrac{R}{l}} = 2:\ l = \tfrac{R}{4} @@ twice a turn
+\htmlClass{new}{R = 40 \text{ mm}:\ l = 10 \text{ mm}} @@ tuned at every speed
+  </pre>
+  <p data-pid="ba5ce7">Why tune it? For a carrier pushed at pace ω, with a small swing of mass m on spring k_a attached, the absorber obeys (k_a − mω²)X_a = k_aX. At ω² = k_a/m the left side is zero, so X = 0: the carrier stands still and the absorber swings against the push. A spring absorber is tuned to one pace; the pendulum, whose spring is the spin itself, stays tuned to twice a turn at every speed. Spin-tuned technique: <b>an off-centre mass me spinning at Ω pushes with meΩ² swinging at Ω, giving a pushed swing on its mounts that tends to me/M far above the mounts’ pace and is removed by an equal mass opposite; a swing tuned to a push’s pace holds its carrier still, and a pendulum of length l pivoted at radius R on the shaft has pace Ω√(R/l), so it stays tuned to a fixed multiple of the turning speed.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·phys3.8.1</span><span class="ph understand">understand</span>Why does a pendulum carried on a spinning shaft stay tuned to a fixed multiple of the turning speed, and how does a tuned swing hold its carrier still?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26phys39">
+  <h2 class="sthead"><span class="stno">26phys39</span>Moves to Watch Out For</h2>
+  <p data-pid="ac200f">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{rubbing only ever slows a swing}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; rubbing that falls with slip speed acts as a negative brake (26phys31)
+\text{move the gauze up for a louder note}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; heat in the upper half arrives out of step and damps the note (26phys32)
+\text{one string, one body, one pace each}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; joined swings share two paces pushed apart (26phys33)
+\text{stiffen the fuel line to stop the loop}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the cure moves the line’s pace far off, here down with a soft gas pocket (26phys34)
+\text{the sway shortens as the train speeds up}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the wavelength is fixed by the cones; only the pace grows (26phys35)
+\text{a self-made swing keeps its starting size}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the size settles at the same value from every start (26phys36)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·phys3.9.1</span><span class="ph understand">understand</span>Which move above treats rubbing as a brake that can only slow a swing, and what in the rubbing curve makes it push instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">26·phys3.10.1</span><span class="tagq">do</span>Choose a rubbing curve that falls and then rises with slip speed, and find the range of dragging speeds at which a spring dragged across it makes a self-made swing.</div>
+  <div class="chq"><span class="chid">26·phys3.10.2</span><span class="tagq">make</span>Make up a swing whose brake is negative at small sizes and positive at large ones in a different way from this page, and find the size it settles at by balancing gain and loss over one swing.</div>
+  <div class="chq"><span class="chid">26·phys3.10.3</span><span class="tagq">converse</span>Heat added while the pressure is high feeds a note. Decide whether a tube in which the average of pressure times extra heat is above zero must sing, and give a reason.</div>
+  <div class="chq"><span class="chid">26·phys3.10.4</span><span class="tagq">edge</span>Say what happens to the firing rate of a cell obeying the squared rate statement as the current falls to the edge from above, and what the coned wheelset’s sway does as the cone slope falls to nothing.</div>
+  <div class="chq"><span class="chid">26·phys3.10.5</span><span class="tagq">open</span>Self-made swings in machines are found by building and listening as much as by sums. Say what you would measure first to predict whether a new design will squeal or hunt, and what would remain uncertain.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r26nav4.html">← 26·nav4 · how do phases and beams point and measure?</a><a href="r26phys4.html">26·phys4 · how sharp is a resonance? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="0017b0">Sticking and slipping is the <b>stick-slip phenomenon</b>, the rubbing curve’s fall the <b>Stribeck curve</b>’s falling branch, a swing kept going by a steady source a <b>self-excited</b> or <b>self-sustained oscillation</b>, and the self-made swing a <b>limit cycle</b>; the bowed string’s motion is <b>Helmholtz motion</b>. The heated tube is the <b>Rijke tube</b>, the in-step rule <b>Rayleigh’s criterion</b>, and engines that use it <b>thermoacoustic engines</b>; burners that howl show <b>combustion instability</b>. The cello’s growl is the <b>wolf tone</b> and the weight a <b>wolf eliminator</b>; joined swings sharing two paces are <b>coupled oscillators</b> with <b>normal modes</b> and <b>mode splitting</b>. The fuel loop is <b>pogo oscillation</b> and the gas pocket a <b>pogo suppressor</b> or <b>accumulator</b>. The wheelset’s snaking is <b>hunting oscillation</b>, its wavelength <b>Klingel’s formula</b>, the slip <b>creep</b>; the castor’s and bicycle’s versions are <b>shimmy</b> and <b>speed wobble</b>. The slow-clock method is <b>multiple-scale analysis</b>, a cousin of the <b>Poincaré-Lindstedt method</b>, and the buzzer’s statement the <b>van der Pol equation</b>. The cell model is the <b>quadratic integrate-and-fire</b> neuron and its angle form the <b>theta neuron</b>. The off-centre mass is <b>rotating unbalance</b>, removed by <b>balancing</b>; the tuned swing is a <b>tuned vibration absorber</b>, and the spinning pendulum a <b>centrifugal pendulum absorber</b>, tuned to an <b>order</b> of the turning speed.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="d83c4a">Hermann von Helmholtz described the bowed string’s stick and slip in the 1860s. Pieter Rijke made his tube sing in 1859, and Lord Rayleigh stated the in-step rule in The Theory of Sound in 1878. C. V. Raman studied the wolf tone around 1916. Johann Klingel worked out the wheelset’s sway wavelength in 1883. Anders Lindstedt in 1882 and Henri Poincaré in the 1890s stretched the clock, and Balthasar van der Pol studied his oscillating circuit in 1926. Bard Ermentrout and Nancy Kopell gave the angle form of the firing cell in 1986. Pendulum absorbers on engine shafts were patented by Raoul Sarazin and by Roland Chilton in the 1930s and flew in large piston aircraft engines. The centre engine of the second stage of Apollo 13 shut down early in 1970 under pogo.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

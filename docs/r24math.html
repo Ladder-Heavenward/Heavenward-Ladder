@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>24·math · How Do You Approximate a Hard Equation by Series?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r24logi2.html">← 24·logi2 which loop decides a contest or a spread?</a><a href="r24math2.html">next: 24·math2 how do you solve a linear rate equation by hand? →</a></p>
+  <div class="tags"><span class="tag vcls">analysis and calculus</span><span class="tag math">24·math · mathematics</span></div>
+  <h1>How Do You Approximate a Hard Equation by Series?</h1>
+  <p data-pid="fc80a3">How do you approximate a hard equation by series? Most statements on rates that matter have no formula. Many of them are an easy statement plus a small extra: a spring that stiffens a little, a door that is very light, a reaction that runs a little faster than plain decay. Expand the answer in the small number, or in powers of the input, and keep the terms that balance. This page removes the growing terms a plain series wrongly makes, finds the size of a pushed spring that stiffens and why it jumps, hunts the balance when the small number sits on the highest slope, solves the statement of a turning point by a sum, bends an easy statement into a hard one, builds sums by a fixed recipe or by a chain of straight statements, and finds one master sum behind many of rung 23’s.</p>
+  <p class="gesture" data-pid="25b92a">Expand in what is small and ask each order to balance. When a term grows that the true answer cannot have, the clock or the scale is wrong: let it drift, or stretch it, and balance again. Then check the sum against something already known: an energy, a trial equation, a formula from an earlier step.</p>
+</header>
+
+<section class="class step" data-step="24math1">
+  <h2 class="sthead"><span class="stno">24math1</span>A Series That Grows When the Swing Does Not</h2>
+  <p data-pid="0e1f22">Terry hangs a weight on a rubber cord that pulls back a little harder than in proportion when it is stretched far. In units where the plain spring swings once in 2π, the weight obeys x″ + x + εx³ = 0, with ε small, let go from height 1 at rest. Its energy x′² + x² + εx⁴/2 never changes (24h2’s energy, with one more term), so the swing can never pass height 1. Try a series in ε: x = cos t + εx₁ + ⋯.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the plain series">
+x_0 = \cos t @@ the steady swing (24h2)
+x_1'' + x_1 = -\cos^3 t @@ collect the terms in ε
+\cos^3 t = \tfrac34\cos t + \tfrac14\cos 3t @@ cos(2t + t), by the sum formulas (21d3)
+x_1 = \tfrac{1}{32}(\cos 3t - \cos t) - \tfrac38\,t\sin t @@ put back to check; x₁ and x₁′ start at 0
+\htmlClass{new}{t\sin t \text{ passes every bound}} @@ yet the energy keeps the swing below 1
+  </pre>
+  <p data-pid="ae6f7d">The term t sin t is the push cos t landing on a swing whose own pace is 1: a push in time with the swing, so it builds. But the true swing cannot grow, so the term is false. The stiff cord quickens the swing, and a series that keeps the old pace writes a small change of pace as a growing correction: cos((1 + ε)t) = cos t − εt sin t + ⋯. Drifting-pace technique: <b>when a series in a small number grows a term like t times a swing while the true solution stays bounded, write the solution on a stretched clock τ = ωt with ω = 1 + εω₁ + ⋯, and choose each ω₁, ω₂, … so that the push in time with the swing vanishes at that order.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: the stretched clock">
+\omega^2 x'' + x + \varepsilon x^3 = 0 @@ slopes in τ = ωt
+x_1'' + x_1 = (2\omega_1 - \tfrac34)\cos\tau - \tfrac14\cos 3\tau @@ ω² ≈ 1 + 2εω₁, x₀ = cos τ
+\omega_1 = \tfrac38 @@ no push in time with the swing
+\htmlClass{new}{\omega \approx 1 + \tfrac38\,\varepsilon a^2} @@ let go from height a: write x = aX
+  </pre>
+  <p data-pid="e32d67">A pendulum is the same statement with a cord that softens: sin θ ≈ θ − θ³/6 (23a3), so ε = −1/6 and ω ≈ 1 − a²/16. The swing takes longer by a share a²/16, which is what 24·phys found by an area and the binomial series (24phys4): two routes, one answer. The size can drift as well as the pace. A swing with light friction obeys x″ + εx′ + x = 0, whose trial equation has no real root, so 24h3 cannot solve it yet. Let the size drift on a slow clock T = εt, and again remove the push in time with the swing.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a slowly fading swing">
+x_0 = A(T)\cos t + B(T)\sin t @@ T = εt, a slow clock
+x_1'' + x_1 = (2A' + A)\sin t - (2B' + B)\cos t @@ slopes of x₀ in t and in T, the terms in ε
+2A' + A = 0,\ \ 2B' + B = 0 @@ no push in time with the swing (24a3)
+\htmlClass{new}{x \approx e^{-\varepsilon t/2}(A_0\cos t + B_0\sin t)} @@ the size fades on the slow clock
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·math.1.1</span><span class="ph understand">understand</span>Why does a plain series in a small number grow a term that the true swing never has, and how does letting the pace or the size drift on a slow clock remove it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24math2">
+  <h2 class="sthead"><span class="stno">24math2</span>A Stiffening Spring, Shaken</h2>
+  <p data-pid="b96c3e">Jean shakes the top of the same cord with a motor and turns its pace ω up slowly: x″ + x + εx³ = F cos ωt. Without the cube the answer is easy: try x = A cos ωt, and (1 − ω²)A = F, so the size is F/(1 − ω²), huge near ω = 1. With the cube, guess one wave at the motor’s pace and balance only that wave, dropping the faster wave cos 3ωt that the cube throws off.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one wave, balanced">
+x = A\cos\omega t:\ \ x'' = -\omega^2 A\cos\omega t @@ the guess
+\varepsilon A^3\cos^3\omega t = \tfrac34\varepsilon A^3\cos\omega t + \cdots @@ the triple angle; drop cos 3ωt
+(1 - \omega^2)A + \tfrac34\varepsilon A^3 = F @@ balance cos ωt
+\htmlClass{new}{\omega^2 = 1 + \tfrac34\varepsilon A^2 - \tfrac{F}{A}} @@ one pace for each size
+  </pre>
+  <p data-pid="6210ed">One-wave balance technique: <b>to find how the size of a pushed swing depends on the pace of the push, guess a single wave at that pace, put it in, and balance the coefficient of that wave, dropping the faster waves the guess throws off; then read the answer as the pace for each size.</b> With F = 0 it gives ω² = 1 + ¾εA², so ω ≈ 1 + ⅜εA², the drifting pace of 24math1: the bent spine that the pushed curve leans on. Read the other way, for a given pace the size solves a cubic, with one real root or three. Take ε = 4/3 and F = 2, so the balance is A³ + (1 − ω²)A = 2. Where two roots meet, the cubic and its slope in A are both 0: the fold of 24m2, now in a pushed swing.</p>
+  <pre class="lines" data-k="ember" data-label="this page: where two sizes meet">
+A^3 + (1 - \omega^2)A - 2 = 0 @@ the balance
+3A^2 + (1 - \omega^2) = 0 @@ its slope in A
+-2A^3 - 2 = 0:\ \ A = -1,\ \ \omega = 2 @@ put 1 − ω² = −3A² into the balance
+\htmlClass{new}{A^3 - 3A - 2 = (A + 1)^2(A - 2)} @@ at ω = 2: a size 2, and a double size −1
+  </pre>
+  <p data-pid="d96ced">Below ω = 2 there is one size, a swing in step with the motor that grows as ω climbs, along the bent spine. Above ω = 2 two more sizes appear, swinging against the motor. A real cord has a little friction, which caps the in-step curve and joins it to the others. Turning ω up, the swing rides the in-step curve to its cap and drops suddenly to a small swing; turning ω down, it stays small until the fold and then jumps up. The jumps come at different paces going up and coming down, so the size depends on the way the knob was turned. Friction puts a sine beside the cosine in the guess; this page leaves it out.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·math.2.1</span><span class="ph understand">understand</span>How does balancing a single wave give the size of a pushed swing on a spring that stiffens, and how does a fold in that curve make the size jump at different paces going up and coming down?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24math3">
+  <h2 class="sthead"><span class="stno">24math3</span>A Light Door and Its Thin Layer</h2>
+  <p data-pid="68fff8">Sarah’s screen door is very light, and its closer’s spring and damper do nearly everything. In units where the damper and the spring each count 1, a door shut at y = 0 and kicked open with speed V obeys εy″ + y′ + y = 0, with ε the door’s small mass. Drop the small term and the statement is first order: y′ + y = 0, y = Ce^(−t), which cannot both start at 0 and leave with speed V. Dropping the highest slope lost a start.</p>
+  <p data-pid="71b289">A small number in front of the highest slope means that slope must be large somewhere. Stretch the clock by a power of ε, t = εᵃs, and see which terms can match in size. From here on, a region where a fast clock rules is a <i>thin layer</i>, and the solution that holds outside it is the <i>far solution</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: hunting the balance">
+\varepsilon y'' \sim \varepsilon^{1-2a},\ \ y' \sim \varepsilon^{-a},\ \ y \sim 1 @@ sizes on the clock t = εᵃs
+a = 0:\ \ y' + y = 0 @@ slow: the far solution
+a = 1:\ \ \ddot y + \dot y = 0 @@ fast: the thin layer; dots are slopes in s
+a = \tfrac12:\ \ \varepsilon^{0} \text{ against } \varepsilon^{-1/2} @@ y′ outweighs the pair that match: no balance
+\htmlClass{new}{\text{two balances, two clocks}} @@ 
+  </pre>
+  <p data-pid="466a92">Balance-hunt technique: <b>when a small number multiplies the highest slope, stretch the clock by powers of it and keep only the stretches where the two largest terms are equal in size and outweigh the rest; each such balance rules a region with its own clock, and the solutions of neighbouring regions are matched where both hold.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: the door, two clocks matched">
+\text{layer: } y = c\,(1 - e^{-t/\varepsilon}),\ \ c = \varepsilon V @@ s = t/ε; the start fixes c
+\text{far: } y = Ce^{-t} @@ y′ + y = 0
+C = \varepsilon V @@ the layer settles at c; the far solution starts at C
+\htmlClass{new}{y \approx \varepsilon V(e^{-t} - e^{-t/\varepsilon})} @@ far plus layer, less the shared value
+  </pre>
+  <p data-pid="2968e1">The door flies open in a time of order ε to about εV, then creeps shut on the slow clock. 24h3 checks it: the trial equation εr² + r + 1 = 0 has roots near −1 and near −1/ε, the two clocks. After the layer every solution lies close to the far family: from here on that family is the <i>slow line</i>. The slow-step shortcut of 24·then, setting a fast rate to 0, is the same move (24then3).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·math.3.1</span><span class="ph understand">understand</span>When a small number multiplies the highest slope of a statement, why does dropping it lose a start, and how do trial stretches of the clock find each region’s balance?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24math4">
+  <h2 class="sthead"><span class="stno">24math4</span>Waves on One Side, Fading on the Other</h2>
+  <p data-pid="bb9759">Near the edge of a rainbow the light is bright on one side and fades to dark on the other, with faint extra bands just inside the bow. 21·phys found the edge where a drop turns a ray least (21phys36). Across that edge the brightness follows the simplest statement whose solutions swing on one side and grow or fade on the other: y″ = xy. Where x < 0 it is y″ = −|x|y, a swing whose pace grows with |x| (24h2); where x > 0 it is a growth whose rate grows with x. From here on, the point where one kind turns into the other is a <i>turning point</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the turning-point statement as a sum">
+(k + 2)(k + 1)\,u_{k+2} = u_{k-1},\ \ u_2 = 0 @@ balance xᵏ (24n1)
+f = 1 + \tfrac{x^3}{6} + \tfrac{x^6}{180} + \cdots @@ u₀ = 1, u₁ = 0
+g = x + \tfrac{x^4}{12} + \tfrac{x^7}{504} + \cdots @@ u₀ = 0, u₁ = 1
+\htmlClass{new}{\text{reach without end}} @@ the ratio of neighbours heads to 0 (23c3)
+  </pre>
+  <p data-pid="872df4">Turning-point technique: <b>near a point where a swing turns into a growth, a statement looks like y″ = xy after a stretch and a shift; its sum solutions reach everywhere, exactly one mix of them, up to scale, fades on the growing side, and that mix swings on the other side with a size that shrinks and a pace that quickens.</b> The far shapes come from 24math3’s hunt: put y = e^S and balance the two largest terms.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the fading mix and its far shapes">
+\text{fading mix} \approx 0.3550\,f - 0.2588\,g @@ the sizes, computed
+y = e^{S}:\ \ S'^2 + S'' = x,\ \ S' \approx \pm\sqrt x @@ balance the two largest terms (24math3)
+x > 0:\ \ y \approx e^{-\frac23 x^{3/2}} \times \text{a slow factor} @@ the fading sign
+\htmlClass{new}{x < 0:\ \text{zeros at } -2.338,\ -4.088,\ -5.521} @@ closer together as |x| grows
+  </pre>
+  <p data-pid="39d6c2">The crests are the main bow and its faint extra bands, the zeros the dark gaps between them, and the fading side the dark side of the edge. The two sizes 0.3550 and 0.2588 come exactly from a factorial area that 26n builds; here they are computed. 33·phys meets the same statement wherever a wave reaches a turning point.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·math.4.1</span><span class="ph understand">understand</span>What does the turning-point statement do on each side of its turning point, and why does only one mix of its sum solutions fade on the growing side?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24math5">
+  <h2 class="sthead"><span class="stno">24math5</span>Bending an Easy Statement Into a Hard One</h2>
+  <p data-pid="facb72">Claire mixes two stuffs that react in pairs, so the rate goes as the square of what is left. In scaled units y′ = −y², y(0) = 1, and 24f solves it: y = 1/(1 + t). Pretend it does not, and bend from an easy statement. Put a knob q in front of the hard term, y′ = −qy². At q = 0 the answer is 1; at q = 1 the statement is the hard one. Expand in q, solve each order, and set q = 1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: order by order in the knob">
+y = y_0 + qy_1 + q^2y_2 + \cdots @@ y₀ starts at 1, the rest at 0
+y_0' = 0,\ \ y_1' = -y_0^2,\ \ y_2' = -2y_0y_1 @@ collect each power of q
+y_0 = 1,\ \ y_1 = -t,\ \ y_2 = t^2,\ \ y_3 = -t^3 @@ y₃′ = −(2y₀y₂ + y₁²)
+\htmlClass{new}{q = 1:\ \ 1 - t + t^2 - t^3 + \cdots} @@ the geometric sum: 1/(1 + t) for t < 1
+  </pre>
+  <p data-pid="088f6a">Bend technique: <b>to solve a hard statement, join it to an easy one by a knob that gives the easy one at 0 and the hard one at 1, expand the solution in powers of the knob, solve each order as an easy statement, and set the knob to 1 where the sum still reaches.</b></p>
+  <p data-pid="32678c">The sum here reaches only to t = 1, though the answer lives for every t ≥ 0: it is held back by trouble at t = −1, before the start, where 1/(1 + t) runs off. So the choices matter: which easy statement to start from, and how hard the knob pushes. One way multiplies the hard part by a second number, chosen by watching the terms settle, so that the sum reaches further; another starts from an easy statement that already fades, such as y′ = −y. A bad choice gives a sum that never settles.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·math.5.1</span><span class="ph understand">understand</span>How does a knob that bends an easy statement into a hard one give a series solution, and what decides how far that series reaches?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24math6">
+  <h2 class="sthead"><span class="stno">24math6</span>A Fixed Recipe, and a Chain of Straight Statements</h2>
+  <p data-pid="484104">A ball thrown straight up slows under its weight and a drag that grows with the square of its speed. In scaled units, counting time s back from the top, its speed obeys y′ = 1 + y², y(0) = 0, and the slope of tan (21g3) says y = tan s. Pretend tan is unknown. As an area (24b1), y = s + ∫₀ˢ y². Write y as a sum of pieces y₀ + y₁ + y₂ + ⋯, and split the square into pieces by a fixed recipe: its piece A_n gathers every product of pieces whose numbers add to n.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the fixed recipe">
+y_0 = s,\ \ y_{n+1} = \textstyle\int_0^s A_n @@ the area form (24b1)
+A_0 = y_0^2,\ \ A_1 = 2y_0y_1,\ \ A_2 = 2y_0y_2 + y_1^2 @@ every product whose numbers add to n
+y_1 = \tfrac{s^3}{3},\ \ y_2 = \tfrac{2s^5}{15},\ \ y_3 = \tfrac{17s^7}{315} @@ A₂ = 4s⁶/15 + s⁶/9 = 17s⁶/45
+\htmlClass{new}{y = s + \tfrac{s^3}{3} + \tfrac{2s^5}{15} + \tfrac{17s^7}{315} + \cdots} @@ the sum for tan s
+  </pre>
+  <p data-pid="3e4ef5">Fixed-recipe technique: <b>write the solution as a sum of pieces, split each term that is not straight into pieces by the fixed rule that the n-th piece gathers every product of pieces whose numbers add to n, and get each piece of the solution from the pieces before it by one area.</b> Unlike 24b’s repeated integration, each step adds one new piece and never recomputes the old ones.</p>
+  <p data-pid="ffdaf9">The other way trades the hard statement for a chain of straight ones. Near a guess yₙ, 1 + y² is nearly its touching line 1 + yₙ² + 2yₙ(y − yₙ) (13). Solve the straight statement that results by 24g’s multiplying factor, and repeat. Straight-chain technique: <b>replace the part that is not straight by its touching line at the last guess, solve the straight statement exactly, and repeat; near the solution each new gap is about a fixed multiple of the square of the last.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: the straight chain">
+y_1 = s @@ from y₀ = 0: y′ = 1
+y_2' - 2s\,y_2 = 1 - s^2 @@ the touching line at y₁ = s
+y_2 = \tfrac s2 + \tfrac12 e^{s^2}\textstyle\int_0^s e^{-u^2}du @@ the factor e^{−s²} (24g1)
+\htmlClass{new}{y_2 = s + \tfrac{s^3}{3} + \tfrac{2s^5}{15} + \tfrac{4s^7}{105} + \cdots} @@ 24n1’s sum: right to s⁵; the gap is of order s⁷
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·math.6.1</span><span class="ph understand">understand</span>How does a fixed recipe for splitting a square into pieces build a series one piece at a time, and why does a chain of straight statements close the gap so much faster?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24math7">
+  <h2 class="sthead"><span class="stno">24math7</span>One Master Sum Behind Many</h2>
+  <p data-pid="035b1c">24·phys wrote a wide pendulum’s period as 2π√(L/g) times 1 + k²/4 + 9k⁴/64 + ⋯ (24phys4). Look at the ratio of each coefficient to the one before, with k² as the power: 1/4, then 9/16. Each is (j + ½)²/(j + 1)² at j = 0 and j = 1: a ratio of polynomials in the count.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the pendulum’s ratio">
+\tfrac{u_{j+1}}{u_j} = \tfrac{(j + \frac12)^2}{(j + 1)^2} @@ j = 0: 1/4; j = 1: 9/16
+\htmlClass{new}{u_2 = \tfrac{9}{64},\ \ u_3 = \tfrac{25}{256}} @@ the next, from the ratio: 9/64 times 25/36
+  </pre>
+  <p data-pid="68712a">From here on, the <i>rising product</i> (a)ⱼ is a(a + 1)⋯(a + j − 1), with (a)₀ = 1, and the <i>master sum</i> M(a, b; c; x) is the sum of (a)ⱼ(b)ⱼxʲ/((c)ⱼ j!). Its neighbours’ ratio is (j + a)(j + b)x/((j + c)(j + 1)), so its reach is 1 (23c3), unless a or b is 0 or a negative whole number, when it stops. Master-sum technique: <b>a power sum whose neighbouring coefficients have the ratio (j + a)(j + b)/((j + c)(j + 1)) times a fixed number is a master sum in a scaled input; read a, b and c off the factors of the ratio, and every fact proved once about master sums holds for it.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: old sums as master sums">
+(1 - x)^{-a} = M(a, b; b; x) @@ 23h2: the b’s cancel
+\ln(1 + x) = x\,M(1, 1; 2; -x) @@ 23e4
+\arcsin x = x\,M(\tfrac12, \tfrac12; \tfrac32; x^2) @@ the area of 23h2’s (1 − x²)^{−1/2}
+\text{period} = 2\pi\sqrt{L/g}\;M(\tfrac12, \tfrac12; 1; k^2) @@ 24·phys4
+\htmlClass{new}{\tfrac{3x^2 - 1}{2} = M(-2, 3; 1; \tfrac{1 - x}{2})} @@ 24n2’s polynomial: the sum stops
+  </pre>
+  <p data-pid="5caa24">Two facts, proved once, then hold for all of these. Term by term (23e3), the slope of a master sum is again a master sum. And every master sum obeys one statement, whose starting powers at 0 are 0 and 1 − c (24n3); balancing xʲ in it gives back the ratio.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two facts, proved once">
+M(a, b; c; x)' @@ term by term (23e3)
+= \tfrac{ab}{c}\,M(a + 1, b + 1; c + 1; x) @@ (a)ⱼ₊₁ = a(a + 1)ⱼ
+x(1 - x)y'' + (c - (a + b + 1)x)y' - aby = 0 @@ the master statement
+s(s - 1) + cs = 0:\ \ s = 0,\ 1 - c @@ starting powers (24n3)
+\htmlClass{new}{\tfrac{u_{j+1}}{u_j} = \tfrac{(j + a)(j + b)}{(j + 1)(j + c)}} @@ balance xʲ: j² + (a + b)j + ab
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·math.7.1</span><span class="ph understand">understand</span>How do you recognise a master sum from the ratio of neighbouring coefficients, and what does knowing the form give you for free?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24math8">
+  <h2 class="sthead"><span class="stno">24math8</span>Moves to Watch Out For</h2>
+  <p data-pid="8c6b48">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the series grows like } t\sin t, \text{ so the swing grows}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the energy keeps the swing bounded; the growth is a change of pace written on the wrong clock (24math1)
+\varepsilon y'' + y' + y = 0:\ \text{drop } \varepsilon y'' \text{ everywhere}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the far solution holds away from the start, but the thin layer and one start are lost (24math3)
+\text{one size for each pace of the push}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a stiffening spring can have three sizes; two meet at a fold and the swing jumps (24math2)
+\text{the knob sum reaches wherever the solution lives}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; its reach is set by trouble anywhere, even before the start (24math5)
+\text{each straight-chain step adds one right term}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; each step about doubles the order of the gap (24math6)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·math.8.1</span><span class="ph understand">understand</span>Which move above mistakes a change of pace for a growing swing, and what quantity shows the swing cannot grow?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">24·math.9.1</span><span class="tagq">do</span>Find the drifting pace for a spring whose extra pull is a square of the stretch in place of a cube. Show the first order gives no drift, and say why.</div>
+  <div class="chq"><span class="chid">24·math.9.2</span><span class="tagq">make</span>Make a statement with a small number in front of its highest slope whose thin layer sits at the far end of the interval, and find both clocks and the matched solution.</div>
+  <div class="chq"><span class="chid">24·math.9.3</span><span class="tagq">converse</span>Every master sum has a ratio of neighbouring coefficients that is a ratio of polynomials in the count. Is every power sum with a finite reach a master sum in some scaled input? Give a reason or a counterexample.</div>
+  <div class="chq"><span class="chid">24·math.9.4</span><span class="tagq">edge</span>The fixed recipe gave single powers for the thrown ball. Find a statement where its pieces are not single powers, and say what the recipe still guarantees.</div>
+  <div class="chq"><span class="chid">24·math.9.5</span><span class="tagq">open</span>For a stiffening spring pushed hard, the one-wave guess is only a guess. Say what you would have to show to know that a true repeating swing lies near the guessed one, and why it is harder when the push is strong.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r24logi2.html">← 24·logi2 · which loop decides a contest or a spread?</a><a href="r24math2.html">24·math2 · how do you solve a linear rate equation by hand? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="2f7bb7">The growing term is a <b>secular term</b>; the stretched clock is the <b>Poincaré-Lindstedt method</b>, and letting the size drift on a slow clock is the <b>method of multiple scales</b>, close kin of the <b>method of averaging</b> (Krylov-Bogoliubov). The stiffening spring is the <b>Duffing equation</b>; one-wave balance is <b>harmonic balance</b>, the bent spine the <b>backbone curve</b>, and the jumps the <b>jump phenomenon</b>, a form of <b>hysteresis</b>. A small number on the highest slope makes a <b>singular perturbation</b>; the balance hunt is the method of <b>dominant balance</b> and its stretches are <b>distinguished limits</b>; the thin layer is a <b>boundary layer</b>, the far and layer solutions are the <b>outer</b> and <b>inner</b> solutions, joined by <b>matched asymptotic expansions</b> into a <b>composite</b> solution, and the slow line is a <b>slow manifold</b>, its shortcut the <b>quasi-steady-state approximation</b>. The turning-point statement is the <b>Airy equation</b>; its fading mix is the <b>Airy function Ai</b>, a growing partner is <b>Bi</b>, the e^S guess is the <b>WKB approximation</b>, and the extra bands are <b>supernumerary bows</b>. The bend is the <b>homotopy perturbation method</b>; with the second chosen number it is the <b>homotopy analysis method</b> and the number its <b>convergence-control parameter</b>. The fixed recipe is <b>Adomian decomposition</b> with <b>Adomian polynomials</b>; the straight chain is <b>quasilinearisation</b>, Newton’s method on functions, with <b>quadratic convergence</b>. The master sum is the <b>hypergeometric series</b> ₂F₁, the rising product the <b>Pochhammer symbol</b>, the master statement <b>Gauss’s hypergeometric equation</b>, the pendulum’s sum a <b>complete elliptic integral of the first kind</b>, and 24n2’s polynomial a <b>Legendre polynomial</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="4e1c92">Anders Lindstedt removed growing terms by a drifting pace in 1882, and Henri Poincaré proved the method sound in the 1890s. Nikolay Krylov and Nikolay Bogoliubov built averaging in the 1930s, and multiple scales grew up in the 1950s and 1960s. Georg Duffing published his study of the stiffening spring in 1918. Ludwig Prandtl found the thin layer of air on a wing in 1904. George Biddell Airy wrote the turning-point statement for the rainbow in 1838. Ji-Huan He proposed the homotopy perturbation method in 1998, and Shijun Liao the homotopy analysis method in 1992. George Adomian developed his decomposition in the 1980s, and Richard Bellman and Robert Kalaba wrote up quasilinearisation in 1965. John Wallis used the word hypergeometric in 1655; Leonhard Euler studied the series, and Carl Friedrich Gauss gave its theory in 1812.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

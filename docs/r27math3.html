@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>27·math3 · When Must Convex Shapes Overlap or Hold a Grid Point?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r27math2.html">← 27·math2 what tricks do special matrices hide?</a><a href="r27mech.html">next: 27·mech how does a machine keep its balance? →</a></p>
+  <div class="tags"><span class="tag vcls">geometry</span><span class="tag math">27·math3 · mathematics</span></div>
+  <h1>When Must Convex Shapes Overlap or Hold a Grid Point?</h1>
+  <p data-pid="ac5c03">When must convex shapes overlap or hold a grid point? A shape with no dents, 21math’s dentless shape, is held in by straight lines, and the samenesses of rung 27 say when straight things must meet. This page adds shapes point by point and evens them out; splits any few points into two groups whose bands cross, by one small system of samenesses; passes from every three shapes meeting to all of them meeting; puts a straight wall between two shapes that do not meet; bounds the smallest circle round a set by its widest gap and finds a point no line can cut off cheaply; covers a disc with strips; shows that a sum of many shapes with dents is nearly dentless; finds a grid point in any large enough symmetric shape; and counts the grid points of a shape as it swells.</p>
+  <p class="gesture" data-pid="bcd585">More unknowns than samenesses always leaves an answer other than 0 (27c2), and that one fact makes points split, shapes meet and walls stand. To show a dentless shape must hold something, add it, halve it, slide it, or lift it to a sphere, until two pieces are forced to overlap.</p>
+</header>
+
+<section class="class step" data-step="27math31">
+  <h2 class="sthead"><span class="stno">27math31</span>Shapes Added Point by Point</h2>
+  <p data-pid="72e47b">Sarah’s robot is a square 1 m on a side that slides without turning. A box on the floor has corners (0, 0), (4, 0) and (0, 3). Where may the robot’s centre not go? Wherever the centre is c, the robot covers c plus every point of the square about 0; it hits the box when some such point lies in the box.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the box, grown by the robot">
+\text{forbidden} = \{\,t + s\,\} @@ t in the box, s in the square
+(-\tfrac12, -\tfrac12),\ (4\tfrac12, -\tfrac12),\ (4\tfrac12, \tfrac12) @@ corners
+(\tfrac12, 3\tfrac12),\ (-\tfrac12, 3\tfrac12) @@ 
+\text{sides: the box’s three and the square’s four} @@ in order of direction
+\text{perimeter} = 12 + 4 = 16 @@ perimeters add
+\htmlClass{new}{\text{area} = 6 + 7 + 1 = 14} @@ box, border, square
+  </pre>
+  <p data-pid="701ce9">From here on, the <i>point sum</i> A + B of two shapes is the set of all a + b with a in A and b in B. 21math56 laid a border of width r round a shape; that is the point sum with a disc of radius r. Point-sum technique: <b>the point sum of two dentless shapes is dentless; for two dentless polygons its sides are the sides of both, laid end to end in order of direction, so perimeters add; and the area of A + tB is the area of A, plus a middle number times t, plus the area of B times t².</b></p>
+<div class="eqline c6" data-tex="\text{area}(A + tB) = \text{area}(A) + 2M\,t + \text{area}(B)\,t^2"></div>
+  <p data-pid="217c51">Dentless: if a + b and a′ + b′ are in the sum, the point part of the way between them is a mix of a and a′ plus the same mix of b and b′ (18a3). The middle number M depends on both shapes; for a disc of radius 1 it is half the perimeter, as in 21math56. A robot that may turn needs one point sum for each of its turns.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·math3.1.1</span><span class="ph understand">understand</span>What is the point sum of two shapes, and why do the perimeters of two dentless polygons add when they are summed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27math32">
+  <h2 class="sthead"><span class="stno">27math32</span>Evening a Shape Out</h2>
+  <p data-pid="72bf41">Claire fences a triangular pen against a straight wall 6 m long, the wall as its base, and needs 12 m² inside, so its height is 4 m. Where should the far corner go to use the least fence?</p>
+  <pre class="lines" data-k="ember" data-label="this page: two pens of equal area">
+\text{corner over one end: } 4 + \sqrt{52} \approx 11.2 @@ fence, two sides
+\text{corner over the middle: } 2\sqrt{3^2 + 4^2} = 10 @@ 
+\htmlClass{new}{\text{the even pen uses least}} @@ same base, same height
+  </pre>
+  <p data-pid="013d22">Slide every cut parallel to the wall along itself until its middle sits on the line square to the wall through its midpoint. Each cut keeps its length, and the area is the integral of the cut lengths, so the area stays and the pen becomes the even one. From here on, <i>evening out</i> a shape about a line means sliding each of its cuts square to the line along itself until the cut is centred on the line.</p>
+  <p data-pid="30a849">Evening technique: <b>evening out a dentless shape about any line keeps its area, keeps it dentless, makes it the same on both sides of the line, and never lengthens its edge.</b> The edge: at each height the two sides have slopes a and b across, and the evened sides both have (a + b)/2. By the triangle rule for vectors, which follows from 27k1, the vectors (1, a) and (1, b) are together at least as long as (2, a + b).</p>
+<div class="eqline c6" data-tex="\sqrt{1 + a^2} + \sqrt{1 + b^2} \ge 2\sqrt{1 + \big(\tfrac{a + b}{2}\big)^2}"></div>
+  <p data-pid="c0d50d">Evening out about one line after another brings any dentless shape as near a disc as you like, with its area kept and its edge never growing. So of all shapes with one area the disc has the shortest edge. Making “as near as you like” exact needs the nearness of rung 34.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·math3.2.1</span><span class="ph understand">understand</span>What does evening out a shape about a line keep, what does it change, and why does its edge never grow?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27math33">
+  <h2 class="sthead"><span class="stno">27math33</span>Any Few Points Split Into Crossing Groups</h2>
+  <p data-pid="ecc123">Terry plants four trees at (0, 0), (4, 0), (0, 4) and (3, 3). Can he always split them into two groups whose bands cross? A band of one or two points is a point or a segment; 21comp21 gives the band of more.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s trees">
+\lambda_1 p_1 + \lambda_2 p_2 + \lambda_3 p_3 + \lambda_4 p_4 = 0 @@ two samenesses
+\lambda_1 + \lambda_2 + \lambda_3 + \lambda_4 = 0 @@ a third
+\lambda = (2,\ -3,\ -3,\ 4) @@ four unknowns: an answer not 0
+\tfrac{2p_1 + 4p_4}{6} = (2, 2) = \tfrac{3p_2 + 3p_3}{6} @@ split by sign
+\htmlClass{new}{\text{diagonals cross at } (2, 2)} @@ the two groups’ bands meet
+  </pre>
+  <p data-pid="398978">Three samenesses in four unknowns always have an answer other than 0 (27c2). Since the λ’s add to 0, the positive ones and the negative ones have the same total, here 6. Dividing by it turns each side into a mix with shares adding to 1: a point in each group’s band, and they are the same point.</p>
+  <p data-pid="e9988a">Crossing-split technique: <b>any n + 2 points in n dimensions split into two groups whose bands share a point: solve the n + 1 samenesses Σλᵢpᵢ = 0, Σλᵢ = 0 for λ’s not all 0, and group the points by the sign of λᵢ.</b> More groups need more points: (r − 1)(n + 1) + 1 points in n dimensions split into r groups whose bands all share one point, so seven points in the plane split into three. That stronger split has a longer proof, not given here.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·math3.3.1</span><span class="ph understand">understand</span>Why can any few more points than the dimension plus one be split into two groups whose bands share a point, and how does a system of samenesses find the split?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27math34">
+  <h2 class="sthead"><span class="stno">27math34</span>From Every Three to All</h2>
+  <p data-pid="49c631">Four friends each mark on a town map the dentless region they can reach for lunch. Jean checks every three of them: each three regions share a spot. Must there be a spot that all four share?</p>
+  <p data-pid="8e5f11">Yes. For each friend, pick a spot shared by the other three: four spots. Split them by 27math33 into two groups whose bands cross at a point c. Each friend’s own spot is in only one group, so every spot of the other group lies in that friend’s region, and so does that group’s whole band, since the region is dentless. So c is in every region.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the four regions">
+q_i \in \text{every region but the } i\text{th} @@ from every three
+\{q_1, q_2\} \text{ and } \{q_3, q_4\} \text{ cross at } c @@ say, by 27math33
+q_3, q_4 \in \text{regions } 1, 2 \Rightarrow c \in 1, 2 @@ dentless
+\htmlClass{new}{q_1, q_2 \in 3, 4 \Rightarrow c \in \text{all four}} @@ 
+  </pre>
+  <p data-pid="0640ae">From-three-to-all technique: <b>if finitely many dentless shapes in n dimensions are such that every n + 1 of them share a point, then all of them share a point.</b> For n + 2 shapes the proof is the one above; for more, induction (4c) on the number: replace two shapes by their overlap, which is dentless, and check that every n + 1 of the new list still meet. On a line, n = 1, it is 7logi’s every two clashing meetings sharing a moment.</p>
+  <p data-pid="cb699e">For endlessly many shapes the technique needs each shape closed and bounded, else shrinking discs with no common point show it fails; that care belongs with rung 34.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·math3.4.1</span><span class="ph understand">understand</span>If every few dentless shapes in a list share a point, why must all of them share one, and how many at a time must be checked in each dimension?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27math35">
+  <h2 class="sthead"><span class="stno">27math35</span>A Wall Between Two Shapes</h2>
+  <p data-pid="969b88">Evita sorts tomatoes by two scores out of 10, redness and softness. Her unripe ones all fall in the triangle with corners (1, 1), (4, 1), (1, 4); her ripe ones in the triangle (4, 4), (7, 4), (4, 7). She wants one straight rule that tells them apart.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the closest pair and the wall">
+a = (2.5, 2.5),\ b = (4, 4) @@ closest points, one in each
+\text{midpoint } (3.25, 3.25),\ \ b - a = (1.5, 1.5) @@ 
+\text{wall: } (b - a) \cdot (x - m) = 0 @@ square to the join
+\htmlClass{new}{\text{redness} + \text{softness} = 6.5} @@ below: unripe, above: ripe
+  </pre>
+  <p data-pid="b90f71">From here on, a <i>wall</i> in n dimensions is the set of points x with r · x = c, for a vector r ≠ 0: a line in the plane, a plane in space. Its two sides are r · x < c and r · x > c.</p>
+  <p data-pid="279cc1">Wall technique: <b>two dentless shapes that are closed, do not meet, and one of them bounded, have a closest pair a, b; the wall through the midpoint of a and b, square to b − a, has each shape strictly on one side.</b> If some x of the first shape had (x − a) · (b − a) > 0, points of the segment from a to x near a would be nearer b, since the squared distance falls at first:</p>
+  <pre class="lines" data-k="ember" data-label="the squared distance along the segment">
+|a + t(x - a) - b|^2 @@ 
+= |a - b|^2 - 2t\,(x - a)\cdot(b - a) + t^2|x - a|^2 @@ falls for small t when the dot is above 0
+  </pre>
+  <p data-pid="647bea">Red and blue points in n dimensions can be parted by a wall exactly when every n + 2 of them can, so in the plane it is enough to check every four. The proof applies 27math34 to the sets of walls that part each small group.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·math3.5.1</span><span class="ph understand">understand</span>Why does the closest pair of two dentless shapes that do not meet give a wall between them, and what goes wrong if a shape has a dent?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27math36">
+  <h2 class="sthead"><span class="stno">27math36</span>The Smallest Circle and the Deepest Point</h2>
+  <p data-pid="7e1c81">Randy has beds dotted over a garden, and the two farthest apart are 30 m apart. How long a reach must a sprinkler have to wet them all from one spot? 21comp23 finds the smallest circle for given beds; Randy wants a bound before he has measured them all.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s sprinkler">
+\text{any three beds: circle of radius} \le \tfrac{d}{\sqrt3} @@ see below
+\text{discs of radius } \tfrac{d}{\sqrt3} \text{ about each bed} @@ every three meet
+\text{all meet at some point } c @@ 27math34
+\htmlClass{new}{\text{reach} \ \tfrac{30}{\sqrt3} \approx 17.3 \text{ m}} @@ from c
+  </pre>
+  <p data-pid="d16862">Any three beds: if their triangle has an angle of a right angle or more, the circle on its longest side as diameter holds them, radius at most d/2. If not, its largest angle A is at least a third of a half turn, so sin A ≥ √3/2, and the circle through the corners has radius a/(2 sin A) ≤ d/√3, since side a makes twice the angle A at the centre. Three beds at the corners of an even triangle need exactly that much.</p>
+  <p data-pid="0a5ebf">Widest-gap technique: <b>points in the plane whose farthest two are d apart lie in a circle of radius d/√3, and an even triangle shows no smaller radius serves.</b> The same idea gives a deepest point. For every half-plane that holds more than two thirds of the beds, take the band of the beds in it; any three such bands share a bed, since each misses fewer than a third; so all of them share a point c. Then every line through c leaves at least a third of the beds on each side, the depth bound of 21comp26, now proved.</p>
+<div class="eqline c6" data-tex="r \le \tfrac{d}{\sqrt3},\qquad \text{depth}(c) \ge \tfrac{n}{3}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·math3.6.1</span><span class="ph understand">understand</span>How does the widest gap between points bound the smallest circle that holds them, and why must some point leave at least a third of the points on each side of every line through it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27math37">
+  <h2 class="sthead"><span class="stno">27math37</span>Strips That Cover a Disc</h2>
+  <p data-pid="9a0b87">Mike lays straight planks across a round pond 6 m wide, in any directions, until no water shows. Must their widths add to at least 6 m, even if he lays them at clever angles?</p>
+  <p data-pid="37a6db">Put a ball of radius 3 on the pond, the pond its middle cut. A plank of width w, carried straight up and down, cuts from the ball’s skin a band between two parallel planes w apart. By 21math54, spinning the half circle √(9 − x²), that band has area 2π·3·w, whatever its place.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s planks on the ball">
+f = \sqrt{R^2 - x^2},\ f\sqrt{1 + f^{\prime 2}} = R @@ the skin of a spun curve (21math54)
+\text{band of width } w: \ 2\pi R\,w @@ same for every place
+\textstyle\sum 2\pi R\,w_i \ge 4\pi R^2 @@ bands cover the ball
+\htmlClass{new}{\textstyle\sum w_i \ge 2R = 6 \text{ m}} @@ 
+  </pre>
+  <p data-pid="b93340">Plank technique: <b>strips that cover a disc have widths adding to at least its diameter: lifted to the ball on the disc, each strip of width w becomes a band of area 2πRw, and the bands must cover the ball’s whole skin, 4πR².</b> For any dentless shape the widths must add to at least its narrowest width; that general case has a harder proof, not given here.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·math3.7.1</span><span class="ph understand">understand</span>Why must strips covering a disc have widths adding to at least its diameter, and why does lifting the strips to a ball make the proof easy?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27math38">
+  <h2 class="sthead"><span class="stno">27math38</span>Many Shapes With Dents, Added, Are Nearly Dentless</h2>
+  <p data-pid="72ce81">A hundred households each own either no car or one. The number of cars in the street can be any whole number from 0 to 100, but no fraction: the sum of the choices has gaps of 1. If each household could own any amount from 0 to 1, the totals would fill 0 to 100. Seen from the street, the gaps are small.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one household at a fraction">
+S_i = \{0, 1\},\ \text{band } [0, 1] @@ each household
+47.3 = x_1 + \cdots + x_{100},\ x_i \in [0, 1] @@ a total in the band of the sum
+x_i \uparrow,\ x_j \downarrow \text{ by the same, until one hits an end} @@ the sum stays
+\htmlClass{new}{47.3 = 47 \times 1 + 0.3 + 52 \times 0} @@ at most one not in its set
+  </pre>
+  <p data-pid="d2870d">On a line, take a total in the band of the sum, written as one point from each set’s band. While two pieces sit strictly inside their bands, push one up and the other down by the same amount until one reaches an end of its band, which is a point of its set. Each push fixes one more piece, so in the end at most one piece is not a point of its own set.</p>
+  <p data-pid="5789c1">Nearly-dentless technique: <b>if S₁, …, S_N are any sets in n dimensions, every point of the band of S₁ + ⋯ + S_N is a sum of one point from each, with all but at most n of them taken from the sets themselves and the rest from their bands.</b> So the sum is no farther from its band than n pieces can make it, however large N; shared out over N households, the gap shrinks like 1/N. In n dimensions the same pushing works, with an answer of more unknowns than samenesses (27c2) deciding each push; the bookkeeping is longer and is not given here.</p>
+  <p data-pid="43a87b">This is why a large market of people with lumpy choices, a car or none, a house or none, behaves nearly as if every choice could be split: the totals fill their band, up to a few households’ worth.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·math3.8.1</span><span class="ph understand">understand</span>Why is a sum of many sets with dents nearly dentless, and how many pieces at most must come from bands instead of from the sets themselves?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27math39">
+  <h2 class="sthead"><span class="stno">27math39</span>A Big Enough Shape Holds a Grid Point</h2>
+  <p data-pid="dff798">A year is about 365.2422 days. Joy wants a leap-day rule: some whole number q of years, at most 10, in which a whole number p of leap days keeps the calendar within a tenth of a day. She asks for a grid point (q, p), not (0, 0), in the region |q| ≤ 10, |0.2422 q − p| ≤ 0.1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s region">
+|x| \le 10,\ \ |0.2422x - y| \le 0.1 @@ a slanted parallelogram
+\text{area} = 20 \times 0.2 = 4 @@ base times height
+(4, 1):\ 0.9688 - 1 = -0.031 @@ a grid point inside
+\htmlClass{new}{|x| \le 40,\ \text{width } 0.05:\ (33, 8)} @@ 8 leap days in 33 years, off 0.007
+  </pre>
+  <p data-pid="bdb224">Joy’s region is dentless, the same seen from (0, 0) in every direction (x in it means −x is), and of area 4. That alone guarantees a grid point.</p>
+  <p data-pid="21e058">Grid-point technique: <b>a dentless region in the plane, symmetric about 0, with area more than 4, holds a grid point other than 0; in n dimensions, volume more than 2ⁿ; and area exactly 4 is enough when the region is closed and bounded.</b> Shrink the region to half size: area more than 1. Cut it by the grid lines and slide every piece by whole steps into one square of side 1. Pieces of total area more than 1 in a square of area 1 must overlap, so two points x/2 and y/2 of the halved region differ by a grid point g ≠ 0.</p>
+<div class="eqline c6" data-tex="g = \tfrac{x}{2} - \tfrac{y}{2} = \tfrac{x + (-y)}{2} \in \text{the region}"></div>
+  <p data-pid="46e7a5">−y is in the region by symmetry, and the midpoint of x and −y by dentlessness. Applied to Joy’s parallelogram of any width 1/N, it gives a q of at most N years with qα within 1/N of a whole number, for every number α.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·math3.9.1</span><span class="ph understand">understand</span>Why must a large enough dentless region, symmetric about the origin, hold a grid point other than the origin, and what is the role of each condition?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27math310">
+  <h2 class="sthead"><span class="stno">27math310</span>Counting Grid Points as a Shape Swells</h2>
+  <p data-pid="80e453">Mike’s allotment of 18math5 has its corners on grid crossings, area 30 m², and 18 posts on its fence. He wonders how many grid crossings a copy t times as wide would hold, for every whole t.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s allotment, swollen">
+B(t) = 18t @@ posts on the fence
+I(t) = 30t^2 - 9t + 1 @@ dots inside, by 18math5
+L(t) = I(t) + B(t) = 30t^2 + 9t + 1 @@ 
+L(1) = 40,\ \ L(2) = 139 @@ 
+\htmlClass{new}{L(-t) = 30t^2 - 9t + 1 = I(t)} @@ minus t counts the inside
+  </pre>
+  <p data-pid="1fb13e">Swelling-count technique: <b>for a polygon with its corners on grid crossings, the number of grid crossings in or on its copy t times as wide is a polynomial in t: the area times t², plus half the edge dots times t, plus 1; and the same polynomial at −t counts the crossings strictly inside.</b> In space the count of a solid with corners on the grid is also a polynomial, with the volume in front of t³ and 1 at the end.</p>
+  <p data-pid="511170">But in space no rule like 18math5’s reads the volume from the count of dots. The solid with corners (0, 0, 0), (1, 0, 0), (0, 1, 0) and (1, 1, k) holds no grid point but its four corners, for every whole k, yet its volume is k/6, a sixth of the determinant of its three edges (27e1). So two solids with the same dots inside and on the edge can have any volumes.</p>
+<div class="eqline c6" data-tex="\det\begin{pmatrix} 1&amp;0&amp;1 \\ 0&amp;1&amp;1 \\ 0&amp;0&amp;k \end{pmatrix} = k,\quad \text{volume} = \tfrac{k}{6}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·math3.10.1</span><span class="ph understand">understand</span>Why is the number of grid points in a swelling polygon a polynomial in the scale, and why can no count of dots give the volume of a solid?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27math311">
+  <h2 class="sthead"><span class="stno">27math311</span>Moves to Watch Out For</h2>
+  <p data-pid="0669c6">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{every two meet, so all meet}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; in the plane every three must meet; three lines can meet in pairs and share nothing (27math34)
+\text{a dent is harmless to a wall}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a shape with a dent can wrap round another so that no wall parts them (27math35)
+\text{area} > 4 \text{ alone gives a grid point}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; without symmetry and dentlessness a long thin shape can slip between grid points (27math39)
+\text{strips at clever angles cover with less}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; each strip’s band on the ball has area set by its width alone (27math37)
+\text{the dots inside give the volume in space}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; solids with the same dots can have any volume (27math310)
+\text{a sum of many lumpy sets stays lumpy}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; all but a few pieces can come from the sets, so the gaps stay the size of a few (27math38)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·math3.11.1</span><span class="ph understand">understand</span>Which move above checks only pairs of shapes when the plane needs every three, and what example shows the pairs are not enough?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">27·math3.12.1</span><span class="tagq">do</span>Find a crossing split of five points in space by solving the samenesses, and check that the two bands share the point you found.</div>
+  <div class="chq"><span class="chid">27·math3.12.2</span><span class="tagq">make</span>Make three dentless regions in the plane that meet in pairs and share no point, and say which condition of the from-three-to-all technique they miss.</div>
+  <div class="chq"><span class="chid">27·math3.12.3</span><span class="tagq">converse</span>Dentless shapes that do not meet can be parted by a wall. Turn it round: if every pair of points, one from each of two sets, can be parted by a wall, must the sets have dentless bands that do not meet? Prove it or find a counterexample.</div>
+  <div class="chq"><span class="chid">27·math3.12.4</span><span class="tagq">edge</span>Find a symmetric dentless region of area exactly four, not closed, that holds no grid point other than the origin, and say why the closed version must hold one.</div>
+  <div class="chq"><span class="chid">27·math3.12.5</span><span class="tagq">open</span>Nobody knows the least number of points in the plane that must always contain the corners of a dentless polygon with a given number of corners. Find it for small polygons and say what you would need to show to settle the next case.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r27math2.html">← 27·math2 · what tricks do special matrices hide?</a><a href="r27mech.html">27·mech · how does a machine keep its balance? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="c8d7b5">A dentless shape is <b>convex</b>, and the band of a set its <b>convex hull</b>. The point sum is the <b>Minkowski sum</b>, its middle number a <b>mixed volume</b>, and the robot’s forbidden region its <b>configuration space</b> obstacle. Evening out is <b>Steiner symmetrisation</b>, and the shortest edge for a given area the <b>isoperimetric inequality</b>. The crossing split is <b>Radon’s</b>, and the split into r groups <b>Tverberg’s</b>. The from-three-to-all technique is <b>Helly’s</b>. A wall is a <b>hyperplane</b>, the wall technique the <b>hyperplane separation</b> result, and the every-four rule for red and blue points <b>Kirchberger’s</b>. The widest-gap bound is <b>Jung’s</b>, and a point of depth at least a third a <b>centerpoint</b>. Covering a disc by strips is <b>Tarski’s plank problem</b>, and the proof by bands on a ball, with the general case, <b>Bang’s</b>; the area of a band is <b>Archimedes’ hat-box</b> result. The nearly-dentless technique is the <b>Shapley-Folkman</b> result. Finding grid points in shapes is the <b>geometry of numbers</b>, and the grid-point technique <b>Minkowski’s</b>; Joy’s use of it is <b>Dirichlet’s approximation</b>. The swelling count is the <b>Ehrhart polynomial</b>, the count at −t <b>Ehrhart-Macdonald reciprocity</b>, and the thin solid the <b>Reeve tetrahedron</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="b5b9b6">Archimedes found the area of a band on a ball in the third century BC. Jakob Steiner evened out shapes in 1838. Hermann Minkowski founded the geometry of numbers with his book of 1896 and worked with point sums of dentless shapes. Paul Kirchberger proved his rule in 1903. Heinrich Jung gave the widest-gap bound in 1901. Eduard Helly found his technique in 1913 and published it in 1923; Johann Radon published the crossing split in 1921 to prove it; Helge Tverberg proved the split into many groups in 1966. Bernhard Neumann found the deepest point in the plane in 1945, and Richard Rado in every dimension in 1946. Alfred Tarski asked the plank question in 1932, and Thøger Bang settled it in 1951. Lloyd Shapley and Jon Folkman found their result, published by Ross Starr in 1969. John Reeve gave his solid in 1957, and Eugène Ehrhart his count in 1962.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

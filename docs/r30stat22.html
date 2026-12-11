@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30·stat22 · When Should You Stop and Take What You Have?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r30stat21.html">← 30·stat21 why do the rich get richer in a draw?</a><a href="r30stat23.html">next: 30·stat23 how do you rank players who never met? →</a></p>
+  <div class="tags"><span class="tag vcls">probability</span><span class="tag stat">30·stat22 · statistics</span></div>
+  <h1>When Should You Stop and Take What You Have?</h1>
+  <p data-pid="b815f0">When should you stop and take what you have? A dice game lets you roll again and again, adding to a pile that one bad roll wipes out. Offers come one at a time and each must be taken or let go at once. A machine may be wearing out inside, and all you see is the odd flawed part. 30k2 proved that in a fair game no way of stopping helps; these games are not fair, and the moment to stop matters. 30econ7 and 30logi7 found the share of offers to watch. This page compares one more step with stopping now, works the value of going on back from the end, and decides on a belief when the state itself is hidden, with 30g1’s averages, 30f3’s whole chance, 30p1’s chance grid, 30u1’s belief update and 27logi’s worth of a rule.</p>
+  <p class="gesture" data-pid="80e4dc">At each moment there are two numbers: what you get if you stop now, and what you can expect if you go on and play well after. Stop when the first is at least the second. The second is known only from the end, so work back from the last moment, one step at a time. When the state is hidden, put a chance on each state and decide on that.</p>
+</header>
+
+<section class="class step" data-step="30stat221">
+  <h2 class="sthead"><span class="stno">30stat221</span>One More Roll, or Hold</h2>
+  <p data-pid="ad4584">Terry and Randy play a dice game. On a turn Terry rolls a die again and again. Each roll of 2 to 6 adds to his pile for the turn; a roll of 1 wipes the pile and ends his turn. He may stop at any time and bank the pile. The first to bank 100 wins.</p>
+  <p data-pid="1bd77d">Terry has a pile of t. One more roll is a 1 with chance 1/6, and he loses t. Otherwise it adds 2, 3, 4, 5 or 6, each with chance 1/6, so 20 in all over the six faces (30g1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: one more roll, on average">
+\tfrac16(2 + 3 + 4 + 5 + 6) - \tfrac16\,t @@ gain on 2 to 6, loss on a 1
+= \tfrac{20 - t}{6} @@ the average change
+\htmlClass{new}{t < 20:\ \text{roll};\ \ t \ge 20:\ \text{hold}} @@ hold at 20
+  </pre>
+  <p data-pid="e168dd">Past 20 the average loss of one more roll only grows, since t only grows. So once one more roll loses on average, every later roll does too, and stopping at the first such moment is the best rule for the most points in a turn on average. From here on, a stopping problem is <i>one-way</i> when the moments where one more step loses, once reached, are never left.</p>
+  <p data-pid="734e8e">Points are not wins. When the other player is close to 100, Terry’s next turn may never come, and he should roll well past 20; when his pile already reaches 100, he should hold however small it is. The best choice depends on both scores and the pile. It is found by rounds of best choices over every position (27logi5), worked by computer over about a million positions; that the rounds settle without 27logi’s factor γ is not proved here.</p>
+  <p data-pid="ec7c59">One-more-step technique: <b>compare what stopping now gets with the average of taking one more step and then stopping; in a one-way problem, where once one more step loses on average every later step loses too, the best rule stops at the first moment one more step loses on average; when the goal is not the average but a win, the comparison must count the whole position, and is worked back from the end.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat22.1.1</span><span class="ph understand">understand</span>Why is stopping at the first moment one more step loses on average the best rule in a one-way problem, and why can it fail when the goal is to win?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat222">
+  <h2 class="sthead"><span class="stno">30stat222</span>Stop or Go On, Worked From the End</h2>
+  <p data-pid="f1483e">Sarah sells her bicycle. Four offers come, one a day, in random order; each must be taken or refused at once, and she wants the best. She can only rank each offer against those already seen. 30econ71 found the share to watch; here the rule is worked back from the end. Offer i is the best so far with chance 1/i, whatever the order before it (30econ72), and if she takes it, it is the best of all four with chance i/4.</p>
+  <p data-pid="4d15d0">From here on, W(i) is her chance of getting the best if she lets offer i go and plays as well as possible after. Only offers best so far are worth taking. At each such offer she compares i/4, stopping, with W(i), going on.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the four offers, from the end">
+W(4) = 0 @@ nothing left
+W(3) = \tfrac14 \cdot 1 = \tfrac14 @@ offer 4 best so far: take it
+W(2) = \tfrac13 \max\big(\tfrac34, \tfrac14\big) + \tfrac23 \cdot \tfrac14 = \tfrac{5}{12} @@ 
+W(1) = \tfrac12 \max\big(\tfrac24, \tfrac5{12}\big) + \tfrac12 \cdot \tfrac5{12} = \tfrac{11}{24} @@ 
+\htmlClass{new}{\text{offer 1: } \tfrac14 < \tfrac{11}{24},\ \text{so go on}} @@ let one go, then take the best so far
+  </pre>
+  <p data-pid="0fc226">Stopping on a best-so-far offer is worth i/n, which rises with i. Going on is worth W(i), which never rises, since a later moment has fewer chances left. So once stopping wins it wins at every later offer, and the best rule is a cut-off: let some go, then take the first best so far. For four offers the cut-off is one and the chance is 11/24, as 30econ71’s sum gives.</p>
+  <p data-pid="8e3328">Working-back technique: <b>at the last moment the value is that of stopping; at each earlier moment the value is the larger of stopping now and the average value of going on; stop at the first moment stopping is worth at least going on; when the value of stopping rises with time and the value of going on falls, the best rule is a cut-off.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat22.2.1</span><span class="ph understand">understand</span>How is the value of going on found by working back from the end, and why does a rising stop value with a falling going-on value give a cut-off rule?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat223">
+  <h2 class="sthead"><span class="stno">30stat223</span>Deciding on a Belief When the State Is Hidden</h2>
+  <p data-pid="172c05">Mike runs a press like 27logi’s: a good week earns 10, a good press wears with chance 0.2 a week, a worn press earns 4, and a repair costs 6 and makes it good. But Mike cannot see wear. Each week he checks one part: a worn press makes it flawed with chance 0.5, a good one with chance 0.1. From here on, his <i>belief</i> is a chance for each hidden state, here the chance b that the press is worn.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the belief, week by week">
+b = 0 \to 0.2 @@ just repaired; a week of wear (30p1)
+\text{flawed}:\ b = \tfrac{0.2 \cdot 0.5}{0.2 \cdot 0.5 + 0.8 \cdot 0.1} = 0.556 @@ belief update (30u1)
+0.556 + 0.444 \cdot 0.2 = 0.644 @@ a week of wear
+\htmlClass{new}{\text{flawed}:\ \tfrac{0.322}{0.322 + 0.036} = 0.900} @@ nine in ten worn
+  </pre>
+  <p data-pid="93cc04">Any fixed plan’s worth is an average over the hidden state, so at belief b it is a straight line: its worth if good times 1 − b plus its worth if worn times b. The best worth at each belief is the top of all such lines. A shortcut takes 27logi3’s worths as if the state were seen from next week on.</p>
+  <pre class="lines" data-k="ember" data-label="this page: run or repair at belief b">
+\text{run}:\ 75.6\,(1 - b) + (4 + 0.9 \cdot 62.0)\,b @@ good: 75.6; worn: 59.8
+= 75.6 - 15.8\,b @@ 
+\text{repair}:\ -6 + 0.9 \cdot 75.6 = 62.0 @@ the same in both states
+\htmlClass{new}{\text{repair when } b > 0.86} @@ so repair at 0.900
+  </pre>
+  <p data-pid="d01623">The shortcut trusts that next week the state will be known. True planning counts what the checks will show, and its top of lines is found by rounds of best choices over beliefs, by computer, as the lines multiply fast. When two minders each see only their own checks and cannot share them, each must also hold beliefs about what the other believes, and the problem grows far harder.</p>
+  <p data-pid="02719d">Belief technique: <b>when the state is hidden, carry a belief, a chance for each state; each step, move it on by the chance grid and then update it on what is seen by the belief update; every fixed plan’s worth is a straight line in the belief, the best worth is the top of the lines, and the best choice is read off the belief, often as a cut-off.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat22.3.1</span><span class="ph understand">understand</span>Why must a belief be moved on by the chance grid before it is updated on a check, and why is a plan’s worth a straight line in the belief?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat224">
+  <h2 class="sthead"><span class="stno">30stat224</span>Moves to Watch Out For</h2>
+  <p data-pid="88f3a5">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{hold at } 20 \text{ whatever the scores}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; hold at 20 gives the most points on average, not the most wins; near the end the scores decide (30stat221)
+W(i) \text{ worked from the first offer on}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the value of going on is known only from the end, so work back (30stat222)
+\text{best-so-far offer } i \text{ is best with chance } \tfrac1i\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; 1/i is the chance it is best so far; taken, it is best of all with chance i/n (30stat222)
+\text{update on the check, then add the wear}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; move the belief on by the chance grid first, then update on what the check shows (30stat223)
+\text{one flawed part, so repair}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; one flaw moves the belief only partway; repair when the belief passes the cut-off (30stat223)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat22.4.1</span><span class="ph understand">understand</span>Which move above updates a belief on what is seen without first moving it on by the chance grid, and why does the order matter?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">30·stat22.5.1</span><span class="tagq">do</span>Work back the best rule for a short row of offers seen once each in random order, and find how many to let go and the chance of getting the best.</div>
+  <div class="chq"><span class="chid">30·stat22.5.2</span><span class="tagq">make</span>Make up a hidden two-state machine with a check that is sometimes wrong, choose its earnings, and follow the belief and the shortcut’s choice through a run of checks.</div>
+  <div class="chq"><span class="chid">30·stat22.5.3</span><span class="tagq">converse</span>A rising value of stopping and a falling value of going on give a cut-off rule. Decide whether every best stopping rule is a cut-off, and give a reason.</div>
+  <div class="chq"><span class="chid">30·stat22.5.4</span><span class="tagq">edge</span>Say what the push-your-luck rule becomes when a bad roll costs nothing, and what the working-back technique gives when stopping and going on are worth the same at every step.</div>
+  <div class="chq"><span class="chid">30·stat22.5.5</span><span class="tagq">open</span>Planning over beliefs is slow when there are many hidden states and many things a check can show. Say what makes it slow and what shortcut you would try first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r30stat21.html">← 30·stat21 · why do the rich get richer in a draw?</a><a href="r30stat23.html">30·stat23 · how do you rank players who never met? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="8ecedb">Games that ask when to stop rolling are <b>push-your-luck</b> games; the one here is <b>Pig</b>, its pile the <b>turn total</b>, and the rule <b>hold at 20</b>; relatives include <b>Can’t Stop</b>, <b>Farkle</b> and <b>Zombie Dice</b>. Comparing one more step with stopping is the <b>one-stage look-ahead rule</b>, and a one-way problem is a <b>monotone stopping problem</b>. Working back from the end is <b>backward induction</b> or <b>dynamic programming</b>, its rule of the larger of stopping and going on the <b>Bellman equation</b>, and the subject <b>optimal stopping</b>; the offers are the <b>secretary problem</b>, its cut-off the <b>1/e rule</b>. A belief is a <b>belief state</b>, the problem a <b>partially observable Markov decision process</b> (POMDP), the weekly update a <b>Bayes filter</b>, the top of lines a <b>piecewise linear convex value function</b>, and the shortcut the <b>QMDP</b> approximation. Two minders who cannot share make a <b>decentralized POMDP</b> (Dec-POMDP).</p>
+  <h3>Who said it first</h3>
+  <p data-pid="ca50a1">John Scarne described Pig in print in 1945. Todd Neller and Clifton Presser computed the best way to play it to 100 in 2004. Richard Bellman built dynamic programming in the 1950s. Arthur Cayley worked a stopping problem in 1875, and Dennis Lindley solved the secretary problem in 1961. Yuan Shih Chow and Herbert Robbins studied the one-way case in the early 1960s. Karl Johan Åström set out control with a hidden state in 1965, and Richard Smallwood and Edward Sondik showed in 1973 that the best worth is a top of straight lines. Daniel Bernstein and coworkers showed in 2002 how much harder the decentralized form is.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

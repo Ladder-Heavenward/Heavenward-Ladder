@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>26·nav3 · How Does a Shift in Pitch Reveal Motion?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r26nav2.html">← 26·nav2 can circles on circles track a planet?</a><a href="r26nav4.html">next: 26·nav4 how do phases and beams point and measure? →</a></p>
+  <div class="tags"><span class="tag vcls">radio and satellite navigation</span><span class="tag nav">26·nav3 · navigation</span></div>
+  <h1>How Does a Shift in Pitch Reveal Motion?</h1>
+  <p data-pid="7f1c31">How does a shift in pitch reveal motion? A satellite passing overhead sounds high as it comes and low as it goes, and the moment its pitch crosses the true value, with how steeply it crosses, says where the listener is. An aircraft’s slanted beams return shifts that give its speed over the ground and its drift. A car’s radar sweeps its frequency so that the beat with the echo gives the range, with the shift giving the speed; and echoes from a turning planet, sorted by delay and by shift, make a map. This page builds on 18nav64’s shift as the rate of a path over the wavelength, 13meas26’s beats with an echo, 21phys151’s tracking, 21b5’s part along a line, 13l’s slopes of both sides and 26b1’s turning arrows that multiply.</p>
+  <p class="gesture" data-pid="8f0c3e">A shift measures one thing only: how fast the path between sender and listener grows or shrinks, over the wavelength. So find that rate for each geometry. For a passing source it crosses zero at closest approach; for beams slanted opposite ways, differences keep the motion along the craft and cancel the rest; for a swept tone, the delay itself becomes a shift; and over a turning globe, delay and shift draw two families of curves whose crossings are the map.</p>
+</header>
+
+<section class="class step" data-step="26nav31">
+  <h2 class="sthead"><span class="stno">26nav31</span>A Pitch That Crosses Its True Value</h2>
+  <p data-pid="5ae968">Jean’s boat hears a satellite’s steady tone at 400 MHz, a wavelength of 0.75 m, as it passes. One way, the shift is minus the rate of the distance D over the wavelength (18nav64, the path one way instead of out and back). Take the pass as a straight line at speed v, nearest to the boat, at distance d, at time t₀.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the shift through a pass">
+D^2 = d^2 + v^2 (t - t_0)^2 @@ right triangle (18a4)
+2D\,D' = 2v^2 (t - t_0) @@ slopes of both sides (13l2)
+\text{shift} = -\tfrac{D'}{\lambda} = -\tfrac{v^2 (t - t_0)}{\lambda D} @@ zero at t₀
+\htmlClass{new}{\text{slope at } t_0 = -\tfrac{v^2}{\lambda\, d}} @@ steeper when nearer
+  </pre>
+  <p data-pid="3527eb">The shift runs from about plus v over λ, far ahead, to minus v over λ, far behind, and crosses zero at closest approach. The curve is the same on both sides of t₀ with its sign changed, so its middle, where it is steepest, marks t₀ even when the satellite’s own tone is not exactly known. Then the steepness gives d.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s pass, v = 7.3 km/s">
+\tfrac{v}{\lambda} = \tfrac{7300}{0.75} \approx 9700 \text{ Hz} @@ the largest shift
+\text{measured slope: } 47.4 \text{ Hz a second} @@ 
+d = \tfrac{7300^2}{0.75 \times 47.4} @@ 
+\htmlClass{new}{d \approx 1.50 \times 10^6 \text{ m}} @@ 1500 km off the track
+  </pre>
+  <p data-pid="e3c01f">The satellite’s path is known, so t₀ gives the point along it nearest the boat and d the distance across. Both sides of the track give the same curve; the earth’s turning bends the two a little differently, and a second pass settles it. Real passes are arcs over a turning earth and are fitted by machine, but the crossing and the steepness carry the fix. A rescue beacon’s call, heard by a satellite overhead, is placed the same way.</p>
+  <p data-pid="42cb08">Passing-pitch technique: <b>the shift of a passing source is minus the rate of its distance over the wavelength; it crosses zero, at the steepest point of its curve, at the moment of closest approach, and its slope there is v²/(λd), so the moment gives the place along the track and the slope the distance off it, leaving open which side, which a second pass settles.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·nav3.1.1</span><span class="ph understand">understand</span>How does the curve of a passing source’s pitch give the moment of closest approach and the distance off its track, and what does it leave open?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26nav32">
+  <h2 class="sthead"><span class="stno">26nav32</span>Beams Slanted Four Ways</h2>
+  <p data-pid="c6135d">Joy flies a survey aircraft over land with no ground stations in reach. Under it, a radar sends four beams down at 60° below level: one ahead, one behind, one to each side. Each echo off the ground comes back shifted by twice the aircraft’s speed along that beam over the wavelength (13meas26), and the speed along a beam is the part of the velocity along it (21b5).</p>
+  <pre class="lines" data-k="ember" data-label="this page: one beam’s shift, γ below level">
+\text{ahead: } \tfrac{2}{\lambda}(V_x \cos\gamma - V_z \sin\gamma) @@ V_z the climb
+\text{behind: } \tfrac{2}{\lambda}(-V_x \cos\gamma - V_z \sin\gamma) @@ 
+\text{ahead} - \text{behind} = \tfrac{4 V_x \cos\gamma}{\lambda} @@ the climb cancels
+\htmlClass{new}{\text{ahead} + \text{behind} = -\tfrac{4 V_z \sin\gamma}{\lambda}} @@ the climb alone
+  </pre>
+  <p data-pid="e0e8fc">The side beams do the same across the aircraft: right less left is 4V_y cos γ over λ. From here on, the <i>drift</i> is the angle between where the aircraft points and where it goes over the ground, the angle whose tangent is V_y over V_x.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s shifts at 13.3 GHz, λ = 0.0226 m">
+V_x = \tfrac{10\,640 \times 0.0226}{4 \times 0.5} \approx 120.2 \text{ m/s} @@ ahead less behind
+V_y = \tfrac{1330 \times 0.0226}{4 \times 0.5} \approx 15.0 \text{ m/s} @@ right less left
+\text{drift} = \arctan \tfrac{15.0}{120.2} \approx 7.1^\circ @@ (21m2)
+\htmlClass{new}{\sqrt{120.2^2 + 15.0^2} \approx 121 \text{ m/s}} @@ speed over the ground
+  </pre>
+  <p data-pid="f7015b">A difference also cancels any small error in the sent frequency, since it shifts both beams alike. The beams must keep their slant: as the aircraft tilts, they are held level on a platform or the angles are corrected. Over water the surface itself moves with the wind, and the speed read is over the moving surface, not the sea bed.</p>
+  <p data-pid="a32778">Slanted-beam technique: <b>each beam’s echo is shifted by twice the velocity’s part along the beam over the wavelength; for beams slanted at the same angle ahead and behind, the difference of shifts gives the speed along the craft and the sum gives its climb; side beams give the speed across; so the drift is the angle whose tangent is across over along, and the speed over the ground is the length of the two together.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·nav3.2.1</span><span class="ph understand">understand</span>Why do differences between the shifts of beams slanted opposite ways give the speed along and across the craft, and what does their sum give?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26nav33">
+  <h2 class="sthead"><span class="stno">26nav33</span>A Sweeping Tone for Range</h2>
+  <p data-pid="326168">Evita’s car keeps its distance from the car ahead with a radar at 77 GHz. A steady tone would give only the closing speed, by 13meas26’s beats. So the radar sweeps its tone upward, 300 MHz in 50 µs, then back down. The echo returns after τ = 2R over c, while the sent tone has moved on, so the two differ by the sweep rate times τ.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a delay becomes a beat">
+S = \tfrac{300 \times 10^6}{50 \times 10^{-6}} = 6 \times 10^{12} \text{ Hz/s} @@ the sweep rate
+R = 50 \text{ m}:\ \tau = \tfrac{100}{3 \times 10^8} \approx 333 \text{ ns} @@ 
+\htmlClass{new}{f_R = S\tau = \tfrac{2RS}{c} = 2.0 \text{ MHz}} @@ the range beat
+  </pre>
+  <p data-pid="ce56b7">In arrows: the radar multiplies the sent tone by the flipped echo, and e to the iφ₁ times e to the −iφ₂ is e to the i(φ₁ − φ₂) (26b1). The beat is the rate of the difference of the two turns, and that rate is S τ. The car ahead is also closing at 10 m/s, which raises the echo by 2v over λ, with λ = 3.9 mm. On the sweep up that shift takes away from the range beat; on the sweep down it adds.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a sweep up and a sweep down">
+f_D = \tfrac{2 \times 10}{0.003\,896} \approx 5133 \text{ Hz} @@ 
+\text{up: } f_R - f_D = 1\,994\,867 \text{ Hz} @@ 
+\text{down: } f_R + f_D = 2\,005\,133 \text{ Hz} @@ 
+\text{mean: } 2\,000\,000:\ R = \tfrac{c f_R}{2S} = 50 \text{ m} @@ 
+\htmlClass{new}{\text{half the gap: } 5133:\ v = 10 \text{ m/s}} @@ closing
+  </pre>
+  <p data-pid="e2fc15">Two reflectors a little apart in range give beats a little apart, and a sweep lasting T can part beats only if they differ by about 1 over T. That gap in beat is a gap in range of c over twice the sweep’s width, so it is the width of the sweep that parts near reflectors.</p>
+<div class="eqline c6" data-tex="\Delta R = \tfrac{c}{2B} = \tfrac{3 \times 10^8}{2 \times 3 \times 10^8} = 0.5 \text{ m}"></div>
+  <p data-pid="3b7568">Swept-tone technique: <b>sweep the sent frequency at rate S and mix the echo with what is being sent; a delay τ = 2R/c becomes a beat Sτ, so R = c f/(2S); a closing speed shifts that beat by 2v/λ, down on a rising sweep and up on a falling one, so the mean of the two beats gives the range and half their difference the speed; and reflectors are parted in range down to c over twice the sweep’s width.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·nav3.3.1</span><span class="ph understand">understand</span>How does sweeping the sent frequency turn an echo’s delay into a beat, and how do a sweep up and a sweep down part range from speed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26nav34">
+  <h2 class="sthead"><span class="stno">26nav34</span>Rings and Strips on a Turning Planet</h2>
+  <p data-pid="54474e">Mike reads radar echoes from Venus, a ball of radius a = 6052 km turning once in 243 days. The nearest point of the ball to the earth answers first. A point lying z farther back answers 2z over c later, and all the points at the same z lie on a circle, the ball cut square to the sight line: from here on, a <i>delay ring</i>.</p>
+  <p data-pid="bdd12f">Take the turning axis square to the sight line. A point at sideways distance x from the plane through the axis and the sight line moves along the sight line at the turning rate times x, so its echo is shifted by twice that over λ. All the points at the same x lie on a cut parallel to the axis: from here on, a <i>shift strip</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Venus at λ = 0.126 m">
+\text{edge: } \tfrac{2\pi \times 6052 \text{ km}}{243 \text{ days}} \approx 1.81 \text{ m/s} @@ the turning
+\text{edge shift} = \tfrac{2 \times 1.81}{0.126} \approx 28.7 \text{ Hz} @@ either side
+\htmlClass{new}{\text{rim delay} = \tfrac{2a}{c} \approx 40.3 \text{ ms}} @@ after the nearest point
+  </pre>
+  <p data-pid="c4394d">Each echo is sorted into a cell by its delay and its shift, and the cell is where a ring meets a strip. A ring and a strip cross at two points, one on each side of the planet’s equator, mirror images. Every cell holds both, added together.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one cell, z = 600 km and x = 2000 km">
+\text{delay } \tfrac{2 \times 600\,000}{3 \times 10^8} = 4.0 \text{ ms} @@ 
+\text{shift } 28.7 \times \tfrac{2000}{6052} \approx 9.5 \text{ Hz} @@ 
+y^2 = 6052^2 - 5452^2 - 2000^2 @@ the ball (18a7)
+\htmlClass{new}{y \approx \pm 1704 \text{ km}} @@ two points, north and south
+  </pre>
+  <p data-pid="de236e">The mirror is undone by listening with two dishes a little apart, since the north and south points reach them with slightly different delays, or by waiting for the sight line to tilt against the axis over the months. The earth’s own motion adds a little to the turning seen, and is taken off first. The same sorting maps the Moon and passing asteroids.</p>
+  <p data-pid="8d1f21">Delay-and-shift technique: <b>echoes from a turning ball are sorted by delay, which is constant on rings about the nearest point, and by shift, which is constant on strips parallel to the turning axis, twice the turning rate times the sideways distance over the wavelength; each cell is where a ring meets a strip, two points mirrored across the equator, so a map needs a second dish or a change of view to tell north from south.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·nav3.4.1</span><span class="ph understand">understand</span>Why do echoes of equal delay lie on rings and echoes of equal shift on strips, and why does every cell of delay and shift hold two points?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26nav35">
+  <h2 class="sthead"><span class="stno">26nav35</span>Moves to Watch Out For</h2>
+  <p data-pid="3cf976">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{pitch highest, so nearest}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; nearest is where the shift crosses zero, at its steepest (26nav31)
+\text{gentle curve, so the track passes close}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the slope is v² over λd: gentler means farther (26nav31)
+\text{the beam ahead alone gives ground speed}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; one beam mixes climb with speed; take ahead less behind (26nav32)
+\text{range from the rising sweep alone}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a closing speed shifts that beat; take the mean of up and down (26nav33)
+\text{a longer sweep parts nearer reflectors}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the width of the sweep parts them, c over twice the width (26nav33)
+\text{one cell, one point on the planet}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; each cell holds two mirror points until a second dish or a new view parts them (26nav34)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·nav3.5.1</span><span class="ph understand">understand</span>Which move above reads the moment of closest approach from the highest pitch instead of from where the shift crosses zero, and why does that fail?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">26·nav3.6.1</span><span class="tagq">do</span>Choose a satellite’s speed, its tone and a distance off its track, draw the curve of shift through the pass, and read the distance back from the slope at its middle.</div>
+  <div class="chq"><span class="chid">26·nav3.6.2</span><span class="tagq">make</span>Make up a swept radar with a sweep width and time, place two reflectors and a closing speed, find the beats on the sweep up and down, and check that you can recover both ranges and the speed.</div>
+  <div class="chq"><span class="chid">26·nav3.6.3</span><span class="tagq">converse</span>A passing source’s shift crosses zero at closest approach. Decide whether a shift of zero always means the source is at its nearest, and give a reason.</div>
+  <div class="chq"><span class="chid">26·nav3.6.4</span><span class="tagq">edge</span>Say what the curve of a passing source’s pitch looks like as its track passes right overhead, and what the delay rings and shift strips of a turning ball do when its axis points straight at the radar.</div>
+  <div class="chq"><span class="chid">26·nav3.6.5</span><span class="tagq">open</span>A swept radar parts reflectors by the width of its sweep. Say what limits how wide a sweep can usefully be, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r26nav2.html">← 26·nav2 · can circles on circles track a planet?</a><a href="r26nav4.html">26·nav4 · how do phases and beams point and measure? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="141efe">A shift in pitch from motion is the <b>Doppler effect</b> or <b>Doppler shift</b>. Fixing a place from a passing satellite’s shift is <b>Doppler positioning</b>, as in the <b>Transit</b> system, the <b>Argos</b> system and the <b>Cospas-Sarsat</b> rescue system with its <b>emergency position-indicating radio beacons</b>; the moment of crossing is the <b>time of closest approach</b>. An aircraft’s slanted beams are <b>Doppler navigation</b>, the instrument a <b>Doppler navigator</b> or <b>drift meter</b>, the angle the <b>drift angle</b> and the beams ahead and behind a <b>Janus</b> arrangement; on ships and under water, sound beams on the sea bed make a <b>Doppler velocity log</b>. A radar with a steady tone is a <b>continuous-wave radar</b>; one that sweeps is a <b>frequency-modulated continuous-wave radar</b> (FMCW), the sweep a <b>chirp</b>, its width the <b>bandwidth</b> and the beat the <b>beat frequency</b> or <b>intermediate frequency</b>; parting near reflectors is <b>range resolution</b>. Such radars serve as <b>radar altimeters</b>, <b>automotive radar</b> and sports ball trackers. Sorting echoes by delay and shift is <b>delay-Doppler mapping</b> in <b>planetary radar</b>; the nearest point is the <b>sub-radar point</b>, and the mirror is the <b>north-south ambiguity</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="8f378c">Christian Doppler proposed the shift in 1842, and C. H. D. Buys Ballot tested it with musicians playing on a moving train in 1845. In 1957 William Guier and George Weiffenbach found a satellite’s path from the shift of its signal, and the reverse, a place from a known path, became the Transit system, in use from 1964 and opened to all ships in 1967. Argos began in 1978 and Cospas-Sarsat made its first rescue in 1982. Swept-tone radio altimeters were built in the 1930s, and Doppler navigators flew in the 1950s. Radar found that Venus turns backward, slowly, in the early 1960s, and Gordon Pettengill and Rolf Dyce found Mercury’s 59-day turn by radar in 1965.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

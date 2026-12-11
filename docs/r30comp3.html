@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30·comp3 · How Short Can a Message Be Written?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r30comp2.html">← 30·comp2 how does a zip file shrink text?</a><a href="r30comp4.html">next: 30·comp4 how does a picture travel in fewer bits? →</a></p>
+  <div class="tags"><span class="tag vcls">coding and information</span><span class="tag comp">30·comp3 · computing</span></div>
+  <h1>How Short Can a Message Be Written?</h1>
+  <p data-pid="35a4ce">How short can a message be written? 30comp2 answered for a source whose outcomes come independently: no code averages fewer than H bits an outcome, and long blocks get within a hair of it. Real sources are not like that. Weather has memory, people pick passwords unevenly, words come in pairs, copies may be allowed a few errors, and two sensors may see nearly the same thing. This page measures each case: the bits a symbol of a source with memory carries, the surprise that matters to a guesser, the information in one pair of words, the least error any guess must make, how few bits a copy with a set share of errors needs, how two senders who cannot talk can still send no more than their joint surprise, how to choose a model by the shortest total description, and how far apart two nearby chance laws are.</p>
+  <p class="gesture" data-pid="37a997">Every answer is a count of typical cases, read in bits. Surprise adds along a chain (30comp3), averages settle (30h), and a ball of nearby strings holds 2^(n h) of them (30comp4). Ask each time: of all the cases the receiver cannot yet tell apart, how many are left, and how many bits does it take to say which?</p>
+</header>
+
+<section class="class step" data-step="30comp31">
+  <h2 class="sthead"><span class="stno">30comp31</span>Bits a Day When the Weather Remembers</h2>
+  <p data-pid="748132">Joy logs each day as dry or wet. A dry day is followed by a wet one with chance 0.1, and a wet day by a dry one with chance 0.4; this is 30p3’s two-state chain. Over a long run it settles to dry 0.8 of the days and wet 0.2 (30p3). If the days were independent with those shares, each would carry h(0.2) = 0.72 bits (30comp1). But today tells a lot about tomorrow.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s log">
+\pi = \tfrac{(0.4,\ 0.1)}{0.5} = (0.8,\ 0.2) @@ settled list (30p3)
+\text{after dry: } h(0.1) = 0.469 @@ surprise of the next day
+\text{after wet: } h(0.4) = 0.971 @@ 
+0.8 \times 0.469 + 0.2 \times 0.971 @@ weighted by time in each
+\htmlClass{new}{\approx 0.57 \text{ bits a day, not } 0.72} @@ 
+  </pre>
+  <p data-pid="34d64f">Why: 30comp3’s two readings of I give H(X, Y) = H(X) + H(Y | X), so the surprise of a run adds day by day, each day given all before it. For a chain that forgets all but yesterday, each term is the surprise of the next step given today’s state, averaged over where the chain is. Once settled, that is the same every day; divide by the days and the first day’s share fades.</p>
+<div class="eqline c6" data-tex="\tfrac1n H(X_1, \ldots, X_n) \to \textstyle\sum_i \pi_i\, H(\text{next} \mid i)"></div>
+  <p data-pid="28c1ba">From here on, the <i>rate</i> of a source is the surprise of a long run divided by its length. Rate technique: <b>for a chain that settles, the rate is the average, weighted by the settled list, of the surprise of the next step from each state; it is never above the surprise of one symbol taken alone, and it is the floor on the bits a symbol that any code can reach on long blocks.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·comp3.1.1</span><span class="ph understand">understand</span>How is the rate of a source with memory found from its chain, and why is it never above the surprise of one symbol taken alone?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30comp32">
+  <h2 class="sthead"><span class="stno">30comp32</span>The Surprise a Guesser Faces</h2>
+  <p data-pid="46ac62">A chooser picks a four-digit lock code, but not evenly: half the time a single favourite, and otherwise any of the other codes, spread thin. The average surprise is large, yet a thief who tries the favourite first wins half the time. The average is the wrong measure for one guess.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one favourite of 10 000">
+H \approx \tfrac12 \cdot 1 + \tfrac12(1 + \log_2 9999) \approx 7.6 @@ the average surprise
+\textstyle\sum p^2 \approx \tfrac14,\ \ -\log_2 \tfrac14 = 2 @@ two picks agree
+\htmlClass{new}{-\log_2 \max p = -\log_2 \tfrac12 = 1} @@ one best guess
+  </pre>
+  <p data-pid="e700b6">From here on, the <i>best-guess surprise</i> is −log₂ of the largest chance, and the <i>match surprise</i> is −log₂ of the chance that two independent picks agree, Σ p². The first says how often one best guess wins; the second how often two people, or two runs of a machine, land on the same value. Both are below the average surprise, and the best-guess surprise is lowest.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why the order holds">
+\textstyle\sum p^2 \le \max p \cdot \sum p = \max p @@ so best-guess ≤ match
+q = \textstyle\sum p^2:\ \sum p \log_2 \tfrac{p}{q} \le \tfrac{1}{\ln 2}\sum p\big(\tfrac pq - 1\big) = 0 @@ log-bounds (17a)
+\htmlClass{new}{-\log_2 \max p \le -\log_2 \textstyle\sum p^2 \le H} @@ 
+  </pre>
+  <p data-pid="cbd510">A fair key squeezed out of an uneven source by mixing can be only about as many bits long as its best-guess surprise, not its average: the rest a guesser gets for free. The two belong to one family, −log₂(Σ p^a) divided by a − 1 for each order a, which falls as a grows, with the average surprise as the limit at a = 1.</p>
+  <p data-pid="b7e468">Guess-surprise technique: <b>the best-guess surprise, −log₂ of the largest chance, sets how often one best guess wins, and the match surprise, −log₂ Σ p², how often two independent picks agree; they never exceed the average surprise, so judge guessing and key-making by them, not by the average.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·comp3.2.1</span><span class="ph understand">understand</span>Why can the average surprise mislead about how easily a value is guessed, and which surprise measures one best guess?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30comp33">
+  <h2 class="sthead"><span class="stno">30comp33</span>Words That Keep Company</h2>
+  <p data-pid="288f39">Claire counts adjacent pairs of words in a million pairs of text, with 17comp3’s lines. “strong” starts 1000 of the pairs and “tea” ends 500. If words were thrown together at random, “strong tea” would turn up about 1000 × 500 over a million times, half a time. It turns up 40 times. “the tea” turns up 60 times, against 30 expected for so common a word.</p>
+  <pre class="lines" data-k="ember" data-label="this page: observed over expected">
+\log_2 \tfrac{p(x, y)}{p(x)p(y)} @@ the pair’s shared surprise
+\text{strong tea: } \log_2 \tfrac{40}{0.5} = \log_2 80 \approx 6.3 @@ bits
+\text{the tea: } \log_2 \tfrac{60}{30} = 1 @@ bit
+\htmlClass{new}{\text{strong tea is a fixed phrase}} @@ 
+  </pre>
+  <p data-pid="a4c0d5">From here on, the <i>pair score</i> of two words is the log of how often they come together over how often they would by chance. It is the surprise taken away from one word by seeing the other, for that one pair, and its average over all pairs, weighted by their chances, is 30comp3’s shared information. It is positive for words that seek each other, 0 for words that ignore each other, and negative for words that avoid each other.</p>
+  <p data-pid="15e7f8">A pair of rare words seen once together scores very high on almost no evidence, so a minimum count is set before a score is trusted (22stat3: a count of a few is out by its root).</p>
+  <p data-pid="efd61a">Pair-score technique: <b>score two words by the log of their count together over the count expected if they were independent, the product of their shares times the number of pairs; high scores find fixed phrases, the average of the score over all pairs is the shared information, and scores from small counts are not trusted.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·comp3.3.1</span><span class="ph understand">understand</span>What does the pair score of two words compare, and why must scores from small counts not be trusted?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30comp34">
+  <h2 class="sthead"><span class="stno">30comp34</span>How Often a Best Guess Must Fail</h2>
+  <p data-pid="0d597a">Randy reads a blurred letter on a sign. After looking, he is left with 2 bits of surprise about which of the 26 letters it is. However clever his guess, how often must it be wrong? Let E be 1 when the guess is wrong, with chance P. The guess comes from what he saw, Y, so knowing X and Y fixes E.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the bound">
+H(E, X \mid Y) = H(X \mid Y) + 0 @@ E is fixed by X and Y (30comp3)
+= H(E \mid Y) + H(X \mid E, Y) @@ the other order
+H(E \mid Y) \le h(P) @@ knowing more never adds surprise
+H(X \mid E, Y) \le P \log_2 (m - 1) @@ if wrong, one of m − 1 (30comp1)
+\htmlClass{new}{H(X \mid Y) \le h(P) + P \log_2 (m - 1)} @@ 
+  </pre>
+  <p data-pid="7da09a">For Randy, m = 26 and H(X | Y) = 2, so P must be at least about 0.26: one guess in four is wrong at best. The bound turns what is left unknown into a floor under the error of every way of guessing.</p>
+  <p data-pid="b8a804">It also proves what 30comp4 held in trust: no code beats the flip line’s capacity C. Send one of 2^(nR) equally likely messages W in n uses; the receiver guesses Ŵ from what arrives, Yⁿ, which tells about W only through the codeword Xⁿ.</p>
+  <pre class="lines" data-k="ember" data-label="this page: no rate above capacity">
+nR = H(W) = H(W \mid \hat W) + I(W; \hat W) @@ 30comp3
+H(W \mid \hat W) \le 1 + P\,nR @@ the bound, with log₂ m = nR
+I(W; \hat W) \le I(X^n; Y^n) \le nC @@ each use tells at most C (30comp3)
+\htmlClass{new}{P \ge 1 - \tfrac{C}{R} - \tfrac{1}{nR}} @@ stays above 0 if R > C
+  </pre>
+  <p data-pid="21b17c">Fail-floor technique: <b>if X takes m values and a guess from Y is wrong with chance P, then H(X | Y) ≤ h(P) + P log₂(m − 1), so surprise left after seeing Y forces a least chance of error on every guess; applied to a whole message, it shows that a rate above capacity keeps the chance of a wrong block above a fixed amount however long the blocks.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·comp3.4.1</span><span class="ph understand">understand</span>How does the surprise left after an observation set a floor under the chance that any guess is wrong, and what does that floor say about rates above capacity?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30comp35">
+  <h2 class="sthead"><span class="stno">30comp35</span>Typical Strings, and Copies Allowed a Few Errors</h2>
+  <p data-pid="92d7ef">Terry’s sensor sends 1 with chance 0.1 and 0 otherwise, independently, in blocks of 100. The surprise of a block is the sum of its letters’ surprises, so its average per letter settles at H = 0.469 (30h). With chance near 1, then, a block has chance about 2^(−47), and since the chances add to at most 1 there are at most about 2^47 such blocks among the 2^100.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the typical blocks">
+-\tfrac1n \log_2 p(X_1 \ldots X_n) \to H @@ averages settle (30h)
+p \approx 2^{-nH} \Rightarrow \text{count} \lesssim 2^{nH} @@ chances total at most 1
+0.9^{100} \approx 2^{-15.2} @@ all zeros: likeliest, not typical
+\htmlClass{new}{2^{47} \text{ of } 2^{100}:\ \text{code only these}} @@ 
+  </pre>
+  <p data-pid="cd985e">From here on, the <i>typical strings</i> are those whose surprise per letter is within a small amount of H. They hold nearly all the chance, about 2^(nH) of them; numbering them is the source coding technique again, by counting.</p>
+  <p data-pid="3b905a">Now let the copy be wrong in a share D of its bits, for fair coin bits. Each codeword can stand for the strings within Dn of it, at most 2^(n h(D)) by the ball-count technique (30comp4), so covering all 2^n strings takes at least 2^(n(1 − h(D))) codewords. Random codewords, chosen as in 30comp4, come close to that count; the proof is held in trust here.</p>
+  <pre class="lines" data-k="ember" data-label="this page: half a bit a bit">
+R(D) = 1 - h(D) @@ fair bits, share D wrong
+h(0.11) \approx 0.50 \Rightarrow R = 0.5 \text{ at } D = 0.11 @@ the best code
+\htmlClass{new}{\text{keep half, guess half: } D = 0.25} @@ the plain way, same rate
+  </pre>
+  <p data-pid="a8e73e">Allowed-error technique: <b>long blocks from a source of surprise H are nearly all typical, about 2^(nH) of them, each of chance about 2^(−nH); and fair coin bits copied with a share D of errors need about 1 − h(D) bits each, because a codeword covers at most 2^(n h(D)) strings, and long random codes come close to that floor.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·comp3.5.1</span><span class="ph understand">understand</span>Why do nearly all long blocks from a source fall among a small set of typical strings, and how does counting balls set the bits needed for a copy allowed a share of errors?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30comp36">
+  <h2 class="sthead"><span class="stno">30comp36</span>Two Senders Who Cannot Talk</h2>
+  <p data-pid="2e3de5">Two sensors, Sarah’s and Jean’s, sit on the same wall and each reads a 3-bit value. The two values differ in at most one place, and all such pairs are equally likely. Jean sends her 3 bits in full. Must Sarah send all 3 too, when she cannot see Jean’s reading?</p>
+  <pre class="lines" data-k="ember" data-label="this page: the joint surprise">
+H(Y) = 3,\ \ H(X \mid Y) = \log_2 4 = 2 @@ same, or one of three flips
+H(X, Y) = 3 + 2 = 5 @@ chain of 30comp3
+\text{bins: } \{000, 111\}, \{001, 110\}, \{010, 101\}, \{100, 011\} @@ each pair differs in all three
+\htmlClass{new}{\text{Sarah sends her bin: } 2 \text{ bits}} @@ total 5
+  </pre>
+  <p data-pid="47e92c">The receiver takes the one string in Sarah’s bin within one place of Jean’s reading. The other string in the bin differs from the first in every place, so from Jean’s reading in at least two: there is never a tie. Sarah does as well as if she could see Jean’s reading, without seeing it. From here on, a <i>bin number</i> names a group of strings chosen to be far apart, so that a receiver with a nearby reading can pick the right one.</p>
+  <p data-pid="d0e5b5">For long blocks of any two linked sources, binning at random does the same. Each sender needs at least the surprise left about its own block given the other’s, and together at least their joint surprise; any rates meeting these three floors work, with errors as rare as wanted. That proof is held in trust here; it runs like 30comp4’s random codes.</p>
+<div class="eqline c6" data-tex="R_X \ge H(X \mid Y),\ \ R_Y \ge H(Y \mid X),\ \ R_X + R_Y \ge H(X, Y)"></div>
+  <p data-pid="5f9a52">Apart-senders technique: <b>two senders who cannot talk need only their joint surprise in total, as if one saw the other’s data: one sends its data, the other sends only the number of a bin of strings chosen far apart, and the receiver picks the string in the bin that agrees with the first sender’s data.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·comp3.6.1</span><span class="ph understand">understand</span>How can a sender who cannot see the other sender’s data still send only what the receiver does not already know, and what makes the receiver’s choice within a bin certain?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30comp37">
+  <h2 class="sthead"><span class="stno">30comp37</span>The Shortest Total Description</h2>
+  <p data-pid="d12f8a">Mike has a record of 1000 tosses of a bent coin, with 700 heads. To write the record down he can say “fair coin” and spend one bit a toss. Or he can first state the share of heads, then code the tosses with chances 0.7 and 0.3 at their surprise. Stating the share costs bits too; how finely should it be stated?</p>
+  <p data-pid="084aca">The share is known only to about its spread width, √(p(1 − p)/n) (30q1, 30r4). Stating it more finely buys almost nothing in the data’s bits, so state it on a grid of that spacing, about √n points: ½ log₂ n bits. The data’s bits under the model are −log₂ of its likelihood (30r1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: two descriptions">
+\text{fair: } 1000 \text{ bits} @@ 
+\text{share: } \tfrac12 \log_2 1000 + 1000\,h(0.7) @@ model, then data
+\approx 5 + 881 = 886 @@ the share wins
+\htmlClass{new}{520 \text{ heads: } 5 + 998.8 > 1000} @@ the fair coin wins
+  </pre>
+  <p data-pid="30810d">Each knob of a model costs about ½ log₂ n bits, and earns its place only if it saves more than that in the data. So a chain that remembers one more day must cut the data’s bits by more than its extra knobs cost. A model with many knobs that fits every wobble pays for them all.</p>
+  <p data-pid="c59d37">Shortest-total technique: <b>choose the model for which the bits to state the model plus the bits to state the data given the model, −log₂ of its likelihood, are least; a knob stated to its spread width costs about ½ log₂ n bits, so it is kept only when it saves more than that.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·comp3.7.1</span><span class="ph understand">understand</span>Why is a model chosen by the bits to state it plus the bits to state the data, and how finely should each of its knobs be stated?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30comp38">
+  <h2 class="sthead"><span class="stno">30comp38</span>How Far Apart Two Chance Laws Are</h2>
+  <p data-pid="d15c26">Evita tests two pairs of coins. Telling a coin of chance 0.5 from one of 0.51 takes many tosses; telling 0.01 from 0.02 takes far fewer, though both differ by 0.01. The right distance between nearby laws is how easily a sample tells them apart, and 30r4 measured that: per toss, the information −ℓ″ is 1/(p(1 − p)).</p>
+  <pre class="lines" data-k="ember" data-label="this page: a ruler on the coins">
+ds^2 = \tfrac{dp^2}{p(1 - p)} @@ information per toss as ruler
+p = \sin^2\theta:\ ds = \tfrac{2\sin\theta\cos\theta\,d\theta}{\sin\theta\cos\theta} = 2\,d\theta @@ 
+0.5 \to 0.51:\ 2(0.7954 - 0.7854) = 0.020 @@ 
+0.01 \to 0.02:\ 2(0.1419 - 0.1002) \approx 0.083 @@ four times as far
+\htmlClass{new}{0 \to 1:\ 2 \cdot \tfrac{\pi}{2} = \pi} @@ the whole family
+  </pre>
+  <p data-pid="6e63a7">From here on, the <i>telling ruler</i> on a family of chance laws sets the square length of a small step to the average, over one reading, of minus the second slope of ℓ in that step’s direction. For the bell with knobs μ and σ, 29d1’s ruler has three numbers, found from ℓ = −ln σ − (x − μ)²/(2σ²) and the bell’s spread, E (x − μ)² = σ².</p>
+  <pre class="lines" data-k="ember" data-label="this page: the bells">
+-\partial_\mu^2 \ell = \tfrac{1}{\sigma^2},\ \ -\partial_\mu\partial_\sigma \ell = \tfrac{2(x - \mu)}{\sigma^3} @@ averages 1/σ², 0
+-\partial_\sigma^2 \ell = -\tfrac{1}{\sigma^2} + \tfrac{3(x - \mu)^2}{\sigma^4} @@ average 2/σ²
+ds^2 = \tfrac{d\mu^2 + 2\,d\sigma^2}{\sigma^2} @@ E, F, G (29d1)
+\htmlClass{new}{\mu = \sqrt2\,u:\ ds^2 = 2\,\tfrac{du^2 + d\sigma^2}{\sigma^2}} @@ 29n2’s half-plane, scaled
+  </pre>
+  <p data-pid="66ab5c">So the bells form 29n2’s half-plane, every length times √2, with σ as height. Two bells of the same middle are √2 ln(σ₂/σ₁) apart, and the shortest path between two narrow bells far apart runs through wider ones, along a half-circle, since wide bells are cheap to move: they are hard to tell apart.</p>
+  <p data-pid="504e16">Telling-ruler technique: <b>measure the distance between nearby chance laws by the average information a reading gives about the step between them; for coins it is 2 times the change of the angle whose sine squared is the chance, and for bells it is the half-plane ruler with the spread width as height, stretched by the root of two.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·comp3.8.1</span><span class="ph understand">understand</span>Why is the distance between nearby chance laws measured by information and not by the change in a knob, and what geometry does the bell family carry?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30comp39">
+  <h2 class="sthead"><span class="stno">30comp39</span>Moves to Watch Out For</h2>
+  <p data-pid="0602c8">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{rate} = H(\pi) \text{ for a chain}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; memory lowers it: average the next step’s surprise over the settled list (30comp31)
+\text{high average surprise, so hard to guess}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; one best guess wins with the largest chance; use the best-guess surprise (30comp32)
+\text{a pair seen once scores high, so a phrase}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a count of one is out by its root; set a minimum count (30comp33)
+\text{a clever enough guess never fails}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; surprise left after seeing forces a least chance of error (30comp34)
+\text{the likeliest block is typical}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; its surprise per letter is far below H; typical blocks are near H (30comp35)
+\text{senders who cannot talk need } H(X) + H(Y)\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but bins bring the total down to H(X, Y) (30comp36)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·comp3.9.1</span><span class="ph understand">understand</span>Which move above judges a source by its average surprise when a single best guess is what matters, and which surprise should be used instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">30·comp3.10.1</span><span class="tagq">do</span>Choose a two-state chain, find its settled list and its rate, and compare the rate with the surprise of one symbol taken alone.</div>
+  <div class="chq"><span class="chid">30·comp3.10.2</span><span class="tagq">make</span>Make a list of chances for a password chooser, find its average, match and best-guess surprises, and say which one a thief cares about and which one a key-maker needs.</div>
+  <div class="chq"><span class="chid">30·comp3.10.3</span><span class="tagq">converse</span>The fail-floor bound gives a least chance of error from the surprise left. Decide whether a small surprise left guarantees that a simple guess will usually be right, and give a reason.</div>
+  <div class="chq"><span class="chid">30·comp3.10.4</span><span class="tagq">edge</span>Find what the allowed-error rate gives as the share of errors heads to zero and to one half, and say what each end means for a copy.</div>
+  <div class="chq"><span class="chid">30·comp3.10.5</span><span class="tagq">open</span>The shortest total description depends on the language in which models are written. Say how two choices of language could pick different models for the same data, and what would have to be true for the choice to stop mattering.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r30comp2.html">← 30·comp2 · how does a zip file shrink text?</a><a href="r30comp4.html">30·comp4 · how does a picture travel in fewer bits? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="3a7856">The rate is the <b>entropy rate</b>, here of a <b>Markov source</b>. The best-guess surprise is the <b>min-entropy</b>, the match surprise the <b>collision entropy</b>, and the family over orders a the <b>Rényi entropies</b>; the result that mixing squeezes about that many fair bits from an uneven source is the <b>leftover hash</b> result of <b>randomness extraction</b>. The pair score is <b>pointwise mutual information</b> (PMI), and words that keep company are <b>collocations</b>. The fail-floor bound is <b>Fano’s inequality</b>, and its use on rates above capacity the <b>weak converse</b> of the noisy-channel coding result. Typical strings form the <b>typical set</b>, and their settling is the <b>asymptotic equipartition property</b>; a copy allowed errors is the subject of <b>rate-distortion theory</b>, R(D) the <b>rate-distortion function</b>, and the share of differing bits the <b>Hamming distortion</b>. Two senders who cannot talk is <b>Slepian-Wolf coding</b>, a case of <b>distributed source coding</b>; the bin number is a <b>syndrome</b>, here of the repeat-three code. The shortest total description is <b>minimum description length</b> (MDL), with <b>minimum message length</b> (MML) a close cousin. The telling ruler is the <b>Fisher information metric</b>, built on the <b>Fisher information</b>, and the distance on coins the <b>Bhattacharyya angle</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="1644a5">Claude Shannon gave the rate of a source with memory and the typical strings in 1948, and wrote out rate-distortion in 1959; Brockway McMillan (1953) and Leo Breiman (1957) made the settling of typical strings exact. Alfréd Rényi defined his family of surprises in 1961. Robert Fano proved his bound in teaching notes around 1952 and printed it in his 1961 book. Kenneth Church and Patrick Hanks made the pair score a standard tool for finding phrases in 1990. David Slepian and Jack Wolf published their two-sender result in 1973. Chris Wallace and David Boulton gave minimum message length in 1968, and Jorma Rissanen minimum description length in 1978. Ronald Fisher defined his information in 1922 and 1925, and C. R. Rao proposed the ruler on chance laws in 1945; that the bells form a half-plane of constant negative curvature was later noted by several writers.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

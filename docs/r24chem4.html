@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>24·chem4 · How Many Stages Does a Separation Need?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r24chem3.html">← 24·chem3 why does a flame spread at the speed it does?</a><a href="r24comp.html">next: 24·comp how does a computer fake cloth, flocks and mountains? →</a></p>
+  <div class="tags"><span class="tag vcls">analysis and lab methods</span><span class="tag chem">24·chem4 · chemistry</span></div>
+  <h1>How Many Stages Does a Separation Need?</h1>
+  <p data-pid="bef353">How many stages does a separation need? A chemist washes a solute out of water with a few portions of oil; a plant washes a gas in a tower; a distiller boils a pot down; a refinery scrubs its flue gas. Each brings two streams into contact again and again, and each contact moves a share of something from one to the other. This page counts those contacts: washes as a geometric sequence, stages in a counter-flow tower as a geometric sum, a packed tower’s height as an area, a single flash as a root found by tangent lines, a bed and a filter by their push and their cake, a still’s pot by a separated statement, and the drift of a three-part mixture as paths toward resting places. It builds on 23chem’s tray stepping, 17chem131’s oil ratio, 17chem52’s draining with a fixed preference, 15i1’s geometric sums, 13m1’s tangent walk, 24f’s separated variables and 24m’s resting places.</p>
+  <p class="gesture" data-pid="f710d6">Each contact leaves a fixed share behind, so contacts in a row multiply and the share left is a power; when the streams flow against each other the shares pile into a geometric sum. Count the stages by solving for the power, or, where contact is smooth rather than stage by stage, add up thin slices as an area. Then check the streams can really flow that way: that the liquid can fall, the gas can push and the bed stays put.</p>
+</header>
+
+<section class="class step" data-step="24chem41">
+  <h2 class="sthead"><span class="stno">24chem41</span>Many Small Washes Beat One Large One</h2>
+  <p data-pid="7ae876">Joy has 100 mL of water holding a dye she wants out, and 100 mL of an oil that does not mix with water. The dye’s oil ratio, 17chem131’s fixed ratio of its concentration in oil to that in water, is 4. Shake once with all the oil, or twice with half each time, or four times with a quarter?</p>
+  <p data-pid="2012a2">After one shake with oil volume V_o, the dye splits so that oil holds K times the water’s concentration. The share left in the water is the water’s volume over the water’s volume plus K times the oil’s. Each fresh wash leaves the same share of what was there: a geometric sequence (22a).</p>
+  <pre class="lines" data-k="ember" data-label="this page: 100 mL of oil, split n ways">
+\text{left} = \Big(\tfrac{1}{1 + K V_o / (n V_w)}\Big)^{n} @@ 
+n = 1:\ \tfrac{1}{5} = 0.20,\ \ n = 2:\ \tfrac{1}{9} \approx 0.11 @@ 
+n = 4:\ \big(\tfrac12\big)^4 \approx 0.063 @@ 
+\htmlClass{new}{n \to \infty:\ e^{-4} \approx 0.018} @@ interest added ever more often (17e4)
+  </pre>
+  <p data-pid="3b9529">More, smaller washes win, but with shrinking returns, and each costs handling. In a plant, the liquids flow through a column against each other instead, and pulsing the liquid breaks it into small drops that give more face; footing 2 counts the stages such a column needs. Wash technique: <b>each wash with fresh solvent leaves the share V_w/(V_w + K V_o) of the solute in the water, so n washes leave that share to the power n; splitting a fixed volume of solvent into more washes leaves less, toward e^(−K V_o/V_w) as the number grows.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·chem4.1.1</span><span class="ph understand">understand</span>Why does splitting a fixed amount of solvent into several washes leave less behind than using it all at once, and what limit does that approach?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24chem42">
+  <h2 class="sthead"><span class="stno">24chem42</span>Washing a Gas Stage by Stage</h2>
+  <p data-pid="d97504">Randy’s tower washes a solvent vapour out of air with oil. Gas enters at the bottom, oil at the top, and they meet on trays. On each tray the gas leaving and the liquid leaving are at balance: gas share m times liquid share. From here on, the <i>wash factor</i> A is the liquid flow over m times the gas flow, both in moles per second; it compares how much the liquid can carry with how much the gas brings.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one tray, clean oil in">
+G y_{\text{in}} = G y_1 + L x_1,\ \ y_1 = m x_1 @@ what enters leaves
+\tfrac{y_1}{y_{\text{in}}} = \tfrac{1}{1 + A} @@ A = L/(mG)
+\text{each more tray adds one more power of } A @@ 
+\htmlClass{new}{\tfrac{y_{\text{out}}}{y_{\text{in}}} = \tfrac{1}{1 + A + \cdots + A^{N}} = \tfrac{A - 1}{A^{N+1} - 1}} @@ a geometric sum (15i1)
+  </pre>
+  <p data-pid="bf9e01">Randy wants 99% out, so one part in a hundred left.</p>
+  <pre class="lines" data-k="ember" data-label="this page: trays for 99% removal">
+A = 2:\ 2^{N+1} \ge 101,\ N + 1 \ge \tfrac{\ln 101}{\ln 2} \approx 6.66 @@ so 6 trays
+A = 1.5:\ N + 1 \ge \tfrac{\ln 51}{\ln 1.5} \approx 9.7 @@ so 9 trays
+A = 1:\ \tfrac{1}{N + 1} \le 0.01 @@ 99 trays
+\htmlClass{new}{A < 1:\ \text{at most a share } A \text{ removed}} @@ however many trays
+  </pre>
+  <p data-pid="b8e0f2">Turned round, the same sum counts stages for stripping a gas out of a liquid, with the strip factor mG/L in place of A. Boiler water is stripped of dissolved oxygen by blowing steam up through it: oxygen’s m is so large that even a little steam gives a large strip factor, and a few stages leave almost none. Counter-flow washing of one liquid by another obeys the same sum, with K times the solvent flow over the water flow in place of A. Counter-flow technique: <b>in N counter-flow stages fed with clean liquid, the share of solute left in the gas is (A − 1)/(A^(N+1) − 1), one over 1 + A + ⋯ + A^N, where A = L/(mG); take logs for N; with A below 1 no number of stages removes more than the share A, and the same sum serves stripping and counter-flow extraction.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·chem4.2.1</span><span class="ph understand">understand</span>Why is the share left after counter-flow stages one over a geometric sum, and why can a wash factor below one never remove everything?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24chem43">
+  <h2 class="sthead"><span class="stno">24chem43</span>How Tall a Packed Tower Must Be</h2>
+  <p data-pid="b20a46">Randy’s next tower has no trays: it is filled with loose rings of metal or ceramic, wetted by the falling oil, and gas and liquid meet all the way up. In a thin slice of height dz the gas loses solute in proportion to how far its share y is above the share y* that would balance the liquid there.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a packed tower by slices">
+G\,dy = K a\,(y - y^{*})\,dz @@ a the wetted face per m³
+Z = \tfrac{G}{K a} \int \tfrac{dy}{y - y^{*}} @@ an area (16c)
+\text{units} = \tfrac{1}{1 - 1/A}\ln\Big(\big(1 - \tfrac1A\big)\tfrac{y_{\text{in}}}{y_{\text{out}}} + \tfrac1A\Big) @@ straight lines, clean liquid
+\htmlClass{new}{A = 2,\ 99\%:\ 2 \ln 50.5 \approx 7.8 \text{ units}} @@ 
+  </pre>
+  <p data-pid="5ade93">From here on, the integral is the tower’s <i>count of units</i> and G/(Ka) the <i>height of a unit</i>. With 0.5 m a unit, Randy needs about 3.9 m of rings. The same answer comes from footing 2’s 5.66 ideal trays times the height of rings that does one tray’s work, here about 0.69 m. Packing makers quote that height for each size of ring.</p>
+  <p data-pid="feb846">The gas pushes up against the falling liquid. Push hard enough and the liquid is held up and floods the rings, and the tower stops working. So the gas speed is set at about seven tenths to eight tenths of the speed that floods, read off the packing maker’s chart, and that speed fixes the tower’s width. Tower-height technique: <b>a packed tower’s height is the height of a unit, G/(Ka), times the count of units, ∫dy/(y − y*), which for straight lines is a closed log; equally, the ideal stages times the height that does one stage’s work; its width is set so the gas runs safely below the speed at which the liquid floods.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·chem4.3.1</span><span class="ph understand">understand</span>How is the height of a packed tower found as an area, and what sets how wide it must be?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24chem44">
+  <h2 class="sthead"><span class="stno">24chem44</span>A Film Running Down a Wall</h2>
+  <p data-pid="cecd57">Inside some towers the liquid runs down the inside of upright tubes as a thin film while gas rises in the middle. Sarah’s tubes carry water at 0.1 kg each second for each metre of rim. How deep is the film? The water’s viscosity μ, 17mech4’s thickness of a fluid, holds each layer back against the one beside it, while its weight pulls it down.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a smooth film of depth δ">
+\mu\,u^{\prime}(y) = \rho g\,(\delta - y) @@ drag carries the weight of the film beyond y
+u = \tfrac{\rho g}{\mu}\big(\delta y - \tfrac{y^2}{2}\big) @@ u = 0 at the wall (16c)
+\Gamma = \int_0^{\delta} \rho\,u\,dy = \tfrac{\rho^2 g\,\delta^3}{3\mu} @@ flow per metre of rim
+\htmlClass{new}{\delta = \Big(\tfrac{3\mu\Gamma}{\rho^2 g}\Big)^{1/3}} @@ 
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s tubes">
+\delta^3 = \tfrac{3 \times 10^{-3} \times 0.1}{10^{6} \times 9.81} \approx 3.1 \times 10^{-11} @@ 
+\delta \approx 0.31\ \text{mm} @@ 
+\htmlClass{new}{\text{mean speed} = \tfrac{\Gamma}{\rho\delta} \approx 0.32\ \text{m/s}} @@ 
+  </pre>
+  <p data-pid="75bee0">Doubling the flow thickens the film only by the cube root of 2, about a quarter. Ripples appear at modest flows and stir the film, so the smooth answer is a starting point. Falling-film technique: <b>a liquid film falling smoothly down a wall has a speed growing from zero at the wall as a parabola, found by integrating the drag that holds up the weight above each layer; its flow per width is ρ²gδ³/(3μ), so its depth is the cube root of 3μΓ/(ρ²g).</b> A heated tube of this kind boils off a liquid gently, and the same film wets the rings of footing 3.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·chem4.4.1</span><span class="ph understand">understand</span>How does integrating the speed across a falling film give its depth, and why does the depth grow so slowly with the flow?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24chem45">
+  <h2 class="sthead"><span class="stno">24chem45</span>One Stage Only: a Flash</h2>
+  <p data-pid="64d26c">Terry lets a hot liquid of three parts drop to a lower pressure in a drum. Part of it boils at once, and vapour and liquid leave at balance. Each part has its own <i>split ratio</i> K, from here on its vapour share over its liquid share at the drum’s pressure and warmth. What share β of the feed leaves as vapour?</p>
+  <p data-pid="c0e599">For each part, what comes in leaves in the two streams; summing over parts, the vapour shares and the liquid shares must each add to one. Their difference gives one equation in β alone. Each term falls as β rises, so the sum falls steadily and has one root between 0 and 1, found by 13m1’s tangent walk.</p>
+  <pre class="lines" data-k="ember" data-label="this page: feed 0.3, 0.4, 0.3 with K = 3, 1.2, 0.3">
+f(\beta) = \sum \tfrac{z_i (K_i - 1)}{1 + \beta (K_i - 1)} = 0 @@ vapour shares less liquid shares
+f(0.5) = 0.300 + 0.073 - 0.323 \approx 0.050 @@ 
+f^{\prime}(0.5) = -\sum \tfrac{z_i (K_i - 1)^2}{(1 + \beta (K_i - 1))^2} \approx -0.661 @@ 
+\htmlClass{new}{\beta \approx 0.5 + \tfrac{0.050}{0.661} \approx 0.574} @@ one tangent step; the next agrees
+  </pre>
+  <p data-pid="1e7dce">Then the liquid shares are z_i/(1 + β(K_i − 1)): 0.140, 0.359 and 0.501, adding to one as they must. One flash gives one stage of separation; footing 2’s towers stack many. Flash technique: <b>for a feed of shares z_i with split ratios K_i, the vapour share β is the one root between 0 and 1 of Σ z_i(K_i − 1)/(1 + β(K_i − 1)) = 0, a falling function, so a tangent walk finds it fast; the liquid shares are then z_i/(1 + β(K_i − 1)) and the vapour shares K_i times those.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·chem4.5.1</span><span class="ph understand">understand</span>Why does the flash equation have exactly one root between no vapour and all vapour, and why does that make the tangent walk safe?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24chem46">
+  <h2 class="sthead"><span class="stno">24chem46</span>Pushing Gas Through a Bed Until It Lifts</h2>
+  <p data-pid="fabffc">Claire blows air up through a bed of grains 3 mm across, two fifths of its volume open, at 0.5 m/s counted over the empty tube. The push the air needs comes from two parts: drag in proportion to the speed and the viscosity, as in slow flow, and a part in proportion to the speed squared and the density, as in fast flow (17mech4).</p>
+  <pre class="lines" data-k="ember" data-label="this page: push per metre of bed">
+\tfrac{\Delta p}{L} = \tfrac{150\,\mu (1-\varepsilon)^2 u}{\varepsilon^3 d^2} + \tfrac{1.75\,\rho (1-\varepsilon) u^2}{\varepsilon^3 d} @@ slow part plus fast part
+= 844 + 1641 \approx 2500\ \text{Pa per m} @@ μ = 1.8 × 10⁻⁵, ρ = 1.2
+\text{lift: } (1 - \varepsilon)(\rho_p - \rho)\,g \approx 14\,700\ \text{Pa per m} @@ grains at 2500 kg/m³
+\htmlClass{new}{1688\,u + 6563\,u^2 = 14\,700:\ u \approx 1.37\ \text{m/s}} @@ the bed lifts
+  </pre>
+  <p data-pid="8ba42d">When the push equals the weight of the grains, less what the gas holds up, the bed lifts and the grains float and churn like a boiling liquid. From then on the push stays at the weight however hard the gas blows, until the grains are carried away. A floating bed mixes and heats evenly, which is why many reactors and dryers use one.</p>
+  <p data-pid="57e811">Bed technique: <b>the push to drive a gas through a bed of grains is a slow part in proportion to the speed and viscosity plus a fast part in proportion to the speed squared and density, both rising steeply as the open share falls; the bed lifts at the speed where that push equals the grains’ weight, less buoyancy, per area, found by solving the quadratic.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·chem4.6.1</span><span class="ph understand">understand</span>What two parts make up the push needed to drive a gas through a bed of grains, and what decides the speed at which the bed lifts?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24chem47">
+  <h2 class="sthead"><span class="stno">24chem47</span>A Filter Cake and a Drying Curve</h2>
+  <p data-pid="84abe2">Jean filters a slurry at a fixed pressure. The solid builds a cake on the cloth, and the cake thickens in proportion to the filtrate V collected so far, so the flow slows. The rate is the pressure over the cloth’s resistance plus the cake’s, which grows with V. Separate the variables (24f1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s filter">
+\tfrac{dV}{dt} = \tfrac{1}{a + 2bV} \Rightarrow t = aV + bV^2 @@ cloth and cake
+\tfrac{t}{V} = a + bV @@ a straight line in V
+1, 2, 3\ \text{L at } 20, 60, 120\ \text{s}:\ \tfrac{t}{V} = 20, 30, 40 @@ a = 10, b = 10
+\htmlClass{new}{6\ \text{L}:\ t = 6\,(10 + 60) = 420\ \text{s}} @@ twice the volume, over three times the time
+  </pre>
+  <p data-pid="21ae1c">Then the wet cake is dried in warm air. While its surface stays wet it loses water at a steady rate, like a dish of water. Once the water held drops below a <i>turning level</i>, from here on the level at which the surface first dries, the rate falls in proportion to the water above what the air leaves behind. Jean’s 10 kg of dry solid holds 0.5 kg of water per kg, turns at 0.2, keeps 0.02 at the end, and must reach 0.05; the steady rate is 2 kg an hour.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the two stretches of drying">
+\text{steady: } \tfrac{10 \times (0.5 - 0.2)}{2} = 1.5\ \text{h} @@ 
+X^{\prime} = -\tfrac{2}{10 \times 0.18}\,(X - 0.02) @@ falling: in proportion (24h1)
+\htmlClass{new}{t = \tfrac{\ln(0.18/0.03)}{1.11} \approx 1.6\ \text{h}} @@ 3.1 h in all
+  </pre>
+  <p data-pid="700383">Filter-and-dry technique: <b>at fixed pressure, filter time is a straight line in the volume when divided by it, t/V = a + bV, so two or three readings give the cloth and cake terms and predict any batch; drying runs at a steady rate down to the turning level, then falls exponentially toward what the air leaves behind.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·chem4.7.1</span><span class="ph understand">understand</span>Why does time over volume collected rise in a straight line in a filter at fixed pressure, and what changes in a drying solid at its turning level?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24chem48">
+  <h2 class="sthead"><span class="stno">24chem48</span>Boiling a Pot Down</h2>
+  <p data-pid="ef68f2">Evita has a pot still: no trays, just a pot boiled and its vapour condensed and collected. She charges it with benzene and toluene half and half, the pair of 23chem whose vapour odds are 2.5 times the liquid’s. As the richer vapour leaves, the pot grows poorer in benzene. When the pot is down to 20% benzene, how much is left, and how rich is what she collected?</p>
+  <pre class="lines" data-k="ember" data-label="this page: the pot, by a separated statement">
+d(Wx) = y\,dW \Rightarrow \tfrac{dW}{W} = \tfrac{dx}{y - x} @@ what leaves the pot is vapour
+\tfrac{1}{y - x} = \tfrac{1}{\alpha - 1}\Big(\tfrac{1}{x} + \tfrac{\alpha}{1 - x}\Big) @@ 23chem1’s curve, in parts (17k)
+\ln \tfrac{W}{W_0} = \tfrac{1}{1.5}\big(\ln \tfrac{0.2}{0.5} - 2.5 \ln \tfrac{0.8}{0.5}\big) \approx -1.39 @@ 
+\htmlClass{new}{\tfrac{W}{W_0} \approx 0.25} @@ three quarters boiled off
+  </pre>
+  <p data-pid="ce9bcc">It is 17chem52’s draining with a fixed preference: in amounts, benzene left over its start is toluene left over its start to the power 2.5, and 0.397 to the power 2.5 is 0.099, which is 0.25 × 0.2 over 0.5. What was collected is what left the pot.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the cut">
+\bar{y} = \tfrac{W_0 x_0 - W x}{W_0 - W} = \tfrac{0.5 - 0.25 \times 0.2}{0.75} @@ 
+\htmlClass{new}{\bar{y} \approx 0.60} @@ one stage: a poor split
+  </pre>
+  <p data-pid="923e7b">A pot still is one stage, so its cut is only a little richer. Putting a column of trays, or a fast-spinning band in a narrow tube, on top of the pot gives many stages on the way out. Pot technique: <b>a pot boiled with its vapour taken off has dW/W = dx/(y − x); integrate from the start to the end share, in parts when the vapour odds are a fixed multiple of the liquid’s, to get the share left, and the collected cut’s average share is what left the pot over how much left.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·chem4.8.1</span><span class="ph understand">understand</span>How does the separated statement for a boiling pot give what is left, and why is the collected cut only a little richer than the charge?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24chem49">
+  <h2 class="sthead"><span class="stno">24chem49</span>Paths on a Triangle</h2>
+  <p data-pid="38c161">Mike must take water out of alcohol, but 12chem34 showed the two boil to a mixture of fixed make-up that plain boiling cannot pass. He tries adding a third liquid. A mixture of three parts is a point in a triangle with a pure part at each corner, its shares as distances from the sides.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a boiling pot of three parts">
+W\,x_i^{\prime} = (y_i - x_i)\,W^{\prime} @@ footing 8, for each part
+\tfrac{dx_i}{ds} = x_i - y_i,\ \ ds = -\tfrac{dW}{W} @@ s grows as the pot boils down
+\htmlClass{new}{\text{resting places: } y_i = x_i} @@ pure parts, and fixed boiling mixtures
+  </pre>
+  <p data-pid="bc35c9">From here on, the path a pot’s make-up follows as it boils is its <i>pot path</i>. Pot paths leave the resting place that boils most easily and end at the one that boils hardest, as 24m1’s resting places push or hold; the others are passed by. A fixed boiling mixture adds a resting place, and the paths through it draw a boundary that no pot path crosses, cutting the triangle into regions. A column, like a pot, keeps to its region.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>third liquid</th><th>what it does</th><th>how the split ends</th></tr>
+    <tr><th>a heavy liquid that holds water</th><td>boils hardest, drags water down the column</td><td>dry alcohol off the top; a second column frees the liquid</td></tr>
+    <tr><th>a light liquid that does not mix with water</th><td>makes a new fixed mixture that splits into two layers</td><td>the layers are poured apart and sent back</td></tr>
+    <tr><th>a dissolved salt</th><td>holds water, widens the gap between vapour and liquid</td><td>the salt never leaves the bottom</td></tr>
+    <tr><th>a reaction in the column</th><td>uses up a part as it forms</td><td>a product taken off as it is made</td></tr>
+  </table></div>
+  <p data-pid="b723ee">Triangle technique: <b>a boiling three-part mixture follows a pot path dx/ds = x − y from the most easily boiled resting place to the hardest, past the rest; fixed boiling mixtures draw boundaries no path crosses; so choose a third liquid whose region lets two columns, each staying in its region, carry the split to both ends.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·chem4.9.1</span><span class="ph understand">understand</span>Why can a still not cross a boundary that a fixed boiling mixture draws on the triangle, and how does a third liquid help?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24chem410">
+  <h2 class="sthead"><span class="stno">24chem410</span>Scrubbing Sour Gas and Flue Gas</h2>
+  <p data-pid="4b4104">Sarah’s plant must take carbon dioxide out of a gas stream. A <i>physical solvent</i> takes it up in proportion to its pressure, by 17chem2’s gas held in proportion, and gives it back when the pressure is let down. A <i>reacting solvent</i>, such as a solution of an amine, binds it chemically: it takes up a lot even at low pressure, but levels off near half a mole for each mole of amine, and must be boiled to give it back.</p>
+  <p data-pid="12ca09">So at low pressure the reacting solvent wins, and at high pressure the physical one, which needs no boiling. Either way the solvent goes round a loop: it is loaded in the absorber, stripped, and returned lean. From here on, its <i>loading swing</i> is the rich loading less the lean.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 100 mol/s of carbon dioxide into an amine">
+\text{amine} \approx 4.9\ \text{mol/L},\ \text{swing } 0.45 - 0.20 = 0.25 @@ mol CO₂ per mol amine
+4.9 \times 0.25 \approx 1.23\ \text{mol per litre} @@ 
+\htmlClass{new}{\tfrac{100}{1.23} \approx 81\ \text{L/s}} @@ the solvent flow, from the swing
+  </pre>
+  <p data-pid="f5f0cf">Flue gas needs nitric oxide and sulfur dioxide taken out too, and each is a balance of moles. Ammonia over a catalyst turns nitric oxide to nitrogen, one ammonia for each NO. Limestone slurry turns sulfur dioxide into gypsum, one limestone for each SO₂; other routes take it up in a sulfite solution and boil it back, or turn it to sulfuric acid.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 0.2 mol/s of NO, 90% removed">
+4\text{NO} + 4\text{NH}_3 + \text{O}_2 \to 4\text{N}_2 + 6\text{H}_2\text{O} @@ one to one
+\htmlClass{new}{0.18 \times 17 \approx 3.1\ \text{g of ammonia a second}} @@ 
+  </pre>
+  <p data-pid="77dad9">Scrubbing technique: <b>choose a reacting solvent when the gas’s partial pressure is low and a physical one when it is high; size the solvent flow as the gas to be removed over the loading swing times the solvent’s strength; and set each added reagent from its balanced equation, mole for mole of what is removed.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·chem4.10.1</span><span class="ph understand">understand</span>How does the partial pressure of a gas decide between a reacting and a physical solvent, and how does the loading swing set the solvent flow?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24chem411">
+  <h2 class="sthead"><span class="stno">24chem411</span>Moves to Watch Out For</h2>
+  <p data-pid="1e4a37">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{one big wash takes out the most}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; n smaller washes leave the share to the n-th power, less than one big wash (24chem41)
+\text{more trays reach any removal}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; with a wash factor below one, at most the share A is ever removed (24chem42)
+\text{tower width from the liquid flow alone}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the gas must run below the speed that floods the packing (24chem43)
+\text{twice the flow, twice the film}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; depth grows as the cube root of the flow (24chem44)
+\text{blow harder, the bed’s push keeps rising}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; once lifted, the push stays at the grains’ weight per area (24chem46)
+\text{more trays carry a still across a boundary}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; pot paths and columns keep to their region; change the region with a third liquid (24chem49)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·chem4.11.1</span><span class="ph understand">understand</span>Which move above expects stages alone to finish a separation that a wash factor or a boundary forbids, and what is changed instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">24·chem4.12.1</span><span class="tagq">do</span>Choose a wash factor and a removal, count the counter-flow stages needed, and find the count of units and tower height for the same job with a chosen height of a unit.</div>
+  <div class="chq"><span class="chid">24·chem4.12.2</span><span class="tagq">make</span>Make up a feed of three parts with split ratios that straddle one, solve the flash for its vapour share by tangent steps, and check that the vapour and liquid shares each add to one.</div>
+  <div class="chq"><span class="chid">24·chem4.12.3</span><span class="tagq">converse</span>Counter-flow stages with a large wash factor remove nearly everything. Decide whether a removal near everything must mean a large wash factor, and give a reason.</div>
+  <div class="chq"><span class="chid">24·chem4.12.4</span><span class="tagq">edge</span>Say what the stage count does as the wash factor approaches one from above, and what the pot’s cut becomes as the vapour odds approach the liquid’s.</div>
+  <div class="chq"><span class="chid">24·chem4.12.5</span><span class="tagq">open</span>Pot paths on a triangle keep to regions bounded by fixed boiling mixtures. Say what you would expect for four parts, and how you would picture the regions.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r24chem3.html">← 24·chem3 · why does a flame spread at the speed it does?</a><a href="r24comp.html">24·comp · how does a computer fake cloth, flocks and mountains? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="757393">Shaking between two liquids is <b>liquid-liquid extraction</b>, the oil ratio the <b>partition coefficient</b>, repeated washes <b>repeated</b> or cross-current <b>extraction</b>, and a pulsed column a <b>pulsed column</b>. Washing a gas is <b>absorption</b>, its reverse <b>stripping</b>, the balance line the <b>operating line</b>, A the <b>absorption factor</b>, its reverse the <b>stripping factor</b>, and the stage formula the <b>Kremser equation</b>; a steam stripper for boiler water is a <b>deaerator</b>. A packed tower uses <b>random column packing</b>, the count and height of units are the <b>number of transfer units</b> and <b>height of a transfer unit</b>, the height for one stage the <b>HETP</b>, and the held-up liquid <b>flooding</b>. A falling film runs in a <b>falling-film column</b>, one kind of <b>gas-liquid contactor</b>. The one-stage boil is a <b>flash</b>, the split ratios <b>K-values</b>, and the root equation the <b>Rachford-Rice equation</b>. The bed’s push is the <b>Ergun equation</b>, the lifting speed the <b>minimum fluidisation velocity</b>; the filter line is the <b>constant-pressure filtration</b> equation, the drying stretches the <b>constant-rate</b> and <b>falling-rate periods</b>, and the turning level the <b>critical moisture content</b>. Together these are <b>unit operations</b>. The pot still is a <b>batch</b> or <b>simple distillation</b>, a <b>pot still</b>, its law the <b>Rayleigh equation</b>; a narrow spinning column is <b>spinning band distillation</b>. Pot paths are <b>residue curves</b>, their picture a <b>residue curve map</b>, and the boundaries <b>distillation boundaries</b>; the four third-liquid routes are <b>extractive</b>, <b>azeotropic</b>, <b>salt-effect</b> and <b>reactive</b> or <b>catalytic distillation</b>. Amine scrubbing is <b>amine gas treating</b>; physical solvents include <b>Selexol</b> and <b>Rectisol</b>; water is taken from gas by <b>glycol dehydration</b>. Ammonia over a catalyst is <b>selective catalytic reduction</b>; the sulfite route is the <b>Wellman-Lord process</b>, the acid route the <b>SNOX process</b>. Capturing carbon dioxide from flue gas is <b>post-combustion capture</b>, by solvents or by <b>calcium looping</b>; burning with oxygen carried by a metal oxide is <b>chemical looping combustion</b>; and a car’s <b>catalytic converter</b> cleans its exhaust on a catalyst.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="8abb4f">John William Strutt, Lord Rayleigh, gave the law of a boiling pot in 1902. Walter Nernst stated the fixed ratio of a solute between two liquids in 1891. Arthur Kremser published his stage formula for absorbers in 1930, and Mott Souders and George Brown extended it in 1932. Thomas Chilton and Allan Colburn introduced transfer units in 1935. Sabri Ergun published his bed equation in 1952. Harold Rachford and J. D. Rice gave their flash equation in 1952. Wilhelm Nusselt worked out the falling film in 1916. Robert Bottoms patented amine gas treating in 1930. Residue curve maps were set out by Schreinemakers around 1901 and by Doherty and Perkins in the late 1970s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

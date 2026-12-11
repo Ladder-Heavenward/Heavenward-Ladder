@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30·stat4 · Can a Chance Be an Area?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r30stat3.html">← 30·stat3 when does one statistic tell you nothing about another?</a><a href="r30stat5.html">next: 30·stat5 how do you draw an honest range? →</a></p>
+  <div class="tags"><span class="tag vcls">probability</span><span class="tag stat">30·stat4 · statistics</span></div>
+  <h1>Can a Chance Be an Area?</h1>
+  <p data-pid="ada7ca">Can a chance be an area? 21math already said yes: it broke a ribbon, dropped a needle on boards, drew a chord three ways and scattered four pins, each by its share-of-area technique (21math1). This page takes the same idea further with rung thirty’s chances, averages and densities. Two friends agree to meet within an hour; a coin is tossed onto a tiled floor; three points land on a ring; two points land in a square or a disc, and we ask how far apart they are on average; the three chord rules of 21math3 get three densities and three average lengths; and the needle is bent into a noodle, which crosses the cracks just as often. It uses 30e’s either order, 30g’s averages, 30m’s densities and 21q2’s angles at the rim.</p>
+  <p class="gesture" data-pid="de8596">Make the random quantities the coordinates of one point dropped evenly, draw the event as a region, and take its share of the whole. For an average, integrate the quantity over the region and divide by its size. Before any of it, say what is dropped evenly, and where; and when a count can be split into small pieces, let averages add, so that the shape of the thing stops mattering.</p>
+</header>
+
+<section class="class step" data-step="30stat41">
+  <h2 class="sthead"><span class="stno">30stat41</span>Two Friends, One Hour</h2>
+  <p data-pid="1e74c6">Joy and Evita agree to meet at a café between noon and one. Each arrives at a moment dropped evenly in the hour, without regard to the other, waits a quarter of an hour, and leaves. How likely is it that they meet?</p>
+  <p data-pid="68e809">Measure the arrivals x and y in hours after noon. The pair is a point dropped evenly in the unit square (21math1). They meet exactly when the arrivals differ by at most a quarter: a band along the diagonal. Outside it lie two corner triangles, each with legs three quarters long.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the band of meetings">
+|x - y| \le \tfrac14 @@ they meet
+\text{two triangles: } 2 \cdot \tfrac12\big(\tfrac34\big)^2 = \tfrac{9}{16} @@ they miss
+\htmlClass{new}{\text{chance of meeting} = 1 - \tfrac{9}{16} = \tfrac{7}{16}} @@ a little under a half
+  </pre>
+  <p data-pid="09b510">Waiting a quarter of the window gives less than an even chance. To meet with chance one half, each must wait w with (1 − w)² = ½, so w = 1 − 1/√2, about 0.29 of the window.</p>
+  <p data-pid="0081e0">Meeting technique: <b>if two arrivals are dropped evenly and independently in a window, and each waits a share w of the window, they meet with chance 1 − (1 − w)², the square less the two corner triangles where the arrivals differ by more than w.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat4.1.1</span><span class="ph understand">understand</span>When two arrivals are dropped evenly in a window and each waits a fixed share of it, why is the chance of meeting the square less two corner triangles?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat42">
+  <h2 class="sthead"><span class="stno">30stat42</span>A Coin on the Tiles</h2>
+  <p data-pid="d38bb3">At a fair, Terry tosses a coin onto a floor of square tiles. He wins if the coin lands wholly inside one tile, touching no seam. The coin’s centre is what lands, and it falls evenly in whatever tile it falls in; every tile is the same, so one tile is enough.</p>
+  <p data-pid="e18ae2">Let the tiles have side s and the coin diameter D, with D less than s. The coin is clean exactly when its centre is at least D/2 from every side: a smaller square, of side s − D, in the middle of the tile.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the clean square">
+\text{centre at least } \tfrac D2 \text{ from each side} @@ 
+\text{clean square of side } s - D @@ D/2 off each end
+\htmlClass{new}{\text{chance clean} = \tfrac{(s - D)^2}{s^2}} @@ share of area (21math1)
+  </pre>
+  <p data-pid="f8e863">For a coin a third as wide as the tile, the chance is (2/3)², four in nine. A stall that wants to win more often than it loses shrinks the tiles until the clean square is under half the tile: s − D below s/√2.</p>
+  <p data-pid="e11c25">Clean-tile technique: <b>a coin of diameter D tossed onto square tiles of side s, its centre dropped evenly, lands touching no seam with chance ((s − D)/s)², the share of the tile at least D/2 from every side; the region of a centre that keeps a shape clear is the tile shrunk by the shape’s reach.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat4.2.1</span><span class="ph understand">understand</span>When a shape is dropped onto a grid of cells, why is the region where its centre must land to stay clear of the edges smaller than a cell, and by how much on each side?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat43">
+  <h2 class="sthead"><span class="stno">30stat43</span>Three Points on a Ring</h2>
+  <p data-pid="37979c">Claire marks three points dropped evenly and independently on a round running track. Do all three lie on some half of the track? And if she joins them, is the triangle blunt, with an angle more than a right angle?</p>
+  <p data-pid="7be5d8">Call a point a leader when the other two lie within the half track clockwise from it. All three lie in a half exactly when one of them is a leader, and at most one can be: two leaders would each need the other within the half clockwise, so they would sit exactly opposite, which has chance 0. So the three cases cannot happen together, as with the pins of 21math4.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three points, one half">
+P(\text{point 1 leads}) = \big(\tfrac12\big)^2 @@ each other point in that half
+P(\text{some half holds all}) = 3 \cdot \tfrac14 @@ three cases, none together
+\htmlClass{new}{= \tfrac34;\ \ n \text{ points: } \tfrac{n}{2^{n - 1}}} @@ the same count for n
+  </pre>
+  <p data-pid="1cd2c7">An angle at the rim is half the angle at the centre on the arc it faces (21q2). So the triangle has an angle of a right angle or more exactly when one arc between its corners is half the track or more: exactly when the three lie in a half. The triangle is blunt with chance ¾ and sharp with chance ¼, the ribbon’s ¼ of 21math1: the three arcs are a ribbon cut in two places and closed into a ring.</p>
+  <p data-pid="8c4034">Half-ring technique: <b>n points dropped evenly and independently on a circle all lie in some half of it with chance n/2^(n − 1), since exactly one point leads when they do, each with chance (½)^(n − 1); three points on a circle make a triangle with an angle of at least a right angle exactly when they lie in a half, so with chance ¾.</b> A “random triangle” with no stated rule has no one chance of being blunt (21math3).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat4.3.1</span><span class="ph understand">understand</span>Why can at most one of several points on a circle have all the others in the half circle clockwise from it, and how does that give the chance that all lie in a half?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat44">
+  <h2 class="sthead"><span class="stno">30stat44</span>How Far Apart, on Average?</h2>
+  <p data-pid="0adeda">Randy drops two pegs evenly and independently along a fence rail one unit long. How far apart are they on average? The pair is a point dropped evenly in the unit square, and the distance is |x − y|; its average is the integral over the square (30m1), found in either order (30e3).</p>
+  <pre class="lines" data-k="ember" data-label="this page: two pegs on a rail">
+E|X - Y| = \textstyle\int_0^1\!\int_0^1 |x - y|\,dy\,dx @@ 
+= 2\textstyle\int_0^1\!\int_0^x (x - y)\,dy\,dx @@ the flip across y = x
+= 2\textstyle\int_0^1 \tfrac{x^2}{2}\,dx @@ 
+\htmlClass{new}{= \tfrac13} @@ a third of the rail
+  </pre>
+  <p data-pid="51fa2e">In a square field of side one, the distance is the root of a sum of two squares, and the root makes the integral hard. Its square is easy: each difference along a side has average 0 and spread 1/12 + 1/12 = 1/6, by 30g’s spreads of independent parts, so the average squared distance is 1/6 + 1/6 = 1/3.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two points in a square, and in a disc">
+E\big[(X_1 - X_2)^2 + (Y_1 - Y_2)^2\big] = \tfrac16 + \tfrac16 = \tfrac13 @@ spreads add (30g3)
+E\,(\text{distance}) \le \sqrt{1/3} \approx 0.577 @@ average of a root at most the root of the average
+\text{square: } E\,(\text{distance}) \approx 0.5214 @@ by turning-angle integrals
+\htmlClass{new}{\text{disc of radius } r:\ \tfrac{128}{45\pi}\,r \approx 0.905\,r} @@ 
+  </pre>
+  <p data-pid="61ad77">The bound in the second line holds because the spread of the distance, its average square less its average squared, is never negative (30g2). The exact square and disc values come from the same double integral, set up in turning angle and distance from a point; the working is long, and the values are quoted. From here on, the <i>mean gap</i> of a region is the average distance between two points dropped evenly and independently in it.</p>
+  <p data-pid="5cf8d7">Mean-gap technique: <b>the mean gap of a region is the double integral of the distance over all pairs of points, divided by the region’s size squared; along a segment of length one it is ⅓, and in any region the average squared distance is twice the sum of the spreads of one point’s coordinates, which bounds the mean gap from above by its root.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat4.4.1</span><span class="ph understand">understand</span>How is the average distance between two random points in a region set up as an integral, and why is the average squared distance easier to find?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat45">
+  <h2 class="sthead"><span class="stno">30stat45</span>Three Rules, Three Average Chords</h2>
+  <p data-pid="99f9db">21math3 showed three honest rules for “a random chord” giving three chances of beating the side of the triangle with equal sides. With densities (30m1) each rule gives a whole chance pattern for the chord’s length, and so an average length. Take a circle of radius r; a chord whose middle is p from the centre has length 2√(r² − p²) (18a4).</p>
+  <pre class="lines" data-k="ember" data-label="this page: average chord, rule by rule">
+\text{ends even: } \tfrac1\pi\textstyle\int_0^\pi 2r\sin\tfrac{\phi}{2}\,d\phi = \tfrac{4r}{\pi} @@ φ the angle between ends
+\text{middle even on a radius: } \tfrac1r\textstyle\int_0^r 2\sqrt{r^2 - p^2}\,dp @@ 
+= \tfrac2r \cdot \tfrac{\pi r^2}{4} = \tfrac{\pi r}{2} @@ a quarter disc (21n3)
+\text{middle even in the disc: } \textstyle\int_0^r 2\sqrt{r^2 - p^2}\,\tfrac{2p}{r^2}\,dp @@ p has density 2p/r²
+\htmlClass{new}{= \tfrac{4r}{3}} @@ by substitution (21n)
+  </pre>
+  <p data-pid="2e74c4">The averages are about 1.27r, 1.57r and 1.33r. The rules differ not only at one cut but in the whole pattern of lengths. In the third rule the middle’s distance from the centre has density 2p/r², because a ring of radius p and width h holds a share 2ph/r² of the disc. From here on, the <i>rule’s density</i> is the density a dropping rule gives to the quantity being asked about.</p>
+  <p data-pid="52d3a9">Which rule matches a real process is a question of fact. Straws thrown from a height onto a drawn circle follow the second rule (21math3). One argument picks it as the only rule whose chances do not change when the circle is moved or rescaled: a rule that a circle drawn anywhere on the floor would see the same way.</p>
+  <p data-pid="efeaf7">Rule-density technique: <b>a dropping rule fixes a whole chance pattern for every quantity, not one chance; change the rule and the density of the quantity changes, and with it every chance and average found from it, so every answer about a random object must carry its rule.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat4.5.1</span><span class="ph understand">understand</span>Why does a different rule for choosing a random object change not just one chance but every average found from it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat46">
+  <h2 class="sthead"><span class="stno">30stat46</span>Bent Needles Cross Just as Often</h2>
+  <p data-pid="b29b2d">Sarah’s needle of 21math2 crossed a crack with chance 2ℓ/(πd), for ℓ no more than d. Mike bends a length of stiff wire into a noodle of any shape and drops it on the same boards. A bent wire can cross several cracks at once, so ask for the average number of crossings.</p>
+  <p data-pid="d8c9bd">Cut the noodle into many short straight pieces. The number of crossings of the whole is the sum of the crossings of the pieces, so its average is the sum of their averages (30g1), even though the pieces are tied together. Each short piece is a short needle, dropped evenly, with average crossings 2/(πd) times its length. So the average depends only on the total length.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the noodle’s average">
+E\,(\text{crossings}) = c \cdot L @@ averages add over pieces (30g1)
+\text{a ring of diameter } d:\ L = \pi d @@ it always crosses exactly twice
+c \cdot \pi d = 2,\ \ c = \tfrac{2}{\pi d} @@ 
+\htmlClass{new}{E\,(\text{crossings}) = \tfrac{2L}{\pi d}} @@ any shape, any length
+  </pre>
+  <p data-pid="2af844">The ring settles the constant without an integral, and it agrees with the needle: a short needle crosses at most once, so its chance of crossing is its average number of crossings, 2ℓ/(πd). A needle longer than the boards is a noodle too: it crosses 2ℓ/(πd) times on average, though its chance of crossing at least once is smaller than that.</p>
+  <p data-pid="bfe3ba">Noodle technique: <b>a rigid curve of length L dropped evenly on boards of width d crosses the cracks 2L/(πd) times on average, whatever its shape, because the average count adds over short pieces and a circle of diameter d always crosses exactly twice; for a curve that can cross at most once, the average is the chance of crossing.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat4.6.1</span><span class="ph understand">understand</span>Why does the average number of crossings of a dropped curve depend only on its length, and how does a circle fix the constant?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30stat47">
+  <h2 class="sthead"><span class="stno">30stat47</span>Moves to Watch Out For</h2>
+  <p data-pid="bfa9cc">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{each waits a quarter, so they meet with chance } \tfrac12\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the band is the square less two corner triangles: 7/16 (30stat41)
+\text{coin clean with chance } \tfrac{s - D}{s}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the centre must clear all four sides: square the share (30stat42)
+\text{three points in a half: } 3 \cdot \tfrac12\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; each of the other two must land in the leader’s half: (½)² per case (30stat43)
+E\,(\text{distance}) = \sqrt{E\,(\text{distance}^2)}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the root of the average squared distance is only an upper bound (30stat44)
+\text{the average random chord is } \tfrac{4r}{3}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; that is one rule; ends even give 4r/π, a radius πr/2 (30stat45)
+\text{bent wire: average crossings need its shape}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; legal, but averages add over pieces: only the length counts (30stat46)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·stat4.7.1</span><span class="ph understand">understand</span>Which move above gives an average for a random object without saying how the object was chosen, and which footing catches it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">30·stat4.8.1</span><span class="tagq">do</span>Two arrivals are dropped evenly in a window, but only the first agrees to wait. Find the chance they meet as a share of the square, and compare it with the case where both wait.</div>
+  <div class="chq"><span class="chid">30·stat4.8.2</span><span class="tagq">make</span>Make up a grid of cells of another shape and a shape to drop on it, find the region where the dropped shape’s centre keeps it clear of every edge, and find the chance it lands clear.</div>
+  <div class="chq"><span class="chid">30·stat4.8.3</span><span class="tagq">converse</span>Every curve of a given length has the same average number of crossings. Decide whether two curves with the same average must have the same chance of crossing at least once, and give a reason.</div>
+  <div class="chq"><span class="chid">30·stat4.8.4</span><span class="tagq">edge</span>Say what the chance that all points on a circle lie in some half does as the number of points grows, and what happens when there are only two.</div>
+  <div class="chq"><span class="chid">30·stat4.8.5</span><span class="tagq">open</span>For a random chord, one rule is picked out by asking that chances not change when the circle is moved or rescaled. Say what such an argument needs for other random objects, and where you would expect it to give no answer.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r30stat3.html">← 30·stat3 · when does one statistic tell you nothing about another?</a><a href="r30stat5.html">30·stat5 · how do you draw an honest range? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="bb3b9b">Chance as a share of area is <b>geometric probability</b> (21math). The meeting is the <b>meeting problem</b>, or rendezvous problem. The coin on tiles is the <b>clean tile problem</b>, in French <i>franc-carreau</i>. Three points on a circle in a half is a case of <b>Wendel’s</b> result on points in a half-sphere; a blunt triangle is <b>obtuse</b>, and a random triangle with no stated rule is <b>Lewis Carroll’s pillow problem</b>. The mean gap is the <b>mean line segment length</b>; the bound by the root uses <b>Jensen’s inequality</b>. The three chord rules are <b>Bertrand’s paradox</b>, and the rule unchanged by moving and rescaling comes from Jaynes’s <b>principle of maximum ignorance</b>, or method of transformation groups. The noodle is <b>Buffon’s noodle</b>; the same idea gives <b>Barbier’s</b> result that every curve of constant width d has length πd, and counting crossings to find a length is the <b>Cauchy-Crofton formula</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="fc7493">Georges-Louis Leclerc, Comte de Buffon, posed the clean tile game and the needle to the Paris Academy in 1733 and printed them in 1777. Joseph-Émile Barbier gave the noodle argument and the length of curves of constant width in 1860. Joseph Bertrand set out the chord paradox in 1889. Charles Dodgson, as Lewis Carroll, asked for the chance that a random triangle is obtuse in his Pillow Problems of 1893. James Wendel found the chance that random points on a sphere lie in a half in 1962. Edwin Jaynes defended the radius rule in 1973.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

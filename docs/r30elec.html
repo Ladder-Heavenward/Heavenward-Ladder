@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30·elec · How Faint a Signal Can Still Be Found?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r30econ9.html">← 30·econ9 how likely is one vote to decide it?</a><a href="r30eng2.html">next: 30·eng2 how do you find the best shape? →</a></p>
+  <div class="tags"><span class="tag vcls">radio and antennas</span><span class="tag elec">30·elec · electrical engineering</span></div>
+  <h1>How Faint a Signal Can Still Be Found?</h1>
+  <p data-pid="85e2b8">How faint a signal can still be found? Every receiver hisses. 21meas103 read a resistor’s hiss as a temperature and 17space63 set a spacecraft’s bit rate against it; this page asks how faint a signal can be and still be found through it. It adds the noise of a current to a resistor’s hiss, follows noise down a chain of amplifiers and along a cable of many spans, sets a radar threshold that keeps its false alarms fixed when the noise changes, weighs doubtful echoes near a predicted place, and adds faint returns along every path before deciding. Rung 30’s spreads, bells and exponential waits do the work.</p>
+  <p class="gesture" data-pid="1c1262">Noise is a spread, and independent spreads add. So mean squares add, not sizes; noise added late counts for less by all the gain ahead of it; noise carried along a route grows with every span unless the signal is decided afresh. A threshold is a chance of false alarm, and it must follow the noise it is set against. When one look is too faint, add looks, so the signal grows as their number and the noise as its square root.</p>
+</header>
+
+<section class="class step" data-step="30elec1">
+  <h2 class="sthead"><span class="stno">30elec1</span>Hiss and Shot Noise, Added as Squares</h2>
+  <p data-pid="ed6454">Claire’s light meter passes a photodiode’s current of 1 µA through a 10 kΩ resistor and reads the voltage across it over a band of 10 kHz, at 290 K. The resistor hisses by 21meas103’s law. The current wobbles too: it is a stream of separate electrons arriving at random. Cut a short time τ into many tiny slices, each holding one electron with a small chance or none; each slice’s spread is about its chance, and spreads add (30g3), so the count’s spread is about its average.</p>
+  <pre class="lines" data-k="ember" data-label="any current: electrons in a short time τ">
+N:\ \text{average } I\tau/q,\ \text{spread} \approx I\tau/q @@ many rare arrivals (30g3)
+\text{current } qN/\tau:\ \text{spread } qI/\tau @@ scale by q/τ (30g2)
+\htmlClass{new}{\tau = 1/(2B):\ \overline{i^2} = 2qIB} @@ a band of B hertz
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s meter">
+\overline{v_R^2} = 4kTRB \approx 1.6 \times 10^{-12}\ \text{V}^2 @@ hiss (21meas103)
+\overline{v_S^2} = 2qIB\,R^2 \approx 0.32 \times 10^{-12}\ \text{V}^2 @@ shot noise, through R
+\htmlClass{new}{\sqrt{1.92 \times 10^{-12}} \approx 1.39\ \mu\text{V}} @@ mean squares add (30g3)
+  </pre>
+  <p data-pid="729c43">That a band of B hertz averages over about 1/(2B) seconds is carried by rung 32’s sums of turnings. From here on, <i>shot noise</i> is the wobble of a current made of separate charges arriving at random. Because mean squares add, the larger noise rules: here the total is only 9% above the hiss alone. The two are equal when 2qI = 4kT/R, that is, when the current drops 2kT/q across the resistor, about 50 mV at room warmth.</p>
+<div class="eqline c6" data-tex="IR = 2kT/q \approx 50\ \text{mV}"></div>
+  <p data-pid="5a355f">Noise-sum technique: <b>a resistor’s hiss has mean square 4kTRB and a current I of separate charges q has shot noise of mean square 2qIB, each growing with the band B; independent noises add as mean squares, not as sizes, so the total is the square root of the sum of the squares, and the shot noise passes the hiss of a resistor R once the current drops more than 2kT/q across it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·elec.1.1</span><span class="ph understand">understand</span>Why do independent noises add as mean squares and not as sizes, and when does the noise of a current pass the hiss of the resistor it flows through?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30elec2">
+  <h2 class="sthead"><span class="stno">30elec2</span>Noise Figure and the Order of Stages</h2>
+  <p data-pid="19cdb2">Jean’s station for weather pictures has an aerial on the roof, 6 dB of cable down to the receiver, and a receiver whose own noise puts it 8 dB above an ideal one. She can add an amplifier of gain 20 dB whose noise puts it 1 dB above ideal. Should it go at the mast or beside the receiver? From here on, a stage’s <i>noise factor</i> F is its signal-to-noise ratio in over its ratio out, with the input at the standard 290 K; ten times its log is the <i>noise figure</i>. A stage adds noise that, referred back to its own input, is (F − 1) kT₀B, and to refer it to the chain’s input, divide by all the gain ahead of it.</p>
+  <pre class="lines" data-k="ember" data-label="any chain of stages">
+F = F_1 + \tfrac{F_2 - 1}{G_1} + \tfrac{F_3 - 1}{G_1 G_2} + \cdots @@ each extra over the gain before it
+\text{a cable of loss } L:\ G = 1/L,\ F = L @@ at 290 K
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: amplifier at the mast or at the receiver">
+\text{mast: } 1.26 + \tfrac{2.98}{100} + \tfrac{5.31}{100 \times 0.251} = 1.50 @@ 1.8 dB
+\text{receiver: } 3.98 + \tfrac{0.26}{0.251} + \tfrac{5.31}{0.251 \times 100} = 5.22 @@ 7.2 dB
+\htmlClass{new}{\text{the mast wins by } 5.4 \text{ dB}} @@ 
+  </pre>
+  <p data-pid="f8d2ad">Now the budget. The floor of 21meas113 in the band of 40 kHz, plus the chain’s figure, plus the 10 dB of signal over noise the decoder needs, is the faintest signal the station can use; the signal that arrives, by 17space63’s sum, less that, is the margin. Noise-figure technique: <b>give each stage a noise factor, its signal-to-noise ratio in over out with the input at 290 K; a chain’s factor is the first stage’s plus each later stage’s factor less 1 over all the gain ahead of it, so a low-noise stage of high gain goes first and any loss ahead of it adds straight to the figure; the faintest usable signal is −174 dBm plus ten times the log of the band in hertz, plus the figure, plus the ratio the decoder needs, and the margin is what arrives less that.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: the margin, amplifier at the mast">
+-174 + 46 + 1.8 + 10 = -116.2\ \text{dBm} @@ floor (21meas113), figure, need
+\htmlClass{new}{-113 - (-116.2) = 3.2\ \text{dB}} @@ the margin, −113 dBm arriving
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·elec.2.1</span><span class="ph understand">understand</span>Why does the first stage of a receiving chain set most of its noise figure, and how does the noise figure enter the faintest signal a link can use?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30elec3">
+  <h2 class="sthead"><span class="stno">30elec3</span>Amplify or Regenerate Along a Route</h2>
+  <p data-pid="42915e">Terry plans a cable 40 spans long under the sea. Each span loses so much that the signal must be restored at its end. An amplifier enlarges what arrives, the noise picked up so far with it, and adds its own; a regenerator decides each bit afresh and sends a clean new one. Bits are sent as two levels, and an error comes when the noise pushes a level across the halfway mark between them.</p>
+  <p data-pid="2971ab">Each amplified span adds the same noise power, so after n spans the noise is n times one span’s and the signal-to-noise ratio is 10 log n decibels down: the distance from level to mark, counted in widths of the noise, shrinks by √n. With regenerators every span starts clean, and the chance of an error somewhere is at most n times one span’s (30l2).</p>
+  <pre class="lines" data-k="ember" data-label="this page: twelve widths from level to mark on one span">
+\text{one span: } P(Z > 12) \approx 2 \times 10^{-33} @@ the bell’s tail (30m3)
+4 \text{ amplified: } 12/\sqrt4 = 6,\ P \approx 10^{-9} @@ 6 dB down
+9 \text{ amplified: } 12/3 = 4,\ P \approx 3 \times 10^{-5} @@ 9.5 dB down
+\htmlClass{new}{\text{amplify 4 spans, then regenerate}} @@ errors near 10⁻⁹ a section
+  </pre>
+  <p data-pid="db94be">From here on, a <i>regenerator</i> decides every bit and sends it anew, and an <i>amplifier</i> only enlarges what arrives. Ten sections of four amplified spans, each ending in a regenerator, give about ten times one section’s errors, near 10⁻⁸ for the whole cable, with ten regenerators in place of forty. Amplify-or-regenerate technique: <b>along n amplified spans the noise adds, so the signal-to-noise ratio falls by 10 log n decibels and the distance from level to mark in widths falls by √n; along n regenerated spans only the small error chances add, about n times one span’s; so amplify for as many spans as keep one section’s errors within the limit, then regenerate, trading the cost of regenerators against the errors.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·elec.3.1</span><span class="ph understand">understand</span>Why does noise build up along a chain of amplifiers but not along a chain of regenerators, and how is the number of amplified spans between regenerators chosen?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30elec4">
+  <h2 class="sthead"><span class="stno">30elec4</span>A Threshold That Follows the Noise</h2>
+  <p data-pid="b1bcb3">Evita watches a harbour radar for small boats among the echoes of the waves. Each range cell returns a power. With no boat there, it is noise, and its power has 30m2’s exponential chance, P(X > t) = e^(−t/μ), with μ the average noise power. A fixed threshold at 13.8 μ gives a false alarm in a cell once in a million looks, until the sea gets up.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a fixed threshold when the sea rises">
+P(X > 13.8\mu) = e^{-13.8} \approx 10^{-6} @@ exponential tail (30m2)
+\text{noise doubles: } e^{-13.8/2} \approx 10^{-3} @@ 
+\htmlClass{new}{\text{a thousand times the false alarms}} @@ 
+  </pre>
+  <p data-pid="4e69fb">So the threshold must follow the noise. From here on, a <i>following threshold</i> averages the powers of the 16 cells around the cell under test and sets the threshold at a multiple α of that average. Its false-alarm chance does not depend on μ at all, since the cell and the average both scale with μ, and 30j2’s average-function gives it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the false-alarm chance, 16 neighbours">
+E\,e^{-sX} = 1/(1 + s\mu) @@ exponential X
+P(X > \alpha \bar Y) = E\,e^{-\alpha \bar Y / \mu} @@ given the neighbours (30m2)
+= (1 + \alpha/16)^{-16} @@ independent cells multiply (30j2)
+\htmlClass{new}{10^{-6}:\ \alpha \approx 21.9} @@ against 13.8 with μ known
+  </pre>
+  <p data-pid="b2fbcb">The price of not knowing the noise is the higher multiple, 21.9 against 13.8, about 2 dB: a boat must return 2 dB more to be seen. More neighbours lower the price, since (1 + α/N)^(−N) heads to e^(−α) as N grows (17e3); but far neighbours no longer share the cell’s noise, and a second boat among them lifts the threshold. Following-threshold technique: <b>set the threshold at a multiple of the average power of the neighbouring cells, so that it scales with the noise and the false-alarm chance stays fixed; for exponential noise and N neighbours that chance is (1 + α/N)^(−N), and the multiple needed exceeds the one for known noise by a loss that shrinks as N grows.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·elec.4.1</span><span class="ph understand">understand</span>Why does a fixed threshold give more false alarms when the noise rises, and how does a threshold set from neighbouring cells keep the false-alarm chance fixed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30elec5">
+  <h2 class="sthead"><span class="stno">30elec5</span>Weighing the Echoes Near the Prediction</h2>
+  <p data-pid="3765f3">Evita’s radar now follows a sailing boat with 24nav2’s two-share tracker, which predicts where the next echo should be. On this sweep two echoes come up near the prediction: one from the boat and one, perhaps, from a wave. From here on, the <i>gate</i> is the circle round the prediction, a few widths of its doubt in radius, outside which echoes are ignored. With a radius of 3 widths, the boat’s own echo falls outside with chance e^(−4.5), about 1% (30nav4).</p>
+  <p data-pid="1fd175">Inside the gate, weigh each echo by its chance of being the boat, by 30f3’s turn-around: in proportion to the bell’s height at its miss, e^(−d²/2) for a miss of d widths, against a fixed weight b for “none of these is the boat”, set by how often the boat’s echo is lost and how thick the wave echoes are. Then move the track by the weighted average miss, with “none” counting as a miss of 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: echoes 1 width ahead and 2 behind, b = 0.1">
+e^{-1/2} \approx 0.607,\ e^{-2} \approx 0.135 @@ bell heights at the misses
+\text{weights: } 0.72,\ 0.16,\ 0.12 @@ scaled to total 1; the last is none
+\htmlClass{new}{\text{miss used: } 0.72 - 2 \times 0.16 = 0.40} @@ widths ahead
+  </pre>
+  <p data-pid="f80e14">The track is no longer sure which echo was the boat, so its doubt is widened by the spread of the misses about the one used. When two boats come close their gates overlap: list every way of giving each echo to at most one boat, weigh each way by the product of its heights, and give each pairing of boat and echo the summed weight of the ways that use it. Weighted-echo technique: <b>gate the echoes within a few widths of the predicted place; weigh each by its chance of being the one followed, in proportion to the bell’s height at its miss, against a weight for none of them; move the track by the weighted average miss and widen its doubt by the spread of the misses; when tracks share echoes, weigh the joint ways of sharing, each echo going to at most one track.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·elec.5.1</span><span class="ph understand">understand</span>Why is it safer to move a track by a weighted average of the echoes near its prediction than by the nearest echo alone, and how are the weights set?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30elec6">
+  <h2 class="sthead"><span class="stno">30elec6</span>Adding Faint Returns Before Deciding</h2>
+  <p data-pid="d1244b">A small dinghy far out returns, on each sweep, a power only equal to the average noise, so no threshold can pick it out of one sweep without drowning in false alarms. But it moves steadily, so its echoes over 16 sweeps lie along one line of cells. Add the powers along that line: the dinghy’s part adds 16 times, while the noise’s average grows 16 times and its width only 4 times (30g3).</p>
+  <pre class="lines" data-k="ember" data-label="this page: 16 sweeps, the dinghy’s power equal to μ">
+\text{one sweep: } \mu \text{ above, width } \mu @@ exponential: width equals average
+16 \text{ sweeps: } 16\mu \text{ above, width } 4\mu @@ spreads add (30g3)
+\htmlClass{new}{\text{from one width above to four}} @@ √16
+  </pre>
+  <p data-pid="d4b4c3">Nobody knows the dinghy’s line, so the sums are taken along every line it might follow: every start cell, every speed, every heading. From here on, <i>adding before deciding</i> means summing along every candidate path and only then setting one threshold on the sums. With a million paths there are a million chances of a false peak, so the threshold is set by the chance that at least one crosses (30l2), with the bell (30j3) for each sum.</p>
+  <p data-pid="c39214">Add-then-decide technique: <b>when a return is too faint to cross a threshold in one look, sum the looks along every path a mover could follow, so its part grows as the number of looks n while the noise’s width grows only as √n; then set the threshold on the sums high enough that the chance of any false path crossing stays within the limit; the gain is √n in widths, paid for in computing over every path and in a threshold raised for their number.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·elec.6.1</span><span class="ph understand">understand</span>How does adding looks along a path before deciding let a return too faint for one look be found, and what does searching many paths cost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30elec7">
+  <h2 class="sthead"><span class="stno">30elec7</span>Moves to Watch Out For</h2>
+  <p data-pid="55a4aa">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{two noises: total size } v_1 + v_2\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; independent noises add as mean squares, so the total is √(v₁² + v₂²) (30elec1)
+\text{amplifier after the cable: same figure}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; each stage’s extra is divided by the gain before it, so the cable’s loss ahead of the amplifier adds straight to the figure (30elec2)
+n \text{ amplified spans: } n \text{ times one span’s errors}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; amplified spans add noise and cut the widths by √n; only regenerated spans add errors (30elec3)
+\text{fixed threshold, fixed false alarms}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the false-alarm chance e^(−t/μ) moves with the noise μ (30elec4)
+\text{take the nearest echo in the gate}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a wave echo nearer than the boat’s pulls the track off; weigh every echo instead (30elec5)
+\text{sum the looks, keep one look’s threshold}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the threshold is set after summing, raised for the number of paths searched (30elec6)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·elec.7.1</span><span class="ph understand">understand</span>Which move above adds the sizes of noises where their mean squares should be added, and what does the correct sum give?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">30·elec.8.1</span><span class="tagq">do</span>Find the total noise across a resistor that carries a current, from its hiss and its shot noise, and say which of the two rules and why.</div>
+  <div class="chq"><span class="chid">30·elec.8.2</span><span class="tagq">make</span>Make a chain of three stages of your own, with gains and noise figures, and put them in the order that gives the chain the lowest noise figure.</div>
+  <div class="chq"><span class="chid">30·elec.8.3</span><span class="tagq">converse</span>A threshold set at a multiple of the neighbours’ average keeps the false-alarm chance fixed whatever the noise level. Must every threshold that does so be built from the neighbours’ average? Find another rule that also keeps it fixed.</div>
+  <div class="chq"><span class="chid">30·elec.8.4</span><span class="tagq">edge</span>What should the weighted-echo technique do when the gate holds no echo at all, and what happens to the track’s doubt over several such sweeps?</div>
+  <div class="chq"><span class="chid">30·elec.8.5</span><span class="tagq">open</span>How should a long route mixing amplified and regenerated spans be laid out to reach a given error at least cost, when the spans’ losses and the regenerators’ costs differ from place to place? Say what you would need to know, and how far a rule can settle it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r30econ9.html">← 30·econ9 · how likely is one vote to decide it?</a><a href="r30eng2.html">30·eng2 · how do you find the best shape? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="6b3e68">A resistor’s hiss is <b>thermal noise</b> or <b>Johnson-Nyquist noise</b>, and the noise of separate charges is <b>shot noise</b>; adding as mean squares is adding <b>in quadrature</b>, or the <b>root sum square</b>. The noise factor and noise figure keep those names; 290 K is the <b>standard noise temperature</b> T₀, and the chain rule is the <b>Friis formula</b> for noise. The faintest usable signal is the receiver’s <b>sensitivity</b>, and the sum of gains and losses the <b>link budget</b>, leaving the <b>link margin</b>. An amplifier along a cable is a <b>repeater</b>, and a regenerator a <b>regenerative repeater</b>, which reamplifies, reshapes and retimes (<b>3R</b>); the error share is the <b>bit error ratio</b>, and the distance from level to mark in widths is the <b>Q factor</b>. Optical amplifiers on fibre are often <b>erbium-doped fibre amplifiers</b>. A following threshold is <b>constant false alarm rate</b> (CFAR) detection, the averaging kind <b>cell-averaging CFAR</b>, and the extra multiple the <b>CFAR loss</b>; the neighbours are <b>reference cells</b>, and ranking them in place of averaging gives <b>order-statistic CFAR</b>. The gate is a <b>validation gate</b>; weighing echoes is the <b>probabilistic data association filter</b> (PDAF), and weighing joint sharings the <b>joint probabilistic data association filter</b> (JPDA). Taking the nearest echo is <b>nearest-neighbour association</b>, and adding before deciding is <b>track-before-detect</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="bd5b1c">Walter Schottky predicted shot noise in 1918. John B. Johnson measured the hiss of resistors and Harry Nyquist explained it, at Bell Laboratories, in 1928. Harald Friis defined the noise figure and gave the chain rule in 1944. The first telephone cable across the Atlantic, in 1956, carried amplifying repeaters on the sea floor; regenerative repeaters came into wide use with digital telephone lines in the early 1960s, and erbium-doped fibre amplifiers, shown by David Payne’s group and by Emmanuel Desurvire and colleagues in 1987, brought amplified spans back to fibre cables in the 1990s. H. M. Finn and R. S. Johnson described the cell-averaging threshold in 1968. Yaakov Bar-Shalom and Edison Tse gave the probabilistic data association filter in 1975, and the joint form followed with Thomas Fortmann and Molly Scheffe about 1980. Track-before-detect grew through the 1980s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

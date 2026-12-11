@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>22·nav3 · How Do You Search for Something Lost?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r22nav2.html">← 22·nav2 which flat map keeps what?</a><a href="r22stat2.html">next: 22·stat2 why are some boxes always empty? →</a></p>
+  <div class="tags"><span class="tag vcls">sea navigation</span><span class="tag nav">22·nav3 · navigation</span></div>
+  <h1>How Do You Search for Something Lost?</h1>
+  <p data-pid="263682">How do you search for something lost? A dinghy adrift somewhere in a stretch of sea, a marker buoy dropped over the side at night, an outboard motor on a murky lake bed, a dog gone down one of three paths. Each must be found with the least running, swimming or walking. What makes it hard is that the searcher sees only a narrow strip, the water moves the thing while the search goes on, and sometimes even the direction is unknown. This page lays strips side by side at a set spacing, grows a square or a ring outward from the best guess, moves that guess with the current and the wind, turns a ship back down its own track, and bounds a search whose direction is unknown by 15i’s geometric sums and 22a’s limits. It leans on 21nav4’s vectors, 20nav1’s sum of turns and 17comp21’s doubling.</p>
+  <p class="gesture" data-pid="e6ade0">A searcher sweeps a strip as wide as the distance it can see on both sides. Lay the strips edge to edge: the area searched each hour is the speed times the spacing, and any gap between strips is a chance of a miss. Start where the thing most likely is and grow outward; move the start with everything that moves the thing; and when even the direction is unknown, go out and back by a growing factor, so the wasted walk is a geometric sum and stays a fixed multiple of the true distance.</p>
+</header>
+
+<section class="class step" data-step="22nav31">
+  <h2 class="sthead"><span class="stno">22nav31</span>Strips Laid Side by Side</h2>
+  <p data-pid="4a383e">A lifeboat searches for a drifting dinghy somewhere in a box of sea 12 nautical miles by 8. In this weather the crew would see the dinghy anywhere within half a mile either side of the boat. From here on, the <i>sweep width</i> is the width of the strip the searcher sees as it moves, here 1 mile, and the <i>track spacing</i> is the distance between neighbouring legs of the search.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the box searched at 10 knots">
+\text{area per hour} = 10 \times 1 = 10 \text{ sq miles} @@ speed times spacing
+\text{box} = 12 \times 8 = 96 \text{ sq miles} @@ 
+8 \text{ legs of } 12 + 7 \text{ steps of } 1 = 103 \text{ miles} @@ legs along the long side
+\htmlClass{new}{103 \div 10 \approx 10.3 \text{ hours}} @@ 
+  </pre>
+  <p data-pid="bb874f">If the spacing is wider than the sweep width, a gap of water between each pair of strips is never seen. With the dinghy as likely to be in one place in the box as another, the share of the box in the gaps is the chance it is missed. The legs may run along the long side of the box, or across it, with the pattern creeping along the box from the end where the dinghy most likely is, so that end is searched first.</p>
+  <pre class="lines" data-k="ember" data-label="this page: spacing twice the sweep width">
+\text{seen share} = \tfrac{1}{2} @@ sweep width over spacing
+\htmlClass{new}{\text{chance of a miss} = 1 - \tfrac12 = \tfrac12} @@ if seen whenever inside a strip
+  </pre>
+  <p data-pid="344e23">Track technique: <b>a searcher sees a strip as wide as its sweep width, so legs laid at a track spacing cover an area each hour of speed times spacing, and the time to search an area is its size over that rate plus the turns; when the spacing exceeds the sweep width the seen share is their ratio and the rest is a chance of a miss; lay the legs along the area, or across it and creeping from the likeliest end.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·nav3.1.1</span><span class="ph understand">understand</span>Why is the area a searcher covers each hour its speed times the track spacing, and what does a spacing wider than the sweep width cost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22nav32">
+  <h2 class="sthead"><span class="stno">22nav32</span>A Square That Grows From the Best Guess</h2>
+  <p data-pid="a41700">Randy’s boat reaches the spot where a small raft was last seen, and the raft is likely close by. He starts at that spot. From here on, the <i>datum</i> is the best guess of where the lost thing is now. He runs one spacing, turns 90° to the same side, one spacing, turns, two spacings, turns, two, then three, three, and so on: the legs grow by one spacing every two turns.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the square after twelve legs, spacing ½ mile">
+\text{legs}:\ S, S, 2S, 2S, \dots, 6S, 6S @@ 
+\text{track} = 2S(1 + 2 + \cdots + 6) = 42\,S = 21 \text{ miles} @@ one to six, twice
+\text{square about } 6S = 3 \text{ miles across} @@ 
+\htmlClass{new}{\text{track} \times S = 10.5 \approx 9 \text{ sq miles}} @@ the strips tile the square, with a little overlap
+  </pre>
+  <p data-pid="cc9f61">Each new pair of legs lies one spacing outside the last, so the strips lie edge to edge and the square grows evenly, the likeliest water searched first. Another start suits a thing that is very close: run out from the datum, turn 120°, run across, turn 120° and run back through the datum and out the far side; three such triangles, 360° of turns each (20nav1), cross the datum again and again.</p>
+  <p data-pid="1dd1ac">Expanding-square technique: <b>from the datum, fly legs of one, one, two, two, three, three spacings and so on, turning the same way each time, so that each pair of legs lies one spacing outside the last and the strips tile a square that grows from the likeliest place; after legs up to k spacings the track is k(k + 1) spacings long and the square about k spacings across; when the thing is very close, legs out and back through the datum at 120° turns search it many times.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·nav3.2.1</span><span class="ph understand">understand</span>Why must the legs of a growing square lengthen by one track spacing every two turns, and why does the search start at the datum?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22nav33">
+  <h2 class="sthead"><span class="stno">22nav33</span>The Datum Drifts</h2>
+  <p data-pid="a6abbd">Sarah plans the search for a dinghy last seen four hours ago. The current runs 1.5 knots toward the east. The wind pushes the dinghy through the water at 0.5 knots toward the south. From here on, <i>leeway</i> is that push of the wind through the water.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four hours of drift">
+\text{current}:\ 4 \times 1.5 = 6 \text{ miles east} @@ 
+\text{leeway}:\ 4 \times 0.5 = 2 \text{ miles south} @@ 
+\sqrt{6^2 + 2^2} \approx 6.32 \text{ miles} @@ vectors added (21nav4)
+\htmlClass{new}{\text{datum on } 090^\circ + 18.4^\circ = 108.4^\circ} @@ tan backwards (21m2)
+  </pre>
+  <p data-pid="052b3e">The search boat is in the same water, so a pattern steered through the water drifts with the current just as the dinghy does; only the leeway still separates them. And the datum is never exact: the doubt in the current and the wind grows a circle of doubt round it with every hour (16nav), so a late search must cover a wider area at the same spacing.</p>
+  <p data-pid="fd3573">Drift technique: <b>move the datum from the last known place by the sum of the current’s drift and the wind’s leeway over the time since, added as vectors; a pattern steered through the water already drifts with the current, so only leeway needs allowing for; and widen the area with time, since the doubt in the drift grows with every hour.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·nav3.3.1</span><span class="ph understand">understand</span>Why does a search pattern steered through the water already allow for the current but not for the leeway, and why must a later search cover a wider area?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22nav34">
+  <h2 class="sthead"><span class="stno">22nav34</span>Back Down Your Own Track</h2>
+  <p data-pid="333490">In a night drill, Mike’s crew throws a marker buoy over the side and he must bring the ship back along the line it has just run, where the buoy floats. He puts the helm hard over toward the side the buoy went. When the heading has changed by 60°, he puts the helm hard over the other way and holds it until the ship heads back the way it came.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the turns, added">
++60^\circ \text{ then } -240^\circ @@ starboard plus, port minus (20nav1)
+\htmlClass{new}{+60^\circ - 240^\circ = -180^\circ} @@ the reverse heading
+  </pre>
+  <p data-pid="2f8208">The heading sum only shows that the ship ends facing back; it is the place that matters. The first turn carries the ship off to one side; the long turn the other way carries it back across, and starting the reversal at the right moment cancels the sideways offset, so the ship comes out on its old track heading back. For many ships that moment is about 60°, but it depends on the ship and is found by trial.</p>
+  <p data-pid="4cc754">Reverse-track technique: <b>to return along your own track, turn hard to one side through a set angle, then hard the other way until the heading has reversed; the turns add to 180°, and the set angle, found by trial for each ship, is the one at which the second turn cancels the sideways offset of the first, so the ship comes out on its own track heading back.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·nav3.4.1</span><span class="ph understand">understand</span>Why does a sum of turns show that the ship ends heading back, and what else must the set angle get right?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22nav35">
+  <h2 class="sthead"><span class="stno">22nav35</span>Searching the Bottom on a Line</h2>
+  <p data-pid="c411c2">Jean dives for an outboard motor lost in a murky lake, where she can see 2 m either side. A partner holds a line at a weighted centre; Jean swims a circle at the line’s length, then lets the line out and swims again. A circle of radius r sweeps the ring from r − 2 to r + 2 metres, 4 m wide.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three circles at 10 m a minute">
+r = 2,\ 6,\ 10 \text{ m} @@ let out 4 m each time
+\text{seen}:\ \pi \times 12^2 \approx 452 \text{ m}^2 @@ a disc of radius 12
+\text{swum}:\ 2\pi(2 + 6 + 10) \approx 113 \text{ m} @@ arcs on any circle (21j3)
+\htmlClass{new}{452 \div 11.3 \approx 40 \text{ m}^2 \text{ a minute}} @@ speed times 4 m, as footing 1
+  </pre>
+  <p data-pid="20f18b">Each ring, from r − v to r + v, has area π((r + v)² − (r − v)²) = 4πrv, and is swum in 2πr over the speed, so a ring search covers speed times twice the seeing distance each minute, exactly like strips. Letting the line out by more than twice the seeing distance leaves unseen rings, and their share of the disc is the chance of a miss.</p>
+  <p data-pid="fa2312">Straight versions use a rope laid on the bottom between two weights: the diver swims along it, the rope is moved sideways by twice the seeing distance, and the diver swims back, as in footing 1. From a fixed point on a shore, the diver swims arcs on a line instead of whole circles.</p>
+  <p data-pid="e4d132">Ring technique: <b>a diver on a line swimming circles of radius r sees the ring from r − v to r + v, of area 4πrv, so letting the line out by 2v each pass tiles a disc, at a rate of speed times 2v as for strips; a rope moved sideways by 2v gives parallel strips, and arcs from a shore point give half rings; letting out more than 2v leaves gaps whose share is the chance of a miss.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·nav3.5.1</span><span class="ph understand">understand</span>Why does a diver swimming rings on a line cover area at the same rate as a searcher running strips, and what happens if the line is let out too far?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22nav36">
+  <h2 class="sthead"><span class="stno">22nav36</span>Out and Back Along Paths From a Junction</h2>
+  <p data-pid="730a18">Gomez the dog has wandered down one of three paths that meet at a junction, at least one hundred metres out, but nobody knows which path or how far. Evita walks out and back along each path in turn, going out farther each time by a factor r. 17comp21 found that on two paths, doubling keeps the walk within nine times the dog’s distance. What factor suits three paths?</p>
+  <pre class="lines" data-k="ember" data-label="this page: the worst place for the dog, m paths">
+\text{turning points } r^0, r^1, r^2, \dots \text{ in turn} @@ one path after another
+\text{just past } r^k:\ 2(1 + r + \cdots + r^{k+m-1}) + r^k @@ found m trips later
+= \tfrac{2(r^{k+m} - 1)}{r - 1} + r^k @@ the finite sum (15i)
+\htmlClass{new}{\div r^k \to 1 + \tfrac{2r^m}{r - 1}} @@ as k grows, r⁻ᵏ → 0 (22h)
+  </pre>
+  <p data-pid="3d999c">The least value of 2r<sup>m</sup>/(r − 1) comes where its slope is zero (14h), at r = m/(m − 1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the best factor">
+\tfrac{d}{dr}\tfrac{r^m}{r - 1} = \tfrac{r^{m-1}(m(r - 1) - r)}{(r - 1)^2} = 0 @@ the quotient (13i)
+r = \tfrac{m}{m - 1}:\ \ 1 + \tfrac{2m^m}{(m - 1)^{m-1}} @@ 
+m = 2:\ r = 2,\ 1 + 8 = 9 @@ 17comp21
+\htmlClass{new}{m = 3:\ r = 1.5,\ 1 + \tfrac{54}{4} = 14.5} @@ 
+  </pre>
+  <p data-pid="eada71">Junction technique: <b>to search m paths from a junction for a thing at least one unit out, walk out and back along them in turn to turning points that grow by a factor r; the worst place is just past a turning point, and the walk is then at most about 1 + 2r<sup>m</sup>/(r − 1) times the true distance, least at r = m/(m − 1), giving nine for two paths and fourteen and a half for three.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·nav3.6.1</span><span class="ph understand">understand</span>Where is the worst place for the lost thing in an out-and-back search, and why does the factor that grows the turning points depend on the number of paths?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22nav37">
+  <h2 class="sthead"><span class="stno">22nav37</span>Lost in a Forest of Known Shape</h2>
+  <p data-pid="c65118">Terry is lost in a long belt of forest he knows is 1 km wide, but he does not know where in it he stands or which way he faces. A straight walk of any length may run along the belt and never leave it. From here on, a walk is <i>sure</i> if it reaches the edge from every starting place and facing.</p>
+  <p data-pid="781d7d">A walk fails only if some copy of it, slid, turned or flipped (20b), fits inside the forest without touching the edge. So a walk is sure exactly when no copy fits. For a belt of width w, a copy fits when the walk is narrower than w in some direction. So a sure walk must be at least w wide in every direction.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two sides of an equal-sided triangle">
+\text{height } w,\ \text{side } \tfrac{2w}{\sqrt3} @@ right triangles (18a2)
+\text{narrowest across} = \text{the height } w @@ its width in every direction is at least w
+\htmlClass{new}{\text{walk} = \tfrac{4w}{\sqrt3} \approx 2.31\,w} @@ sure
+  </pre>
+  <p data-pid="bc3e74">Walking two sides of an equal-sided triangle of height w is sure, since the walk is as wide in every direction as the whole triangle. A cleverer bent path is a little shorter, about 2.28 w, and is believed to be the shortest.</p>
+  <p data-pid="da2be9">Sure-walk technique: <b>a walk is sure to leave a forest of known shape from every place and facing exactly when no slid, turned or flipped copy of it fits inside the forest; for a belt of width w that means the walk is at least w wide in every direction, and two sides of an equal-sided triangle of height w, 4w/√3 long, are one such walk.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·nav3.7.1</span><span class="ph understand">understand</span>Why is a walk sure to leave a forest exactly when no moved copy of it fits inside, and why can no straight walk be sure in a long belt?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22nav38">
+  <h2 class="sthead"><span class="stno">22nav38</span>Moves to Watch Out For</h2>
+  <p data-pid="9f8ead">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{spacing twice the sweep width, half the time, same chance}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the gaps are never seen: half the area is missed (22nav31)
+\text{square legs } S, 2S, 3S, 4S, \dots\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; grow by one spacing every two turns, or the strips leave gaps (22nav32)
+\text{allow for current on a pattern steered through the water}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the boat drifts with the current too; allow only for leeway (22nav33)
+\text{turns add to } 180^\circ, \text{ so back on the track}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the heading reverses either way; the set angle cancels the offset (22nav34)
+\text{double on three paths as on two}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the best factor is m/(m − 1), one and a half for three (22nav36)
+\text{a long straight walk leaves any forest}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it may run along a belt for ever; a sure walk is wide in every direction (22nav37)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·nav3.8.1</span><span class="ph understand">understand</span>Which move above would steer a search pattern against the current when the searcher already drifts with it, and what is left to allow for?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">22·nav3.9.1</span><span class="tagq">do</span>Choose an area, a sweep width, a track spacing and a speed, and find the time to search it and the chance of a miss.</div>
+  <div class="chq"><span class="chid">22·nav3.9.2</span><span class="tagq">make</span>Make an expanding-square search of your own, list its legs, and draw it to check that its strips tile the square.</div>
+  <div class="chq"><span class="chid">22·nav3.9.3</span><span class="tagq">converse</span>A search that covers every part of an area at least once is sure to find a thing that stays put and is always seen inside a strip. Decide whether a sure search must cover every part, and say what changes if the thing drifts.</div>
+  <div class="chq"><span class="chid">22·nav3.9.4</span><span class="tagq">edge</span>Say what happens to the best growth factor and the bound of an out-and-back search as the number of paths grows very large.</div>
+  <div class="chq"><span class="chid">22·nav3.9.5</span><span class="tagq">open</span>The shortest sure walk out of a belt of forest is believed to be known, but the shortest for many other shapes of forest is not. Choose a shape and say what kind of walk you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r22nav2.html">← 22·nav2 · which flat map keeps what?</a><a href="r22stat2.html">22·stat2 · why are some boxes always empty? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="994a68">The strip width is the <b>sweep width</b>, the distance between legs the <b>track spacing</b>, their ratio the <b>coverage factor</b>, and the chance of finding the <b>probability of detection</b>. The patterns are the <b>parallel track search</b>, the <b>creeping line search</b>, the <b>expanding square search</b> and the <b>sector search</b>. The best guess is the <b>datum</b>, the wind’s push <b>leeway</b>, the current’s carry <b>drift</b>, and the work is <b>search and rescue</b>. The return manoeuvre is the <b>Williamson turn</b>. Underwater, the ring search is the <b>circular search</b>, the rope on the bottom a <b>jackstay search</b>, the arcs from a shore point a <b>pendulum search</b> or <b>arc search</b>; other patterns include the <b>spiral box</b>, <b>ladder</b> and <b>directed</b> searches. The out-and-back search is the <b>linear search problem</b> or <b>cow-path problem</b>, its ratio the <b>competitive ratio</b>, and with many paths the <b>m-ray search</b>. The forest question is Bellman’s <b>lost in a forest problem</b>, and a walk’s least width over all directions is its <b>width</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="804b4c">Bernard Koopman worked out the theory of sweep width and detection in the 1940s, published as Search and Screening. The expanding square and the other patterns are set out in the international search and rescue manual of the sea and air authorities. John Williamson devised his turn in 1943. Richard Bellman posed the lost in a forest problem in 1955 and the linear search problem in 1963; Anatole Beck and others worked on the linear search in the 1960s, and Ricardo Baeza-Yates, Joseph Culberson and Gregory Rawlins found the bound for m paths in 1993. Victor Zalgaller found the short sure walk for a belt of forest in 1961.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

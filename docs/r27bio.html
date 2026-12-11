@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>27·bio · How Does an Age Table Predict the Future?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r27now.html">← 27·now which web page matters most?</a><a href="r27bio2.html">next: 27·bio2 how does a crowd of neurons point the way? →</a></p>
+  <div class="tags"><span class="tag vcls">growth and populations</span><span class="tag bio">27·bio · biology</span></div>
+  <h1>How Does an Age Table Predict the Future?</h1>
+  <p data-pid="3a7809">How does an age table predict the future? 27then7 counted the does of a herd by age, multiplied the counts by a grid each year, and found that the herd settles to the shares of the vector its largest stretch only stretches, growing by that stretch each year. Many animals and plants are better counted by stage than by age: a turtle can stay a juvenile for years, and a tree a seedling. This page builds the grid for stages, asks which entry of it the growth rate leans on most, and shows why a young population keeps growing for a while after its births fall to exactly what replaces it. It reads each with 27then7’s age grid, 27n2’s leading-stretch technique, 27n1’s middle sum and 27g1’s grid turned on its side.</p>
+  <p class="gesture" data-pid="58ee21">Write next year’s counts as a grid times this year’s. The largest stretch is the growth factor and its vector the settled make-up. Then turn the grid on its side: its vector for the same stretch says what one individual of each stage is worth to the future. The product of the two says how much the growth factor moves when an entry moves, and how much of the future the present counts already hold.</p>
+</header>
+
+<section class="class step" data-step="27bio1">
+  <h2 class="sthead"><span class="stno">27bio1</span>A Grid for Stages</h2>
+  <p data-pid="b3034d">Evita counts sea turtles in two stages: juveniles, which may stay juveniles for years, and adults, which lay eggs. Each year a juvenile may live and stay a juvenile, live and grow up, or die; an adult may live and stay an adult, and adds young. So the grid has an entry on its middle line for staying, one below it for growing up, and one in the top row for young. From here on, this is a <i>stage grid</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a two-stage sketch">
+A = \begin{pmatrix}0.4 & 1.05\\ 0.2 & 0.8\end{pmatrix} @@ stay 0.4, grow up 0.2; young 1.05, adults stay 0.8
+\lambda^2 - 1.2\lambda + 0.11 = 0 @@ middle sum 1.2, det 0.11 (27n1)
+\lambda_1 = 1.1,\ \ \lambda_2 = 0.1 @@ 
+\htmlClass{new}{A\,(3, 2) = (3.3, 2.2) = 1.1\,(3, 2)} @@ the settled make-up
+  </pre>
+  <p data-pid="79ed1f">By 27n2 the counts settle to shares 3 to 2, juveniles to adults, from any start with a part along that vector, and grow by a tenth each year. The second stretch is far smaller, so the start is forgotten within a few years.</p>
+  <p data-pid="3de1be">Unlike an age grid, a stage grid has entries on its middle line: a share that stays a year in its stage. Its first row still holds the young each stage adds, and the line below the middle the shares that move up. 27n2 applies unchanged.</p>
+  <p data-pid="e949fe">Stage-grid technique: <b>a population counted by stage steps forward as x_(k + 1) = A x_k, where A holds the share of each stage that stays on its middle line, the share that moves up just below, and the young each stage adds in its first row; its largest stretch is the yearly growth factor, and the vector that stretch only stretches is the make-up the counts settle to.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·bio.1.1</span><span class="ph understand">understand</span>How does a stage grid differ from an age grid, and what do its largest stretch and that stretch’s vector tell?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27bio2">
+  <h2 class="sthead"><span class="stno">27bio2</span>Which Entry the Growth Leans On</h2>
+  <p data-pid="c065c9">Evita can spend her effort guarding nests on the beach, which raises the young entry, or on keeping older turtles alive at sea, which raises the stay entries. She wants to know which nudge moves the growth factor most. Turn the grid on its side (27g1): it has the same stretches, and its vector v for λ₁ says what one turtle of each stage is worth to the future. From here on, v is the <i>worth vector</i> and w the settled make-up.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the worth vector of the sketch">
+v^{\mathsf T}A = 1.1\,v^{\mathsf T} @@ A turned on its side
+0.4v_1 + 0.2v_2 = 1.1v_1 \Rightarrow v = (2, 7) @@ first column
+\htmlClass{new}{1.05(2) + 0.8(7) = 7.7 = 1.1(7)} @@ second column checks
+  </pre>
+  <p data-pid="98c279">Nudge the grid by a small dA. Multiply A w = λ w after the nudge on the left by vᵀ; the terms with the change in w cancel, because vᵀA = λvᵀ.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the nudge">
+(A + dA)(w + dw) = (\lambda + d\lambda)(w + dw) @@ 
+v^{\mathsf T}dA\,w = d\lambda\;v^{\mathsf T}w @@ small times small dropped
+\htmlClass{new}{\tfrac{\partial\lambda}{\partial a_{ij}} = \tfrac{v_i\,w_j}{v^{\mathsf T}w}} @@ one entry nudged
+v^{\mathsf T}w = 20:\ \ \tfrac{\partial\lambda}{\partial a_{21}} = \tfrac{7 \times 3}{20} = 1.05 @@ growing up
+\tfrac{\partial\lambda}{\partial a_{12}} = \tfrac{2 \times 2}{20} = 0.2 @@ young
+  </pre>
+  <p data-pid="a00126">Lean technique: <b>if w is the vector the largest stretch λ of a grid only stretches and v the vector the grid turned on its side only stretches by λ, then a small change in entry a_ij moves λ by v_i w_j/(vᵀw) times that change; an entry matters most where the stage it feeds is worth much and the stage it draws on is many.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·bio.2.1</span><span class="ph understand">understand</span>Why does the change in the growth factor from nudging one entry depend on both the settled make-up and the worth of each stage?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27bio3">
+  <h2 class="sthead"><span class="stno">27bio3</span>Leaning in Shares</h2>
+  <p data-pid="8e6c45">Raising the young entry by 0.1 is a small step for a turtle that lays a hundred eggs, and a huge one for an adult that lives only if it is lucky. Evita compares nudges of the same share instead: what share does λ move for a given share of change in each entry. From here on, that is the entry’s <i>share lean</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: share leans of the sketch">
+e_{ij} = \tfrac{a_{ij}}{\lambda}\,\tfrac{\partial\lambda}{\partial a_{ij}} @@ shares against shares
+e_{11} \approx 0.11,\ \ e_{12} \approx 0.19 @@ juveniles stay, young
+e_{21} \approx 0.19,\ \ e_{22} \approx 0.51 @@ grow up, adults stay
+\htmlClass{new}{\textstyle\sum e_{ij} = 1} @@ 
+  </pre>
+  <p data-pid="cd7e11">They add to 1 in every grid. Double every entry and λ doubles, so the share changes of all the entries together move λ by the same share; the sum is that statement for a small step. So the share leans split the growth factor among the entries.</p>
+  <p data-pid="ada53e">For loggerhead turtles, such shares showed that keeping large juveniles and adults alive at sea moves the growth factor far more than saving eggs on beaches. In the sketch, adults staying alive holds half of it.</p>
+  <p data-pid="17dd61">Share-lean technique: <b>the share lean of entry a_ij is (a_ij/λ) times its lean, the share λ moves for a given share of change in that entry; the share leans of all entries add to 1, so they split the growth factor among the stages’ staying, growing up and young, and say which share of change is worth most.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·bio.3.1</span><span class="ph understand">understand</span>Why do the share leans of a stage grid add to one, and when are they a better guide than the plain leans?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27bio4">
+  <h2 class="sthead"><span class="stno">27bio4</span>Growth After Births Fall to Replacement</h2>
+  <p data-pid="f76210">Mike follows a deer herd that grew fast on new range, so most of its does are young. The range fills and young per doe fall at once to exactly what replaces each doe over her life: the growth factor of the new grid is 1. Yet the herd goes on growing for some years.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three ages, each doe living three years">
+L = \begin{pmatrix}0 & 0.5 & 0.5\\ 1 & 0 & 0\\ 0 & 1 & 0\end{pmatrix} @@ one young per doe over her life
+\lambda^3 - 0.5\lambda - 0.5 = (\lambda - 1)(\lambda^2 + \lambda + 0.5) @@ 
+w = (1, 1, 1),\ \ v = (2, 2, 1) @@ make-up and worth for λ = 1
+x_0 = (4, 2, 1):\ 7,\ 7.5,\ 8.5,\ 7.25,\ \ldots @@ totals, a young start
+  </pre>
+  <p data-pid="46df7e">The other stretches have size √0.5, so their parts fade and the counts settle to a multiple of w. The worth vector picks out that multiple, since vᵀ only stretches by 1 and vᵀ times each other stretched vector is 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: where the herd settles">
+x_k \to \tfrac{v^{\mathsf T}x_0}{v^{\mathsf T}w}\,w @@ the leading-stretch technique (27n2)
+\tfrac{8 + 4 + 1}{5}\,(1, 1, 1) = (2.6, 2.6, 2.6) @@ 
+\htmlClass{new}{\text{total } 7.8 \text{ against } 7} @@ about 11% more
+  </pre>
+  <p data-pid="313ac1">Carried-growth technique: <b>when a population’s grid has growth factor exactly 1 with settled make-up w and worth vector v, its counts settle to (vᵀx₀/vᵀw) w; a start rich in young stages, which are worth more, settles above its starting total, so the population keeps growing for a while after births fall to replacement.</b> The richer the start in young, the larger the extra growth.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·bio.4.1</span><span class="ph understand">understand</span>Why does a young population keep growing after its births fall to exactly replacement, and what fixes where it levels?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="27bio5">
+  <h2 class="sthead"><span class="stno">27bio5</span>Moves to Watch Out For</h2>
+  <p data-pid="3d635f">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{largest entry, largest effect}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; an entry’s lean is v_i w_j/(vᵀw), set by worth and make-up, not by its own size (27bio2)
+\text{leans of all entries add to } 1\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it is the share leans that add to 1; the plain leans do not (27bio3)
+\text{worth vector} = \text{settled make-up}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the worth vector comes from the grid turned on its side; the make-up from the grid itself (27bio2)
+\text{births at replacement, so no more growth}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; a young start is worth more than its count and goes on growing before it levels (27bio4)
+\text{a stage grid has zeros on its middle line}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; stages can hold an individual a year, so the middle line holds the stay shares (27bio1)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">27·bio.5.1</span><span class="ph understand">understand</span>Which move above mistakes the size of an entry for how much the growth factor leans on it, and what decides the lean instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">27·bio.6.1</span><span class="tagq">do</span>Make up a stage grid with three stages, find its growth factor, settled make-up and worth vector, and list the share leans of its entries.</div>
+  <div class="chq"><span class="chid">27·bio.6.2</span><span class="tagq">make</span>Make up a grid with growth factor exactly one and two starts with the same total, one rich in young and one rich in old, and find where each levels.</div>
+  <div class="chq"><span class="chid">27·bio.6.3</span><span class="tagq">converse</span>An entry with a large share lean moves the growth factor much for a given share of change. Decide whether an entry with a small share lean is never worth changing, and give a reason.</div>
+  <div class="chq"><span class="chid">27·bio.6.4</span><span class="tagq">edge</span>Say what happens to the leans when the two largest stretches of a grid come close in size, and how long the start then takes to be forgotten.</div>
+  <div class="chq"><span class="chid">27·bio.6.5</span><span class="tagq">open</span>Real stage shares change from year to year with weather and food. Say how you would test whether a grid of averaged shares predicts growth well enough.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r27now.html">← 27·now · which web page matters most?</a><a href="r27bio2.html">27·bio2 · how does a crowd of neurons point the way? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="19028e">The stage grid is a <b>Lefkovitch matrix</b> or <b>stage-structured matrix population model</b>; the age grid of 27then7 is a <b>Leslie matrix</b>. The growth factor is the <b>dominant eigenvalue</b> or <b>asymptotic growth rate</b>, the settled make-up the <b>stable stage distribution</b> (the right eigenvector), and the worth vector the <b>reproductive value</b> (the left eigenvector). The lean is the <b>sensitivity</b> of λ to an entry, and the share lean its <b>elasticity</b>; that elasticities add to one is a standard result. Growth after births fall to replacement is <b>population momentum</b>, and births at that level <b>replacement-level fertility</b>; the age make-up is the <b>age class structure</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="59b201">Patrick Leslie published the age grid in 1945, and Leonard Lefkovitch the stage grid in 1965. Ronald Fisher described reproductive value in 1930. The formula for sensitivity was given by Hal Caswell in 1978, and elasticity was brought in by Hans de Kroon and colleagues in 1986. Deborah Crouse, Larry Crowder and Caswell used stage grids in 1987 to show that loggerhead turtle growth leans most on large juveniles and adults. Nathan Keyfitz worked out the size of population momentum in 1971.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

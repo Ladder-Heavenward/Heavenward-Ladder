@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>24·bio4 · How Do Boxes Linked by Flows Behave?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r24bio3.html">← 24·bio3 how does the body hold itself steady?</a><a href="r24bio5.html">next: 24·bio5 why does risk climb with age? →</a></p>
+  <div class="tags"><span class="tag vcls">ecology</span><span class="tag bio">24·bio4 · biology</span></div>
+  <h1>How Do Boxes Linked by Flows Behave?</h1>
+  <p data-pid="379ab5">How do boxes linked by flows behave? Phosphorus in a pond moves between the water and the mud, carbon in a wood moves between leaves, litter and soil, and the food an animal eats moves through a store into its body and its eggs. Each place is a box, and each flow out of a box runs in proportion to what the box holds, as in 24then3’s two steps in a row. This page shows that two linked boxes give a sum of two growths (24h3), so a level falls fast and then slow; peels such a curve apart on log paper, late line first (17then1); turns the peeled curve back into the flows between the boxes; and then follows one animal’s food as a fixed share to the body and the rest to breeding, to find growth to a ceiling and what dearer upkeep costs in size and in eggs.</p>
+  <p class="gesture" data-pid="514262">Write one statement per box: in from the other boxes, out in proportion to what it holds. Two linked boxes make one statement of the second order, so every level is a sum of two fading growths. Read the slow one first, where the fast one has gone, take it away, and the fast one is left. For an animal, split the flow from its store by a fixed share, pay upkeep before growth, and the body grows toward the size at which upkeep eats the whole share.</p>
+</header>
+
+<section class="class step" data-step="24bio41">
+  <h2 class="sthead"><span class="stno">24bio41</span>Two Boxes, Fast Then Slow</h2>
+  <p data-pid="c17b1d">Joy adds a batch of labelled phosphate to the water of a still pond, enough to trace without changing the pond. Each day a share 0.1 of the label in the water settles into the mud, a share 0.1 leaves down the outflow stream, and a share 0.15 of the label in the mud comes back up into the water. She wants the label in the water day by day.</p>
+  <p data-pid="a1e417">From here on, a <i>box</i> is a place that holds an amount, and a <i>flow constant</i> is the share of a box’s amount that moves along one flow each unit of time. With w the label in the water and d the label in the mud, as percent of what was added, each box gets one statement. Call the flow constants k_d down to the mud, k_b back up and k_o out down the stream.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the pond’s two statements">
+w' = -(0.1 + 0.1)\,w + 0.15\,d @@ out to mud and stream; back from mud
+d' = 0.1\,w - 0.15\,d @@ in from water; back up
+d = \tfrac{w' + 0.2\,w}{0.15} @@ solve the first for d
+w'' + 0.35\,w' + 0.015\,w = 0 @@ put d and its slope in the second
+r^2 + 0.35\,r + 0.015 = 0:\ r = -0.3,\ -0.05 @@ the trial equation (24h3)
+\htmlClass{new}{w = 60e^{-0.3t} + 40e^{-0.05t}} @@ w(0) = 100, w′(0) = −20
+  </pre>
+  <p data-pid="15f824">The mud then holds d = 40(e^{−0.05t} − e^{−0.3t}): it fills, tops out near day 7, and empties slowly. The water’s label drops by a third in the first two days; after day 10 it takes about two weeks to halve. The fast part is the water and the mud coming to terms with each other; the slow part is the pair together leaking down the stream.</p>
+  <p data-pid="25a075">Linked-box technique: <b>for two boxes with first-order flows, one of which has a way out, solve one statement for the other box and put it in the second; the result is a statement of the second order whose trial equation has two negative roots, minus α and minus β, with α + β the sum of the three flow constants and αβ the product of the way out and the flow back, so every box’s amount is a sum of two fading growths, Ae^{−αt} + Be^{−βt}.</b> The two roots are always real and different: the trial equation’s spread, (sum)² less four times the product, works out as a square plus positive terms.</p>
+<div class="eqline c6" data-tex="(k_o + k_d + k_b)^2 - 4k_ok_b &gt; 0"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·bio4.1.1</span><span class="ph understand">understand</span>Why do two boxes linked by first-order flows give a sum of two fading growths, and what do the sum and the product of the two rates stand for?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24bio42">
+  <h2 class="sthead"><span class="stno">24bio42</span>Peeling the Curve, Late Line First</h2>
+  <p data-pid="6eaab5">Joy only has her readings: the label left in the water on a few days. She plots their logs against the day, as 17then1’s semi-log paper does. The early points fall steeply; the late points lie on a straight line of gentler slope.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>day</th><th>label in water, %</th><th>late line</th><th>left over</th></tr>
+    <tr><th>0</th><td>100</td><td>40.0</td><td>60.0</td></tr>
+    <tr><th>2</th><td>69.1</td><td>36.2</td><td>32.9</td></tr>
+    <tr><th>4</th><td>50.8</td><td>32.7</td><td>18.1</td></tr>
+    <tr><th>6</th><td>39.6</td><td>29.6</td><td>10.0</td></tr>
+    <tr><th>20</th><td>14.9</td><td>14.9</td><td></td></tr>
+    <tr><th>40</th><td>5.4</td><td>5.4</td><td></td></tr>
+  </table></div>
+  <p data-pid="4f5fbd">By day 20 the fast part has faded to almost nothing, so the late points are the slow growth alone. Its line, run back to day 0, gives B, and its slope gives β. Taking that line away from each early reading leaves the fast part, which is straight on log paper in its turn.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s pond, peeled">
+\beta = \tfrac{\ln 14.9 - \ln 5.4}{20} \approx 0.05 @@ slope of the late line
+B = 14.9\,e^{0.05 \times 20} \approx 40 @@ run back to day 0
+\text{left over} = w - 40e^{-0.05t} @@ take the late line away
+\alpha = \tfrac{\ln 32.9 - \ln 10.0}{4} \approx 0.30 @@ slope of what is left
+\htmlClass{new}{A = 32.9\,e^{0.3 \times 2} \approx 60} @@ run back to day 0
+  </pre>
+  <p data-pid="302660">Peel technique: <b>a level that is a sum of two fading growths is peeled on semi-log paper late line first: fit a straight line to the late points, where only the slower growth is left, and read its rate from the slope and its size from where it meets time 0; take that line away from the early readings, and the logs of what is left lie on a second, steeper line that gives the faster rate and its size.</b> It works when the rates differ by a good factor; when they are close, the late line never gets clear of the early one and the peel is poor. A third box adds a third growth and a third peel.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·bio4.2.1</span><span class="ph understand">understand</span>Why is the late part of a falling curve peeled first, and when does the peel fail to separate the two rates?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24bio43">
+  <h2 class="sthead"><span class="stno">24bio43</span>From the Peeled Curve Back to the Flows</h2>
+  <p data-pid="0de17c">The peel gives four numbers, A, B, α and β, but Joy wants the flows: how fast the label settles, how fast it comes back, how fast it leaves. She knows two more facts: all the label started in the water, and at the start only the water was losing it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four numbers into three flows">
+A + B = w(0) = 100 @@ all in the water at first
+-(A\alpha + B\beta) = w'(0) = -(k_o + k_d)\,100 @@ only the water loses at first
+k_o + k_d = \tfrac{60 \times 0.3 + 40 \times 0.05}{100} = 0.2 @@ 
+k_b = (\alpha + \beta) - (k_o + k_d) = 0.15 @@ the sum of the three
+k_o = \tfrac{\alpha\beta}{k_b} = \tfrac{0.015}{0.15} = 0.1 @@ the product
+\htmlClass{new}{k_d = 0.2 - 0.1 = 0.1} @@ all three flows back
+  </pre>
+  <p data-pid="17ec8b">The three flows Joy started with come back exactly. The pond’s half-life in the water alone would be ln 2 over 0.2, about three and a half days; the mud holds label back and hands it out slowly, so the late line lasts weeks.</p>
+  <p data-pid="39f22e">Back-to-flows technique: <b>for two boxes, all the amount added to the first and only the first with a way out, the flows come from the peeled curve: the first box’s losses add to (Aα + Bβ)/(A + B), the flow back is α + β less that, the way out is αβ over the flow back, and the flow into the second box is what remains.</b> The answer rests on the model’s shape. The water’s curve alone cannot tell a way out from the water from a way out through the mud; that has to be known about the pond.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·bio4.3.1</span><span class="ph understand">understand</span>How do the start of the curve and the sum and product of its rates give the flows between two boxes, and what can the curve of one box alone not tell?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24bio44">
+  <h2 class="sthead"><span class="stno">24bio44</span>A Fixed Share to the Body</h2>
+  <p data-pid="1fd6e2">Evita raises pond snails in a tank with plenty of food. Each snail feeds into a store, and the store pays out to the rest of the snail. She follows one rule: a fixed share κ of what the store pays out goes to the body, and the rest, 1 − κ, goes to growing up and then to eggs. The body’s share pays upkeep first, and what is left builds new body.</p>
+  <p data-pid="021cf5">From here on, the <i>store</i> is the box of food taken in but not yet used, the <i>body share</i> is κ, and <i>upkeep</i> is the cost of keeping the body as it is. Food is gathered through surfaces, in proportion to length squared; upkeep is paid for every bit of body, in proportion to length cubed. With food steady, the store per unit of body settles at a level set by the food (24h1), and then the store pays out c L² a day.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one snail’s length">
+g\,(L^3)' = \kappa c L^2 - m L^3 @@ build cost g; upkeep m per unit of body
+3gL^2 L' = \kappa c L^2 - m L^3 @@ the chain rule
+L' = \tfrac{m}{3g}\big(\tfrac{\kappa c}{m} - L\big) @@ divide by 3gL²
+\htmlClass{new}{L = L_\infty - (L_\infty - L_0)e^{-mt/(3g)}} @@ shift-to-rest (24h1), L∞ = κc/m
+  </pre>
+  <p data-pid="12992b">With L∞ = 20 mm, m/(3g) = 0.02 a day and a 2 mm hatchling, Evita’s snail closes half the gap to 20 mm in about 35 days and is 13.4 mm long at 50 days. It never passes 20 mm: there, upkeep takes the whole body share.</p>
+  <p data-pid="c9548e">Body-share technique: <b>if a fixed share κ of what an animal’s store pays out goes to the body, upkeep is paid first in proportion to the body’s volume, and the payout at steady food is in proportion to its surface, then length closes on a ceiling L∞ = κc/m as a drink cools toward its room, by the factor e^{−m/(3g)} each unit of time; the ceiling is where upkeep eats the whole body share.</b> The other share runs alongside: it pays the upkeep of being grown up, and the rest becomes eggs.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·bio4.4.1</span><span class="ph understand">understand</span>Why does a fixed share of an animal’s payout, with upkeep paid first, make its length close on a ceiling, and what sets the ceiling?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24bio45">
+  <h2 class="sthead"><span class="stno">24bio45</span>Dearer Upkeep, Smaller Body, Fewer Eggs</h2>
+  <p data-pid="a31d77">Evita moves some snails into slightly salty water. Keeping their salts in balance costs them more each day for every bit of body, so m rises by a share s. Food and κ stay the same. The ceiling falls at once, and the eggs fall further.</p>
+  <pre class="lines" data-k="ember" data-label="this page: upkeep up by a quarter">
+L_\infty' = \tfrac{\kappa c}{m(1 + s)} = \tfrac{20}{1.25} = 16 \text{ mm} @@ the ceiling
+\text{egg share at full size} \propto (1 - \kappa)\,c\,L_\infty^2 @@ payout goes as surface
+100 - 20 = 80 \ \to\ 100 \times 0.8^2 - 20 = 44 @@ less the upkeep of being grown up
+\htmlClass{new}{\text{size } \times 0.8,\ \text{eggs } \times 0.55} @@ 
+  </pre>
+  <p data-pid="9e0fb6">The egg share is paid out in proportion to surface, so it falls as the square of the ceiling, and the fixed upkeep of being grown up comes off before any eggs are made. A small rise in upkeep costs a little length and a lot of eggs. The salty snails also reach their smaller ceiling sooner, since m/(3g) has grown.</p>
+  <p data-pid="ec16f8">Hunger runs the rule the other way. If food falls so far that κ c L² no longer pays m L³, growth stops, because upkeep comes first. One common rule then pays the shortfall out of the egg share, so a hungry animal stops laying before its body shrinks. Which rule a species follows is a fact to be measured, not read off the model.</p>
+  <p data-pid="778d27">Dearer-upkeep technique: <b>raising upkeep by a share s, with food and the body share unchanged, divides the ceiling by 1 + s and divides the egg share at full size by about (1 + s)², less the fixed upkeep of being grown up, so eggs fall faster than size; and when the body share cannot pay upkeep at all, growth stops first.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·bio4.5.1</span><span class="ph understand">understand</span>Why does dearer upkeep cut eggs by more than it cuts size, and what stops first when food is short?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24bio46">
+  <h2 class="sthead"><span class="stno">24bio46</span>Moves to Watch Out For</h2>
+  <p data-pid="126129">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{one straight line through all the log points}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; early points carry the fast growth too; fit the late line first (24bio42)
+\text{left over} = w - \text{late line, on log paper}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; take the late line away from the readings themselves, then take logs (24bio42)
+\alpha\beta = k_o k_d\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the product is the way out times the flow back (24bio41)
+\text{the curve shows which box leaks}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; one box’s curve cannot tell a way out from the water from one through the mud (24bio43)
+\text{upkeep up by a share, eggs down by that share}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; eggs go as the ceiling squared, less a fixed upkeep (24bio45)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·bio4.6.1</span><span class="ph understand">understand</span>Which move above fits one line to a curve that is a sum of two fading growths, and what order of work fixes it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">24·bio4.7.1</span><span class="tagq">do</span>Take a two-box model with chosen flows, find its two rates from the trial equation, write the first box’s curve, and peel it again from a handful of its values.</div>
+  <div class="chq"><span class="chid">24·bio4.7.2</span><span class="tagq">make</span>Make a three-box model of carbon moving among leaves, fallen litter and soil, each flow first order, and say what its curve of carbon in the litter looks like on log paper.</div>
+  <div class="chq"><span class="chid">24·bio4.7.3</span><span class="tagq">converse</span>Every two linked first-order boxes give a sum of two fading growths. Decide whether a curve that peels cleanly into two growths must come from two boxes, and give a reason.</div>
+  <div class="chq"><span class="chid">24·bio4.7.4</span><span class="tagq">edge</span>Say what happens to the peel as the two rates of a two-box curve draw closer together, and what the curve becomes when they are equal.</div>
+  <div class="chq"><span class="chid">24·bio4.7.5</span><span class="tagq">open</span>Real animals may change the body share as they age or as food changes. Say what you would measure to tell whether the share is fixed, and what a changing share would do to the ceiling.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r24bio3.html">← 24·bio3 · how does the body hold itself steady?</a><a href="r24bio5.html">24·bio5 · why does risk climb with age? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="f0fe07">A box is a <b>compartment</b>, and linked boxes make a <b>multi-compartment model</b>, here a <b>two-compartment model</b>; a flow constant is a <b>rate constant</b> or <b>transfer coefficient</b>, and moving nutrients round an ecosystem is <b>nutrient cycling</b>. The labelled phosphate is a <b>tracer</b>, and the pond study a <b>tracer experiment</b>. The peel is <b>curve stripping</b>, the <b>method of residuals</b> or <b>feathering</b>, and the curve a <b>biexponential</b> decay; the question of which flows one box’s curve can fix is <b>identifiability</b>. The animal’s food rule is <b>dynamic energy budget theory</b>, DEB; the store is the <b>reserve</b>, the body the <b>structure</b>, the body share the <b>κ-rule</b>, the upkeep <b>somatic maintenance</b>, and the upkeep of being grown up <b>maturity maintenance</b>; growth to a ceiling as a drink cools is <b>von Bertalanffy growth</b>. Reading dearer upkeep from smaller bodies and broods is the method of <b>DEBtox</b>, and the hungry rules are <b>starvation</b> rules.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="83249e">G. Evelyn Hutchinson and Vaughan Bowen traced phosphorus between the water and the mud of a Connecticut pond with a radioactive label in the late 1940s. Jerry Olson wrote carbon in litter and soil as boxes with first-order flows in 1963. Compartment models with peeled curves were set out by Torsten Teorell in 1937 and widely used from the 1950s. Ludwig von Bertalanffy gave growth to a ceiling from surface against volume in 1938 and later. Bas Kooijman set out dynamic energy budget theory from about 1980, with the κ-rule, and with colleagues built DEBtox in the 1990s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

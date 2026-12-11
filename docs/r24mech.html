@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>24·mech · How Thick Must a Pressure Vessel Be?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r24math4.html">← 24·math4 which curve touches a whole family?</a><a href="r24nav2.html">next: 24·nav2 how do you steady a jumpy sensor or a wandering course? →</a></p>
+  <div class="tags"><span class="tag vcls">pumps and fluid machines</span><span class="tag mech">24·mech · mechanical engineering</span></div>
+  <h1>How Thick Must a Pressure Vessel Be?</h1>
+  <p data-pid="a45f05">How thick must a pressure vessel be? A steel pipe is bought from a table of sizes and schedules, a plastic water main by one ratio. An airliner’s designer chooses how high to hold the cabin, a tennis hall stands on a little extra air, an old locomotive’s flat firebox walls are tied together by hundreds of short rods, and a pump cylinder for a cutting jet is built of two tubes, one shrunk on the other. All start from 16mech’s round pull, pressure times radius over thickness. This page uses it to pick and rate pipe walls, to choose a cabin height with 17nav21’s pressure law, to find an air roof’s pull and hold-down, and to space stays. It then finds the spread of pull through a thick wall from a rate statement (24g1), and shows how squeezing the bore in advance evens it out.</p>
+  <p class="gesture" data-pid="395466">Cut the wall and balance what the pressure pushes against what the wall pulls. A round wall carries the pressure by stretch; a flat wall cannot, so tie it. Where the wall is thick, balance one thin ring layer at a time, and the layers turn out unequal: the bore works hardest. Then give the bore a squeeze before the pressure comes, so the work is shared.</p>
+</header>
+
+<section class="class step" data-step="24mech1">
+  <h2 class="sthead"><span class="stno">24mech1</span>Picking and Rating a Pipe Wall</h2>
+  <p data-pid="d6554e">Randy picks steel pipe for a hot-water line. 16mech7’s wall-thickness technique sizes a wall as the pressure times the radius over the allowed stress S. Pipe makers work from the outside diameter D, which is a little more than twice the radius to the middle of the wall, so the wall comes out a little thick, on the safe side.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a steel pipe from the table">
+t = \tfrac{pD}{2S} @@ 16mech7 with r = D/2
+p = \tfrac{2St}{D} @@ turned round: the wall’s rating
+D = 60.3,\ t = 3.91 \text{ mm}:\ p \approx 17.9 \text{ MPa} @@ S = 138 MPa (16mech7)
+\htmlClass{new}{t = 5.54 \text{ mm}:\ p \approx 25.4 \text{ MPa}} @@ the thicker wall of the same size
+  </pre>
+  <p data-pid="ab6544">From here on, a steel pipe’s <i>nominal size</i> is the name that fixes its outside diameter, so every pipe of one size fits the same fittings, and its <i>schedule</i> is the name that fixes its wall: a higher schedule is a thicker wall and a smaller bore. Randy’s two pipes are one nominal size in two schedules. Up to the size named 12 the name is near the bore in inches but is not any measured width; from 14 up it is the outside diameter in inches. The codes add allowances for threads, rust and welded seams.</p>
+  <p data-pid="fdce57">Plastic water pipe is named the other way. From here on, its <i>diameter ratio</i> is the outside diameter over the wall, D/t. Written with that one ratio, the rating no longer mentions the size, so pipes of one ratio carry one pressure at every size. The plastic-pipe standard measures to the middle of the wall, D − t, which takes one off the ratio.</p>
+  <pre class="lines" data-k="ember" data-label="this page: plastic pipe by its ratio">
+p = \tfrac{2S}{D/t} @@ the rating, with D/t as one number
+p = \tfrac{2S}{D/t - 1} @@ to the middle of the wall
+S = 8 \text{ MPa},\ D/t = 11:\ p = 1.6 \text{ MPa} @@ a common water-main plastic
+\htmlClass{new}{D/t = 17:\ p = 1.0 \text{ MPa}} @@ at every size
+  </pre>
+  <p data-pid="077493">Pipe-rating technique: <b>a pipe wall holds p = 2St/D, with D the outside diameter and S the allowed stress, so a wall is picked as pD/2S plus allowances; steel pipe is named by a nominal size that fixes the outside diameter and a schedule that fixes the wall, and plastic pipe by its diameter ratio D/t, which alone fixes the rating, 2S over one less than the ratio, at every size.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·mech.1.1</span><span class="ph understand">understand</span>Why do pipes with the same diameter ratio carry the same pressure whatever their size, and what do a nominal size and a schedule each fix?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24mech2">
+  <h2 class="sthead"><span class="stno">24mech2</span>How High to Hold the Cabin</h2>
+  <p data-pid="0c98d0">Sarah’s airliner cruises at 11,000 m, where the air outside is at about 22.6 kPa. 16aero36 held its cabin at the pressure of about 2,400 m, near 75 kPa, so the skin holds back about 55 kPa and is pulled that times r/t. Here the designer chooses the cabin height, using 17nav21’s law: pressure falls by equal factors for equal climbs, p = p₀e^(−z/H), with H fitted to the column at about 7.3 km.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the price of a lower cabin">
+\Delta p = p(z_c) - p(z_o) @@ cabin height z_c, cruise z_o
+\tfrac{d\,\Delta p}{dz_c} = -\tfrac{p(z_c)}{H} @@ the slope of p₀e^(−z/H) (13e)
+\tfrac{75}{7.3} \approx 10 \text{ kPa a kilometre} @@ at a 2,400 m cabin
+\htmlClass{new}{1{,}800 \text{ m cabin}:\ \Delta p \approx 61 \text{ kPa}} @@ about 11% more pull
+  </pre>
+  <p data-pid="ab8e9d">Flying higher works the same way through the outside pressure, which is about a third of the cabin’s, so it costs about a third as much a kilometre.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the price of a higher cruise">
+p(13) \approx 22.6\,e^{-2/7.3} \approx 17.2 \text{ kPa} @@ two kilometres higher
+\htmlClass{new}{\Delta p \approx 55 + 5.4 \approx 60 \text{ kPa}} @@ the same skin, pulled harder
+  </pre>
+  <p data-pid="aab8e6">Every flight is one full cycle of that pull (17strc), so each kilometre lower in the cabin costs a thicker skin or a shorter life. The cabin is climbed with the aircraft on a schedule, so the full difference comes only at cruise. Some newer airliners hold the cabin near 1,800 m, with bodies of carbon fibre (17aero54) that take the larger cycle.</p>
+  <p data-pid="cc147a">Cabin-height technique: <b>the skin of a pressurised body is pulled (p_cabin − p_outside)r/t, with both pressures from the falling-by-factors law; lowering the cabin by a small Δz adds about p_cabin Δz/H to the difference, and flying higher by Δz adds about p_outside Δz/H, so the cabin height is chosen against the skin and the life the body can afford.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·mech.2.1</span><span class="ph understand">understand</span>How do lowering the chosen cabin height and raising the cruise each change the pull in the skin, and why do the two changes differ in size?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24mech3">
+  <h2 class="sthead"><span class="stno">24mech3</span>A Roof Held Up by Air</h2>
+  <p data-pid="95b050">Joy’s town covers its tennis courts for the winter with a fabric dome held up by air. Fans keep the air inside a little above the air outside, and people come in through a revolving door so that it does not leak away. From here on, an <i>air hall</i> is a fabric roof held up only by such a small extra pressure inside.</p>
+  <p data-pid="ebe622">The fabric has no thickness worth counting, so count its pull per metre of skin instead of per area. Cut a roof shaped as part of a ball across its middle: as in 16mech3, the push p times πr² on the cut is held by a ring of skin 2πr long. A long tunnel-shaped hall is 16mech1’s pipe.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the fabric’s pull">
+N = \tfrac{pr}{2} @@ per metre, part of a ball (16mech3)
+N = pr @@ per metre, round a tunnel (16mech1)
+p = 250 \text{ Pa},\ r = 25 \text{ m}:\ N \approx 3.1 \text{ kN/m} @@ the dome
+\htmlClass{new}{\text{tunnel}:\ N \approx 6.3 \text{ kN/m}} @@ woven fabric holds many times that
+  </pre>
+  <p data-pid="b114db">The pressure must carry what lands on the roof. Snow is a weight per area, which is a pressure, so the inside must be kept above it. Wind sucks upward on the top of a dome and dents its windward side. So the fans are turned up before snow and storms, and snow is cleared before it outweighs the push.</p>
+  <pre class="lines" data-k="ember" data-label="this page: snow and the hold-down">
+300 \times 9.8 \times d = 250 @@ wet snow, 300 kg/m³, d deep
+d \approx 0.085 \text{ m} @@ under ten centimetres
+\text{uplift} = p \times \text{floor area} @@ the cushion technique (12marine51)
+\htmlClass{new}{250 \times \pi \times 25^2 \approx 491\,000 \text{ N}} @@ about 50 tonnes’ weight
+  </pre>
+  <p data-pid="2479c3">Air-hall technique: <b>a fabric roof held up by an inside pressure p is pulled pr/2 per metre of skin when shaped as part of a ball and pr when shaped as a tunnel; p must stay above the snow’s weight per area and the wind’s suction, so the fans are raised before snow and storms, and the anchors round the edge hold down p times the floor area, less the fabric’s small weight.</b> An air tube can also stiffen a beam: pressed inside a strut and its cables, it keeps the squeezed strut from bowing sideways (24strc), so light air beams can span a roof.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·mech.3.1</span><span class="ph understand">understand</span>How is the pull in an air hall’s fabric found, and what sets the pressure inside and the hold-down at its edge?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24mech4">
+  <h2 class="sthead"><span class="stno">24mech4</span>Tying a Flat Wall With Stays</h2>
+  <p data-pid="b2e772">Terry restores a small steam locomotive. Its fire burns in a box with flat sides, standing inside a second box with flat sides, with water between (12rail21). A round barrel carries pressure by stretch, pr/t (16mech1). A flat wall cannot: the pressure bows it out, and carrying it by bending would take a far thicker plate, as 16aero37 found for a flat bulkhead. So the two flat walls are tied together across the water by rows of short threaded rods. From here on, a <i>stay</i> is such a tie, and its <i>patch</i> is the area of wall it serves.</p>
+  <pre class="lines" data-k="ember" data-label="this page: spacing the stays">
+\text{load on one stay} = p\,s^2 @@ stays s apart each way
+\tfrac{p\,s^2}{A} \le S @@ A the stay’s section, S allowed
+s \le \sqrt{SA/p} @@ the widest spacing
+p = 1.4,\ S = 50 \text{ MPa},\ A = 490 \text{ mm}^2 @@ a stay 25 mm across
+\htmlClass{new}{s \le \sqrt{50 \times 490 / 1.4} \approx 132 \text{ mm}} @@ 
+  </pre>
+  <p data-pid="10db60">The plate between stays bows a little over each patch, and its own thickness can set a closer spacing still; boiler rules give it from tested plates.</p>
+  <p data-pid="355248">A shell shaped to carry its pressure by stretch needs no stays. The early haystack boiler was a dome on a short round base; an egg-ended boiler is a long round barrel closed by domed ends, each stretched like 16mech3’s ball. The long wagon-shaped boiler had flat sides and ends, so it held only a low pressure. A locomotive keeps its flat firebox for the fire’s sake and pays with its stays; where a barrel has a flat end, long rods tie that end to the far one.</p>
+  <p data-pid="c4cdec">Stay technique: <b>a flat wall under pressure bows, so tie it to a facing wall with stays; each stay carries the pressure times the patch it serves, so with an allowed stress S and section A the spacing s each way may be at most √(SA/p), and the plate between stays may set a closer one; shells shaped as balls, domes or round barrels with domed ends carry the pressure by stretch and need no stays.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·mech.4.1</span><span class="ph understand">understand</span>Why does a flat wall under pressure need stays when a round shell does not, and how does the load on one stay fix their spacing?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24mech5">
+  <h2 class="sthead"><span class="stno">24mech5</span>A Thick Wall Is Not Evenly Stretched</h2>
+  <p data-pid="93ec37">Mike designs the cylinder of a pump that pushes water at a very high pressure p for a cutting jet. Its wall is as thick as its bore is wide, far from thin. 21meas91 gave a measured law for the bore layer of a thick wall. Here the whole spread through the wall comes from a rate statement. Let the bore have radius a and the outside radius b. From here on, at radius r in the wall, σ_r is the pull across a thin ring layer, from layer to layer, and σ_θ the pull round it; at the bore σ_r = −p, a push, and at the outside σ_r = 0.</p>
+  <p data-pid="b4fc81">Cut a thin ring layer, from r to r + dr, in half as 16mech1 cut the pipe. The pull round its two cut edges balances the difference between the pulls on its inside and outside faces. For a long cylinder whose ends stay flat, the sum σ_r + σ_θ is also the same at every radius; that comes from how steel narrows as it stretches (17meas), and this page takes it as given, as 21meas91 took its law.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the pulls through the wall">
+\sigma_\theta = (r\,\sigma_r)^{\prime} @@ half a thin ring, balanced
+\sigma_r + \sigma_\theta = 2A @@ the same at every radius
+r\,\sigma_r^{\prime} + 2\sigma_r = 2A @@ put the first into the second
+(r^2\sigma_r)^{\prime} = 2Ar @@ times r: a multiplying factor (24g1)
+\htmlClass{new}{\sigma_r = A - \tfrac{B}{r^2},\ \ \sigma_\theta = A + \tfrac{B}{r^2}} @@ area under 2Ar (16c); B a constant
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: the faces fix A and B">
+A = \tfrac{pa^2}{b^2 - a^2},\ \ B = \tfrac{pa^2b^2}{b^2 - a^2} @@ σ_r = −p at a, 0 at b
+\sigma_\theta(a) = p\,\tfrac{b^2 + a^2}{b^2 - a^2} @@ 21meas91’s bore law, found
+b = 2a:\ \ \tfrac53 p \text{ at the bore},\ \tfrac23 p \text{ outside} @@ 
+\htmlClass{new}{\text{the bore works } 2.5 \text{ times as hard}} @@ the outer metal idles
+  </pre>
+  <p data-pid="484318">Thick-wall technique: <b>in a thick round wall with flat ends, half a thin ring balanced gives σ_θ = (rσ_r)′, and the sum σ_r + σ_θ is the same at every radius, so r²σ_r has slope 2Ar and σ_r = A − B/r², σ_θ = A + B/r², with A and B fixed by the pressures on the two faces; the round pull is greatest at the bore and falls outward, so the outer metal does less than its share.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·mech.5.1</span><span class="ph understand">understand</span>Why does the round pull in a thick wall fall from the bore outward, and how do the pressures on its two faces fix it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24mech6">
+  <h2 class="sthead"><span class="stno">24mech6</span>Squeezing the Bore Before the Pressure Comes</h2>
+  <p data-pid="d97fb6">Mike wants the bore to work less hard. He builds the cylinder of two tubes: the outer one is bored a hair smaller than the inner one’s outside, warmed until it grows enough to slide on, and left to cool. From here on, a <i>shrunk pair</i> is such a pair; the outer tube then squeezes the inner one with a pressure q at the join before any water arrives.</p>
+  <p data-pid="acf462">Measure radii in bores: the bore at 1, the join where r² = 2, the outside at 2. Each tube follows the thick-wall technique with its own two faces, and under the working pressure the pair acts as one wall.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three spreads of round pull">
+\text{inner, squeezed by } q:\ -2q\big(1 + \tfrac{1}{r^2}\big) @@ faces 0 at 1, −q at the join
+\text{outer, pushed by } q:\ q\big(1 + \tfrac{4}{r^2}\big) @@ faces −q at the join, 0 at 2
+\text{working } p:\ \tfrac{p}{3}\big(1 + \tfrac{4}{r^2}\big) @@ the whole wall, a = 1, b = 2
+  </pre>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>place</th><th>from p</th><th>from the fit</th><th>together</th></tr>
+    <tr><th>bore</th><td>5p/3</td><td>−4q</td><td>5p/3 − 4q</td></tr>
+    <tr><th>inner tube, outside</th><td>p</td><td>−3q</td><td>p − 3q</td></tr>
+    <tr><th>outer tube, inside</th><td>p</td><td>+3q</td><td>p + 3q</td></tr>
+    <tr><th>outside</th><td>2p/3</td><td>+2q</td><td>2p/3 + 2q</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: choosing the fit">
+\tfrac53 p - 4q = p + 3q @@ make the two peaks equal
+q = \tfrac{2}{21}\,p @@ the fit to aim for
+\htmlClass{new}{\text{peak } \tfrac97 p \approx 1.29p \text{ against } 1.67p} @@ nearly a quarter less
+  </pre>
+  <p data-pid="bb6331">One tube can squeeze itself. Pump it once well above its working pressure, so that the layers near the bore flow and stay a little larger while the outer layers only stretch. Let go: the outer layers spring back onto the flowed ones and leave the bore in a round squeeze, as in the inner tube of a shrunk pair. Sizing the flowed layer needs rules for metal that has begun to flow, which this page leaves aside. The high-pressure pipes that feed fuel to diesel engines are made this way.</p>
+  <p data-pid="917697">Pre-squeeze technique: <b>a cylinder’s bore is made to start in a round squeeze, either by shrinking an outer tube onto an inner one or by stretching the bore once past flowing so that the outer metal springs back onto it; the working pressure must first undo the squeeze, so the round pull is spread more evenly through the wall, and a fit that makes the two tubes’ peaks equal lowers the peak, here by nearly a quarter.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·mech.6.1</span><span class="ph understand">understand</span>How does squeezing a cylinder’s bore before use even out the round pull, and how is the fit between two tubes chosen?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24mech7">
+  <h2 class="sthead"><span class="stno">24mech7</span>Moves to Watch Out For</h2>
+  <p data-pid="121c55">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+t = \tfrac{pD}{S}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the round pull is pr/t with r = D/2, so t = pD/2S (24mech1)
+\text{a cabin a km lower} \equiv \text{a cruise a km higher}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the cabin’s term moves with the cabin pressure, about three times the outside’s (24mech2)
+\text{fabric pulled } \tfrac{pr}{t}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a skin is counted per metre: pr/2 for a dome, pr for a tunnel (24mech3)
+\text{stay the round barrel too}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a round barrel carries its pressure by stretch; only flat walls need stays (24mech4)
+\text{a thicker wall brings the bore’s pull below } p\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the bore’s pull is p(b² + a²)/(b² − a²), never below p (24mech5)
+\text{shrink the outer tube on as tight as it will go}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; too large a fit lifts the outer tube’s peak above the bore’s; aim for equal peaks (24mech6)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·mech.7.1</span><span class="ph understand">understand</span>Which move above treats a thicker wall as a cure for a bore that is pulled too hard, and what does the bore law say instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">24·mech.8.1</span><span class="tagq">do</span>Choose an allowed stress and a diameter ratio for a plastic pipe, find its rating, and find which ratio a higher pressure would need.</div>
+  <div class="chq"><span class="chid">24·mech.8.2</span><span class="tagq">make</span>Make up a shrunk pair of tubes with radii of your own, find the fit that makes the two peaks equal, and compare the peak with a one-piece wall of the same size.</div>
+  <div class="chq"><span class="chid">24·mech.8.3</span><span class="tagq">converse</span>A round shell needs no stays. Decide whether a shell that needs no stays must be round, and give a reason.</div>
+  <div class="chq"><span class="chid">24·mech.8.4</span><span class="tagq">edge</span>Let the outside radius of a thick wall grow without end. Say what the round pull at the bore heads to, and what that means for very high pressures.</div>
+  <div class="chq"><span class="chid">24·mech.8.5</span><span class="tagq">open</span>An air hall’s pressure is raised before snow and storms. Say how you would decide the least pressure that keeps a given hall standing in gusty wind, and what you would measure first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r24math4.html">← 24·math4 · which curve touches a whole family?</a><a href="r24nav2.html">24·nav2 · how do you steady a jumpy sensor or a wandering course? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="7785b1">The pipe-rating formula is <b>Barlow’s formula</b>, and S the <b>allowable stress</b>. The nominal size is the <b>Nominal Pipe Size</b> (NPS), or <b>DN</b> in millimetres, and the schedule the <b>pipe schedule</b> (Schedule 40, Schedule 80). The diameter ratio is the <b>standard dimension ratio</b> (SDR); the plastic is <b>PE100</b>, and its rating the <b>pressure nominal</b> (PN). The cabin height is the <b>cabin altitude</b>, the difference the <b>cabin pressure differential</b>, and the falling-by-factors law the <b>barometric formula</b> with its <b>scale height</b>. An air hall is an <b>air-supported structure</b> or air dome, the pull per metre the <b>membrane force</b>, the door an <b>airlock</b> or revolving door, a fabric roof in general a <b>membrane structure</b>, and the air beam <b>Tensairity</b>. Stays are <b>boiler stays</b> and <b>staybolts</b>; the inner box is the <b>firebox</b>, the outer its <b>wrapper</b>, and the long rods <b>longitudinal stays</b>; the old shapes are the <b>haystack boiler</b>, the <b>wagon boiler</b> and the <b>egg-ended boiler</b>. The pulls through a thick wall are the <b>radial stress</b> and the <b>hoop stress</b>, given by the <b>Lamé equations</b> for a <b>thick-walled cylinder</b>. A shrunk pair is a <b>compound cylinder</b> made by a <b>shrink fit</b> or <b>interference fit</b>; squeezing a bore by overpressure once is <b>autofrettage</b>, and the squeeze left behind is a <b>residual stress</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="c428dc">Peter Barlow, an English mathematician of the early nineteenth century, gave his name to the pipe formula. Gabriel Lamé and Émile Clapeyron worked out the pulls in a thick round wall around 1833. US standards fixed nominal pipe sizes and schedules from the late 1920s. Haystack boilers were in use in the eighteenth century, and James Watt’s engines of the 1770s used wagon boilers. The Boeing 307 Stratoliner, in service from 1940, was the first airliner with a pressurised cabin in regular service. Frederick Lanchester patented a building held up by air in 1917.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

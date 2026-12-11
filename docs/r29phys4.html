@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>29·phys4 · How Does a Spinning Body Wobble?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r29phys3.html">← 29·phys3 how far can the least-action method stretch?</a><a href="r29phys5.html">next: 29·phys5 what stays fixed when a motion changes slowly? →</a></p>
+  <div class="tags"><span class="tag vcls">mechanics</span><span class="tag phys">29·phys4 · physics</span></div>
+  <h1>How Does a Spinning Body Wobble?</h1>
+  <p data-pid="8d4746">How does a spinning body wobble? The Earth’s axis wanders over the ground by a few metres in a little over a year. A toy top leans, nods and heads round as it slows, then stands upright again if it is spun hard enough. A heavy coin spun on its edge rattles faster and faster as it settles, and stops all at once. 27·phys found the rules of a free spinning body and the slow turn of a gyroscope. This page finds the free wobble of a slightly flattened ball, and why the Earth’s give makes it slower; writes a top in three angles and finds two spins kept; puts its tilt in an energy curve; asks which tops can be solved outright; and follows a settling coin to its sudden stop. It reads each with 27phys5’s rules for a free body, 27phys9’s slow turn, 29then4’s symmetry-keeps technique and the energy curves of 27·phys5.</p>
+  <p class="gesture" data-pid="fb6193">Count what is kept before solving anything. A free body keeps its spin; a top keeps its energy and two spins; each kept quantity takes one knob out of the motion, until one knob is left to move in an energy curve. Then ask what the simple model leaves out, the Earth’s give, the table’s rubbing, the air under a coin, and how far that moves the answer.</p>
+</header>
+
+<section class="class step" data-step="29phys41">
+  <h2 class="sthead"><span class="stno">29phys41</span>A Flattened Ball Spinning Free</h2>
+  <p data-pid="04555e">The Earth is a spinning ball a little flattened at the poles, so its rotational inertia C about the polar axis is a little more than A about any axis in the equator. If its spin axis sits a little off its axis of figure, nothing outside turns it much in a year, and 27phys5’s rules for a free body hold with I₁ = I₂ = A and I₃ = C.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a free body with two equal inertias">
+C\,\omega_3^\prime = 0:\ \omega_3 = \Omega \text{ kept} @@ 27phys5, with I₁ = I₂
+\omega_1^\prime = -\sigma\,\omega_2,\ \ \omega_2^\prime = \sigma\,\omega_1 @@ 
+\sigma = \tfrac{C - A}{A}\,\Omega @@ 
+\htmlClass{new}{(\omega_1, \omega_2) \text{ turns steadily at } \sigma} @@ a turn of the plane (26)
+  </pre>
+  <p data-pid="1afa89">From here on, the <i>free wobble</i> is this circling of the spin axis round the figure axis, with no turning push from outside. One circle takes A/(C − A) turns of the body. For the Earth, (C − A)/A is known from the slow turn of its axis among the stars (27phys9), about one part in 305.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the Earth, taken as rigid">
+\tfrac{C - A}{A} \approx \tfrac{1}{305} @@ from the slow turn of the axis
+\htmlClass{new}{\text{one circle} \approx 305 \text{ days}} @@ about ten months
+  </pre>
+  <p data-pid="04d067">Free-wobble technique: <b>a free body with two equal rotational inertias A and a third C, spun at Ω about an axis a little off its axis of figure, carries its spin axis round the figure axis at the steady rate σ = (C − A)Ω/A, the same way as its spin when C > A; for a rigid Earth that is one circle in about 305 days.</b> On the ground, the pole of the spin wanders round the pole of the figure, and the latitude of every observatory rises and falls with it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·phys4.1.1</span><span class="ph understand">understand</span>Why does the spin axis of a free, slightly flattened body circle its axis of figure, and what sets how long one circle takes?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29phys42">
+  <h2 class="sthead"><span class="stno">29phys42</span>Why the Earth’s Give Slows the Wobble</h2>
+  <p data-pid="eca23e">When the pole’s wander was found in records of latitude, its circle took about 433 days, some fourteen months, not ten. The Earth is not rigid. Its bulge is raised by its spin, and when the spin axis moves, the Earth gives, and part of the bulge forms again round the new axis.</p>
+  <p data-pid="84a069">Only the part of the bulge that stays put holds the spin axis to the figure; the part that follows the spin axis cannot turn it. From here on, the <i>give</i> is the share of the bulge that follows, the ratio of how far the Earth yields in a short time to how far a fluid Earth would yield, both read from tides and from the Earth’s shape.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the wobble with the give">
+\sigma_{\text{true}} \approx \sigma_{\text{rigid}}\,(1 - \text{give}) @@ only the fixed share holds
+\text{give} \approx \tfrac{0.30}{0.94} \approx 0.32 @@ yielding numbers from tides
+\htmlClass{new}{\tfrac{305}{0.68} \approx 448 \text{ days}} @@ near the measured 433
+  </pre>
+  <p data-pid="46c817">The oceans add a little to the bulge that follows, and the liquid core, which does not turn with the shell, takes some inertia out; together they bring the figure near the measured one. Run the other way, the measured circle tests how the Earth gives over about a year, between the hours of the tides and the ages of mountains. The full working with an elastic Earth is carried by rung 33’s rates in space and time.</p>
+  <p data-pid="6eba99">Give technique: <b>if a share of a body’s bulge forms again round the spin axis within a wobble, only the rest holds the spin axis to the figure, so the free wobble slows by the factor one less that share; for the Earth, the give read from tides turns the rigid ten months into about fourteen and a half, near the measured fourteen.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·phys4.2.1</span><span class="ph understand">understand</span>Why does a body whose bulge partly follows its spin axis wobble more slowly than a rigid one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29phys43">
+  <h2 class="sthead"><span class="stno">29phys43</span>Three Angles and Two Kept Spins</h2>
+  <p data-pid="05f51e">Joy spins a toy top on its point on the kitchen table. Its axis tips from upright by a tilt θ, heads round the upright by an angle φ, and the top turns about its own axis by an angle ψ. From here on, these are the top’s <i>three angles</i>. Its rotational inertias about the point are I₁, I₁ and I₃, with I₃ about its own axis, and its centre sits ℓ up the axis.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the top’s total in its three angles">
+\omega = \varphi^\prime \text{ up} + \theta^\prime \text{ across} + \psi^\prime \text{ along} @@ 
+\omega_3 = \psi^\prime + \varphi^\prime\cos\theta @@ up has share cos θ along the axis
+\text{square to the axis}:\ \theta^\prime,\ \varphi^\prime\sin\theta @@ 
+L = \tfrac12 I_1(\theta^{\prime 2} + \varphi^{\prime 2}\sin^2\theta) @@ energy of turning (27phys4)
+\quad + \tfrac12 I_3\,\omega_3^2 - Mg\ell\cos\theta @@ less the stored energy
+  </pre>
+  <p data-pid="a8c996">Gravity pulls straight down, so turning the top about the upright changes nothing in L, and neither does turning it about its own axis. L holds neither φ nor ψ, and 29then4’s symmetry-keeps technique gives two kept spins at once, besides the energy.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the two kept spins">
+p_\psi = L_{\psi^\prime} = I_3\,\omega_3 @@ the spin about its own axis
+p_\varphi = L_{\varphi^\prime} = I_1\varphi^\prime\sin^2\theta + I_3\omega_3\cos\theta @@ the spin about the upright
+\htmlClass{new}{\varphi^\prime = \tfrac{p_\varphi - p_\psi\cos\theta}{I_1\sin^2\theta}} @@ the heading rate from the tilt
+  </pre>
+  <p data-pid="f552a9">Two-spins technique: <b>a top whose rotational inertias about its point are I₁, I₁ and I₃, with its centre on its axis, has L = ½I₁(θ′² + φ′²sin²θ) + ½I₃(ψ′ + φ′cos θ)² − Mgℓ cos θ in its three angles; L holds neither φ nor ψ, so the spin about its own axis, I₃ω₃, and the spin about the upright, I₁φ′sin²θ + I₃ω₃cos θ, are both kept, along with the energy.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·phys4.3.1</span><span class="ph understand">understand</span>Which two spins of a top are kept, and which symmetry of its total keeps each?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29phys44">
+  <h2 class="sthead"><span class="stno">29phys44</span>The Tilt in an Energy Curve</h2>
+  <p data-pid="c593da">With both spins kept, the heading rate is fixed by the tilt, and the energy holds the tilt alone, as 27·phys5 gave an orbit an energy curve for the distance alone. From here on, the <i>tilt curve</i> U(θ) is the energy less ½I₁θ′² and less the kept ½I₃ω₃². The tilt swings in it like a ball in a dip, between two turning tilts: the axis nods up and down as it heads round.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s top let go at a tilt">
+U = \tfrac{(p_\varphi - p_\psi\cos\theta)^2}{2 I_1\sin^2\theta} + Mg\ell\cos\theta @@ 
+\text{let go at rest at } \theta_0:\ p_\varphi = p_\psi\cos\theta_0 @@ 
+\text{dip} \approx \tfrac{2 I_1 Mg\ell\sin\theta_0}{p_\psi^2},\ \text{nods at } \tfrac{p_\psi}{I_1} @@ for a fast top
+M = 0.1,\ \ell = 0.03,\ I_1 = 2\times10^{-4},\ p_\psi = 0.02 @@ SI units, 200 rad/s
+\htmlClass{new}{\text{dip} \approx 0.029\sin\theta_0,\ 100 \text{ nods per } 2\pi \text{ s}} @@ heading round at 1.5 rad/s (27phys9)
+  </pre>
+  <p data-pid="c823d0">Standing upright, p_φ = p_ψ, and for a small tilt the curve is a dip or a hump according to one sign.</p>
+  <pre class="lines" data-k="ember" data-label="this page: when the top can stand upright">
+U \approx U(0) + \big(\tfrac{p_\psi^2}{8 I_1} - \tfrac12 Mg\ell\big)\theta^2 @@ 1 − cos θ ≈ θ²/2 (23h)
+\text{a dip when } I_3^2\omega_3^2 > 4 I_1 Mg\ell @@ 
+\htmlClass{new}{\omega_3 > 48.5 \text{ rad/s, about } 7.7 \text{ turns a second}} @@ Joy’s top, I₃ = 10⁻⁴
+  </pre>
+  <p data-pid="dfcb7f">Tilt-curve technique: <b>with both spins kept, a top’s tilt moves in the curve U(θ) = (p_φ − p_ψcos θ)²/(2I₁sin²θ) + Mgℓ cos θ, nodding between two turning tilts as it heads round; a fast top let go at rest dips by about 2I₁Mgℓ sin θ₀/p_ψ², nods at p_ψ/I₁ and heads round at 27phys9’s slow rate; it stands upright and still exactly while I₃²ω₃² > 4I₁Mgℓ.</b> From here on, a top standing so is said to <i>sleep</i>; as the table’s rubbing slows it, the dip turns to a hump, and it starts to lean and nod.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·phys4.4.1</span><span class="ph understand">understand</span>How does a top’s energy, with its two spins kept, become a curve for the tilt alone, and what does that curve say about standing upright?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29phys45">
+  <h2 class="sthead"><span class="stno">29phys45</span>Only Three Tops Come Out Exactly</h2>
+  <p data-pid="5337b7">A body turning about a fixed point has three knobs, its three angles. To be solved by kept quantities alone, it needs three of them whose brackets with each other are 0 (29phys36), each taking one knob out of the motion. Whenever gravity pulls and the point is fixed, the energy and the spin about the upright are kept. The question is a third.</p>
+  <pre class="lines" data-k="ember" data-label="this page: where a third kept quantity comes from">
+\text{point at the centre}:\ |L|^2 @@ the book of 27phys5
+I_1 = I_2, \text{ centre on the axis}:\ I_3\omega_3 @@ Joy’s top, footings 3 and 4
+I_1 = I_2 = 2I_3, \text{ centre in the equal plane} @@ 
+\htmlClass{new}{\text{a sum of two squares of spins and tilts}} @@ with no visible symmetry
+  </pre>
+  <p data-pid="2d4d2b">The first two come from symmetries. The third was found by asking when the motion could be written with functions that repeat in two directions of complex time, like those of 26·math4. Bodies of the third shape are rare and made on purpose. For every other shape, no kept quantity built from the spins and tilts by sums and products serves for every start, and most starts give motion with no such pattern.</p>
+  <p data-pid="ae0374">Three-tops technique: <b>a heavy body turning about a fixed point is solved by kept quantities when it has a third one, besides the energy and the spin about the upright, with bracket 0 to each: |L|² when the point is at the centre, I₃ω₃ when two inertias are equal and the centre is on the third axis, and a sum of two squares when I₁ = I₂ = 2I₃ with the centre in the plane of the equal axes; among kept quantities built by sums and products, there are no other cases good for every start.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·phys4.5.1</span><span class="ph understand">understand</span>How many kept quantities does a body turning about a fixed point need to be solved by them alone, and what supplies the third in each solvable case?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29phys46">
+  <h2 class="sthead"><span class="stno">29phys46</span>A Coin That Rattles Faster as It Settles</h2>
+  <p data-pid="afb3da">Claire spins a heavy steel disc on its edge on a glass table. As it settles it leans further, the rattle climbs in pitch faster and faster, and it stops all at once. The face of the disc barely turns: what races round is the point where it touches the glass.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the lean and the rattle">
+\Omega^2\alpha \approx \tfrac{4g}{a} @@ lean α, radius a; held in trust
+a = 0.0375,\ \alpha = 0.01:\ \tfrac{\Omega}{2\pi} \approx 51 \text{ a second} @@ 
+\alpha = 0.001:\ \tfrac{\Omega}{2\pi} \approx 163 \text{ a second} @@ 
+\text{face turns } 2\pi(1 - \cos\alpha) \approx \pi\alpha^2 \text{ a round} @@ the rim rolls a circle of radius a cos α
+\htmlClass{new}{\text{rattle} \propto \alpha^{-1/2},\ \text{face nearly still}} @@ 
+  </pre>
+  <p data-pid="9b7c30">The rule for Ω comes from footing 3’s top with the rule that the rim rolls without slipping (27phys3); the working is long and is held in trust. The energy is about (3/2)Mgaα, and it falls as the disc leans. Suppose the loss grows as 1/α², as the air squeezed under a nearly flat rim gives.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the stop at a finite time">
+\tfrac32 Mga\,\alpha^\prime = -\tfrac{c}{\alpha^2} @@ c a fixed number
+(\alpha^3)^\prime = 3\alpha^2\alpha^\prime = -\tfrac{2c}{Mga} @@ a fixed rate
+\htmlClass{new}{\alpha^3 \text{ reaches } 0 \text{ at a finite } t_0} @@ 
+\Omega \propto (t_0 - t)^{-1/6} @@ rising without bound
+  </pre>
+  <p data-pid="f93d3e">Settling-disc technique: <b>a disc rolling on its rim at a small lean α has its touching point run round at Ω with Ω²α ≈ 4g/a, while its face turns only about πα² a round; its energy is about (3/2)Mgaα, so a loss that grows as the lean falls brings α to 0 at a finite time, and a loss growing as 1/α² makes α³ fall in a straight line and the rattle rise without bound as (t₀ − t)^(−1/6).</b> Which loss drains a real disc, the air under it or rubbing at the glass, is still argued.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·phys4.6.1</span><span class="ph understand">understand</span>Why does a disc settling on its rim rattle faster as it leans further, and why does it stop in a finite time?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="29phys47">
+  <h2 class="sthead"><span class="stno">29phys47</span>Moves to Watch Out For</h2>
+  <p data-pid="5f3c27">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the free wobble takes a day, like the spin}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; its rate is (C − A)Ω/A: about 305 days for a rigid Earth (29phys41)
+\text{rigid gives } 305, \text{ so } 433 \text{ is misread}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the Earth gives; only the bulge that stays put holds the axis (29phys42)
+\text{a top keeps only its energy}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; L holds neither φ nor ψ: two spins are kept as well (29phys43)
+\text{any spin keeps a top upright}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only while I₃²ω₃² > 4I₁Mgℓ (29phys44)
+\text{every heavy top solved by its kept quantities}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a third kept quantity is needed: three cases only (29phys45)
+\text{the rattle is the face spinning}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the touching point runs round; the face turns about πα² a round (29phys46)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">29·phys4.7.1</span><span class="ph understand">understand</span>Which move above takes the sound of a settling disc for the turning of its face, and what is actually running round?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">29·phys4.8.1</span><span class="tagq">do</span>Choose a toy top’s mass, height of centre and two rotational inertias, find the least spin at which it sleeps upright, and time how long a real top stands before it starts to nod.</div>
+  <div class="chq"><span class="chid">29·phys4.8.2</span><span class="tagq">make</span>Make up a free body with two equal rotational inertias and a third slightly larger, find how many of its turns its spin axis takes to circle its figure, and check the sense it circles in.</div>
+  <div class="chq"><span class="chid">29·phys4.8.3</span><span class="tagq">converse</span>A top spinning fast enough stands upright. Decide whether a top seen standing upright and still must be spinning that fast, and give a reason.</div>
+  <div class="chq"><span class="chid">29·phys4.8.4</span><span class="tagq">edge</span>Say what the free-wobble rate becomes as the third rotational inertia comes to equal the other two, and as the body becomes a thin flat disc.</div>
+  <div class="chq"><span class="chid">29·phys4.8.5</span><span class="tagq">open</span>Which loss drains a settling disc in its last moments is still argued. Say what you would measure to tell the air under it from rubbing at the surface, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r29phys3.html">← 29·phys3 · how far can the least-action method stretch?</a><a href="r29phys5.html">29·phys5 · what stays fixed when a motion changes slowly? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="2d101d">The free wobble is <b>free precession</b> or <b>Eulerian free nutation</b>; for the Earth it is the <b>Chandler wobble</b>, part of <b>polar motion</b>, seen as <b>latitude variation</b>, and (C − A)/A is the <b>dynamical ellipticity</b>. The yielding numbers are <b>Love numbers</b>, k₂ for the short-time yield and the <b>fluid</b> or <b>secular Love number</b> for the long-time one; the slowness gained beyond the rigid figure is often called <b>Newcomb’s correction</b>. The three angles are the <b>Euler angles</b>: θ the <b>nutation angle</b>, φ the <b>precession angle</b>, ψ the <b>spin angle</b>; the kept spins are <b>conjugate momenta</b> of <b>cyclic coordinates</b>. The tilt curve is an <b>effective potential</b>, the nodding <b>nutation</b>, the heading round <b>precession</b>, and a top standing upright a <b>sleeping top</b>, the spin needed its <b>stability condition</b>. The three solvable cases are the <b>Euler top</b>, the <b>Lagrange top</b> (heavy symmetric top) and the <b>Kovalevskaya top</b>, whose third kept quantity is the <b>Kovalevskaya invariant</b>; a system solved by enough kept quantities with zero brackets is <b>Liouville integrable</b>. The <b>Goryachev-Chaplygin top</b> is solvable for special starts only. The settling disc is <b>Euler’s Disk</b>, and its sudden stop a <b>finite-time singularity</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="945918">Leonhard Euler wrote the rules of a free spinning body in 1765 and predicted that the Earth’s pole should wander in about ten months. Joseph-Louis Lagrange solved the heavy symmetric top in the Mécanique analytique of 1788. Sofia Kovalevskaya found the third solvable top in 1888 and won the Prix Bordin of the Paris Academy for it, and Edouard Husson showed in 1906 that no other case has a kept quantity of that kind. Felix Klein and Arnold Sommerfeld gathered the theory of the top from 1897. Friedrich Küstner found the latitude of Berlin varying in 1888, and Seth Carlo Chandler found the period of about fourteen months in 1891. Simon Newcomb explained the lengthening by the Earth’s give in 1892, and Augustus Love gave the yielding numbers their form in 1909. Joseph Bendik made the steel disc on a mirror sold as Euler’s Disk in the 1990s, and Keith Moffatt explained its sudden stop by the air beneath it in 2000; others answered that rubbing at the surface matters more.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

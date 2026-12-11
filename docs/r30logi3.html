@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30·logi3 · How Many Stalls, Lifts or Spaces Does a Crowd Need?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r30eng3.html">← 30·eng3 how likely is it to fail when needed?</a><a href="r30logi4.html">next: 30·logi4 does a steadier clerk shorten the line? →</a></p>
+  <div class="tags"><span class="tag vcls">queues</span><span class="tag logi">30·logi3 · logistics</span></div>
+  <h1>How Many Stalls, Lifts or Spaces Does a Crowd Need?</h1>
+  <p data-pid="0dc000">How many stalls, lifts or spaces does a crowd need? A car park fills with cars that each stay a while, a theatre empties into its restrooms at the interval, an office tower fills by lift every morning, and a side road waits for gaps in the traffic on the main road. Each is sized from how fast people arrive and how long each one takes. 10logi counted load as rate times time, and 30o set arrivals as a rare-arrival stream and found the line at one window. This page sizes a facility where nobody waits, shows why equal floor space gives unequal queues, counts the stops of a lift, and finds how many cars a side road can send into a stream of gaps.</p>
+  <p class="gesture" data-pid="00684c">First the load: arrivals per unit time times the time each one takes. If everyone is served at once, the number present is a rare count with that load as its average, and spaces are sized for its tail. If people queue, equal busy-ness is not equal waiting, since a slower use waits longer at the same busy-ness. And when service needs a gap or a stop, count the gaps or stops by chances added over every case.</p>
+</header>
+
+<section class="class step" data-step="30logi31">
+  <h2 class="sthead"><span class="stno">30logi31</span>A Car Park Where Nobody Waits</h2>
+  <p data-pid="420002">Randy runs a car park by a station. Cars arrive as a rare-arrival stream of 60 an hour (30o1), and each stays on average 2 hours, some for minutes and some all day. While there is room, nobody waits: every car is served at once. How many spaces does he need?</p>
+  <pre class="lines" data-k="ember" data-label="this page: why the count is a rare count">
+\text{arrivals in a stretch } h,\ a \text{ hours ago: rare, average } \lambda h @@ a rare-arrival stream (30o1)
+\text{each still there with chance } P(S > a) @@ 
+G(1 - r + rs) = e^{\lambda h r (s - 1)},\ \ r = P(S > a) @@ keeping each with chance r (30i1)
+\text{stretches add: average } \lambda \textstyle\int_0^\infty P(S > a)\,da @@ sums multiply (30i3)
+\htmlClass{new}{= \lambda\,E\,S} @@ the area under the still-there curve (24stat21)
+  </pre>
+  <p data-pid="532a10">From here on, the <i>load</i> is the arrival rate times the average time each arrival takes. Never-wait technique: <b>when arrivals come as a rare-arrival stream and everyone is served at once, the number present in the steady state is a rare count whose average is the load, λ E S, whatever the spread of the stays.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s spaces">
+60 \times 2 = 120 @@ the load
+\text{spread} = 120,\ \ \text{width} \approx 11 @@ G″(1) + G′(1) − G′(1)², as in 30i2
+120 + 2.33 \times 11 \approx 146 @@ the bell (30j3); Φ(2.33) ≈ 0.99
+\htmlClass{new}{146 \text{ spaces: full only 1 moment in 100}} @@ 
+  </pre>
+  <p data-pid="4fcd86">The same count sizes rooms in a hotel or bikes out from a hire dock. It needs arrivals that come one by one at random: a crowd let out of a stadium at once breaks it. And a full car park turns cars away, so the count is of cars that want a space, which is the right thing to size for.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·logi3.1.1</span><span class="ph understand">understand</span>When everyone is served at once, why is the number present a rare count whose average is the load, and why does only the average stay matter?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30logi32">
+  <h2 class="sthead"><span class="stno">30logi32</span>Equal Floor Space, Unequal Queues</h2>
+  <p data-pid="02dafe">At a theatre’s interval, Evita counts 6 women and 6 men a minute arriving at the restrooms for 15 minutes. A visit takes women about 3 minutes and men about 1.5, since studies find women’s visits take about twice as long. The rooms are the same size, with 12 places each.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the loads">
+\text{men: } 6 \times 1.5 = 9,\ \ \text{women: } 6 \times 3 = 18 @@ places busy on average
+\text{men: } \rho = \tfrac{9}{12} = 0.75 @@ a steady line
+\text{women: } \tfrac{18}{12} = 1.5 > 1 @@ no steady line (30o4)
+\htmlClass{new}{6 - \tfrac{12}{3} = 2 \text{ more a minute: } 30 \text{ waiting by the end}} @@ arrivals less the most served
+  </pre>
+  <p data-pid="f3e7ff">Even with loads matched, equal busy-ness is not equal waiting. Take each place as one window with its share of the arrivals (30o4). The wait before service is the time in the system less one service, and it is the busy-ness term times the time per visit.</p>
+  <pre class="lines" data-k="ember" data-label="this page: places for equal waits">
+\tfrac{1}{\mu - \lambda} - \tfrac{1}{\mu} = \tfrac{\rho}{1 - \rho} \cdot \tfrac{1}{\mu} @@ the wait before service (30o4)
+\text{men, } 12:\ \ 3 \times 1.5 = 4.5 \text{ min} @@ ρ = 0.75
+\text{women: } \tfrac{\rho}{1 - \rho} \times 3 = 4.5 \Rightarrow \rho = 0.6 @@ 
+\htmlClass{new}{\tfrac{18}{0.6} = 30 \text{ places: } 2.5 \text{ to } 1} @@ more than the loads’ 2 to 1
+  </pre>
+  <p data-pid="ae9e8b">Equal-wait technique: <b>the load of each group is its arrival rate times its time per visit, and places in the ratio of the loads give equal busy-ness; for equal waits the group with longer visits needs more still, since at equal busy-ness the wait is in proportion to the time per visit.</b> One shared line per room shortens every wait, and rung 31’s queues count it; the ratio still leans the same way.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·logi3.2.1</span><span class="ph understand">understand</span>Why do places shared out in the ratio of the loads give equal busy-ness but not equal waits, and which group needs the extra?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30logi33">
+  <h2 class="sthead"><span class="stno">30logi33</span>Stops of a Lift, and the Width of a Door</h2>
+  <p data-pid="550341">Sarah plans the lifts for an office tower with 12 floors above the lobby and 80 people on each. In the morning rush a car leaves the lobby with 10 people, each bound for a floor chosen at random and independently.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one trip up">
+S = 12\big(1 - (\tfrac{11}{12})^{10}\big) \approx 7.0 @@ stops, on average
+H = 12 - \textstyle\sum_{i=1}^{11} (\tfrac{i}{12})^{10} \approx 11.3 @@ the highest floor reached
+  </pre>
+  <p data-pid="b3dd2d">A floor gets a stop unless all 10 skip it: at least one (30l2). The stops are a sum of one-or-nothing counts, one per floor, so their average is the sum of their chances (30g1). The highest floor is above k unless all 10 stop at k or below, and a count’s average is the sum of those chances (24stat21). The round trip adds the run to that floor and back, a fixed loss of time at each stop and at the lobby, and each person’s time in and out.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the round trip and the bank">
+2 \times 11.3 \times 1.4 \approx 32 \text{ s} @@ up and down, 1.4 s a floor
+(7.0 + 1) \times 10 = 80 \text{ s} @@ each stop and the lobby
+2 \times 10 \times 1.2 = 24 \text{ s} @@ in and out
+10 \times \tfrac{300}{136} \approx 22 \text{ in five minutes} @@ one car
+\htmlClass{new}{0.12 \times 960 \approx 115:\ \text{six cars}} @@ one leaving every 23 s
+  </pre>
+  <p data-pid="9aa289">Lift technique: <b>with P passengers bound for N floors at random, a car makes N(1 − (1 − 1/N)^P) stops on average and turns back at floor N − Σ(i/N)^P; the round trip is the run to that floor and back, a fixed loss at each stop, and each passenger’s time in and out, and the bank must carry the target share of the building in five minutes; an exit is sized the same way, from people per metre of width per second.</b> A door passes about 1.3 people per metre each second.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a hall emptying">
+1.3 \times 4 = 5.2 \text{ a second} @@ 4 m of doors
+\htmlClass{new}{\tfrac{1200}{5.2} \approx 230 \text{ s}} @@ if the crowd uses every door
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·logi3.3.1</span><span class="ph understand">understand</span>How is the average number of stops of a lift found from the chance that each floor is skipped, and what goes into its round trip?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30logi34">
+  <h2 class="sthead"><span class="stno">30logi34</span>Gaps for a Side Road</h2>
+  <p data-pid="1eb848">Jean waits at the end of a side road to pull out onto a main road that carries 600 cars an hour, taken as a rare-arrival stream. A driver goes only into a gap of at least 6 seconds; drivers queued behind follow each other into the same long gap 3 seconds apart.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one car per gap">
+q = \tfrac{600}{3600} = \tfrac16 \text{ a second} @@ 
+P(\text{gap} > 6) = e^{-6/6} \approx 0.37 @@ the first-gap technique (30o1)
+\htmlClass{new}{600 \times 0.37 \approx 221 \text{ an hour}} @@ if each gap takes one
+  </pre>
+  <p data-pid="350a11">A long gap lets several go: the nth car needs a gap of at least 6 + 3(n − 1) seconds. The average number per gap is the sum over n of the chance of a gap that long (24stat21), and those chances make a ratio sum.</p>
+  <pre class="lines" data-k="ember" data-label="this page: several per gap">
+\textstyle\sum_{n \ge 1} e^{-q(t_c + (n - 1)t_f)} = \dfrac{e^{-q t_c}}{1 - e^{-q t_f}} @@ the endless ratio sum (15i3)
+\tfrac{0.368}{0.393} \approx 0.94 \text{ a gap} @@ t_c = 6, t_f = 3
+600 \times 0.94 \approx 561 \text{ an hour} @@ 
+\htmlClass{new}{\text{main road at } 1200:\ \ 257 \text{ an hour}} @@ double the traffic, under half the room
+  </pre>
+  <p data-pid="fe35ed">From here on, the <i>accepted gap</i> t_c is the shortest gap a driver will take and the <i>follow-on time</i> t_f the spacing of drivers into one gap. Gap technique: <b>with main-road cars a rare-arrival stream of rate q, a share e^(−qt) of gaps are longer than t, and the side road can send q e^(−q t_c)/(1 − e^(−q t_f)) cars per unit time.</b> Real traffic bunches behind slow vehicles, which leaves more long gaps than the rare stream does.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·logi3.4.1</span><span class="ph understand">understand</span>How does the share of gaps longer than a given time follow from random arrivals on the main road, and why can one long gap serve several waiting cars?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30logi35">
+  <h2 class="sthead"><span class="stno">30logi35</span>Moves to Watch Out For</h2>
+  <p data-pid="661854">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{spaces for the average number present}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the count is a rare count; size for its tail, not its average (30logi31)
+\text{stays vary widely, so the count is wider}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; with everyone served at once, only the average stay matters (30logi31)
+\text{equal floor space, so equal queues}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the loads differ when visits take longer (30logi32)
+\text{places in the ratio of loads, so equal waits}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; equal busy-ness gives waits in proportion to time per visit (30logi32)
+\text{ten people in the car, ten stops}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; people share floors; add each floor’s chance of a stop (30logi33)
+\text{one car per acceptable gap}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a long gap lets several follow on; sum the chances (30logi34)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·logi3.5.1</span><span class="ph understand">understand</span>Which move above sizes a facility for the average number present, and what should it be sized for instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">30·logi3.6.1</span><span class="tagq">do</span>Choose an arrival rate and an average stay for a car park, find the spaces needed to be full only one moment in a hundred, then find how the answer changes if the average stay doubles.</div>
+  <div class="chq"><span class="chid">30·logi3.6.2</span><span class="tagq">make</span>Make a theatre of your own with two groups whose visits differ in length, and find the share of places that gives equal waits by treating each place as one window.</div>
+  <div class="chq"><span class="chid">30·logi3.6.3</span><span class="tagq">converse</span>A rare-arrival stream with everyone served at once gives a rare count present. Decide whether a rare count present at every moment shows that arrivals come as a rare-arrival stream, and give a reason.</div>
+  <div class="chq"><span class="chid">30·logi3.6.4</span><span class="tagq">edge</span>Say what the lift’s average stops and highest floor become when the passengers far outnumber the floors, and when there is only one passenger.</div>
+  <div class="chq"><span class="chid">30·logi3.6.5</span><span class="tagq">open</span>Drivers who have waited a long time accept shorter gaps. Say how you would change the gap count to allow for impatience, and what you would measure at a junction to fit it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r30eng3.html">← 30·eng3 · how likely is it to fail when needed?</a><a href="r30logi4.html">30·logi4 · does a steadier clerk shorten the line? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="06edd6">The load is the <b>offered load</b>, measured in <b>erlangs</b>, and load as rate times time is <b>Little’s law</b>. Serving everyone at once is the <b>infinite-server queue</b>, M/G/∞ in Kendall’s notation, keeping each arrival with a chance is <b>thinning</b>, and that only the average stay matters is <b>insensitivity</b>. Unequal queues at equal floor space are <b>potty parity</b>; each place as its own window is the <b>M/M/1</b> line of 30o4, and a shared line the <b>M/M/c</b> queue. The morning rush is <b>up-peak traffic</b>; the average stops are the <b>probable number of stops</b> S, the turning floor the <b>highest reversal floor</b> H, the round trip the <b>round-trip time</b> (RTT), the five-minute share the <b>handling capacity</b>, and the gap between cars leaving the <b>interval</b>. People per metre per second is the <b>specific flow</b> through an <b>effective width</b>. Taking a gap is <b>gap acceptance</b>, the accepted gap the <b>critical gap</b>, the follow-on time the <b>follow-up headway</b>, and the side-road count the <b>Siegloch</b> or <b>Harders</b> capacity formula.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="0f6cd3">Agner Krarup Erlang measured telephone traffic in loads from 1909, and John Little proved his law in 1961; David Kendall gave the notation in 1953. That the never-wait count is a rare count whatever the stays was known by the 1950s. Sandra Rawls timed restroom visits in 1988 and found women’s about twice as long as men’s. Bassett Jones gave the probable number of stops of a lift in 1923, and Gina Barney’s handbook gathered the round-trip method. Kikuji Togawa and later John Fruin measured the flow of crowds through doors and corridors from the 1950s to the 1970s. John Tanner studied the delay at a side road in 1951 and 1962; Joachim Harders in 1968 and Werner Siegloch in 1973 gave the capacity formula with critical gap and follow-up headway.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

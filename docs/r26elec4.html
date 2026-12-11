@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>26·elec4 · Why Does a Capacitor Pass What a Coil Blocks?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r26elec3.html">← 26·elec3 how does a spinning field turn a motor?</a><a href="r26elec5.html">next: 26·elec5 how much power can a line carry? →</a></p>
+  <div class="tags"><span class="tag vcls">circuits</span><span class="tag elec">26·elec4 · electrical engineering</span></div>
+  <h1>Why Does a Capacitor Pass What a Coil Blocks?</h1>
+  <p data-pid="1e4b02">Why does a capacitor pass what a coil blocks? 26·phys gave each part a complex opposition: a coil’s iωL grows with the pace, a capacitor’s −i/(ωC) shrinks with it (26phys2). So a coil lets slow swings through and fights fast ones, and a capacitor does the reverse. This page puts that one fact to work: a capacitor that drops mains voltage with no heat, the coil hidden inside every real capacitor, a tuned pair that stops one pace on a power line, a tag that answers at one pace at a shop door, a filter that keeps a gadget’s noise off the mains, the coil that lights and then holds a tube lamp, a bridge that weighs a coil against a capacitor, and an iron coil whose bending curve lets a circuit jump to a voltage far above its supply.</p>
+  <p class="gesture" data-pid="85d0ff">Write each part’s opposition at the pace that matters, then add as complex numbers: in a row the oppositions add, side by side the inverses add (26phys3). A capacitor’s and a coil’s point opposite ways, so in a row they cancel at one pace and side by side they block at one pace. Where a coil’s iron bends its curve, the arithmetic stops being straight, and the answer is read where a straight line crosses that curve.</p>
+</header>
+
+<section class="class step" data-step="26elec41">
+  <h2 class="sthead"><span class="stno">26elec41</span>A Capacitor That Drops Mains Voltage Cold</h2>
+  <p data-pid="501157">Mike’s night light runs a string of small lamps that, behind a set of diodes, act roughly as a 1 kΩ resistor wanting about 24 mA. The socket gives 230 V at 50 Hz. A resistor in a row could drop the rest, but it would get hot. Instead the maker puts a 0.33 μF capacitor in the row. Sizes here are steady stand-ins (26phys1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: a capacitor in a row with the load">
+X_C = \tfrac{1}{2\pi f C} = \tfrac{1}{314.2 \times 0.33 \times 10^{-6}} @@ the capacitor’s opposition
+X_C \approx 9\,646\ \Omega @@ 
+Z = 1\,000 - 9\,646\,i,\ \ |Z| \approx 9\,698\ \Omega @@ oppositions add in a row (26phys3)
+I = 230 \div 9\,698 \approx 23.7 \text{ mA} @@ 
+V_C \approx 228.8,\ \ V_R \approx 23.7 \text{ V} @@ a quarter turn apart
+\htmlClass{new}{228.8^2 + 23.7^2 \approx 230^2} @@ they add as the sides of a right triangle
+  </pre>
+  <p data-pid="28ecba">The capacitor’s current runs a quarter turn ahead of its voltage, so cos φ = 0 for it, and by 26elec3 its average power is nothing: it stores and returns, and stays cold. A 9.6 kΩ resistor passing the same current would turn about 0.0237² × 9 646 ≈ 5.4 W into heat.</p>
+  <p data-pid="a7ab86">Such a supply is never cut off from the mains: the lamps and every wire after the capacitor sit at mains voltage, so the whole thing is boxed and nothing in it may be touched. A 1 MΩ resistor across the capacitor empties it after unplugging, falling as e to the minus t over RC (24elec24), in a third of a second each step of 1/e. A small resistor in the row limits the rush at switch on, because a capacitor passes fast changes most readily, and a sudden step is the fastest change of all.</p>
+  <p data-pid="23f668">Dropper technique: <b>to feed a small load from a swinging supply, put a capacitor in the row whose opposition 1/(2πfC) is the supply voltage over the wanted current; its voltage and the load’s are a quarter turn apart and add as the sides of a right triangle, its average power is nothing, so it drops the voltage without heat; but the load is not cut off from the supply and must be treated as live, with a resistor across the capacitor to empty it and one in the row to limit the rush.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·elec4.1.1</span><span class="ph understand">understand</span>Why does a capacitor used to drop a supply voltage stay cold where a resistor would heat, and what must a supply built this way never be treated as?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26elec42">
+  <h2 class="sthead"><span class="stno">26elec42</span>The Coil Inside Every Capacitor</h2>
+  <p data-pid="52ed3f">Claire’s switching supply (15elec) smooths its output with a 100 μF capacitor. 12meas6 found that a real capacitor wastes a little, as a resistance in a row with it (12meas66). Its leads and foil also make a small coil in the same row. On her capacitor the waste is 0.05 Ω and the coil 10 nH.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a real capacitor">
+Z = R + i\big(\omega L - \tfrac{1}{\omega C}\big) @@ a row of three (26phys3)
+f_0 = \tfrac{1}{2\pi\sqrt{LC}} = \tfrac{1}{2\pi\sqrt{10^{-8} \times 10^{-4}}} @@ where the two cancel (26phys4)
+\htmlClass{new}{f_0 \approx 159 \text{ kHz},\ \ |Z| = R = 0.05\ \Omega} @@ its lowest opposition
+10 \text{ MHz}:\ \omega L \approx 0.63\ \Omega @@ above f₀ it acts as a coil
+  </pre>
+  <p data-pid="55a52d">Below its own pace it is a capacitor; above it, a coil; at it, only the waste is left. The waste also warms it: the switching ripple through it is 2 A as a steady stand-in, and 2² × 0.05 = 0.2 W of heat inside a small can. Two capacitors side by side halve both the waste and the coil, and a small capacitor beside a large one, with its own pace higher up, takes over where the large one turns into a coil.</p>
+  <p data-pid="078b04">Self-pace technique: <b>model a real capacitor as its capacitance, a small waste resistance and a small coil in a row; it acts as a capacitor below 1/(2π√(LC)), as a coil above, and as the waste alone at that pace; the ripple current squared times the waste is the heat it must shed, and capacitors side by side divide both the waste and the coil.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·elec4.2.1</span><span class="ph understand">understand</span>Why does a real capacitor stop acting as a capacitor above a certain pace, and what sets the heat it makes from a ripple current?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26elec43">
+  <h2 class="sthead"><span class="stno">26elec43</span>A Tuned Pair That Stops One Pace</h2>
+  <p data-pid="b9723b">Terry’s power company sends meter readings and switching orders along its own high voltage line, riding on a carrier at 100 kHz. At each substation the carrier must be kept out of the station’s equipment, while the 50 Hz power goes straight through. A coil of 0.2 mH in the line, with a capacitor beside it, does it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: side by side, the inverses add">
+\tfrac{1}{Z} = \tfrac{1}{i\omega L} + i\omega C = \tfrac{1 - \omega^2 LC}{i\omega L} @@ two paths side by side
+Z = \tfrac{i\omega L}{1 - \omega^2 LC} @@ endless where ω²LC = 1
+C = \tfrac{1}{(2\pi \times 10^5)^2 \times 0.0002} \approx 12.7 \text{ nF} @@ tuned to the carrier
+\htmlClass{new}{50 \text{ Hz}:\ Z \approx i\omega L \approx 0.063\,i\ \Omega} @@ the power barely notices
+  </pre>
+  <p data-pid="883cb8">At the carrier’s pace the pair blocks; at 50 Hz it is a short stretch of thick coil, carrying the line’s full current. The carrier is put onto the line through a capacitor: a 5 nF one opposes 50 Hz with about 637 kΩ and 100 kHz with about 318 Ω. So the capacitor lets in what the trap’s coil-and-capacitor pair keeps out, and the coil lets through what the capacitor keeps out. A resistor across the trap widens its band, so a carrier with some width is held back whole (26phys5).</p>
+  <p data-pid="dcb3b2">Trap technique: <b>a coil and a capacitor side by side oppose a swing with iωL/(1 − ω²LC), which is endless at 1/√(LC) and nearly the coil alone far below it; put such a pair in a power line, tuned to a carrier, and it blocks the carrier while passing the power, and a small capacitor joins the carrier to the line while blocking the power.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·elec4.3.1</span><span class="ph understand">understand</span>Why does a coil and a capacitor side by side block one pace while passing much slower ones, and how is a carrier put onto a line without letting the power out?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26elec44">
+  <h2 class="sthead"><span class="stno">26elec44</span>A Tag That Answers at One Pace</h2>
+  <p data-pid="5508bc">Evita’s shop fixes a thin paper tag in each book. Inside is a flat spiral coil and a capacitor made of two foils with a thin film between, tuned to 8.2 MHz. The gate at the door sends a field that sweeps from 7.4 to 8.8 MHz many times a second and listens.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one tag">
+L = 1.5\ \mu\text{H}:\ C = \tfrac{1}{(2\pi \times 8.2 \times 10^6)^2 L} @@ the tuning technique (26phys8)
+C \approx 251 \text{ pF} @@ 
+\htmlClass{new}{\text{at } 8.2 \text{ MHz the tag drinks power: a dip}} @@ and rings briefly after
+  </pre>
+  <p data-pid="cab1a6">Away from its pace the tag takes almost nothing from the field. As the sweep passes its pace, current builds in it (26phys6), it draws power from the field, and the gate sees a dip at one pace in its sweep. The sweep covers a band because no two tags are made exactly alike. At the till, a strong burst at the tag’s pace drives its capacitor’s voltage up by the tag’s Q, the film breaks down at a thin spot pressed into it, the foils touch, and the tag never rings again. A second kind uses a small metal strip that rings like a bell at about 58 kHz while a magnet beside it is magnetised; demagnetising that magnet moves its pace away.</p>
+  <p data-pid="189d18">Tag technique: <b>a tag of a coil and a capacitor tuned to one pace takes power from a field only near that pace; sweep the field across a band that covers every tag and look for the dip; clear a tag by breaking its capacitor, or by moving its pace out of the band, so it no longer answers.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·elec4.4.1</span><span class="ph understand">understand</span>How does a gate find a tuned tag by sweeping its field, and what two ways stop a tag answering?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26elec45">
+  <h2 class="sthead"><span class="stno">26elec45</span>Keeping Noise Off the Mains</h2>
+  <p data-pid="e757e7">Jean’s bench supply switches tens of thousands of times a second, and its sharp edges push noise back into the mains lead. The noise flows two ways. Some goes out on one wire and back on the other, as the power does. Some goes out on both wires together and returns through the earth wire and the building. A filter in the inlet stops each.</p>
+  <p data-pid="eaeceb">From here on, the <i>out-and-back</i> part is the noise that flows like the power, and the <i>both-wires</i> part is the noise that flows on both wires together. For the both-wires part, the filter winds both wires the same way round one iron ring. The power’s out and back currents cancel in the ring, so the mains passes untouched, but the both-wires currents add, and meet a 10 mH coil. After it, a 2.2 nF capacitor from each wire to earth gives the noise a short way home: 4.4 nF side by side.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a coil then a capacitor">
+\tfrac{V_{\text{out}}}{V_{\text{in}}} = \tfrac{1/(i\omega C)}{i\omega L + 1/(i\omega C)} = \tfrac{1}{1 - \omega^2 LC} @@ the divider, as complex numbers
+f_c = \tfrac{1}{2\pi\sqrt{0.01 \times 4.4 \times 10^{-9}}} \approx 24 \text{ kHz} @@ the corner
+150 \text{ kHz}:\ \tfrac{1}{1 - 39} \approx -\tfrac{1}{38} @@ (150/24)² ≈ 39
+\htmlClass{new}{\text{far above } f_c:\ \text{share} \approx (f_c/f)^2} @@ a hundredth for each tenfold
+  </pre>
+  <p data-pid="047f1c">For the out-and-back part, a capacitor across the two wires, with the little coil that the ring leaves, does the same at its own corner. The capacitors to earth cannot be made large: at 50 Hz each leaks ωCV ≈ 314 × 2.2 × 10⁻⁹ × 230 ≈ 0.16 mA into the earth wire, and the rules cap that leak.</p>
+  <p data-pid="e78d0d">Line-filter technique: <b>split the noise into the part that flows out and back and the part that flows on both wires together; block the second with both wires wound the same way on one ring, which leaves the power untouched, and capacitors to earth, the first with capacitors across the wires; each coil and capacitor passes slow swings and cuts swings well above its corner 1/(2π√(LC)) by the square of the corner over the pace, and the leak to earth limits the capacitors there.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·elec4.5.1</span><span class="ph understand">understand</span>Why must noise on a mains lead be split into two parts, and why does a ring with both wires wound the same way stop one part but not the power?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26elec46">
+  <h2 class="sthead"><span class="stno">26elec46</span>The Coil That Lights a Tube and Then Holds It</h2>
+  <p data-pid="7c1558">Randy’s workshop has a tube lamp with a heavy coil in a row with it and a small starter: a glass bulb of neon gas holding a bent strip of two metals. Switch on. The gas in the starter glows, the glow warms the strip, it bends and touches its contact. Now current runs through the coil and the filaments at each end of the tube, heating them. With the contact closed the glow stops, the strip cools within a second or two, and it springs open.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the kick">
+V = L\,I^\prime @@ a coil fights a change (26phys2)
+L = 1.65 \text{ H},\ \ 0.6 \text{ A cut in about } 0.001 \text{ s} @@ 
+\htmlClass{new}{V \approx 1.65 \times 600 \approx 1\,000 \text{ V}} @@ across the warm tube
+  </pre>
+  <p data-pid="014b68">That kick across the tube, whose filaments now give off electrons readily, starts the glow through its whole length. Once lit, the tube’s voltage falls as its current rises. From here on, a part whose voltage falls as its current rises has a <i>falling curve</i>. A falling curve on a fixed supply has no rest that holds: a little more current needs less voltage, which leaves more to push still more current (24m). The coil adds a voltage that rises with the current, outgrows the tube’s fall, and holds the current where the coil’s opposition sets it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: sizing the coil, then the lag">
+\text{tube } 100 \text{ V},\ 0.4 \text{ A on } 230 \text{ V} @@ the tube’s voltage in step with its current
+V_L = \sqrt{230^2 - 100^2} \approx 207 \text{ V} @@ a right triangle, as in footing 1
+\omega L = 207 \div 0.4 \approx 518\ \Omega,\ \ L \approx 1.65 \text{ H} @@ 
+\cos\varphi = \tfrac{100}{230} \approx 0.43 @@ a poor power factor
+\htmlClass{new}{C = \tfrac{207 \times 0.4}{314 \times 230^2} \approx 5\ \mu\text{F}} @@ beside the lamp (26elec9)
+  </pre>
+  <p data-pid="cff561">With the capacitor beside the lamp, the supply current falls from 0.4 A to 40/230 ≈ 0.17 A for the same light. Ballast technique: <b>a glow starter closes, lets current heat the tube’s filaments, and opens; the coil in the row answers the cut with a kick of L times the rate of fall that lights the warm tube; then, because a lit tube’s voltage falls as its current rises, the coil’s rising voltage holds the current, with ωL the voltage left over, the supply less the tube’s at a right angle, over the lamp current; a capacitor beside the lamp cancels the coil’s lag.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·elec4.6.1</span><span class="ph understand">understand</span>What does a glow starter do in turn, where does the voltage that lights the tube come from, and why can a lit tube not run straight off the supply?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26elec47">
+  <h2 class="sthead"><span class="stno">26elec47</span>A Bridge That Weighs a Coil Against a Capacitor</h2>
+  <p data-pid="67e3b0">Sarah must find the size and the waste of an unmarked coil. She puts it in a bridge (7phys44’s balance bridge) fed at 1 kHz: in the arm beside it a 1 kΩ resistor, across from it a 1 kΩ resistor, and in the fourth arm a resistor and a capacitor side by side, both adjustable. An earphone between the middles is silent at balance.</p>
+  <pre class="lines" data-k="ember" data-label="this page: balance, as complex numbers">
+Z_x Z_4 = Z_2 Z_3 @@ the bridge technique, with oppositions
+\tfrac{1}{Z_4} = \tfrac{1}{R_4} + i\omega C_4 @@ side by side
+Z_x = R_2 R_3\big(\tfrac{1}{R_4} + i\omega C_4\big) @@ 
+R_x = \tfrac{R_2 R_3}{R_4},\ \ L_x = R_2 R_3 C_4 @@ floor parts, then upright parts
+\htmlClass{new}{C_4 = 0.1\ \mu\text{F},\ R_4 = 20 \text{ k}\Omega:\ L_x = 0.1 \text{ H},\ R_x = 50\ \Omega} @@ 
+  </pre>
+  <p data-pid="7352ca">One complex balance is two real ones, so the bridge needs two knobs, and here each knob sets one answer. The pace dropped out: the coil is read the same at any pace, and a capacitor is the cheap, steady thing it is weighed against. Other bridges move the parts about. One reads a coil with little waste better with the resistor and capacitor in a row; one reads a capacitor’s waste; one, with a resistor and capacitor in a row in one arm and side by side in the next, balances only at the pace 1/(RC), and so reads a pace. For tiny resistances a double bridge cancels the leads, as 7phys47’s four wires do, and a slide wire compares two nearly equal resistances.</p>
+  <p data-pid="c31249">Complex-bridge technique: <b>a bridge of four oppositions is balanced when the products of opposite arms are equal as complex numbers; that is two conditions, floor and upright parts, so two adjustable parts are needed, and a well chosen bridge makes each read one unknown, often whatever the pace.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·elec4.7.1</span><span class="ph understand">understand</span>Why does a bridge of complex oppositions need two adjustments to balance, and what does it mean for the pace to drop out of the balance?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26elec48">
+  <h2 class="sthead"><span class="stno">26elec48</span>A Coil That Bends Its Curve</h2>
+  <p data-pid="0b0523">Joy’s farm transformer is fed by a long buried cable, and the cable acts as a capacitor. One day a fuse on one wire opens, and the transformer’s unloaded coil is left in a row with the cable’s capacitance, fed at 230 V. Below a knee, the coil’s iron makes its voltage rise steeply with current; past the knee the iron is full and its voltage rises slowly. The capacitor’s voltage is 100 Ω times the current, a straight line.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>current (A)</th><th>0</th><th>1</th><th>2</th><th>4</th><th>6</th><th>8</th><th>10</th><th>12</th></tr>
+    <tr><th>coil (V)</th><td>0</td><td>400</td><td>600</td><td>700</td><td>740</td><td>770</td><td>790</td><td>810</td></tr>
+    <tr><th>230 + 100I</th><td>230</td><td>330</td><td>430</td><td>630</td><td>830</td><td>1030</td><td>1230</td><td>1430</td></tr>
+    <tr><th>100I − 230</th><td>−230</td><td>−130</td><td>−30</td><td>170</td><td>370</td><td>570</td><td>770</td><td>970</td></tr>
+  </table></div>
+  <p data-pid="8c8d7c">The coil’s voltage points up and the capacitor’s down (26phys2), so the supply is their difference. Either the coil wins, and its voltage is 230 plus the capacitor’s, or the capacitor wins, and the coil’s is the capacitor’s less 230. Each is a straight line, and each crossing with the coil’s curve is a way the circuit can run.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three crossings">
+400 I = 230 + 100 I:\ \ I \approx 0.77,\ V \approx 307 @@ coil wins: the quiet state
+I \approx 4.9,\ V \approx 720 @@ a rest that does not hold (24m)
+\htmlClass{new}{I \approx 10.2:\ V_L \approx 790,\ V_C \approx 1\,020} @@ capacitor wins: from a 230 V supply
+  </pre>
+  <p data-pid="9cd343">A switching jolt can throw the circuit from the quiet state to the high one, and it stays there. Raise the supply past about 400 V and the first line passes above the knee, the quiet crossing is gone, and the jump is forced. Ferro-jump technique: <b>with a capacitor in a row with an iron coil, draw the coil’s bending curve and the two straight lines of the supply plus and less the capacitor’s voltage; each crossing is a state: the coil-wins crossing below the knee is quiet, the middle one does not hold, and the capacitor-wins crossing puts voltages on both parts far above the supply; a jolt, or a supply too high for the quiet crossing, makes the circuit jump.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·elec4.8.1</span><span class="ph understand">understand</span>How does a straight line laid across a coil’s bending curve find the ways a circuit can run, and why can the circuit jump to a voltage far above its supply?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26elec49">
+  <h2 class="sthead"><span class="stno">26elec49</span>Moves to Watch Out For</h2>
+  <p data-pid="8f3443">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the dropping capacitor heats like a resistor}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; its current runs a quarter turn ahead, so its average power is nothing (26elec41)
+230 = V_C + V_R\ \text{as plain numbers}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the two are a quarter turn apart: add them as sides of a right triangle (26elec41)
+\text{a capacitor is a capacitor at every pace}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; above its own pace its inner coil wins (26elec42)
+\text{side by side, oppositions add}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; side by side the inverses add, and the pair blocks at its pace (26elec43)
+\text{balance the bridge with one knob}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a complex balance is two conditions, floor and upright (26elec47)
+\text{one supply, so one way to run}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; an iron coil’s bending curve can cross the line three times (26elec48)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·elec4.9.1</span><span class="ph understand">understand</span>Which move above adds two swinging voltages as plain numbers, and how should they be added instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">26·elec4.10.1</span><span class="tagq">do</span>Size a dropping capacitor for a small load of your choosing on your own mains supply, find the voltage across the load by the right triangle, and say how much heat a resistor in its place would make.</div>
+  <div class="chq"><span class="chid">26·elec4.10.2</span><span class="tagq">make</span>Design a trap for a carrier of your choosing with a coil and a capacitor side by side, and find how much it opposes the power pace and the carrier pace if the coil has a little waste.</div>
+  <div class="chq"><span class="chid">26·elec4.10.3</span><span class="tagq">converse</span>A coil and a capacitor in a row pass their own pace best, and side by side they block it. Decide whether every circuit that blocks one pace must have its coil and capacitor side by side.</div>
+  <div class="chq"><span class="chid">26·elec4.10.4</span><span class="tagq">edge</span>Let the waste in a real capacitor shrink toward nothing, and say what its opposition does at its own pace, and what that would mean for a ripple at that pace.</div>
+  <div class="chq"><span class="chid">26·elec4.10.5</span><span class="tagq">open</span>An iron coil and a capacitor can settle in more than one state. Say what you would measure on a real circuit to find how near it runs to the jump, and why a curve read at one pace may not tell the whole story.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r26elec3.html">← 26·elec3 · how does a spinning field turn a motor?</a><a href="r26elec5.html">26·elec5 · how much power can a line carry? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="93e0d5">The capacitor’s opposition 1/(2πfC) is its <b>capacitive reactance</b>, and the dropping supply a <b>capacitive power supply</b> or <b>capacitor dropper</b>, with a <b>bleeder resistor</b> and a <b>surge</b> or <b>inrush</b> resistor; capacitors for this work are rated <b>class X</b>. The waste is the <b>equivalent series resistance</b> (ESR), the inner coil the <b>equivalent series inductance</b> (ESL), the capacitor’s own pace its <b>self-resonant frequency</b>, and its heating <b>ripple current</b> heating. The coil and capacitor side by side form a <b>parallel resonant</b> or <b>tank circuit</b>; on a power line it is a <b>line trap</b> or <b>wave trap</b>, the carrier is <b>power-line carrier</b> communication, and the joining capacitor a <b>coupling capacitor</b>. The shop tag is part of an <b>electronic article surveillance</b> system, in its <b>radio frequency</b> form; the ringing strip is the <b>acousto-magnetic</b> form; clearing a tag is <b>deactivation</b>. The inlet filter is a <b>line filter</b> or <b>EMI filter</b>; the out-and-back noise is <b>differential mode</b>, the both-wires noise <b>common mode</b>, the ring a <b>common-mode choke</b>, the capacitors across the wires <b>X capacitors</b> and those to earth <b>Y capacitors</b>, the corner the <b>corner</b> or <b>cutoff frequency</b>, and the leak <b>leakage current</b>; noise sent back up a lead is <b>conducted emission</b>. The tube lamp is a <b>fluorescent lamp</b>, its starter a <b>glow switch starter</b> with a <b>bimetallic strip</b>, its coil an <b>inductive ballast</b> or <b>choke</b>, and the falling curve <b>negative differential resistance</b>; the capacitor beside it gives <b>power factor correction</b>. The bridges are <b>AC bridges</b>: the coil-against-capacitor one is the <b>Maxwell bridge</b> (or Maxwell-Wien bridge), the row form for coils with little waste the <b>Hay bridge</b>, the capacitor-waste one the <b>Schering bridge</b>, the pace-reading one the <b>Wien bridge</b>; the double bridge is the <b>Kelvin double bridge</b> and the slide wire comparison the <b>Carey Foster bridge</b>. The jump is <b>ferroresonance</b>, the knee is <b>saturation</b> of the core, and the crossing picture a <b>graphical solution</b> of a <b>non-linear circuit</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="5f6909">James Clerk Maxwell described his bridge in his treatise of 1873; Max Wien gave his bridge in 1891, and Harald Schering his in about 1920. William Thomson, later Lord Kelvin, devised the double bridge in 1861, and George Carey Foster his slide wire method around 1872. Power-line carrier was in use on power company lines by the 1920s. Paul Boucherot described ferroresonance in 1920. Fluorescent lamps with glow starters and choke ballasts were sold widely from 1938. Tuned paper tags for shops spread from the late 1960s, and the ringing strip kind came in the 1980s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>22·crypt2 · Can a Recorder or a Scrambler Stop a Copy?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r22chem2.html">← 22·chem2 how long are the chains in a batch of plastic?</a><a href="r22crypt3.html">next: 22·crypt3 can a small mixer be chained into a fingerprint? →</a></p>
+  <div class="tags"><span class="tag vcls">keys and key exchange</span><span class="tag crypt">22·crypt2 · cryptography</span></div>
+  <h1>Can a Recorder or a Scrambler Stop a Copy?</h1>
+  <p data-pid="456cad">Can a recorder or a scrambler stop a copy? Makers of recorders and broadcasters of paid television have both tried. A recorder can read a flag that rides with the sound and refuse to copy twice; a broadcaster can cut and turn every line of the picture by a key that only paid boxes hold, and send that key locked inside other keys. This page traces the flag down a chain of copies, scrambles and unscrambles a picture, and counts what a ladder of keys saves. Then it shows two limits that no flag or key escapes: a player that shows the content to a person must hand it out in the plain, and one break, made once by anyone, serves everyone. It uses 9crypt2’s ⊕, 5crypt12’s key not story, 8h’s distances and 22crypt3’s fence.</p>
+  <p class="gesture" data-pid="986f5e">Ask who holds what. A flag works only while every device that sees it chooses to obey. A scramble is only as strong as what it leaves alike between neighbours. And whoever must see or hear the content holds the content and the key together, so the output can always be copied; the guard raises the cost of copying for many people, never for the one who breaks it first.</p>
+</header>
+
+<section class="class step" data-step="22crypt21">
+  <h2 class="sthead"><span class="stno">22crypt21</span>A Flag That Rides With the Sound</h2>
+  <p data-pid="14d54a">Jean has a digital tape recorder. Along with the sound, each recording carries two bits that the recorder reads before it copies. From here on, the <i>copy flag</i> is those two bits, and it says one of three things.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>flag on the source</th><th>the recorder</th><th>flag it writes on the copy</th></tr>
+    <tr><th>copy freely</th><td>copies</td><td>copy freely</td></tr>
+    <tr><th>copy once</th><td>copies</td><td>copy never</td></tr>
+    <tr><th>copy never</th><td>refuses</td><td></td></tr>
+    <tr><th>no flag, a plain sound input</th><td>copies</td><td>copy once</td></tr>
+  </table></div>
+  <p data-pid="5ecb2d">Jean’s bought album is marked copy once. Her copy of it is marked copy never, so a copy of her copy is refused. The chain stops after one step, whatever recorder is used, as long as every recorder obeys the table.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a chain of copies">
+\text{album: once} \to \text{copy: never} @@ the flag is rewritten
+\text{copy: never} \to \text{refused} @@ 
+\text{copy played out as sound} \to \text{new: once} @@ a plain input has no flag
+\htmlClass{new}{\text{one copy per trip through a plain sound}} @@ not a stop, a toll
+  </pre>
+  <p data-pid="24bf18">The flag is not hidden or locked; it is a rule that honest recorders keep. A recorder that ignores it, or a trip out through a plain sound lead and back in, starts a new chain. Rung 39 writes such tables as machines that step from state to state.</p>
+  <p data-pid="fa3849">Copy-flag technique: <b>a flag that rides with the content and is rewritten by each recorder can limit copies to a set number of generations, but only while every device in the chain obeys it, and any path that drops the flag, such as a plain output, starts the count again.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·crypt2.1.1</span><span class="ph understand">understand</span>How does a flag rewritten at each copy limit the generations of copies, and what does the limit depend on?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22crypt22">
+  <h2 class="sthead"><span class="stno">22crypt22</span>Lines Cut and Turned</h2>
+  <p data-pid="ec9841">A broadcaster wants only paid boxes to show its channel. A picture is sent as lines, top to bottom, each a row of brightness samples. Its scrambler takes each line, cuts it at a point chosen by a key, and swaps the two pieces, so the end of the line is shown first. The cut point changes from line to line, taken from a run of numbers the key starts.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one line of six samples">
+10\ \ 20\ \ 30\ \ 40\ \ 30\ \ 20 @@ the line
+\text{cut after the third} @@ the key’s choice for this line
+\htmlClass{new}{40\ \ 30\ \ 20\ \ 10\ \ 20\ \ 30} @@ sent: the pieces swapped
+  </pre>
+  <p data-pid="cc3a67">A paid box holds the key, makes the same run of cut points and swaps each line back. A box without it shows a picture torn into slanting bands. Two cheaper scramblers were also used: one sends the lines of each picture in a keyed order, and one simply leaves out the pulses that tell a set where each line begins, so the set cannot hold the picture still.</p>
+  <p data-pid="3d9ff7">From here on, a <i>line scramble</i> is any rearranging of a picture’s samples that a key decides and the key undoes. Each is 5crypt12’s key not story: the method is public, and the secret is only which cut or which order.</p>
+  <p data-pid="7bb6db">Line-scramble technique: <b>a picture can be hidden from a box without the key by cutting each line at a keyed point and swapping the pieces, or sending lines in a keyed order, or dropping the line-start pulses; the box with the key makes the same choices and undoes them, and nothing is added or lost, only moved.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·crypt2.2.1</span><span class="ph understand">understand</span>What does a line scramble change in a picture, and what does it leave unchanged?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22crypt23">
+  <h2 class="sthead"><span class="stno">22crypt23</span>Undone by Its Neighbours</h2>
+  <p data-pid="c38b63">Randy has a recording of a scrambled picture he made himself on a test scrambler, and wants to show that the scramble is weak. Neighbouring lines of a real picture are nearly alike. So he takes the line above as already right, tries every way of turning the line below, and keeps the turn that looks most like the line above.</p>
+  <pre class="lines" data-k="ember" data-label="this page: try each turn, add the distances">
+\text{above: } 10\ \ 20\ \ 30\ \ 40\ \ 30\ \ 20 @@ 
+\text{sent: } 40\ \ 32\ \ 22\ \ 11\ \ 19\ \ 31 @@ 
+\text{as sent: } 30 + 12 + 8 + 29 + 11 + 11 = 101 @@ distances, 8h
+\text{turned by three: } 11\ \ 19\ \ 31\ \ 40\ \ 32\ \ 22 @@ 
+\htmlClass{new}{1 + 1 + 1 + 0 + 2 + 2 = 7} @@ least: keep this turn
+  </pre>
+  <p data-pid="c980b1">From here on, the <i>mismatch</i> of two lines is the sum of the distances between their samples, place by place. A line of 256 samples has 256 turns to try, each costing 256 distances, so the whole picture is undone in a small fraction of a second by a home computer. Shuffled lines fall the same way: put each line next to the one it best matches. Rung 37 sharpens the matching by products of samples in place of distances.</p>
+  <p data-pid="4d9495">Neighbour technique: <b>a scramble that only moves a picture’s samples can be undone without the key by trying every move on each line and keeping the one whose mismatch with the line above is least, because neighbouring lines of a real picture are nearly alike; a hiding that leaves neighbours alike leaks them.</b> The key never had to be found.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·crypt2.3.1</span><span class="ph understand">understand</span>Why can a scramble that only moves samples be undone without the key, and what in the picture does the undoing rely on?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22crypt24">
+  <h2 class="sthead"><span class="stno">22crypt24</span>Keys Locked Inside Keys</h2>
+  <p data-pid="bc45e6">Sarah’s box holds a card with a key of its own, one per card. The broadcaster wants to change the picture key every ten seconds, so that a key copied from one card is soon stale, and to stop serving a card that has not paid, without changing every other card.</p>
+  <p data-pid="035267">So it builds a ladder. The picture key is sent every ten seconds, locked under a month key that all paid cards share: one message for everyone. The month key is sent once a month to each paid card, locked under that card’s own key. A card that has not paid is simply not sent next month’s key. From here on, this is a <i>key ladder</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the ladder, counted">
+\text{card key} \to \text{month key} \to \text{picture key} @@ each unlocks the next
+\text{picture keys a month} \approx 260\,000 @@ one each ten seconds
+\text{without a ladder: } 10^6 \times 260\,000 \text{ messages} @@ a million cards
+\htmlClass{new}{\text{with: } 10^6 + 260\,000 \text{ messages}} @@ one per card, one per key
+  </pre>
+  <p data-pid="86025d">The ladder turns a product into a sum. And the top rung never travels in the plain: the card key is set into the card when it is made. The locking can be 9crypt’s ⊕ with a key or one of 20crypt2’s ciphers.</p>
+  <p data-pid="8d65b1">Key-ladder technique: <b>send the key that changes often once for everyone, locked under a shared key that changes seldom, and send that shared key to each member locked under the member’s own key; the messages then number the members plus the changes, not their product, and a member is dropped by not sending it the next shared key.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·crypt2.4.1</span><span class="ph understand">understand</span>How does a key ladder turn the number of messages from a product into a sum, and how is one member dropped?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22crypt25">
+  <h2 class="sthead"><span class="stno">22crypt25</span>What Comes Out Can Be Copied</h2>
+  <p data-pid="6ab84d">Mike’s box unlocks the picture perfectly and shows it on his screen. Whatever the box does inside, to be watched it must at last send out plain light and sound. A camera on a stand aimed at the screen, or a recorder on the box’s output lead, copies that with no key at all.</p>
+  <pre class="lines" data-k="ember" data-label="this page: where the content is plain">
+\text{locked content} + \text{key} \to \text{player} @@ both held in one place
+\text{player} \to \text{plain light and sound} @@ or no one can watch
+\htmlClass{new}{\text{plain output} \to \text{copy, keyless}} @@ the guard never saw it
+  </pre>
+  <p data-pid="35d16f">Locking the lead between box and screen moves the plain point to the screen; it cannot remove it, because a person’s eyes and ears take only plain light and sound. The copy may be a little worse; then Jean’s flags (footing 1) pass through a plain input and start fresh.</p>
+  <p data-pid="d44290">Plain-output technique: <b>any player that lets a person see or hear the content must hold the locked content and its key together and produce the plain content at its output, so the output can always be copied without the key; guards can move that point and make the copy worse, never remove it.</b> This is a hiding from people who should not watch, not from people who may watch.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·crypt2.5.1</span><span class="ph understand">understand</span>Why must any player that shows content to a person produce something that can be copied without the key?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22crypt26">
+  <h2 class="sthead"><span class="stno">22crypt26</span>One Break Serves Everyone</h2>
+  <p data-pid="c6cb0c">A million boxes hold the same kind of card. Suppose each owner, alone, has only a small chance q of breaking it. The guard holds only if all of them fail. And when one succeeds, the result, a copied key, a method or the plain content, can be passed to everyone else at almost no cost.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one of many succeeds">
+P(\text{all fail}) = (1 - q)^n \le e^{-nq} @@ the fence 1 − x ≤ e⁻ˣ (22crypt3)
+q = 10^{-5},\ n = 10^6:\ \ nq = 10 @@ 
+\htmlClass{new}{P(\text{some break}) \ge 1 - e^{-10} > 0.9999} @@ 
+  </pre>
+  <p data-pid="a86d15">The breaker pays once; the guard must hold in every box at once. So the cost that matters is not what a break costs one owner but whether anyone at all will pay it. Footing 4’s short-lived picture keys answer part of this: a copied picture key is soon stale, and the card can be changed. But footing 5’s plain output needs no key, so once copied it never goes stale.</p>
+  <p data-pid="0d978b">One-break technique: <b>a guard spread over many devices must hold in every one, while a break made in any one can be shared with all at almost no cost; so with n devices each broken with chance q, the chance of some break is at least 1 − e⁻ⁿᵠ, and a guard against copying raises the cost for most people, never for the first who breaks it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·crypt2.6.1</span><span class="ph understand">understand</span>Why does a guard spread across many devices fail as soon as one is broken, and what can short-lived keys still save?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22crypt27">
+  <h2 class="sthead"><span class="stno">22crypt27</span>Moves to Watch Out For</h2>
+  <p data-pid="ee801f">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a copy-never flag stops all copies}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only obeying recorders read it; a plain path starts fresh (22crypt21)
+\text{a scramble with many keys is strong}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; neighbour matching undoes it with no key at all (22crypt23)
+\text{send each card each picture key}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a ladder sends members plus changes, not their product (22crypt24)
+\text{lock the screen lead, and copies stop}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the plain point moves to the screen; it cannot go (22crypt25)
+\text{breaking it costs one owner a lot, so it is safe}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; any one break serves all: 1 − e⁻ⁿᵠ (22crypt26)
+\text{the scramble adds noise to the picture}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; a line scramble only moves samples (22crypt22)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·crypt2.7.1</span><span class="ph understand">understand</span>Which move above judges a scramble by its number of keys, and what does the picture itself give away?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">22·crypt2.8.1</span><span class="tagq">do</span>Make a short picture of a few lines of samples, scramble each line by a cut you choose, and undo it with no key by least mismatch; say where it fails.</div>
+  <div class="chq"><span class="chid">22·crypt2.8.2</span><span class="tagq">make</span>Make a key ladder of three rungs for members grouped in regions, and count the messages per month against sending every key to every member.</div>
+  <div class="chq"><span class="chid">22·crypt2.8.3</span><span class="tagq">converse</span>A recorder that obeys the copy flag never makes a second-generation copy. Decide whether a chain of copies with no second-generation copy shows that every recorder obeyed, and give a reason.</div>
+  <div class="chq"><span class="chid">22·crypt2.8.4</span><span class="tagq">edge</span>Say what neighbour matching does on a picture of plain stripes or of pure noise, and what that shows about where it works.</div>
+  <div class="chq"><span class="chid">22·crypt2.8.5</span><span class="tagq">open</span>Some say a guard is worth having if it stops casual copying even though it cannot stop a determined copier. Say what you would measure to decide whether a given guard is worth its cost.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r22chem2.html">← 22·chem2 · how long are the chains in a batch of plastic?</a><a href="r22crypt3.html">22·crypt3 · can a small mixer be chained into a fingerprint? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="b58227">The copy flag is the <b>Serial Copy Management System</b>, SCMS, used on <b>digital audio tape</b> (DAT), <b>MiniDisc</b> and recordable CD for music, its two bits the <b>copyright bit</b> and the <b>generation bit</b>; the general idea is <b>copy protection</b> and, for whole schemes of keys and rules, <b>digital rights management</b>. Hiding a broadcast is <b>television encryption</b> or <b>scrambling</b>: cutting and swapping each line is <b>line cut-and-rotate</b>, used by <b>Videocrypt</b>; sending lines in a keyed order is <b>line shuffling</b>, used by <b>Nagravision</b> (Syster); dropping the line-start pulses is <b>sync suppression</b>. Letting only paid boxes watch is <b>conditional access</b>, the picture key a <b>control word</b>, the message carrying it an <b>entitlement control message</b> (ECM), the message carrying the month key to a card an <b>entitlement management message</b> (EMM), and the ladder a <b>key ladder</b> or <b>key hierarchy</b>. The plain output is the <b>analog hole</b>, sometimes the <b>analog loophole</b>; one break serving everyone is <b>break once, run everywhere</b> (BOBE), and the point that one clever breaker’s result spreads to all is the <b>smart cow problem</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="0ca3e1">SCMS came into use with digital audio tape recorders in the late 1980s and was written into law for digital audio recorders in the United States in 1992. Videocrypt was used for satellite television in Britain from 1989, and Markus Kuhn showed around 1993 to 1994 that its pictures could be unscrambled by matching neighbouring lines on a home computer. The phrase “analog hole” was used by the film industry in the early 2000s. Mike Godwin named the smart cow problem in the 1990s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

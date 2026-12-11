@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>28·nav6 · How Do You Chase Something That Moves?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r28nav5.html">← 28·nav5 what happens near the balance points of two bodies?</a><a href="r28phys3.html">next: 28·phys3 how do fields steer a charged beam? →</a></p>
+  <div class="tags"><span class="tag vcls">air navigation</span><span class="tag nav">28·nav6 · navigation</span></div>
+  <h1>How Do You Chase Something That Moves?</h1>
+  <p data-pid="4ede3b">How do you chase something that moves? 21eng5’s dog met a falling disc by holding its gaze angle, and 21nav62 showed that a bearing that holds while the distance shrinks means a meeting. Both need the chaser to be on the right course already. This page finds what happens to a chaser that simply points at a moving quarry, a steering rule that brings a chaser onto the meeting course using only how fast the sight line turns, a way to steer an engine burn by the velocity still needed, and the rules that let a whole flock of craft steer by their neighbours. It uses rung 24’s rate statements (24f1), 27k3’s cross product, rung 27’s stretches (27f1) and rung 28’s flat map (28b2) and chain along several roads (28c3).</p>
+  <p class="gesture" data-pid="96a7c9">Do not steer at where the quarry is; steer so that what you see stops changing. A sight line that does not turn while the gap shrinks is a meeting, and a velocity still needed that shrinks straight to zero is an arrival. Then ask what the rule needs to know, and whether the push it asks for stays within what the craft can give right to the end.</p>
+</header>
+
+<section class="class step" data-step="28nav61">
+  <h2 class="sthead"><span class="stno">28nav61</span>Pointing Straight at It</h2>
+  <p data-pid="e79368">Randy’s rescue boat makes 5 m/s through calm water toward a dinghy 300 m off, square to the dinghy’s path, while the dinghy drifts at 2 m/s. He simply keeps the bow pointed at it. The boat curves round behind the dinghy and comes up from astern. How long does it take? Let r be the gap, ξ the part of the gap along the dinghy’s drift, and φ the angle between the sight line and the drift.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the boat’s time">
+r' = -u + v\cos\varphi,\ \ \xi' = v - u\cos\varphi @@ u boat, v dinghy
+u\,r' + v\,\xi' = v^2 - u^2 @@ the cosines cancel
+\text{caught: } r = \xi = 0 @@ 
+T = \frac{u r_0 + v \xi_0}{u^2 - v^2} @@ ξ₀ = 0 when square
+\htmlClass{new}{T = \tfrac{5 \times 300}{25 - 4} \approx 71 \text{ s}} @@ 
+  </pre>
+  <p data-pid="0ed7d2">Had Randy turned once onto the course that holds the bearing (21nav62), the triangle of the two tracks would have met in 300/√(25 − 4) ≈ 65 s. Pointing straight at the quarry always takes longer, by the share u/√(u² − v²), and ends in a chase from behind. At equal speeds it never catches up: r + ξ stays at its start, and as the boat falls in astern ξ grows to r, so it trails at half the first gap for good.</p>
+  <p data-pid="13208f">From here on, a <i>pointing chase</i> is steering always straight at the thing chased, and its path is a <i>chase curve</i>. Pointing-chase technique: <b>a chaser of speed u always heading at a quarry moving straight at speed v closes by u r′ + v ξ′ = v² − u², so it catches the quarry after (u r₀ + v ξ₀)/(u² − v²) when u is greater than v, later than on the bearing-holding course, and at equal speeds from a square start it trails at half the starting gap.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·nav6.1.1</span><span class="ph understand">understand</span>Why does a chaser that always points straight at its quarry take longer than one that holds a bearing, and what happens when the two move at the same speed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28nav62">
+  <h2 class="sthead"><span class="stno">28nav62</span>Turning as Fast as the Sight Line Turns</h2>
+  <p data-pid="4de510">Evita lands a small drone on the deck of a moving ferry. Holding the bearing needs the ferry’s velocity, which the drone does not know; it sees only the direction of the deck and how fast that direction turns. From here on, the <i>sight line</i> runs from chaser to quarry, at angle λ. With s the arrow from chaser to quarry and w the quarry’s velocity less the chaser’s, the sight line turns at the cross product of 27k3 over the gap squared, zero exactly on a meeting course. Evita’s rule pushes the drone sideways by N times the closing speed V_c times that turn rate.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the rule">
+\lambda' = \frac{s \times w}{|s|^2} @@ turn rate of the sight line
+a_\perp = N V_c\,\lambda' @@ the steering rule
+  </pre>
+  <p data-pid="9050d8">Why it works: let z be the miss if both coasted from now, 21nav61’s nearest pass, measured across the sight line, and t the time to go. For an offset y across the line, λ is about y/(V_c t). Follow z as t runs down.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the coasting miss shrinks">
+z = y + y'\,t,\ \ \lambda' = \frac{z}{V_c\,t^2} @@ t: time to go
+\tfrac{dz}{d\tau} = y''\,t = -N V_c \lambda'\,t = -\tfrac{N z}{t} @@ τ: clock time
+\htmlClass{new}{z = z_0\,(t/T)^N} @@ parting the letters (24f1)
+a_\perp = N z_0\,t^{N-2}/T^N @@ the push asked for
+N = 3,\ z_0 = 30,\ T = 20:\ a_\perp = 0.225 \to 0 @@ m and s; falls steadily
+  </pre>
+  <p data-pid="e172a0">With N below 2 the push asked for grows without bound as t shrinks, and no drone can follow it; so N is chosen near 3 to 5. A pointing chase is the case where the heading copies λ itself, and it ends in footing 1’s tail chase. Sight-line technique: <b>steer with a sideways push N V_c λ′, N times the closing speed times the turn rate of the sight line; it needs no knowledge of the quarry’s velocity, it shrinks the coasting miss as the time to go to the power N, and for N above 2 the push asked for falls to zero at the meeting, so N is chosen near 3 to 5.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·nav6.2.1</span><span class="ph understand">understand</span>Why does steering in proportion to the turn rate of the sight line bring a chaser to a meeting without knowing the quarry’s velocity, and why must the factor be above two?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28nav63">
+  <h2 class="sthead"><span class="stno">28nav63</span>Steering by the Velocity Still Needed</h2>
+  <p data-pid="c5231c">Joy’s spacecraft burns its engine to leave its orbit on a coast path that will reach a chosen point near the Moon at a chosen time. At each place r and moment t the computer knows the velocity v_n(r, t) that would let the craft coast from there to the meeting. From here on, the <i>velocity still needed</i> is v_g = v_n − v, with v the craft’s own; when it is zero, the engine stops. How it changes needs one grid, Q, the grid of the flat map (28b2) of v_n against place: how the needed velocity changes as the craft moves.</p>
+  <pre class="lines" data-k="ember" data-label="this page: how the velocity still needed changes">
+\tfrac{d}{dt}v_n = \partial_t v_n + Q\,v @@ several roads (28c3)
+\partial_t v_n + Q\,v_n = g @@ a coasting craft stays on its path
+v' = g + a @@ a: the engine’s push per kg
+\htmlClass{new}{v_g' = -Q\,v_g - a} @@ the pull g cancels
+  </pre>
+  <p data-pid="1e0b3d">The pull has dropped out: only the drift p = −Q v_g and the engine change v_g. Pointing the engine along v_g is not quite right, since p swings v_g sideways and leaves a part to clean up at the end. Instead tilt the push so that v_g′ lies along v_g, and the arrow shrinks straight to zero, every part of it reaching zero together.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one moment of Joy’s burn">
+|a| = 10,\ \ v_g = (600,\ 0),\ \ p = (0,\ 0.5) @@ m/s and m/s²
+\text{push along } v_g:\ v_g' = (-10,\ 0.5) @@ swings sideways
+\text{tilted}:\ a = (\sqrt{100 - 0.25},\ 0.5) @@ cancel p across v_g
+\htmlClass{new}{v_g' = (-9.99,\ 0)} @@ straight to zero, in about 60 s
+  </pre>
+  <p data-pid="6b2a28">Velocity-still-needed technique: <b>keep computing v_g, the velocity that would let the craft coast to the goal less its own; it changes by v_g′ = −Qv_g − a, with Q the grid of slopes of the needed velocity against place and the pull dropped out, so tilt the push a to cancel the part of −Qv_g across v_g, which drives v_g straight to zero, and stop the engine when it gets there.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·nav6.3.1</span><span class="ph understand">understand</span>Why does the pull drop out of how the velocity still needed changes, and why is the push tilted away from that arrow rather than along it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28nav64">
+  <h2 class="sthead"><span class="stno">28nav64</span>Many Craft Steered by Their Neighbours</h2>
+  <p data-pid="73cfad">Evita flies forty drones in a light show. No drone is told its path; each sees only the drones near it. 13comp28 gave the three nudges, keep apart, match heading and stay close. With vectors, each becomes a wanted change of velocity, and the steering is their weighted sum, capped to what the drone can give. The same shape steers a chase: aim not at the quarry but at where it will be after the time the chase needs at present speed, which turns footing 1’s pointing chase toward footing 2’s meeting course.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one drone’s steering">
+u_{\text{apart}} = \sum \frac{x_i - x_j}{|x_i - x_j|^2} @@ nearer pushes harder
+u_{\text{match}} = \bar v - v_i,\ \ u_{\text{close}} = \bar x - x_i @@ neighbours’ means
+f = w_1 u_{\text{apart}} + w_2 u_{\text{match}} + w_3 u_{\text{close}} @@ 
+\htmlClass{new}{v_i \leftarrow v_i + \text{cap}(f)\,\Delta t} @@ then cap the speed
+  </pre>
+  <p data-pid="b92ace">Does matching headings settle? Take three drones in a row, each seeing its neighbours, matching with weight ε. One step multiplies the list of headings by a grid whose stretches (27f1) say what survives.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three in a row">
+M = I - \varepsilon L,\ \ L = \begin{pmatrix}1&-1&0\\-1&2&-1\\0&-1&1\end{pmatrix} @@ 
+L:\ \text{stretches } 0,\ 1,\ 3 @@ all equal: stretch 0
+\varepsilon = \tfrac14:\ M \text{ stretches } 1,\ \tfrac34,\ \tfrac14 @@ 
+\htmlClass{new}{\text{differences shrink as } (\tfrac34)^k} @@ the mean heading is kept
+  </pre>
+  <p data-pid="e9981b">Past ε = 2/3 here, the stretch 1 − 3ε falls below −1 and the headings swing ever wider. Neighbour technique: <b>steer each member by the capped, weighted sum of its wanted changes, apart, match and close, each built from its neighbours alone; the matching rule alone is a step by the grid I − εL, whose all-equal direction is kept while every other shrinks when ε is below 2 over L’s largest stretch, so a flock linked through neighbours comes to one heading, the mean of where it began.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·nav6.4.1</span><span class="ph understand">understand</span>How does a member of a flock turn its neighbours’ places and headings into one steering push, and when does matching headings bring the flock to one heading?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28nav65">
+  <h2 class="sthead"><span class="stno">28nav65</span>Moves to Watch Out For</h2>
+  <p data-pid="e58a2a">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{point straight at it and you meet soonest}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a pointing chase ends in a tail chase, later than the bearing-holding course (28nav61)
+\text{equal speeds: a pointing chase catches up at last}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; from a square start it trails at half the starting gap (28nav61)
+N = 1 \text{ is the gentlest rule}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; below two the push asked for grows without bound near the meeting (28nav62)
+\text{push straight along the velocity still needed}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the drift swings it sideways; tilt to cancel the part across it (28nav63)
+\text{a bigger matching weight agrees faster}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; past two over the largest stretch the headings swing ever wider (28nav64)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·nav6.5.1</span><span class="ph understand">understand</span>Which move above trusts pointing straight at a moving quarry, and which course would have met it sooner?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">28·nav6.6.1</span><span class="tagq">do</span>Choose speeds for a chaser and a quarry moving straight, and a starting gap square to the quarry’s path; find the time for a pointing chase and for a course that holds the bearing.</div>
+  <div class="chq"><span class="chid">28·nav6.6.2</span><span class="tagq">make</span>Write the steering rule for a member of a small flock in your own symbols, with weights, a cap and a reach, and say what you would watch to tune each weight.</div>
+  <div class="chq"><span class="chid">28·nav6.6.3</span><span class="tagq">converse</span>A meeting course has a sight line that does not turn. Decide whether a sight line that does not turn always means a meeting, and give a reason.</div>
+  <div class="chq"><span class="chid">28·nav6.6.4</span><span class="tagq">edge</span>Say what happens to a pointing chase, and to the sight-line rule, as the quarry’s speed comes up to the chaser’s.</div>
+  <div class="chq"><span class="chid">28·nav6.6.5</span><span class="tagq">open</span>How animals that chase in the air choose their steering, and whether one rule serves them all, is still being studied. Say what you would film and measure to tell a pointing chase from a sight-line rule.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r28nav5.html">← 28·nav5 · what happens near the balance points of two bodies?</a><a href="r28phys3.html">28·phys3 · how do fields steer a charged beam? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="bd0796">A pointing chase is <b>pure pursuit</b> and its path a <b>pursuit curve</b>, also called a <b>radiodrome</b> or <b>Bouguer’s curve of pursuit</b>; the bearing-holding course is a <b>collision course</b>, known at sea as <b>constant bearing, decreasing range</b>. The sight-line rule is <b>proportional navigation</b> (PN), λ′ the <b>line-of-sight rate</b>, N the <b>navigation constant</b>, V_c the <b>closing velocity</b>, t the <b>time-to-go</b>, and the coasting miss the <b>zero-effort miss</b>. Steering by the velocity still needed is <b>velocity-to-be-gained guidance</b>, also <b>Q-guidance</b>, with Q the <b>Q-matrix</b>; tilting the push so that v_g shrinks straight is <b>cross-product steering</b>. The flock’s rules are <b>boids</b>, the wider family <b>steering behaviours</b> (seek, flee, <b>pursuit</b> with prediction, arrival); keep apart is <b>separation</b>, match heading <b>alignment</b>, stay close <b>cohesion</b>. Coming to one heading is <b>consensus</b>, and L is the <b>graph Laplacian</b> of who sees whom.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="1a1fb7">Pierre Bouguer worked out the pursuit curve in 1732. The sight-line rule was studied in the 1940s, and C. L. Yuan published an analysis of it in 1948; in 2017 Caroline Brighton, Adrian Thomas and Graham Taylor reported that peregrine falcons steer close to it. J. Halcombe Laning and Richard Battin developed steering by the velocity still needed at the MIT Instrumentation Laboratory in the 1950s, and cross-product steering later served the Apollo engine burns. Craig Reynolds published the three flock rules in 1987 and the steering behaviours in 1999. Tamás Vicsek and colleagues studied the heading-copy flock in 1995, and Ali Jadbabaie, Jie Lin and A. Stephen Morse proved in 2003 that neighbour averaging brings a linked group to one heading.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

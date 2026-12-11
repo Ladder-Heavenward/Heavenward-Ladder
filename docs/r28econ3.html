@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>28·econ3 · Where Do Two Traders Stop Swapping?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r28econ2.html">← 28·econ2 how should prices and plans be set at the margin?</a><a href="r28econ4.html">next: 28·econ4 what does a budget reveal about taste? →</a></p>
+  <div class="tags"><span class="tag vcls">markets and prices</span><span class="tag econ">28·econ3 · economics</span></div>
+  <h1>Where Do Two Traders Stop Swapping?</h1>
+  <p data-pid="c303f7">Where do two traders stop swapping? Two campers share out apples and bread rolls, two members of a craft club share a week of kiln time and loom time, a workshop picks its mix of workers and machines, and a boatyard bargains with its workers over pay and jobs. Each time two sides, or two inputs, are weighed against each other, and the answer sits where two level curves just touch. This page uses rung 28’s gradients that line up (28g2), the best basket of 28econ1 and the multiplier as the worth of one more (28econ2) to find the splits no swap can better, the price that clears two goods at once, a fair split from equal budgets, the cheapest mix of inputs and what it says about cost, and a wage bargain that is better for both sides than the one a union and a firm reach by turns.</p>
+  <p class="gesture" data-pid="523b48">Draw both sides’ level curves on one picture. Where they cross, a lens of better deals lies between them, so the deal is not finished. Where they touch, the gradients line up and no swap helps one side without hurting the other. Then ask which of the touching points is reached: a price that clears every good picks one, equal budgets pick a fair one, and a set output picks the cheapest mix.</p>
+</header>
+
+<section class="class step" data-step="28econ31">
+  <h2 class="sthead"><span class="stno">28econ31</span>Two Traders in One Box</h2>
+  <p data-pid="e1636c">Joy and Randy share 10 apples and 10 bread rolls on a camping trip. Joy starts with 2 apples and 8 rolls, Randy with 8 apples and 2 rolls. Joy’s worth is ⅔ ln x + ⅓ ln y for x apples and y rolls; Randy likes rolls more, ⅓ ln + ⅔ ln of what he holds. Draw a box 10 wide and 10 tall. A point in it is a split: Joy’s amounts measured from the bottom left corner, Randy’s from the top right, so every point uses up all the food.</p>
+  <p data-pid="cfab16">At a split where Joy’s indifference curve (28econ1) crosses Randy’s, a lens lies between the two curves, and every split inside it is better for both. So they keep swapping while the curves cross, and stop where they touch: there the gradients line up (28g2), and each would swap apples for rolls at the same rate.</p>
+  <pre class="lines" data-k="ember" data-label="this page: where the curves touch">
+\text{Joy: } \tfrac{U_x}{U_y} = \tfrac{2y}{x} @@ rolls she would give for one more apple
+\text{Randy: } \tfrac{V_x}{V_y} = \tfrac{10 - y}{2(10 - x)} @@ in Joy’s measures
+\tfrac{2y}{x} = \tfrac{10 - y}{2(10 - x)} @@ the gradients line up (28g2)
+\htmlClass{new}{y = \tfrac{10x}{40 - 3x}} @@ from one corner to the other
+  </pre>
+  <p data-pid="fe02b9">From here on, the <i>stopping curve</i> is the line of splits where the two traders’ indifference curves touch. The start, x = 2 and y = 8, is far off it (at x = 2 the curve has y ≈ 0.59), so a swap can help both: Joy gives rolls for apples.</p>
+  <p data-pid="c18d38">Stopping-curve technique: <b>two traders sharing a fixed stock of two goods can both gain by swapping at any split where their indifference curves cross; the splits where no swap helps one without hurting the other are those where the curves touch and the gradients line up, and only the part of that stopping curve which both like at least as well as their start is worth reaching.</b> 14econ61 said a wage between two bargainers is settled by bargaining, not by a slope; the stopping curve is the range they bargain over.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·econ3.1.1</span><span class="ph understand">understand</span>Why can two traders both gain while their indifference curves cross, and which splits are left when no swap can help one without hurting the other?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28econ32">
+  <h2 class="sthead"><span class="stno">28econ32</span>A Price That Clears Both Goods</h2>
+  <p data-pid="72292a">Where on the stopping curve Joy and Randy land depends on how they swap. Suppose a price is called: one apple trades for p rolls. Each counts her stock at that price, and buys her best basket with it, by 28econ1’s spending-share technique. The price that clears the apples is the one at which they want 10 between them.</p>
+  <pre class="lines" data-k="ember" data-label="this page: an apple at p rolls">
+\text{Joy: worth } 2p + 8,\ \ x_J = \tfrac{2(2p + 8)}{3p} @@ two thirds on apples
+\text{Randy: worth } 8p + 2,\ \ x_R = \tfrac{8p + 2}{3p} @@ one third on apples
+x_J + x_R = 10 \Rightarrow 12p + 18 = 30p @@ apples clear
+p = 1:\ \text{Joy } (\tfrac{20}{3}, \tfrac{10}{3}) @@ 
+\htmlClass{new}{\text{Randy } (\tfrac{10}{3}, \tfrac{20}{3})} @@ on the stopping curve: y = 200/60
+  </pre>
+  <p data-pid="7a406c">The rolls clear too, unchecked. Each trader spends exactly what her stock is worth, so at any price the worth of what all want beyond what they brought adds to 0. If the apples’ excess is 0, so is the rolls’. And both best baskets touch the same price line, so their indifference curves touch each other: the clearing split is on the stopping curve.</p>
+  <pre class="lines" data-k="ember" data-label="this page: at any price">
+p\,z_x + z_y = 0 @@ z: wanted less brought
+z_x = 0 \Rightarrow z_y = 0 @@ one market cleared clears the other
+\htmlClass{new}{(2p, 2) \text{ clears as } (p, 1) \text{ does}} @@ only the ratio is fixed
+  </pre>
+  <p data-pid="647571">Clearing-price technique: <b>at a called price each trader counts her stock at that price and buys her best basket; the worth of all excess wants adds to 0 at every price, so with n goods a price list that clears n − 1 of them clears the last, only the ratios of prices are fixed, and at clearing prices every trader touches the same price line, so the split lies on the stopping curve.</b> 12econ9 found a price where two markets match at once; this says why one of the two comes free.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·econ3.2.1</span><span class="ph understand">understand</span>Why does a price that clears one of two goods clear the other, and why does the split it gives lie on the stopping curve?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28econ33">
+  <h2 class="sthead"><span class="stno">28econ33</span>Equal Play Money and No Envy</h2>
+  <p data-pid="5fab06">Sarah and Claire share a craft club’s week of kiln time and week of loom time. Neither has the better claim. Hand each the same play money, 1 token, call prices, and let each buy her best basket. Sarah’s worth is k^¾ l^¼ for k of the kiln week and l of the loom week, whose log is 28econ1’s form with α = ¾, so she spends three quarters of any budget on the kiln; Claire’s is k^¼ l^¾.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one token each">
+p_k = \tfrac34 + \tfrac14 = 1 @@ tokens spent on the kiln, over one week
+p_l = \tfrac14 + \tfrac34 = 1 @@ and on the loom
+\htmlClass{new}{\text{Sarah } (\tfrac34, \tfrac14),\ \ \text{Claire } (\tfrac14, \tfrac34)} @@ 
+  </pre>
+  <p data-pid="d70bc8">Nobody envies anybody, in 6econ31’s sense. At the clearing prices Claire’s basket cost one token, and Sarah had one token too: she could have bought it and chose her own, so she counts her own at least as high. Both baskets touch the same price line, so the split is also on the stopping curve (28econ31).</p>
+  <p data-pid="a70719">The same split comes from one maximum with no prices at all: take the split that makes the product of the two worths largest, which is the split that makes the sum of their logs largest. Give Sarah a of the kiln and b of the loom, and Claire the rest.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the largest product">
+\tfrac34\ln a + \tfrac14\ln b @@ Sarah’s log worth
++\ \tfrac14\ln(1 - a) + \tfrac34\ln(1 - b) @@ Claire’s
+\tfrac{3}{4a} = \tfrac{1}{4(1 - a)} \Rightarrow a = \tfrac34 @@ one knob at a time (28a2)
+\htmlClass{new}{b = \tfrac14:\ \text{the market split}} @@ 
+  </pre>
+  <p data-pid="17a92e">Equal-budget technique: <b>to share goods among people with equal claims, hand each the same budget and find the prices that clear; the split lies on the stopping curve and is envy-proof, since each could afford every other’s basket and chose her own; when every worth doubles as its basket doubles, the same split makes the product of the worths largest, and the multipliers of the supply limits in that maximum are the prices (28econ2).</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·econ3.3.1</span><span class="ph understand">understand</span>Why does a split bought with equal budgets at clearing prices leave nobody envying anybody, and what single maximum gives the same split?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28econ34">
+  <h2 class="sthead"><span class="stno">28econ34</span>The Cheapest Mix for a Set Output</h2>
+  <p data-pid="c0c463">Mike’s workshop makes chairs from worker hours L and machine hours K, with output K^½ L^½ chairs a day, 25econ1’s form with α = ½. A worker costs 16 an hour and a machine 4, and he must make 8 chairs a day. From here on, an <i>equal-output curve</i> is every mix that makes the same amount, and an <i>equal-cost line</i> every mix that costs the same. Slide the equal-cost line down until it just touches the equal-output curve for 8: that is the cheapest mix. It is 28econ1 turned round, the output held and the cost made least.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 8 chairs at least cost">
+16 = \lambda\cdot\tfrac12 K^{1/2}L^{-1/2} @@ the gradients line up (28g2)
+4 = \lambda\cdot\tfrac12 K^{-1/2}L^{1/2} @@ 
+\tfrac{K}{L} = \tfrac{16}{4} = 4 @@ divide the two
+K^{1/2}L^{1/2} = 2L = 8 \Rightarrow L = 4,\ K = 16 @@ 
+\htmlClass{new}{\text{cost } 64 + 64 = 128} @@ 
+  </pre>
+  <p data-pid="cb0d9d">With any wage w, machine rent r and output q the same steps give K/L = w/r, and the least cost at each output. That least cost, output by output, is the cost curve 13econ took as given; the multiplier is the cost of one more chair.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the cost curve">
+L = q\sqrt{r/w},\ \ K = q\sqrt{w/r} @@ the cheapest mix at any output
+\htmlClass{new}{C(q) = 2q\sqrt{wr}} @@ the cost curve
+C\prime(q) = 2\sqrt{64} = 16 = \lambda @@ the worth of one more (28econ2)
+  </pre>
+  <p data-pid="5fe1bf">Cheapest-mix technique: <b>to make a set output at least cost, choose the mix where the equal-cost line just touches the equal-output curve, so that the ratio of the inputs’ partial slopes of output equals the ratio of their prices; the least cost at each output is the cost curve, and the multiplier is the cost of one more unit.</b> 28econ21 hired inputs to make profit greatest; here the output is fixed first, which a firm that sets its own price, or must fill an order, needs.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·econ3.4.1</span><span class="ph understand">understand</span>How is the cheapest mix of two inputs for a set output found, and what does the multiplier of that problem measure?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28econ35">
+  <h2 class="sthead"><span class="stno">28econ35</span>Doubling Everything, and How Easily Inputs Swap</h2>
+  <p data-pid="c7a54e">Double every input. Output may double, more than double, or less. For output K^a L^b it is multiplied by 2^{a+b}. With a + b = 1 the cost of one more chair is flat, as in 28econ34. With a + b below 1 each doubling of output more than doubles the cost, and the cost of one more rises: the rising cost of one more of 13econ.</p>
+  <pre class="lines" data-k="ember" data-label="this page: doubling">
+(2K)^a(2L)^b = 2^{a+b}K^aL^b @@ 
+K^{1/3}L^{1/3}:\ C(q) = 2\sqrt{wr}\,q^{3/2} @@ the 28econ34 steps, KL = q³
+\htmlClass{new}{a + b \lt 1:\ C\prime(q) \text{ rises}} @@ 
+  </pre>
+  <p data-pid="e19be8">From here on, the <i>ease of swapping</i> between two inputs is the share by which K/L changes for a small share change in w/r, along the cheapest mix: a flinch with no units, as in 18econ1. For K^a L^b it is 1: K/L moves in step with w/r. The output rule (K^ρ + L^ρ)^{1/ρ}, ρ below 1 and not 0, has an ease that is the same at every mix.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a fixed ease">
+\tfrac{q_K}{q_L} = \big(\tfrac{K}{L}\big)^{\rho - 1} = \tfrac{r}{w} @@ cheapest mix (28econ34)
+\tfrac{K}{L} = \big(\tfrac{w}{r}\big)^{1/(1 - \rho)} @@ 
+\htmlClass{new}{\text{ease} = \tfrac{1}{1 - \rho}} @@ logs of both sides (17c)
+  </pre>
+  <p data-pid="12a952">Scale-and-swap technique: <b>doubling every input multiplies output K^a L^b by 2^{a+b}, so the cost of one more unit is flat, falling or rising as a + b is 1, above 1 or below 1; the ease of swapping, the share change in K/L for a share change in w/r along the cheapest mix, is 1 for that rule and 1/(1 − ρ) for (K^ρ + L^ρ)^{1/ρ}.</b> As ρ heads far below 0 the ease heads to 0, and the inputs must be used in fixed proportion; as ρ nears 1 they become stand-ins for each other.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·econ3.5.1</span><span class="ph understand">understand</span>What does doubling every input do to the cost of one more unit, and what does the ease of swapping between two inputs measure?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28econ36">
+  <h2 class="sthead"><span class="stno">28econ36</span>A Wage Bargain Off the Demand Curve</h2>
+  <p data-pid="f07fb0">Jean’s boatyard bargains with its workers, who bargain as one, as in 14econ61. With L workers the yard brings in 40√L a day, and each worker could earn 4 elsewhere. The workers’ side cares for jobs and for pay above 4: its worth is L(w − 4). If the workers name the wage and the yard then hires, the yard hires along its demand for workers, where the worth of one more meets the wage (28econ21).</p>
+  <pre class="lines" data-k="ember" data-label="this page: wage first, then hiring">
+\tfrac{20}{\sqrt L} = w \Rightarrow L = \tfrac{400}{w^2} @@ the yard’s demand
+\text{workers: } \tfrac{400(w - 4)}{w^2},\ \text{top at } w = 8 @@ slope 0 (14a)
+\htmlClass{new}{L = 6.25,\ \text{profit } 50,\ \text{workers } 25} @@ 
+  </pre>
+  <p data-pid="233b66">From here on, an <i>equal-profit curve</i> is every wage and jobs pair that gives the yard the same profit. Each has its top on the demand curve, where one more worker neither raises nor lowers profit. So at the workers’ chosen wage the yard’s curve is flat while the workers’ indifference curve slopes down: they cross, and a lens of deals better for both lies beside it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: both sides at once">
+\nabla\pi = \big(\tfrac{20}{\sqrt L} - w,\ -L\big) @@ π = 40√L − wL
+\nabla U = (w - 4,\ L) @@ U = L(w − 4)
+\tfrac{20}{\sqrt L} - w = -(w - 4) \Rightarrow \tfrac{20}{\sqrt L} = 4 @@ lined up (28g2)
+\htmlClass{new}{L = 25,\ w = 5:\ \text{profit } 75,\ \text{workers } 25} @@ 
+  </pre>
+  <p data-pid="8c3117">Efficient-bargain technique: <b>when a firm and its workers bargain over both the wage and the jobs, the deals neither side can better lie where an equal-profit curve touches the workers’ indifference curve, off the firm’s demand for workers; when the workers’ worth is jobs times pay above the outside wage, the jobs are set where the worth of one more worker equals the outside wage, and the wage only splits the gain.</b> Once the wage is fixed the yard would rather hire fewer, so such a deal must bind the jobs as well as the pay.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·econ3.6.1</span><span class="ph understand">understand</span>Why does a bargain over both pay and jobs lie off the firm’s demand for workers, and what does the wage do on that bargain?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28econ37">
+  <h2 class="sthead"><span class="stno">28econ37</span>Moves to Watch Out For</h2>
+  <p data-pid="7d6b69">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{stop swapping once one side is content}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; swapping stops only where the two curves touch (28econ31)
+\text{clear each good by its own price, apart}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; clearing all but one good clears the last (28econ32)
+\text{equal halves of each good are as fair as it gets}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; equal halves can leave a swap that helps both; equal budgets do not (28econ33)
+\text{use mostly the cheaper input}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; set the ratio of partial slopes to the ratio of prices (28econ34)
+\text{twice the output, twice the cost of one more}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; it depends on the sum of the powers (28econ35)
+\text{the best bargain lies on the demand curve}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it lies where equal-profit and workers’ curves touch (28econ36)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·econ3.7.1</span><span class="ph understand">understand</span>Which move above stops at a deal where a swap could still help both sides, and which footing finds where swapping should stop?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">28·econ3.8.1</span><span class="tagq">do</span>Choose two traders with log worths and a starting split of your own, find the stopping curve and the clearing price, and check that the clearing split lies on the curve.</div>
+  <div class="chq"><span class="chid">28·econ3.8.2</span><span class="tagq">make</span>Make a sharing of two goods among three people with equal budgets, find the clearing prices, and show that nobody envies anybody.</div>
+  <div class="chq"><span class="chid">28·econ3.8.3</span><span class="tagq">converse</span>Every clearing split lies on the stopping curve. Say whether every point of the stopping curve is the clearing split for some starting split, and what premise about the indifference curves the answer needs.</div>
+  <div class="chq"><span class="chid">28·econ3.8.4</span><span class="tagq">edge</span>Find what the cheapest-mix technique gives when two inputs are perfect stand-ins for each other, and say why the gradients need not line up there.</div>
+  <div class="chq"><span class="chid">28·econ3.8.5</span><span class="tagq">open</span>Whether real wage bargains settle on the firm’s demand curve or off it is still argued. Say what records of pay and jobs could tell the two apart.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r28econ2.html">← 28·econ2 · how should prices and plans be set at the margin?</a><a href="r28econ4.html">28·econ4 · what does a budget reveal about taste? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="909a19">The box is the <b>Edgeworth box</b>, also the <b>Edgeworth-Bowley box</b>; the stopping curve is the <b>contract curve</b>, its splits <b>Pareto efficient</b>, and the part both like at least as well as the start is the <b>core</b> of the two-person economy. The equal rates of swapping are equal <b>marginal rates of substitution</b>. The clearing price gives a <b>competitive equilibrium</b> or <b>Walrasian equilibrium</b> of an <b>exchange economy</b>; z is <b>excess demand</b>, the line p z_x + z_y = 0 is <b>Walras’ law</b>, and a good priced at 1 is the <b>numéraire</b>. The equal-budget split is <b>competitive equilibrium from equal incomes</b>, CEEI, in a <b>Fisher market</b>; the largest product of worths is the <b>Eisenberg-Gale program</b>, and envy-proof is <b>envy-free</b>. The equal-output curve is an <b>isoquant</b>, the equal-cost line an <b>isocost line</b>, the cheapest mix <b>cost minimization</b> with <b>conditional factor demands</b>, and C(q) the <b>cost function</b>. Doubling is <b>returns to scale</b>, constant, increasing or decreasing; the ease of swapping is the <b>elasticity of substitution</b>, and (K^ρ + L^ρ)^{1/ρ} the <b>CES</b>, constant elasticity of substitution, production function, which heads to the <b>Leontief</b> and <b>Cobb-Douglas</b> forms. The equal-profit curve is an <b>iso-profit curve</b>; naming the wage and letting the firm hire is the <b>monopoly union model</b> or <b>right-to-manage model</b>, and the bargain off the demand curve is <b>efficient contract theory</b>, its touching points the <b>contract curve</b> of the bargain.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="b1c271">Francis Ysidro Edgeworth drew indifference curves and the contract curve for two traders in Mathematical Psychics in 1881; the box in its present form came from Vilfredo Pareto in 1906 and Arthur Bowley in 1924. Léon Walras set out general equilibrium and the law named for him in 1874. Irving Fisher built a water machine to compute market prices in his thesis of 1891. Edmund Eisenberg and David Gale gave the largest-product program in 1959. Duncan Foley defined envy-free splits in 1967, and Hal Varian showed in 1974 that equal incomes give efficient envy-free splits. Charles Cobb and Paul Douglas fitted their production function in 1928. John Hicks named the elasticity of substitution in 1932, and Joan Robinson used it in 1933. Kenneth Arrow, Hollis Chenery, Bagicha Minhas and Robert Solow introduced the CES function in 1961. Wassily Leontief described efficient wage bargains in 1946, and Ian McDonald and Robert Solow set out the efficient contract model in 1981.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

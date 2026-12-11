@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>26·elec2 · How Do Many Wires Aim One Beam?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r26elec10.html">← 26·elec10 how does a radio pick out one station?</a><a href="r26elec3.html">next: 26·elec3 how does a spinning field turn a motor? →</a></p>
+  <div class="tags"><span class="tag vcls">radio and antennas</span><span class="tag elec">26·elec2 · electrical engineering</span></div>
+  <h1>How Do Many Wires Aim One Beam?</h1>
+  <p data-pid="42144f">How do many wires aim one beam? A single rod sends its wave out all round it. Add a second rod, or the ground under it, and the two waves meet in step in some directions and out of step in others, so the pair has a favourite direction. This page reads the ground as a mirror that doubles a mast, sets rods behind and in front of a fed rod so their re-sent waves add forward, takes the difference of two masts to find a bearing, feeds two crossed rods a quarter turn apart to make a wave that turns, shrinks a row of rods by one ratio so the design works over a wide band, and lays a long wire so one wave runs along it. Every case is a sum of turning arrows (26elec1), weighted by where each rod stands.</p>
+  <p class="gesture" data-pid="c305d6">Give each rod an arrow: its current’s size and turn. A far listener in some direction hears each rod later or sooner by the extra path, so its arrow is turned by 2π times that path over the wavelength. Add the arrows; the size of the sum, as the direction changes, is the beam. To aim, choose the spacing and the turn of each current; to cover a band, make the design look the same after a change of scale.</p>
+</header>
+
+<section class="class step" data-step="26elec21">
+  <h2 class="sthead"><span class="stno">26elec21</span>The Ground as a Mirror</h2>
+  <p data-pid="3a1bd3">Randy’s car has a whip a quarter of a wavelength tall on a metal roof. The roof is a conductor, so the charges in it arrange themselves as if a second, upside-down whip stood below it, carrying the same current the same way. From here on, that pretend rod is the <i>mirror rod</i>. Above the roof the whip and its mirror rod make exactly the field of a half-wave rod fed in its middle.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a quarter-wave whip on a roof">
+\text{half-wave rod: } R \approx 73\ \Omega @@ its resistance to radiating
+\text{same current, half the space: } R \approx 36.5\ \Omega @@ power only above the roof
+\text{same power, half the space: } \times 2 @@ twice the power each way
+\htmlClass{new}{10\log_{10} 2 \approx 3 \text{ dB more}} @@ decibels (17elec2)
+  </pre>
+  <p data-pid="56e8fc">A rod lying flat over ground has its mirror rod carrying the current the opposite way, at depth h under the ground when the rod is h above. Up at an angle ψ the mirror rod’s wave has 2h sin ψ further to go, so the two arrows differ by that path and by half a turn.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a flat rod at height h">
+\big|1 - e^{-i\,2kh\sin\psi}\big| = 2\,|\sin(kh\sin\psi)| @@ k = 2π/λ
+\text{peaks: } \sin\psi = \tfrac{\lambda}{4h},\ \tfrac{3\lambda}{4h},\ \ldots @@ 
+h = \tfrac{\lambda}{2}:\ \psi = 30^\circ @@ one lobe, silent overhead
+\htmlClass{new}{h = \lambda:\ \psi \approx 14.5^\circ \text{ and } 48.6^\circ} @@ running sine backwards (21m)
+  </pre>
+  <p data-pid="de48fb">A mast too short for a quarter wave is given a flat top of wires, so its current stays large up its height and it radiates more; a rod bent down at the ends or slanted to the ground is the same idea leaning on the mirror. Mirror technique: <b>a conducting ground acts as a mirror rod beneath an aerial, carrying the same current for an upright rod and the opposite current for a flat one; so a quarter-wave mast acts as half of a half-wave rod with half its resistance and 3 dB more gain, and a flat rod at height h beams upward at the angles where sin ψ is an odd multiple of λ/(4h).</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·elec2.1.1</span><span class="ph understand">understand</span>Why does a conducting ground act as a mirror rod, and why does a mast over it have half the resistance and twice the power each way of a rod twice its length?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26elec22">
+  <h2 class="sthead"><span class="stno">26elec22</span>Rods Fed by Their Neighbour</h2>
+  <p data-pid="7fe60d">Sarah’s television aerial has one fed half-wave rod, a slightly longer rod behind it, and several slightly shorter rods in front. Only the middle one is wired. The others pick up its wave and send it on again with a turn set by their length: a rod a little long acts as a coil and its current turns behind, a little short as a store and its current turns ahead (26phys3). From here on, a rod that is not wired is a <i>borrowing rod</i>.</p>
+  <p data-pid="3080e2">Take the fed rod at the centre with current 1, and one borrowing rod a distance d behind it with current a e^(iα). In a direction θ from straight ahead, the rod behind is d cos θ further away, so its arrow is turned back by kd cos θ.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two rods, idealised">
+1 + a\,e^{i(\alpha - kd\cos\theta)} @@ the far sum
+d = \tfrac{\lambda}{4},\ a = 1,\ \alpha = \tfrac{\pi}{2} @@ a quarter wave, a quarter turn ahead
+\text{ahead: } |1 + e^{0}| = 2 @@ 
+\htmlClass{new}{\text{behind: } |1 + e^{i\pi}| = 0} @@ a heart shape (21phys91)
+  </pre>
+  <p data-pid="24e30c">A real borrowing rod cannot be given exactly that current: its size and turn follow from its length and its spacing, so the rods are cut and spaced by trial and by tables until the arrows add best ahead. Cousins bend the two rods’ ends toward each other, use square loops in place of straight rods, or fold the rods on spreaders to save room; one bent into a near circle sends all round, flat.</p>
+  <p data-pid="8cfe0b">Borrowing-rod technique: <b>a rod that is not wired re-sends the wave it picks up with a turn set by its length, behind when it is long and ahead when it is short; a long one behind the fed rod and short ones in front, spaced so the re-sent arrows add ahead and cancel behind, aim one beam, and the beam in every direction is the size of the sum of the arrows, each turned back by k times its extra path.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·elec2.2.1</span><span class="ph understand">understand</span>How does a rod that is not wired get a current, what sets how far that current turns, and how do the arrows of the rods add up to a beam?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26elec23">
+  <h2 class="sthead"><span class="stno">26elec23</span>Two Pairs of Masts Give a Bearing</h2>
+  <p data-pid="f81704">Claire is tracking the beacon on a weather balloon that has come down out of sight. Her receiver takes two upright masts a short distance d apart on a north and south line and subtracts their voltages. A wave from bearing θ, measured from north, reaches the north mast (d/2) cos θ sooner than the centre and the south mast that much later.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the difference of two masts">
+e^{iu} - e^{-iu} = 2i\sin u @@ u = (kd/2) cos θ
+\approx i\,kd\cos\theta @@ d small against λ
+\text{east and west pair: } i\,kd\sin\theta @@ 
+\htmlClass{new}{\tan\theta = \tfrac{\text{east and west}}{\text{north and south}}} @@ figure-of-eight pair (21phys91)
+  </pre>
+  <p data-pid="650426">Claire reads 0.50 on the north and south pair and 0.87 on the east and west pair. Both readings flip sign for the opposite bearing, so a third mast in the middle is used as a reference for the sign.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s bearing">
+\theta = \arctan\tfrac{0.87}{0.50} \approx 60^\circ @@ running tan backwards (21m)
+\htmlClass{new}{\text{reference in step: } 60^\circ,\ \text{not } 240^\circ} @@ 
+  </pre>
+  <p data-pid="104b5c">A loop of wire gives the same figure of eight, but its flat top and bottom wires also catch waves that come down steeply from high in the sky, tipped over, and that throws the bearing off at night. The masts are upright only, so they hear only the upright part of the wave. A ring of masts read in turn does the same with a moving pickup, as 21phys152 found. A dish that follows a satellite uses the same difference: four feeds round its focus, the differences of opposite pairs zero when it points true, and their signs say which way to turn. Mast-pair technique: <b>the difference of two masts close together gives i kd cos θ, a figure of eight with silence across the line, so a north and south pair and an east and west pair give cos θ and sin θ and the bearing is the arctan of their ratio, its half-circle settled by a reference mast; upright masts hear only the upright part of the wave and so ignore the tipped waves from the sky that spoil a loop.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·elec2.3.1</span><span class="ph understand">understand</span>Why does the difference of two close masts hear in a figure of eight, and how do two such pairs give a bearing?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26elec24">
+  <h2 class="sthead"><span class="stno">26elec24</span>Two Crossed Rods a Quarter Turn Apart</h2>
+  <p data-pid="6c7ac6">Evita’s weather-picture receiver listens to a satellite passing overhead. Its aerial is two half-wave rods crossed at right angles, one fed cos ωt and the other sin ωt. Straight up, the two rods’ fields add like 26elec5’s turning pull: the field there is a fixed size and turns once each cycle. From here on, such a wave is a <i>turning wave</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: straight up, and out to the side">
+\text{up: } E_0(\cos\omega t,\ \sin\omega t) @@ a turning wave, e^(iωt)
+\text{side, direction } \varphi:\ -\sin\varphi\cos\omega t + \cos\varphi\sin\omega t @@ each rod’s share across the path
+= \sin(\omega t - \varphi) @@ the sum formulas (21d)
+\htmlClass{new}{\text{size } 1 \text{ in every direction}} @@ all round, flat
+  </pre>
+  <p data-pid="b4bb1d">So the same pair sends all round sideways with the field lying flat, and a turning wave upward. Stacking such pairs up a mast flattens the beam sideways. Now receive: a straight rod at an angle ψ to a straight wave’s field takes cos ψ of the field and cos² ψ of the power.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what a receiving rod gets">
+\text{straight wave, rod at } \psi:\ \cos^2\psi @@ ψ = 90°: nothing
+\text{turning wave, any rod: } \tfrac12 @@ one part of two, 3 dB down
+\htmlClass{new}{\text{turning the wrong way round: nothing}} @@ into a crossed pair
+  </pre>
+  <p data-pid="26577e">A satellite rolls as it passes, so a straight wave from it would fade each time its field crossed the rod; a turning wave loses a steady 3 dB into a straight rod and nothing into a crossed pair turning the same way. Crossed-pair technique: <b>two crossed rods fed a quarter turn apart send a turning wave of fixed size along their common axis and a flat wave of equal size in every direction sideways; a straight rod takes cos² ψ of a straight wave’s power, half of a turning wave’s whatever its angle, and a crossed pair takes all of a turning wave of its own hand and none of the other.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·elec2.4.1</span><span class="ph understand">understand</span>Why do two crossed rods fed a quarter turn apart send a turning wave along their axis and an even wave sideways, and what share of each kind of wave does a straight rod receive?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26elec25">
+  <h2 class="sthead"><span class="stno">26elec25</span>Rods That Shrink by One Ratio</h2>
+  <p data-pid="156a49">Jean’s aerial must work from 100 MHz up to 300 MHz. It has twelve rods, each 0.9 of the one behind it in length and in spacing, from 1.5 m, a half wave at 100 MHz. From here on, 0.9 is the <i>shrink ratio</i>, τ. The lengths are powers of τ times the first (4g).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s twelve rods">
+L_n = 1.5 \times 0.9^{\,n - 1} @@ 
+L_{12} = 1.5 \times 0.9^{11} \approx 0.47 \text{ m} @@ 
+\text{half wave at } \tfrac{300}{2 \times 0.47} \approx 319 \text{ MHz} @@ λ = 300/f in metres
+\htmlClass{new}{\text{same picture at } f \text{ and } f/\tau} @@ shifted one rod along
+  </pre>
+  <p data-pid="07106b">At any frequency the few rods near a half wave long do the work, and the rest are nearly idle. The feed line crosses over between each rod and the next, so the active rods send a beam toward the short end. Raise the frequency by 1/τ and the active place moves one rod forward and the aerial looks exactly as before. So its behaviour repeats each time ln f rises by ln(1/τ) (17), and between those steps changes little.</p>
+  <p data-pid="925825">Push the idea to its limit and make the metal and the gaps around it the same shape, so the aerial and its cut-out swap places when turned. The product of a shape’s resistance and its cut-out’s is fixed at (60π)² ohms squared; if they are the same shape they are equal, and both are 60π, about 188.5 ohms, at every frequency. Why the product is fixed is carried by rung 34’s fields.</p>
+<div class="eqline c6" data-tex="Z^2 = (60\pi)^2 \Rightarrow Z = 60\pi \approx 188.5\ \Omega"></div>
+  <p data-pid="253e95">Shrink-ratio technique: <b>rods whose lengths and spacings shrink by one ratio τ make an aerial that looks the same at f and f/τ, so its behaviour repeats in steps of ln(1/τ) in ln f and the working band runs from the longest rod’s half wave to the shortest’s; a shape whose metal and gaps match has the same resistance, 60π ohms, at every frequency.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·elec2.5.1</span><span class="ph understand">understand</span>Why does an aerial whose rods shrink by one ratio behave the same after each step of frequency by that ratio, and what sets the ends of its band?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26elec26">
+  <h2 class="sthead"><span class="stno">26elec26</span>One Wave Along a Long Wire</h2>
+  <p data-pid="5b0a29">Mike listens for far stations on the medium wave band with a wire 1200 m long, four wavelengths at 1 MHz, strung low on posts and pointing toward them. Its far end goes to ground through a resistor equal to the wire’s own resistance to a wave, so a wave reaching it is taken in and nothing bounces back. A wave arriving from the far end runs along the wire in step with the wave in the air and builds up; one from behind runs the other way into the resistor and is lost.</p>
+  <p data-pid="bd7f15">Send instead: the current runs along the wire as I₀e^(−ikz). In a direction θ from the wire each piece dz is z cos θ nearer, so its arrow is turned forward by kz cos θ. Add along the wire (16, with 26d’s slope of e^(cz)).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the sum along a wire of length L">
+\int_0^L e^{-ikz(1 - \cos\theta)}\,dz @@ 
+= L\,\Big|\tfrac{\sin u}{u}\Big|,\quad u = \tfrac{\pi L}{\lambda}(1 - \cos\theta) @@ in size
+\text{first silence: } 1 - \cos\theta = \tfrac{\lambda}{L} @@ u = π
+\htmlClass{new}{L = 4\lambda:\ \theta \approx 41^\circ;\ \text{lobe near } 25^\circ} @@ the lobe inside it
+  </pre>
+  <p data-pid="9d78cd">Each piece of wire sends nothing straight along itself, so the beam peaks a little off the wire, inside the first silence, near 1 − cos θ = 0.37 λ/L for a wire several wavelengths long. Four such wires laid as a diamond, ended in a resistor, line their lobes up into one beam. Half-wave pieces set end to end and fed in step do the opposite: they beam broadside, and N of them add as a geometric sum (22e) whose first silence lies at cos θ = 2/N from broadside’s line, so more pieces flatten the beam.</p>
+  <p data-pid="06ae5f">Long-wire technique: <b>a long wire ended in its own resistance to a wave carries one wave only, so it hears and sends mostly toward its ended end; its beam is L |sin u / u| with u = (πL/λ)(1 − cos θ), first silent at 1 − cos θ = λ/L and peaking near 0.37 λ/L, closer to the wire the longer it is; half-wave pieces in step end to end beam broadside, narrower as they are added.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·elec2.6.1</span><span class="ph understand">understand</span>Why does ending a long wire in its own resistance make it favour one direction, and why does its beam lie closer to the wire as the wire gets longer?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26elec27">
+  <h2 class="sthead"><span class="stno">26elec27</span>Moves to Watch Out For</h2>
+  <p data-pid="23c2c6">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{quarter-wave mast: half the rod, half the gain}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the same power goes into half the space: twice the power each way, 3 dB more (26elec21)
+\text{flat rod higher up: one lobe, lower down}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; each extra half wave of height adds a lobe; at a wavelength there are two (26elec21)
+\text{only the wired rod matters}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; borrowing rods re-send the wave with a turn set by their length (26elec22)
+\theta = \arctan\tfrac{\text{EW}}{\text{NS}}, \text{ no reference}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the bearing and its opposite give the same ratio: a reference mast settles which (26elec23)
+\text{straight rod for a rolling satellite}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a straight wave fades as the field turns across the rod: send a turning wave (26elec24)
+\text{long wire left open at the far end}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the wave bounces back and the wire hears both ways: end it in its own resistance (26elec26)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·elec2.7.1</span><span class="ph understand">understand</span>Which move above reads a bearing from two readings alone, and what settles the half of the circle it lies in?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">26·elec2.8.1</span><span class="tagq">do</span>Choose a height for a flat rod over ground and find every angle at which it beams upward and every angle at which it is silent.</div>
+  <div class="chq"><span class="chid">26·elec2.8.2</span><span class="tagq">make</span>Make up a two-rod pair with a spacing and a turn of your own choosing, and find the size of its sum straight ahead, straight behind and to the side.</div>
+  <div class="chq"><span class="chid">26·elec2.8.3</span><span class="tagq">converse</span>A shape whose metal and gaps match has the same resistance at every frequency. Decide whether an aerial with the same resistance at every frequency must have matching metal and gaps, and give a reason.</div>
+  <div class="chq"><span class="chid">26·elec2.8.4</span><span class="tagq">edge</span>Say what happens to the difference of two masts as their spacing shrinks toward nothing, and what that costs a receiver that must hear a weak beacon.</div>
+  <div class="chq"><span class="chid">26·elec2.8.5</span><span class="tagq">open</span>An aerial whose rods shrink by one ratio covers a wide band with a modest beam. Say what you would change to get a narrower beam over the same band, and what it would cost.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r26elec10.html">← 26·elec10 · how does a radio pick out one station?</a><a href="r26elec3.html">26·elec3 · how does a spinning field turn a motor? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="f8f004">The mirror rod is an <b>image antenna</b> and the method the <b>method of images</b>; the mast is a <b>monopole</b>, on a car a <b>whip antenna</b>, with a flat top of wires a <b>T-antenna</b> or <b>umbrella antenna</b> by <b>top loading</b>, and fed through a surrounding cage a <b>folded unipole</b>; a rod bent down at its ends is an <b>inverted vee</b>, one slanted to the ground a <b>sloper</b>. Resistance to radiating is <b>radiation resistance</b>, and gain over an all-round source in decibels is <b>dBi</b>. The fed rod is the <b>driven element</b>, borrowing rods are <b>parasitic elements</b>, the long one behind the <b>reflector</b> and the short ones in front <b>directors</b>; the whole is the <b>Yagi-Uda antenna</b>. Its cousins are the <b>Moxon antenna</b>, the <b>quad antenna</b>, the <b>hexbeam</b>, the bent all-round <b>halo antenna</b> and the <b>short backfire antenna</b>. Two masts subtracted, in two pairs, are an <b>Adcock antenna</b>, the bearing work <b>radio direction finding</b>, the sky-wave error the <b>night effect</b> or <b>polarisation error</b>, the reference mast the <b>sense antenna</b>, and a ring of masts a <b>circularly disposed antenna array</b>; the four-feed dish is a <b>monopulse</b> or <b>automatic-tracking</b> dish. Crossed rods a quarter turn apart are a <b>turnstile antenna</b>, stacked on a mast a <b>super turnstile</b> or <b>batwing antenna</b>; a turning wave is <b>circular polarisation</b>, of either <b>hand</b>, and the cos² share is <b>polarisation mismatch loss</b>. Rods shrinking by one ratio make a <b>log-periodic antenna</b>, τ its <b>scale factor</b>; matching metal and gaps make a <b>self-complementary antenna</b>, and the fixed product is <b>Babinet’s principle</b> as applied by <b>Mushiake</b>. A wire carrying one wave is a <b>travelling-wave antenna</b>: low and straight a <b>Beverage antenna</b>, as a diamond a <b>rhombic antenna</b>; half-wave pieces in step end to end make a <b>collinear antenna array</b>, such as the <b>Sterba</b> curtain, and in general a <b>standard linear array</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="cbdbb3">Guglielmo Marconi used tall masts against the ground for his long-distance work from the 1890s. Hidetsugu Yagi and Shintaro Uda described the parasitic beam in Japan in 1926. Frank Adcock patented his mast pairs in 1919. Harold Beverage described his long wire in the early 1920s. George Brown of RCA described the turnstile in 1936. Raymond DuHamel and Dwight Isbell made the first log-periodic aerials at the University of Illinois in the late 1950s, and Yasuto Mushiake showed the fixed resistance of self-complementary shapes in 1948.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

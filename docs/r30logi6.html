@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30·logi6 · When Should a Part Be Replaced Before It Breaks?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r30logi5.html">← 30·logi5 how do queues in a network pass customers on?</a><a href="r30logi7.html">next: 30·logi7 where should you look next? →</a></p>
+  <div class="tags"><span class="tag vcls">planning and project management</span><span class="tag logi">30·logi6 · logistics</span></div>
+  <h1>When Should a Part Be Replaced Before It Breaks?</h1>
+  <p data-pid="823c3f">When should a part be replaced before it breaks? A drive belt that snaps stops the mill for a day; one changed on a quiet Monday costs only the belt. Change it too often and good belts are thrown away; too seldom and the breakdowns pile up. 27logi repaired a machine by its state, and 22logi34 kept an old lorry by its yearly cost. This page chooses the age at which to replace a part by its cost per month over a cycle, with the area under 24·stat’s survival curve (24stat21), stocks spares from the rare counts of 22·stat, sets the gap between checks inside the warning a failure gives, and reads a manager’s hidden replacement cost back out of his record with 30r’s likelihood.</p>
+  <p class="gesture" data-pid="b49f25">Cut time into cycles that each end in a replacement, planned or not. The long-run cost per month is the average cost of a cycle over its average length. For spares, count the failures that can fall within one resupply time, and stock past them. For checks, fit at least one inside the warning, with time left to act.</p>
+</header>
+
+<section class="class step" data-step="30logi61">
+  <h2 class="sthead"><span class="stno">30logi61</span>Cost per Month Over a Cycle</h2>
+  <p data-pid="af8ccd">Claire’s mill runs on one drive belt. A belt’s life is spread evenly over 0 to 10 months, so the share still going falls in a straight line, S(t) = 1 − t/10. Changing a belt on a planned day costs 100; a belt that snaps costs 500 with the lost output. She can change every belt at age T, or at once if it snaps first.</p>
+  <p data-pid="da0d3d">From here on, a <i>cycle</i> is the time from one fitted belt to the next. It ends at T with chance S(T), costing 100, or earlier with a snap, costing 500. Its average length is the area under S from 0 to T (24stat21). Over many cycles, total cost over total time is the average cycle cost over the average cycle length, since both averages settle (30h4).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s belt">
+C(T) = \tfrac{100\,S(T) + 500\,(1 - S(T))}{\int_0^T S(t)\,dt} @@ cost per month
+= \tfrac{100 + 40T}{T - T^2/20} @@ S(t) = 1 − t/10
+C^{\prime}(T) = 0:\ \ T^2 + 5T - 50 = 0,\ \ T = 5 @@ the slope at the bottom
+\htmlClass{new}{C(5) = \tfrac{300}{3.75} = 80,\ \ C(10) = \tfrac{500}{5} = 100} @@ planned at 5 months, against run to failure
+  </pre>
+  <p data-pid="88b594">Planned changes pay only because a worn belt is likelier to snap: its hazard rises (24stat3). With a steady hazard (24stat2) an old part is as good as a new one, so a planned change throws away a good part and saves nothing; the cost per month then only falls as T grows, and the best plan is to run to failure.</p>
+  <p data-pid="9b359d">Age technique: <b>for a part replaced at age T or at failure, whichever comes first, the long-run cost per unit time is (planned cost times S(T) plus failure cost times (1 − S(T))) over the area under S from 0 to T; choose the T that makes it least, which is finite only when the hazard rises enough and a failure costs more than a planned change.</b> The bottom is often flat, so a round age near the best costs little more.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·logi6.1.1</span><span class="ph understand">understand</span>How is the cost per unit time of replacing a part at a set age found, and why does it never pay when the hazard is steady?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30logi62">
+  <h2 class="sthead"><span class="stno">30logi62</span>Spares Enough for the Resupply Time</h2>
+  <p data-pid="8be8e9">Randy keeps a fleet of 20 pumps. Each fails at a steady hazard, once in 40 weeks on average, so together they fail as a rare-arrival stream of 0.5 a week (30o2). He orders a new spare each time one is used, and an order takes 6 weeks to arrive. How many spares should he hold so that a failure finds none on the shelf less than 5% of the time?</p>
+  <p data-pid="e8c53d">From here on, the <i>stock level</i> S is the spares on the shelf plus those on order. It stays fixed, since each use triggers one order. The spares on order at any moment are the failures of the last 6 weeks, a rare count of average 0.5 × 6 = 3 (22stat). A failure finds the shelf empty when that count has reached S. That failures see the steady chances is held in trust, as in 30o4.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>failures in 6 weeks</th><th>chance</th><th>chance of at most that many</th></tr>
+    <tr><th>0</th><td>0.050</td><td>0.050</td></tr>
+    <tr><th>1</th><td>0.149</td><td>0.199</td></tr>
+    <tr><th>2</th><td>0.224</td><td>0.423</td></tr>
+    <tr><th>3</th><td>0.224</td><td>0.647</td></tr>
+    <tr><th>4</th><td>0.168</td><td>0.815</td></tr>
+    <tr><th>5</th><td>0.101</td><td>0.916</td></tr>
+    <tr><th>6</th><td>0.050</td><td>0.966</td></tr>
+    <tr><th>7</th><td>0.022</td><td>0.988</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: the least stock level">
+S = 6:\ \ P(D \ge 6) = 1 - 0.916 = 0.084 @@ too often
+S = 7:\ \ P(D \ge 7) = 1 - 0.966 = 0.034 @@ under 5%
+\htmlClass{new}{\text{hold a stock level of } 7} @@ more than twice the average of 3
+  </pre>
+  <p data-pid="50685f">Rare-count stock technique: <b>when failures come as a rare-arrival stream of rate λ and each spare used is reordered with a resupply time L, the spares on order are a rare count of average λL; choose the least stock level S whose chance of λL’s rare count reaching S is below the target.</b> 14logi4’s stock kept back is the same idea for steady sales. If failed parts are repaired and returned instead, the count in repair is a rare count of average λ times the average repair time, however the repair times are spread; that is held in trust.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·logi6.2.1</span><span class="ph understand">understand</span>How is the stock of spares chosen from the failure rate and the resupply time, and why is the average number of failures in that time not enough?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30logi63">
+  <h2 class="sthead"><span class="stno">30logi63</span>Checks Inside the Warning</h2>
+  <p data-pid="31d987">Evita runs a grain store’s conveyor. A wearing bearing gives a warning: the sharp knocks a shock-pulse meter picks up on its housing rise about 6 weeks before it seizes, and wear particles appear in the gearbox oil, caught by a magnet and read under a microscope. A new bearing takes 2 weeks to get and fit.</p>
+  <p data-pid="b5c636">From here on, a failure’s <i>warning window</i> is the time from when it can first be detected to when it happens. With checks every g, and r needed to act, a gap of at most the window less r puts at least one check where acting is still in time. If each check spots the warning with chance d, apart from the others, k checks inside miss it with chance (1 − d)<sup>k</sup> (30f2).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the bearing’s checks">
+g \le 6 - 2 = 4 \text{ weeks} @@ at least one check in time
+d = 0.8,\ g = 2:\ \ 2 \text{ checks},\ \ 0.2^2 = 0.04 @@ missed
+\htmlClass{new}{g = 1:\ \ 4 \text{ checks},\ \ 0.2^4 = 0.0016} @@ missed
+  </pre>
+  <p data-pid="8c41f4">A standby pump, there for when the main pump stops, can fail unseen. Its failure shows only when it is needed or tested. With a steady hazard and 10 years between failures on average, the chance it has failed t after a test is about t/10 for small t (24stat2), so between tests T apart it is down about T/20 of the time. To be down only 2% of the time, test about every 0.4 years, near 5 months.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>ask of each way of failing</th><th>if yes</th></tr>
+    <tr><th>a warning comes in time and can be checked</th><td>check on condition, at a gap inside the warning window</td></tr>
+    <tr><th>the hazard rises with age, and most parts reach that age</th><td>replace or rebuild at a set age (footing 1)</td></tr>
+    <tr><th>the failure is hidden until the part is needed</th><td>test for failure at a set gap</td></tr>
+    <tr><th>none of these, and the failure is costly or unsafe</th><td>redesign</td></tr>
+    <tr><th>none of these, and the failure is cheap</th><td>run to failure</td></tr>
+  </table></div>
+  <p data-pid="a0e890">Warning technique: <b>for each way a part can fail, choose its upkeep by a fixed list of questions: check on condition if a warning comes in time, replace at a set age if the hazard rises, test at a set gap if the failure is hidden, and otherwise redesign or run to failure; set the gap between checks to at most the warning window less the time needed to act, and shorter when one check may miss.</b> 7logi31 ranked the ways of failing; this list decides what to do about each.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·logi6.3.1</span><span class="ph understand">understand</span>How is the upkeep task for a way of failing chosen, and how is the gap between checks set from the warning a failure gives?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30logi64">
+  <h2 class="sthead"><span class="stno">30logi64</span>A Hidden Cost Read From the Record</h2>
+  <p data-pid="c27d18">Sarah has a fleet manager’s record: each month, for each van, its wear band from 1 to 4 and whether he kept the engine or replaced it. He never wrote down what a replacement costs him. Can the record tell?</p>
+  <p data-pid="f479e3">Model his choices as 27logi did. Running at band x costs x a month, in hundreds; a replacement costs R and puts the engine back at band 1; a kept engine climbs one band with chance one half each month, up to 4; next month counts 0.9 of this month. Each choice also carries a small random taste the record cannot see. For tastes of one standard kind, the chance of replacing and the worth take the forms below; that is held in trust. For each trial R the worth equation is solved by repeating until it settles, as in 27logi5.</p>
+  <pre class="lines" data-k="ember" data-label="this page: worths and choice chances">
+v_{\text{keep}}(x) = -x + 0.9\big(\tfrac12 V(x) + \tfrac12 V(x + 1)\big) @@ one more month
+v_{\text{rep}} = -R + 0.9\,V(1) @@ a new engine
+V(x) = \ln\big(e^{v_{\text{keep}}(x)} + e^{v_{\text{rep}}}\big) @@ the worth, repeated to settle
+\htmlClass{new}{P(\text{replace} \mid x) = \tfrac{e^{v_{\text{rep}}}}{e^{v_{\text{keep}}(x)} + e^{v_{\text{rep}}}}} @@ 
+  </pre>
+  <p data-pid="14ac50">The record: at band 1, 200 van-months with 4 replacements; at band 2, 150 with 29; at band 3, 100 with 55; at band 4, 50 with 40. For each trial R, the log likelihood (30r1) adds the log chance of every recorded choice.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three trial costs">
+R = 5:\ \ 0.04,\ 0.29,\ 0.64,\ 0.85;\ \ -194.3 @@ replace chances by band; log likelihood
+R = 6:\ \ 0.02,\ 0.19,\ 0.55,\ 0.80;\ \ -187.1 @@ highest
+R = 7:\ \ 0.01,\ 0.12,\ 0.46,\ 0.74;\ \ -193.7 @@ 
+\htmlClass{new}{R \approx 6} @@ six months of running at band 1
+  </pre>
+  <p data-pid="b850d3">Record-reading technique: <b>to read a keep-or-replace rule from a record, for each trial cost solve the worth equation by repeating until it settles, turn the worths into choice chances, add the log chances of the choices recorded, and take the cost whose total is highest; the worth equation is solved afresh inside the likelihood for every trial.</b> With R found, the model says how the manager would act if a replacement became cheaper, which the record alone cannot.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·logi6.4.1</span><span class="ph understand">understand</span>How is a hidden replacement cost read from a record of choices, and why must the worth equation be solved again for every trial cost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="30logi65">
+  <h2 class="sthead"><span class="stno">30logi65</span>Moves to Watch Out For</h2>
+  <p data-pid="4143dc">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{replace early, and it always saves}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; with a steady hazard a planned change throws away a part as good as new (30logi61)
+\text{cost per month} = \tfrac{\text{cycle cost}}{T}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; divide by the average cycle length, the area under S up to T (30logi61)
+\text{stock the average failures in the resupply time}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; with an average of 3, a stock of 3 meets an empty shelf more than half the time (30logi62)
+\text{check gap} = \text{warning window}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it leaves no time to act; take the window less the time needed (30logi63)
+\text{the standby has never failed in use, so it works}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a hidden failure shows only when tested or needed (30logi63)
+\text{one cost from the band where most are replaced}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the worth equation is solved inside the likelihood for every trial cost (30logi64)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">30·logi6.5.1</span><span class="ph understand">understand</span>Which move above stocks spares by the average number of failures, and what should decide the stock instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">30·logi6.6.1</span><span class="tagq">do</span>Choose a survival curve that falls in a straight line, a planned cost and a failure cost, find the best age of replacement, and compare its cost per unit time with running to failure.</div>
+  <div class="chq"><span class="chid">30·logi6.6.2</span><span class="tagq">make</span>Make up a fleet, a failure rate, a resupply time and a target, and find the least stock level; then halve the resupply time and find it again.</div>
+  <div class="chq"><span class="chid">30·logi6.6.3</span><span class="tagq">converse</span>Planned replacement never pays when the hazard is steady. Decide whether a rising hazard always makes some planned age cheaper than running to failure, whatever the two costs, and give a reason or an example.</div>
+  <div class="chq"><span class="chid">30·logi6.6.4</span><span class="tagq">edge</span>Say what the best age of replacement becomes when a planned change costs as much as a failure, and when it costs almost nothing.</div>
+  <div class="chq"><span class="chid">30·logi6.6.5</span><span class="tagq">open</span>Reading a hidden cost from a record assumes the manager plans ahead by the worth equation. Say what in a record would show that a real manager does not, and how you would test it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r30logi5.html">← 30·logi5 · how do queues in a network pass customers on?</a><a href="r30logi7.html">30·logi7 · where should you look next? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="bfa372">Replacing at a set age or at failure is an <b>age replacement policy</b>; replacing every part at set times whatever its age is <b>block replacement</b>; the cycle argument is the <b>renewal-reward</b> result, and the area under S the <b>mean time to failure</b> up to T. Reordering one for each used is a <b>one-for-one</b> or <b>(S − 1, S) base-stock policy</b>, the share of failures that find a spare the <b>fill rate</b>, and the rule that the count in repair is a rare count whatever the repair times is <b>Palm’s result</b>. Upkeep by watching for warnings is <b>condition-based maintenance</b> or <b>predictive maintenance</b>; the list of questions is <b>reliability-centred maintenance</b> (RCM), the warning window the <b>P-F interval</b>, and the tasks <b>on-condition tasks</b>, <b>scheduled restoration</b>, <b>scheduled discard</b> and <b>failure-finding tasks</b> at a <b>failure-finding interval</b>; a failure unseen until tested is a <b>hidden failure</b>. The knocks read on a bearing housing are the <b>shock pulse method</b>, and reading wear particles caught from oil by a magnet is <b>ferrography</b>, one kind of <b>oil analysis</b>. Reading a rule from choices is <b>dynamic discrete choice</b> estimation; the van fleet is a small copy of <b>Rust’s bus engine replacement model</b>, solved by the <b>nested fixed point algorithm</b>; the choice chances are <b>logit</b> chances, the log of a sum the <b>log-sum</b> or <b>inclusive value</b>, and the tastes of the standard kind <b>Gumbel</b> or <b>type I extreme value</b> shocks.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="8bdb8f">Richard Barlow and Larry Hunter set out optimal age replacement in 1960, and Barlow and Frank Proschan collected it in <i>Mathematical Theory of Reliability</i> in 1965. Conny Palm proved the repair-count rule for telephone equipment in 1938. F. Stanley Nowlan and Howard Heap wrote the report <i>Reliability-Centered Maintenance</i> for airline upkeep in 1978, and John Moubray spread the method to industry from 1991. The shock pulse method was developed in Sweden in the late 1960s, and ferrography by Vernon Westcott and colleagues in the early 1970s. John Rust published his model of Harold Zurcher’s bus engine replacements at the Madison, Wisconsin bus company in 1987.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

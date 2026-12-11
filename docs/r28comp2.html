@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>28·comp2 · How Is a 3D Model Stored and Simplified?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r28comp.html">← 28·comp how does a search find the bottom without slopes?</a><a href="r28econ2.html">next: 28·econ2 how should prices and plans be set at the margin? →</a></p>
+  <div class="tags"><span class="tag vcls">graphics and signals</span><span class="tag comp">28·comp2 · computing</span></div>
+  <h1>How Is a 3D Model Stored and Simplified?</h1>
+  <p data-pid="08c028">How is a 3D model stored and simplified? A model in a game or a film is not a solid. It is a web of corners, edges and faces held in linked records, often a million triangles of them, and every job done to it is a walk through those records. This page stores a surface so that “the faces round this corner” is a short walk of pointers, builds solids by union and difference, draws a surface from gridded values by a table of cases, smooths a bumpy scan without shrinking it, thins a mesh one edge at a time and keeps the list so detail can return, flattens a mesh onto a sheet for paint, twice, hangs the parts of a picture in a tree of frames, and morphs one picture into another by pairs of lines. It uses 27comp’s list of corners and its grids with a third number (27comp5, 27comp8), 18nav32’s height lines, 21comp4’s nearest point, the row moves of 27l, 13stat2’s squared misses, and the complex numbers of rung 25.</p>
+  <p class="gesture" data-pid="4e41d2">Decide what questions the model will be asked, then store it so each question is a short walk. Change it by local steps, each touching a corner and its neighbours, and keep a record of every step so it can be undone.</p>
+</header>
+
+<section class="class step" data-step="28comp21">
+  <h2 class="sthead"><span class="stno">28comp21</span>Faces Round a Corner by Pointers</h2>
+  <p data-pid="9aa41e">Terry stores a tent as a mesh: a square base, four triangles meeting at the top, 5 corners, 8 edges and 5 faces. His program will ask, again and again, which faces meet at a corner and which face lies across an edge. A plain list of faces answers only by searching the whole list.</p>
+  <p data-pid="5a5c11">From here on, a <i>half-edge</i> is one side of an edge, running one way round one face. Each edge has two, one for each face beside it. Each half-edge record holds four things: the corner it starts from, its partner on the other face, the next half-edge round its own face, and its face. Each corner holds one half-edge that starts from it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the walk round a corner">
+h:\ \text{start},\ \text{partner},\ \text{next},\ \text{face} @@ one record
+h \leftarrow \text{next}(\text{partner}(h)) @@ the next half-edge from the same corner
+\text{tent top: 4 steps, 4 faces, back to } h @@ 
+\htmlClass{new}{2E = 16 \text{ half-edges}} @@ two to each edge
+  </pre>
+  <p data-pid="27928b">Half-edge technique: <b>store a surface as half-edges, each holding its start corner, its partner, the next round its face and its face; then the faces round a corner, the faces beside a face and the edges of a face are each a walk of pointers, as long as the answer and no longer.</b> An older record keeps each edge whole, with its two corners, two faces and four neighbouring edges, and does the same walks.</p>
+  <p data-pid="2035bc">Sending triangles to a screen is a different question, and has its own record. A strip sends one corner per triangle after the first: each new corner makes a triangle with the two before, so n triangles take n + 2 corners, not 3n. For a closed surface like Terry’s tent, V − E + F = 2, a count rung 42 proves (42d1); a program uses it to check its records.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·comp2.1.1</span><span class="ph understand">understand</span>What does a half-edge record hold, and why does it make the faces round a corner a short walk instead of a search?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28comp22">
+  <h2 class="sthead"><span class="stno">28comp22</span>Solids by Union and Difference</h2>
+  <p data-pid="f3d581">Sarah designs a soap dish: a box, take away a ball-shaped hollow from its top, add a short round foot underneath. She never stores the dish’s surface. She stores the recipe as a tree, the shapes at the leaves and the steps at the joins.</p>
+  <p data-pid="d5bfe7">Whether a point is inside the dish is the ands and ors of 1c, read up the tree. Inside a union means inside either part; inside a difference means inside the first and not the second; inside a common part means inside both.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one ray down through the dish, missing the foot">
+\text{box: inside from } 0 \text{ to } 4 @@ distances along the ray
+\text{hollow: inside from } {-1} \text{ to } 1.5 @@ 
+\text{box and not hollow: } 1.5 \text{ to } 4 @@ difference
+\htmlClass{new}{\text{first surface met at } 1.5} @@ the nearest point wins (21comp4)
+  </pre>
+  <p data-pid="aefce9">Shape-recipe technique: <b>build a solid as a tree whose leaves are simple shapes and whose joins are union, difference and common part; a point is inside when the ands, ors and nots up the tree say so, and a ray meets the solid where its stretches inside the leaves, combined the same way, first begin.</b></p>
+  <p data-pid="f31bf4">The recipe is exact and easy to change: move the hollow and the dish follows. To hand the dish to a program that wants a mesh, the recipe is sampled on a grid and the surface drawn by the next footing.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·comp2.2.1</span><span class="ph understand">understand</span>How is a point tested for being inside a solid stored as a recipe of unions and differences?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28comp23">
+  <h2 class="sthead"><span class="stno">28comp23</span>Height Lines by a Table of Cases</h2>
+  <p data-pid="07e5c8">Claire has sea depths on a square grid and wants the 100 m line. 18nav32 placed a height line’s crossings on the edges of triangles by shares. On squares the crossings are placed the same way; what is new is deciding fast which edges to join, square by square, over millions of squares.</p>
+  <p data-pid="fc40f0">Mark each corner 1 if it is above the level and 0 if not, and read the four marks as one number from 0 to 15. A table made once says, for each number, which edges the line crosses and how to join them.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one square at the 100 m line">
+104,\ 97,\ 95,\ 102 \to 1,\ 0,\ 0,\ 1 @@ top left, top right, bottom right, bottom left
+8 + 1 = 9:\ \text{join top edge to bottom edge} @@ from the table
+\text{top: } \tfrac{104 - 100}{104 - 97} \approx 0.57,\ \ \text{bottom: } \tfrac27 \approx 0.29 @@ shares from the left (18nav32)
+\htmlClass{new}{5 \text{ and } 10:\ \text{high corners across}} @@ the mean of the four corners decides
+  </pre>
+  <p data-pid="f81c73">Case-table technique: <b>to draw a level line through gridded values, mark each corner of each square above or below, read the marks as a number, look up which edges to join in a table of sixteen cases, and place each crossing by its share along the edge; in the two cases with high corners across from each other, the mean of the four corners decides which way to join.</b></p>
+  <p data-pid="925ee6">In space the same idea draws a level surface through values on a grid of cubes: eight corners give 256 cases, which turning and swapping above for below cut to 15 shapes. Neighbouring cubes share faces, so the pieces meet, and the result is a mesh of triangles ready for the first footing.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·comp2.3.1</span><span class="ph understand">understand</span>How does a table of cases decide which edges of a grid square a level line crosses, and where can the table’s answer be ambiguous?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28comp24">
+  <h2 class="sthead"><span class="stno">28comp24</span>Smoothing Without Shrinking</h2>
+  <p data-pid="62f9f8">Jean has scanned a clay pot. Its points jitter, so its surface looks rough. The first idea is to move each point part of the way to the mean of its neighbours. It smooths the jitter, and it also shrinks the pot a little at every pass.</p>
+  <p data-pid="8d47dd">Look at one ring of n points round the pot. A wave with k bumps round the ring is moved by each pass by the factor 1 − λκ, where κ = 1 − cos(2πk/n), because the mean of two neighbours of a cosine wave is the wave times cos(2πk/n) (the sum formulas, 21d3). A jitter has κ near 2 and dies. The pot’s own round shape, k = 1, has κ near 0 but not 0, and shrinks.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a ring of 100 points, λ = 0.5">
+k = 1:\ \kappa \approx 0.002,\ \ 1 - \lambda\kappa \approx 0.999 @@ the pot’s shape
+0.999^{100} \approx 0.91 @@ 9 in a hundred smaller after 100 passes
+k = 50:\ \kappa = 2,\ \ 1 - \lambda\kappa = 0 @@ the jitter, gone at once
+\text{then } \mu = -0.53:\ (1 - \lambda\kappa)(1 - \mu\kappa) @@ a pass pushing out
+\htmlClass{new}{k = 1:\ \approx 1.0001;\ \ k = 50:\ 0} @@ shape kept, jitter gone
+  </pre>
+  <p data-pid="04551a">Shrink-free smoothing technique: <b>move every point toward the mean of its neighbours by a share λ, then away by a slightly larger share, μ negative with size above λ; a wave whose κ is small is kept, because the two factors nearly cancel, while a jitter, with κ near 2, is still cut down.</b> The mean of neighbours alone smooths and shrinks; the pair of passes smooths only.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·comp2.4.1</span><span class="ph understand">understand</span>Why does moving each point toward the mean of its neighbours shrink a shape, and how does a second pass the other way undo the shrink but not the smoothing?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28comp25">
+  <h2 class="sthead"><span class="stno">28comp25</span>Thinning a Mesh, Cheapest Edge First</h2>
+  <p data-pid="ba4fd6">Mike has scanned a model of Serena with a million triangles, and the phone game it is for can draw two thousand. Removing triangles one at a time must spend the loss where it shows least: on flat stretches of fur, not on the ears.</p>
+  <p data-pid="8c847b">From here on, to <i>collapse</i> an edge is to slide its two ends together into one new corner. An inner edge’s collapse removes 1 corner, 3 edges and 2 faces. Its cost is the sum of the squared distances from the new corner to the planes of all the faces that met its two ends. On a flat stretch the cost is 0; across a crease, or the tip of an ear, it is large.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the cost of one collapse">
+\text{plane: } n \cdot x = d,\ \ |n| = 1 @@ one face round either end
+\text{distance of } p:\ n \cdot p - d @@ the dot product (27k1)
+\text{cost}(p) = \textstyle\sum (n_i \cdot p - d_i)^2 @@ p chosen to make it least
+\htmlClass{new}{10^6 \to 2000:\ 499\,000 \text{ collapses}} @@ two faces each
+  </pre>
+  <p data-pid="f8dfd4">Edge-collapse technique: <b>keep every edge in a waiting list sorted by the cost of collapsing it, the sum of the squared distances of the new corner from the planes of the faces round its ends; collapse the cheapest, update the costs of the edges near it, and repeat to the size wanted; write each collapse down, and the list played backwards splits corners and puts the detail back.</b></p>
+  <p data-pid="923b37">Played forwards and backwards, the list lets the game show the model coarse when far and fine when near, from one stored record. When a mesh is wanted with tidy rows of faces that bend well in animation, an artist instead draws a new coarse mesh over the scan by hand.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·comp2.5.1</span><span class="ph understand">understand</span>Why is each collapse given a cost, and what does keeping the list of collapses make possible?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28comp26">
+  <h2 class="sthead"><span class="stno">28comp26</span>Flattening a Mesh for Paint</h2>
+  <p data-pid="a619bb">Claire wants to paint a pattern on a model of a hat. A picture is flat, so each corner of the mesh needs a place on a flat sheet, and the triangles there should be as little stretched as can be.</p>
+  <p data-pid="2dbbe6">Pin the corners round the edge of the mesh, in order, round the edge of a square. Then ask that each inner corner sit at the mean of its neighbours. That is one sameness per inner corner and coordinate, a system solved by row moves (27l).</p>
+  <pre class="lines" data-k="ember" data-label="this page: two inner corners, P with 3 neighbours, Q with 5">
+3P_x = 0 + 0 + Q_x @@ P’s neighbours: (0, 0), (0, 1), Q
+5Q_x = P_x + 0 + 1 + 1 + 0 @@ Q’s neighbours: P and the four pinned
+15P_x = P_x + 2,\ \ P_x = \tfrac17,\ \ Q_x = \tfrac37 @@ 
+\htmlClass{new}{P = (\tfrac17,\ \tfrac12),\ \ Q = (\tfrac37,\ \tfrac12)} @@ the y sameness the same way
+  </pre>
+  <p data-pid="10b510">Mean-place technique: <b>to give a mesh a place on a flat sheet, pin its edge corners round a convex outline in order and solve for each inner corner sitting at a weighted mean of its neighbours; with every weight positive and the outline convex, no triangle comes out folded over.</b></p>
+  <p data-pid="5a36d2">Two other ways colour a mesh with no sheet. A projector’s picture can be cast on the model: each corner gets its place in the picture from the projector’s camera grid and the divide by the third number (27comp8). Or each corner simply holds a colour, and a point inside a triangle mixes its corners’ colours by its shares of the triangle’s area.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·comp2.6.1</span><span class="ph understand">understand</span>Why does asking each inner corner to sit at the mean of its neighbours give a flat sheet, and what must the pinned outline be for no triangle to fold over?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28comp27">
+  <h2 class="sthead"><span class="stno">28comp27</span>Flattening That Keeps Angles</h2>
+  <p data-pid="2e2d6e">The mean places of 28comp26 can squash a pattern’s squares into thin diamonds. Claire wants checks on the hat to stay square. A small square stays square when each triangle, flattened, is a turned and stretched copy of itself.</p>
+  <p data-pid="df7b6a">Lay each triangle in its own plane as complex numbers z₁, z₂, z₃ (rung 25). Its flat corners u₁, u₂, u₃ make a turned and stretched copy exactly when the two sides from the first corner keep their ratio. On a curved surface no flat sheet does this for every triangle at once, so add the squared misses over all triangles and make the total least, as 13stat2 did for a line.</p>
+  <pre class="lines" data-k="ember" data-label="this page: angles kept, as nearly as can be">
+(u_3 - u_1)(z_2 - z_1) = (u_2 - u_1)(z_3 - z_1) @@ one triangle, kept exactly
+z = 0,\ 2,\ 2i;\ \ u_1 = 0,\ u_2 = 1 \Rightarrow u_3 = i @@ one triangle, two corners pinned
+\text{total} = \textstyle\sum |(u_3 - u_1)(z_2 - z_1) - (u_2 - u_1)(z_3 - z_1)|^2 @@ over every triangle
+\htmlClass{new}{\text{every partial slope } 0:\ \text{one straight system}} @@ 28a2, then 27l
+  </pre>
+  <p data-pid="adfa00">Angle-keeping technique: <b>to flatten a mesh keeping its angles as nearly as can be, write each triangle’s miss from being a turned and stretched copy of itself, add the squared sizes of the misses, pin two corners, and solve the one straight system where every partial slope of the total is 0.</b></p>
+  <p data-pid="281dd1">Why pin two corners: sliding, turning or stretching the whole sheet changes no miss, and shrinking the whole sheet to a point makes every miss 0. One pin stops the slide; the second stops the turn and the shrink.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·comp2.7.1</span><span class="ph understand">understand</span>What does each triangle’s miss measure in the angle-keeping flattening, and why must exactly two corners be pinned?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28comp28">
+  <h2 class="sthead"><span class="stno">28comp28</span>A Picture as a Tree of Frames</h2>
+  <p data-pid="9aea2f">Randy animates a desk lamp: a base, a lower arm on a hinge in the base, an upper arm on a hinge in the lower arm, and a bulb at the end. Turn the lower arm and everything above it must swing with it. Storing every part’s place in the room would mean recomputing them all.</p>
+  <p data-pid="e1fb3b">Instead each part stores only its move from its parent: a turn and a shift, as one grid with a third number (27comp5). From here on, a <i>tree of frames</i> is the parts hung parent to child, each with its own grid. A part’s place in the room is the product of the grids on the path from the root down to it (27d2).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the lamp, arms 1 long">
+\text{base: shift } (5,\ 0);\ \text{lower arm: turn } 90° @@ 
+\text{upper arm: shift } (1,\ 0),\ \text{turn } {-90}° @@ in the lower arm’s frame
+(1,\ 0) \to (0,\ {-1}) \to (1,\ {-1}) \to (1,\ 1) \to (6,\ 1) @@ the bulb, right to left
+\htmlClass{new}{\text{bulb in the room: } (6,\ 1)} @@ one product down the path
+  </pre>
+  <p data-pid="1d754d">Frame-tree technique: <b>hang each part of a picture under its parent with the grid of its own move, and find its place in the world by multiplying the grids down the path from the root; changing one grid moves everything below it and nothing else.</b></p>
+  <p data-pid="46187b">Two lamps on one desk can share one stored lamp, hung twice under different grids; then the tree has a branch reached by two paths, and each path gives one copy.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·comp2.8.1</span><span class="ph understand">understand</span>How does a tree of frames find a part’s place in the world, and why does changing one part’s grid move only what hangs below it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28comp29">
+  <h2 class="sthead"><span class="stno">28comp29</span>Morphing by Pairs of Lines</h2>
+  <p data-pid="f4a69a">Evita wants a film of Gomez turning into Finn. She draws matching lines on the two photos: eye to eye, along the nose, across the mouth. Each point of the picture in between must know where it came from in each photo.</p>
+  <p data-pid="981804">Measure a point X against a line from P to Q by two numbers: how far along it is, as a share of the line, and how far out to the side, in lengths. Then find the point with the same two numbers against the matching line P′Q′ in the photo. The side direction is the line turned a quarter turn.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one point, one pair of lines">
+u = \tfrac{(X - P) \cdot (Q - P)}{|Q - P|^2},\ \ v = \tfrac{(X - P) \cdot (Q - P)^{\perp}}{|Q - P|} @@ along, and across
+P = (0, 0),\ Q = (2, 0),\ X = (1, 1):\ u = 0.5,\ v = 1 @@ 
+X\prime = P\prime + u\,(Q\prime - P\prime) + v\,\tfrac{(Q\prime - P\prime)^{\perp}}{|Q\prime - P\prime|} @@ 
+\htmlClass{new}{P\prime = (0, 0),\ Q\prime = (0, 2):\ X\prime = (-1,\ 1)} @@ the quarter turn of X
+  </pre>
+  <p data-pid="ee3b51">Line-pair technique: <b>to warp a picture by matched lines, give each point its share along and its distance across each line, find the point with the same two numbers against the matching line, and average the moves the lines ask for, each weighted more the longer and nearer its line is.</b></p>
+  <p data-pid="1d6162">For the film, the lines themselves move from Gomez’s to Finn’s by a share t from 0 to 1. Each frame warps both photos to the lines at t and mixes them, 1 − t of Gomez’s colour and t of Finn’s.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·comp2.9.1</span><span class="ph understand">understand</span>What two numbers place a point against a line, and how does a morph use them with lines that move between the two pictures?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="28comp210">
+  <h2 class="sthead"><span class="stno">28comp210</span>Moves to Watch Out For</h2>
+  <p data-pid="5b1037">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the faces round a corner: search the face list}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a half-edge walk visits only the faces wanted (28comp21)
+\text{inside the dish means inside box or hollow}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a difference is inside the first and not the second (28comp22)
+\text{high corners across: always join them}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the mean of the four corners decides the join (28comp23)
+\text{smooth by neighbours’ means, pass after pass}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it shrinks the shape; follow each pass by one pushing out (28comp24)
+\text{pin one corner to flatten for angles}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; one pin leaves the shrink to a point; pin two (28comp27)
+\text{a part’s place: multiply root to part, left to right}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the grid nearest the part acts first, so the product is read from the right (28comp28)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">28·comp2.10.1</span><span class="ph understand">understand</span>Which move above lets a whole flattened sheet collapse to a point, and what stops it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">28·comp2.11.1</span><span class="tagq">do</span>Write the half-edge records of a mesh of your own with a hole in it, and walk round a corner on the hole’s edge. Say where the walk breaks and how to finish it.</div>
+  <div class="chq"><span class="chid">28·comp2.11.2</span><span class="tagq">make</span>Make a table of cases for a level line on triangles instead of squares, and say how many cases it needs and whether any is ambiguous.</div>
+  <div class="chq"><span class="chid">28·comp2.11.3</span><span class="tagq">converse</span>An edge collapse removes one corner, three edges and two faces. Say whether every change to a closed mesh that keeps the count of corners less edges plus faces must be a string of collapses and splits, and why or why not.</div>
+  <div class="chq"><span class="chid">28·comp2.11.4</span><span class="tagq">edge</span>Smooth a ring of points with the pair of passes when the ring has only a few points, and say which waves are kept and which are cut.</div>
+  <div class="chq"><span class="chid">28·comp2.11.5</span><span class="tagq">open</span>For flattening a curved surface, no sheet keeps both angles and areas. Say how you would trade one against the other, and what you would measure to say one flattening beats another.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r28comp.html">← 28·comp · how does a search find the bottom without slopes?</a><a href="r28econ2.html">28·econ2 · how should prices and plans be set at the margin? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="ccca4c">A record of half-edges is a <b>half-edge data structure</b> or <b>doubly connected edge list</b>; the older whole-edge record is the <b>winged-edge</b> structure; a strip of triangles is a <b>triangle strip</b>. Solids by union and difference are <b>constructive solid geometry</b> (CSG), the tree a CSG tree, the joins <b>Boolean operations</b>. The case table on squares is <b>marching squares</b>, on cubes <b>marching cubes</b>, and the cases with high corners across are its <b>ambiguous cases</b>, settled by the <b>asymptotic decider</b> or the centre value. Smoothing by neighbours’ means is <b>Laplacian smoothing</b>; the pair of passes is <b>Taubin smoothing</b>, a kind of <b>surface fairing</b>, and the shrinking the <b>shrinkage</b> problem. Thinning is <b>mesh simplification</b> by <b>edge collapse</b>, its cost the <b>quadric error metric</b>, the list played backwards a <b>progressive mesh</b> with <b>vertex splits</b>; a coarse mesh by hand is <b>retopology</b>, and a model with few faces <b>low poly</b>. Places on a sheet are <b>texture coordinates</b>, and finding them is <b>mesh parameterization</b> or <b>UV mapping</b>; the mean-place technique is <b>Tutte’s embedding</b>, cast pictures are <b>projective texture mapping</b>, and colours at corners <b>vertex painting</b> with <b>barycentric</b> mixing. The angle-keeping flattening is the <b>least squares conformal map</b> (LSCM), a map keeping angles being <b>conformal</b>. A tree of frames is a <b>scene graph</b>, a shared branch <b>instancing</b>. Morphing by pairs of lines is <b>Beier-Neely morphing</b>, or <b>field morphing</b>, and the mix a <b>cross-dissolve</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="4a328b">Bruce Baumgart described the winged-edge structure in 1972, and David Muller and Franco Preparata the doubly connected edge list in 1978. William Lorensen and Harvey Cline published marching cubes in 1987. Gabriel Taubin gave his smoothing in 1995. Hugues Hoppe introduced progressive meshes in 1996, and Michael Garland and Paul Heckbert the quadric error metric in 1997. William Tutte showed in 1963 that the mean-place drawing of a suitable graph has no crossings; Michael Floater brought it to mesh flattening in 1997. Mark Segal and colleagues described projective texture mapping in 1992. Bruno Lévy, Sylvain Petitjean, Nicolas Ray and Jérome Maillot published the least squares conformal map in 2002. Thaddeus Beier and Shawn Neely published line-pair morphing in 1992.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

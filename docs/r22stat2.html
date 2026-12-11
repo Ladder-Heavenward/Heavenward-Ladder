@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>22·stat2 · Why Are Some Boxes Always Empty?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r22nav3.html">← 22·nav3 how do you search for something lost?</a><a href="r22stat3.html">next: 22·stat3 how do you judge a batch by testing a few? →</a></p>
+  <div class="tags"><span class="tag vcls">testing</span><span class="tag stat">22·stat2 · statistics</span></div>
+  <h1>Why Are Some Boxes Always Empty?</h1>
+  <p data-pid="9eb599">Why are some boxes always empty? Rain begins on a yard of paving slabs, as many drops as there are slabs, and when they have fallen about a third of the slabs are still dry. Names stored in a table with as many slots as names leave about a third of the slots unused, and a few slots hold five or six. Neither needs any planning to come out so: it is what throwing at random does. This page reads each box’s count as 22stat1’s rare count, so the share of empty boxes is its zero term, and finds from the same table how soon two things share a box, how full the fullest box gets and how long until every box is used. Then it turns the zero term into a test: a tally with more zeros than the rare count allows, or more spread than its mean, is a mix of kinds, and this page says how to split the mix.</p>
+  <p class="gesture" data-pid="f0ab36">Treat each box as a page and each throw as a letter that may land on it. The count in one box is a rare count with expected value the throws over the boxes, so its chance of being empty is e to the minus that. Then turn it round: count the zeros you see, compare them with the zeros the mean allows, and if there are too many, some boxes were never in the game.</p>
+</header>
+
+<section class="class step" data-step="22stat21">
+  <h2 class="sthead"><span class="stno">22stat21</span>How Many Boxes Stay Dry</h2>
+  <p data-pid="a1830e">Evita’s yard is paved with 100 slabs. A shower begins, and each drop lands on a slab chosen at random, every slab alike, each drop apart from the others. After 100 drops, how many slabs are still dry?</p>
+  <p data-pid="ebbcb6">One slab stays dry only if every drop misses it. Each drop misses it with chance 1 − 1/100, and the drops are apart, so the chances multiply. The count of drops on one slab is 4·stat’s binomial count, and with many drops each of small chance it is 22stat1’s rare count with expected value λ = n/m, the drops over the slabs.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a hundred drops, a hundred slabs">
+\text{one slab dry: } \big(1 - \tfrac{1}{100}\big)^{100} @@ every drop misses it
+\approx 0.366 @@ 
+e^{-1} \approx 0.368 @@ the rare count’s zero term (22j1)
+\htmlClass{new}{\text{dry slabs} \approx 100 \times 0.366 \approx 37} @@ expected values add (5·stat)
+  </pre>
+  <p data-pid="03f015">The expected count of dry slabs is m times one slab’s chance, since an expected count is the sum of the chances of its parts. The share dry is about e to the minus n over m, whatever the size of the yard: after twice as many drops as slabs, about 13 in 100 are dry; after three times, about 5.</p>
+  <pre class="lines" data-k="ember" data-label="this page: until the last slab is wet">
+m\,e^{-n/m} = 1 @@ one dry slab left, expected
+n = m \ln m = 100 \ln 100 \approx 460 @@ 
+m\big(1 + \tfrac12 + \cdots + \tfrac1m\big) \approx 519 @@ the collector’s wait (6stat21)
+\htmlClass{new}{\text{two readings of one table}} @@ 
+  </pre>
+  <p data-pid="9fed97">From here on, the <i>dry share</i> is the expected share of boxes that no throw has reached. 6stat21 waited for every card to turn up; that wait is the moment the dry share falls to one box in m, and 17stat84 bounded it the same way.</p>
+  <p data-pid="ce7500">Dry-share technique: <b>when n things are thrown into m boxes at random, each box alike and each throw apart, the count in one box is a rare count with expected value n/m, so the expected number of empty boxes is m(1 − 1/m)ⁿ, close to m e^(−n/m); the empty boxes fall to about one when n is near m ln m, the collector’s wait.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·stat2.1.1</span><span class="ph understand">understand</span>Why is the expected share of empty boxes the zero term of a rare count, and how does it give the wait until every box is used?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22stat22">
+  <h2 class="sthead"><span class="stno">22stat22</span>The First Shared Box and the Fullest Box</h2>
+  <p data-pid="746992">Joy stores 1000 names in a table of 1000 slots, each name sent to a slot by a scrambling rule that behaves like a random draw (22crypt2). She wants to know two things: how soon two names first land in one slot, and how many names the fullest slot holds when all 1000 are in.</p>
+  <p data-pid="e9f537">The first is 22crypt’s question about fingerprints. The chance that the first n names all land apart is the product of 1 − k/1000, and a shared slot is as likely as not after about 1.18 times the square root of the slots (22crypt4).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the first shared slot">
+1.18\sqrt{1000} \approx 37 @@ names before a share is even odds (22crypt4)
+\htmlClass{new}{37 \text{ of } 1000 \text{ slots: under } 4\%} @@ long before the table is full
+  </pre>
+  <p data-pid="4bed5e">For the second, each slot’s count is a rare count with λ = 1, so the expected number of slots holding exactly k names is 1000 times e^(−1)/k!. The fullest slot is near the largest k for which that expected number is still about one.</p>
+  <pre class="lines" data-k="ember" data-label="this page: slots by how many names they hold">
+k = 0, 1:\ 1000\,e^{-1} \approx 368 \text{ each} @@ 
+k = 2:\ 184,\quad k = 3:\ 61 @@ each times λ over k (22stat1)
+k = 4:\ 15,\quad k = 5:\ 3 @@ 
+k = 6:\ 0.5,\quad k = 7:\ 0.07 @@ 
+\htmlClass{new}{\text{fullest slot: about } 5 \text{ or } 6} @@ 
+  </pre>
+  <p data-pid="1fedc0">From here on, the <i>fullest box</i> is the largest count in any box. It grows very slowly with the number of boxes: a table a thousand times larger holds only a few more in its fullest slot. 22k ranks how slowly.</p>
+  <p data-pid="5dfd38">Shared-box technique: <b>with things thrown at random into m boxes, a first shared box is as likely as not after about 1.18√m throws, and once n are in, the expected number of boxes holding exactly k is m e^(−n/m)(n/m)ᵏ/k!, so the fullest box is near the largest k for which that number is still about one.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·stat2.2.1</span><span class="ph understand">understand</span>How does the rare count give the number of boxes holding each count, and how does that place the fullest box?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22stat23">
+  <h2 class="sthead"><span class="stno">22stat23</span>Too Many Zeros</h2>
+  <p data-pid="8f1963">Sarah tallies misprints in a book of 200 pages, as 22stat3 did. Some pages are full-page pictures with no type at all, though she does not know how many. Her tally:</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>slips on a page</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr>
+    <tr><th>pages</th><td>99</td><td>59</td><td>29</td><td>10</td><td>3</td></tr>
+    <tr><th>rare count, λ = 0.795</th><td>90.3</td><td>71.8</td><td>28.5</td><td>7.6</td><td>1.5</td></tr>
+  </table></div>
+  <p data-pid="04d26b">The mean is 0.795 a page. A rare count with that mean expects about 90 clean pages; she has 99. The variance is 0.93, above the mean, which 22stat3 said a plain rare count cannot do. Too many zeros and too much spread come together here, from one cause: the picture pages are zeros that were never in the game.</p>
+  <p data-pid="b2f53a">From here on, a <i>never-or-sometimes count</i> is a count that is 0 for sure with chance π, and otherwise a rare count with expected value λ. Its zeros come from both parts.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the mix, worked">
+P(0) = \pi + (1 - \pi)\,e^{-\lambda} @@ never, or sometimes and none
+P(k) = (1 - \pi)\,e^{-\lambda}\tfrac{\lambda^k}{k!},\ k \ge 1 @@ 
+\text{mean} = (1 - \pi)\lambda @@ 
+\text{variance} = (1 - \pi)\lambda\,(1 + \pi\lambda) @@ mean of k² less mean² (8stat1)
+\htmlClass{new}{\text{variance} > \text{mean whenever } \pi > 0} @@ 
+  </pre>
+  <p data-pid="28ed32">To fit it, put the mean m and the share of zeros z into the two formulas. Dividing them out leaves λ = m(1 − e^(−λ))/(1 − z), a function fed its own answer (22h3). Start at λ = 1 and feed it back until it stops moving.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s fit">
+\lambda \leftarrow 1.574\,(1 - e^{-\lambda}) @@ m = 0.795, z = 0.495
+1 \to 0.995 \to 0.992 \to \cdots \to 0.988 @@ 
+\pi = 1 - \tfrac{0.795}{0.988} \approx 0.20 @@ about 40 picture pages
+\htmlClass{new}{\text{expects } 99, 59, 29, 10, 2} @@ against 99, 59, 29, 10, 3
+  </pre>
+  <p data-pid="0d04fe">A second way splits the question in two. First ask only whether a page has any slips: that share is fitted on its own. Then ask how many, given at least one: the rare count with its zero term struck off and the rest divided by 1 − e^(−λ). From here on, this is a <i>gate-then-count</i> model. It can fit too few zeros as well as too many, which the never-or-sometimes count cannot.</p>
+  <p data-pid="0eb4e8">Extra-zeros technique: <b>when a tally of counts has more zeros than a rare count of the same mean allows, model it as never with chance π and otherwise a rare count with expected value λ, so P(0) = π + (1 − π)e^(−λ), the mean is (1 − π)λ and the variance (1 − π)λ(1 + πλ); fit λ by feeding λ = m(1 − e^(−λ))/(1 − z) its own answer, then π = 1 − m/λ; or fit the share of non-zeros on its own and the positive counts as a rare count with its zero term removed.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·stat2.3.1</span><span class="ph understand">understand</span>What two kinds of zero does a never-or-sometimes count mix, and how are its two numbers found from a tally?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22stat24">
+  <h2 class="sthead"><span class="stno">22stat24</span>Too Much Spread</h2>
+  <p data-pid="cf1d81">Mike checks a long run of pages set by two typesetters, half each. One is careful, with 0.4 slips expected a page; the other hasty, with 1.6. No page is a picture, so there are no extra zeros of the never kind, yet the variance of his tally comes out well above its mean.</p>
+  <p data-pid="23fd5a">Each page’s count is a rare count, but its expected value λ changes from page to page. The mean of k² on a page with rate λ is λ² + λ (22stat3). Average that over the pages and take away the square of the mean.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a rare count whose rate wanders">
+\text{mean} = \text{mean of } \lambda = 1.0 @@ 
+\text{mean of } k^2 = \text{mean of } (\lambda^2 + \lambda) @@ 22stat3, page by page
+\text{variance} = \text{mean of } \lambda + \text{spread}^2 \text{ of } \lambda @@ 8stat1
+= 1.0 + 0.6^2 = 1.36 @@ rates 0.4 and 1.6, each 0.6 from 1
+\htmlClass{new}{\text{too much spread} = \text{a wandering rate}} @@ 
+  </pre>
+  <p data-pid="bbbdda">From here on, the <i>spread factor</i> is the variance over the mean: 1 for a plain rare count, above 1 when the rate wanders or the events come in clumps, as 17stat62 tested squares of a field. The plainest repair keeps the rare count’s mean and multiplies every spread by the square root of the factor. 22stat6’s limits for counts of flaws widen the same way.</p>
+  <pre class="lines" data-k="ember" data-label="this page: limits that allow for the wander">
+\text{plain: } 1 \pm 3\sqrt{1}:\ 0 \text{ to } 4 @@ 22stat6
+\text{factor } 1.36:\ 1 \pm 3\sqrt{1.36} @@ 
+\htmlClass{new}{0 \text{ to } 4.5} @@ a page with 5 still flags
+  </pre>
+  <p data-pid="2da312">When the rate wanders with a spread that grows in step with its mean, the variance is the mean plus the mean squared over a fixed number, and the count has its own chance pattern, named in the cellar; its shape is carried by rung 30.</p>
+  <p data-pid="5c435d">Spread-factor technique: <b>a count whose rate wanders from unit to unit has variance equal to its mean plus the squared spread of the rate, so the variance over the mean, the spread factor, exceeds 1; either keep the rare count’s mean and widen every spread by the square root of the factor, or model the wander of the rate itself.</b> A factor near 1 does not prove a plain rare count (22stat5), but one well above 1 rules it out.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·stat2.4.1</span><span class="ph understand">understand</span>Why does a count whose expected value wanders from unit to unit have a variance above its mean, and how are its limits widened?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="22stat25">
+  <h2 class="sthead"><span class="stno">22stat25</span>Moves to Watch Out For</h2>
+  <p data-pid="bfd84d">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+n = m \text{ throws, so every box used}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; each box is empty with chance near e^(−1): about a third stay empty (22stat21)
+\text{no shared box until half are used}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a share is even odds after about 1.18√m throws (22stat22)
+\text{empty share } = 1 - \tfrac{n}{m}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the throws overlap: the share is (1 − 1/m)ⁿ, near e^(−n/m) (22stat21)
+\text{more zeros than } e^{-\bar{k}}\text{, so a bigger } \lambda\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a bigger λ gives fewer zeros; extra zeros mean a never part (22stat23)
+\text{variance} > \text{mean, so drop the outliers}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a wandering rate or clumping makes it; widen by the spread factor (22stat24)
+\text{fit } \pi \text{ first, then } \lambda = m\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the mean is (1 − π)λ: fit λ from the zeros and mean together, then π (22stat23)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">22·stat2.5.1</span><span class="ph understand">understand</span>Which move above reads extra zeros as a sign of a larger expected count, and what do extra zeros point to instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">22·stat2.6.1</span><span class="tagq">do</span>Throw small objects at random into a grid of boxes as many times as there are boxes, count the empty boxes and the fullest box, and compare both with the rare count’s table.</div>
+  <div class="chq"><span class="chid">22·stat2.6.2</span><span class="tagq">make</span>Make up a never-or-sometimes count with a share of never and a rate of your choosing, write its expected tally for a set number of units, and check that the fixed-point fit gives back your two numbers.</div>
+  <div class="chq"><span class="chid">22·stat2.6.3</span><span class="tagq">converse</span>A count with too many zeros has a variance above its mean. Decide whether a count whose variance is above its mean must have too many zeros, and give a reason.</div>
+  <div class="chq"><span class="chid">22·stat2.6.4</span><span class="tagq">edge</span>Say what the dry share and the fullest box do when there are far fewer throws than boxes, and when there are far more.</div>
+  <div class="chq"><span class="chid">22·stat2.6.5</span><span class="tagq">open</span>Sending each throw to the emptier of two boxes chosen at random makes the fullest box far smaller. Say why a second choice might help so much, and what you would count to test it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r22nav3.html">← 22·nav3 · how do you search for something lost?</a><a href="r22stat3.html">22·stat3 · how do you judge a batch by testing a few? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="0c80ec">Throwing things into boxes at random is the <b>balls into bins</b> or <b>occupancy problem</b>; the dry share is the expected fraction of <b>empty bins</b>, the fullest box the <b>maximum load</b>, the first shared box the <b>birthday problem</b> or <b>first collision</b>, and the wait for every box the <b>coupon collector’s problem</b>. A table of slots filled by a scrambling rule is a <b>hash table</b>, and two names in one slot a <b>collision</b>. Sending each throw to the emptier of two boxes is the <b>power of two choices</b>. The never-or-sometimes count is the <b>zero-inflated Poisson</b> model, π its <b>zero-inflation probability</b>, and the gate-then-count model the <b>hurdle model</b>, whose positive part is a <b>zero-truncated Poisson</b>. A variance above the mean is <b>overdispersion</b>; the spread factor is the <b>dispersion parameter</b>, and keeping the mean while widening the spread is the <b>quasi-Poisson</b> model. A rare count whose rate wanders in the usual way is the <b>negative binomial distribution</b>, also called the <b>gamma-Poisson mixture</b>; the variance formula for a wandering rate is the <b>law of total variance</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="8a54ae">Abraham de Moivre counted the ways throws can fill boxes in the early 1700s, and the collector’s wait was worked by him and later by Pierre-Simon Laplace. Richard von Mises posed the shared-birthday question in 1939. The slow growth of the fullest box was worked out for hash tables by Gaston Gonnet in 1981, and Yossi Azar, Andrei Broder, Anna Karlin and Eli Upfal showed in 1994 how much a second choice shrinks it. Major Greenwood and George Udny Yule used a rare count with a wandering rate in 1920 for counts of repeated happenings to the same people. Robert Wedderburn introduced the quasi-likelihood behind the widened spread in 1974. John Mullahy proposed the hurdle model in 1986, and Diane Lambert the zero-inflated Poisson in 1992, for counts of soldering flaws on circuit boards.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

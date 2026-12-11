@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>26·elec9 · How Does an Antenna Aim Without Moving?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r26elec8.html">← 26·elec8 how far can you turn up the gain?</a><a href="r26math.html">next: 26·math how do loops in the complex plane evaluate real sums? →</a></p>
+  <div class="tags"><span class="tag vcls">radio and antennas</span><span class="tag elec">26·elec9 · electrical engineering</span></div>
+  <h1>How Does an Antenna Aim Without Moving?</h1>
+  <p data-pid="ef34b1">How does an antenna aim without moving? A phone mast tilts its beam down toward the street with no motor. An air traffic radar finds an aircraft’s bearing from a single reply. A row of receivers tells where a signal came from, and a base station sends two people two different streams at once, each a silence to the other. A weather radar reads not only how fast the rain moves but how mixed its speeds are. Every one adds turning arrows from a row of elements, or from one element at times in a row, and reads a turn between neighbours. This page uses 26a’s turning arrows, 15i’s finite geometric sum, 26k’s sines from arrows, 25c’s sizes of quotients, 26nav3’s turn between pulses and 17’s logarithms.</p>
+  <p class="gesture" data-pid="45fbf0">A wave from one direction reaches each element of an evenly spaced row a fixed turn later than the last. Add the arrows and the row hears that direction loudly and others faintly; put a turn of your own between neighbours and the loud direction moves. Read it the other way: the turn between neighbours tells the direction, and the turn between pulses tells the speed.</p>
+</header>
+
+<section class="class step" data-step="26elec91">
+  <h2 class="sthead"><span class="stno">26elec91</span>Arrows From a Row Add as a Geometric Sum</h2>
+  <p data-pid="ce3c93">Mike puts eight aerials in a row on a mast, half a wavelength apart, all fed in step. From a direction θ off straight ahead, each aerial’s wave arrives a path d sin θ behind the last, so each arrow is turned by the same ψ from its neighbour (26a). From here on, ψ is the <i>neighbour turn</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: N arrows, each turned by ψ">
+\psi = \tfrac{2\pi d \sin\theta}{\lambda} @@ path difference in turns
+\textstyle\sum_{k=0}^{N-1} e^{ik\psi} = \tfrac{e^{iN\psi} - 1}{e^{i\psi} - 1} @@ the finite geometric sum (15i)
+\htmlClass{new}{\text{size} = \Big|\tfrac{\sin(N\psi/2)}{\sin(\psi/2)}\Big|} @@ e^{ix} − 1 = e^{ix/2} · 2i sin(x/2) (26k)
+  </pre>
+  <p data-pid="01f822">Straight ahead, ψ = 0 and all eight arrows line up: size 8. The size falls to zero where Nψ/2 is a whole number of half turns, the first at ψ = π/4. With d = λ/2, ψ = π sin θ, so the first silence is at sin θ = 1/4, about 14.5° off. Between silences come smaller humps.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s row">
+\text{silences: } \psi = \tfrac{2\pi m}{N},\ m = 1, 2, \ldots @@ 
+\text{first hump: size} \approx 1.83 @@ between the first two silences
+\htmlClass{new}{20\log_{10}\tfrac{1.83}{8} \approx -12.8 \text{ dB}} @@ near −13 dB for long rows
+  </pre>
+  <p data-pid="6a1a6a">From here on, the loud direction is the <i>main beam</i> and the humps the <i>side humps</i>. A longer row makes the main beam narrower, since its first silence is at ψ = 2π/N; tapering the feed, strong in the middle and weak at the ends, lowers the side humps at the cost of a wider beam.</p>
+  <p data-pid="d9a606">Row-sum technique: <b>a wave from direction θ reaches each element of a row spaced d a neighbour turn ψ = 2πd sin θ/λ later, so the row adds a finite geometric sum of arrows, of size |sin(Nψ/2)/sin(ψ/2)|: N straight ahead, zero at ψ = 2πm/N, with side humps between, the first about 13 dB down for a long row.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·elec9.1.1</span><span class="ph understand">understand</span>Why does a row of evenly spaced elements add the arrows from one direction as a geometric sum, and where does the sum fall to zero?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26elec92">
+  <h2 class="sthead"><span class="stno">26elec92</span>A Turn Between Neighbours Moves the Beam</h2>
+  <p data-pid="5178bf">Claire’s phone mast holds a column of aerials, half a wavelength apart, and the beam must tilt 6° down to reach the street. She feeds each aerial turned back by δ from the one above. Then the neighbour turn is ψ − δ, and the main beam sits where that is zero.</p>
+  <pre class="lines" data-k="ember" data-label="this page: tilting by a turn">
+\tfrac{2\pi d \sin\theta_0}{\lambda} = \delta @@ the beam where the turns cancel
+\htmlClass{new}{d = \tfrac{\lambda}{2},\ \theta_0 = 6°:\ \delta = \pi \sin 6° \approx 18.8°} @@ set from the ground, no motor
+  </pre>
+  <p data-pid="0d98c1">The sum repeats whenever the neighbour turn passes a whole turn, so other full-size beams sit at sin θ = sin θ₀ + mλ/d. They are harmless only while they point at angles that do not exist, with sin θ beyond ±1. From here on, they are <i>copy beams</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: copy beams">
+d = 0.8\lambda,\ \theta_0 = 30°:\ 0.5 - 1.25 = -0.75 @@ a copy beam at about −49°
+d = 0.5\lambda,\ \theta_0 = 30°:\ 0.5 - 2 = -1.5 @@ beyond −1: none
+\htmlClass{new}{\text{no copy beam for any aim if } d \le \tfrac{\lambda}{2}} @@ 
+  </pre>
+  <p data-pid="fea482">A beam aimed off straight ahead is wider, since the row looks shorter from the side by cos θ₀. When each element’s signal is turned into numbers, the turns become multiplications by e^(−ikδ), and one set of samples can form many beams at once.</p>
+  <p data-pid="ac2087">Turn-step technique: <b>feeding each element turned back by δ from its neighbour moves the main beam to sin θ₀ = δλ/(2πd), with no motion; copy beams appear wherever the neighbour turn passes a whole turn, at sin θ = sin θ₀ + mλ/d, and are kept out of every real direction by spacing no more than half a wavelength; done in numbers, the turns are multiplications and many beams come from one set of samples.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·elec9.2.1</span><span class="ph understand">understand</span>How does a turn between neighbouring elements move the main beam, and why must the spacing stay under half a wavelength to avoid copy beams?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26elec93">
+  <h2 class="sthead"><span class="stno">26elec93</span>One Reply, One Bearing</h2>
+  <p data-pid="c5f43c">Randy runs an air traffic radar that asks each aircraft for a reply. Turning the dish to the strongest reply is slow and fooled by replies that swell and fade. So the dish is split into two halves, their centres D apart, and both halves hear the same reply at once. They hear it with arrows turned ±ψ/2 about their middle, times an unknown E, the reply’s own strength and turn.</p>
+  <pre class="lines" data-k="ember" data-label="this page: sum and difference">
+A = E\,e^{i\psi/2},\quad B = E\,e^{-i\psi/2} @@ ψ = 2πD sin θ/λ
+\Sigma = A + B = 2E\cos\tfrac{\psi}{2},\quad \Delta = A - B = 2iE\sin\tfrac{\psi}{2} @@ 
+\htmlClass{new}{\tfrac{\Delta}{\Sigma} = i\tan\tfrac{\psi}{2}} @@ E cancels: strength and its fading drop out
+  </pre>
+  <p data-pid="ab14a2">The ratio is a quarter turn off the sum, and the sign of its up part says which side of the axis the aircraft is on. Near the axis it grows in proportion to the angle. With D = 10λ, the beam is about a tenth of a radian wide, yet one reply reads far finer.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one reply read">
+\tfrac{\Delta}{\Sigma} = 0.1\,i:\ \psi = 2\arctan 0.1 \approx 0.199 @@ 
+\htmlClass{new}{\sin\theta = \tfrac{0.199}{2\pi \times 10}:\ \theta \approx 0.18°} @@ a thirtieth of the beam width
+  </pre>
+  <p data-pid="b28ac3">Two beams squinted a little apart and compared by size instead of turn give the same ratio idea. Satellite ground dishes track a satellite’s beacon this way. From here on, Δ/Σ is the <i>sum-difference ratio</i>.</p>
+  <p data-pid="809af4">Sum-difference technique: <b>split an aperture into two halves, form the sum Σ and difference Δ of what they hear from one pulse, and take Δ/Σ = i tan(ψ/2), ψ = 2πD sin θ/λ; the unknown strength and turn of the pulse cancel, the sign gives the side, and near the axis the ratio grows in proportion to the angle, so one pulse gives a bearing far finer than the beam width.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·elec9.3.1</span><span class="ph understand">understand</span>Why does the ratio of the difference to the sum of two halves give an angle from one pulse, and why does the pulse’s own strength not matter?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26elec94">
+  <h2 class="sthead"><span class="stno">26elec94</span>Where a Wave Came From, and Where to Send None</h2>
+  <p data-pid="a1a63a">Sarah listens with a row of receivers half a wavelength apart for a beacon whose direction she does not know. Each receiver’s reading is the last one’s turned by the neighbour turn ψ, plus noise. As in 26nav3, multiplying each reading by the flip of its neighbour’s leaves the turn; adding many such products, from every pair and every moment, lets the noise cancel and the strong readings count most.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the direction from neighbour products">
+\text{angle of } \textstyle\sum_k x_{k+1}\,\overline{x_k} = \psi @@ the products add as arrows
+\psi = 60°:\ \sin\theta = \tfrac{\psi\lambda}{2\pi d} = \tfrac{1}{3} @@ d = λ/2
+\htmlClass{new}{\theta \approx 19.5°} @@ 
+  </pre>
+  <p data-pid="eb4660">The row less its last receiver and the row less its first hear the same thing, one turned by ψ from the other. With several beacons at once that shift holds for each, and separating them needs rung 27’s grids and their special directions; finer methods that reweigh the readings again and again come later still.</p>
+  <p data-pid="a4669e">Sending is the same sum run backwards. Terry’s base station has two aerials and sends Joy a stream while Evita, in another direction, must hear none of it. Weights w₀, w₁ on the two aerials reach a direction as w₀ + w₁e^(iψ). Choose w₁ to cancel Evita’s direction; with two people and two streams, the weights solve two equations in two unknowns, which is turning over the grid of paths.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a silence aimed at one person">
+w_0 = 1,\ w_1 = -e^{-i\psi_E}:\ 1 - e^{-i\psi_E}e^{i\psi_E} = 0 @@ silence toward Evita
+\text{toward Joy: } |1 - e^{i(\psi_J - \psi_E)}| = 2\big|\sin\tfrac{\psi_J - \psi_E}{2}\big| @@ 
+\htmlClass{new}{\psi_J = 90°,\ \psi_E \approx -31°:\ 1.74 \text{ of a best } 2} @@ Joy at 30°, Evita at −10°
+  </pre>
+  <p data-pid="48aac1">Direction-and-silence technique: <b>a single wave’s direction is found from the angle of the sum of products of each sensor’s reading with the flip of its neighbour’s, which is the neighbour turn ψ = 2πd sin θ/λ; on sending, weights chosen to make the row’s sum zero toward a direction place a silence there, and serving several people at once, each silent to the others, means solving for weights by turning over the grid of paths.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·elec9.4.1</span><span class="ph understand">understand</span>How do products of neighbouring readings give the direction of a wave, and how are weights chosen so a row sends nothing toward one direction?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26elec95">
+  <h2 class="sthead"><span class="stno">26elec95</span>Mean Speed and Spread From Pulse Pairs</h2>
+  <p data-pid="0badf7">Evita reads a weather radar, as on 26nav. 26nav3 took the speed from one echo times the flip of the last. But a patch of rain holds drops at many speeds, and each echo is noisy. So the radar takes many pulses from the same patch, multiplies each by the flip of the one before, and adds the products as arrows, beside the mean strength of the echoes.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two sums from many pulses">
+R_1 = \text{mean of } z_{n+1}\,\overline{z_n} @@ arrows, strong echoes counting most
+R_0 = \text{mean of } |z_n|^2 - \text{noise} @@ the echo strength
+\htmlClass{new}{v = \tfrac{\lambda}{4\pi T} \times \text{angle of } R_1} @@ 26nav3’s rule on the summed arrow
+  </pre>
+  <p data-pid="852906">If every drop moved alike, every product would point the same way and R₁ would be as large as R₀. Where speeds are mixed, the products fan out and their mean shrinks. For the usual bell-shaped spread of speeds, of typical size σ, the shrink is a growth function; why that shape gives this factor, and what σ means exactly, rung 30 carries.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the spread from the shrink">
+\tfrac{|R_1|}{R_0} = e^{-8\pi^2\sigma^2 T^2/\lambda^2} @@ 
+\sigma = \tfrac{\lambda}{2\sqrt2\,\pi T}\sqrt{\ln\tfrac{R_0}{|R_1|}} @@ take ln (17)
+\htmlClass{new}{\lambda = 0.107,\ T = 0.001,\ \tfrac{|R_1|}{R_0} = 0.9:\ \sigma \approx 3.9 \text{ m/s}} @@ with angle 60°, v ≈ 8.9 m/s
+  </pre>
+  <p data-pid="a47c25">Pulse-pair technique: <b>multiply each echo by the flip of the one before and average the products as arrows; the angle of the mean product, times λ/(4πT), is the mean speed along the beam, and its size over the mean echo strength less noise shrinks as the speeds spread, giving the spread through σ = (λ/(2√2 πT)) √(ln(R₀/|R₁|)) for a bell-shaped spread.</b> Averaging arrows, not angles, lets strong echoes count most and never trips over a turn that wraps (26nav4).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·elec9.5.1</span><span class="ph understand">understand</span>Why does averaging the products of each echo with the flip of the one before give the mean speed from its angle and the spread of speeds from its size?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26elec96">
+  <h2 class="sthead"><span class="stno">26elec96</span>Moves to Watch Out For</h2>
+  <p data-pid="02c32d">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{more elements, same beam width}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the first silence is at ψ = 2π/N: a longer row is narrower (26elec91)
+\text{any spacing works if the turn step is right}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; past half a wavelength copy beams can point at real angles (26elec92)
+\text{bearing from } |\Delta| \text{ alone}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the strength of the pulse is in Δ; divide by Σ so it cancels (26elec93)
+\text{average the angles of the readings}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; add the products as arrows, then take one angle (26elec94)
+\text{small } |R_1| \text{ means slow rain}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the angle gives the speed; the size gives the spread (26elec95)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·elec9.6.1</span><span class="ph understand">understand</span>Which move above reads a bearing from the difference alone, and why does dividing by the sum fix it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">26·elec9.7.1</span><span class="tagq">do</span>Choose a number of elements, a spacing and an aim, and find the turn step, the first silences either side of the main beam, and whether any copy beam points at a real angle.</div>
+  <div class="chq"><span class="chid">26·elec9.7.2</span><span class="tagq">make</span>Make up two directions and weights for two aerials that send nothing toward one of them, and find what share of the best size reaches the other.</div>
+  <div class="chq"><span class="chid">26·elec9.7.3</span><span class="tagq">converse</span>A row spaced at half a wavelength has no copy beams for any aim. Decide whether a row with no copy beams for any aim must be spaced at half a wavelength or less, and give a reason.</div>
+  <div class="chq"><span class="chid">26·elec9.7.4</span><span class="tagq">edge</span>Say what the sum-difference ratio does for a source exactly on the axis, and what it does as the source moves far enough off the axis that the half turn tangent blows up.</div>
+  <div class="chq"><span class="chid">26·elec9.7.5</span><span class="tagq">open</span>A row of sensors finds one wave’s direction from neighbour products. Say what would limit how close two waves from nearby directions can be told apart, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r26elec8.html">← 26·elec8 · how far can you turn up the gain?</a><a href="r26math.html">26·math · how do loops in the complex plane evaluate real sums? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="0237b5">The row is an <b>antenna array</b> or <b>phased array</b>, its pattern the <b>array factor</b>; the neighbour turn is the <b>progressive phase shift</b>, the main beam the <b>main lobe</b>, the side humps <b>sidelobes</b>, the first near −13 dB for a uniform feed, and the tapered feed <b>amplitude tapering</b> or <b>windowing</b>. Moving the beam by turns is <b>beam steering</b>, a mast’s downward aim <b>electrical beam tilt</b>, the copy beams <b>grating lobes</b>, and doing it in numbers <b>digital beamforming</b> with a <b>digital antenna array</b>. The sum-difference method is <b>monopulse</b>; the halves form <b>phase-comparison monopulse</b>, squinted beams compared by size <b>amplitude-comparison monopulse</b>, and Δ/Σ the <b>monopulse ratio</b>; air traffic radars that ask for replies are <b>secondary surveillance radar</b>, and a dish that follows a beacon an <b>automatic-tracking satellite dish</b>. Finding direction is <b>direction of arrival</b> (DOA) estimation; the shift between the two shortened rows is the idea of <b>ESPRIT</b>, the reweighing methods include <b>SAMV</b>, and weights that silence other users are <b>zero-forcing precoding</b>, turning over the <b>channel matrix</b>. The pulse-pair method is the <b>pulse-pair algorithm</b>; R₁ is the <b>lag-one autocorrelation</b>, R₀ the <b>power</b>, the mean speed the <b>mean Doppler velocity</b>, and σ the <b>spectrum width</b> under a <b>Gaussian</b> spectrum.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="b76800">Karl Ferdinand Braun built a steerable row of three aerials in 1905 and shared the Nobel Prize in Physics in 1909 with Guglielmo Marconi. The monopulse method was developed in the 1940s, and monopulse secondary surveillance radar came into air traffic use in the 1980s. Richard Roy, Arogyaswami Paulraj and Thomas Kailath published ESPRIT in 1986 and 1989. The pulse-pair estimate was described by W. D. Rummler in 1968, and became the standard method of weather radars in the 1970s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

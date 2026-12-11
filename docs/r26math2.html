@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>26·math2 · How Does a Squeeze Act Like a Turn?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r26math.html">← 26·math how do loops in the complex plane evaluate real sums?</a><a href="r26math3.html">next: 26·math3 what else can a complex slope do? →</a></p>
+  <div class="tags"><span class="tag vcls">geometry</span><span class="tag math">26·math2 · mathematics</span></div>
+  <h1>How Does a Squeeze Act Like a Turn?</h1>
+  <p data-pid="25636f">How does a squeeze act like a turn? A turn of the plane keeps every distance and moves each point round its own circle; multiplying by e^(iθ) does it (26b2), and turn angles add. Stretch one axis and shrink the other by the same factor, and a different map appears that keeps every area and moves each point along its own hyperbola. This page measures that squeeze by an area, as 21a measured a turn by an arc, finds that squeeze angles add, builds cosh and sinh from 17e’s growth function, shows that speeds near light’s combine by adding squeeze angles, and makes a number system in which multiplying is a squeeze, as multiplying in ℂ is a turn.</p>
+  <p class="gesture" data-pid="ed80d2">Swap the circle for the hyperbola, the arc for the area, and the plus in x² + y² for a minus. Then every fact about turns has a twin about squeezes, with cos and sin replaced by cosh and sinh. Measure a squeeze by the log of its factor, and squeezes add as turns do.</p>
+</header>
+
+<section class="class step" data-step="26math21">
+  <h2 class="sthead"><span class="stno">26math21</span>A Squeeze Keeps Area</h2>
+  <p data-pid="d37150">Claire resizes a picture for a banner: twice as wide and half as tall. Every shape in it keeps its area, because each thin rectangle under it (15a) is twice as wide and half as tall. A point on the curve xy = 1 stays on it: (x, y) goes to (2x, y/2), and 2x · y/2 is xy.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s banner">
+(x, y) \mapsto \big(ax,\ \tfrac{y}{a}\big),\ \ a > 0 @@ a = 2 for the banner
+ax \cdot \tfrac{y}{a} = xy @@ each curve xy = k is kept
+\htmlClass{new}{\text{width} \times a,\ \text{height} \div a:\ \text{area kept}} @@ every thin rectangle, so every area (15a)
+  </pre>
+  <p data-pid="594f5e">From here on, a <i>squeeze</i> by a > 0 is the map (x, y) ↦ (ax, y/a). Squeeze technique: <b>a squeeze keeps every area and slides each point along its own curve xy = k; so the area under y = 1/x from 1 to b equals the area from a to ab, which is ln(ab) = ln a + ln b read as a picture.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: the log as a kept area">
+\text{area under } \tfrac1x \text{ from } 1 \text{ to } b = \ln b @@ the log as an area (17a)
+\text{squeeze by } a:\ [1, b] \to [a, ab] @@ the curve is carried to itself
+\htmlClass{new}{\ln(ab) - \ln a = \ln b} @@ equal areas (17c)
+  </pre>
+  <p data-pid="b6d980">A squeeze by a, then one by a′, is a squeeze by aa′. Measured by ln a, squeezes add. So the log is the measure that turns doing one squeeze after another into adding, as an angle does for turns (20j).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·math2.1.1</span><span class="ph understand">understand</span>What does a squeeze keep, and how does it show that the log turns multiplying into adding?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26math22">
+  <h2 class="sthead"><span class="stno">26math22</span>An Angle Measured by Area</h2>
+  <p data-pid="4c05a3">Evita marks a point at angle θ on the circle x² + y² = 1. With the centre and the point (1, 0), it cuts off a sector of area θ/2 (21n). On the hyperbola x² − y² = 1 an arc length does not add under squeezes, but a sector’s area does.</p>
+  <p data-pid="850108">Set p = x + y and q = x − y. Then x² − y² = pq, so the hyperbola is pq = 1, the curve of 26math21 turned an eighth of a turn; a square of side 1 in p and q has area ½ in x and y. A squeeze in p and q by e^v slides points along it. From here on, cosh u = (e^u + e^(−u))/2 and sinh u = (e^u − e^(−u))/2, and the point with p = e^u, which is (cosh u, sinh u), has <i>squeeze angle</i> u.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the sector’s area">
+x^2 - y^2 = (x + y)(x - y) = pq @@ 
+p = e^u,\ q = e^{-u}:\ x = \cosh u,\ y = \sinh u @@ x = (p + q)/2, y = (p − q)/2
+\text{sector in } p, q:\ \ln e^u + \tfrac12 - \tfrac12 = u @@ area under 1/p (17a), plus one triangle, less one
+\htmlClass{new}{\text{sector in } x, y:\ \tfrac{u}{2}} @@ areas in x, y are half those in p, q
+  </pre>
+  <p data-pid="b1a924">Squeeze-angle technique: <b>on x² − y² = 1 the point (cosh u, sinh u) cuts off, with (1, 0) and the centre, a sector of area u/2, as (cos θ, sin θ) does on the circle with area θ/2; a squeeze moves every point on by the same squeeze angle, so squeeze angles add, and cosh u, sinh u obey the sum formulas below, with cosh²u − sinh²u = 1.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: the sum formulas">
+\cosh(u + v) = \cosh u\cosh v + \sinh u\sinh v @@ multiply out, e^(u + v) = e^u e^v (17e)
+\sinh(u + v) = \sinh u\cosh v + \cosh u\sinh v @@ 
+\cosh^2 u - \sinh^2 u = \tfrac{(e^u + e^{-u})^2 - (e^u - e^{-u})^2}{4} = 1 @@ 
+\htmlClass{new}{\cos(iu) = \cosh u} @@ 26k3: a turn by an upright angle is a squeeze
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·math2.2.1</span><span class="ph understand">understand</span>How is a squeeze angle measured, and why do squeeze angles add when squeezes are done one after another?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26math23">
+  <h2 class="sthead"><span class="stno">26math23</span>Speeds That Add Like Squeeze Angles</h2>
+  <p data-pid="b078af">Joy watches a craft pass her at half the speed of light, and it sends a probe forward at half the speed of light as measured from the craft. Adding gives light’s own speed. Measurement says otherwise: speeds along one line combine as (u + v)/(1 + uv/c²), which here gives four fifths of light’s speed.</p>
+  <p data-pid="f7558b">From here on, tanh u = sinh u / cosh u. Dividing the two sum formulas of 26math22 by cosh u cosh v gives the sum formula for tanh, and it has exactly that shape. Speed-angle technique: <b>write each speed as a share β of light’s, and give it the squeeze angle u with tanh u = β; then speeds along one line combine by adding their squeeze angles, so the combined share is (β₁ + β₂)/(1 + β₁β₂), which stays below 1 when both shares do.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s probe">
+\tanh(u + v) = \tfrac{\tanh u + \tanh v}{1 + \tanh u\tanh v} @@ the sum formulas, divided
+\beta = \tfrac12, \tfrac12:\ \tfrac{1}{1 + 1/4} = \tfrac45 @@ not 1
+1 - \tfrac{\beta_1 + \beta_2}{1 + \beta_1\beta_2} = \tfrac{(1 - \beta_1)(1 - \beta_2)}{1 + \beta_1\beta_2} @@ above 0 when both shares are below 1
+\htmlClass{new}{u = \tfrac12 \ln\tfrac{1 + \beta}{1 - \beta}} @@ solve e^(2u) = (1 + β)/(1 − β) (17d)
+  </pre>
+  <p data-pid="d6cf8a">At everyday speeds β is tiny, the product β₁β₂ is tinier, and the shares simply add. As β nears 1, the squeeze angle passes every bound, so no number of added speeds reaches light’s. Rung 29 (29phys) shows why space and time mix so that speeds combine this way; this page gives only the arithmetic.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·math2.3.1</span><span class="ph understand">understand</span>How do speeds along one line combine through their squeeze angles, and why can the combined share never reach one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26math24">
+  <h2 class="sthead"><span class="stno">26math24</span>Numbers Whose New Unit Squares to One</h2>
+  <p data-pid="23a1e9">Terry asks what happens if the new unit squares to +1 instead of −1. Take a unit j, not 1 or −1, with j² = 1, and numbers a + bj that add and multiply as the pairs of 25a do, but with j² = 1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s arithmetic">
+(a + bj)(c + dj) = (ac + bd) + (ad + bc)j @@ j² = 1
+(a + bj)(a - bj) = a^2 - b^2 @@ the squeeze ruler
+\htmlClass{new}{(1 + j)(1 - j) = 0} @@ two numbers not 0 multiply to 0
+  </pre>
+  <p data-pid="c64787">Squeeze-number technique: <b>with j² = 1, e^(ju) = cosh u + j sinh u, and multiplying a + bj by e^(ju) is a squeeze in p = a + b and q = a − b: p is multiplied by e^u and q by e^(−u); so a² − b² is kept, as multiplying by e^(iθ) keeps a² + b².</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: the squeeze as a product">
+e^{ju} = \textstyle\sum \tfrac{(ju)^k}{k!} = \cosh u + j\sinh u @@ even powers of j are 1, odd are j (26a2)
+p\,\text{ of the product} = (a + b)(\cosh u + \sinh u) = e^u p @@ 
+\htmlClass{new}{q\,\text{ of the product} = (a - b)(\cosh u - \sinh u) = e^{-u} q} @@ pq = a² − b² is kept
+  </pre>
+  <p data-pid="da3043">These numbers are not a field: a + bj with a = b or a = −b has no undoing, since a² − b² = 0. Only those with a above the size of b are r e^(ju) with r = √(a² − b²); the rest need a minus sign or a j in front. 25b showed ℂ has no order; these numbers cannot even always divide.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·math2.4.1</span><span class="ph understand">understand</span>What does multiplying by a number with a squeeze angle do to the plane, and why do some of these numbers have no undoing?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="26math25">
+  <h2 class="sthead"><span class="stno">26math25</span>Moves to Watch Out For</h2>
+  <p data-pid="53102b">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a squeeze keeps lengths}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it keeps areas; lengths along one axis grow and along the other shrink (26math21)
+\cosh^2 u + \sinh^2 u = 1\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the hyperbola carries a minus: cosh²u − sinh²u = 1 (26math22)
+\text{squeeze angle} = \text{arc length on the hyperbola}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it is twice the sector’s area; arc lengths do not add under squeezes (26math22)
+\tfrac12 c + \tfrac12 c = c\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; speeds add by their squeeze angles: (½ + ½)/(1 + ¼) = ⅘ (26math23)
+u \approx \beta\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; fair for small shares only; u passes every bound as β nears 1 (26math23)
+\text{every } a + bj \ne 0 \text{ has an undoing}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; (1 + j)(1 − j) = 0: numbers with a = ±b have none (26math24)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">26·math2.5.1</span><span class="ph understand">understand</span>Which move above adds speeds as plain numbers, and what has to be added instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">26·math2.6.1</span><span class="tagq">do</span>Combine three speeds along one line by their squeeze angles, and check that the combined share does not depend on the order in which they are added.</div>
+  <div class="chq"><span class="chid">26·math2.6.2</span><span class="tagq">make</span>Make the squeeze twin of the many-angle technique for turns: write cosh and sinh of a whole multiple of u from a power of e^(ju).</div>
+  <div class="chq"><span class="chid">26·math2.6.3</span><span class="tagq">converse</span>A squeeze keeps area and carries each curve xy = k to itself. Decide whether every map of the plane that keeps area and carries each such curve to itself must be a squeeze.</div>
+  <div class="chq"><span class="chid">26·math2.6.4</span><span class="tagq">edge</span>Follow the combined share as one of two speeds nears light’s, and say what its squeeze angle does there.</div>
+  <div class="chq"><span class="chid">26·math2.6.5</span><span class="tagq">open</span>Nobody knows whether e + π is a fraction. Say where e enters this page through squeeze angles, and why knowing that e alone is not a fraction settles nothing about the sum.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r26math.html">← 26·math · how do loops in the complex plane evaluate real sums?</a><a href="r26math3.html">26·math3 · what else can a complex slope do? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="9929be">A squeeze is a <b>squeeze mapping</b>, and the squeeze angle is the <b>hyperbolic angle</b>. cosh, sinh and tanh are the <b>hyperbolic cosine, sine and tangent</b>, the <b>hyperbolic functions</b>. p and q are <b>light-cone</b> or <b>null coordinates</b>. The rule for combining speeds is the relativistic <b>velocity-addition formula</b>, and the squeeze angle of a speed is its <b>rapidity</b>. The numbers a + bj are the <b>split-complex numbers</b>, also <b>hyperbolic</b>, <b>double</b> or <b>perplex numbers</b>; multiplying by e^(ju) is a <b>Lorentz boost</b>, and numbers such as 1 + j are <b>zero divisors</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="8c5040">Grégoire de Saint-Vincent found in 1647 that areas under the hyperbola keep step when its bounds are multiplied, and Alphonse Antonio de Sarasa read this as a logarithm in 1649. Vincenzo Riccati introduced the hyperbolic functions about 1757, and Johann Heinrich Lambert developed them in 1768. Hippolyte Fizeau found in 1851 that light in flowing water is carried along by less than the water’s speed; Albert Einstein and Henri Poincaré gave the velocity-addition formula in 1905, and Vladimir Varićak and Alfred Robb read it as adding hyperbolic angles in 1910 and 1911, Robb naming rapidity. James Cockle wrote numbers with a unit squaring to +1 in 1848, and William Kingdon Clifford used them in 1873.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>
