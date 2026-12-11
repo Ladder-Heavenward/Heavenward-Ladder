@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·phys10 · How Fast Does Something Wash Out?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17phys9.html">← 17·phys9 how does air change with height?</a><a href="r17phys11.html">next: 17·phys11 how do you split a mixture by small steps? →</a></p>
+  <div class="tags"><span class="tag phys">17·phys10 · physics</span></div>
+  <h1>How Fast Does Something Wash Out?</h1>
+  <p data-pid="7391f5">How fast does something wash out? Smoke in a room thins as fresh air comes in, faster still with a fan pushing air through a filter. Tagged water drunk by a dog leaves its body day by day, and two tags leave at two rates. A closed rubbish tip gives off gas for decades, and a coal field’s yearly output climbs, peaks and falls. Each is a store that loses a share of what is left in each moment, or a sum of such stores. This page reads the rate from two samples with 17j’s halving time, adds rates that work side by side, takes a difference of two rates, adds many decaying heaps with 15i’s geometric sums, and reads the total of a store that runs out from a straight line.</p>
+  <p class="gesture" data-pid="2bdcb2">When what leaves each moment is in proportion to what is left, the slope is in proportion to the amount, and 17f gives a falling exponential. Two samples fix the rate by their ratio, as in 17h4. Rates that remove the same thing side by side add. Two things leaving by shared and separate roads give two rates whose difference is the separate road. Many heaps laid down year after year add as a geometric sum.</p>
+</header>
+
+<section class="class step" data-step="17phys101">
+  <h2 class="sthead"><span class="stno">17phys101</span>Two Readings Give the Washout Rate</h2>
+  <p data-pid="69ddf8">Joy burns toast. The smoke meter in her kitchen reads 120 micrograms of fine smoke in each cubic metre. She opens the window and the back door, and twenty minutes later it reads 30.</p>
+  <p data-pid="bf9e8a">Fresh air comes in and the same volume of mixed room air goes out, carrying the room’s own smoke with it. Let V be the room’s volume, Q the flow of fresh air through it each hour, and C the smoke in each cubic metre. From here on, the room’s <i>air changes</i> are Q over V: how many times an hour a roomful of fresh air comes through.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a well-mixed room">
+V\,C' = -Q\,C @@ what leaves is the flow times C
+C' = -kC,\quad k = Q/V @@ slope in proportion
+\htmlClass{new}{C = C_0\,e^{-kt}} @@ proportional slope (17f3)
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s two readings, a third of an hour apart">
+\tfrac{120}{30} = e^{k/3} @@ the ratio fixes k (17h4)
+k = 3\ln 4 \approx 4.2 \text{ an hour} @@ 
+\htmlClass{new}{\tfrac{\ln 2}{k} \approx 0.17 \text{ h} \approx 10 \text{ min}} @@ halving time (17j2)
+  </pre>
+  <p data-pid="3cfee1">Washout technique: <b>when a well-mixed store loses what it holds in proportion to what is left, the amount falls as e^{−kt}; the rate k is the log of the ratio of two samples over the time between them, and for a ventilated room it is the air changes an hour.</b> Real rooms mix imperfectly, so the rate read from samples is the one to trust over the one read from the fan’s label.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys10.1.1</span><span class="ph understand">understand</span>How do two samples fix the rate of a washout, and what does that rate mean for a ventilated room?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17phys102">
+  <h2 class="sthead"><span class="stno">17phys102</span>A Fan and Filter Adds Air Changes</h2>
+  <p data-pid="f74529">Smoke from a distant forest fire hangs over Mike’s town. His classroom holds 200 m³ and its vents bring in 300 m³ of outside air an hour: 1.5 air changes. He builds a box of four filters with a household fan on top and reads its rating: 800 m³ of clean air an hour.</p>
+  <p data-pid="fa6e2d">From here on, a cleaner’s <i>clean-air flow</i> is the volume of air an hour from which it removes all the smoke. Removing smoke from 800 m³ an hour does to the room what 800 m³ of fresh air would, so its air changes add to the vents’.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s classroom">
+k = \tfrac{300 + 800}{200} = 5.5 \text{ an hour} @@ rates side by side add
+\tfrac{\ln 2}{5.5} \approx 7.6 \text{ min} @@ halving time; vents alone: 28 min
+\htmlClass{new}{\tfrac{\ln 10}{5.5} \approx 25 \text{ min}} @@ to a tenth
+  </pre>
+  <p data-pid="854321">While the outside stays smoky, the vents keep bringing smoke in, so the room settles at a floor, not at zero. At the floor what comes in equals what is removed: smoke comes in with the vents’ flow Q and leaves with Q plus the clean-air flow F.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the floor while outside stays smoky">
+Q\,C_{\text{out}} = (Q + F)\,C @@ in equals out
+\htmlClass{new}{\tfrac{C}{C_{\text{out}}} = \tfrac{300}{1100} \approx 0.27} @@ about a quarter of the outside
+  </pre>
+  <p data-pid="a93059">Clean-air technique: <b>a cleaner adds its clean-air flow over the room’s volume to the room’s air changes; the washout rate is the sum, and with a steady source outside the room settles where inflow equals removal, at the fresh-air flow over the total of fresh-air and clean-air flows.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys10.2.1</span><span class="ph understand">understand</span>How does an air cleaner change the washout of a room, and where does the room settle while the source outside lasts?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17phys103">
+  <h2 class="sthead"><span class="stno">17phys103</span>Two Tags, Two Roads Out</h2>
+  <p data-pid="d23775">Evita wants to know how much energy her dog Gomez spends in a week of running on the farm. She mixes a little water tagged twice into his bowl: some of its hydrogen is the heavy kind, and some of its oxygen. She samples the tags above their natural level at the start of the week and again seven days later.</p>
+  <p data-pid="841bf8">Hydrogen leaves the body only as water. Oxygen leaves as water and also in the carbon dioxide breathed out, because the body’s water and its carbon dioxide trade oxygen freely. So the oxygen tag washes out faster, and the gap between the two rates is the carbon dioxide road alone.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Gomez’s tags, seven days apart">
+k_O = \tfrac{1}{7}\ln\tfrac{100}{24.7} \approx 0.20 \text{ a day} @@ oxygen, washout (17phys101)
+k_H = \tfrac{1}{7}\ln\tfrac{100}{28.4} \approx 0.18 \text{ a day} @@ hydrogen
+\htmlClass{new}{k_O - k_H \approx 0.02 \text{ a day}} @@ the carbon dioxide road
+  </pre>
+  <p data-pid="95623a">Gomez holds about 1000 moles of water. Each carbon dioxide carries two oxygens, so the moles of carbon dioxide made each day are half the water times the gap. A mole of gas fills about 22.4 litres at 0 °C, and each litre of carbon dioxide stands for about 25 kJ of energy spent on a usual diet.</p>
+  <pre class="lines" data-k="ember" data-label="this page: from the gap to energy">
+\tfrac{1000}{2} \times 0.02 = 10 \text{ mol a day} @@ carbon dioxide
+10 \times 22.4 \approx 224 \text{ L a day} @@ 
+\htmlClass{new}{224 \times 25 \approx 5600 \text{ kJ a day}} @@ energy spent
+  </pre>
+  <p data-pid="c21f4f">Two-tag technique: <b>when two tags share one road out and one of them also has a second road, each washes out at its own rate, read from two samples, and the difference of the rates times the store gives the flow along the second road alone.</b> Real work corrects for the heavy kinds leaving a little more slowly than the light; the method stays.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys10.3.1</span><span class="ph understand">understand</span>Why do two tags that share a road out wash out at different rates, and what does the difference of the rates measure?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17phys104">
+  <h2 class="sthead"><span class="stno">17phys104</span>Many Heaps, Each Decaying</h2>
+  <p data-pid="5d881d">A town’s rubbish tip takes in 50,000 tonnes of waste each year for twenty years and is then closed. Buried waste rots without air and gives off methane, a share of what is left each year, so each year’s heap gives gas that falls by a fixed factor every year. Suppose a twentieth of the remaining gas comes off each year, and each tonne can give about 100 m³ in all.</p>
+  <p data-pid="38984e">From here on, a heap’s <i>gas rate</i> k is the share of its remaining gas that comes off each year. A heap of mass M laid down t years ago gives k times 100 M times e^{−kt} cubic metres this year. In the year the tip closes, the heaps are 0, 1, 2 up to 19 years old, and their gas adds as a geometric sum with ratio e^{−k} (15i1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the year the tip closes, k = 0.05">
+kL M = 0.05 \times 100 \times 50\,000 @@ the newest heap: 250,000 m³
+1 + e^{-k} + \cdots + e^{-19k} = \tfrac{1 - e^{-20k}}{1 - e^{-k}} @@ geometric sum (15i1)
+= \tfrac{1 - e^{-1}}{1 - e^{-0.05}} \approx 13.0 @@ 
+\htmlClass{new}{250\,000 \times 13.0 \approx 3.2 \times 10^6 \text{ m}^3} @@ methane that year
+  </pre>
+  <p data-pid="de8fd4">After closing, no new heap is added and every heap falls by e^{−k} a year, so the whole falls the same way: halving every ln 2 / k, about 14 years. The output climbs while the tip is open and is greatest at closing, or a year or two after where new waste starts to rot after a delay; then it falls for decades. A tip piped for gas can burn it in a flare or clean it for the gas main.</p>
+  <p data-pid="52cdba">Many-heaps technique: <b>a store fed by equal batches at equal steps, each batch washing out at the same rate, gives a total that is a geometric sum of the batches’ outputs; it climbs toward a level while fed and, once feeding stops, falls with the batches’ own rate.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys10.4.1</span><span class="ph understand">understand</span>How do many batches each washing out at the same rate add up, and what does the total do once feeding stops?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17phys105">
+  <h2 class="sthead"><span class="stno">17phys105</span>A Store That Runs Out</h2>
+  <p data-pid="2d5915">Terry keeps the records of a coal field. Each year he has the output P and the total dug so far Q, in millions of tonnes. When Q was 200, P was 16; when Q was 400, P was 24. The field is finite, so the yearly output cannot climb for ever.</p>
+  <p data-pid="3c025a">A simple model: the yearly output, as a share of all dug so far, falls in a straight line as the field empties, reaching 0 when Q reaches the whole that can be dug, U. From here on, U is the field’s <i>diggable whole</i>. Plot P over Q against Q, and two years fix the line.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s two years">
+\tfrac{P}{Q}:\ \ \tfrac{16}{200} = 0.08,\ \ \tfrac{24}{400} = 0.06 @@ two points
+\text{step} = \tfrac{0.06 - 0.08}{400 - 200} = -0.0001 @@ per million tonnes
+\tfrac{P}{Q} = 0.10 - 0.0001\,Q @@ the line
+\htmlClass{new}{U = 0.10 / 0.0001 = 1000} @@ where the line meets 0
+  </pre>
+  <p data-pid="6cd57a">So P = aQ(1 − Q/U), which is greatest where its slope with respect to Q is 0 (14a): at Q = U/2, half the whole. Terry’s field peaks at 25 million tonnes a year when 500 have been dug. How P rises and falls against the calendar, a bell, needs rung 24’s solution of this kind of slope equation.</p>
+<div class="eqline c6" data-tex="P\,^\prime(Q) = a\big(1 - \tfrac{2Q}{U}\big) = 0 \iff Q = \tfrac{U}{2}"></div>
+  <p data-pid="a8f952">Runs-out technique: <b>for a finite store whose yearly output over the total taken falls in a straight line against the total, extend the line to zero to read the whole that can be taken; output is greatest when half has been taken.</b> New finds and new methods move the line, so the reading is only as good as the field’s record.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys10.5.1</span><span class="ph understand">understand</span>How does a straight line of output over total taken read the whole of a finite store, and when is output greatest?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17phys106">
+  <h2 class="sthead"><span class="stno">17phys106</span>Moves to Watch Out For</h2>
+  <p data-pid="67ccfc">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{gone after two halving times}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a quarter is left; the washout never reaches zero (17phys101)
+\text{take the rate from the fan’s label}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works if the room is well mixed; two samples read the real rate (17phys101)
+\text{the cleaner takes the room to zero}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; smoke still comes in; the room settles at a floor (17phys102)
+\text{use one tag’s rate for the breath}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the breath road is the difference of the two rates (17phys103)
+\text{gas is greatest when the tip opens}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; heaps pile up while open; the total peaks at closing (17phys104)
+\text{output peaks when the store is nearly gone}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the peak is at half the whole (17phys105)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys10.6.1</span><span class="ph understand">understand</span>Which move above expects a washout to reach zero, and what does the falling exponential say instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·phys10.7.1</span><span class="tagq">do</span>Measure, or find, two readings of something washing out of a room or a tank, read its rate and halving time, and predict a third reading.</div>
+  <div class="chq"><span class="chid">17·phys10.7.2</span><span class="tagq">make</span>Make a two-tag method for some other store with a shared road out and one extra road, and say what the difference of rates would measure.</div>
+  <div class="chq"><span class="chid">17·phys10.7.3</span><span class="tagq">converse</span>If two samples give a rate, a third sample tests it. Decide what a third sample off the curve says about the store, and which assumption it most likely breaks.</div>
+  <div class="chq"><span class="chid">17·phys10.7.4</span><span class="tagq">edge</span>Find what the many-heaps total does when the batches’ rate is very small, and when it is very large, and say which shape each gives over the years.</div>
+  <div class="chq"><span class="chid">17·phys10.7.5</span><span class="tagq">open</span>The straight-line reading of a finite store has been right for some fields and wrong for others. Say what would have to be known about a store before its line could be trusted.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17phys9.html">← 17·phys9 · how does air change with height?</a><a href="r17phys11.html">17·phys11 · how do you split a mixture by small steps? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="a40e74">The washout is <b>first-order decay</b> in a <b>well-mixed</b> or <b>continuously stirred</b> volume, and the air changes are the <b>air change rate</b>, in <b>air changes per hour</b> (ACH). The clean-air flow is the <b>clean air delivery rate</b> (CADR), and a box of filters with a fan is a <b>Corsi-Rosenthal box</b>; the floor is a <b>steady state</b>. The two-tag method is the <b>doubly labeled water</b> method, the heavy kinds are <b>deuterium</b> and <b>oxygen-18</b>, their rates the <b>elimination rates</b>, and the oxygen trade is the <b>bicarbonate exchange</b>; energy from carbon dioxide made is read with the <b>respiratory quotient</b>. Tip gas is <b>landfill gas</b>; the many-heaps sum is the <b>first-order decay model</b> of landfill gas, as in the United States’ LandGEM, with k the <b>methane generation rate</b> and the gas a tonne can give the <b>methane generation potential</b> L₀. Burning it is <b>flaring</b>; cleaned it is <b>renewable natural gas</b>, and a field’s fall in output is <b>gas depletion</b>. The rise and fall of a finite store is the <b>Hubbert curve</b>, the straight line <b>Hubbert linearization</b>, the diggable whole the <b>ultimately recoverable resource</b>, and the top <b>peak oil</b>, <b>peak gas</b> or <b>peak coal</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="c9078b">Richard Corsi and Jim Rosenthal proposed the filter box in 2020. Nathan Lifson and colleagues found in 1955 that the oxygen of breath and body water trade, and built the two-tag method on it; Dale Schoeller and Erik van Santen first used it on people in 1982. M. King Hubbert presented the rise and fall of a finite store in 1956, and Kenneth Deffeyes made the straight-line reading widely known in 2005. The first-order model of tip gas was set in United States guidance in the 1990s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

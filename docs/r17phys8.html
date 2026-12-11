@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·phys8 · How Hard Does the Wind Push?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17phys7.html">← 17·phys7 what decides how much air a planet keeps, and how warm it stays?</a><a href="r17phys9.html">next: 17·phys9 how does air change with height? →</a></p>
+  <div class="tags"><span class="tag phys">17·phys8 · physics</span></div>
+  <h1>How Hard Does the Wind Push?</h1>
+  <p data-pid="27f544">How hard does the wind push? A turbine’s hub stands where nobody has measured the wind, a barn roof feels the strongest few seconds of a storm and not its mean, a sprint time carries a following wind, a storm’s top wind must be guessed from the pressure in its eye, a tree lifts its roots, and a tower checked for every face can still be weakest on the diagonal. This page fits the log profile of 17nav25 from two readings, turns means into gusts, takes the wind out of a sprint, fits a power law to storms on log rulers, and takes turning effects (12phys3) of the wind about the base of a tree and a tower.</p>
+  <p class="gesture" data-pid="67c246">Speed grows with the log of height; push goes as speed squared; a top wind goes as a power of the pressure drop. Fix each law from two readings, then ask what turning effect the push makes about the point a thing would tip on.</p>
+</header>
+
+<section class="class step" data-step="17phys81">
+  <h2 class="sthead"><span class="stno">17phys81</span>Two Mast Readings Fix the Whole Profile</h2>
+  <p data-pid="8b0d07">Sarah’s company plans a wind turbine whose hub will stand 100 m up. Its test mast carries cup meters at 10 m and 40 m, and over a month the mean wind reads 6.0 m/s at 10 m and 7.2 m/s at 40 m. The turbine’s output depends on the wind at the hub, which nobody has measured.</p>
+  <p data-pid="8a8da0">Near the ground the speed is the drag speed over κ times ln(z/z₀) (17nav26); 17nav25 used it with a still height looked up for the surface. Here neither the drag speed nor the still height is known, and two readings fix both, as two measurements fixed an exponential in 17h4. Subtracting one reading from the other removes z₀.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the mast, κ = 0.4">
+u_{40} - u_{10} = \tfrac{u_*}{\kappa} \ln 4 @@ z₀ cancels
+\tfrac{u_*}{\kappa} = \tfrac{1.2}{1.386} \approx 0.866 @@ so u* ≈ 0.35 m/s
+\ln \tfrac{10}{z_0} = \tfrac{6.0}{0.866} \approx 6.93 @@ 
+z_0 = 10\,e^{-6.93} \approx 0.01 \text{ m} @@ short grass
+\htmlClass{new}{u_{100} = 7.2 + 0.866 \ln 2.5 \approx 8.0} @@ m/s at the hub
+  </pre>
+  <p data-pid="c85102">A turbine’s power goes as the cube of the speed (17mech3), so the hub gets (8.0/6.0)³, about 2.4 times the power the 10 m reading suggests. On log paper (17h5), speed against height is a straight line whose slope is u*/κ and which meets zero speed at z₀. Over a forest, heights are counted from a raised zero about two thirds of the way up the trees. On a hot afternoon or a still cold night the readings bend off the line; the correction needs a second length, set by the flow of heat, and is left out here.</p>
+  <p data-pid="5f70ed">Two-height technique: <b>in steadily stirred air near the ground, two mean speeds at two heights fix the log profile: the difference of the speeds over the log of the ratio of the heights is the drag speed over κ, and either reading then gives the still height; the profile carries a reading to any other height in the stirred layer.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys8.1.1</span><span class="ph understand">understand</span>How do two mean speeds at two heights fix both the drag speed and the still height, and why does the power of the wind at a greater height grow faster than its speed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17phys82">
+  <h2 class="sthead"><span class="stno">17phys82</span>Gusts and the Averaging Time</h2>
+  <p data-pid="f7e5ee">The forecast for Mike’s farm gives a mean wind of 20 m/s over ten minutes at 10 m. His barn roof will not feel 20 m/s: it feels the strongest few seconds inside those ten minutes. The wind is a mean speed with swirls riding on it, and the shorter the window you average over, the higher the average of the fastest window.</p>
+  <p data-pid="a0a4ae">From here on, a <i>gust ratio</i> is the strongest average over a short window divided by the ten-minute mean. Over open land the strongest one-minute average is about 1.1 times the ten-minute mean and the strongest three seconds about 1.4 to 1.5 times; over the sea, with fewer swirls, about 1.25. European building codes tie the peak push to the still height of 17phys81 through the log.</p>
+  <pre class="lines" data-k="ember" data-label="this page: peak push at 10 m, open land, z₀ = 0.05 m">
+\text{swirl share} = \tfrac{1}{\ln(z/z_0)} = \tfrac{1}{\ln 200} \approx 0.19 @@ 
+\text{peak push} = (1 + 7 \times 0.19) \times \text{mean push} @@ 
+= 2.32 \times \tfrac12 \rho\,u^2 @@ push of stopped air (14nav3)
+\sqrt{2.32} \approx 1.52 @@ the gust ratio
+\htmlClass{new}{1.52 \times 20 \approx 30 \text{ m/s}} @@ push 2.3 times the mean push
+  </pre>
+  <p data-pid="d27f52">Rough ground makes more swirls, so its gust ratio is larger, though its mean wind is smaller; higher up, ln(z/z₀) grows and gusts matter less. A wind farm’s forecast cares about the mean: power goes as the cube of the mean speed, so a forecast a tenth too high promises about a third too much power.</p>
+  <p data-pid="9a9b73">Gust technique: <b>a wind’s strongest short average is its mean times a gust ratio that grows as the window shortens and as the ground gets rougher; since push goes as speed squared, the peak push is the mean push times the square of the gust ratio, which codes write as 1 plus 7 over ln(z/z₀).</b> Before comparing two wind speeds, ask what window each was averaged over.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys8.2.1</span><span class="ph understand">understand</span>Why is the strongest short average of a wind higher than its long mean, and how do the averaging window and the roughness of the ground change the gust ratio?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17phys83">
+  <h2 class="sthead"><span class="stno">17phys83</span>A Tail Wind on the Track</h2>
+  <p data-pid="45695e">Evita runs 100 m in 10.80 s with a following wind of 2.0 m/s, the most a record may have. How fast would she have been in still air? She pushes through the air at her speed less the wind’s, and drag goes as the square of that air speed (17mech1).</p>
+  <p data-pid="82a95f">From here on, the <i>air share</i> is the part of a sprinter’s time spent beating drag in still air: about 3 per cent over 100 m, from models fitted to races. A following wind shrinks the drag by the square of the air speed over the running speed, and the time saved is the air share times that shrinkage.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 10.80 s, mean speed 9.26 m/s">
+\big(\tfrac{9.26 - 2.0}{9.26}\big)^2 = 0.784^2 \approx 0.615 @@ drag left
+t_0 = 10.80\,\big(1 + 0.03\,(1 - 0.615)\big) @@ 
+\htmlClass{new}{t_0 \approx 10.92 \text{ s}} @@ still air: 0.12 s slower
+\text{head wind: } \big(\tfrac{11.26}{9.26}\big)^2 \approx 1.48 @@ drag raised
+t_0 = 10.80\,\big(1 - 0.03 \times 0.48\big) \approx 10.64 @@ still air: 0.16 s faster
+  </pre>
+  <p data-pid="7d4a6d">A head wind costs more than the same following wind gives, because drag goes as the square. Thin air at a high track cuts the air share in proportion to its density (17nav21), and times run there are corrected the same way.</p>
+  <p data-pid="cc10ab">Tail-wind technique: <b>to put a sprint in still air, multiply its time by 1 plus the air share times 1 less the square of the air speed over the running speed; a following wind lowers the drag by that square, and a head wind raises it by more than the same following wind lowers it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys8.3.1</span><span class="ph understand">understand</span>How does a following wind change a sprinter’s drag, and why does a head wind cost more time than the same following wind saves?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17phys84">
+  <h2 class="sthead"><span class="stno">17phys84</span>Top Wind From the Pressure in the Eye</h2>
+  <p data-pid="5e63e8">Jean, a harbour master, hears that a storm’s centre reads 945 hPa against 1010 hPa in the air around it, and must guess its top wind before any ship has measured it. Forecasters keep records of storms where both were measured; plotted on two log rulers (17h5), top wind against pressure drop falls near a straight line, so the wind is a power of the drop.</p>
+  <p data-pid="73912b">From here on, a storm’s <i>drop</i> is the outside pressure less the centre’s. Take two storms from a record: a drop of 20 hPa with a top wind of 60 knots, and a drop of 80 hPa with 125 knots. Two points fix a power law as they fix an exponential (17h4).</p>
+  <pre class="lines" data-k="ember" data-label="this page: V = A × drop to the x, from two storms">
+x = \tfrac{\ln(125/60)}{\ln(80/20)} = \tfrac{0.734}{1.386} \approx 0.53 @@ 
+A = \tfrac{60}{20^{0.53}} \approx 12.3 @@ knots
+\htmlClass{new}{65\ \text{hPa}:\ 12.3 \times 65^{0.53} \approx 112} @@ knots, Jean’s storm
+115 \text{ knots}:\ (115/12.3)^{1/0.53} \approx 68 @@ hPa, run backwards
+  </pre>
+  <p data-pid="162352">Why near one half? If the whole drop were spent making speed, the push of stopped air (14nav3) read backwards gives ½ρV² = drop, so V goes as the square root of the drop. For 6500 Pa in air of 1.15 kg/m³ that is 106 m/s, far above 112 knots, about 58 m/s: rubbing on the sea and the storm’s shape spend much of the drop. Spinning air held in its circle by the inward fall of pressure gives the same square root with a smaller number; rung 21 carries the pull a circle needs.</p>
+  <p data-pid="3e1bf4">Drop-wind technique: <b>a storm’s top wind is a power of its pressure drop, V = A × drop<sup>x</sup>, with x near one half from the balance of the drop against the push of moving air; fit A and x on log rulers from storms where both were measured, and read either from the other.</b> Each ocean’s storms get their own fit, and the averaging window of 17phys82 must match.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys8.4.1</span><span class="ph understand">understand</span>Why is a storm’s top wind close to the square root of its pressure drop, and how are the constant and the power fitted from storms already measured?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17phys85">
+  <h2 class="sthead"><span class="stno">17phys85</span>The Wind That Lifts a Tree’s Roots</h2>
+  <p data-pid="6d8051">Randy has a spruce 20 m tall near his house. Seen from the side its crown is a sail of about 30 m² with its middle 12 m up, and it stands on a shallow plate of roots and soil about 3 m across. A storm can snap a tree or lift its whole root plate and tip it over. Which wind tips it?</p>
+  <p data-pid="6301db">The wind’s push on the crown is ½ρCAv² (17mech), with C about 0.5 for a crown that bends and folds. Its turning effect about the downwind edge of the root plate is that push times its height (12phys3). Against it, the weight of tree and plate, about 8 tonnes, sits over the plate’s middle, 1.5 m from that edge, and turns the other way. The plate lifts when the wind’s turning effect wins (15phys6).</p>
+  <pre class="lines" data-k="ember" data-label="this page: turning effects about the plate’s edge">
+\tfrac12 \times 1.2 \times 0.5 \times 30 \times v^2 \times 12 = 108\,v^2 @@ the wind, N·m
+8000 \times 9.8 \times 1.5 \approx 118\,000 @@ tree and plate, N·m
+\htmlClass{new}{v = \sqrt{118\,000/108} \approx 33 \text{ m/s}} @@ a gust at the crown
+33 / 1.5 \approx 22 \text{ m/s} @@ ten-minute mean (17phys82)
+  </pre>
+  <p data-pid="b480e6">The roots gripping the soil add to the plate’s weight, so this sum is a floor; foresters measure the rest by winching trees over and reading the turning effect at which they give way. A tree left standing alone after its neighbours are felled meets wind it never grew against, and trees on wet or shallow soil, whose plates are thin, go first.</p>
+  <p data-pid="813c21">Uprooting technique: <b>take turning effects about the downwind edge of the root plate: the wind’s push on the crown times its height, against the weight of tree and plate times its distance from that edge; the tree tips at the wind that makes them equal, and the push goes as the square of the gust at the crown.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys8.5.1</span><span class="ph understand">understand</span>About which point are the turning effects taken when a tree is uprooted, and what weighs against the wind’s push on the crown?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17phys86">
+  <h2 class="sthead"><span class="stno">17phys86</span>A Tower Pushed on the Diagonal</h2>
+  <p data-pid="8d0700">A 59-storey office tower in New York, finished in 1977, stands on four great columns at the middles of its sides, its corners hanging free above a low building. Chevron braces in its four faces carry the wind down to the columns. Its wind loads were checked, as the code asked, for winds square to a face. In 1978 a student’s question led its engineer to work out winds on the diagonal.</p>
+  <p data-pid="1a3093">Take a square tower braced in its faces, and a wind square to the east face that turns it with an effect M about a line through its base; the braces at a corner carry a share of M. A wind of the same strength from the north-east acts as an east wind and a north wind together, each about 0.71 of it; rung 18 carries why the side of a square is 0.71 of its diagonal. A corner brace is pulled by both.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a corner brace, face-on against diagonal">
+\text{face-on: } 1.00\,M @@ one face’s turning effect
+\text{diagonal: } 0.71\,M + 0.71\,M @@ both parts at the corner
+\htmlClass{new}{= 1.41\,M} @@ about 40 per cent more
+\text{middle of a face: } 0.71\,M @@ less than face-on
+  </pre>
+  <p data-pid="a435ab">The new sums found some braces carrying about 40 per cent more under a diagonal wind. Their joints had been bolted rather than welded and sized for the face-on case; a storm expected about once in sixteen years could have overloaded them. Steel plates were welded over about two hundred joints, at night, over one summer and autumn, while the offices stayed open.</p>
+  <p data-pid="b15746">Diagonal-wind technique: <b>for a tower braced in its faces, check the wind from every direction, not only square to each face: a diagonal wind loads two faces at once, and a member shared by both, at a corner, takes the sum of the two parts, about 1.41 times its face-on share for a square plan.</b> Members in the middle of a face take less, so the worst direction differs from member to member.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys8.6.1</span><span class="ph understand">understand</span>Why can a wind on the diagonal load a corner member of a square tower more than a wind square to a face, and what does that mean for which directions must be checked?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17phys87">
+  <h2 class="sthead"><span class="stno">17phys87</span>Moves to Watch Out For</h2>
+  <p data-pid="146d89">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+u_{100} = 10 \times u_{10}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; speed grows with the log of height, not in proportion to it (17phys81)
+\text{gust push} = 1.5 \times \text{mean push}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; push goes as speed squared, so a gust ratio of 1.5 gives 2.25 times the push (17phys82)
+\text{head wind costs what the tail wind gave}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; drag goes as the square of the air speed, so the head wind costs more (17phys83)
+V \propto \text{drop}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the top wind goes near the square root of the drop (17phys84)
+\text{turn the tree about its trunk}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the plate tips about its downwind edge, so the weight’s arm is half the plate’s width (17phys85)
+\text{face-on winds are the worst case}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a diagonal wind loads two faces at once, and a corner member takes about 1.41 times as much (17phys86)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys8.7.1</span><span class="ph understand">understand</span>Which move above checks a braced tower only for winds square to its faces, and which members does a diagonal wind load more?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·phys8.8.1</span><span class="tagq">do</span>From two mast readings of your choosing, find the drag speed and the still height, then the mean wind and the peak gust at three times the upper mast’s height.</div>
+  <div class="chq"><span class="chid">17·phys8.8.2</span><span class="tagq">make</span>Make up two sites with the same ten-minute mean wind at roof height whose peak pushes there differ by half, and say what differs between them.</div>
+  <div class="chq"><span class="chid">17·phys8.8.3</span><span class="tagq">converse</span>In the fitted law a larger pressure drop means a stronger top wind. Decide whether a stronger top wind must mean a larger drop, and say what else could raise it.</div>
+  <div class="chq"><span class="chid">17·phys8.8.4</span><span class="tagq">edge</span>Say what the log profile gives at the still height and below it, and what that says about where the profile may be used.</div>
+  <div class="chq"><span class="chid">17·phys8.8.5</span><span class="tagq">open</span>The air share of a sprint comes from fitted models. Say what you would measure on a track to find it for one runner.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17phys7.html">← 17·phys7 · what decides how much air a planet keeps, and how warm it stays?</a><a href="r17phys9.html">17·phys9 · how does air change with height? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="943b4d">The log profile is the <b>log wind profile</b>, the <b>law of the wall</b>; the drag speed is the <b>friction velocity</b>, the still height the <b>roughness length</b>, κ the <b>von Kármán constant</b>, and the raised zero over trees the <b>zero-plane displacement</b>. The heat correction uses the <b>Monin-Obukhov length</b>. A gust ratio is a <b>gust factor</b>; a one-minute or ten-minute mean is a <b>maximum sustained wind</b>; the swirl share is the <b>turbulence intensity</b>, and the code’s peak push is the <b>peak velocity pressure</b> of Eurocode 1 (EN 1991-1-4). Forecasting a farm’s output is <b>wind power forecasting</b>. A following wind in a race is <b>wind assistance</b>. The power law of top wind against drop is the <b>pressure-wind relationship</b> for tropical cyclones, and spinning air held by pressure is in <b>cyclostrophic balance</b>. A tree tipped with its roots is <b>windthrow</b>, its root-soil plate tipping at the <b>critical turning moment</b>. The tower is the <b>Citicorp Center</b> (now 601 Lexington Avenue) and a diagonal wind a <b>quartering wind</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="399fbf">Ludwig Prandtl and Theodore von Kármán gave the log profile in 1925 and 1930; Andrei Monin and Alexander Obukhov gave its heat correction in 1954. Rocco Kraft fitted the square-root rule for storms in 1961, and Gary Atkinson and Charles Holliday fitted a power near 0.64 for Pacific storms in 1977. Jonas Mureika published the sprint correction with its 3 per cent share around 2001. William LeMessurier engineered the tower, finished in 1977; in 1978 a question from the student Diane Hartley led him to the diagonal-wind sums and the welded repairs, which became public in 1995.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

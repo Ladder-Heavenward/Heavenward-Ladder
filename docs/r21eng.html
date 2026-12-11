@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>21·eng · Can a Simple Rule Steer a Vehicle?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r21comp3.html">← 21·comp3 how did gears and scales do sums before chips?</a><a href="r21elec.html">next: 21·elec where does the lost power go in a circuit? →</a></p>
+  <div class="tags"><span class="tag eng">21·eng · engineering</span></div>
+  <h1>Can a Simple Rule Steer a Vehicle?</h1>
+  <p data-pid="e39a72">Can a simple rule steer a vehicle? A dog running for a thrown disc does not work out where it will land, and a small robot crossing a room does not hold a map of it. Each follows one fixed rule that links what it senses now to how it moves now, and the path takes care of itself. This page drives a car on squared paper with 18a’s displacements and finds the room it needs to stop from 4k8’s doubled sum, wires a robot’s eyes to its wheels and reads its turn from 21j’s arcs, stacks reflexes in order of rank, and catches a falling disc by holding one angle steady, with 21c3’s tangent and the ships’ rule of 2nav3.</p>
+  <p class="gesture" data-pid="8b033b">Write the rule as: from what is sensed now, choose the next move. Then check it two ways: follow the rule a few steps by hand, and find the quantity the rule holds fixed, or shrinks, at every step. If that quantity can only end in the wanted state, the rule works without any plan of the whole path.</p>
+</header>
+
+<section class="class step" data-step="21eng1">
+  <h2 class="sthead"><span class="stno">21eng1</span>A Car on Squared Paper</h2>
+  <p data-pid="5922a0">Joy and Mike draw a race track on squared paper and take turns moving a car from crossing to crossing. A car’s move is a displacement (18a1). Each turn, the new move may differ from the last one by at most one square across and at most one square up, in either direction; then the car is moved by it. A car that leaves the track or hits a wall loses.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s first three turns">
+\text{at } (0, 0),\ \text{move } (0, 0) @@ standing
+\text{move } (1, 0) \to (1, 0) @@ one more across
+\text{move } (2, 1) \to (3, 1) @@ one more each way
+\htmlClass{new}{\text{move } (3, 1) \to (6, 2)} @@ one more across, same up
+  </pre>
+  <p data-pid="050d59">The move is the car’s velocity: squares per turn, across and up (18i). The rule limits the change of velocity, not the velocity: a car can go fast, but it cannot turn or stop quickly. Each turn there are 3 choices across and 3 up, so 9 moves to choose from (4k6).</p>
+  <p data-pid="a73f71">From here on, a car’s <i>move</i> is its displacement in one turn. Move technique: <b>a vehicle whose velocity can change by only a bounded amount each step is steered by choosing the change, not the place: the next place is the place now plus the next move, and the next move is the move now plus a change within the bound.</b> Real vehicles obey the same rule, with grip and brakes setting the bound.</p>
+<div class="eqline c6" data-tex="\text{place}_{k+1} = \text{place}_k + \text{move}_k + \text{change}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·eng.1.1</span><span class="ph understand">understand</span>Why does limiting the change of a vehicle’s move each step, and not the move itself, make turning and stopping the hard part?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21eng2">
+  <h2 class="sthead"><span class="stno">21eng2</span>The Room It Takes to Stop</h2>
+  <p data-pid="49a1b0">Mike is heading straight up a long stretch at 4 squares a turn, and a wall lies 9 squares ahead. Braking as hard as the rule allows, his next moves are 3, 2, 1, 0. So he still covers 3 + 2 + 1 = 6 squares, and stops short of the wall. Could he hold 4 for one more turn?</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s room">
+\text{new speed } s:\ s + (s - 1) + \cdots + 1 @@ this move, then braking
+= \tfrac{s(s + 1)}{2} @@ the doubled sum (4k8)
+s = 4:\ 10 > 9 @@ too much: no room to stop
+\htmlClass{new}{s = 3:\ 6 \le 9} @@ he must brake now
+  </pre>
+  <p data-pid="74e642">So at speed 4 with 9 squares of room he must slow to 3 this turn. From here on, the <i>stopping room</i> of a speed s is s(s + 1)/2: the squares used by a move of s and the braking after it. Room technique: <b>each turn, choose the largest new speed, within one of the present speed, whose stopping room fits in the clear road ahead; then the car is never caught too fast for the road, whatever comes after.</b></p>
+  <p data-pid="7ed390">The rule holds one thing fixed at every turn: there is always a safe way to stop. It needs no plan of the lap. It does not find the fastest lap, which may brake earlier to take a corner on a better line; finding that means searching through whole runs of moves, a job for the searches of later rungs.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·eng.2.1</span><span class="ph understand">understand</span>What does the stopping-room rule keep true at every step, and why does that not make it the fastest way round a track?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21eng3">
+  <h2 class="sthead"><span class="stno">21eng3</span>Eyes Wired to Wheels</h2>
+  <p data-pid="f5a9f5">Terry builds a small robot with two wheels, each driven by its own motor, and two light sensors at the front, left and right. He wires each sensor straight to one motor: the more light the sensor sees, the faster its motor turns. There is no program. Wired left eye to left wheel, the robot runs away from a lamp. Wired crossed, it runs at the lamp.</p>
+  <p data-pid="43c6be">Why: with the wheels w apart, in a short time the left wheel runs a and the right wheel runs b, on arcs about one centre. The arcs share an angle, and their radii differ by w (21j3). So the robot turns by (b − a)/w toward the left, and the faster wheel is on the outside of the turn.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the turn from two wheels">
+a = r\theta,\ \ b = (r + w)\theta @@ arcs on one centre (21j3)
+\htmlClass{new}{\theta = \dfrac{b - a}{w}} @@ turn to the left
+\text{lamp on the left: left eye sees more} @@ 
+\text{same side: left wheel faster} \to \text{turns away} @@ 
+\text{crossed: right wheel faster} \to \text{turns toward} @@ 
+  </pre>
+  <p data-pid="1cda94">Wire each sensor to slow its motor instead, and the signs turn over: same-side wiring turns toward the lamp and slows as it nears, coming to rest facing it; crossed wiring turns away and slows near the lamp, then wanders off. From here on, a wiring is <i>crossed</i> when each sensor drives the far wheel, and <i>slowing</i> when more signal means less speed.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>wiring</th><th>more light, faster</th><th>more light, slower</th></tr>
+    <tr><th>same side</th><td>turns away, speeds off</td><td>turns toward, stops facing it</td></tr>
+    <tr><th>crossed</th><td>turns toward, runs into it</td><td>turns away, slows, wanders</td></tr>
+  </table></div>
+  <p data-pid="eec9d6">Wiring technique: <b>a two-wheeled vehicle with each sensor wired straight to one wheel turns toward the source exactly when the wiring is crossed or slowing, but not both (1c11), and its speed near the source rises with speeding wires and falls with slowing ones.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·eng.3.1</span><span class="ph understand">understand</span>How does the way two sensors are wired to two wheels decide whether a vehicle turns toward a source or away from it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21eng4">
+  <h2 class="sthead"><span class="stno">21eng4</span>Reflexes in Order of Rank</h2>
+  <p data-pid="233a76">Randy’s robot mower has three reflexes. Wander: drive straight, and turn a little at random now and then. Bump: when the front bumper is pressed, back up and turn. Home: when the battery is low, follow the signal wire to the charger. Each reflex is simple; together they mow a lawn of any shape.</p>
+  <p data-pid="635d21">Two reflexes can want the wheels at once: the battery is low and the bumper is pressed. So the reflexes are stacked in order of rank, and a higher one that wakes takes the wheels from all below it. The mower is one statement by cases (1c7), checked from the top.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the mower’s rule">
+\text{if bumper pressed: back up and turn} @@ rank 1
+\text{else if battery low: follow the wire} @@ rank 2
+\htmlClass{new}{\text{else: wander}} @@ rank 3: always awake
+  </pre>
+  <p data-pid="13beea">From here on, a <i>reflex</i> is a pair: a test on what is sensed now, and an action on the wheels. Rank technique: <b>stack reflexes in order of rank, with one at the bottom whose test always passes; at each moment the highest reflex whose test passes drives the wheels, so every moment has exactly one action.</b> A new skill is added as a new layer, without rewriting those below.</p>
+  <p data-pid="16db08">The rule has a weak point. In a narrow corner, bump turns the mower away from one wall straight into the other, back and forth. The cure is to give a reflex a short memory, or a random part to its turn, so the same state does not always give the same move.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·eng.4.1</span><span class="ph understand">understand</span>When several reflexes are stacked in order of rank, how is the action chosen at each moment, and why must the bottom reflex always be awake?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21eng5">
+  <h2 class="sthead"><span class="stno">21eng5</span>Hold the Angle, and You Meet</h2>
+  <p data-pid="3a8456">Sarah throws a disc high for Gomez. Gomez does not run to where it will land; he runs so that the disc stays at the same angle above the horizon as he looks at it. If the angle rises he slows, if it falls he speeds up. He meets the disc as it comes down.</p>
+  <p data-pid="3a25fe">Why: let the disc be at height h above Gomez’s eyes, and at level distance d ahead of him. The angle of gaze θ has tan θ = h/d (21c3). Held steady, tan θ is a fixed k, so d = h/k. As the disc comes down, h shrinks to nothing, and d must shrink with it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the falling disc">
+\tan \theta = \dfrac{h}{d} @@ rise over run (21c3)
+\theta \text{ fixed}:\ d = \dfrac{h}{k} @@ k = tan θ
+\htmlClass{new}{h \to 0 \implies d \to 0} @@ they meet
+  </pre>
+  <p data-pid="f89684">From here on, the <i>gaze angle</i> is the angle above the horizon at which the chaser sees the thing chased. Gaze technique: <b>to meet a falling object, move so that its gaze angle stays fixed; its level distance is then its height over a fixed number, and reaches zero when the height does.</b> The rule needs no speed, no wind and no landing place; it needs only that the chaser can run fast enough to hold the angle.</p>
+  <p data-pid="0e7cdf">Turned on its side, the rule is 2nav3’s warning for ships: a ship that stays at the same place against your rail is on a course to meet you. A chaser that wants to meet holds the bearing fixed as well as the gaze angle. For a thing still rising, a chaser at the landing spot sees tan θ grow at a steady rate, so holding that rate steady also works.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a throw with no air, landing at time T">
+h = \tfrac12 g\, t (T - t),\ \ d = u (T - t) @@ u: level speed
+\htmlClass{new}{\tan \theta = \dfrac{g t}{2u}} @@ grows at a steady rate
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·eng.5.1</span><span class="ph understand">understand</span>Why does holding the gaze angle fixed bring a chaser to a falling object, and what must the chaser be able to do for the rule to work?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21eng6">
+  <h2 class="sthead"><span class="stno">21eng6</span>Moves to Watch Out For</h2>
+  <p data-pid="785c79">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{fast now, so it can stop next turn}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; speed falls by only one a turn; check the stopping room first (21eng2)
+\text{stopping room of speed } s \text{ is } s\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the braking moves add: s(s + 1)/2 (21eng2)
+\text{crossed wires always chase the light}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; crossed and slowing together turn away (21eng3)
+\text{two reflexes awake, average their moves}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the higher rank takes the wheels outright (21eng4)
+\text{run to where it will land}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works but needs speed, wind and the whole path; holding the angle needs none (21eng5)
+\text{hold the angle, any speed will do}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the chaser must be fast enough to keep the angle fixed (21eng5)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·eng.6.1</span><span class="ph understand">understand</span>Which move above adds two reflexes’ wishes in place of letting one take over, and what goes wrong when they are averaged?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">21·eng.7.1</span><span class="tagq">do</span>Draw a short track on squared paper with one bend, and drive a car round it by the stopping-room rule alone, writing each move.</div>
+  <div class="chq"><span class="chid">21·eng.7.2</span><span class="tagq">make</span>Make a two-wheeled vehicle, on paper or in parts, with two sensors wired in each of the four ways, and predict each path past a single source before trying it.</div>
+  <div class="chq"><span class="chid">21·eng.7.3</span><span class="tagq">converse</span>Holding the gaze angle fixed brings a chaser to a falling object. Decide whether a chaser who meets the object must have held the angle fixed on the way, and give a reason.</div>
+  <div class="chq"><span class="chid">21·eng.7.4</span><span class="tagq">edge</span>Say what the gaze rule does when the object is falling straight down from directly overhead, and what the chaser should do instead.</div>
+  <div class="chq"><span class="chid">21·eng.7.5</span><span class="tagq">open</span>Simple rules wired together can steer well in one place and fail in another. Choose a task for a small vehicle and try to find the fewest reflexes that do it in every room you can think of, saying how you would be sure no fewer will do.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r21comp3.html">← 21·comp3 · how did gears and scales do sums before chips?</a><a href="r21elec.html">21·elec · where does the lost power go in a circuit? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="f52205">The game on squared paper is <b>Racetrack</b>, also called vector race or vector rally; a move is the car’s <b>velocity vector</b>. A robot steered by reflexes wired to its wheels is a <b>Braitenberg vehicle</b>, and the four wirings are Braitenberg’s <b>fear</b> (same side, faster), <b>aggression</b> (crossed, faster), <b>love</b> (same side, slower) and <b>explorer</b> (crossed, slower). Two wheels each with a motor is a <b>differential drive</b>. Stacking reflexes by rank is <b>behaviour-based robotics</b>, and its layered form the <b>subsumption architecture</b>; a higher layer <b>subsumes</b> a lower one. The gaze rule is the <b>gaze heuristic</b>, and holding the rising angle’s tangent at a steady rate is <b>optical acceleration cancellation</b>. Holding a bearing fixed to meet is the <b>constant bearing, decreasing range</b> rule, or a <b>collision course</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="b0fc89">Racetrack was played on paper long before it was written about; Martin Gardner described it in Scientific American in 1973. Valentino Braitenberg described his vehicles in the book Vehicles: Experiments in Synthetic Psychology in 1984. W. Grey Walter built small reflex robots, his tortoises, around 1948 to 1949. Rodney Brooks set out the subsumption architecture in 1986. Seville Chapman showed in 1968 that a fielder standing where a ball will land sees the tangent of its angle grow at a steady rate. Peter McLeod and Zoltan Dienes studied how fielders run to catches in the 1990s, and Gerd Gigerenzer named and wrote about the gaze heuristic in the 2000s. Dennis Shaffer and colleagues reported in 2004 that dogs catching discs hold such angles too.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

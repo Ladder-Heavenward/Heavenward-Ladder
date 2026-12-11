@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>21·comp2 · How Do You Wrap a Fence Around Scattered Posts?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r21chem9.html">← 21·chem9 how do you carve a chip layer by layer?</a><a href="r21comp3.html">next: 21·comp3 how did gears and scales do sums before chips? →</a></p>
+  <div class="tags"><span class="tag comp">21·comp2 · computing</span></div>
+  <h1>How Do You Wrap a Fence Around Scattered Posts?</h1>
+  <p data-pid="edd4c1">How do you wrap a fence around scattered posts? Stretch a rubber band round them all and let go: it snaps onto the outermost posts and runs straight between them. A computer has no rubber band, only a list of points. It has one test instead: walking from A to B and on to C, does the path turn left or right? 20g1’s D(A, B, C), twice the signed area of the triangle (18g4), answers by its sign. This page builds the band from that one test, then turns two parallel lines round it to read its width and its tightest box, finds the smallest circle round all the points and the biggest empty circle and rectangle among them, outlines a cloud with dents, finds the deepest point of a cloud and the points nothing beats, and thins a wiggly line.</p>
+  <p class="gesture" data-pid="56c498">Reduce each question to signs, distances and areas that rung 18 already computes: the turn test, the distance from a point to a line (18c4), and the circle through two or three points (18d). Then find the few candidates the answer must be among, and check only those.</p>
+</header>
+
+<section class="class step" data-step="21comp21">
+  <h2 class="sthead"><span class="stno">21comp21</span>The Turn Test and the Rubber Band</h2>
+  <p data-pid="ce18c9">Joy has seven fence posts in a field, at (0, 0), (4, 0), (2, 1), (5, 3), (2, 4), (0, 3) and (3, 2), in metres. She wants the shortest fence that has them all inside. From here on, the <i>band</i> of a set of points is the polygon a rubber band stretched round them would make, and its corners are some of the points.</p>
+  <p data-pid="877ae2">Walk the band anticlockwise and every corner turns left. So sort the points from left to right, walk along them keeping a list, and each time the last three on the list turn right, or run straight on, drop the middle one. That gives the lower half of the band; the same walk from right to left gives the upper half.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the lower half of Joy’s band">
+D(A, B, C) = (B - A)_1 (C - A)_2 - (B - A)_2 (C - A)_1 @@ positive: a left turn (20g1)
+(0,0),(0,3),(2,1):\ 0 \cdot 1 - 3 \cdot 2 = -6 @@ right: drop (0, 3)
+(2,1),(2,4),(3,2):\ 0 \cdot 1 - 3 \cdot 1 = -3 @@ right: drop (2, 4)
+(2,1),(3,2),(4,0):\ -3;\ \ (0,0),(2,1),(4,0):\ -4 @@ drop both
+\htmlClass{new}{(0,0),(4,0),(5,3)} @@ then the upper half: (2, 4), (0, 3)
+  </pre>
+  <p data-pid="cd5167">Band technique: <b>sort the points from left to right; walk along them, and whenever the last three kept do not turn left, drop the middle one; walk back for the other half; the points kept are the band’s corners in order.</b> Each point is kept once and dropped at most once, so the walk takes about two turn tests per point. The sort costs more, and rung 39 counts it.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>way</th><th>how it finds the corners</th><th>turn tests</th></tr>
+    <tr><th>sort and walk</th><td>drop every corner that does not turn left</td><td>about 2 per point, after the sort</td></tr>
+    <tr><th>wrap</th><td>from the lowest point, take as next the one with every other point to its left</td><td>every point, for each corner</td></tr>
+    <tr><th>split</th><td>take the point farthest from the line through the two end points (18c4), throw out what lies inside the triangle, repeat on each side</td><td>fewer when most points lie inside</td></tr>
+  </table></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·comp2.1.1</span><span class="ph understand">understand</span>How does the sign of one area decide whether a point is a corner of the band, and why does each point need only a few turn tests once the points are sorted?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21comp22">
+  <h2 class="sthead"><span class="stno">21comp22</span>Turning Two Parallel Lines Round</h2>
+  <p data-pid="fdf987">Randy has a flat paving stone with four corners at (0, 0), (4, 2), (5, 4) and (1, 3), in decimetres, and wants the smallest rectangular crate that holds it lying flat. A crate square to the ruler’s lines is 5 by 4. He can do better by turning it.</p>
+  <p data-pid="c9160e">Squeeze the stone between two parallel lines, like the jaws of a gauge, and turn the jaws round it. The corners the jaws touch change only when a jaw lies along a side of the band. So only the band’s own sides need checking: lay one jaw along each side in turn, and the other touches the corner farthest from that side (18c4).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the jaws along the side from (0, 0) to (4, 2)">
+\text{line } x - 2y = 0,\ \text{farthest } (1, 3) @@ 
+\text{width} = \tfrac{|1 - 6|}{\sqrt5} = \sqrt5 \approx 2.24 @@ nearest-point distance (18c4)
+\text{length along the side} = \tfrac{14}{\sqrt5} \approx 6.26 @@ farthest corners each way
+\htmlClass{new}{\text{crate} = \sqrt5 \cdot \tfrac{14}{\sqrt5} = 14 \text{ dm}^2} @@ against 20 square to the ruler
+  </pre>
+  <p data-pid="08a1be">Turning-jaws technique: <b>the narrowest gap between parallel lines holding a set of points, and the smallest rectangle round it, both have one line along a side of the band; so lay a line along each side in turn, read the farthest corner across and the farthest each way along, and keep the best.</b> The widest gap is the longest distance between two corners, here √41 ≈ 6.4 from (0, 0) to (5, 4). As the jaws turn, each touching corner only moves forward round the band, so one lap does it all.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·comp2.2.1</span><span class="ph understand">understand</span>Why does the narrowest gap or the smallest rectangle round a set of points always have one side lying along a side of the band, and how does that limit the checking?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21comp23">
+  <h2 class="sthead"><span class="stno">21comp23</span>The Smallest Circle Round Them All</h2>
+  <p data-pid="e625a4">Claire has five flower pots at (0, 0), (6, 0), (2, 4), (3, 2) and (5, 3), in metres, and one sprinkler that waters a disc. Where should it go, and how far must it reach? The smallest disc round all the pots has two or three pots on its rim: two at the ends of a diameter, or three with the centre equally far from each, where the perpendicular bisectors cross (18d).</p>
+  <p data-pid="931363">Take the pots in a shuffled order and keep the smallest circle round the pots seen so far. A new pot inside changes nothing. A new pot outside must sit on the rim of the next circle, so rebuild with it fixed on the rim, adding the earlier pots again.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s pots, shuffled">
+(3,2),(5,3):\ \text{centre } (4, 2.5) @@ the two ends of a diameter
+(0,0) \text{ outside}:\ \text{centre } (2.5, 1.5) @@ diameter from (0, 0) to (5, 3)
+(6,0) \text{ outside}:\ \text{centre } (3, \tfrac23),\ r \approx 3.07 @@ through (6, 0), (0, 0), (5, 3)
+\htmlClass{new}{(2,4) \text{ outside}:\ \text{centre } (3, 1),\ r = \sqrt{10}} @@ through (2, 4), (0, 0), (6, 0)
+  </pre>
+  <p data-pid="fca59f">Smallest-circle technique: <b>take the points in a shuffled order, keeping the smallest circle round those so far; when a point falls outside, it lies on the rim of the new circle, so rebuild with it fixed, and with a second point fixed if a second falls outside, and a third.</b> A circle needs at most three points on its rim. Why shuffling makes rebuilds so rare that the work grows only in proportion to the number of points waits for rung 30.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·comp2.3.1</span><span class="ph understand">understand</span>Why must a point that falls outside the current circle lie on the rim of the next one, and why are two or three points on the rim always enough?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21comp24">
+  <h2 class="sthead"><span class="stno">21comp24</span>The Biggest Empty Space</h2>
+  <p data-pid="e68aa3">Terry’s garden has trees at (0, 0), (6, 0), (0, 6), (6, 6) and (2, 3), in metres. He wants the biggest round paddling pool with no tree in it and its centre inside the square of trees. From here on, a tree’s <i>own patch</i> is the set of points nearer to it than to any other tree; its edges lie on perpendicular bisectors (18d2), and its corners are equally far from three trees.</p>
+  <p data-pid="c7f11b">An empty circle that cannot grow is held by trees on its rim. If its centre is not at a corner of the patches or on the boundary, it can slide away from the nearest tree and grow. So the candidates are the patches’ corners, the circle through three trees, and points on the boundary.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the corners of the patches">
+(6,0),(6,6),(2,3):\ y = 3,\ (x - 6)^2 + 9 = (x - 2)^2 @@ equally far (18d2)
+x = \tfrac{41}{8},\ r = \sqrt{0.875^2 + 9} = 3.125 @@ 
+(0,0),(6,0),(2,3):\ (3, \tfrac16),\ r \approx 3.005 @@ and the same at the top
+\htmlClass{new}{\text{centre } (5.125, 3),\ r = 3.125} @@ no tree closer: the pool
+  </pre>
+  <p data-pid="62a75b">Empty-circle technique: <b>the biggest empty circle with its centre in a region is centred at a corner of the patches, equally far from three points with none nearer, or on the region’s boundary; check those candidates and keep the largest.</b></p>
+  <p data-pid="7aa98c">For a rectangular lawn square to the fence, Terry draws the garden as a grid and asks each row in turn: for each column, how many free squares stand in a run ending at this row? Those heights make a row of bars, and the biggest rectangle under them is found in one pass with a stack. Keep the columns with rising heights on the stack. When a lower bar arrives, take off each taller one; its rectangle runs from just after the column left on the stack below it to just before the new one.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one row of heights 3, 4, 4, 2, 4, 5, 4">
+\text{at the } 2:\ 4 \cdot 1,\ 4 \cdot 2,\ 3 \cdot 3 = 9 @@ taken off
+\text{at the end}:\ 5 \cdot 1,\ 4 \cdot 2,\ 4 \cdot 3 = 12 @@ taken off
+\htmlClass{new}{2 \cdot 7 = 14} @@ the low wide one wins
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·comp2.4.1</span><span class="ph understand">understand</span>Where can the centre of the biggest empty circle among points lie, and how does a stack find the biggest rectangle under a row of bars in one pass?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21comp25">
+  <h2 class="sthead"><span class="stno">21comp25</span>An Outline That Follows the Dents</h2>
+  <p data-pid="efcbd4">Evita marks where daisies grow on a lawn, and they grow in a crescent. The band of 21comp21 runs straight across the crescent’s hollow, and calls bare grass part of the patch. She wants an outline that follows the dent.</p>
+  <p data-pid="d2cee0">Choose a radius α. Keep the edge between two daisies A and B if some disc of radius α has A and B on its rim and no other daisy inside. The disc’s centre is on the perpendicular bisector of AB (18d2), at height √(α² − (|AB|/2)²) above or below the midpoint (18a4), so there are two discs to test, and none if A and B are more than 2α apart.</p>
+  <pre class="lines" data-k="ember" data-label="this page: daisies at (0, 0) and (2, 0), with α = 1.25">
+\sqrt{1.25^2 - 1^2} = 0.75 @@ height above the midpoint
+\text{centres } (1, 0.75),\ (1, -0.75) @@ on the bisector x = 1
+(1, 1.5):\ \text{distance } 0.75 \lt 1.25 @@ a daisy inside the upper disc
+\htmlClass{new}{\text{lower disc empty: keep the edge}} @@ it is on the outline
+  </pre>
+  <p data-pid="d25b9d">Empty-disc outline technique: <b>for a radius α, keep each edge between two points that lie on the rim of some disc of radius α with no other point inside; the kept edges outline the cloud, and a smaller α follows deeper dents.</b> A very large α gives back the band; a very small one leaves the points alone. Choosing α is a judgement about how close daisies must be to count as one patch.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·comp2.5.1</span><span class="ph understand">understand</span>How does a disc of a chosen radius decide which edges belong to the outline of a cloud, and what happens to the outline as the radius grows or shrinks?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21comp26">
+  <h2 class="sthead"><span class="stno">21comp26</span>The Deepest Point and the Points Nothing Beats</h2>
+  <p data-pid="21df7d">Sarah weighs and tastes six apples: A 150 g, sweetness 6; B 180, 4; C 120, 9; D 170, 7; E 140, 5; F 200, 3. Which apple is the most typical, and which are worth keeping if heavier and sweeter are both better?</p>
+  <p data-pid="278ecf">From here on, a point’s <i>depth</i> in a cloud is the fewest points on one side of a line through it, counting the points on the line and itself. A corner of the band has depth 1: a line through it can leave every other point behind. The deepest point is a middle for two measures at once, and stretching either measure’s scale does not change any depth.</p>
+  <pre class="lines" data-k="ember" data-label="this page: depths of the apples">
+C, D, E, F:\ 1 @@ corners of the band
+\htmlClass{new}{A, B:\ 2} @@ the most typical
+  </pre>
+  <p data-pid="93e3ac">Depth technique: <b>a point’s depth is the least number of points in a half-plane whose edge passes through it; the point of greatest depth is the middle of the cloud, and some point always has depth at least a third of the count.</b></p>
+  <p data-pid="9f4998">For the apples nothing beats, sort from heaviest down and keep the sweetest seen so far. An apple is unbeaten when it is sweeter than every heavier one: F, then B, then D, then C. A and E are each beaten by D on both counts. Unbeaten technique: <b>sorted from best to worst in one measure, a point is unbeaten in both exactly when it is better in the other than every point before it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·comp2.6.1</span><span class="ph understand">understand</span>What is the depth of a point in a cloud, and why is a point unbeaten in two measures exactly when it is better in the second than every point that beats it in the first?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21comp27">
+  <h2 class="sthead"><span class="stno">21comp27</span>Thinning a Wiggly Line</h2>
+  <p data-pid="e19706">Jean’s phone recorded her walk as points (0, 0), (1, 0.2), (2, −0.1), (3, 2), (4, 2.1), (5, 2), in hundreds of metres. For a small map she wants as few points as keep the shape to within 0.5. Draw the chord from first to last. If every point is within 0.5 of it, keep only the chord. If not, keep the farthest point and do the same on each side.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s walk, tolerance 0.5">
+(0,0) \text{ to } (5,2):\ \text{farthest } (2, -0.1),\ 0.84 @@ keep it (18c4)
+(0,0) \text{ to } (2,-0.1):\ (1, 0.2) \text{ at } 0.25 @@ drop
+(2,-0.1) \text{ to } (5,2):\ (3, 2) \text{ at } 1.15 @@ keep
+(3,2) \text{ to } (5,2):\ (4, 2.1) \text{ at } 0.1 @@ drop
+\htmlClass{new}{(0,0),\ (2,-0.1),\ (3,2),\ (5,2)} @@ four points of six
+  </pre>
+  <p data-pid="b05955">Farthest-point technique: <b>keep the two ends; find the point farthest from the chord between them; if it is farther than the tolerance, keep it and repeat on the two halves, and if not, drop every point between.</b> A second way drops points from the inside: give each point the area of the triangle it makes with its two neighbours (18g4), drop the one with the least area, and repeat until the least is above a set size. On Jean’s walk it keeps the same four points.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·comp2.7.1</span><span class="ph understand">understand</span>How does keeping the point farthest from each chord thin a line to within a tolerance, and how does dropping the point of least triangle area differ from it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21comp28">
+  <h2 class="sthead"><span class="stno">21comp28</span>Moves to Watch Out For</h2>
+  <p data-pid="5b8bf6">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{keep a corner where the path runs straight on}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only left turns are kept; a straight run’s middle point is not a corner (21comp21)
+\text{smallest crate square to the ruler}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; lay one side along each side of the band in turn; turning often wins (21comp22)
+\text{the circle on the two farthest points holds all}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a third point may lie outside it; then the circle passes through three (21comp23)
+\text{the biggest empty circle sits at the middle}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it sits at a corner of the patches or on the boundary (21comp24)
+\text{the tallest bar gives the biggest rectangle}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a low wide run can beat it; take every bar off the stack and compare (21comp24)
+\text{drop every point near the chord, then stop}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; keep the farthest point first, then repeat on each half (21comp27)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·comp2.8.1</span><span class="ph understand">understand</span>Which move above checks only one candidate where the technique gives a list of candidates to check, and what is that list?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">21·comp2.9.1</span><span class="tagq">do</span>Find the band of a set of points of your own by the sort-and-walk method, writing out each turn test.</div>
+  <div class="chq"><span class="chid">21·comp2.9.2</span><span class="tagq">make</span>Make a set of points whose smallest crate is not square to the ruler, and one whose smallest crate is.</div>
+  <div class="chq"><span class="chid">21·comp2.9.3</span><span class="tagq">converse</span>Every corner of the band is a point of the set. Say whether every point of the set that lies on the band’s edge must be a corner, and how the turn test should treat points in a straight line.</div>
+  <div class="chq"><span class="chid">21·comp2.9.4</span><span class="tagq">edge</span>Find what the sort-and-walk method does when all the points lie on one line, or when two have the same left-to-right position, and repair it.</div>
+  <div class="chq"><span class="chid">21·comp2.9.5</span><span class="tagq">open</span>For points in space, finding the band is well understood, but how best to choose the outline radius for a cloud with dents of many sizes has no agreed answer. Propose a rule for choosing it and say what would show your rule fails.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r21chem9.html">← 21·chem9 · how do you carve a chip layer by layer?</a><a href="r21comp3.html">21·comp3 · how did gears and scales do sums before chips? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="ff28d9">The band is the <b>convex hull</b>. The turn test is the <b>orientation test</b> or cross product; sort and walk is the <b>Graham scan</b> or, sorted left to right, <b>Andrew’s monotone chain</b>; wrapping is <b>gift wrapping</b> or the <b>Jarvis march</b>; splitting is <b>quickhull</b>. The turning jaws are <b>rotating calipers</b>, the narrowest gap the <b>width</b>, the widest the <b>diameter</b>, and the smallest crate the <b>minimum bounding box</b>. The smallest circle is the <b>smallest enclosing circle</b> or <b>minimum enclosing circle</b>, and the shuffled method is <b>Welzl’s algorithm</b>. A tree’s own patch is its <b>Voronoi cell</b>; joining trees whose patches meet gives the <b>Delaunay triangulation</b>; the biggest empty circle is the <b>largest empty circle</b>, and the rectangle the <b>largest empty rectangle</b>, found with the <b>largest rectangle in a histogram</b> stack. The outline is an <b>alpha shape</b>. Depth is <b>Tukey depth</b> or <b>half-space depth</b>, the deepest point the <b>Tukey median</b>, and a point of depth at least a third a <b>centerpoint</b>. The unbeaten points are the <b>maxima of a point set</b>, or the <b>Pareto front</b>. Keeping the farthest point is the <b>Ramer-Douglas-Peucker algorithm</b>, and dropping the least area the <b>Visvalingam-Whyatt algorithm</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="e3a915">Ronald Graham published his scan in 1972 and R. A. Jarvis the march in 1973; A. M. Andrew gave the monotone chain in 1979. William Eddy (1977) and A. Bykat (1978) gave quickhull. Michael Shamos used rotating calipers in 1978 and Godfried Toussaint named and widened them in 1983; Herbert Freeman and Ruth Shapira showed in 1975 that the smallest box has a side on the hull. James Joseph Sylvester posed the smallest circle in 1857; Nimrod Megiddo found a method of linear time in 1983, and Emo Welzl gave the shuffled one in 1991. Georgy Voronoi described the patches in 1908 and Boris Delaunay the triangulation in 1934; Shamos and Dan Hoey linked the largest empty circle to them in 1975. Herbert Edelsbrunner, David Kirkpatrick and Raimund Seidel defined alpha shapes in 1983. John Tukey proposed depth in 1975; Richard Rado proved the third in 1947. H. T. Kung, F. Luccio and F. P. Preparata found the maxima of a set in 1975. Urs Ramer (1972) and David Douglas with Thomas Peucker (1973) gave the farthest-point method, and Maheswari Visvalingam with James Whyatt the area method in 1993.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

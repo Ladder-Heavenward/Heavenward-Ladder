@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>20·crypt3 · Do More Rounds and Keys Always Make a Cipher Stronger?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r20chem2.html">← 20·chem2 how can you prove which hand a molecule has?</a><a href="r20cvl2.html">next: 20·cvl2 how big must a channel be, and what will it wash away? →</a></p>
+  <div class="tags"><span class="tag crypt">20·crypt3 · cryptography</span></div>
+  <h1>Do More Rounds and Keys Always Make a Cipher Stronger?</h1>
+  <p data-pid="ec4da6">Do more rounds and keys always make a cipher stronger? 20crypt2 built a cipher from rounds that swap halves and add a scramble of one into the other, and stacked them for spread. This page opens the scramble: it runs one round of the cipher of 1977 from its printed tables, writes small ciphers in a dozen lines of add, shift and add-without-carry, and mixes three operations that no single rule of arithmetic covers. Then it shows two ways that more is less than it looks: rounds that are all alike can make a key undo itself, and two encryptions with two keys can be met in the middle, so they add one bit of strength, not double.</p>
+  <p class="gesture" data-pid="025a3e">A round’s scramble is a few table look-ups and adds, and the rounds must differ from one another. Stacking whole encryptions with fresh keys costs a breaker less than the key length says, because work from the front and work from the back can be matched in a sorted list; count a stack’s strength by its cheapest split.</p>
+</header>
+
+<section class="class step" data-step="20crypt31">
+  <h2 class="sthead"><span class="stno">20crypt31</span>One Round From the Printed Tables</h2>
+  <p data-pid="b11524">Evita has the printed tables of the cipher of 1977 (20crypt23), and runs its scramble f by hand on a right half of 32 bits. The round key is 48 bits, so first the half is widened to 48.</p>
+  <p data-pid="ecdf9d">Cut the 32 bits into eight groups of 4. Each group borrows the last bit of the group before it and the first bit of the group after, the ends wrapping round, and becomes 6 bits. Add the round key without carry (20crypt22). Then each 6-bit group goes to its own table of 4 rows and 16 columns: the outer two bits pick the row, the inner four the column, and the entry is 4 bits.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the first table, one group">
+011011 @@ six bits after the key is added
+\text{outer } 0\ldots1 \to \text{row } 01 = 1 @@ 
+\text{inner } 1101 \to \text{column } 13 @@ 4i14: numbers in twos
+\htmlClass{new}{\text{entry } 5 = 0101} @@ four bits out
+  </pre>
+  <p data-pid="8fbaf7">The eight 4-bit answers make 32 bits again, and a fixed shuffle of their places spreads each table’s bits to four different tables in the next round. Each row of each table is a shuffle of the 16 four-bit blocks (19a), but a table takes 64 inputs to 16 outputs, so f cannot be undone; the half-swap round does not need it to be (20crypt22).</p>
+  <p data-pid="12fdd6">Table-round technique: <b>a round’s scramble widens a half by copying edge bits, adds the round key without carry, replaces each small group by a table entry chosen by its outer and inner bits, and shuffles the places of the result.</b> The tables carry all the mixing; the rest only moves and adds bits.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·crypt3.1.1</span><span class="ph understand">understand</span>What does the table-round technique say, and why need the tables not be undoable?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="20crypt32">
+  <h2 class="sthead"><span class="stno">20crypt32</span>A Cipher in a Dozen Lines</h2>
+  <p data-pid="5bbcf8">Randy wants a cipher he can write from memory. He takes a block of 64 bits as two words of 32 bits, v₀ and v₁, and a key of four words. From here on, on this page, word addition, written ⊞, is ordinary adding with the remainder kept on dividing by 2³² (4j7), and a <i>shift</i> moves a word’s bits left or right, dropping those that fall off: left by 4 is times 16 and keep the remainder; right by 5 is divide by 32 and drop the remainder.</p>
+  <pre class="lines" data-k="ember" data-label="this page: half of one round">
+a = (v_1 \ll 4) \boxplus k_0 @@ shifted left, key added
+b = v_1 \boxplus s @@ s grows by a fixed word each round
+c = (v_1 \gg 5) \boxplus k_1 @@ shifted right, key added
+\htmlClass{new}{v_0 \leftarrow v_0 \boxplus (a \oplus b \oplus c)} @@ then the same with v₀ and v₁ swapped
+  </pre>
+  <p data-pid="17cc32">It is 20crypt22’s half-swap round with ⊞ in place of ⊕ for the outer add, so it is undone by taking away instead of adding, for any scramble. The scramble mixes two kinds of adding: ⊞ carries a change leftward through the word, and ⊕ never carries. Shifts carry bits both ways. Thirty-two such pairs of half rounds make the cipher.</p>
+  <p data-pid="bcc83b">A-dozen-lines technique: <b>a cipher can be built from half-swap rounds whose scramble uses only shifts, word addition and adding without carry, provided enough rounds are stacked and something changes from round to round.</b> Here s changes; footing 4 shows what goes wrong when nothing does. Another small cipher turns each word round by a number of places read from the other word, so the data steers its own mixing.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·crypt3.2.1</span><span class="ph understand">understand</span>What does the a-dozen-lines technique say, and why must something change from round to round?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="20crypt33">
+  <h2 class="sthead"><span class="stno">20crypt33</span>Three Operations That Do Not Mix</h2>
+  <p data-pid="8b0873">Claire’s cipher works on words of 16 bits and uses three operations on them: adding without carry, ⊕; word addition with the remainder on 2¹⁶, ⊞; and multiplying with the remainder on 2¹⁶ + 1 = 65537, ⊙, where the all-zero word stands for 2¹⁶. The number 65537 is a prime.</p>
+  <p data-pid="471ad9">Each operation can be undone. Undoing ⊙ needs the prime: for any word x, running the gcd backwards (4j13) gives x · u = 65537 · v + 1 for some u, and u undoes x. Rung 43 makes this its subject. Try the three on 2-bit words: ⊞ keeps the remainder on 4, ⊙ the remainder on 5, with the all-zero word standing for 4; the lines below never meet it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 2-bit words, a rule that fails">
+3 \odot (1 \boxplus 1) = 3 \odot 2 = 1 @@ 6 on dividing by 5
+(3 \odot 1) \boxplus (3 \odot 1) = 3 \boxplus 3 = 2 @@ 6 on dividing by 4
+\htmlClass{new}{1 \ne 2:\ \odot \text{ does not spread over } \boxplus} @@ unlike 4g’s times over plus
+  </pre>
+  <p data-pid="cfddf6">Mixed-operations technique: <b>mix operations that each can be undone but that obey no shared rules, so no single arithmetic describes the cipher and the breaker’s algebra has nothing to grip.</b> Each operation alone is a group (19a); together they are three groups on one set of words that do not fit.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·crypt3.3.1</span><span class="ph understand">understand</span>What does the mixed-operations technique say, and why must the multiplying be done on a prime?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="20crypt34">
+  <h2 class="sthead"><span class="stno">20crypt34</span>A Key That Undoes Itself</h2>
+  <p data-pid="e5bd82">Sarah reads how the 1977 cipher makes its 16 round keys. Its 56-bit key is split into halves of 28 bits; each round turns both halves round by one or two places and picks 48 of the bits. If each half is all 0s or all 1s, turning changes nothing, and every round key is the same. There are four such keys.</p>
+  <p data-pid="24c2ae">Write a round as ρ = τφ, where φ adds f of the right half into the left and τ swaps the halves. Each undoes itself: φφ = e by adding twice (20crypt22), and ττ = e. The cipher is E = τρ¹⁶, since it leaves out the last swap.</p>
+  <pre class="lines" data-k="ember" data-label="this page: every round alike">
+\rho^{-1} = \varphi\,\tau = \tau \rho\, \tau @@ socks and shoes (19c1)
+E^{-1} = \rho^{-16} \tau = (\tau \rho\, \tau)^{16} \tau @@ 
+= \tau \rho^{16} = E @@ inner τ τ cancel
+\htmlClass{new}{E(E(m)) = m} @@ encrypting twice gives it back
+  </pre>
+  <p data-pid="c75afb">Now count the blocks the cipher leaves alone. Let y = ρ⁸x. Then E(x) = x exactly when τρ⁸y = τρ⁸τy, and cancelling (19b3) leaves y = τy: the two halves of y are equal. There are 2³² such y, and each gives one x.</p>
+<div class="eqline c6" data-tex="E(x) = x \iff \rho^{8} x \text{ has equal halves}"></div>
+  <p data-pid="3bfe48">Self-undoing-key technique: <b>when a key makes every round the same and each round is a half-swap, the cipher is its own undo, and it leaves alone one block for each middle state whose halves are equal.</b> So a schedule must make the rounds differ, and keys that do not are listed and refused.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·crypt3.4.1</span><span class="ph understand">understand</span>What does the self-undoing-key technique say, and why does making every round the same make encrypting twice give the message back?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="20crypt35">
+  <h2 class="sthead"><span class="stno">20crypt35</span>Meeting in the Middle</h2>
+  <p data-pid="ac6c6f">Jean and Mike fear that a key of 56 bits is too short, so they encrypt twice, with two keys: c = E₂(E₁(m)). That looks like 112 bits of key. Terry holds one block m and what it became, c, and sets out to find the keys.</p>
+  <p data-pid="1d6db1">Trying every pair of keys costs 2¹¹² tries. Terry instead works from both ends. Forward, he encrypts m under every first key and stores the results, sorted (17comp4). Backward, he decrypts c under every second key, and looks each result up in the sorted list by halving it. A match is a pair of keys that agree in the middle.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s count">
+2^{56} \text{ forward, stored} @@ memory
+2^{56} \text{ backward, looked up} @@ 
+2^{56} + 2^{56} = 2^{57} @@ powers (4g)
+\htmlClass{new}{\text{two keys: one bit more than one key}} @@ not 2¹¹²
+  </pre>
+  <p data-pid="cff550">Meet-in-the-middle technique: <b>a stack of two encryptions with separate keys of n bits falls to about 2ⁿ⁺¹ tries and a sorted list of 2ⁿ, by working forward from the message and backward from the result and matching in the middle.</b> A few wrong pairs may match by accident; a second known block tests them. Memory is traded for time.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·crypt3.5.1</span><span class="ph understand">understand</span>What does the meet-in-the-middle technique say, and what does the breaker spend instead of time?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="20crypt36">
+  <h2 class="sthead"><span class="stno">20crypt36</span>Whitening, and Three Passes</h2>
+  <p data-pid="828cb8">Joy wants more strength from the old cipher without changing it. One way, three passes: encrypt with k₁, decrypt with k₂, encrypt with k₃. With all three keys equal, the middle undoes the first, and the result is the old cipher: old machines still understand it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the cheapest split of three passes">
+c = E_3(D_2(E_1(m))) @@ 
+\text{split after pass } 1:\ 2^{56} \text{ forward} @@ one key
+D_3 \text{ then } E_2:\ 2^{112} \text{ backward} @@ two keys, from c
+\htmlClass{new}{\text{about } 2^{112},\ \text{not } 2^{168}} @@ the cheapest split
+  </pre>
+  <p data-pid="4e8adb">The other way, whitening: add a key without carry before and after one pass, c = k₂ ⊕ E(m ⊕ k₁). The adds cost nothing to run, and a breaker cannot split the work cleanly at either add. Its best known cost is about 2¹²⁰ over the number of known blocks the breaker holds.</p>
+  <p data-pid="511ed1">Cheapest-split technique: <b>to count the strength of a stack of passes, find the split where the work from the front and the work from the back add up least; the stack is as strong as that split, not as long as its keys.</b> More rounds help against short cuts through the rounds (20crypt24); more keys help only where no split meets them.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·crypt3.6.1</span><span class="ph understand">understand</span>What does the cheapest-split technique say, and why are three passes with three keys not as strong as their total key length?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="20crypt37">
+  <h2 class="sthead"><span class="stno">20crypt37</span>Moves to Watch Out For</h2>
+  <p data-pid="0c8b5f">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{two keys of } n \text{ bits: } 2n \text{ bits of strength}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; meet in the middle: about 2ⁿ⁺¹ tries and a sorted list (20crypt35)
+\text{the tables must be undoable}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the half-swap round undoes itself whatever f is (20crypt31)
+\text{every round alike is fine}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; equal round keys make the cipher its own undo (20crypt34)
+\text{three passes, three keys: } 2^{168}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the cheapest split costs about 2¹¹² (20crypt36)
+a \odot (b \boxplus c) = (a \odot b) \boxplus (a \odot c)\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the operations obey no shared rules (20crypt33)
+\text{outer bits pick the column}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; outer bits pick the row, inner bits the column (20crypt31)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·crypt3.7.1</span><span class="ph understand">understand</span>Which move above counts the strength of a stack by the total length of its keys, and what should be counted instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">20·crypt3.8.1</span><span class="tagq">do</span>Take a toy cipher with short keys, encrypt a block twice under two keys, and find both keys by meeting in the middle, counting the tries you made.</div>
+  <div class="chq"><span class="chid">20·crypt3.8.2</span><span class="tagq">make</span>Make a key schedule for a toy half-swap cipher that never makes every round the same, and say how you know.</div>
+  <div class="chq"><span class="chid">20·crypt3.8.3</span><span class="tagq">converse</span>A key whose cipher is its own undo makes encrypting twice give the message back. Decide whether such a cipher must have all its round keys the same, and give a reason.</div>
+  <div class="chq"><span class="chid">20·crypt3.8.4</span><span class="tagq">edge</span>Two keys that are not equal may still undo each other. Say what their round keys must look like for a half-swap cipher, and how such a pair could be found.</div>
+  <div class="chq"><span class="chid">20·crypt3.8.5</span><span class="tagq">open</span>Nobody has proved that any practical cipher cannot be broken faster than by trying every key. Say what such a proof would have to rule out, and why meeting in the middle shows the count of keys is not enough.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r20chem2.html">← 20·chem2 · how can you prove which hand a molecule has?</a><a href="r20cvl2.html">20·cvl2 · how big must a channel be, and what will it wash away? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="07a1a1">The cipher of 1977 is the <b>Data Encryption Standard</b>, <b>DES</b>; its tables are the <b>S-boxes</b>, the widening is the <b>expansion permutation</b>, and the fixed shuffle is the <b>P-box</b>; the printed tables are its <b>supplementary material</b>. Word addition is <b>addition modulo 2³²</b>, and a shift is a <b>bit shift</b>. Randy’s cipher is the <b>Tiny Encryption Algorithm</b>, <b>TEA</b>, with its later forms <b>XTEA</b> and <b>XXTEA</b>; s grows by the <b>delta</b> constant. The cipher that turns words by data is <b>RC5</b>, and its turns are <b>data-dependent rotations</b>. Claire’s cipher is <b>IDEA</b>, and 65537 is a <b>Fermat prime</b>. A key that undoes itself is a <b>weak key</b>, a pair of keys that undo each other are <b>semi-weak keys</b>, and the blocks left alone are <b>fixed points</b>. Meeting in the middle is the <b>meet-in-the-middle attack</b>, and two passes are <b>double DES</b>. Three passes are <b>Triple DES</b>, also <b>3DES</b> or <b>TDEA</b>, in the <b>encrypt-decrypt-encrypt</b> form. Whitening is <b>key whitening</b>, and whitened DES is <b>DES-X</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="f3a471">DES was published as a standard in 1977. Whitfield Diffie and Martin Hellman showed the meet-in-the-middle count for double encryption in 1977, and Ralph Merkle and Martin Hellman studied two and three passes in 1981. Walter Tuchman proposed encrypt-decrypt-encrypt in 1979. Donald Davies and others listed the weak and semi-weak keys of DES in the early 1980s, and Judy Moore and Gustavus Simmons counted the fixed points in 1986 and 1987. Ron Rivest gave DES-X in 1984, and Joe Kilian and Phillip Rogaway proved its strength in 1996. David Wheeler and Roger Needham published TEA in 1994, and XTEA in 1997; John Kelsey, Bruce Schneier and David Wagner found in 1996 that each TEA key has three others that act the same. Rivest published RC5 in 1994. Xuejia Lai and James Massey published IDEA in 1991.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

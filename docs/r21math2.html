@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>21·math2 · How Can Cutting and Sweeping Find an Area?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r21math.html">← 21·math can dropped needles measure pi?</a><a href="r21math3.html">next: 21·math3 how can a triangle be solved without tables? →</a></p>
+  <div class="tags"><span class="tag math">21·math2 · mathematics</span></div>
+  <h1>How Can Cutting and Sweeping Find an Area?</h1>
+  <p data-pid="53ff2b">How can cutting and sweeping find an area? Terry’s rainwater tank lies on its side, and the dipstick reads half its height. The water is not half the tank: its end is the part of a disc cut off by a chord, a slice of the disc (21n3) less a triangle (21h1). This page finds areas by adding and taking away pieces whose areas rung 21 already knows: caps cut by chords, shapes drawn with a compass, crescents with no π in their area, slices of a disc cut through any point, and regions swept by a moving segment. It ends with a cut through a triangle’s balance point that can never leave less than four ninths on either side.</p>
+  <p class="gesture" data-pid="9b12f7">Do not integrate a strange region head on. Cut it, or build it, from slices of discs, triangles and the region a moving segment sweeps, each with a known area; then add and take away. When a segment sweeps, ask how far it turns, not how far it travels: a thin turn sweeps a sliver of a disc (21r4).</p>
+</header>
+
+<section class="class step" data-step="21math21">
+  <h2 class="sthead"><span class="stno">21math21</span>The Cap Cut Off by a Chord</h2>
+  <p data-pid="b6b514">Terry’s tank is a cylinder of radius 1 m and length 2 m, lying on its side, and the dipstick reads 0.5 m. The water’s end is the part of the disc below a level chord. It is the slice of the disc between the radii to the chord’s ends, less the triangle those radii make with the chord.</p>
+  <p data-pid="16ea86">From here on, a <i>cap</i> is the part of a disc cut off by a chord, and its <i>rise</i> is its height at the middle of the chord. With the chord’s ends an arc θ apart (21j3), the slice is ½r²θ (21n3) and the triangle ½r² sin θ (21h1). Cap technique: <b>a cap of a disc of radius r whose chord spans the arc θ has area ½r²(θ − sin θ); its chord c and rise s fix the radius and the arc.</b> Past a half turn sin θ is below 0, and the formula adds the triangle, as it should.</p>
+  <pre class="lines" data-k="ember" data-label="this page: chord and rise">
+(r - s)^2 + \big(\tfrac{c}{2}\big)^2 = r^2 @@ right-triangle (18a4), from the centre to the chord’s middle
+r = \frac{c^2}{8s} + \frac{s}{2} @@ expand and collect
+\cos\tfrac{\theta}{2} = \frac{r - s}{r} @@ next-and-facing (21b5)
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s tank">
+\cos\tfrac{\theta}{2} = \tfrac{1 - 0.5}{1} = \tfrac12,\ \ \theta = \tfrac{2\pi}{3} @@ arcs found exactly (21b4)
+\text{cap} = \tfrac12\big(\tfrac{2\pi}{3} - \tfrac{\sqrt3}{2}\big) \approx 0.614\ \text{m}^2 @@ the cap technique
+\htmlClass{new}{\text{water} \approx 0.614 \cdot 2 \approx 1.23\ \text{m}^3} @@ about a fifth of the tank
+  </pre>
+  <p data-pid="b92111">Half the height holds less than a fifth of the water, because the narrow bottom of the disc holds little. A marked dipstick for a lying tank has its marks crowded at the middle and spread at the ends.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·math2.1.1</span><span class="ph understand">understand</span>How is the area of a cap found from slices of a disc and triangles, and how do its chord and rise fix the radius?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21math22">
+  <h2 class="sthead"><span class="stno">21math22</span>Shapes Drawn With a Compass</h2>
+  <p data-pid="19d7a1">Claire draws a pond for her garden plan with two circles of the same radius r, each through the other’s centre. The pond is the lens they share. The two centres and either crossing point make a triangle with three equal sides, so from each centre the lens’s arc spans a third of a turn: the lens is two caps of arc 2π/3.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s lens">
+\text{area} = 2 \cdot \tfrac12 r^2\big(\tfrac{2\pi}{3} - \tfrac{\sqrt3}{2}\big) @@ two caps (21math21)
+= r^2\big(\tfrac{2\pi}{3} - \tfrac{\sqrt3}{2}\big) \approx 1.23\,r^2 @@ 
+\htmlClass{new}{\text{edge} = 2 \cdot r \cdot \tfrac{2\pi}{3} = \tfrac{4\pi r}{3}} @@ arcs (21j3)
+  </pre>
+  <p data-pid="0020f3">Arc-figure technique: <b>a figure bounded by arcs of circles is cut into, or built from, slices, caps and polygons; its area is their areas added and taken away, and its edge is the sum of its arcs, each its radius times its arc.</b> A four-leaf window on a square of side a, with a half disc on each side outward, has area a² + πa²/2.</p>
+  <p data-pid="0f20d9">Joy draws a salt-cellar shape: a half disc of radius R on a line, two half discs of radius ρ taken out at its two ends, and a half disc added below on the gap left between them. Its area is a whole disc, whose diameter is the shape’s height along its middle.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the salt cellar">
+\tfrac{\pi}{2}\big(R^2 - 2\rho^2 + (R - 2\rho)^2\big) @@ three half discs added, two taken away
+= \tfrac{\pi}{2}\big(2R^2 - 4R\rho + 2\rho^2\big) @@ expand and collect
+\htmlClass{new}{= \pi (R - \rho)^2} @@ the height is R + (R − 2ρ) = 2(R − ρ)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·math2.2.1</span><span class="ph understand">understand</span>How is the area and the edge length of a figure bounded by arcs found from slices, caps and polygons?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21math23">
+  <h2 class="sthead"><span class="stno">21math23</span>Crescents With No π</h2>
+  <p data-pid="f54f4f">Mike lays a path shaped as a right triangle, legs a and b, long side c, and plants a half disc of flowers outward on each leg. The circle through the three corners has the long side as a diameter (21q2), and its arc on the triangle’s side cuts a crescent off each half disc. The two crescents together have the triangle’s area, with no π left over.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s crescents">
+\tfrac{\pi a^2}{8} + \tfrac{\pi b^2}{8} = \tfrac{\pi c^2}{8} @@ right-triangle (18a4)
+\text{big half disc} = \text{triangle} + \text{two caps} @@ the arc through the right corner
+\text{crescents} = \text{two small half discs} - \text{two caps} @@ 
+\htmlClass{new}{\text{crescents} = \text{triangle} = \tfrac12 ab} @@ the half discs’ π parts cancel
+  </pre>
+  <p data-pid="565b96">From here on, a <i>crescent</i> is the region inside one circle and outside another that crosses it. Crescent technique: <b>when caps on similar arcs are added and taken away, their areas go as the squares of their chords, so the π parts can cancel, and some crescents have the area of a polygon.</b></p>
+  <p data-pid="ca0c12">With a = b, each crescent is half the triangle, and a square of the same area can be drawn with straightedge and compass (18j). So some regions bounded by arcs can be squared. It looked like a road to squaring the whole disc; that road is closed, as a much later rung shows, because π cannot be reached by the tools.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·math2.3.1</span><span class="ph understand">understand</span>Why can a crescent cut between two circles have an area with no π in it, and what must be true of the caps added and taken away?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21math24">
+  <h2 class="sthead"><span class="stno">21math24</span>Slices Through Any Point</h2>
+  <p data-pid="22fff5">Jean cuts a round pizza of radius R through a point P that is not the centre, with four straight cuts at equal angles, making eight slices. She and Terry take alternate slices. The slices are all different, yet each of them gets exactly half.</p>
+  <p data-pid="d159a3">Put the turn-and-reach about P (21r1), and let f(θ) be the reach from P to the rim in direction θ. Each slice’s area is ½∫f² over its eighth of a half turn (21r4). Take a cut through P, with parts f₁ and f₂, and the square cut with parts f₃ and f₄. Let P be d from the centre, and the two cuts h and k from it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four reaches">
+f_1 f_2 = R^2 - d^2 @@ same product (18h2)
+(f_1 + f_2)^2 = 4(R^2 - h^2) @@ half chord, right-triangle (18a4)
+f_1^2 + f_2^2 = 2R^2 + 2d^2 - 4h^2 @@ square of a sum, less twice the product
+h^2 + k^2 = d^2 @@ the square cuts: a rectangle with diagonal d
+\htmlClass{new}{f_1^2 + f_2^2 + f_3^2 + f_4^2 = 4R^2} @@ the same for every direction
+  </pre>
+  <p data-pid="e5f5fd">Jean’s four slices lie in directions a quarter turn apart, so her share is ½ times the integral, over one eighth of a half turn, of the four reaches squared.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s share">
+\tfrac12\int_\alpha^{\alpha + \pi/4} 4R^2\,d\theta @@ swept area (21r4)
+\htmlClass{new}{= \tfrac12 \cdot 4R^2 \cdot \tfrac{\pi}{4} = \tfrac{\pi R^2}{2}} @@ half the pizza
+  </pre>
+  <p data-pid="b807bb">Alternate-slice technique: <b>cut a disc through any inside point by four lines at equal angles; the alternate slices add to half the disc, because along any two square directions the four squared reaches add to four times the radius squared.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·math2.4.1</span><span class="ph understand">understand</span>Why do the alternate slices of a disc cut through any inside point by four lines at equal angles share the area equally?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21math25">
+  <h2 class="sthead"><span class="stno">21math25</span>Sliding the Tangents to One Point</h2>
+  <p data-pid="5def39">Evita’s garden has a ring of lawn between two round paths with one centre. She cannot reach the centre, but she can measure the straight line that touches the inner path and ends on the outer one: 2h long. That is enough.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the ring">
+R^2 = r^2 + h^2 @@ the radius to the touching point is square to the line (18d3); right-triangle (18a4)
+\htmlClass{new}{\pi R^2 - \pi r^2 = \pi h^2} @@ a disc of radius h
+  </pre>
+  <p data-pid="04573c">From here on, a <i>tangent sweep</i> is the region swept by a segment that touches a curve at one end, as that end runs along the curve; its <i>fan</i> is the region the same segments sweep when each is slid to start at one fixed point. Sweep technique: <b>a tangent sweep has the area of its fan.</b> In a thin turn dθ, the touching end moves along the segment itself, so the segment sweeps a sliver of a disc whose radius is its length f, just as in the fan: both are ½∫f² dθ (21r4). Evita’s segments of length h turn a whole turn, so the fan is a disc of radius h.</p>
+  <p data-pid="314229">Mike walks along a straight beach, pulling Finn on a lead of length a; Finn starts a lead’s length to the side. Finn is dragged along the lead, so the lead touches his track. It turns a quarter turn while Finn draws near the line, so the region between his track and Mike’s line has the area of a quarter disc, πa²/4. A wheel of radius r rolls along the floor, and a point on its rim draws arches: the line along the point’s path passes through the top of the wheel.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the rolling wheel">
+P = (rt - r\sin t,\ r - r\cos t) @@ a rim point at time t (18i1)
+T - P = (r\sin t,\ r + r\cos t) @@ T = (rt, 2r), the wheel’s top
+P' = (r - r\cos t,\ r\sin t) \parallel T - P @@ cross product r²(1 − cos²t) − r²sin²t = 0
+\text{fan: chords of the wheel from its top} = \pi r^2 @@ one whole sweep of the disc
+\htmlClass{new}{\text{under an arch} = 4\pi r^2 - \pi r^2 = 3\pi r^2} @@ the box 2πr by 2r, less the sweep
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·math2.5.1</span><span class="ph understand">understand</span>Why does a region swept by a segment that touches a curve have the same area as its segments slid to one point?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21math26">
+  <h2 class="sthead"><span class="stno">21math26</span>A Rod Sliding Round a Rim</h2>
+  <p data-pid="b119b4">Evita rests a stick across her round paddling pool, both ends on the rim, and slides it all the way round. A chalk mark splits the stick into parts a and b. The mark draws a smaller circle: its distance ρ from the centre stays fixed, since ab = R² − ρ² by same product (18h2). The ring between rim and chalk has area π(R² − ρ²) = πab, which does not involve R.</p>
+  <p data-pid="ce5816">The same is true for any rim. First, the area inside a closed path traced in time is the shoelace (18g5) with its corners closer and closer.</p>
+  <pre class="lines" data-k="ember" data-label="this page: area of a traced path">
+\tfrac12\sum \big(x_k y_{k+1} - x_{k+1} y_k\big) @@ shoelace (18g5)
+= \tfrac12\sum \big(x_k\,\Delta y_k - y_k\,\Delta x_k\big) @@ add and take away x_k y_k
+\htmlClass{new}{\to \tfrac12\int (x y' - y x')\,dt} @@ steps shrink, as in 18i4
+  </pre>
+  <p data-pid="26d89f">Now let one end of the rod be at P(t), and let it point along u = (cos θ, sin θ). The point at distance s along the rod is P + su. Put it in the traced-path area and multiply out: the area A(s) is a constant, plus a constant times s, plus s² times ½∫(u₁u₂′ − u₂u₁′) dt.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the rod">
+u_1 u_2' - u_2 u_1' = \theta'(\cos^2\theta + \sin^2\theta) = \theta' @@ slopes of cos and sin (21g)
+A(s) = \alpha + \beta s + \pi s^2 @@ the rod turns once: θ grows by 2π
+A(0) = A(a + b) = C @@ both ends run on the rim
+\htmlClass{new}{A(a) = C - \pi a b} @@ so α = C and β = −π(a + b)
+  </pre>
+  <p data-pid="07feb1">Rod technique: <b>a rod of fixed length that slides with both ends on a closed curve, turning once round, carries a point that splits it into a and b along a curve whose area is less than the curve’s by πab, whatever the curve.</b> The rod must turn the same way all along, and the curve the point traces must not cross itself.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·math2.6.1</span><span class="ph understand">understand</span>Why does the area between a closed curve and the path of a point on a sliding rod depend only on how the rod is split?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21math27">
+  <h2 class="sthead"><span class="stno">21math27</span>A Cut Through the Balance Point</h2>
+  <p data-pid="2fce3e">Sarah’s field is a triangle, and a straight path will cross it through its balance point G, where the three medians meet (18g3). Can the path leave one side much smaller than the other? Name the corner on the smaller side A, put it at the origin, and let the path meet AB at uB and AC at vC.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the cut">
+G = \tfrac13 (B + C) = (1 - \lambda)uB + \lambda vC @@ centroid (18g3); a point of the cut (18c1)
+\tfrac{1}{u} + \tfrac{1}{v} = 3 @@ compare the parts along B and C
+\text{corner part} = uv \cdot \text{whole} @@ sine-area (21h1)
+3 = \tfrac{1}{u} + \tfrac{1}{v} \ge \tfrac{2}{\sqrt{uv}} @@ (1/√u − 1/√v)² ≥ 0
+\htmlClass{new}{uv \ge \tfrac49,\ \text{equal at } u = v = \tfrac23} @@ the cut parallel to BC
+  </pre>
+  <p data-pid="bc762d">The largest corner part is ½, when the cut is the median through A, with u = ½ and v = 1. So each side of any cut through G holds between 4/9 and 5/9 of the field.</p>
+  <p data-pid="b4f9dc">Balance-cut technique: <b>every straight cut through a triangle’s centroid leaves at least 4/9 of its area on each side, and exactly 4/9 when the cut runs parallel to a side.</b> For any dentless figure, cut through the balance point of a plate of that shape, the same 4/9 holds, and the triangle is the worst case; that proof is longer and is not given here.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·math2.7.1</span><span class="ph understand">understand</span>What is the least share of a triangle’s area that a straight cut through its centroid can leave on one side, and which cut leaves it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21math28">
+  <h2 class="sthead"><span class="stno">21math28</span>Moves to Watch Out For</h2>
+  <p data-pid="0ddc6a">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{slice} = \tfrac12 r^2\theta \text{ with } \theta \text{ in degrees}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the slice’s area needs the arc in radians (21math21)
+\text{half the depth, half the water}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the cap at half the height is under a fifth: the disc is narrow at the bottom (21math21)
+\text{a crescent’s area must contain } \pi\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; half discs on similar chords go as squares, and the π parts cancel (21math23)
+\text{any number of cuts at equal angles}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the four squared reaches add to a constant along square directions; four cuts are shown (21math24)
+\text{swept area} = \text{length} \times \text{distance moved}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a thin turn sweeps ½f² dθ, a sliver of a disc (21math25)
+\text{a cut through the balance point halves the area}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; parallel to a side it leaves 4/9 and 5/9 (21math27)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·math2.8.1</span><span class="ph understand">understand</span>Which move above measures a swept region by how far the segment travels, and what should be measured instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">21·math2.9.1</span><span class="tagq">do</span>Find the area and the edge length of the region inside three discs of equal radius, each centred on a point where the other two circles cross.</div>
+  <div class="chq"><span class="chid">21·math2.9.2</span><span class="tagq">make</span>Make a crescent of your own, between circles of unequal radius, whose area has no π in it, and prove it.</div>
+  <div class="chq"><span class="chid">21·math2.9.3</span><span class="tagq">converse</span>The sweep technique gives the area of a tangent sweep from its fan. Turn it round: describe two different curves whose tangent sweeps have the same fan, and say what the fan cannot tell about the curve.</div>
+  <div class="chq"><span class="chid">21·math2.9.4</span><span class="tagq">edge</span>Cut a disc through an inside point by more or fewer lines at equal angles than the page uses, and find for which counts the alternate slices can fail to share the area equally.</div>
+  <div class="chq"><span class="chid">21·math2.9.5</span><span class="tagq">open</span>Nobody knows the least area of a region in which every curve of a given length fits, after a slide and a turn. Find a region that works, find its area, and say what you would have to show to know it is the least.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r21math.html">← 21·math · can dropped needles measure pi?</a><a href="r21math3.html">21·math3 · how can a triangle be solved without tables? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="acbcbf">A cap is a <b>circular segment</b>, its rise the <b>sagitta</b>, and a slice between two radii a <b>sector</b>. The lens is the <b>vesica piscis</b>, the salt cellar Archimedes’ <b>salinon</b>, and the four-leaf window a <b>quatrefoil</b>. A crescent is a <b>lune</b>; the isosceles case gives the <b>lunes of Hippocrates</b> and the two on a right triangle the <b>lunes of Alhazen</b>; a region squared with straightedge and compass is <b>quadrable</b>, and the closed road is <b>squaring the circle</b>. The alternate slices are the <b>pizza</b> result. The sweep technique is <b>visual calculus</b>, Mamikon’s sweeping-tangent method, and the fan the <b>tangent cluster</b>; Finn’s track is the <b>tractrix</b> and the arches the <b>cycloid</b>. The rod is known by <b>Holditch’s</b> name, and the balance cut by <b>Winternitz’s</b>; the balance point of a plate is its <b>centroid</b>, and a dentless figure is <b>convex</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="1c1ab3">Hippocrates of Chios squared lunes about 440 BC; Ibn al-Haytham (Alhazen) gave the pair on a right triangle about 1000. The salinon is in the Book of Lemmas credited to Archimedes. Martin Wallenius found two more squarable lunes in 1766, and Nikolai Chebotaryov and Anatoly Dorodnov showed in the twentieth century that there are no others of their kind. Ferdinand von Lindemann proved in 1882 that π cannot be reached, closing the road to squaring the circle. L. J. Upton posed the pizza problem in 1967 and Michael Goldberg solved it in 1968. Mamikon Mnatsakanian found the sweeping tangents in 1959. Claude Perrault posed the dragged weight in the 1670s, and Gilles de Roberval found the area under the cycloid’s arch in the 1630s. Hamnet Holditch published the rod in 1858. The balance cut was credited to Winternitz by Wilhelm Blaschke in 1917, and Branko Grünbaum carried it to every number of dimensions in 1960.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

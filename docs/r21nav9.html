@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>21·nav9 · Where Is the Balance Point, and What Tips It?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r21nav8.html">← 21·nav8 how tight can a turn be?</a><a href="r21nav10.html">next: 21·nav10 how much can a rope hold? →</a></p>
+  <div class="tags"><span class="tag nav">21·nav9 · navigation</span></div>
+  <h1>Where Is the Balance Point, and What Tips It?</h1>
+  <p data-pid="e4446c">Where is the balance point, and what tips it? Every craft carries weights at different places and meets pushes from air or water at others. Each weight and each push has a turning effect about a point (12phys3), and the craft flies or sails steady only when those effects cancel, or when the ones that are left turn it back the right way. This page loads an aircraft by turning effects, finds why a dart flies point first, leans a crew out against a sail, reads which way a boat wants to turn, and makes a boat lie still in a strong wind.</p>
+  <p class="gesture" data-pid="43133f">Pick a point. Multiply each weight or push by its signed distance from it, and add (12phys3). A total of zero means balance; the sign of what is left says which way the craft turns. Divide the total by the total weight and you have the balance point itself (12phys4), a mean weighted by the weights.</p>
+</header>
+
+<section class="class step" data-step="21nav91">
+  <h2 class="sthead"><span class="stno">21nav91</span>Loading an Aircraft by Turning Effects</h2>
+  <p data-pid="eccdd6">Claire is loading a small four-seat aircraft. Its book measures every place from a fixed line ahead of the nose. From here on, the <i>datum</i> is that line, and an item’s <i>arm</i> is its distance behind it. The book gives the empty aircraft’s weight and arm, the arm of each seat row, of the baggage space and of the fuel.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s load, kg and metres">
+\text{empty: } 700 \times 2.10 = 1470 @@ weight times arm
+\text{front seats: } 160 \times 2.00 = 320 @@ 
+\text{back seats: } 120 \times 2.90 = 348 @@ 
+\text{baggage: } 30 \times 3.60 = 108 @@ 
+\text{fuel: } 120 \times 2.40 = 288 @@ 
+\htmlClass{new}{\tfrac{2534}{1130} \approx 2.243 \text{ m}} @@ the balance point (12phys4)
+  </pre>
+  <p data-pid="15452d">The book allows the balance point between 2.05 m and 2.30 m, and a weight up to 1150 kg. Too far forward, the tail cannot lift the nose to land; too far back, the aircraft swings further from any upset instead of back, as 12mech38’s vehicle does with its balance point behind its grip. She burns 90 kg of fuel on the way, so she checks the landing too.</p>
+  <pre class="lines" data-k="ember" data-label="this page: after 90 kg of fuel is burned">
+\tfrac{2534 - 90 \times 2.40}{1130 - 90} = \tfrac{2318}{1040} @@ 
+\htmlClass{new}{\approx 2.229 \text{ m}} @@ moved forward, away from the fuel
+  </pre>
+  <p data-pid="7065b6">Weight-and-balance technique: <b>from a fixed datum, multiply each item’s weight by its arm, add the products and add the weights, and divide: the balance point is the weights’ weighted mean of the arms, and it must lie inside the limits, with the weight under its cap, both at take-off and after the fuel is burned, since taking weight away moves the balance point away from that weight’s arm.</b> Moving a weight w a distance d moves the balance point wd over the total weight.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·nav9.1.1</span><span class="ph understand">understand</span>How is a loaded craft’s balance point found from its items, and why must it be checked again after fuel is burned?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21nav92">
+  <h2 class="sthead"><span class="stno">21nav92</span>Why a Dart Flies Point First</h2>
+  <p data-pid="c3e0ba">Randy’s game dart has a heavy metal barrel near the point, a light shaft, and plastic flights at the back. Thrown a little crooked, it turns in the air and flies point first. Thrown backwards, it turns round. Weigh its parts at their places from the tip.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s dart, grams and centimetres from the tip">
+20 \times 3 + 2 \times 9 + 1 \times 13 = 91 @@ barrel, shaft, flights
+\htmlClass{new}{\tfrac{91}{23} \approx 4.0 \text{ cm}} @@ the balance point
+  </pre>
+  <p data-pid="640e80">When the dart flies at a small angle to its path, the air pushes on its side. From here on, the <i>push centre</i> is the point where that side push acts. A first guess is the balance point of the dart’s side outline cut from card (15phys4), and the broad flights put it near 11 cm from the tip. The push acts behind the balance point, so its turning effect swings the tail back into line, the way a weather vane points into the wind.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the dart at a small angle to its path">
+\text{side push } S \text{ at } 11,\ \text{balance at } 4 @@ 
+\text{turning effect} = S(11 - 4) @@ about the balance point (12phys3)
+\htmlClass{new}{\text{push behind balance: it turns back}} @@ ahead, and it tumbles
+  </pre>
+  <p data-pid="2d8383">A shuttlecock does the same with a heavy cork nose and a light skirt of feathers. From here on, the <i>steady margin</i> is the gap from the balance point back to the push centre. Point-first technique: <b>a body flying through air turns back to fly nose first when its balance point lies ahead of its push centre, by a margin; find the first by weighing the parts at their places, and the second, roughly, as the middle of its side outline; add tail area or nose weight to widen the margin.</b> Model rockets are built with a margin of one to two body widths.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·nav9.2.1</span><span class="ph understand">understand</span>Why does a body flying through air turn back to fly nose first when its balance point lies ahead of its push centre, and how is the margin widened?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21nav93">
+  <h2 class="sthead"><span class="stno">21nav93</span>Leaning Out Against the Heel</h2>
+  <p data-pid="286516">Evita and Jean sail a light two-person dinghy in a fresh wind, each weighing 700 N. The sail’s sideways push heels the boat; the keel holds it from sliding (21phys23), and the two make a turning effect. A heeled hull is held up by weight moved to the high side, times its level distance out (12marine4, 12marine6). With almost no ballast, the crew are the dinghy’s weight to move.</p>
+  <pre class="lines" data-k="ember" data-label="this page: righting by the crew, upright">
+\text{both sitting out at } 1.0 \text{ m}: 1400 @@ N m
+\text{one on a trapeze at } 1.8 \text{ m} @@ Jean; Evita still at 1.0
+700 \times (1.8 + 1.0) = 1960 @@ N m
+\htmlClass{new}{\tfrac{1960}{1400} = 1.4} @@ the push the sail may carry, as a ratio
+  </pre>
+  <p data-pid="38bff8">From here on, a <i>trapeze</i> is a wire from the mast to a harness, so that a crew member can stand on the rail with the body straight out. Heeled by θ, each reach out shrinks to its level part, d cos θ (21b5); the sail’s height shrinks in the same way, so the ratio between them holds at every heel.</p>
+  <p data-pid="0dddda">The sail’s push grows as the square of the wind speed, as a wing’s lift does (14nav31). So 1.4 times the push means a wind stronger by the square root of 1.4, about 1.18, before the dinghy must ease its sail.</p>
+  <p data-pid="0f3d00">Crew-weight technique: <b>a crew holds a dinghy up by its weight times its level reach out from the centreline, d cos θ at heel θ; the sail’s push can grow until its height times the push matches that, so a longer reach lets the sail carry more push in the ratio of the turning effects, and, since the push goes as the square of the wind speed, stay up in a wind stronger by the square root of that ratio.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·nav9.3.1</span><span class="ph understand">understand</span>How does a crew’s reach out from the centreline set how much sail a light boat can carry, and why does a longer reach buy less extra wind than extra push?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21nav94">
+  <h2 class="sthead"><span class="stno">21nav94</span>Which Way the Boat Wants to Turn</h2>
+  <p data-pid="ad7d80">Sarah’s boat carries a mainsail and a jib, each a triangle. Measure each corner’s place along the boat from the bow. Each sail’s middle is the mean of its corners (18g3), and the two sails together act at the area-weighted mean of their middles (15phys4). The hull’s grip on the water, the keel’s sideways lift (21phys23), acts at the middle of the hull’s underwater side outline.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s sails, metres from the bow, areas in m²">
+\text{main: } 12 \text{ at } \tfrac{3 + 3 + 6}{3} = 4.0 @@ the mean of its corners
+\text{jib: } 7.5 \text{ at } \tfrac{0.5 + 2.5 + 3}{3} = 2.0 @@ 
+\htmlClass{new}{\tfrac{12 \times 4 + 7.5 \times 2}{19.5} \approx 3.23} @@ the sails’ centre
+\text{grip centre at } 3.0 @@ from the hull’s outline
+  </pre>
+  <p data-pid="27335a">The sails’ sideways push acts 0.23 m behind the grip, so its turning effect about the grip swings the stern away from the wind and the bow toward it. Sarah must hold the tiller a little to windward to keep a straight course. Reef the mainsail and the sails’ centre moves forward; let out more jib and it moves forward too.</p>
+  <p data-pid="b1649a">From here on, <i>weather helm</i> is a boat’s wish to turn its bow toward the wind, and <i>lee helm</i> its wish to turn away. Helm technique: <b>the sails’ sideways push turns the boat about the hull’s grip centre; with the sails’ centre found as the area-weighted mean of the sails’ middles, a sails’ centre behind the grip gives weather helm and one ahead gives lee helm, and moving sail area forward or back moves the balance.</b> A slight weather helm is wanted, so that a boat left alone turns into the wind and slows.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·nav9.4.1</span><span class="ph understand">understand</span>How do the place of the sails’ centre and the hull’s grip centre say which way a boat wants to turn, and how is the balance changed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21nav95">
+  <h2 class="sthead"><span class="stno">21nav95</span>Lying Still in a Strong Wind</h2>
+  <p data-pid="fca72c">Terry is sailing a small boat as the wind rises from 8 m/s to 12 m/s. The sail’s push grows as the square of the wind speed (14nav31). To keep the same heeling effect he must cut the sail area by that same factor, and from here on, to <i>reef</i> is to roll or tie away part of a sail.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s reef">
+\left(\tfrac{12}{8}\right)^2 = 2.25 @@ the push on the same sail
+\htmlClass{new}{\text{area} \times \tfrac{1}{2.25} \approx 0.44} @@ the share of sail to keep
+  </pre>
+  <p data-pid="8b26cb">To stop and rest, he pulls the jib across to the windward side, so that the wind fills it from the wrong side, and lashes the tiller to turn the bow toward the wind. From here on, to <i>heave to</i> is to set a boat like that. The backed jib’s push, ahead of the grip, turns the bow away from the wind; the eased mainsail’s push, behind the grip, and the rudder turn it back (21nav94). When their turning effects about the grip cancel, the boat lies still, edging slowly forward and sideways.</p>
+  <p data-pid="536e1d">A cone of cloth on a long line from the bow, a <i>sea anchor</i>, does the same job by drag: its pull acts far ahead of the grip, so its turning effect holds the bow to the wind and the waves.</p>
+  <p data-pid="cb5b50">Heave-to technique: <b>to make a boat lie still, set its turning effects about the hull’s grip to cancel: a backed sail ahead of the grip turns the bow off the wind, and a sail behind it and the rudder turn it back; a drag far ahead of the grip holds the bow to the wind; and as the wind rises, cut the sail area by the square of the rise in wind speed to keep the same heel.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·nav9.5.1</span><span class="ph understand">understand</span>How do turning effects about the hull’s grip let a boat lie still in a strong wind, and why must the sail shrink faster than the wind grows?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21nav96">
+  <h2 class="sthead"><span class="stno">21nav96</span>Moves to Watch Out For</h2>
+  <p data-pid="4dd65a">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{balance point} = \tfrac{\text{sum of arms}}{\text{number of items}}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; each arm is weighted by its item’s weight (21nav91)
+\text{fuel burned: the balance point stays}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; taking weight away moves it away from that weight’s arm (21nav91)
+\text{bigger flights: smaller margin}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; tail area moves the push centre back and widens the margin (21nav92)
+\text{reach doubled: wind doubled}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the push doubles, so the wind may rise by the square root (21nav93)
+\text{sails’ centre behind the grip: lee helm}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; behind the grip turns the bow toward the wind: weather helm (21nav94)
+\text{wind up by half: reef by a third}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the push grows as the square, so keep one over its square (21nav95)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·nav9.6.1</span><span class="ph understand">understand</span>Which move above forgets that a push grows as the square of the wind speed, and what does the footing it cites put in its place?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">21·nav9.7.1</span><span class="tagq">do</span>Find the balance point of a long object by resting it on two fingers and sliding them together, then check it by weighing its parts and working out their turning effects about one end.</div>
+  <div class="chq"><span class="chid">21·nav9.7.2</span><span class="tagq">make</span>Make a loading sheet for a small craft: a table of items, weights and arms, a total, a balance point and a check against limits, so that someone else could fill it in without help.</div>
+  <div class="chq"><span class="chid">21·nav9.7.3</span><span class="tagq">converse</span>A body whose balance point lies ahead of its push centre flies nose first. Decide whether a body that flies nose first must have its balance point ahead of its push centre, and give a reason.</div>
+  <div class="chq"><span class="chid">21·nav9.7.4</span><span class="tagq">edge</span>Say what happens to a body’s steadiness in flight as its balance point moves back toward its push centre, and what happens once it passes it.</div>
+  <div class="chq"><span class="chid">21·nav9.7.5</span><span class="tagq">open</span>The middle of the side outline is only a rough guess at where the air pushes. Try to say how you would find the true push centre of a flying body, and what it depends on besides its shape.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r21nav8.html">← 21·nav8 · how tight can a turn be?</a><a href="r21nav10.html">21·nav10 · how much can a rope hold? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="6a5554">Loading by turning effects is <b>weight and balance</b>; the datum is the <b>reference datum</b>, the turning effect the <b>moment</b>, the balance point the <b>centre of gravity</b> and its limits the <b>CG envelope</b>. The push centre is the <b>centre of pressure</b>, the steady margin the <b>static margin</b>, measured in <b>calibres</b>, and the side-outline guess the <b>cardboard cutout method</b>; the feathers or vanes at a dart’s tail are its <b>fletching</b> or <b>flights</b>. Sitting out over the side is <b>hiking</b>, and the wire and harness a <b>trapeze</b>. The sails’ centre is the <b>centre of effort</b>, the grip centre the <b>centre of lateral resistance</b>, and the gap between them the <b>lead</b>; weather helm and lee helm keep their names. Reefing, <b>heaving to</b> and the <b>sea anchor</b> keep their names; a drag streamed from the stern is a <b>drogue</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="f9829f">Aviation authorities require a weight and balance record for every aircraft, set out in the US in the FAA’s handbook. James Barrowman worked out how to find the centre of pressure of model rockets in 1966 and 1967. The trapeze was first used on dinghies in the late 1930s and was made widely known in the Flying Dutchman and 505 classes from the 1950s. Heaving to and reefing are as old as sailing ships with more than one sail.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

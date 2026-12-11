@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·phys19 · Can a Scale Skip the Octave?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17phys18.html">← 17·phys18 how long has it lain there?</a><a href="r17stat2.html">next: 17·stat2 why measure on a log scale? →</a></p>
+  <div class="tags"><span class="tag phys">17·phys19 · physics</span></div>
+  <h1>Can a Scale Skip the Octave?</h1>
+  <p data-pid="d99141">Can a scale skip the octave? 6phys said an interval is a ratio and stacking intervals multiplies, and 8cb6 cut the octave into twelve equal steps. Rung 17’s log turns multiplying into adding, so every interval gets a size, and sizes add. With sizes, any scale can be laid beside any other and compared: five near-equal steps from a gamelan, twenty two unequal ones from an Indian theory of pitch, chords drawn as shapes on a grid of primes, the two notes of a string split by a third bridge, a fifth that slides and drags every note with it. And nothing in the arithmetic needs the octave. The page ends with a scale that repeats at three times the frequency, and scores it the way twelve is scored.</p>
+  <p class="gesture" data-pid="a54b93">Measure an interval by the log of its ratio, scaled so the octave is 1200; then stacking is adding and every tuning is a list of sizes. Count small steps and check they fill the repeat; set ratios out on a grid by their primes; split a string at a fraction and look for shared multiples; write every note as so many repeats and so many generators, and slide the generator; or choose another repeat and score how near its steps fall to the ratios wanted.</p>
+</header>
+
+<section class="class step" data-step="17phys191">
+  <h2 class="sthead"><span class="stno">17phys191</span>Five Near-Equal Steps, Measured by Logs</h2>
+  <p data-pid="798de8">Joy plays in a gamelan, a band of tuned gongs and metal bars. Its five-note scale sounds like none of a piano’s. To compare them she needs a size for each interval that adds when intervals stack. The log does it: a ratio’s log adds when ratios multiply (17c). From here on, an interval’s <i>size in hundredths</i> is 1200 log₂ of its ratio, so the octave is 1200 and each of 8cb6’s equal steps is 100.</p>
+  <pre class="lines" data-k="ember" data-label="sizes of some ratios">
+\text{size}(r) = 1200\log_2 r = 1200\,\tfrac{\ln r}{\ln 2} @@ change of base (17h1)
+\text{size}(rs) = \text{size}(r) + \text{size}(s) @@ log-of-a-product (17c)
+\tfrac32 \to 702,\ \ \tfrac54 \to 386,\ \ \tfrac74 \to 969 @@ a fifth, a just third, a seventh
+\text{piano: } 700,\ 400,\ 1000 @@ whole hundreds
+  </pre>
+  <p data-pid="7e30c9">Joy measures her set’s five steps with a tuner: 231, 242, 236, 253 and 238 hundredths, which fill 1200. Each lies between two piano steps and three. Five truly equal steps would be 240 each; no gamelan is tuned exactly so, and every set has its own tuning. The gamelan’s seven-note scale is unequal, mixing steps near 120 with steps near 270. The music is laid out by gongs as well: in a cycle of sixteen beats the largest gong sounds on beat 16, the next on every 8th, smaller ones on every 4th and every 2nd.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s set, and one cycle">
+231 + 242 + 236 + 253 + 238 = 1200 @@ the steps fill the octave
+\tfrac{1200}{5} = 240 = 200 + 40 @@ off every piano note by 40 or more
+\htmlClass{new}{\text{beat } n \text{ gets a gong for each } 2^k \mid n} @@ powers of 2 nest: 16, 8, 4, 2
+  </pre>
+  <p data-pid="c286d2">Log-size technique: <b>measure each interval by 1200 log₂ of its ratio; stacked intervals then add their sizes, any two scales can be set side by side, and a scale’s steps must add to the size of its repeat.</b> A gong cycle uses powers of two in time the same way: a beat that 2ᵏ divides is marked by every gong of period 2ᵏ or less.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys19.1.1</span><span class="ph understand">understand</span>How does the log give every interval a size that adds when intervals stack, and how are scales from different traditions then compared?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17phys192">
+  <h2 class="sthead"><span class="stno">17phys192</span>Twenty Two Unequal Small Steps</h2>
+  <p data-pid="bcccf3">Sarah learns an Indian theory of pitch that splits the octave into twenty two small steps, not equal ones. Each note of a seven-note scale lies a count of small steps above the one before: four, three or two. In one old scale the counts are 4, 3, 2, 4, 4, 3, 2, which add to 22. Read as ratios, four small steps are a whole step 9/8, three a smaller whole step 10/9, two a half step 16/15.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one old scale">
+4 + 3 + 2 + 4 + 4 + 3 + 2 = 22 @@ the counts fill the octave
+(\tfrac98)^3 (\tfrac{10}{9})^2 (\tfrac{16}{15})^2 = 2 @@ the ratios multiply to 2
+3(204) + 2(182) + 2(112) = 1200 @@ in hundredths, the sizes add
+  </pre>
+  <p data-pid="884693">The small steps come in three sizes: 256/243, about 90 hundredths, 25/24, about 71, and 81/80, about 22 (6phys5’s comma). A four-step is one of each, with a second 81/80; a three-step one each; a two-step 256/243 and 81/80. From here on, a scale built this way is a <i>small-step scale</i>.</p>
+  <pre class="lines" data-k="ember" data-label="checking the three sizes">
+90 + 22 + 71 + 22 = 205 \approx 204 @@ 9/8 from four
+90 + 71 + 22 = 183 \approx 182 @@ 10/9 from three
+\htmlClass{new}{7(90) + 5(71) + 10(22) \approx 1200} @@ all twenty two fill the octave
+  </pre>
+  <p data-pid="31b5f5">Small-step technique: <b>to build a scale from unequal small steps, give each note a count of small steps and check two sums: the counts must add to the whole number of small steps, and the sizes, or the ratios multiplied, must fill the repeat.</b> Two scales with the same counts in another order share their small steps, which is how the old theory moved from one scale to another.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys19.2.1</span><span class="ph understand">understand</span>How is a scale built from a fixed number of unequal small steps, and what two checks show that it fills the octave?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17phys193">
+  <h2 class="sthead"><span class="stno">17phys193</span>A Grid of Primes</h2>
+  <p data-pid="b32bca">Claire tunes a keyboard in pure ratios with 3, 5 and 7 in them (6phys11). Moving a note by an octave changes only the power of 2, not the note’s place in the scale, so set the 2s aside. Every ratio left is a product of powers of 3, 5 and 7, one prime list each (4j). From here on, a ratio’s <i>grid point</i> is its three powers: one step along the first line is a fifth, along the second a just third, along the third a seventh.</p>
+  <pre class="lines" data-k="ember" data-label="the chord 4 : 5 : 6 : 7 and its mirror">
+4 : 5 : 6 : 7 \text{ of a low note} @@ the overtone chord
+\to (0,0,0),\ (0,1,0),\ (1,0,0),\ (0,0,1) @@ one step out along each line
+\text{gaps, bottom up: } 386,\ 316,\ 267 @@ its sizes
+\tfrac14 : \tfrac15 : \tfrac16 : \tfrac17 \text{ of a high note} @@ the undertone chord
+\to (0,0,0),\ (0,-1,0),\ (-1,0,0),\ (0,0,-1) @@ one step back along each
+\htmlClass{new}{\text{gaps, bottom up: } 267,\ 316,\ 386} @@ the same gaps, reversed
+  </pre>
+  <p data-pid="b682fe">From here on, an <i>overtone chord</i> is a set of notes whose frequencies are whole multiples of one low note, and an <i>undertone chord</i> one whose frequencies are a high note divided by whole numbers. On the grid one points out from a shared low note and the other points back from a shared high note: mirror shapes. A whole scale can be built the same way. Choose a list of primes, say 3, 3, 5, and take every product of part of the list: 1, 3, 9, 5, 15, 45, or, folded into one octave, 1, 9/8, 5/4, 45/32, 3/2, 15/8. On the grid it is a box three points long and two deep.</p>
+  <p data-pid="085176">Prime-grid technique: <b>set aside the powers of 2 and plot each ratio at its powers of the other primes; an overtone chord points out from one corner and its undertone chord is its mirror, and taking every product of part of a chosen list of primes fills a box of the grid with a scale, of as many notes as the product of one more than each prime’s count.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys19.3.1</span><span class="ph understand">understand</span>How does a grid of prime powers turn ratios into points, and how do overtone and undertone chords and box-shaped scales look on it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17phys194">
+  <h2 class="sthead"><span class="stno">17phys194</span>A String Split by a Third Bridge</h2>
+  <p data-pid="125854">Terry slides a third bridge under a guitar string, two fifths of the way along. Now the string sounds on both sides of it. At one tension a string’s frequency goes as one over its sounding length (8cb6.4), so the open string’s f becomes 5f/2 on the short side and 5f/3 on the long side: a fifth apart, since (5/2)/(5/3) = 3/2. Plucked on either side, the string also rings with a bell-like sound above both notes.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a bridge at two fifths, f = 110 Hz">
+\tfrac{5}{2} f = 275,\ \ \tfrac53 f \approx 183.3 \text{ Hz} @@ the two sides
+275,\ 550,\ 825,\ 1100, \ldots @@ the short side’s harmonics
+183.3,\ 366.7,\ 550,\ 733.3,\ 916.7,\ 1100, \ldots @@ the long side’s
+\htmlClass{new}{\text{shared: } 550,\ 1100, \ldots = 5f,\ 10f, \ldots} @@ the bell
+  </pre>
+  <p data-pid="2de7a8">Why multiples of 5f? Put the bridge at p/q of the length, in lowest terms. The sides sound qf/p and qf/(q − p), and a harmonic is shared when k·q/p = j·q/(q − p), that is k(q − p) = jp. Since p and q share no prime, neither do p and q − p, so p divides k (4j), and the shared harmonics are the multiples of qf. The bridge sits where the whole string’s q-th harmonic stands still, so that harmonic keeps ringing.</p>
+  <pre class="lines" data-k="ember" data-label="any bridge at p/q, in lowest terms">
+\text{sides: } \tfrac{q}{p}f,\ \tfrac{q}{q-p}f @@ one over the length
+k(q - p) = jp \Rightarrow p \mid k @@ no shared prime (4j)
+\htmlClass{new}{\text{shared harmonics: } qf,\ 2qf,\ \ldots} @@ the bell rings at q times f
+  </pre>
+  <p data-pid="73ea26">Third-bridge technique: <b>a bridge at p/q of a string, in lowest terms, splits it into notes of q/p and q/(q − p) times the open frequency, and their shared harmonics are exactly the multiples of q times the open frequency, which ring as a bell above both.</b> A bridge at a fraction with a large q gives a high, faint bell; one at a simple fraction gives a strong, low one.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys19.4.1</span><span class="ph understand">understand</span>Where do the two notes of a string split by a third bridge come from, and which harmonics do the two sides share?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17phys195">
+  <h2 class="sthead"><span class="stno">17phys195</span>Slide the Fifth</h2>
+  <p data-pid="8bf5ff">Mike plays a keyboard on which every note is so many octaves and so many fifths from one starting note. A dial sets how big the fifth is, and all the notes move with it. From here on, the <i>generator</i> is the interval a scale is built by stacking, here the fifth, of size F hundredths, and every note sits at 1200a + Fb for whole numbers a and b.</p>
+  <p data-pid="891dbc">Turn the dial. Whenever n fifths land exactly on m octaves, so nF = 1200m, the notes fall into n equal steps of the octave. At F = 720 five fifths make three octaves, and the scale is five equal steps; at 700 it is twelve; at about 694.7 it is nineteen; at about 685.7, seven.</p>
+  <pre class="lines" data-k="ember" data-label="the dial, from wide fifths to narrow">
+F = \tfrac{1200m}{n} @@ n fifths close on m octaves
+720 = \tfrac{3600}{5},\ \ 705.9 \approx \tfrac{12\,000}{17} @@ five equal; seventeen equal
+700 = \tfrac{8400}{12},\ \ 694.7 \approx \tfrac{13\,200}{19} @@ twelve; nineteen
+\htmlClass{new}{685.7 \approx \tfrac{4800}{7}} @@ seven equal
+  </pre>
+  <p data-pid="205ebc">The major third is four fifths less two octaves, 4F − 2400. At F = 700 it is 400, sharp of the just 386. The dial can be set where the third is just: 4F − 2400 = 386.3 gives F ≈ 696.6, near thirty one equal steps. Because each note keeps its a and b, a chord’s fingering never changes as the dial turns; only its sound does.</p>
+  <p data-pid="09fa3e">Sliding-generator technique: <b>write every note as a whole number of repeats plus a whole number of generators; sliding the generator’s size moves every note together, the scale is n equal steps whenever n generators equal a whole number of repeats, and any interval written in generators can be set just by solving one equation for the generator.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys19.5.1</span><span class="ph understand">understand</span>What happens to a scale written as repeats plus generators when the generator’s size slides, and when does it become a set of equal steps?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17phys196">
+  <h2 class="sthead"><span class="stno">17phys196</span>A Scale That Repeats at Three</h2>
+  <p data-pid="d4817a">Randy plays a clarinet. Its low notes carry mostly the odd harmonics of the note: 1, 3, 5, 7, 9 times its frequency. For a sound like that, 3 : 1 plays the part the octave plays for a string. Nothing in the log-size technique needs the repeat to be 2. From here on, the <i>repeat</i> is the ratio at which a scale starts over; here it is 3, 1902 hundredths, cut into thirteen equal steps.</p>
+  <pre class="lines" data-k="ember" data-label="steps for a repeat of 3 cut into 13">
+\text{one step} = \tfrac{1902}{13} \approx 146.3 @@ about one and a half piano steps
+\text{steps for } r = 13\log_3 r @@ change of base (17h1)
+\tfrac{1200}{146.3} \approx 8.2 @@ no step lands on the octave
+  </pre>
+  <p data-pid="9eed0c">Score it as 8cb6 scored twelve: for each ratio wanted, round its steps to the nearest whole number and write the miss in hundredths. The ratios that matter here are built from odd numbers.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>ratio</th><th>size</th><th>nearest steps</th><th>miss</th></tr>
+    <tr><th>5/3</th><td>884.4</td><td>6 of 13</td><td>−6.5</td></tr>
+    <tr><th>7/5</th><td>582.5</td><td>4 of 13</td><td>+2.7</td></tr>
+    <tr><th>9/7</th><td>435.1</td><td>3 of 13</td><td>+3.8</td></tr>
+    <tr><th>7/3</th><td>1466.9</td><td>10 of 13</td><td>−3.8</td></tr>
+    <tr><th>9/5</th><td>1017.6</td><td>7 of 13</td><td>+6.5</td></tr>
+    <tr><th>5/4 in twelve</th><td>386.3</td><td>4 of 12</td><td>+13.7</td></tr>
+  </table></div>
+  <p data-pid="4b9805">Every odd ratio falls within seven hundredths, closer than twelve’s third. Other counts of steps can be scored the same way, one by one; a later rung’s continued fractions find the best counts at once. Any-repeat technique: <b>choose any ratio as the repeat and cut it into n equal steps; a ratio r lies n log of r, to the base of the repeat, steps up, and the tuning is scored by rounding that to a whole number and measuring the miss, exactly as twelve steps of the octave are scored.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys19.6.1</span><span class="ph understand">understand</span>How is a scale built on a repeat other than the octave, and how is it scored against the ratios it is meant to hit?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17phys197">
+  <h2 class="sthead"><span class="stno">17phys197</span>Moves to Watch Out For</h2>
+  <p data-pid="181afc">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{size}(\tfrac32) = 1200 \times \tfrac32\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the size is 1200 times the log, base 2, of the ratio (17phys191)
+\text{five near-equal steps} = \text{two piano keys each}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; they are near 240, between two piano steps and three (17phys191)
+\text{the twenty two small steps are equal}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; they come in three sizes, near 90, 71 and 22 hundredths (17phys192)
+\text{undertone chord} = \text{overtone chord, same notes}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it is the mirror shape: the same gaps in reverse order (17phys193)
+\text{bridge at } \tfrac25 \text{: shared at } 2f,\ 4f\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the shared harmonics are the multiples of the denominator times f, here 5f (17phys194)
+\text{every scale must repeat at } 2\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; any ratio can be the repeat; 3 cut into 13 hits odd ratios closely (17phys196)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys19.7.1</span><span class="ph understand">understand</span>Which move above multiplies a ratio where its log should be taken, and what is the correct size of an interval?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·phys19.8.1</span><span class="tagq">do</span>Score an equal division of the octave of your choosing, other than twelve, against a fifth, a just third and a seventh, and say whether it beats twelve on each.</div>
+  <div class="chq"><span class="chid">17·phys19.8.2</span><span class="tagq">make</span>Make up a scale of seven notes from small steps of two sizes that fill the octave, give its counts and sizes, and check both sums.</div>
+  <div class="chq"><span class="chid">17·phys19.8.3</span><span class="tagq">converse</span>Whenever n generators equal m repeats the scale is n equal steps. Decide whether every equal division of the octave arises this way from a fifth near its pure size, and give a reason or a case.</div>
+  <div class="chq"><span class="chid">17·phys19.8.4</span><span class="tagq">edge</span>Put the third bridge exactly at the middle of the string. Say what the two notes are, which harmonics they share, and why the bell is no longer heard as separate.</div>
+  <div class="chq"><span class="chid">17·phys19.8.5</span><span class="tagq">open</span>Whether listeners raised on one scale can learn to hear a scale that repeats at three as settled and closed is still studied. Say what test you would run to find out.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17phys18.html">← 17·phys18 · how long has it lain there?</a><a href="r17stat2.html">17·stat2 · why measure on a log scale? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="a34fb7">The size in hundredths is the <b>cent</b>, 1200 log₂ r. The gamelan’s five-note tuning is <b>slendro</b> and its seven-note one <b>pelog</b>; marking the cycle with gongs is <b>colotomy</b>, and the cycle a <b>gongan</b>. The twenty two small steps are the <b>shruti</b>, the counts 4, 3, 2, 4, 4, 3, 2 the <b>shadja grama</b>, and the three sizes the <b>limma</b> (256/243), the <b>minor chroma</b> (25/24) and the <b>syntonic comma</b> (81/80). The grid of primes is a <b>tuning lattice</b> or <b>Tonnetz</b>; the overtone chord is an <b>otonality</b>, the undertone chord a <b>utonality</b>, and the box scale an <b>Euler-Fokker genus</b>. Playing on both sides of a third bridge is the <b>3rd bridge</b> technique; a string sounding two notes at once gives a <b>multiphonic</b> or <b>split tone</b>. The sliding fifth is <b>dynamic tonality</b> or <b>fluid tuning</b>, the generator and repeat a <b>rank-two temperament</b> with its <b>generator</b> and <b>period</b>, the keyboard an <b>isomorphic keyboard</b>, and the fifth that makes the third just <b>quarter-comma meantone</b>. The scale of thirteen steps of 3 is the <b>Bohlen-Pierce scale</b>, its repeat the <b>tritave</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="aa2787">Alexander Ellis defined the cent in 1885 and used it to compare scales from around the world, gamelan tunings among them. The twenty two shruti are described in the Natyashastra, attributed to Bharata and dated between about 200 BC and AD 200. Leonhard Euler drew a grid of fifths and thirds in 1739 and defined the genus; Adriaan Fokker extended it in the twentieth century. Harry Partch named otonality and utonality in Genesis of a Music (1949). Heinz Bohlen described the scale of thirteen steps of 3 in 1972, Kees van Prooijen found it independently in 1978, and John Pierce in 1984. Andrew Milne, William Sethares and James Plamondon named dynamic tonality in 2007. Hans Reichel and Glenn Branca built third-bridge guitars from the 1970s and 1980s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

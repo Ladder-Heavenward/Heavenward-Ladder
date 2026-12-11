@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>18·stat · Where Is the Middle of a Map Full of Points?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r18phys3.html">← 18·phys3 what can radiation see through?</a><a href="r18stat2.html">next: 18·stat2 how do you sort things into groups nobody named? →</a></p>
+  <div class="tags"><span class="tag stat">18·stat · statistics</span></div>
+  <h1>Where Is the Middle of a Map Full of Points?</h1>
+  <p data-pid="b5aa7e">Where is the middle of a map full of points? 5stat gave a list two middles, the mean and the median, and 8stat gave it a spread. A map’s points are pairs of numbers, and 18a gave pairs a distance. With those two, a cloud of points gets a centre, a spread, and an order from the outside in, so that its deepest point can be found. The same coordinates and distances then say where a service is easy to reach, where a nest probably is, which field to search next for a lost dog, and which squares of a map are worth drilling.</p>
+  <p class="gesture" data-pid="8bcccb">Average the coordinates for the centre and take the root of the mean squared distance for the spread. For depth, peel the outer ring, count the triangles round a point, or find the line through it that cuts off the fewest. For a best place, give every square of the map a score from its distances and chances, and look at the highest first.</p>
+</header>
+
+<section class="class step" data-step="18stat1">
+  <h2 class="sthead"><span class="stno">18stat1</span>The Centre and Spread of a Map’s Dots</h2>
+  <p data-pid="63264b">Randy marks on a town map every place he sees the neighbourhood fox, on a grid in hundreds of metres. Over a month he has five sightings: (1, 1), (3, 1), (5, 3), (1, 5) and (5, 5). Where does the fox live, roughly, and how far does it roam?</p>
+  <p data-pid="395ab0">From here on, the <i>mean centre</i> of points on a map is the point whose coordinates are the means of theirs, and their <i>standard distance</i> is the square root of the mean of their squared distances from it. By 18a4, each squared distance is the east part squared plus the north part squared, so the standard distance squared is 8stat’s spread squared of the east coordinates plus that of the north.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s five sightings">
+\text{mean centre} = (3, 3) @@ 15 over 5, twice
+\text{squared distances: } 8, 4, 4, 8, 8 @@ 18a2
+\text{mean} = 6.4 = 3.2 + 3.2 @@ east spread², north spread²
+\htmlClass{new}{\text{standard distance} = \sqrt{6.4} \approx 2.5} @@ about 250 m
+  </pre>
+  <p data-pid="235069">Centre technique: <b>the mean centre of points on a map is the mean of their coordinates, and their standard distance is the root of the mean squared distance from it, which equals the root of the sum of the spreads squared of the two coordinates.</b> A cloud stretched one way is better drawn as an ellipse (18e) with the east spread and the north spread as its half-axes. When the stretch runs on a slant, the ellipse should turn to follow it; finding that slant is rung 31’s square axes.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·stat.1.1</span><span class="ph understand">understand</span>How are the centre and the spread of points on a map found, and how does the spread split into an east part and a north part?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18stat2">
+  <h2 class="sthead"><span class="stno">18stat2</span>Peeling the Outer Ring</h2>
+  <p data-pid="bd5f1d">Sarah maps nine old trees in a field. The mean centre answers where the middle is, but one far tree can drag it. A middle that ignores how far the far trees are begins from the outside: which trees are on the edge?</p>
+  <p data-pid="acd887">From here on, the <i>outer ring</i> of points is the smallest convex polygon (18g) holding them all; its corners are some of the points. A segment between two points is an edge of the outer ring exactly when all the other points lie on one side of its line, which 18g2’s sign test checks.</p>
+  <pre class="lines" data-k="ember" data-label="this page: corners (0, 0), (6, 0), (6, 6), (0, 6), and (2, 2), (4, 2), (3, 4), (1, 3), (3, 3)">
+\text{from } (0,0) \text{ to } (6,0):\ f = y @@ every other point has f > 0: an edge
+\text{from } (0,0) \text{ to } (6,6):\ f = y - x @@ (6, 0) gives −6, (0, 6) gives 6
+\text{ring 1: the four corners} @@ peel them off
+\text{ring 2: } (1,3), (2,2), (4,2), (3,4) @@ peel again
+\htmlClass{new}{\text{ring 3: } (3, 3)} @@ the last one left
+  </pre>
+  <p data-pid="7d01b2">Peeling technique: <b>find the outer ring of the points, take its corners away as the first layer, find the outer ring of what is left as the second, and so on; each point’s layer number is its depth, and the last layer is a middle.</b> On a list of numbers, peeling takes off the least and the greatest each time, and what is left at the end is 5stat2’s median.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·stat.2.1</span><span class="ph understand">understand</span>How is a point tested for being on the outer ring, and how does peeling the rings give every point a depth?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18stat3">
+  <h2 class="sthead"><span class="stno">18stat3</span>Counting the Triangles Round a Point</h2>
+  <p data-pid="026ee9">Peeling gives the same layer number to many points. A finer count asks of any spot how many triangles, each with three of the data points as corners, hold it. A spot near the middle is held by many; a spot near the edge by few.</p>
+  <p data-pid="815217">A spot X is inside the triangle ABC when X is on C’s side of the line AB, on A’s side of BC and on B’s side of CA: three of 18g2’s sign tests. Take four data points at the corners A (0, 0), B (4, 0), C (4, 4), D (0, 4) and two spots, P (1, 2) and the middle M (2, 2), counting a spot on an edge as inside.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>triangle</th><th>holds P (1, 2)?</th><th>holds M (2, 2)?</th></tr>
+    <tr><th>A B D</th><td>yes</td><td>yes, on an edge</td></tr>
+    <tr><th>A C D</th><td>yes</td><td>yes, on an edge</td></tr>
+    <tr><th>A B C</th><td>no</td><td>yes, on an edge</td></tr>
+    <tr><th>B C D</th><td>no</td><td>yes, on an edge</td></tr>
+  </table></div>
+  <p data-pid="d0cf8f">Triangle-count technique: <b>the depth of a spot is the share of all the triangles with three data points as corners that hold it; n points make n choose 3 triangles (4stat4), and the spot held by the largest share is a middle.</b> P is held by two of the four triangles, M by all four. On a list of numbers, the triangles become segments between two values, and the spot inside the most segments is again the median.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·stat.3.1</span><span class="ph understand">understand</span>How is a spot tested for being inside a triangle, and how does counting triangles give a depth?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18stat4">
+  <h2 class="sthead"><span class="stno">18stat4</span>The Point Hardest to Cut Off</h2>
+  <p data-pid="3cf60f">A third depth asks how easy a spot is to separate from the data. Draw any line through the spot; it splits the map into two half-planes (18g2). Count the data points on each side, the line included. The spot is shallow if some line puts very few on one side.</p>
+  <p data-pid="d0d8bd">From here on, the <i>cut-off depth</i> of a spot is the least number of data points in a closed half-plane whose edge passes through it. Take the four corners of step 3 again. For P (1, 2), the line y = x + 1 through P has only D (0, 4) on its upper side. For M (2, 2), every line through it has at least two corners on each side.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the line y = x + 1 through P, with f = y − x − 1">
+D(0,4):\ f = 3 \gt 0 @@ upper side
+A, B, C:\ f = -1, -5, -1 @@ lower side
+\htmlClass{new}{\text{depth of } P = 1,\ \text{depth of } M = 2} @@ 
+  </pre>
+  <p data-pid="1f91e0">Cut-off technique: <b>the cut-off depth of a spot is the fewest data points that any line through it can leave on one side, line included; the spot of greatest cut-off depth is the middle that is hardest to cut off, and moving a few far points moves it little.</b> The spots of depth at least some level make a convex region; the smallest such region holding half the data is a bag, and the bag blown up three times about the deepest spot is a fence. Points outside the fence are flagged, as 5stat2’s fences flag values on a list.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·stat.4.1</span><span class="ph understand">understand</span>What is the cut-off depth of a spot, and how is the middle that is hardest to cut off used to flag far points?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18stat5">
+  <h2 class="sthead"><span class="stno">18stat5</span>Seats per Head Within Reach</h2>
+  <p data-pid="82df1f">A town has two libraries: one with 50 reading seats, one with 30. Four parts of town lie near them, and people walk to a library up to 2 km away. Joy, on the town council, wants one number per part of town that says how well its people are served.</p>
+  <p data-pid="5674ab">Counting seats within 2 km of a home is not enough: a library that a crowded part of town also reaches has fewer seats to spare. So the seats are first shared out over everyone who can reach them, and then each home adds up its shares.</p>
+  <pre class="lines" data-k="ember" data-label="this page: north 1000 people, middle 2000, east 500, far east 1500">
+\text{library 1: } \tfrac{50}{1000 + 2000} = \tfrac{1}{60} @@ north and middle reach it
+\text{library 2: } \tfrac{30}{2000 + 500} = 0.012 @@ middle and east reach it
+\text{north } 16.7,\ \text{middle } 28.7,\ \text{east } 12 @@ seats per thousand people
+\text{far east: } 0 @@ no library within 2 km
+\htmlClass{new}{1000 \cdot \tfrac{1}{60} + 2000 \cdot 0.0287 + 500 \cdot 0.012 = 80} @@ every seat, shared out
+  </pre>
+  <p data-pid="19851f">Reach technique: <b>to score access to a service, first divide each place’s capacity by the number of people within reach of it, then give each home the sum of those ratios over the places within its reach; the scores times the people add back to all the capacity that anyone can reach.</b> A sharp cut at 2 km treats 1.9 km and 0.1 km alike; a weight that falls with distance, inside the reach, is the common repair.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·stat.5.1</span><span class="ph understand">understand</span>How is access to a service scored in two steps, and why are a place’s seats first divided by everyone within its reach?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18stat6">
+  <h2 class="sthead"><span class="stno">18stat6</span>Where the Nest Should Be</h2>
+  <p data-pid="abe855">Sarah marks bumblebees from one nest she cannot find, and notes the flower patches where they feed, on a grid of squares: (1, 4), (5, 5) and (4, 1). Bees feed less often far from home, but they also seldom feed right beside the nest. Which squares should she search first?</p>
+  <p data-pid="87a207">Give each square a score that adds one term per patch. Measure distance d by city blocks, east part plus north part, |Δx| + |Δy|. Beyond a buffer B the term falls with distance; inside the buffer it rises toward the edge, and both give the same value at d = B.</p>
+  <pre class="lines" data-k="ember" data-label="any square: one term per patch, at distance d">
+d \gt B:\ \tfrac{1}{d^{f}} @@ falls with distance
+d \le B:\ \tfrac{B^{g-f}}{(2B - d)^{g}} @@ rises toward the buffer’s edge
+d = B:\ \text{both give } \tfrac{1}{B^{f}} @@ they meet
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: B = 2, f = g = 1">
+(4,4):\ d = 3, 2, 3:\ \tfrac13 + \tfrac12 + \tfrac13 \approx 1.17 @@ searched first
+(3,3):\ d = 3, 4, 3:\ \tfrac13 + \tfrac14 + \tfrac13 \approx 0.92 @@ 
+\htmlClass{new}{(4,1):\ d = 6, 5, 0:\ \tfrac16 + \tfrac15 + \tfrac14 \approx 0.62} @@ a patch’s own square scores low
+  </pre>
+  <p data-pid="30e1df">Nest-score technique: <b>score each square of a map by adding, over the sites seen, a term that falls with distance beyond a buffer and rises toward the buffer’s edge inside it, and search the squares in order of score.</b> The powers f and g and the buffer B are fitted to past cases where the home was found.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·stat.6.1</span><span class="ph understand">understand</span>How is each square of a map scored from the sites seen, and why does the score fall again close to a site?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18stat7">
+  <h2 class="sthead"><span class="stno">18stat7</span>Where to Search Next</h2>
+  <p data-pid="1edc5a">Mike’s dog Finn has run off on a farm of four fields. From where Finn was last seen, Mike puts the chances that he is in each field at 0.4, 0.3, 0.2 and 0.1. But the first field is thick wood: an hour there finds Finn, if he is there, only half the time. The others are open, at 0.8, 0.9 and 0.9.</p>
+  <p data-pid="0b08c4">An hour in a field finds Finn with chance: the chance he is there times the chance of finding him if he is. That product decides, not the chance alone. After an hour with no find, 5stat4’s chance given that moves every field’s chance.</p>
+  <pre class="lines" data-k="ember" data-label="this page: chance there p, chance found if there q">
+pq:\ 0.20,\ 0.24,\ 0.18,\ 0.09 @@ search field 2 first
+\text{no find: chance of that} = 1 - 0.24 = 0.76 @@ 
+\text{field 2: } \tfrac{0.3 \times 0.2}{0.76} \approx 0.08 @@ p(1 − q)/(1 − pq)
+\text{fields 1, 3, 4: } \tfrac{p}{0.76} = 0.53,\ 0.26,\ 0.13 @@ p/(1 − pq)
+\htmlClass{new}{pq:\ 0.26,\ 0.06,\ 0.24,\ 0.12} @@ now search field 1
+  </pre>
+  <p data-pid="2d80ac">Search technique: <b>spread chances over the cells of a map, search the cell where chance there times chance of finding is largest per hour, and after a search that finds nothing, multiply that cell’s chance by one less its finding chance and divide every cell by one less the chance the search had of finding.</b> A cell searched and missed keeps a chance; a hard cell may be searched again before an easy one is searched at all. Unlike 14stat22’s checks drawn fresh each time, this search remembers its misses.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·stat.7.1</span><span class="ph understand">understand</span>Which cell should be searched next, and how do the chances change after a search that finds nothing?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18stat8">
+  <h2 class="sthead"><span class="stno">18stat8</span>Weighing Map Layers by Their Odds</h2>
+  <p data-pid="c94fa8">Terry looks for copper. Her map of a district is cut into 1000 squares, 20 of which hold known deposits. Two map layers mark squares near a fault and squares of a certain rock. Known deposits sit more often on both than chance would give. How should the two layers be combined to rank the squares not yet drilled?</p>
+  <p data-pid="6aac74">For each layer, compare how often the deposits fall on it with how often the barren squares do, and take the log, so that 17c’s log of a product turns multiplying the odds into adding. From here on, a layer’s <i>weight on</i> is that log for squares on it and its <i>weight off</i> the same for squares off it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: fault layer 200 squares, 12 deposits; rock layer 300 squares, 14 deposits">
+\text{fault on: } \ln \tfrac{12/20}{188/980} \approx 1.14 @@ off: −0.70
+\text{rock on: } \ln \tfrac{14/20}{286/980} \approx 0.88 @@ off: −0.86
+\text{start: } \ln \tfrac{20}{980} \approx -3.89 @@ the log odds before any layer
+\text{on both: } -3.89 + 1.14 + 0.88 = -1.87 @@ odds e^(−1.87) ≈ 0.15
+\htmlClass{new}{\text{on both: chance} \approx 0.13} @@ on neither: about 0.004
+  </pre>
+  <p data-pid="37c1e5">Layer-weight technique: <b>give each map layer a log weight, the log of how much more often the known deposits lie on it than the barren squares do, add the weights of the layers a square lies on or off to the starting log odds, and rank the squares by the total.</b> The adding is fair only when the layers tell separate things; two layers that mark the same ground count it twice. A check: add the chances over every square, and they should come back near the deposits known. A layer can come from soil samples too: a sample’s copper to aluminium ratio over the same ratio in the average crust is near 1 for plain rock, and well above it where something has added copper. Turning the ranked squares into a count of deposits still to be found, with their sizes and grades, takes rung 30’s simulated sums.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·stat.8.1</span><span class="ph understand">understand</span>How are map layers weighed and combined to rank squares for a search, and when does adding their weights count the same thing twice?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18stat9">
+  <h2 class="sthead"><span class="stno">18stat9</span>Moves to Watch Out For</h2>
+  <p data-pid="d24f3d">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the mean centre is the deepest spot}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; one far point drags the mean centre; depth ignores how far it is (18stat4)
+\text{standard distance = mean distance}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; square the distances first, take the mean, then the root (18stat1)
+\text{score a home by the seats near it}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; each place’s seats are first shared over everyone within its reach (18stat5)
+\text{search the likeliest cell first}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; chance there times chance of finding decides (18stat7)
+\text{after a miss, cross the cell off}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it keeps p(1 − q)/(1 − pq) and may be searched again (18stat7)
+\text{add every layer’s weight}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; layers that mark the same ground count it twice (18stat8)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·stat.9.1</span><span class="ph understand">understand</span>Which move above searches by the chance of being there alone, and what product should decide instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">18·stat.10.1</span><span class="tagq">do</span>Take a handful of points on a grid, find their mean centre, standard distance, outer ring and the spot of greatest cut-off depth, then carry one point far away and say which of the middles moves.</div>
+  <div class="chq"><span class="chid">18·stat.10.2</span><span class="tagq">make</span>Make up a map of cells with starting chances and finding chances, and run the search rule through three searches that find nothing, checking that the chances still add to one.</div>
+  <div class="chq"><span class="chid">18·stat.10.3</span><span class="tagq">converse</span>The two-step reach score shares out every seat that someone can reach. Decide whether the scores of every home, with the people living there, fix the seats of each place, and give an example or a reason.</div>
+  <div class="chq"><span class="chid">18·stat.10.4</span><span class="tagq">edge</span>Say what the triangle count and the cut-off depth give when every data point lies on one straight line, and how each then compares with the median of a list.</div>
+  <div class="chq"><span class="chid">18·stat.10.5</span><span class="tagq">open</span>The powers and buffer of the nest score are fitted to past finds. Say what data would fix them for one kind of forager, and whether one choice could serve foragers of very different kinds.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r18phys3.html">← 18·phys3 · what can radiation see through?</a><a href="r18stat2.html">18·stat2 · how do you sort things into groups nobody named? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="208d6e">The mean centre, <b>standard distance</b> and <b>standard deviational ellipse</b> are the <b>spatial descriptive statistics</b> of point patterns. The outer ring is the <b>convex hull</b>; peeling it again and again gives the <b>convex layers</b> or <b>onion layers</b>, and the depth so found is <b>convex hull peeling depth</b>. The triangle count is <b>simplicial depth</b>. The cut-off depth is <b>Tukey depth</b>, also <b>halfspace depth</b> or <b>location depth</b>; its deepest spot is the <b>Tukey median</b>, and the bag and fence make a <b>bagplot</b>. The two-step reach score is the <b>two-step floating catchment area method</b> (2SFCA), and the falling weight inside the reach its <b>enhanced</b> form. The nest score is <b>Rossmo’s formula</b>, the method <b>geographic profiling</b>, the buffer a <b>buffer zone</b>, the falling term <b>distance decay</b>, and the city-block distance <b>Manhattan distance</b>. The search rule is <b>Bayesian search theory</b>, with the finding chance called the <b>probability of detection</b>. The layer weights are <b>weights of evidence</b>, used in <b>prospectivity mapping</b>; the fairness condition is <b>conditional independence</b>; the copper to aluminium ratio is an <b>enrichment factor</b>; and counting deposits still to be found from <b>grade and tonnage models</b> is a <b>quantitative mineral resource assessment</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="88d718">D. Welty Lefever drew the deviational ellipse in 1926, and Roberto Bachi set out the standard distance in the early 1960s. Vic Barnett proposed ordering many-variable data by peeling hulls in 1976, and Bernard Chazelle gave a fast way to peel them in 1985. John Tukey proposed the cut-off depth in 1975; Regina Liu the triangle count in 1990; and Peter Rousseeuw, Ida Ruts and Tukey the bagplot in 1999. Kim Rossmo developed geographic profiling for police work in the 1990s; Nigel Raine, Rossmo and Steven Le Comber applied it to bumblebees in 2009. Bernard Koopman set out the theory of search in the 1940s; Lawrence Stone’s Bayesian search helped find the wreck of the SS Central America, lost in 1857, in 1988. Graeme Bonham-Carter, Frits Agterberg and colleagues brought weights of evidence to mineral maps in the late 1980s; Donald Singer described the three-part mineral assessment in 1993. Joseph Radke and Lan Mu proposed the two-step reach score in 2000, and Wei Luo and Fahui Wang named it in 2003.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

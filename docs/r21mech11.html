@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>21·mech11 · How Much Power Can the Sea Give or Take?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r21cvl4.html">← 21·cvl4 how were ancient monuments laid out and raised?</a><a href="r21logi.html">next: 21·logi where should the depots go, and whom should they serve? →</a></p>
+  <div class="tags"><span class="tag mech">21·mech11 · mechanical engineering</span></div>
+  <h1>How Much Power Can the Sea Give or Take?</h1>
+  <p data-pid="b81df9">How much power can the sea give or take? The tide lifts a whole bay twice a day and drives fast streams through narrow channels; the surface of a warm sea sits on cold water a kilometre down; and a tug must push against the sea to hold a ship still. This page finds the energy a bay gives each time it empties through a barrage, the mean power of a turbine in a stream whose speed swings as a sine, the share and the water flow a plant needs to work between warm and cold sea water, the pull a tug’s propeller gives while tied to a post, and the pull needed to hold a ship side-on to wind and stream.</p>
+  <p class="gesture" data-pid="889d93">Power is force times speed (13mech2), and a stream’s power grows as the cube of its speed (14mech1). When the speed swings, average the power, not the speed: the mean of a cube is not the cube of a mean. When heat is the source, the share that becomes work is capped by the two temperatures in kelvins (14phys52), and every watt of work costs many watts of heat moved by flowing water.</p>
+</header>
+
+<section class="class step" data-step="21mech111">
+  <h2 class="sthead"><span class="stno">21mech111</span>A Bay Filled by the Tide</h2>
+  <p data-pid="bb0065">Claire’s town sits on a bay of 20 km² with a tide range of 6 m. A wall with gates and turbines, built across its mouth, lets the tide fill the bay, shuts the gates at high water, and lets the water out through the turbines once the sea outside has fallen.</p>
+  <p data-pid="8ab1db">Cut the trapped water into thin layers. A layer at height y above low water, of thickness dy, has mass ρA dy and falls y on its way out, so it gives ρgAy dy. Add the layers from the bottom to the top of the range (15d).</p>
+  <pre class="lines" data-k="ember" data-label="this page: one emptying of Claire’s bay">
+E = \int_0^h \rho g A\, y\, dy = \tfrac12 \rho g A h^2 @@ area under y (15d)
+\tfrac12 \times 1025 \times 9.8 \times (2 \times 10^7) \times 6^2 @@ 
+\approx 3.6 \times 10^{12} \text{ J} @@ 
+\htmlClass{new}{\div 44\,700 \text{ s} \approx 81 \text{ MW}} @@ mean over one tide of about 12.4 hours
+  </pre>
+  <p data-pid="bf5322">Basin technique: <b>a basin of area A filled through a range h holds ½ρgAh² of energy above low water, so a barrage’s yield grows as the square of the range: double the range and the energy is four times as much.</b></p>
+<div class="eqline c6" data-tex="E = \tfrac12 \rho g A h^2"></div>
+  <p data-pid="914fc9">Running the turbines on the falling tide and again on the rising tide can at most double the figure. Real barrages give much less than either, because the turbines need a head of water to work, so the basin is never emptied to the bottom, and the water cannot all pass in the hour of best head. The barrage in the Rance estuary in France has turbines rated at 240 MW.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·mech11.1.1</span><span class="ph understand">understand</span>Why does the energy of a filled basin grow as the square of the tide range, and why does a real barrage give less than that energy each tide?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21mech112">
+  <h2 class="sthead"><span class="stno">21mech112</span>A Turbine in a Tidal Stream</h2>
+  <p data-pid="32fb59">Jean’s channel carries a tidal stream that runs one way, slackens, and runs back, its speed swinging as a sine of the share of the tide gone (21i4), up to 3 m/s at its peak. A turbine with a rotor 16 m across stands on the sea floor.</p>
+  <p data-pid="5c8393">At each instant the stream brings ½ρAv³ of power through the disc (14mech1). Over half a tide the speed is V sin θ, with θ running from 0 to π. The mean power is the area under the power over the stretch, divided by its length (16nav2), and the area under sin³ comes by keeping one factor of sine and turning the rest into cosine (21n2).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the mean of the cube">
+\int_0^\pi \sin^3\theta\, d\theta = \int_0^\pi (1 - \cos^2\theta)\sin\theta\, d\theta @@ odd power (21n2)
+= \big[-\cos\theta + \tfrac13\cos^3\theta\big]_0^\pi = \tfrac43 @@ 
+\htmlClass{new}{\text{mean of } \sin^3 = \tfrac{4}{3\pi} \approx 0.42} @@ divide by the stretch, π
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s turbine">
+A = \pi \times 8^2 \approx 201 \text{ m}^2 @@ the disc
+\tfrac12 \times 1025 \times 201 \times 3^3 \approx 2.78 \text{ MW} @@ at the peak
+\times 0.42 \approx 1.18 \text{ MW} @@ mean through the stream
+\htmlClass{new}{\times \tfrac{16}{27} \approx 0.70 \text{ MW at most}} @@ the slowing limit (14mech4)
+  </pre>
+  <p data-pid="ef6300">Taking the mean speed first, 2/π of the peak, and cubing it gives only 0.72 MW through the disc, about three fifths of the true mean. Stream technique: <b>a turbine of disc area A in a stream whose speed swings as V times a sine passes, on average, ½ρAV³ times 4/(3π), about 0.42, of which it can take at most 16/27; average the cube of the speed, never cube the mean speed.</b></p>
+  <p data-pid="110d92">The peak itself changes through the fortnight between the biggest and smallest tides, and the power goes as its cube: a peak half as fast gives an eighth of the power.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·mech11.2.1</span><span class="ph understand">understand</span>Why must a stream’s power be found from the mean of the cube of its speed and not the cube of its mean speed, and what fraction of the peak power is that mean for a speed that swings as a sine?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21mech113">
+  <h2 class="sthead"><span class="stno">21mech113</span>Warm Water on Top, Cold Water Below</h2>
+  <p data-pid="070241">Sarah’s island sits on a tropical sea. Its surface water is 25 °C all year, and water pumped up a pipe from 1000 m down is 5 °C. A plant boils a working fluid with the warm water, runs a turbine, and condenses the fluid with the cold water.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s plant">
+T_h = 298 \text{ K},\ \ T_c = 278 \text{ K} @@ kelvins, always
+1 - \tfrac{278}{298} \approx 0.067 @@ the cap (14phys52)
+1 - \sqrt{\tfrac{278}{298}} \approx 0.034 @@ the most-power share (14phys53)
+\htmlClass{new}{\text{heat in per MW of work} \approx 29 \text{ MW}} @@ one over the share
+  </pre>
+  <p data-pid="3e8a76">Heat reaches the fluid through the walls of an exchanger, so the most-power share of 14phys53, about half the cap, is the fairer guide. Each second, the warm water gives up its flow times its specific heat, about 4000 J per kilogram per kelvin, times the cooling allowed (14phys55). Say the warm water is cooled by 3 K, and the cold water warmed by 3 K.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the water for 1 MW">
+\tfrac{29 \times 10^6}{4000 \times 3} \approx 2400 \text{ kg/s} @@ warm water
+\tfrac{28 \times 10^6}{4000 \times 3} \approx 2400 \text{ kg/s} @@ cold water, carrying the rest away
+\htmlClass{new}{\text{about } 2.4 \text{ m}^3 \text{ each second, of each}} @@ pumps take part of the output
+  </pre>
+  <p data-pid="c5d027">Sea-heat technique: <b>between warm surface water and cold deep water the share of heat that becomes work is capped by one less the cold over the warm temperature in kelvins, and in practice is nearer half that; each unit of work then needs one over the share in heat, carried by a flow of that heat over the specific heat times the cooling allowed, of warm water and nearly as much cold.</b> Pumping that cold water up a long pipe uses a good part of what the turbine makes, so the plant sells less than it works.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·mech11.3.1</span><span class="ph understand">understand</span>Why does a plant working between warm and cold sea water need such large flows of water for each unit of power, and why are the temperatures taken in kelvins?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21mech114">
+  <h2 class="sthead"><span class="stno">21mech114</span>How Hard a Tug Pulls Standing Still</h2>
+  <p data-pid="c55923">Terry’s harbour tug is tied by a line to a strong post on the quay, and runs its engine up to 1500 kW at the propeller, which is 2.4 m across. A gauge in the line reads its pull. The tug does not move.</p>
+  <p data-pid="8d4945">Force times speed is the useful power (13mech2), and at the post the speed is zero, so none of the power is useful: all of it goes into the jet of water thrown back. That is 14mech33’s disc held still: the thrust is 2ρAv² and the power spent Tv, where v is the speed through the disc. Take v out between them.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the pull at the post">
+v = \sqrt{\tfrac{T}{2\rho A}},\ \ P = Tv @@ the disc held still (14mech33)
+T^3 = 2\rho A P^2 @@ cube both sides of P² = T³/(2ρA)
+A = \pi \times 1.2^2 \approx 4.52 \text{ m}^2 @@ 
+T^3 \approx 2 \times 1025 \times 4.52 \times (1.5 \times 10^6)^2 @@ 
+\htmlClass{new}{T \approx 275 \text{ kN} \approx 28 \text{ tonnes}} @@ the weight of 28 tonnes
+  </pre>
+  <p data-pid="f80276">Bollard technique: <b>a propeller of disc area A held still with power P throws back a jet whose pull is at most the cube root of 2ρAP²; the pull grows only as power to the two thirds, so a larger disc, or a duct round it (14mech33), gives more pull from the same power.</b></p>
+<div class="eqline c6" data-tex="T \le \sqrt[3]{2\rho A P^2}"></div>
+  <p data-pid="56e6ae">Doubling the power gives 2 to the two thirds, about 1.59 times the pull. A duct gives about 1.26 times, 35 tonnes here. A real tug falls short of the bare-disc figure, since its blades also spin the water round and rub it. Pull at the post is quoted as the weight of so many tonnes, each about 9.8 kN.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·mech11.4.1</span><span class="ph understand">understand</span>Why is none of a tug’s power useful while it is tied to a post, and how does its pull grow with the power and the size of its propeller?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21mech115">
+  <h2 class="sthead"><span class="stno">21mech115</span>Holding a Ship Against Wind and Stream</h2>
+  <p data-pid="fff892">Mike is planning how many tugs must hold a ship side-on at a berth. The wind blows at 15 m/s against 2000 m² of hull and decks above the water, and a stream of 1 m/s runs against 1500 m² below. Each push is ½ρ times the area times the square of the speed times a number found by testing (14mech34); for a flat side across the flow, take that number as about 1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the pushes on the ship">
+\text{wind: } \tfrac12 \times 1.2 \times 2000 \times 15^2 \approx 270 \text{ kN} @@ air
+\text{stream: } \tfrac12 \times 1025 \times 1500 \times 1^2 \approx 769 \text{ kN} @@ water
+\text{total} \approx 1040 \text{ kN} \approx 106 \text{ tonnes} @@ 
+\htmlClass{new}{\text{four tugs of } 28 \text{: } 112;\ \text{five: } 140} @@ five, for a margin
+  </pre>
+  <p data-pid="acd2d8">The slow stream pushes nearly three times as hard as the strong wind, because water is about 850 times as dense as air. Both pushes go as the square of the speed: a stream twice as fast pushes four times as hard. Holding technique: <b>the pull to hold a ship is the sum of the wind’s and the stream’s pushes, each ½ρ times a tested number times the side area facing the flow times the speed squared; set it against the tugs’ pulls at the post, with a margin.</b></p>
+<div class="eqline c6" data-tex="F = \tfrac12 \rho_{\text{air}} C A_{\text{air}} u^2 + \tfrac12 \rho_{\text{sea}} C A_{\text{sea}} w^2"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·mech11.5.1</span><span class="ph understand">understand</span>How is the pull needed to hold a ship side-on to wind and stream found, and why can a slow stream matter more than a strong wind?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21mech116">
+  <h2 class="sthead"><span class="stno">21mech116</span>Moves to Watch Out For</h2>
+  <p data-pid="2c441e">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{barrage energy} \propto \text{range}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the water is deeper and falls farther, so the energy goes as the square of the range (21mech111)
+\text{stream power from the mean speed cubed}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; cube first, then average: the mean of the cube is larger (21mech112)
+\text{share} = 1 - \tfrac{5}{25}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the cap needs kelvins, not degrees Celsius (21mech113)
+P = Tv,\ v = 0,\ \text{so the pull is endless}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; at the post the power goes into the jet, and the pull is the cube root of 2ρAP² (21mech114)
+\text{twice the power, twice the pull}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the pull grows as power to the two thirds (21mech114)
+\text{the faster wind matters more than the slow stream}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; water is about 850 times as dense as air (21mech115)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·mech11.6.1</span><span class="ph understand">understand</span>Which moves above average or scale a quantity in the wrong order or by the wrong power, and what does the correct order give?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">21·mech11.7.1</span><span class="tagq">do</span>Choose a bay and a tide range of your own and find the energy of one emptying through a barrage, and the mean power over a tide.</div>
+  <div class="chq"><span class="chid">21·mech11.7.2</span><span class="tagq">make</span>Make a table of a stream turbine’s mean power for peak speeds from the smallest tides to the biggest, and say how much of a fortnight’s energy the biggest tides supply.</div>
+  <div class="chq"><span class="chid">21·mech11.7.3</span><span class="tagq">converse</span>A larger propeller gives more pull at the post from the same power. Say whether it also gives more push when the boat is running fast, using the useful share of a disc that moves through the water.</div>
+  <div class="chq"><span class="chid">21·mech11.7.4</span><span class="tagq">edge</span>Find what the warm-and-cold sea plant gives when the surface water cools in winter toward the deep water’s temperature, and at what difference the pumps would use all its work.</div>
+  <div class="chq"><span class="chid">21·mech11.7.5</span><span class="tagq">open</span>How much of the tide’s energy in a channel can a row of turbines take before the stream itself slows and the channel carries less? Say what you would need to know to decide, and why the limit for a lone turbine does not answer it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r21cvl4.html">← 21·cvl4 · how were ancient monuments laid out and raised?</a><a href="r21logi.html">21·logi · where should the depots go, and whom should they serve? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="573f63">A wall across a bay with turbines is a <b>tidal barrage</b>, and making power on the falling tide only is <b>ebb generation</b>, on both <b>two-way generation</b>; the basin energy is the <b>potential energy</b> of the <b>tidal prism</b>. A turbine in a tidal stream is a <b>tidal stream generator</b>, the power through its disc the <b>kinetic power</b> or <b>power density</b> of the flow, and 16/27 the <b>Betz limit</b>. The biggest and smallest tides are <b>spring</b> and <b>neap</b> tides. Working between warm and cold sea water is <b>ocean thermal energy conversion</b> (OTEC), in a <b>closed cycle</b> when a fluid such as ammonia is boiled, and in an <b>open cycle</b> when sea water itself is boiled at low pressure; the cap is the <b>Carnot efficiency</b> and the most-power share the <b>Curzon-Ahlborn efficiency</b>. The pull of a tug tied to a post is its <b>bollard pull</b>, the post a <b>bollard</b>, the disc sum <b>actuator disc</b> or <b>momentum theory</b>, and a duct a <b>Kort nozzle</b>. The tested number is the <b>drag coefficient</b>, and the pushes on a moored ship are <b>wind loads</b> and <b>current loads</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="c38201">Tide mills worked on European coasts from the Middle Ages. The Rance barrage in France opened in 1966 with 240 MW of turbines; the Sihwa Lake plant in South Korea, of 254 MW, opened in 2011. The SeaGen turbine in Strangford Lough, Northern Ireland, with two rotors of 16 m, was the first large tidal stream generator on the grid, in 2008. Jacques-Arsène d’Arsonval proposed power from warm and cold sea water in 1881, and his student Georges Claude built a small plant in Cuba in 1930. William Rankine and Robert Froude set out the disc sum for propellers in the 1860s and 1880s; Ludwig Kort patented the ducted propeller in the 1930s; Albert Betz found the 16/27 limit in 1919.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

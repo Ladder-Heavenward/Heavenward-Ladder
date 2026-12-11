@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>21·cvl · How Do You Peg Out a Curve and a Closed Loop?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r21meas2.html">← 21·meas2 how do you find a flaw without cutting?</a><a href="r21eng3.html">next: 21·eng3 what angle should an edge be? →</a></p>
+  <div class="tags"><span class="tag cvl">21·cvl · civil engineering</span></div>
+  <h1>How Do You Peg Out a Curve and a Closed Loop?</h1>
+  <p data-pid="cd102a">How do you peg out a curve and a closed loop? Before a road is built, someone walks the ground with a tape, a compass or a telescope and turns it into numbers; then someone walks it again and turns numbers back into pegs. This page maps a field with a tape alone and on a drawing board, reads heights from a slope angle with 21c3’s tangent, turns a loop of bearings into 21nav4’s east and north parts and shares out its gap by length, reads distance off a staff between two hairs, fixes a point from three known marks with 21q2’s same-arc angles, and pegs out a road’s bend, its easing curve and its crest with 21j3’s arcs and rung 16’s areas. It ends on a skating oval where two skaters in different lanes skate the same lap.</p>
+  <p class="gesture" data-pid="28eb32">Measure in one direction, check in another. A loop that comes home, a line that ends on a known mark, a tie line that matches the drawing: each check turns a pile of readings into a gap, and a gap small enough is shared out, while one too large sends you back to the field. Setting out runs the sums backwards: from the radius and the turn, work out the angle and the length that put each peg where the curve must be.</p>
+</header>
+
+<section class="class step" data-step="21cvl1">
+  <h2 class="sthead"><span class="stno">21cvl1</span>A Field Mapped With a Tape</h2>
+  <p data-pid="548f64">Terry must map a pond beside a straight hedge. He has a tape and a few ranging poles, and no instrument that reads an angle. He runs the tape along the hedge from A to B, 100 m, and every 20 m he swings a second tape out square to the first until it touches the water’s edge.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s offsets">
+\text{along}:\ 0,\ 20,\ 40,\ 60,\ 80,\ 100 @@ metres from A
+\text{out}:\ 0,\ 8,\ 12,\ 11,\ 6,\ 0 @@ square offsets to the edge
+20\big(\tfrac02 + 8 + 12 + 11 + 6 + \tfrac02\big) @@ slanted tops (16j1)
+\htmlClass{new}{= 740 \text{ m}^2} @@ between hedge and water
+  </pre>
+  <p data-pid="0b275c">He finds each square corner with the tape alone: 3 m along the line, 4 m out, and the diagonal must read 5 m, by the right-triangle technique run backwards (18a4). From here on, an <i>offset</i> is a distance measured square off a measured line, and a <i>check line</i> is a length measured on the ground that is not needed for the drawing, only to test it.</p>
+  <p data-pid="29c047">Offset technique: <b>run straight measured lines through the site, fix each feature by its distance along a line and its square offset from it, and measure check lines that the finished drawing must match; the area between a line and a boundary is the strip sum of its offsets.</b> A larger field is cut into triangles whose three sides are all taped, so that its shape is fixed with no angle read at all (20f4), and a check line across each triangle catches a misread length.</p>
+<div class="eqline c6" data-tex="\text{area} \approx \text{step} \times \big(\tfrac{o_0}{2} + o_1 + \cdots + \tfrac{o_n}{2}\big)"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·cvl.1.1</span><span class="ph understand">understand</span>How does a survey with a tape alone fix each feature, and how is the area between the measured line and the boundary found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21cvl2">
+  <h2 class="sthead"><span class="stno">21cvl2</span>A Map Drawn on the Spot</h2>
+  <p data-pid="00bb52">Claire maps a park with a drawing board on legs. Over a peg P she levels the board and pins a sheet of paper, marking p for the peg. She lays a ruler with sights on its edge through p, aims it at a corner of the pond, and draws a ray. Then she tapes the distance and marks it on the ray at 1 to 500.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one ray">
+40 \text{ m} \div 500 = 0.08 \text{ m} @@ scale (18nav2)
+\htmlClass{new}{8 \text{ cm along the ray}} @@ the corner, drawn
+  </pre>
+  <p data-pid="7c8ddf">For a tree across the water she cannot tape, she walks to a second peg Q, tapes PQ, draws it, sets the board over Q, and turns the board until the drawn line qp points back at P. Now every line on the paper lies along its line on the ground. A ray from q to the tree crosses the ray drawn from p, and the crossing is the tree: 18nav4’s surveyor’s triangle, drawn instead of worked.</p>
+  <p data-pid="08e950">From here on, <i>setting the board</i> is turning it until a drawn line lies along the ground line it stands for. Drawing-board technique: <b>a level board that is set before each sighting is a map being made: each sight drawn as a ray is a direction carried to scale, a taped distance along it fixes a point, and rays from the two ends of a measured base fix a point that cannot be reached.</b> A board set wrongly turns every ray by the same error, so a third ray to a known point is the check.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·cvl.2.1</span><span class="ph understand">understand</span>Why must the board be set before each ray is drawn, and how do rays from two stations fix a point that cannot be reached?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21cvl3">
+  <h2 class="sthead"><span class="stno">21cvl3</span>Heights From a Slope Angle</h2>
+  <p data-pid="91af66">Jean stands on level ground 30 m from a mast and sights its top through a hand tube with a bubble and an angle scale. It reads 35° up. She sights the foot: 3° down. Her eye’s height does not matter, because the two sights add.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the mast">
+30\tan 35^\circ \approx 30 \times 0.700 = 21.0 @@ top above the eye (21c3)
+30\tan 3^\circ \approx 30 \times 0.052 = 1.6 @@ eye above the foot
+\htmlClass{new}{21.0 + 1.6 = 22.6 \text{ m}} @@ the mast
+  </pre>
+  <p data-pid="29fb71">Height technique: <b>the height of a point above the eye is the level distance to it times the tangent of the angle up to it; a point below the eye adds the level distance times the tangent of the angle down; a distance taped along sloping ground at angle θ is first cut to its level part by the factor cos θ.</b> The older cross staff does the same by similar triangles (18f7): slide a cross piece along a staff until its two ends just cover top and foot, and the height over the distance is the cross piece over its distance from the eye.</p>
+<div class="eqline c6" data-tex="\text{height} = d\,(\tan\theta_{\text{up}} + \tan\theta_{\text{down}})"></div>
+  <p data-pid="2afb1e">Over long sights the curve of the earth and the bending of the line of sight in air both matter; they wait for 23·nav, as 8nav2 said.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·cvl.3.1</span><span class="ph understand">understand</span>How is a height found from a slope angle and a level distance, and what changes when the foot of the object is below the eye?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21cvl4">
+  <h2 class="sthead"><span class="stno">21cvl4</span>A Loop of Bearings Becomes Coordinates</h2>
+  <p data-pid="5b8194">Randy walks round a field with a compass and a tape, from corner A back to A. Each leg has a length and a bearing, measured from north turning toward east. As in 21nav4’s reckoning, each leg goes d sin θ east and d cos θ north.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s legs">
+AB:\ 120.0,\ 030^\circ \to (60.00,\ 103.92) @@ east, north (21nav4)
+BC:\ 90.0,\ 120^\circ \to (77.94,\ -45.00) @@ 
+CD:\ 130.0,\ 220^\circ \to (-83.56,\ -99.59) @@ 
+DA:\ 68.0,\ 307^\circ \to (-54.31,\ 40.92) @@ 
+\htmlClass{new}{\text{sums}:\ (0.07,\ 0.26)} @@ not quite home
+  </pre>
+  <p data-pid="c517a2">From here on, a <i>loop survey</i> is a chain of measured legs that returns to its start, or ends on a known point. Loop technique: <b>turn each leg of a loop into its east part and its north part; round a closed loop both columns must add to nothing, and what they add to instead is the loop’s gap.</b> With a telescope that reads angles, first check the corners: the inside angles of a loop of n sides add to n − 2 half turns (18f), and any excess is shared equally among the corners before the bearings are worked.</p>
+  <p data-pid="05007a">A compass needle can be pulled aside by iron near one corner. So Randy reads each leg forward from its start and backward from its end; the two bearings must differ by 180°, and a corner where they do not is a corner with local iron.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·cvl.4.1</span><span class="ph understand">understand</span>How does a leg’s length and bearing become its east and north parts, and what must those parts add to round a closed loop?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21cvl5">
+  <h2 class="sthead"><span class="stno">21cvl5</span>Sharing the Gap by Length</h2>
+  <p data-pid="b59d1a">Randy’s loop misses by 0.07 m east and 0.26 m north over 408 m of legs. The gap is about 0.27 m, or 1 part in about 1500 of the distance walked, good enough for a compass and a tape. He shares it out as 8nav2 shared a levelling gap: by distance, but now in two directions at once.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the corrections">
+\sqrt{0.07^2 + 0.26^2} \approx 0.27 \text{ m} @@ the gap (18a2)
+AB:\ -0.07 \cdot \tfrac{120}{408},\ -0.26 \cdot \tfrac{120}{408} @@ −0.02 east, −0.08 north
+B \approx (59.98,\ 103.85) @@ corrected
+C \approx (137.90,\ 58.79) @@ 
+D \approx (54.32,\ -40.88) @@ and A at (0, 0) again
+  </pre>
+  <p data-pid="d347a6">Gap-sharing technique: <b>if the loop’s gap over the length of the loop is within the allowance, take from each leg’s east part the east gap times the leg’s length over the loop’s length, and the same for the north part; then the corrected corners close, and 18g5’s area round the corners gives the area inside.</b> Sharing by length assumes each metre walked brings the same chance of error, in any direction.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the field’s area">
+\tfrac12\,\big|\textstyle\sum (x_i y_{i+1} - x_{i+1} y_i)\big| @@ round the corners (18g5)
+\htmlClass{new}{\approx 9810 \text{ m}^2} @@ just under a hectare
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·cvl.5.1</span><span class="ph understand">understand</span>How is the gap of a closed loop shared among its legs, and why by each leg’s length?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21cvl6">
+  <h2 class="sthead"><span class="stno">21cvl6</span>Distance Read Between Two Hairs</h2>
+  <p data-pid="e79941">Sarah’s levelling telescope has two short extra hairs, one above and one below the middle hair. Sighted on an upright staff, they cut off a stretch of it. The hairs are spaced so that the stretch, in metres, times 100 is the distance to the staff: two similar triangles with their tip at the telescope (18f7).</p>
+  <pre class="lines" data-k="ember" data-label="this page: a level sight">
+\text{upper } 2.115,\ \text{lower } 1.505 @@ staff readings, m
+100 \times 0.610 = 61.0 \text{ m} @@ the distance
+  </pre>
+  <p data-pid="e316d2">On a hill the sight tilts up by θ, but the staff is held upright. The stretch cut off square to the sight is s cos θ, so the distance along the sight is 100 s cos θ. Its level part and its rise follow from cos and sin again.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a tilted sight">
+s = 1.250,\ \theta = 8^\circ @@ 
+L = 100 s\cos\theta \approx 123.78 @@ along the sight
+D = 100 s\cos^2\theta \approx 122.58 @@ level distance
+V = 50 s\sin 2\theta \approx 17.23 @@ rise, by the double (21d4)
+  </pre>
+  <p data-pid="8511ee">Two-hair technique: <b>the stretch of an upright staff seen between two fixed hairs, times the telescope’s constant, is the distance along the sight; on a sight tilted by θ the level distance is that constant times the stretch times cos² θ, and the rise is half the constant times the stretch times sin 2θ.</b> Add the telescope’s height and take away the middle hair’s reading, and the rise becomes the height of the ground at the staff.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·cvl.6.1</span><span class="ph understand">understand</span>Why does the stretch of staff read between two hairs give a distance, and how is it corrected when the sight is tilted?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21cvl7">
+  <h2 class="sthead"><span class="stno">21cvl7</span>A Point Fixed From Three Known Marks</h2>
+  <p data-pid="8d78f8">Mike stands at an unknown place P with a telescope that reads angles, and can see three marks A, B and C whose places are known. He cannot reach them. He reads the angle APB and the angle BPC, each on both faces and averaged (8nav5).</p>
+  <p data-pid="a73fec">Every point that sees A and B at the same angle lies on one arc through A and B, by the same-arc technique (21q2). So the first angle puts Mike on one circle through A and B, and the second puts him on one circle through B and C. The circles meet at B and at one other point: P.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one circle">
+A = (0, 0),\ B = (200, 0),\ \angle APB = 60^\circ @@ 
+AB = 2r\sin 60^\circ @@ rim-half-centre (21q1): the centre sees 120°
+\htmlClass{new}{r = \tfrac{200}{2\sin 60^\circ} \approx 115.5} @@ centre on the line square to AB at its middle
+  </pre>
+  <p data-pid="77e544">Three-mark technique: <b>at an unknown point, the angle between two known marks puts it on a circle through them, and a second angle to a third mark puts it on a second circle; the two circles share one mark and meet again at the point. If the point lies on the circle through all three marks, the two circles are the same and nothing is fixed.</b> Near that circle the fix is weak, so a fourth mark is the check. Sighting from known marks to an unknown point is 18nav4’s surveyor’s triangle; this is the same job done from the other end.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·cvl.7.1</span><span class="ph understand">understand</span>Why does the angle between two known marks place the observer on a circle, and when do three marks fail to fix the observer?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21cvl8">
+  <h2 class="sthead"><span class="stno">21cvl8</span>Pegging Out a Circular Bend</h2>
+  <p data-pid="6de183">Evita sets out a road where two straights meet at a point I and the second turns 40° from the first. The bend is a circle of radius 300 m that touches both straights. It starts and ends equally far from I.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the bend">
+\Delta = 40^\circ \approx 0.6981 \text{ rad} @@ 21j
+T = R\tan\tfrac{\Delta}{2} = 300\tan 20^\circ \approx 109.19 @@ from I to each end
+L = R\Delta \approx 209.44 \text{ m} @@ along the bend (21j3)
+  </pre>
+  <p data-pid="add839">The radii to the two ends are square to the straights, so the angle at the centre is the turn Δ, and half of it, with R and T, makes a right triangle. To peg the curve she stands at its start, sighting along the first straight. A chord to the point s along the arc takes s/R at the centre, and the angle between the straight, which touches the circle, and the chord is half that: the rim-half-centre technique (21q1) with the rim point slid to the chord’s end.</p>
+  <pre class="lines" data-k="ember" data-label="this page: pegs every 20 m">
+\delta = \tfrac{20}{2 \times 300} \text{ rad} \approx 1.91^\circ @@ turn off the straight per peg
+2R\sin\delta \approx 19.996 \text{ m} @@ chord from peg to peg
+\htmlClass{new}{\text{peg } k:\ k\delta \text{ off the straight}} @@ each new chord adds δ
+  </pre>
+  <p data-pid="095246">Bend technique: <b>a circle of radius R joining two straights that turn by Δ starts and ends R tan(Δ/2) from where the straights meet and is RΔ long; it is pegged from its start by turning off the straight, for each arc length s, the angle s/(2R), and measuring the chord.</b> Short bends can be pegged instead by offsets square off the straight, R − √(R² − x²) at x along it (18d1). The cut and fill between cross sections along the bend, and where the earth is carried, are 16nav22 and 16nav23’s.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·cvl.8.1</span><span class="ph understand">understand</span>How are the tangent length and the turn off the straight for each peg found from the radius and the turn of the road?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21cvl9">
+  <h2 class="sthead"><span class="stno">21cvl9</span>Easing Into the Bend</h2>
+  <p data-pid="fd5465">Driving off a straight onto a circle, Joy would have to turn the steering wheel at once, and the road’s tilt for the bend (21phys4) would have to appear in a single step. Roads instead put an easing curve between the two, along which the bend grows steadily.</p>
+  <p data-pid="1084b6">From here on, a road’s <i>bend</i> at a point is how fast its direction turns per metre: 0 on a straight, 1/R on a circle of radius R (21j3). On an easing curve of length E the bend grows in step with the distance s from its start, from 0 to 1/R. Its direction is the area under the bend (16c), and for a small direction the offset from the straight is the area under the direction, since sin φ is close to φ (21f3).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the easing curve">
+\text{bend} = \tfrac{s}{RE} @@ grows in step
+\varphi = \int_0^s \tfrac{u}{RE}\,du = \tfrac{s^2}{2RE} @@ the direction (16c)
+y \approx \int_0^s \varphi = \tfrac{s^3}{6RE} @@ offset off the straight
+R = 300,\ E = 60:\ \ \varphi_E = 0.1,\ y_E = 2.0 \text{ m} @@ at the end of the easing
+\htmlClass{new}{y \text{ at } 30 \text{ m} = 0.25 \text{ m}} @@ an eighth: a cube
+  </pre>
+  <p data-pid="3965c0">Easing technique: <b>between a straight and a circle of radius R put a curve of length E whose bend grows in step with distance; it turns through E/(2R) and leaves the straight by about s³/(6RE) at distance s, and the road’s tilt is raised in step along it to the circle’s full tilt.</b> On Evita’s bend at 15 m/s the full tilt has tan α = 15²/(300 × 9.81) ≈ 0.076, about 4.4°.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·cvl.9.1</span><span class="ph understand">understand</span>Why does a road need a stretch whose bend grows steadily between a straight and a circle, and how far does that stretch leave the straight?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21cvl10">
+  <h2 class="sthead"><span class="stno">21cvl10</span>Over the Crest</h2>
+  <p data-pid="f18966">Further on, Evita’s road climbs at 4 in 100 and then falls at 2 in 100. A sharp corner at the top would throw a car and hide the road beyond, so the grades are joined by a curve 200 m long whose slope changes by the same amount every metre.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the crest">
+y = 0.04x - \tfrac{0.06}{400}x^2 @@ height above the start
+y^{\prime} = 0.04 - \tfrac{0.06}{200}x @@ slope: 0.04 at 0, −0.02 at 200 (13d)
+y^{\prime} = 0 \text{ at } x \approx 133.3 @@ the top
+\htmlClass{new}{y \approx 2.67 \text{ m}} @@ above the start
+  </pre>
+  <p data-pid="88a7e9">Crest technique: <b>two grades g₁ and g₂ are joined over a length L by the curve y = g₁x + (g₂ − g₁)x²/(2L), whose slope changes by equal amounts in equal distances; its top or bottom is where its slope is zero, at x = g₁L/(g₁ − g₂).</b> Its drop below the first grade grows as the square of the distance, so pegs are set by offsets from the grade line, a quarter as much at half the distance. A sag in a valley is the same curve turned over.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·cvl.10.1</span><span class="ph understand">understand</span>Why is a crest or a sag in a road drawn as a curve whose slope changes steadily, and how is its highest or lowest point found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21cvl11">
+  <h2 class="sthead"><span class="stno">21cvl11</span>A Skating Oval</h2>
+  <p data-pid="e459d4">Mike lays out a skating oval for two skaters racing side by side: two straights and two half circles, with an inner lane and an outer lane 4 m wide. On the inner lane’s racing line the half circles have radius 26 m, so the outer lane’s have 30 m.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the lap">
+\text{inner whole lap} = 2S + 2\pi \cdot 26 @@ S: one straight
+\text{outer whole lap} = 2S + 2\pi \cdot 30 @@ 
+\text{difference} = 2\pi \cdot 4 \approx 25.1 \text{ m} @@ far too much to ignore
+  </pre>
+  <p data-pid="c33508">So on one straight each lap the skaters swap lanes. Each then skates one inner half circle and one outer half circle every lap, and both laps are equal. Mike sets the straight for a lap of 400 m. The swap runs on a slant across the lane width, a long thin right triangle (18a4), and adds the same small amount to both skaters.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the straight">
+2S + \pi(26 + 30) = 400 @@ one bend of each
+S \approx 112.04 \text{ m} @@ 
+\htmlClass{new}{\sqrt{112.04^2 + 4^2} - 112.04 \approx 0.07} @@ the swap’s extra, for both
+  </pre>
+  <p data-pid="da3e8b">Lane-swap technique: <b>a lap of two straights and two half circles is twice the straight plus π times the radius run on each bend; skaters who swap lanes once a lap each run one inner and one outer bend, so their laps are equal, and the slant of the swap adds the same to both.</b> They start at different points so that each covers the race distance.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·cvl.11.1</span><span class="ph understand">understand</span>Why do two skaters who swap lanes once a lap skate the same distance, and how much longer is the outer lane’s lap without the swap?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21cvl12">
+  <h2 class="sthead"><span class="stno">21cvl12</span>Moves to Watch Out For</h2>
+  <p data-pid="47d9b6">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{share the gap equally among the legs}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it closes the loop, but a long leg gathers more error than a short one; share by length (21cvl5)
+\text{height} = d\sin\theta \text{ for a level distance } d\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; with the level distance the height is d tan θ; the sine needs the distance along the sight (21cvl3)
+\text{turn off the straight} = \tfrac{s}{R}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; that is the angle at the centre; the angle off the touching straight is half of it, s/(2R) (21cvl8)
+T = R\tan\Delta\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the right triangle has half the turn at the centre: R tan(Δ/2) (21cvl8)
+\text{level distance} = 100s \text{ on a tilted sight}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; tilt cuts it twice: 100 s cos² θ (21cvl6)
+\text{straight joined directly to the circle}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it can be built, but the steering and the tilt must jump at once; ease in (21cvl9)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·cvl.12.1</span><span class="ph understand">understand</span>Which move above uses the angle at the centre where the angle off the touching straight is needed, and how is it put right?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">21·cvl.13.1</span><span class="tagq">do</span>Peg out a circular bend between two straights of your choosing: find where it starts and ends, how long it is, and the turn off the straight for each peg.</div>
+  <div class="chq"><span class="chid">21·cvl.13.2</span><span class="tagq">make</span>Make a closed loop of four or five legs round a yard with a compass and a tape, find its gap, share the gap by length, and find the area inside.</div>
+  <div class="chq"><span class="chid">21·cvl.13.3</span><span class="tagq">converse</span>Sharing a gap by length assumes error grows with distance walked. Describe field work in which sharing it equally per corner, or by some other rule, would be the better choice, and say why.</div>
+  <div class="chq"><span class="chid">21·cvl.13.4</span><span class="tagq">edge</span>Three known marks fail to fix a point that lies on the circle through all three. Describe what happens to the two circles as the observer comes near that circle, and how a fourth mark helps.</div>
+  <div class="chq"><span class="chid">21·cvl.13.5</span><span class="tagq">open</span>Engineers still weigh different easing curves, with the bend growing in other ways than in step with distance. Propose a rule of your own for how the bend should grow, and say what a driver would feel differently along it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r21meas2.html">← 21·meas2 · how do you find a flaw without cutting?</a><a href="r21eng3.html">21·eng3 · what angle should an edge be? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="3a2630">A survey by tape alone is a <b>chain survey</b>, its measured line a <b>chain line</b>, distance along it the <b>chainage</b>, and a check line a <b>check line</b> or <b>tie line</b>; the 3, 4, 5 corner is a builder’s or <b>surveyor’s right angle</b>. The drawing board is a <b>plane table</b>, its sighted ruler an <b>alidade</b>, setting the board <b>orientation</b>, and drawn rays with taped distances <b>radiation</b>. The hand tube with a bubble is an <b>Abney level</b> or <b>clinometer</b>, and the cross staff a <b>Jacob’s staff</b>. A loop survey is a <b>traverse</b>, closed or <b>closed loop</b>; east and north parts are <b>departures</b> and <b>latitudes</b>, the gap the <b>linear misclosure</b>, and the gap over the length the <b>relative precision</b>. Sharing by length is the <b>Bowditch rule</b> or <b>compass rule</b>; the area from corners is the <b>coordinate method</b>. Reading distance between two hairs is <b>tacheometry</b> by <b>stadia</b>, with <b>stadia hairs</b> and a <b>multiplying constant</b> of 100. Fixing a point from known marks by angles measured at it is <b>resection</b>, the <b>three-point problem</b> or <b>Snellius-Pothenot problem</b>, and the circle through the three marks the <b>danger circle</b>; sighting from the known marks is <b>intersection</b>. Where the straights meet is the <b>intersection point</b>, T the <b>tangent length</b>, and pegging by turned angles <b>Rankine’s method of deflection angles</b>. The bend is <b>curvature</b>, the easing curve a <b>transition curve</b>, <b>clothoid</b> or <b>Euler spiral</b>, its small-angle form the <b>cubic parabola</b>, and the road’s tilt <b>superelevation</b> or <b>cant</b>. The crest curve is a <b>vertical curve</b>, a parabola, at a <b>crest</b> or a <b>sag</b>. The skaters’ oval is a <b>speed skating rink</b> and the lane swap the <b>crossing straight</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="5bb8a9">Levi ben Gershon described the cross staff in the early 1300s, and the plane table was in use in Europe by the later 1500s, with Johannes Praetorius often named for it. Willebrord Snellius solved the three-point problem in 1617, and Laurent Pothenot again in 1692. James Watt fitted stadia hairs to a telescope about 1771, and Ignazio Porro built a telescope for distance reading in the 1830s. Nathaniel Bowditch gave the sharing rule in 1807 in answer to a prize question. William John Macquorn Rankine set out the deflection-angle method for railway curves in the 1800s. Leonhard Euler studied the spiral whose bend grows with length in 1744; railway engineers took up transition curves in the later 1800s. William de Wiveleslie Abney’s hand level dates from the later 1800s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

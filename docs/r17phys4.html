@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·phys4 · Why Do Photographers Count in Stops?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17phys3.html">← 17·phys3 how do you add up loud sounds?</a><a href="r17phys5.html">next: 17·phys5 how bright is a star, really? →</a></p>
+  <div class="tags"><span class="tag phys">17·phys4 · physics</span></div>
+  <h1>Why Do Photographers Count in Stops?</h1>
+  <p data-pid="c39578">Why do photographers count in stops? 8phys61 found that a film answers to its exposure, brightness times time, and counted one stop as one doubling. Everything that sets an exposure multiplies it: a filter lets through a fraction, a smaller hole lets through a fraction, a dull month gives a fraction of the light, a slower film needs a multiple. Rung 17’s logarithms turn every one of those multiplications into adding, and that is why a photographer counts in stops, and a darkroom counts in the darkness of 8phys62, which this page now builds as a log. The page works filters, the holes of a lens, a slide rule for daylight, the film’s curve on log axes, a chart of known greys, the flaws that the curve and stray light explain, and two prints made with iron and chromium in place of silver.</p>
+  <p class="gesture" data-pid="8da7ba">Turn each fraction of light into stops with the log to base 2, or into darkness with the log to base 10, and add. Read a film by drawing its darkness against the log of its exposure: the slope is its contrast and the length of the straight part is how many stops it holds. When a picture goes wrong, ask where on that curve, or along what stray path of light or developer, the fault was made.</p>
+</header>
+
+<section class="class step" data-step="17phys41">
+  <h2 class="sthead"><span class="stno">17phys41</span>A Filter’s Stops and Its Darkness</h2>
+  <p data-pid="644a9d">Jean wants a waterfall to look like smooth silk. That needs the shutter open for a whole second, but in daylight her meter asks for a hundred and twenty fifth of a second. She screws a grey glass over the lens that lets through only a small fraction of the light, the same fraction of every colour.</p>
+  <p data-pid="487bd2">From here on, a filter’s <i>pass fraction</i> is the share of the light that gets through it, T, a number between 0 and 1, and its <i>stops</i> are the doublings of exposure needed to make up for it. Its <i>darkness</i> is 8phys62’s meter reading, which is the log to base 10 of one over T. Because a log of a quotient flips sign (17c), both are positive.</p>
+  <pre class="lines" data-k="ember" data-label="any filter with pass fraction T">
+\text{stops} = \log_2 \tfrac{1}{T} @@ doublings to make up (17g4)
+\text{darkness} = \log_{10} \tfrac{1}{T} @@ 8phys62’s meter reading
+\htmlClass{new}{\text{stops} = \tfrac{\text{darkness}}{\log_{10} 2} \approx \tfrac{\text{darkness}}{0.301}} @@ change of base (17h1)
+  </pre>
+  <p data-pid="3c6c70">This is why 8phys62 found 0.3 more darkness for every halving: the log to base 10 of 2 is 0.301. Jean needs 125 times the time, which is about 7 stops, so she needs a filter of darkness about 2.1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the waterfall">
+\log_2 125 = \tfrac{\ln 125}{\ln 2} \approx 6.97 @@ about 7 stops
+\htmlClass{new}{\log_{10} 125 \approx 2.10} @@ the filter’s darkness
+  </pre>
+  <p data-pid="214d32">Filter technique: <b>a filter that passes the fraction T of the light costs log₂(1/T) stops and has darkness log₁₀(1/T); the exposure time must be multiplied by 1/T to make up, and the stops are the darkness over 0.301.</b> A filter sold as darkness 3.0 passes a thousandth and costs about 10 stops.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys4.1.1</span><span class="ph understand">understand</span>How are a filter’s stops and its darkness found from its pass fraction, and how is either one turned into the other?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17phys42">
+  <h2 class="sthead"><span class="stno">17phys42</span>Stacked and Graded Filters</h2>
+  <p data-pid="17b029">Jean has no filter of darkness 2.1, but she has one of 0.9 and one of 0.6, and a third that is clear at the bottom and grey at the top. She stacks the first two. Light that gets through the first meets the second, which passes its own share of what is left, so the pass fractions multiply.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two filters stacked">
+T = T_1 T_2 @@ a share of a share
+\log_{10} \tfrac{1}{T} = \log_{10} \tfrac{1}{T_1} + \log_{10} \tfrac{1}{T_2} @@ log of a product (17c)
+0.9 + 0.6 = 1.5 @@ darknesses add
+\htmlClass{new}{1.5 \div 0.301 \approx 5 \text{ stops}} @@ the stack passes about a thirty second
+  </pre>
+  <p data-pid="d03f55">From here on, a <i>graded filter</i> is one whose darkness changes across it. Over a lake under a bright sky, the sky may be 3 stops brighter than the land, and 8phys62’s film holds only 4 stops step for step. A graded filter of darkness 0.6 over the sky takes off 2 stops there and nothing below, so sky and land sit 1 stop apart.</p>
+  <p data-pid="c90c8e">Stacking technique: <b>stacked filters multiply their pass fractions, so their darknesses add and their stops add; a filter whose darkness changes across the frame subtracts stops from part of the scene only.</b> Coloured filters work the same way colour by colour: a warm filter has a little darkness in blue and almost none in red, a filter that stops ultraviolet has almost no darkness the eye or film can see, and the filter over a digital sensor that stops infrared is dark only beyond the red.</p>
+<div class="eqline c6" data-tex="\text{stops add} \iff \text{fractions multiply}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys4.2.1</span><span class="ph understand">understand</span>Why do the darknesses of stacked filters add, and what does a filter whose darkness changes across the frame do to a scene?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17phys43">
+  <h2 class="sthead"><span class="stno">17phys43</span>Holes Whose Areas Halve</h2>
+  <p data-pid="aad012">Before lenses had a ring that closes a hole smoothly, a photographer carried a set of thin brass plates, each with a round hole, and slid one into a slot in the lens. Mike’s old lens has a 200 mm focal length (23phys will say what that is; here it is the lens’s length to the film) and plates with holes 25, 17.7 and 12.5 mm across.</p>
+  <p data-pid="86a9ab">Light through a hole goes as its area, which goes as the width squared, as a circle’s area does. So halving the light shrinks the width by √2 (8i). From here on, a hole’s <i>f-number</i> N is the focal length over the hole’s width; the light on the film goes as 1/N², so each step of √2 in N is one stop.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three plates on a 200 mm lens">
+\tfrac{200}{25} = 8,\ \ \tfrac{200}{17.7} \approx 11,\ \ \tfrac{200}{12.5} = 16 @@ their f-numbers
+\pi (12.5)^2 \approx 491,\ \ 246,\ \ 123 \text{ mm}^2 @@ areas, halving each time
+\text{stops from } N_1 \text{ to } N_2 = 2 \log_2 \tfrac{N_2}{N_1} @@ light goes as 1/N²
+\htmlClass{new}{2 \log_2 \tfrac{16}{2.8} \approx 5} @@ f/2.8 to f/16 is 5 stops
+  </pre>
+  <p data-pid="71045c">From here on, a setting’s <i>stop number</i> is log₂(N²/t), with t the time in seconds. Two settings with the same stop number give the same exposure. The old rule for a bright sunny day, f/16 with a time of one over the film’s speed, gives about 15 for a film of speed 125, and so does f/8 at a five hundredth.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the sunny day">
+\log_2 (16^2 \times 125) = \log_2 32000 \approx 15 @@ f/16, a 125th
+\htmlClass{new}{\log_2 (8^2 \times 500) = \log_2 32000} @@ f/8, a 500th: the same
+  </pre>
+  <p data-pid="b85eac">Hole technique: <b>the light a lens passes goes as one over the square of its f-number, so plates whose areas halve have f-numbers in steps of √2; a setting’s exposure is fixed by its stop number log₂(N²/t), and settings with equal stop numbers are interchangeable.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys4.3.1</span><span class="ph understand">understand</span>Why do f-numbers go up in steps of the square root of two, and what makes two settings of hole and time interchangeable?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17phys44">
+  <h2 class="sthead"><span class="stno">17phys44</span>A Slide Rule for Daylight</h2>
+  <p data-pid="a0040e">Before meters, a photographer had to judge the daylight. Randy has a brass slide rule with scales for the month, the hour, how far north he stands, and the plate’s speed. Each scale is marked in logs, as 17h5’s two rulers are, so sliding one against another adds lengths, and adding lengths multiplies factors.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>this page’s scales</th><th>factor on the light</th><th>stops</th></tr>
+    <tr><th>June, noon</th><td>1</td><td>0</td></tr>
+    <tr><th>December, mid afternoon</th><td>1/16</td><td>+4</td></tr>
+    <tr><th>a plate half as fast</th><td>1/2</td><td>+1</td></tr>
+    <tr><th>both together</th><td>1/32</td><td>+5</td></tr>
+  </table></div>
+  <p data-pid="d051ab">If June noon asks for a thirtieth of a second, the December afternoon on the slower plate asks for 2⁵ times that: about a second. The rule did the multiplying by sliding.</p>
+  <p data-pid="fb99b3">Later meters measured the light. A cell of selenium makes a small current in proportion to the light on it, with no battery, and a needle swings in proportion to the current. So the stop marks on its dial stand at 1, 2, 4, 8 and 16 units of swing: crowded at the dim end and spread at the bright. A ring beside the dial is marked in logs, evenly spaced in stops, and turning it lines up every pair of hole and time with the same stop number.</p>
+  <p data-pid="228f20">Meter technique: <b>a meter or calculator that multiplies factors of light puts each factor on a scale marked in logs, so the factors add as lengths; a needle that swings in proportion to the light spaces its stops unevenly, and a log scale beside it spaces them evenly.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys4.4.1</span><span class="ph understand">understand</span>Why are the scales of an exposure calculator marked in logs, and why are the stop marks on a needle meter crowded at one end?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17phys45">
+  <h2 class="sthead"><span class="stno">17phys45</span>The Film’s Curve on Log Axes</h2>
+  <p data-pid="1750a7">Go back to Claire’s test roll in 8phys62. Each frame had one stop more than the one before, so the frames sit at equal steps of log₁₀ of exposure, 0.301 apart. Read across her working range, stops 5 to 9, where the darkness rose 0.30 a stop.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s working range">
+\Delta(\log_{10} E) = 4 \times 0.301 = 1.204 @@ stops 5 to 9
+\Delta(\text{darkness}) = 1.80 - 0.60 = 1.20 @@ from 8phys62’s table
+\htmlClass{new}{\text{slope} = 1.20 \div 1.204 \approx 1.0} @@ her film’s contrast
+  </pre>
+  <p data-pid="08db86">From here on, a film’s <i>curve</i> is its darkness against log₁₀ of its exposure. Its <i>contrast</i> is the slope of the straight part, and its <i>room</i> is the length of the straight part, counted in stops. A film of contrast less than 1 squeezes a scene’s range of light into a smaller range of darkness; a printing paper of contrast more than 1 stretches it back.</p>
+  <p data-pid="1f4aac">Why darkness and not the pass fraction? A developed film is a scatter of tiny black silver grains. If N grains of shadow s land at random on an area A, a point is missed by each with chance 1 − s/A, so by all with chance (1 − s/A)ᴺ, which for a large area is e to the minus Ns/A (17e4). The pass fraction is that chance, so the darkness counts grains.</p>
+  <pre class="lines" data-k="ember" data-label="any film: n grains per unit area, each of shadow s">
+T = \big(1 - \tfrac{s}{A}\big)^N \to e^{-ns} @@ n = N/A (17e4)
+\htmlClass{new}{\text{darkness} = ns\,\log_{10} e \approx 0.434\,ns} @@ darkness goes as the grains
+  </pre>
+  <p data-pid="2162f6">Curve technique: <b>draw darkness against the log of exposure; the slope of the straight part is the contrast and its length in stops is how much of a scene’s range the film holds step for step; darkness itself is proportional to the number of grains per area times each grain’s shadow.</b> A faster film has bigger grains, so fewer of them make the same darkness, and its picture looks coarser.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys4.5.1</span><span class="ph understand">understand</span>What do the slope and the length of the straight part of a film’s curve tell you, and why is darkness the natural measure of developed grains?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17phys46">
+  <h2 class="sthead"><span class="stno">17phys46</span>Checking Against Known Patches</h2>
+  <p data-pid="885a60">Evita photographs a chart beside her subject: twenty four painted patches whose colours were measured when the chart was made. Its bottom row is six greys of known darkness, 0.05, 0.23, 0.44, 0.70, 1.05 and 1.50, chosen as equal steps of how light they look, not equal steps of darkness.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>grey</th><th>chart darkness</th><th>this page’s print</th><th>step on print over step on chart</th></tr>
+    <tr><th>1</th><td>0.05</td><td>0.08</td><td></td></tr>
+    <tr><th>2</th><td>0.23</td><td>0.24</td><td>0.89</td></tr>
+    <tr><th>3</th><td>0.44</td><td>0.45</td><td>1.00</td></tr>
+    <tr><th>4</th><td>0.70</td><td>0.72</td><td>1.04</td></tr>
+    <tr><th>5</th><td>1.05</td><td>1.05</td><td>0.94</td></tr>
+    <tr><th>6</th><td>1.50</td><td>1.30</td><td>0.56</td></tr>
+  </table></div>
+  <p data-pid="255a37">The middle greys come through step for step; the darkest step is squeezed to about half. The print has reached the shoulder of the paper’s curve, so detail in the deepest shadows is lost. That is footing 5’s curve for the whole chain of film, lens and paper, read in one picture.</p>
+  <p data-pid="e3bf87">Now she reads each grey three times, through a red, a green and a blue filter. A true grey gives the same darkness all three ways. If her greys read 0.10 more in blue than in red, the light had a cast, and footing 2 says how to undo it: a filter of darkness 0.10 in the colour that is too strong.</p>
+  <p data-pid="b214f0">Chart technique: <b>photograph patches of known darkness and colour in the scene’s own light; the steps of the result over the steps of the chart give the contrast of the whole chain at each level, and greys that read differently through colour filters measure a cast, in darkness, that a filter of that darkness corrects.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys4.6.1</span><span class="ph understand">understand</span>How do patches of known darkness give the contrast of a whole picture-making chain, and how do colour readings of the greys measure a cast?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17phys47">
+  <h2 class="sthead"><span class="stno">17phys47</span>Flaws Read Off the Curve</h2>
+  <p data-pid="94c984">Terry finds an old roll in a drawer and develops it. The shadows are a muddy grey and the bright parts are fine. A leak of stray light, or the slow work of heat over years, has given every point a small extra exposure F. That adds light, not darkness, so its effect depends on where on the curve each point sits.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a fixed extra exposure F">
+\log_2 \tfrac{F + F}{F} = 1 \text{ stop} @@ a shadow that had only F
+\htmlClass{new}{\log_2 \tfrac{64F + F}{64F} \approx 0.02 \text{ stop}} @@ a bright part six stops up
+  </pre>
+  <p data-pid="21adb2">From here on, <i>fog</i> is darkness that a film gains without the picture’s light. A fixed extra exposure lifts the shadows by whole stops and the bright parts by almost nothing, so fog eats shadow detail first. Chemical fog, from old film or a warm developer, raises 8phys62’s floor instead, the same darkness everywhere.</p>
+  <p data-pid="573985">At the other end, 8phys62’s curve turned over: past the shoulder, more light gave less darkness. The Sun in the frame of a long exposure lands far past that point, so its disc comes out thinner on the negative than the sky round it, and prints as a dark disc in a bright sky.</p>
+  <p data-pid="a378e7">Flaw technique: <b>to explain a wrong darkness, place the fault on the curve: an extra exposure added everywhere acts through the log, lifting shadows by stops and bright parts by little, while a fault that adds darkness raises the floor everywhere alike; parts exposed past the turning point print reversed.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys4.7.1</span><span class="ph understand">understand</span>Why does a small extra exposure spoil the shadows and spare the bright parts, and what happens to a part of a scene exposed past the turning point of the curve?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17phys48">
+  <h2 class="sthead"><span class="stno">17phys48</span>Flaws From Stray Light and Tired Developer</h2>
+  <p data-pid="6243eb">Sarah photographs a street lamp at night, and each lamp has a soft ring round it. Light from the lamp went through the coating, on through the clear base, bounced off the base’s back surface and came back to the coating a little way off. The ring is wider for a thicker base, since the light goes there and back across it. From here on, a <i>backing</i> is a dark layer on the back of the film that soaks up that light; it washes out in the developer.</p>
+  <p data-pid="6c53b1">Her next roll, developed without stirring, shows a thin pale line along every edge where a bright window meets a dark wall. Beside the window’s heavy darkness the developer is used up, and what it leaves behind, which slows developing, spreads a short way sideways into the wall’s thin area. Fresh developer spreads the other way and darkens the window’s edge. Edges come out sharper than they were, with a line along them.</p>
+  <p data-pid="d84cb5">Her photographs of friends by flash show red eyes. The flash enters the open pupil, lights the blood-rich back of the eye, and the light comes back out in a narrow cone aimed at the flash. The cone’s width at the camera grows in proportion to the distance, by similar triangles, and with the pupil’s width. If the lens sits inside the cone, the pupil photographs red. Measuring the cone as an angle is rung 21’s work.</p>
+  <pre class="lines" data-k="ember" data-label="any flash on a camera">
+\tfrac{\text{flash to lens}}{\text{distance}} \text{ small} \Rightarrow \text{red eye} @@ lens inside the cone
+\htmlClass{new}{\text{wider pupil, farther subject: worse}} @@ the cone widens
+  </pre>
+  <p data-pid="c0e515">Stray-path technique: <b>a flaw that sits beside a bright part comes from something travelling sideways: light reflected inside the film, developer and its leavings spreading between dense and thin areas, or light returned along its own path to a lens too near the flash; cut the path, by a backing, by stirring, or by moving the flash away or shrinking the pupil with a first small flash.</b> A soft focus lens uses such a path on purpose, leaving some rays unfocused so that bright parts are wrapped in glow.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys4.8.1</span><span class="ph understand">understand</span>What do halos round bright points, pale lines along edges and red eyes have in common, and how is each one cured?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17phys49">
+  <h2 class="sthead"><span class="stno">17phys49</span>A Print in Iron, and a Print in Chromium</h2>
+  <p data-pid="0de297">Joy lays a fern on paper coated with a yellow mix of an iron salt and a second iron compound, and leaves it in the sun. Where the sun falls the paper turns blue; under the fern it stays yellow. She rinses it in plain water, the yellow washes away, and a white fern stands on deep blue. From here on, a <i>blueprint</i> is a picture made this way.</p>
+  <p data-pid="a18f4f">The iron salt holds iron at +3 (6chem). Light lets its partner in the salt hand the iron one electron. The iron at +2 then meets the second compound, an iron surrounded by six carbon and nitrogen groups, and the pair drop out of solution as a blue solid that water cannot carry away (5chem3’s drop-out pair).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the blueprint’s steps">
+\mathrm{Fe^{3+}} + e^- \to \mathrm{Fe^{2+}} @@ light lets the partner give (6chem)
+\mathrm{Fe^{2+}} + [\mathrm{Fe(CN)_6}]^{3-} \to \mathrm{Fe^{3+}} + [\mathrm{Fe(CN)_6}]^{4-} @@ one electron passes on
+4\,\mathrm{Fe^{3+}} + 3\,[\mathrm{Fe(CN)_6}]^{4-} \to \text{blue solid} @@ charges: +12 and −12
+\htmlClass{new}{\text{unlit salts dissolve: wash out}} @@ nothing to fix but water
+  </pre>
+  <p data-pid="20e6fb">A second old print uses chromium. A dichromate holds chromium at +6 (6chem11). Mixed into gelatin or gum and lit, each chromium takes 3 electrons from the gelatin and ends at +3, and the chromium at +3 ties the gelatin’s long chains to each other. Lit gelatin no longer dissolves in warm water; unlit gelatin, with any colour mixed into it, washes off. Dichromate is poisonous, which is why it is little used now. A home developer made with coffee works by 6chem36’s rule: a giver from the coffee, made able to give by washing soda.</p>
+  <p data-pid="1d68f5">Non-silver technique: <b>any compound that light makes give or take electrons can make a print, if the product is held and the starting material washes away; write the giver’s and taker’s halves to see what changes, check that the charges of the solid balance, and the wash is the fix.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys4.9.1</span><span class="ph understand">understand</span>How does light make a blue picture from iron compounds, and what makes lit gelatin with a dichromate stay while unlit gelatin washes away?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17phys410">
+  <h2 class="sthead"><span class="stno">17phys410</span>Moves to Watch Out For</h2>
+  <p data-pid="9eff1a">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{darkness } 0.9 \text{ on } 0.6 = 0.9 \times 0.6\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; pass fractions multiply, so darknesses add: 1.5 (17phys42)
+f/8 \to f/16 \text{ is one stop}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; light goes as one over the f-number squared: a quarter, two stops (17phys43)
+\text{a steeper film holds more stops}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a steeper slope fills the same darkness in fewer stops (17phys45)
+\text{fog darkens every part alike}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a fixed extra exposure acts through the log: shadows gain stops, bright parts almost none (17phys47)
+\text{more light, always more darkness}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; past the turning point more light gives less darkness (17phys47)
+\text{the blue forms where no light fell}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; light turns iron +3 to +2 first, and only then does the blue form (17phys49)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys4.10.1</span><span class="ph understand">understand</span>Which move above multiplies the darknesses of stacked filters, and what should be added instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·phys4.11.1</span><span class="tagq">do</span>Choose a scene, a film’s room in stops and its contrast, and a target exposure time; pick filters from a set of your own whose darknesses add up to what the scene needs, and give the stop number of your final setting.</div>
+  <div class="chq"><span class="chid">17·phys4.11.2</span><span class="tagq">make</span>Make a slide rule of two paper strips marked in stops, one for hole and one for time, and show that it lines up every pair with the same stop number.</div>
+  <div class="chq"><span class="chid">17·phys4.11.3</span><span class="tagq">converse</span>Stacked filters add their darknesses. Decide whether two filters that together pass a given fraction must each pass a fixed share of it, and say what freedom is left.</div>
+  <div class="chq"><span class="chid">17·phys4.11.4</span><span class="tagq">edge</span>Say what the curve technique gives for a film whose darkness rises by equal steps for equal steps of exposure, not of its log, and whether such a film could have a room counted in stops.</div>
+  <div class="chq"><span class="chid">17·phys4.11.5</span><span class="tagq">open</span>A digital sensor counts light with a nearly straight line, not a curve with a toe and a shoulder. Say what that changes about room and contrast, and what you would test to compare a sensor with a film fairly.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17phys3.html">← 17·phys3 · how do you add up loud sounds?</a><a href="r17phys5.html">17·phys5 · how bright is a star, really? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="0a3707">The pass fraction is the <b>transmittance</b>; its multiplier on exposure time is the <b>filter factor</b>, and darkness is <b>optical density</b>. A grey filter is a <b>neutral-density filter</b>, and the graded one a <b>graduated neutral-density filter</b>; the warm, ultraviolet and infrared ones are a <b>warming filter</b>, a <b>UV filter</b> and an <b>infrared cut-off filter</b>, all <b>photographic filters</b> or <b>optical filters</b>. The brass plates are <b>Waterhouse stops</b>; the f-number is the <b>f-number</b> or <b>f-stop</b>, and the stop number is the <b>exposure value</b>; the sunny-day rule is the <b>sunny 16 rule</b>. The daylight slide rule is an <b>actinograph</b>, a kind of <b>exposure calculator</b>, and the needle meter is a <b>selenium meter</b>, an early <b>light meter</b>. Measuring a film’s curve is <b>sensitometry</b>, reading darkness is <b>densitometry</b>, the curve is the <b>characteristic curve</b> or <b>Hurter and Driffield curve</b>, its slope is <b>gamma</b>, its room is <b>exposure latitude</b>, and the grain count is the <b>Nutting formula</b>; the coarse look is <b>film grain</b>. The chart is the <b>ColorChecker</b>, and a cast is a <b>colour cast</b>. Fog is <b>fogging</b>; printing reversed past the turning point is <b>solarization</b>. The ring is <b>halation</b>, cut by an <b>anti-halation backing</b>; the edge line is the <b>Mackie line</b>, one of the developer’s <b>edge effects</b>; the red eye is the <b>red-eye effect</b>, and the glowing lens is a <b>soft focus</b> lens. The blueprint is a <b>cyanotype</b>, made from <b>ammonium ferric citrate</b> and <b>potassium ferricyanide</b>, and its blue is <b>Prussian blue</b>; the chromium prints are <b>gum bichromate</b> and <b>carbon prints</b>, with <b>potassium dichromate</b>; the coffee developer is <b>caffenol</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="3477ab">Prussian blue was first made in Berlin around 1706, by the colour maker Johann Jacob Diesbach. Mungo Ponton found in 1839 that dichromate on paper changes in light, and Alphonse Louis Poitevin made carbon and gum prints from dichromated gelatin in the 1850s. John Herschel invented the cyanotype in 1842. John Waterhouse described his plate stops in 1858. Ferdinand Hurter and Vero Charles Driffield made their daylight slide rule in 1888 and measured the characteristic curve in 1890. P. G. Nutting gave the grain count in 1913. Edward Weston’s company sold a selenium meter from 1932. Calvin McCamy, Harold Marcus and James Davidson published the ColorChecker in 1976. Coffee developer was worked out in a photography class in Rochester in 1995.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

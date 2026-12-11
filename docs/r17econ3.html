@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·econ3 · How Much Cash Should You Keep in Hand?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17econ2.html">← 17·econ2 how unequal is it, in one number?</a><a href="r17econ4.html">next: 17·econ4 when everyone pays but only one wins? →</a></p>
+  <div class="tags"><span class="tag econ">17·econ3 · economics</span></div>
+  <h1>How Much Cash Should You Keep in Hand?</h1>
+  <p data-pid="9c4a15">How much cash should you keep in hand? Cash in a wallet or a till earns nothing, so every dollar of it gives up interest. Too little, and you make trip after trip to the bank, or run short when a bill comes. The best amount balances the two costs, as 14logi1’s best order balanced ordering against holding. This page finds the cash to draw for steady spending, the cash to keep against outflows that come at random, and then turns to the issuer of the money: when people hold less cash the faster prices rise (17j), printing money can raise only so much, and asking for more makes prices run away.</p>
+  <p class="gesture" data-pid="e945e6">Write the cost of trips, or of running short, plus the interest lost on the cash held, as one function of the cash, and find where its slope is zero (14a). For the issuer, multiply the rate of printing by the cash people hold at that rate, and find the rate where the product stops rising.</p>
+</header>
+
+<section class="class step" data-step="17econ31">
+  <h2 class="sthead"><span class="stno">17econ31</span>Trips to the Bank Against Interest Lost</h2>
+  <p data-pid="93d336">Claire is paid 24 thousand dollars a year into a bank account that pays 5 in a hundred a year. She spends it steadily, in cash. Each trip to draw cash costs her about 3 dollars in fees and time. If she draws C each trip, she makes 24,000/C trips a year, and her cash falls steadily from C to 0 between trips, so on average she holds C/2.</p>
+  <pre class="lines" data-k="ember" data-label="the year’s cost of cash">
+T(C) = \tfrac{bY}{C} + \tfrac{i}{2}\,C @@ trips plus interest lost
+C_b = \sqrt{\tfrac{2bY}{i}} = \sqrt{\tfrac{2 \cdot 3 \cdot 24000}{0.05}} @@ equal-parts (14h), k = bY, m = i/2
+= \sqrt{2\,880\,000} \approx 1697 @@ dollars a trip
+\htmlClass{new}{\text{about 14 trips; } 42.4 + 42.4} @@ the two parts equal
+  </pre>
+  <p data-pid="18abc6">This is 14logi1’s order size, with cash in place of feed: a trip is an order, interest is the holding cost. From here on, the <i>drawing size</i> is the cash drawn on each trip that keeps the year’s cost least.</p>
+  <pre class="lines" data-k="ember" data-label="on the log ruler (17c)">
+\ln C_b = \tfrac12 \ln\tfrac{2b}{i} + \tfrac12 \ln Y @@ log of a product and a power
+\htmlClass{new}{Y \times 2 \Rightarrow C_b \times \sqrt2 \approx 1.41} @@ slope one half
+  </pre>
+  <p data-pid="4e1dec">Square-root technique: <b>with steady spending Y over a period, a cost b for each trip and interest i on each dollar over the period, the drawing size is the square root of 2bY over i, and the average cash held is half of it; cash held rises with the square root of spending and falls with the square root of the interest rate.</b> So a household that spends twice as much holds less than twice the cash: holding cash has savings of scale.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·econ3.1.1</span><span class="ph understand">understand</span>How is the cash to draw on each trip found, and why does doubling spending raise it by less than double?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17econ32">
+  <h2 class="sthead"><span class="stno">17econ32</span>Cash Kept Against Running Short</h2>
+  <p data-pid="ef01bf">Randy runs a market stall. Each week cash comes in from buyers and goes out to suppliers, and the net outflow is sometimes positive, sometimes negative. Over two years of weekly records it averages 0 with a spread σ of 400 dollars (8stat1). If a week’s outflow is more than the cash M he keeps, he must make an urgent trip to the bank, costing about 20 dollars in lost trade.</p>
+  <p data-pid="5d8a9b">By 8stat3’s far-from-the-mean bound with k = M/σ, fewer than a share σ²/M² of his weeks had an outflow more than M from the mean. So the cost of running short, per week, is at most 20 σ²/M². From here on, the <i>keep-back</i> is the cash that makes this bound plus the interest lost least.</p>
+  <pre class="lines" data-k="ember" data-label="the week’s cost, bounded (interest 0.001 a week)">
+T(M) = iM + \tfrac{c\,\sigma^2}{M^2} @@ interest plus short bound
+T'(M) = i - \tfrac{2c\,\sigma^2}{M^3} = 0 @@ flat-top (14a)
+M^3 = \tfrac{2 \cdot 20 \cdot 400^2}{0.001} = 6.4 \times 10^9 @@ 
+\htmlClass{new}{M \approx 1857} @@ cube root (8f)
+  </pre>
+  <p data-pid="350e2d">At the keep-back the interest lost, about 1.86 dollars a week, is twice the bound on the cost of running short, about 0.93. On the log ruler ln M = ⅓ ln(2c/i) + ⅔ ln σ: double the spread and the keep-back grows by 2<sup>2/3</sup> ≈ 1.59.</p>
+  <p data-pid="d7b30e">Cube-root technique: <b>when cash is held against outflows with spread σ, running short costs c, and the share of periods short is bounded by σ²/M², the cash that makes the bounded cost least is the cube root of 2cσ² over i; it grows with the spread to the power two thirds and falls with the cube root of the interest rate.</b> The bound is a worst case; rung 30’s bell-shaped chance gives a sharper share short, and a smaller keep-back.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·econ3.2.1</span><span class="ph understand">understand</span>How is the cash kept against random outflows found from a bound on running short, and how does it grow with the spread of the outflows?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17econ33">
+  <h2 class="sthead"><span class="stno">17econ33</span>What Printing Money Raises</h2>
+  <p data-pid="23995d">Turn to the issuer of the money. In a small country the cash people hold, measured in what it buys, falls as prices rise faster, since holding cash costs more (16econ44). Take as a premise that, with prices rising at a steady rate π a year, people hold cash worth m = 0.2e<sup>−2π</sup> of a year’s output: each step of inflation cuts it by the same factor (17j1).</p>
+  <p data-pid="c6a0a1">To keep the cash people hold steady in what it buys while prices grow at rate π, the stock of money must grow at rate π too, by log-slope (17i1). From here on, the <i>printing take</i> is what the new money buys each year: π times m. It is the same as the rectangle of 16econ44, the buying power holders lose on their cash.</p>
+  <pre class="lines" data-k="ember" data-label="the printing take S, with m₀ = 0.2 and a = 2">
+S'(\pi) = 0.2\,e^{-2\pi}\,(1 - 2\pi) @@ product (13c), exp slope (17f)
+S' = 0 \iff \pi = \tfrac12 @@ flat-top (14a)
+\htmlClass{new}{S\big(\tfrac12\big) = \tfrac{0.2}{2e} \approx 0.037} @@ of a year’s output
+  </pre>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>rate π</th><th>0.1</th><th>0.25</th><th>0.5</th><th>1</th><th>2</th></tr>
+    <tr><th>take S</th><td>0.016</td><td>0.030</td><td>0.037</td><td>0.027</td><td>0.007</td></tr>
+  </table></div>
+  <p data-pid="d59825">Peak technique: <b>when the cash people hold falls by a fixed factor for each step of inflation, m = m₀e<sup>−aπ</sup>, the yearly take from printing, πm, is greatest at the rate π = 1/a, where it is m₀/(ae); every smaller take is reached at two rates, one below the peak and one above, and past the peak faster printing raises less.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·econ3.3.1</span><span class="ph understand">understand</span>At what rate of inflation is the take from printing greatest when held cash falls by a fixed factor per step of inflation, and why does faster printing past it raise less?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17econ34">
+  <h2 class="sthead"><span class="stno">17econ34</span>Asking for More Than the Peak</h2>
+  <p data-pid="5a11bd">Suppose the issuer wants a take of 0.05 of a year’s output, more than the peak of 0.037. No steady rate gives it. For a while it can get more by printing faster than people expect, because people set their cash by the inflation they expect, and expectations lag behind.</p>
+  <p data-pid="2fa515">As expectations catch up, people hold less cash, the take falls back, and the issuer must print faster still to stay ahead. Each round raises the rate, and prices run away. Following the path of prices and expectations step by step needs rung 24’s equations for rates; this page uses only the steady take.</p>
+  <pre class="lines" data-k="ember" data-label="a common mark of prices running away">
+1.5^{12} \approx 130 @@ half again each month, for a year
+12 \ln 1.5 \approx 4.9 @@ as a steady yearly rate (17j)
+\htmlClass{new}{4.9 \gg \tfrac1a = 0.5} @@ far past the peak
+  </pre>
+  <p data-pid="1ce2c9">From here on, prices <i>run away</i> when they rise by more than half again in a month. At that pace the take is far below its peak: people hold almost no cash and spend wages the day they get them. Such runs usually end with a new money and a firm stop to printing, after which people hold cash again.</p>
+  <p data-pid="021b16">Runaway technique: <b>a take from printing above its peak cannot be had at any steady rate; it can be had for a while only by printing faster than people expect, and as their expectations catch up, the cash they hold shrinks, so the rate must keep rising and prices run away.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·econ3.4.1</span><span class="ph understand">understand</span>Why can a take from printing above its peak not be had at any steady rate, and how does chasing it make prices run away?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17econ35">
+  <h2 class="sthead"><span class="stno">17econ35</span>Moves to Watch Out For</h2>
+  <p data-pid="65e0fe">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{spending doubles, so cash held doubles}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; cash held grows with the square root of spending (17econ31)
+\text{keep enough cash never to run short}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; interest lost grows with the cash; balance it against the bound on running short (17econ32)
+\text{the square-root rule for random outflows}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; against random outflows the bounded cost gives a cube root (17econ32)
+\text{print faster, raise more}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; past the rate 1/a the take falls (17econ33)
+\text{a steady faster rate pays for any spending}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; no steady rate gives more than the peak; chasing it makes prices run away (17econ34)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·econ3.5.1</span><span class="ph understand">understand</span>Which move above expects faster printing always to raise more, and which footing shows where the take stops rising?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·econ3.6.1</span><span class="tagq">do</span>Keep a record of your own cash for a few weeks, count your trips to draw cash, and compare the amount you draw with the square-root rule for a cost per trip you choose.</div>
+  <div class="chq"><span class="chid">17·econ3.6.2</span><span class="tagq">make</span>Make up a cash demand that falls by a fixed factor per step of inflation, with a peak take at a rate you choose, and check the peak by the slope.</div>
+  <div class="chq"><span class="chid">17·econ3.6.3</span><span class="tagq">converse</span>The square-root rule follows from steady spending, a fixed cost per trip and interest on cash. Decide whether a household whose cash grows with the square root of its spending must be following that rule, and give a reason or a case.</div>
+  <div class="chq"><span class="chid">17·econ3.6.4</span><span class="tagq">edge</span>Say what the drawing size and the keep-back become as the interest rate falls toward zero, and what the take from printing is when there is no inflation.</div>
+  <div class="chq"><span class="chid">17·econ3.6.5</span><span class="tagq">open</span>Payment by card and phone lowers the cost of a trip toward nothing. Say what you would measure to decide whether people will still hold cash, and what that means for the take from printing.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17econ2.html">← 17·econ2 · how unequal is it, in one number?</a><a href="r17econ4.html">17·econ4 · when everyone pays but only one wins? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="63f29f">The drawing size is the <b>Baumol-Tobin model</b> of the <b>transactions demand for money</b>, the same square root as the <b>economic order quantity</b>; the keep-back is the <b>precautionary demand for money</b>, in the cube-root form of the <b>Whalen model</b>. The printing take is <b>seigniorage</b>, and the loss to holders the <b>inflation tax</b>; cash falling by a fixed factor per step of inflation is <b>Cagan’s money demand</b>, and the peak rate 1/a the <b>seigniorage-maximising inflation rate</b>. Prices running away is <b>hyperinflation</b>; expectations that lag behind are <b>adaptive expectations</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="501674">William Baumol published the square-root rule for cash in 1952, and James Tobin in 1956. Edward Whalen gave the cube-root rule for precautionary cash in 1966. Phillip Cagan studied seven episodes of prices running away in Europe between 1920 and 1946, set the mark of half again in a month, and fitted the fixed-factor demand, in 1956; he found the rates reached in those episodes far above the peak rate his fitted demand gave.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

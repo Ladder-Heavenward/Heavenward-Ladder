@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·bio3 · How Long Can a Diver Stay Down?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17mech2.html">← 17·mech2 how can a model tell you how hard a ship pushes through water?</a><a href="r17bio4.html">next: 17·bio4 how do animals and people weigh up rewards? →</a></p>
+  <div class="tags"><span class="tag bio">17·bio3 · biology</span></div>
+  <h1>How Long Can a Diver Stay Down?</h1>
+  <p data-pid="cf89ca">How long can a diver stay down? 17bio2 modelled the body as a few tissues, each closing the gap to the breathed nitrogen by half every half-time. That model answers more than one question. This page uses it as arithmetic: the share of the pressure each gas carries, how long a model tissue takes to reach a mark, what is left over for a second dive, what a lake high in the hills does to the sums, why venous blood has room to spare, why swapping gases can overfill a tissue, and how fast a diver loses heat. Every mark and half-time below is made up for the model. The page gives no tables, no times and no caps a diver could dive by: those come from training and tested tables, not from a page of sums.</p>
+  <p class="gesture" data-pid="87e98c">Each gas carries its share of the pressure. A tissue’s gap halves every half-time, so the time to close a gap to a given fraction is a half-time times a log to base 2 (17g4). Logs of ratios subtract, so a left-over load turns into minutes already spent. Ratios of pressures, not depths, carry the danger. Sums of partial pressures, sums of two halvings, and sums of heat flows do the rest.</p>
+</header>
+
+<section class="class step" data-step="17bio31">
+  <h2 class="sthead"><span class="stno">17bio31</span>Each Gas’s Share of the Pressure</h2>
+  <p data-pid="4b2fab">Jean dives with a tank of air. At the depth where the water and the air above together press with 3 atm (16·cb12, 17bio21), each gas in the tank presses with its share of those 3 atm. Air is 79 parts in 100 nitrogen and 21 oxygen.</p>
+  <pre class="lines" data-k="ember" data-label="this page: air at 3 atm">
+p_{\text{N}_2} = 0.79 \cdot 3 = 2.37\ \text{atm} @@ nitrogen’s share
+p_{\text{O}_2} = 0.21 \cdot 3 = 0.63\ \text{atm} @@ oxygen’s share
+\htmlClass{new}{2.37 + 0.63 = 3} @@ the shares add to the whole
+  </pre>
+  <p data-pid="5d208a">From here on, a gas’s <i>share pressure</i> is the fraction of the gas in the mix times the whole pressure. Share technique: <b>in a mix of gases, each gas presses with its fraction of the whole pressure, and the share pressures add to the whole; what a body takes up of each gas follows that gas’s share pressure alone.</b></p>
+  <p data-pid="42cb38">Claire’s tank holds a mix with only 68 parts in 100 nitrogen. At the same 3 atm her nitrogen share is lower. Ask at what whole pressure plain air would give the same nitrogen share: a ratio (5j).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the same nitrogen from air">
+0.68 \cdot 3 = 2.04\ \text{atm} @@ Claire’s nitrogen share
+0.79 \cdot p = 2.04 @@ air giving the same share
+\htmlClass{new}{p = 2.04 / 0.79 \approx 2.58\ \text{atm}} @@ her tissues load as if shallower
+  </pre>
+  <p data-pid="892c15">Turned round, the share sum says at what whole pressure a gas of fraction f reaches any chosen share pressure q: p = q / f, and the depth follows from 17bio21. The page sets no value of q. The oxygen caps divers work to, and the exposure counts kept over a day of breathing oxygen, come from training and are left to it.</p>
+<div class="eqline c6" data-tex="p = q / f,\ \ d = 10\,(p - 1)\ \text{m}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·bio3.1.1</span><span class="ph understand">understand</span>How is each gas’s share of the pressure found, and how does a mix with less nitrogen compare with plain air at the same pressure?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17bio32">
+  <h2 class="sthead"><span class="stno">17bio32</span>The Time Until a Tissue Reaches Its Mark</h2>
+  <p data-pid="13076c">A model tissue starts at the surface load, 0.8 atm, and is breathing nitrogen at 3.2 atm. The model gives each tissue a mark: a load above which coming straight up is not allowed in the model. Here the slowest tissue’s mark is 2.0 atm and its half-time 60 minutes, both made up.</p>
+  <p data-pid="a0a41f">The gap to the breathed pressure halves every half-time (17bio22). So the gap’s fraction after t minutes is 2 to the power minus t over the half-time, and a log to base 2 undoes the power (17g4).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the slow model tissue">
+\tfrac{B - M}{B - S} = 2^{-t/T} @@ gap left over gap at the start
+t = T \log_2 \tfrac{B - S}{B - M} @@ take log₂ of both sides (17g4)
+\tfrac{3.2 - 0.8}{3.2 - 2.0} = 2 @@ the gap must halve once
+\htmlClass{new}{t = 60 \log_2 2 = 60\ \text{min}} @@ one half-time
+  </pre>
+  <p data-pid="ba3b77">From here on, a tissue’s <i>stay-time</i> at a breathed pressure is the time it takes to climb from where it starts to its mark. A body has many tissues. Two more model tissues, half-times 5 and 20 minutes, marks 3.0 and 2.4 atm, give their own stay-times, and the shortest one wins.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three model tissues, B = 3.2">
+T = 5:\ \ 5 \log_2 \tfrac{2.4}{0.2} = 5 \log_2 12 \approx 18 @@ the shortest
+T = 20:\ \ 20 \log_2 \tfrac{2.4}{0.8} = 20 \log_2 3 \approx 32 @@ 
+\htmlClass{new}{T = 60:\ \ 60} @@ so the fast tissue decides here
+  </pre>
+  <p data-pid="97db91">Stay-time technique: <b>a tissue with half-time T, starting at load S and breathing pressure B, reaches its mark M after T log₂((B − S)/(B − M)) when B is above M, and never when B is at or below M; the model’s stay without stops is the shortest stay-time over all its tissues.</b> At high breathed pressure the fast tissues decide; at low breathed pressure they never reach their marks, and the slow tissues decide. Printed tables are this sum, worked for every depth and rounded with care; this page builds none.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·bio3.2.1</span><span class="ph understand">understand</span>How does the halving of a tissue’s gap give the time until it reaches its mark, and which tissue decides at high and at low breathed pressure?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17bio33">
+  <h2 class="sthead"><span class="stno">17bio33</span>Left-Over Load and a Second Dive</h2>
+  <p data-pid="6eb999">The slow model tissue surfaced at its mark, 2.0 atm. On the boat it empties toward the surface load by the same halving. Randy waits two half-times, 120 minutes, and then dives again, breathing nitrogen at 2.4 atm.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the slow tissue between dives">
+\text{gap at surfacing: } 2.0 - 0.8 = 1.2 @@ to the surface load
+\text{two half-times: } 1.2 / 4 = 0.3 @@ the gap quartered
+\htmlClass{new}{L = 0.8 + 0.3 = 1.1\ \text{atm}} @@ the left-over load
+  </pre>
+  <p data-pid="4e8c29">From here on, the <i>minutes already spent</i> are the time a fresh tissue would need at the second dive’s pressure to reach the left-over load. Because logs of quotients subtract (17c2), the stay-time left is the fresh stay-time less the minutes already spent.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the second dive, B = 2.4">
+60 \log_2 \tfrac{2.4 - 0.8}{2.4 - 1.1} = 60 \log_2 \tfrac{1.6}{1.3} @@ minutes already spent
+\approx 60 \cdot 0.30 = 18\ \text{min} @@ log₂ by 17g4
+\text{fresh: } 60 \log_2 \tfrac{1.6}{0.4} = 120 @@ two half-times
+\htmlClass{new}{120 - 18 = 102\ \text{min}} @@ what is left for this tissue
+  </pre>
+  <p data-pid="c1f8bb">Left-over technique: <b>a tissue’s left-over load from an earlier dive counts as minutes already spent, the time a fresh tissue would take to reach that load at the new pressure; the stay-time left is the fresh stay-time less those minutes, because log₂(a/c) = log₂(a/b) + log₂(b/c).</b> Each tissue keeps its own left-over. After two hours the fast tissues are empty again and only the slow ones carry anything, which is why a scheme that tracks one number between dives must track the slowest tissue.</p>
+<div class="eqline c6" data-tex="\log_2 \tfrac{B - S}{B - M} = \log_2 \tfrac{B - S}{B - L} + \log_2 \tfrac{B - L}{B - M}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·bio3.3.1</span><span class="ph understand">understand</span>How does a left-over load turn into minutes already spent, and why do the logs make the remaining stay a subtraction?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17bio34">
+  <h2 class="sthead"><span class="stno">17bio34</span>A Lake High in the Hills</h2>
+  <p data-pid="a9ae18">Mike dives in a lake high in the hills, where the air presses with only about 0.8 atm. The water adds its pressure on top, about 1 atm for each 10 m. 17bio24’s rule judges a tissue by the ratio of its load to the outside pressure, not by the difference.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 10 m down in the lake">
+0.8 + 1 = 1.8\ \text{atm} @@ outside pressure at 10 m
+\tfrac{1.8}{0.8} = 2.25 @@ against the lake’s surface
+\text{at sea: } \tfrac{p}{1} = 2.25 \Rightarrow p = 2.25 @@ the same ratio from 1 atm
+\htmlClass{new}{d_{\text{sea}} = 10 \cdot 1.25 = 12.5\ \text{m}} @@ deeper than the lake dive
+  </pre>
+  <p data-pid="c2fcd5">From here on, a lake dive’s <i>sea-match depth</i> is the depth at sea with the same ratio of pressure to surface pressure. Since the water adds the same pressure in both places, it is the lake depth divided by the lake’s surface pressure in atmospheres. Coming up, the ratio runs the other way: a wait the model puts at a sea depth sits at that depth times the lake’s surface pressure, shallower.</p>
+<div class="eqline c6" data-tex="d_{\text{sea}} = \dfrac{d_{\text{lake}}}{p_{\text{lake}}}"></div>
+  <p data-pid="827fa3">Lake technique: <b>where the surface pressure is less than at sea, a dive is judged by the ratio of pressures, so its depth counts as the depth divided by the surface pressure in atmospheres, and every depth the sea-level model gives for coming up is multiplied by it.</b> Two further effects stack on top. Fresh water is lighter than sea water, so it takes a little more than 10 m to add 1 atm. And a diver who has driven up to the lake still carries a sea-level load, as if just out of a dive. Real procedures for such lakes carry corrections this page does not give.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·bio3.4.1</span><span class="ph understand">understand</span>Why does a dive where the surface pressure is low count as deeper, and how is the depth converted to its sea-level match?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17bio35">
+  <h2 class="sthead"><span class="stno">17bio35</span>Room to Spare in Venous Blood</h2>
+  <p data-pid="462b01">Joy breathes air at the surface. In the lung’s air sacs the gases press, in atmospheres, about: nitrogen 0.75, oxygen 0.13, carbon dioxide 0.05, water vapour 0.06. Blood leaving the lungs matches them, and they add to the outside pressure.</p>
+  <p data-pid="c8c9a4">In the tissues, oxygen is used and carbon dioxide made, one for one by molecule, roughly. But carbon dioxide dissolves in blood some twenty times more readily than oxygen, so its share pressure rises only a little while oxygen’s falls a lot.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>gas, atm</th><th>blood from the lungs</th><th>blood back from the tissues</th></tr>
+    <tr><th>nitrogen</th><td>0.75</td><td>0.75</td></tr>
+    <tr><th>oxygen</th><td>0.13</td><td>0.05</td></tr>
+    <tr><th>carbon dioxide</th><td>0.05</td><td>0.06</td></tr>
+    <tr><th>water vapour</th><td>0.06</td><td>0.06</td></tr>
+    <tr><th>sum</th><td>0.99</td><td>0.92</td></tr>
+  </table></div>
+  <p data-pid="ef80cb">From here on, the <i>room to spare</i> is the outside pressure less the sum of the share pressures in blood coming back from the tissues: here about 0.07 atm. Room technique: <b>because the tissues use up oxygen, and the carbon dioxide they make dissolves far more readily than the oxygen they took, the share pressures in returning blood add to less than the outside pressure; that shortfall is room in which gas can come out of a tissue without forming a bubble.</b></p>
+  <p data-pid="2e48ce">Breathe pure oxygen instead and two things change. The breathed nitrogen falls to zero, so a tissue’s whole nitrogen load is its gap (17bio22), not its load less 0.79. And the extra oxygen is mostly used up in the tissues too, so the room to spare grows. Oxygen at raised pressure brings harms of its own, which this page does not treat.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a model tissue loaded to 2.0 atm">
+\text{air: gap } 2.0 - 0.79 = 1.21 @@ what drives it out
+\text{oxygen: gap } 2.0 - 0 = 2.0 @@ 
+\htmlClass{new}{2.0 / 1.21 \approx 1.65} @@ it starts emptying that much faster
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·bio3.5.1</span><span class="ph understand">understand</span>Why do the share pressures in blood returning from the tissues add to less than the outside pressure, and why does breathing pure oxygen widen the gap that empties a tissue?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17bio36">
+  <h2 class="sthead"><span class="stno">17bio36</span>Two Gases Crossing</h2>
+  <p data-pid="72533c">A light gas passes through tissue faster than a heavy one: helium’s half-time in a tissue is shorter than nitrogen’s, by about the square root of the ratio of their masses, about 2.6. Take a model tissue with half-times 8 for nitrogen and 3 for helium, loaded to 3 atm of nitrogen. At the same depth the diver swaps to a gas that gives 3 atm of helium and no nitrogen.</p>
+  <p data-pid="71269a">Each gas follows its own halving (17bio22), and the tissue’s whole load is the sum of the two (17j1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: model times after the swap">
+N(t) = 3 \cdot 2^{-t/8} @@ nitrogen leaving, slowly
+He(t) = 3\,(1 - 2^{-t/3}) @@ helium arriving, fast
+t = 3:\ \ 2.31 + 1.50 = 3.81 @@ above 3
+t = 6:\ \ 1.78 + 2.25 = 4.03 @@ 
+\htmlClass{new}{t = 12:\ \ 1.06 + 2.81 = 3.87} @@ falling back toward 3
+  </pre>
+  <p data-pid="7381a7">Find the top by a zero slope (14a, 17g3): the slopes of the two halvings cancel where the helium term’s slope equals the nitrogen term’s.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the top of the sum">
+\tfrac{\ln 2}{8}\,2^{-t/8} = \tfrac{\ln 2}{3}\,2^{-t/3} @@ zero slope
+2^{5t/24} = \tfrac{8}{3} \Rightarrow t = \tfrac{24}{5}\log_2 \tfrac{8}{3} @@ logs (17g4)
+\htmlClass{new}{t \approx 6.8,\ \ \text{load} \approx 4.04} @@ a third above the breathed 3
+  </pre>
+  <p data-pid="3d225f">Crossing technique: <b>when a tissue holding a slow gas is switched, at the same outside pressure, to a fast gas, the fast gas comes in before the slow one leaves, and the sum of the two halvings rises above the breathed total for a time; switched the other way, the sum dips below it.</b> The same happens when the skin sits in one gas while the lungs breathe another, and is the reason deep divers plan the order of their gases.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·bio3.6.1</span><span class="ph understand">understand</span>Why can switching to a lighter gas at the same pressure overfill a tissue for a while, and how is the top of the overfill found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17bio37">
+  <h2 class="sthead"><span class="stno">17bio37</span>The Diver’s Heat Budget</h2>
+  <p data-pid="456ce6">Evita dives in water at 10 °C in a foam rubber suit 7 mm thick. Under the suit her skin is about 30 °C. Heat flows through the suit at a rate measured to be proportional to the area and the temperature difference, and inversely proportional to the thickness: rate = kAΔT/d. For foam rubber k is about 0.05 watts per metre per kelvin (13n1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: heat through the suit, 1.8 m²">
+\tfrac{0.05 \cdot 1.8 \cdot 20}{0.007} \approx 257\ \text{W} @@ at the surface
+\text{at 4 atm the foam is squeezed to half} @@ its gas bubbles shrink (17bio25)
+\htmlClass{new}{\tfrac{0.05 \cdot 1.8 \cdot 20}{0.0035} \approx 514\ \text{W}} @@ twice the loss
+  </pre>
+  <p data-pid="39bd3c">Each breath is warmed from water temperature to body temperature. At 4 atm a lungful holds four times the gas. Evita breathes 20 L a minute; air weighs about 1.2 g a litre at the surface and takes about 1 J to warm each gram by 1 K.</p>
+  <pre class="lines" data-k="ember" data-label="this page: heat to warm the breath, 4 atm">
+20 \cdot 1.2 \cdot 4 = 96\ \text{g per min} @@ gas breathed
+96 \cdot 1 \cdot 27 \approx 2600\ \text{J per min} @@ from 10 °C to 37 °C
+\htmlClass{new}{\approx 43\ \text{W}} @@ small beside the suit
+  </pre>
+  <p data-pid="622e84">From here on, the <i>heat budget</i> is the body’s output less the heat lost through the suit and the breath. Swimming, her body puts out about 300 W. A body of 70 kg takes about 245 kJ to change by 1 K. Treat the body as one well-mixed lump: the time for a fall of 1 K is the store over the net loss, a quotient of units (13n1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the budget at 4 atm">
+514 + 43 - 300 = 257\ \text{W} @@ net loss
+\htmlClass{new}{\tfrac{245\,000\ \text{J}}{257\ \text{W}} \approx 950\ \text{s}} @@ about 16 minutes per kelvin
+  </pre>
+  <p data-pid="f12c65">Heat technique: <b>add the heat conducted through the suit, kAΔT/d, to the heat taken to warm the breathed gas, set the sum against the body’s output, and divide the body’s heat store per kelvin by the net loss for the time to each kelvin of cooling.</b> At the surface the same sum gives a net gain, so the squeezing of the suit at depth decides it. A real body cools its skin first and guards its core, so the lump model is pessimistic; rung 17j3’s cooling law, with the temperature gap shrinking, is the next refinement.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·bio3.7.1</span><span class="ph understand">understand</span>How do the heat through a suit and the heat to warm the breath add into a budget, and how does the budget give the time to cool by a set amount?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17bio38">
+  <h2 class="sthead"><span class="stno">17bio38</span>Moves to Watch Out For</h2>
+  <p data-pid="00549c">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the slowest tissue always decides}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; at high breathed pressure the fast tissues reach their marks first (17bio32)
+\text{second dive: start the clock fresh}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the left-over load counts as minutes already spent (17bio33)
+\text{a lake dive counts at its own depth}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; divide by the lake’s surface pressure: the ratio carries the danger (17bio34)
+\text{same pressure, so swapping gas is harmless}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a fast gas comes in before a slow one leaves, and the sum overshoots (17bio36)
+\text{returning blood’s gases add to the outside pressure}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; oxygen used and carbon dioxide dissolving leave room to spare (17bio35)
+\text{the suit loses the same heat at any depth}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the foam is squeezed thinner and the loss grows as one over the thickness (17bio37)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·bio3.8.1</span><span class="ph understand">understand</span>Which move above treats a gas swap at constant pressure as harmless, and why does the sum of the two loads overshoot?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·bio3.9.1</span><span class="tagq">do</span>Make up a model tissue with its own half-time and mark, and find its stay-time at a breathed pressure of your choice, then the minutes already spent after a surface wait of your choice.</div>
+  <div class="chq"><span class="chid">17·bio3.9.2</span><span class="tagq">make</span>Make up two model tissues and a breathed pressure at which they have exactly equal stay-times.</div>
+  <div class="chq"><span class="chid">17·bio3.9.3</span><span class="tagq">converse</span>A tissue whose stay-time at some pressure is unending must breathe at or below its mark. Decide whether every tissue breathing at or below its mark has an unending stay-time, and say what the starting load has to do with it.</div>
+  <div class="chq"><span class="chid">17·bio3.9.4</span><span class="tagq">edge</span>Let the surface wait between two dives grow without end. Say what happens to the minutes already spent, and why.</div>
+  <div class="chq"><span class="chid">17·bio3.9.5</span><span class="tagq">open</span>The model treats each tissue as filling on its own, with no bubbles. Say what you would measure to test whether real tissues fill by halving, and what would tell you the model had failed.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17mech2.html">← 17·mech2 · how can a model tell you how hard a ship pushes through water?</a><a href="r17bio4.html">17·bio4 · how do animals and people weigh up rewards? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="3de64c">A share pressure is a <b>partial pressure</b>, and that the shares add to the whole is <b>Dalton’s law</b>; dissolving by partial pressure is <b>Henry’s law</b>. Comparing a mix with air by nitrogen share is the <b>equivalent air depth</b>, and the depth at which a gas reaches an oxygen cap is its <b>maximum operating depth</b>; exposure counts are <b>oxygen toxicity units</b>, left out here. A tissue’s mark is its <b>M-value</b>, and the shortest stay-time is the <b>no-decompression limit</b> or <b>no-stop limit</b>. The minutes already spent are the <b>residual nitrogen time</b>, a dive after a wait is a <b>repetitive dive</b>, the wait the <b>surface interval</b>, and the table letters that carry the left-over load are <b>repetitive group designators</b>. Lake diving is <b>altitude diving</b>, and the ratio rule the <b>Cross corrections</b>. The room to spare is the <b>oxygen window</b>, also called <b>inherent unsaturation</b> or the <b>partial pressure vacancy</b>. Two gases crossing is <b>isobaric counterdiffusion</b>, and the speed set by mass is <b>Graham’s law</b>. The heat sum is the <b>thermal balance of the underwater diver</b>, the conduction rate <b>Fourier’s law</b>, and k the <b>thermal conductivity</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="c852cb">John Dalton stated the law of partial pressures in 1801. Arthur Boycott, Guybon Damant and John Scott Haldane published the tissue model in 1908, and the United States Navy issued air decompression tables with repetitive dive rules in 1937 and revised them through the 1950s. Charles Momsen called the shortfall a partial pressure vacancy in 1942, and Albert Behnke named it the oxygen window in 1967. E. R. Cross published the altitude ratio corrections around 1970. Christian Lambertsen and Jacques Idicula described counterdiffusion in divers in 1975. Thomas Graham stated his law of gas diffusion in 1833 to 1848.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

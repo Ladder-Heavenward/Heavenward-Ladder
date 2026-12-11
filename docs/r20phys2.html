@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>20·phys2 · How Many Mirrors Turn an Image the Right Way Round?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r20math3.html">← 20·math3 which shapes can tile a floor?</a><a href="r20concl.html">next: 20·∎ conclusion →</a></p>
+  <div class="tags"><span class="tag phys">20·phys2 · physics</span></div>
+  <h1>How Many Mirrors Turn an Image the Right Way Round?</h1>
+  <p data-pid="a15ed7">How many mirrors turn an image the right way round? Hold a card with a letter F up to a bathroom mirror and the F reads backwards. Look at the same card through a periscope of two mirrors and it reads the right way round, only raised. Each flat mirror acts on a picture as one flip of the plane (20c3), and 20g4 showed that an even string of flips keeps a picture’s handedness and an odd string reverses it. This page counts flips to design drawing aids, telescopes that show the world upright, a prism that turns a picture twice as fast as itself, and a ghost on a stage. Then it sizes shadows and sun patches by similar triangles, magnifies a twist in a board, hides a picture in knitting, catches the eye misjudging two table tops, and shows one picture at a time through stripes.</p>
+  <p class="gesture" data-pid="f52129">Count the mirrors. An even count gives the scene turned or slid; an odd count gives a mirror image, whatever the slants. Where there is no mirror, draw the straight lines from the lamp, the eye or the sun, and read sizes off similar triangles (18f7).</p>
+</header>
+
+<section class="class step" data-step="20phys21">
+  <h2 class="sthead"><span class="stno">20phys21</span>Mirrors Counted as Flips</h2>
+  <p data-pid="bd88c8">Jean builds a periscope from a cardboard tube and two pocket mirrors, set parallel, each at half a right angle to the tube, to see over a garden wall. Through it, the F on her card reads the right way round. In the bathroom mirror it reads backwards.</p>
+  <p data-pid="f2eb3d">Seen from the side, each mirror sends the light on as a flip across its own line (20c3). The bathroom mirror is one flip, and a flip changes the sign of D (20g3), so the F is reversed. The periscope is two flips across parallel lines, a slide by twice the gap between them (20e3), so the F is only raised.</p>
+  <pre class="lines" data-k="ember" data-label="this page: counting the flips">
+\text{one mirror: } D \mapsto -D @@ a flip changes the sign (20g3)
+\text{two parallel mirrors: a slide} @@ twice the gap (20e3)
+\text{two mirrors at a corner: a turn} @@ lines that cross (20e2)
+k \text{ mirrors: } D \mapsto (-1)^k D @@ flip parity (20g4)
+\htmlClass{new}{k \text{ even: kept; } k \text{ odd: mirrored}} @@ whatever the slants
+  </pre>
+  <p data-pid="ec3dac">From here on, the <i>flip count</i> of a light path is the number of flat mirrors it bounces off. Flip-count technique: <b>an image seen after an even flip count keeps its handedness and is the scene turned or slid; after an odd flip count it is a mirror image, whatever the slants of the mirrors.</b> Mirrors stand in space, not on a page, but each still reverses a picture’s handedness once, so the count gives the same answer.</p>
+  <p data-pid="42acba">Two mirrors at a right angle make a half turn, by the corner technique of 20·phys. Jean looks into such a corner and sees her own face as others see it: her parting is on the side it really is.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·phys2.1.1</span><span class="ph understand">understand</span>What does the flip-count technique say about an image seen after an even and after an odd number of flat mirrors, and why do the mirrors’ slants not change the answer?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="20phys22">
+  <h2 class="sthead"><span class="stno">20phys22</span>Aids for Drawing and for Seeing Depth</h2>
+  <p data-pid="448752">Claire draws a vase with a drawing aid: a small glass prism on a stalk over her paper. Looking down past its edge, she sees the vase laid over the paper and traces round it. The light bounces twice inside the prism, an even count, so her drawing reads the right way round.</p>
+  <p data-pid="df89e7">A dark box with a small hole in one wall does the job with no mirror at all. Each point of the vase sends light through the hole in a straight line, so a point at height y and distance D lands at height y times d over D, on the far side of the middle, on a screen at depth d behind the hole. That is a half turn and a shrink (20a2), and a half turn is two flips: the picture is upside down but not backwards.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the dark box">
+(x, y) \mapsto \left(-\tfrac{d}{D}x,\ -\tfrac{d}{D}y\right) @@ straight lines through the hole (18f7)
+D = 200,\ d = 20:\ \ 30 \text{ cm tall} \mapsto 3 \text{ cm} @@ a shrink by a tenth
+\htmlClass{new}{\text{a half turn: two flips, kept}} @@ add one slanted mirror: mirrored
+  </pre>
+  <p data-pid="0f9ee2">Drawing-aid technique: <b>an aid that lays a scene over paper must have an even flip count, or the tracing comes out mirrored; an aid with an odd count needs its picture drawn mirrored to begin with. A picture of width w seen along a light path of length d spans a view whose spread is w over d, whatever the bounces, since flips keep lengths (20d3).</b></p>
+  <p data-pid="a0a684">A viewer for depth puts two mirrors at a right angle in front of the nose, and a picture out to each side. Each eye sees its own picture after one bounce, so both pictures are drawn mirrored. A picture 10 cm wide along a path of 25 cm spans a spread of 0.4; rung 21 turns a spread into an angle.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·phys2.2.1</span><span class="ph understand">understand</span>Why must a drawing aid that lays a scene over paper have an even flip count, and what fixes how wide a view a picture fills?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="20phys23">
+  <h2 class="sthead"><span class="stno">20phys23</span>Prisms That Set a Picture Upright</h2>
+  <p data-pid="93b444">Mike’s small telescope shows a far hillside upside down. Its big lens works like the hole in the dark box of 20phys22: straight lines through the middle give a half turn. To see the hill upright, he adds a pair of glass prisms, each with two faces at a right angle, set crosswise to each other.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s telescope">
+\text{lens: a half turn} @@ like the hole (20phys22)
+\text{each prism: two bounces} @@ faces at a right angle
+\text{the pair: four bounces, even} @@ a turn, not mirrored (20phys21)
+\text{set crosswise: that turn is a half turn} @@ 
+\htmlClass{new}{\text{half turn after half turn: upright}} @@ a half turn undoes itself
+  </pre>
+  <p data-pid="c84e5e">A roof is two faces meeting at a right angle along a ridge. Light that meets a roof bounces off both faces, so a roof counts two where a flat face counts one. In the picture the two bounces are flips across lines at a right angle, a half turn by 20·phys’s corner technique, where the flat face gave one flip.</p>
+  <p data-pid="998672">Upright technique: <b>a lens gives a half-turned picture; to set it upright, add mirrors or prism faces with an even flip count whose flips together make a half turn. A roof counts two, so roofing one face adds one to the count and turns a mirrored picture into a turned one.</b></p>
+  <p data-pid="2813ca">A prism that bends the view through a right angle with one flat face gives a mirrored picture, flip count one. Mike swaps it for one whose face is roofed: count two, and the hill reads the right way round.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·phys2.3.1</span><span class="ph understand">understand</span>Why must a system that sets a lens’s picture upright have an even flip count, and how does roofing a face change the count?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="20phys24">
+  <h2 class="sthead"><span class="stno">20phys24</span>A Turned Prism Turns the Picture Twice as Far</h2>
+  <p data-pid="6a8766">Sarah watches a record label turn on a record player through a long glass block with slanted ends. Light enters one end, bounces once off the long bottom face, and leaves the other end going the same way. One bounce: the label is seen flipped across the line of the bottom face. Then she turns the block about its length.</p>
+  <p data-pid="74baa1">Put the floor along the bottom face before the turn, so the first view is the flip F₀. After the block is turned, its face runs along a direction u = (c, s), and the view is F_u. The view has moved from the first by F_u after F₀ undone, and F₀ undoes itself.</p>
+  <pre class="lines" data-k="ember" data-label="this page: turning the block">
+F_u \circ F_0 = \text{the turn by } (c^2 - s^2,\ 2cs) @@ crossing flips (20e2)
+u = (\sqrt{\tfrac12}, \sqrt{\tfrac12}):\ \ (0, 1) @@ block turned by half a right angle: a quarter turn
+u = (0, 1):\ \ (-1, 0) @@ block turned a right angle: a half turn
+\htmlClass{new}{\text{the picture turns twice as far}} @@ rung 21 says it in angles
+  </pre>
+  <p data-pid="974b3a">Turning-block technique: <b>a one-bounce prism turned about its length, so that its face runs along (c, s), turns the picture by (c² − s², 2cs) from the first view: the picture turns twice as far as the prism.</b></p>
+  <p data-pid="692787">Sarah can make the turning label stand still. Its turn R is F_v after F₀, with v half way between (20e4). If she holds the block’s face along v at every moment, she sees F_v after R, which is F_v after F_v after F₀, and that is F₀: the same view all the time. Turning the block at half the label’s rate holds the picture still, mirrored once.</p>
+  <pre class="lines" data-k="ember" data-label="this page: holding it still">
+R = F_v \circ F_0 @@ every turn is two flips (20e4)
+F_v \circ R = F_v \circ F_v \circ F_0 @@ the block after the label
+\htmlClass{new}{= F_0} @@ a flip undoes itself
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·phys2.4.1</span><span class="ph understand">understand</span>How far does a picture turn when a one-bounce prism is turned about its length, and how does that let a turning thing be seen standing still?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="20phys25">
+  <h2 class="sthead"><span class="stno">20phys25</span>A Ghost in a Sheet of Glass</h2>
+  <p data-pid="e6ce7d">Sarah’s school play needs a ghost. A sheet of clear glass stands upright across the stage at a slant the audience cannot see. Randy waits in a dark side space, hidden from the audience by a wall but on their side of the glass. When a lamp lights him, the audience sees a faint Randy standing on the stage behind the glass; when it goes off, he vanishes.</p>
+  <p data-pid="219f87">Seen from above, the glass runs along the line y = x. Glass lets most light through and throws a little back, so the audience sees the stage behind it and, laid over it, the flip across the glass of whatever is lit on their side, as 20·phys’s flip-the-target technique found. With p = 0 and q = 1, the flip of 20e1 swaps the two coordinates.</p>
+  <pre class="lines" data-k="ember" data-label="this page: where the ghost stands">
+F(x, y) = (y, x) @@ 20e1 with the line along (√½, √½)
+\text{Randy at } (3, 1) \mapsto (1, 3) @@ seen behind the glass
+\text{ghost wanted at } S \Rightarrow \text{Randy at } F(S) @@ a flip undoes itself
+\htmlClass{new}{\text{one flip: the ghost is mirrored}} @@ flip count one (20phys21)
+  </pre>
+  <p data-pid="9c5e01">Ghost technique: <b>a clear pane shows, laid over what lies behind it, the flip across the pane of every lit thing on the viewer’s side; to set a ghost at a spot, light a figure at that spot’s flip. The flip count is one, so the ghost is a mirror image and any writing on it reads backwards unless it was mirrored first.</b> The pane throws back only a little light, so the stage is kept dim and the hidden figure bright.</p>
+  <p data-pid="8649bb">Lenses can do the opposite job: pass light on as if a stretch of space were empty, so that what sits in the middle is not seen. Sizing that needs arrays of four numbers, which rung 27 carries.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·phys2.5.1</span><span class="ph understand">understand</span>Where does a clear pane show the reflection of a lit thing, and why does a reflected ghost read backwards?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="20phys26">
+  <h2 class="sthead"><span class="stno">20phys26</span>Shadows Sized by Similar Triangles</h2>
+  <p data-pid="6c2e1d">Evita puts on a shadow show. Her lamp is 40 cm from a card puppet 10 cm tall, and the screen is 120 cm from the lamp. The bulb is 2 cm wide, and the edge of the shadow is soft.</p>
+  <p data-pid="5ed653">Light runs in straight lines from the lamp past the puppet’s edge to the screen, so the puppet and its shadow are matching sides of similar triangles (18f7). The soft edge comes from the lamp’s width: the lines from its two sides past the puppet’s edge reach the screen at two places, and between them only part of the lamp is hidden.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s puppet">
+\text{shadow} = 10 \times \tfrac{120}{40} = 30 \text{ cm} @@ similar triangles from the lamp
+\text{soft edge} = 2 \times \tfrac{120 - 40}{40} = 4 \text{ cm} @@ similar triangles from the puppet’s edge
+\text{puppet at } 100:\ \ 12 \text{ cm},\ \text{edge } 0.8 \text{ cm} @@ nearer the screen: smaller, sharper
+\htmlClass{new}{s \cdot \tfrac{L}{p},\ \ \ b \cdot \tfrac{L - p}{p}} @@ size and soft edge
+  </pre>
+  <p data-pid="3c9d9e">Shadow technique: <b>with the lamp at distance p from a figure and L from the screen, the shadow is the figure stretched by L over p, and a lamp of width b blurs its edge over a band b times (L − p) over p. A sharp shadow wants a small lamp and a figure near the screen; a big shadow wants the figure near the lamp.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·phys2.6.1</span><span class="ph understand">understand</span>How do the distances of lamp, figure and screen fix a shadow’s size and the width of its soft edge?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="20phys27">
+  <h2 class="sthead"><span class="stno">20phys27</span>Flat Mirrors Add Their Sunlight</h2>
+  <p data-pid="adcde7">Joy builds a sun cooker from ten flat square mirrors, each 30 cm on a side, set in a ring 5 m from a black pot. Each mirror is turned so its patch of sunlight lands on the pot. How bright is the shared patch?</p>
+  <p data-pid="b676bd">The sun is a lamp of its own: its width is about its distance divided by 108. So the soft-edge reasoning of 20phys26 says a flat mirror throws a patch as wide as itself plus its distance times one over 108. Every mirror sends on the sunlight that falls on it; a clear midday gives about 1000 watts on each square metre facing the sun.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s cooker">
+0.3 + \tfrac{5}{108} \approx 0.35 \text{ m wide} @@ one mirror’s patch
+0.3^2 \times 1000 = 90 \text{ W} @@ what one mirror sends
+10 \times 90 = 900 \text{ W on } 0.35^2 \approx 0.12 \text{ m}^2 @@ ten patches on one place
+\htmlClass{new}{\approx 7500 \text{ W per m}^2,\ \text{7.5 suns}} @@ brightness on the pot
+  </pre>
+  <p data-pid="ffa42f">Sun-patch technique: <b>a flat mirror throws a patch as wide as itself plus its distance times the sun’s spread, carrying the sunlight that falls on it; n mirrors aimed at one patch give n times one mirror’s light, so the patch is n times sunlight times mirror area over patch area.</b> Far mirrors throw wider, dimmer patches. A mirror that meets the sun at a slant catches less, by a share rung 21 names.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·phys2.7.1</span><span class="ph understand">understand</span>How wide is the patch a flat mirror throws, and how does the brightness on a shared patch grow with the number of mirrors?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="20phys28">
+  <h2 class="sthead"><span class="stno">20phys28</span>Winding Sticks Show a Twist</h2>
+  <p data-pid="ae3d98">Randy planes a board 15 cm wide and wants it flat, not twisted like a propeller. He lays two straight sticks, each 60 cm long, across the board, one near each end, and crouches to sight along the board so the top edge of the near stick lines up against the far one.</p>
+  <p data-pid="a22d76">A straight stick on a surface takes the surface’s tilt across it. If one end of the board is twisted 1 mm across its width against the other, the two sticks tilt apart by that rise over that run. Over its whole length, a stick carries the same slope four times as far, so the tips disagree by four times as much (18f7).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s board">
+\text{slope across} = \tfrac{1}{150} @@ a rise of 1 mm over 150 mm
+\text{tips} = 600 \times \tfrac{1}{150} = 4 \text{ mm} @@ the same slope, carried further
+\htmlClass{new}{\text{magnified by } \tfrac{\ell}{w} = 4} @@ stick length over board width
+  </pre>
+  <p data-pid="cbbbab">Winding-stick technique: <b>a straight stick laid across a surface takes the surface’s tilt across it, so two sticks at the ends show the twist between them, magnified at their tips by the stick’s length over the width of the surface.</b> Sighting from far along the board lays the two top edges side by side, where a gap is easy to see; a pale strip on the far stick helps.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·phys2.8.1</span><span class="ph understand">understand</span>Why do sticks longer than a board is wide make a twist easier to see, and by how much do they magnify it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="20phys29">
+  <h2 class="sthead"><span class="stno">20phys29</span>A Picture Knitted for a Slant</h2>
+  <p data-pid="f201a2">Jean knits a scarf in stripes, two rows dark and two rows light, over and over. Where her chart says “picture”, the dark rows are knitted as raised ridges and the light rows lie flat; elsewhere it is the other way round. Straight on, the scarf shows only stripes. Seen along its length from a low slant, a cat’s face appears.</p>
+  <p data-pid="9633a9">From a low slant, each raised ridge hides the flat row behind it, so only the ridges’ colour is seen. A ridge of height h hides a stretch of cloth behind it as long as h divided by the slope of the sight line. When that stretch covers the flat gap g, the gap is gone.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s scarf">
+\text{hidden stretch} = \tfrac{h}{m} @@ similar triangles along the sight line (18f7)
+h = 2,\ g = 4:\ \ \tfrac{2}{m} \ge 4 \iff m \le \tfrac12 @@ in millimetres
+\htmlClass{new}{\text{picture shows when } m \le \tfrac{h}{g}} @@ a low enough slant
+  </pre>
+  <p data-pid="3558f2">Slant-picture technique: <b>raised ridges of height h with flat gaps g between them hide the gaps from every sight line whose slope over the cloth is at most h over g; so chart the picture as which colour is raised, and it shows only from a slant that low.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·phys2.9.1</span><span class="ph understand">understand</span>Why does a picture knitted as raised and flat stitches show only from a low slant, and what fixes how low?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="20phys210">
+  <h2 class="sthead"><span class="stno">20phys210</span>Two Table Tops, One Shape</h2>
+  <p data-pid="77f689">Terry shows Claire a drawing of two tables. One top looks long and narrow, the other nearly square. Claire will not believe they are the same shape until she traces one top on thin paper, turns the paper a quarter turn, slides it, and lays it exactly on the other.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s table tops">
+(0, 0), (4, 1), (5, 3), (1, 2) @@ the first top
+\text{sides } \sqrt{17},\ \sqrt5;\ \ \text{diagonal } \sqrt{34} @@ distance (18a2)
+(x, y) \mapsto (-y + 6,\ x) @@ a quarter turn, then a slide
+\htmlClass{new}{(6, 0), (5, 4), (3, 5), (4, 1)} @@ the second top, congruent (20d4)
+  </pre>
+  <p data-pid="21dbe7">Same-shape technique: <b>to settle whether two drawn shapes are the same, find a move of the plane that carries one onto the other, or check sides and a diagonal by the congruence tests (20f4). The eye cannot settle it, because it reads a drawing as a solid and stretches lines that seem to point away.</b> The long top’s long sides point into the picture, so the eye makes them longer still.</p>
+  <p data-pid="23a5a8">Some drawings hold two readings that the eye swaps between: a vase or two faces, a duck or a rabbit, stairs seen from above or from below. The drawing never changes; only the reading does. No move of the plane is involved, which is how to tell such a flip in reading from a real change.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·phys2.10.1</span><span class="ph understand">understand</span>How do you settle whether two drawn shapes are the same, and why can the eye not be trusted to judge it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="20phys211">
+  <h2 class="sthead"><span class="stno">20phys211</span>Stripes That Show One Picture at a Time</h2>
+  <p data-pid="841933">Mike makes a moving card of Finn running. He draws four pictures of the run, cuts each into strips 1 mm wide, and prints them interleaved: a strip of the first, a strip of the second, a strip of the third, a strip of the fourth, and again. Over the card he lays a clear sheet printed black, with one clear strip 1 mm wide in every 4 mm.</p>
+  <p data-pid="84363f">The clear strips sit over the first picture’s strips only, so the first picture is seen. Slide the sheet 1 mm and the second is seen; slide it steadily and Finn runs. Mike then makes a card seen in depth: two pictures, one for each eye, in strips, behind a striped sheet held a small gap in front.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the depth card">
+\text{lines from the two eyes through one slit} @@ eyes e apart, slit at distance D
+\text{land } e \cdot \tfrac{g}{D} \text{ apart, a gap } g \text{ behind} @@ similar triangles (18f7)
+e = 64,\ D = 400,\ s = 0.4:\ \ g = \tfrac{0.4 \times 400}{64} @@ in millimetres
+\htmlClass{new}{g = 2.5 \text{ mm}} @@ each eye sees its own strips
+  </pre>
+  <p data-pid="efaa72">Barrier technique: <b>interleave N pictures in strips of width s and lay over them a mask with one clear strip in every N; each slide of the mask by s shows the next picture. For depth, two pictures in strips of width s, behind a slit mask at gap g, show each eye its own picture from distance D when s = eg over D, with e the spacing of the eyes.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·phys2.11.1</span><span class="ph understand">understand</span>How does a striped mask show one of several interleaved pictures at a time, and what sets the gap for a picture seen in depth?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="20phys212">
+  <h2 class="sthead"><span class="stno">20phys212</span>Moves to Watch Out For</h2>
+  <p data-pid="1c9e91">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{two mirrors, so mirrored twice over}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; two flips are a turn or a slide, and the picture keeps its handedness (20phys21)
+\text{a roof is one more face: count one}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a roof is two faces at a right angle and counts two (20phys23)
+\text{prism turned by some amount, picture by the same}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; two flips across lines turned apart make twice the turn (20phys24)
+\text{the ghost stands on the glass}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; it stands at the flip of the hidden figure, as far behind the glass as the figure is in front (20phys25)
+\text{a wider lamp, a bigger shadow}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the lamp’s width sets the soft edge; the distances set the size (20phys26)
+\text{more flat mirrors, a smaller patch}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; each flat mirror throws a patch at least its own size; mirrors add light, not sharpness (20phys27)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·phys2.12.1</span><span class="ph understand">understand</span>Which move above counts a roof as a single face, and what count does a roof really add?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">20·phys2.13.1</span><span class="tagq">do</span>Trace a letter through a path of three flat mirrors set at slants of your choosing, and say whether it comes out mirrored; then check your answer by the flip count.</div>
+  <div class="chq"><span class="chid">20·phys2.13.2</span><span class="tagq">make</span>Make a drawing aid from small flat mirrors that lays a scene over paper the right way round, and say what its flip count is and why.</div>
+  <div class="chq"><span class="chid">20·phys2.13.3</span><span class="tagq">converse</span>An image keeps its handedness. Must its light have bounced off an even number of flat mirrors, or can a hole or a lens play a part in the count?</div>
+  <div class="chq"><span class="chid">20·phys2.13.4</span><span class="tagq">edge</span>Find what a one-bounce prism shows when it is turned through a whole half turn about its length, and say why the picture has come all the way round.</div>
+  <div class="chq"><span class="chid">20·phys2.13.5</span><span class="tagq">open</span>Nobody has a full account of when a drawing with two readings will swap from one to the other in the eye. Choose such a drawing, time the swaps, and say what measurement would settle what sets them off.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r20math3.html">← 20·math3 · which shapes can tile a floor?</a><a href="r20concl.html">20·∎ · conclusion →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="8d1093">The flip count is the <b>number of reflections</b>, and its rule is the <b>parity</b> of the image: an odd count gives a <b>reversed</b> or <b>mirror image</b>, an even count a <b>direct</b> or <b>erect</b> one. Jean’s tube is a <b>periscope</b>. Claire’s prism is a <b>camera lucida</b>; the dark box is a <b>camera obscura</b> or <b>pinhole camera</b>; the viewer for depth is <b>Wheatstone’s mirror stereoscope</b>, and a one-mirror viewer for prints is a <b>zograscope</b>. The spread of a view is its <b>field of view</b>. Mike’s pair is a <b>Porro prism</b> pair, and the joined form a <b>Porro-Abbe prism</b>; a roofed prism is a <b>roof prism</b>, such as the <b>Amici roof prism</b>, <b>Abbe-Koenig</b> and <b>Schmidt-Pechan</b> prisms; other bending prisms include the <b>delta</b>, <b>Bauernfeind</b>, <b>Uppendahl</b> and <b>Perger</b> prisms. Sarah’s block is a <b>Dove prism</b>, used as an <b>image rotator</b>. The ghost is <b>Pepper’s ghost</b>, and a pane that passes some light and returns some is a <b>beam splitter</b>; the lens arrangement that hides a middle stretch is the <b>Rochester cloak</b>. The full shadow is the <b>umbra</b> and the soft edge the <b>penumbra</b>; Evita’s show is <b>shadow play</b>. A set of mirrors throwing sunlight on one place is a <b>solar furnace</b>, and a turning mirror that keeps a patch in place a <b>heliostat</b>. Randy’s sticks are <b>winding sticks</b>, and a twisted board is said to be <b>in wind</b>. Jean’s scarf is <b>illusion knitting</b> or <b>shadow knitting</b>. Terry’s tables are <b>Shepard tables</b>; drawings with two readings show <b>multistability</b>, as in the <b>Rubin vase</b>, the <b>rabbit-duck illusion</b> and <b>Schroeder stairs</b>. Mike’s cards are <b>barrier-grid animation</b> and a <b>parallax barrier</b>; a repeating pattern seen in depth without a mask is an <b>autostereogram</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="955461">Ibn al-Haytham described the camera obscura in his Book of Optics, about 1021. William Hyde Wollaston patented the camera lucida in 1806. Charles Wheatstone described the mirror stereoscope in 1838. Zograscopes were sold for viewing prints in the 1700s, and the prints were made mirrored. Ignazio Porro patented his prism system in 1854. The Dove prism is named for Heinrich Wilhelm Dove, and the Amici prism for Giovanni Battista Amici. Giambattista della Porta described a figure seen in a pane of glass in 1589; Henry Dircks designed the stage ghost and John Henry Pepper first showed it in London in 1862. John Howell and Joseph Choi built the Rochester cloak in 2014. Edgar Rubin drew his vase in 1915; the rabbit-duck appeared in a German magazine in 1892 and was taken up by Joseph Jastrow in 1899; Heinrich Schröder drew his stairs in 1858. Roger Shepard published his tables in 1990. Auguste Berthier described the parallax barrier in 1896 and Frederic Ives patented a barrier picture in 1901.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

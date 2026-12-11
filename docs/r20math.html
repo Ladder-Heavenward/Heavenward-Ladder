@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>20·math · What Does One Extra Line or Move Reveal?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r20eng3.html">← 20·eng3 how does a flat drawing fix a solid?</a><a href="r20math2.html">next: 20·math2 what rules does a flat fold obey? →</a></p>
+  <div class="tags"><span class="tag math">20·math · mathematics</span></div>
+  <h1>What Does One Extra Line or Move Reveal?</h1>
+  <p data-pid="54024f">What does one extra line or move reveal? Mike bends a wire between two parallel shelves and wants the angle at the bend. Nothing in the drawing gives it, until he draws one more line through the bend, parallel to the shelves, and the answer is two angles rung 18 already knows (18f6). This page draws such lines, and makes such moves: a parallel, a join, a flip, a placing of the figure where the sums are easy, a quarter turn, a third turn, a stretch from a corner. Each turns a surprising fact about triangles and four-sided figures into a proof of a few lines, and the last one finds the shortest segment through a point, which reaches a cube root the compass cannot.</p>
+  <p class="gesture" data-pid="25e79c">Do not fight the figure as it is drawn. Add the one line, or make the one move, that makes a figure you already know appear, and let what you know about it do the work. Moves of rung 20 keep distances, so a figure may be put wherever the sums are easiest, as long as the claim is one the move keeps.</p>
+</header>
+
+<section class="class step" data-step="20math1">
+  <h2 class="sthead"><span class="stno">20math1</span>One Extra Line</h2>
+  <p data-pid="28fd5a">Mike fixes a wire from the upper shelf down to a bend, and back up to the lower shelf of a bracket whose two shelves are parallel. The wire leaves the upper shelf at 30° and meets the lower shelf at 50°. He draws one more line through the bend, parallel to both shelves (18j3). It cuts the bend’s angle into two parts, and each part is an alternate angle to one shelf (18f6).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the bend">
+\text{upper part} = 30^\circ @@ alternate to the upper shelf (18f6)
+\text{lower part} = 50^\circ @@ alternate to the lower shelf
+\htmlClass{new}{\text{bend} = 30^\circ + 50^\circ = 80^\circ} @@ sizes add (18f4)
+  </pre>
+  <p data-pid="905c8a">From here on, an <i>extra line</i> is a line that is not in the problem, drawn so that a figure whose facts are known appears. Extra-line technique: <b>when a figure resists, draw one extra line that makes a known figure appear: a parallel brings equal alternate angles, a join makes triangles, a flip of one part makes a bent path straight; then the known figure’s facts give the answer.</b></p>
+  <p data-pid="600ae9">Mike next wants the shortest wire from a hook A, down to the lower shelf’s edge at some point X, and up to a hook B on the same side. Flip B across the shelf’s edge to B′. A flip keeps distances (20d3), so XB = XB′, and the wire is as long as the path from A to X to B′. That path is shortest when it is straight (18b3): X is where the segment from A to B′ crosses the edge.</p>
+<div class="eqline c6" data-tex="AX + XB = AX + XB' \ge AB'"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·math.1.1</span><span class="ph understand">understand</span>What three kinds of extra line does the extra-line technique use, and what known figure does each one bring into view?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="20math2">
+  <h2 class="sthead"><span class="stno">20math2</span>Place It Where the Sums Are Easy</h2>
+  <p data-pid="1aa4bd">Randy stands somewhere in a rectangular hall 10 m by 6 m and measures his distance to each corner. The squares of the distances to two opposite corners add to the same as the squares of the distances to the other two. To prove it for every hall and every spot, he does not use the hall’s own coordinates. He slides and turns the plane so one corner is at (0, 0) and the walls run along the axes.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the hall, placed">
+A = (0, 0),\ B = (w, 0),\ C = (w, h),\ D = (0, h) @@ slide and turn (20c)
+PA^2 + PC^2 = x^2 + y^2 + (w - x)^2 + (h - y)^2 @@ P = (x, y), distance (18a2)
+PB^2 + PD^2 = (w - x)^2 + y^2 + x^2 + (h - y)^2 @@ the same four squares
+\htmlClass{new}{PA^2 + PC^2 = PB^2 + PD^2} @@ at (3, 2): 13 + 65 = 53 + 25
+  </pre>
+  <p data-pid="4ac355">The move is allowed because isometries keep every distance (20d) and carry any rectangle onto one placed so (20f3). A claim stated only in distances is true of the placed hall exactly when it is true of the real one. From here on, a <i>placed proof</i> is a proof that first moves the figure, or names its letters, in a way the claim cannot notice.</p>
+  <p data-pid="371177">Placing technique: <b>when a claim speaks only of what a group of moves keeps, prove it for one copy moved by that group to the easiest place; when a claim does not change if two letters swap, prove it with the letters in one order; and say each time which move or swap covers the rest.</b> Isometries keep distances, angles and areas; similarities (20a2) also allow a chosen length to be made 1, when the claim speaks only of ratios and angles.</p>
+  <p data-pid="c21d6c">The test is the claim, not the figure. A claim about which way round the corners go is not kept by flips (20g3), so a placed proof of it may slide and turn, never flip. And “suppose a ≤ b” is allowed only when the claim reads the same with a and b exchanged.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·math.2.1</span><span class="ph understand">understand</span>When may a proof move a figure to the easiest place, or put its letters in one order, and what must the proof then say?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="20math3">
+  <h2 class="sthead"><span class="stno">20math3</span>Areas Added</h2>
+  <p data-pid="73d347">Joy stands somewhere inside her garden, a triangle with three equal sides of length s, and walks square-on to each of the three fences: 3 m, 5 m and 4 m. Wherever she stands, the three walks add to the garden’s height, 12 m. The extra lines are the joins from her spot to the three corners, which cut the garden into three triangles, each with a fence as its base and a walk as its height.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the garden, cut at Joy’s spot">
+\tfrac12 sp + \tfrac12 sq + \tfrac12 sr @@ three triangles (18g4)
+= \tfrac12 sh @@ the whole garden
+\htmlClass{new}{p + q + r = h} @@ divide by ½s: 3 + 5 + 4 = 12
+  </pre>
+  <p data-pid="5f2e44">Area-split technique: <b>join a point, or draw a height, so that a figure splits into triangles whose areas are half base times height; set the sum of the pieces equal to the whole, and the lengths that are heights are tied together.</b> Joy’s square-cornered bed has legs 3 m and 4 m and long side 5 m. Its area read on the legs and read on the long side gives the height h onto the long side, and the right-triangle rule (18a4) turns that into a rule for reciprocals.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the square-cornered bed">
+ab = ch @@ the area read two ways
+\tfrac{1}{h^2} = \tfrac{c^2}{a^2 b^2} = \tfrac{a^2 + b^2}{a^2 b^2} @@ right triangle (18a4)
+\htmlClass{new}{\tfrac{1}{a^2} + \tfrac{1}{b^2} = \tfrac{1}{h^2}} @@ 1/9 + 1/16 = 25/144, h = 2.4
+  </pre>
+  <p data-pid="8b8ce2">The split works in space too. A pane of glass cuts a corner off Joy’s box-shaped cold frame, meeting the three edges at the corner at lengths a, b and c along the axes (18a7). Three faces of the cut-off corner are square-cornered triangles; the fourth is the pane. Its height from the top point falls where the floor’s nearest point F on the long floor edge is, since the climb is straight up and the floor part is least at F (18c4).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the pane">
+OF = \tfrac{ab}{\sqrt{a^2 + b^2}} @@ the floor triangle, as above
+g^2 = c^2 + OF^2 @@ the pane’s height (18a7)
+A^2 = \tfrac14 (a^2 + b^2)\,g^2 @@ half base times height, squared
+= \tfrac14 (a^2 c^2 + b^2 c^2 + a^2 b^2) @@ multiply out
+\htmlClass{new}{A^2 = A_1^2 + A_2^2 + A_3^2} @@ the three square-cornered faces
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·math.3.1</span><span class="ph understand">understand</span>How does splitting a figure into triangles from one point tie its lengths together, and what must be true of the pieces for their areas to add to the whole?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="20math4">
+  <h2 class="sthead"><span class="stno">20math4</span>A Four-Sided Courtyard</h2>
+  <p data-pid="584c26">Sarah paves a path that joins the midpoints of the four sides of her four-sided courtyard ABCD. By 18g3 the path is a parallelogram. The extra lines are the two diagonals. Each corner left outside the path is the parallel cut (18f7) at one half of a triangle on a diagonal: half the base, half the height, a quarter of the area.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what the path leaves outside">
+\text{corners at } B, D:\ \tfrac14 ABC + \tfrac14 CDA @@ parallel cut at ½ (18f7)
+= \tfrac14 \text{ of } ABCD @@ the diagonal AC splits it
+\text{corners at } A, C:\ \tfrac14 \text{ of } ABCD @@ the diagonal BD likewise
+\htmlClass{new}{\text{inside the path} = \tfrac12 \text{ of } ABCD} @@ 
+  </pre>
+  <p data-pid="c0e11b">Sarah then builds a square planter outward on each side of the courtyard, with centres P on AB, Q on BC, R on CD and S on DA, the corners going round A, B, C, D the positive way (20g1). The segment from P to R and the segment from Q to S are equal and square to each other. Let T be the quarter turn about the origin, T(x, y) = (−y, x) (20c2); it turns sums term by term, and T done twice is the half turn. The centre of the square on the side from A to B is the side’s midpoint plus half of B − A turned back a quarter turn.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the four centres">
+P = \tfrac12(A + B) - \tfrac12 T(B - A) @@ and so on round
+u = A + B - C - D,\ \ v = A + D - B - C @@ two short names
+R - P = -\tfrac12 u - \tfrac12 T v @@ collect
+S - Q = \tfrac12 v - \tfrac12 T u @@ collect
+\htmlClass{new}{R - P = -T(S - Q)} @@ T(Tu) = −u (20c2)
+  </pre>
+  <p data-pid="5a85fb">Quarter-turn technique: <b>write the centre of each square built on a side as the side’s midpoint plus half the side turned a quarter turn; a claim that two segments are equal and square to each other is then the claim that one displacement is the other turned a quarter turn one way or the other.</b> A turn keeps length (20d2), and a quarter turn makes a right angle, so PR and QS are equal and square.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·math.4.1</span><span class="ph understand">understand</span>How does writing each square’s centre by a quarter turn prove that two segments are equal and square to each other?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="20math5">
+  <h2 class="sthead"><span class="stno">20math5</span>Equal-Sided Triangles</h2>
+  <p data-pid="beb42f">Evita builds an equal-sided flower bed outward on each side of her triangular lawn ABC, the corners going round the positive way. The centres P, Q and R of the three beds, on BC, CA and AB, are always the corners of an equal-sided triangle. The move is the third turn ω = (−½, √3/2): its squares add to 1, so it is a turn (20j1), and by the pair product (20j2) three of it do nothing and 1 + ω + ω² = 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the three centres">
+B - P = \omega(C - P) @@ a third turn about P sends C to B (20c4)
+(1 - \omega)P = B - \omega C @@ and likewise Q, R
+(1 - \omega)(P + \omega Q + \omega^2 R) @@ the test, multiplied out
+= B - \omega C + \omega C - \omega^2 A + \omega^2 A - B @@ ω³ = 1
+\htmlClass{new}{P + \omega Q + \omega^2 R = 0} @@ 1 − ω is no zero turn (20j4)
+  </pre>
+  <p data-pid="0ef11d">Third-turn technique: <b>three points X, Y, Z are the corners of an equal-sided triangle when X + ωY + ω²Z = 0, with ω the third turn; write each built point by the turn that makes it, and the test settles the claim.</b> Why the test works: take away (1 + ω + ω²)Z, which is nothing, and X − Z = −ω(Y − Z), so ZX is ZY turned, the same length; and X − Y = ω²(Y − Z), the same length again.</p>
+  <p data-pid="63aa8e">Evita also has a round pond with three lamps A, B, C equally spaced on its rim. From any spot P on the rim between B and C, the distance to A is the sum of the distances to B and C. A placed proof (20math2) puts the pond’s centre at (0, 0), its radius at 1, and A at (1, 0).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the pond, placed">
+B, C = (-\tfrac12, \pm\tfrac{\sqrt3}{2}),\ P = (x, y) @@ x² + y² = 1, x ≤ −½
+PA^2 = 2 - 2x,\ \ PB^2, PC^2 = 2 + x \mp \sqrt3\, y @@ distance (18a2)
+PB^2 \cdot PC^2 = (2 + x)^2 - 3y^2 = (2x + 1)^2 @@ y² = 1 − x²
+(PB + PC)^2 = 4 + 2x - 2(2x + 1) @@ PB · PC = −(2x + 1)
+\htmlClass{new}{(PB + PC)^2 = 2 - 2x = PA^2} @@ 
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·math.5.1</span><span class="ph understand">understand</span>How does the third turn test whether three points are the corners of an equal-sided triangle, and why does the test work?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="20math6">
+  <h2 class="sthead"><span class="stno">20math6</span>Three Midpoints on One Line</h2>
+  <p data-pid="928fbb">Terry lays four straight garden paths, no two parallel and no three through one point. They cross at six points. Two crossings that share no path are joined by a <i>cross join</i>, from here on; there are three. Terry finds that the midpoints of the three cross joins always lie on one line.</p>
+  <p data-pid="c0ffd1">The extra choice is the grid. Put the origin O where paths 1 and 2 cross, with u along path 1 and v along path 2, and write every point as so much of u plus so much of v (18a1). Path 3 meets them at au and cv, path 4 at bu and dv, and the point su + tv is on path 3 when s/a + t/c = 1 (18g1). Paths 3 and 4 cross at X.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the three midpoints">
+cs + at = ac,\ \ ds + bt = bd @@ X on paths 3 and 4, fractions cleared
+M_1 = \tfrac12 X,\ M_2 = \tfrac12(au + dv) @@ cross joins O to X, au to dv
+M_3 = \tfrac12(bu + cv) @@ cross join bu to cv
+(a - s)(c - t) - (d - t)(b - s) @@ zero when M₂ − M₁ and M₃ − M₁ are parallel
+= ac - bd + (d - c)s + (b - a)t @@ multiply out
+\htmlClass{new}{= ac - bd + (bd - ac) = 0} @@ subtract the two equations
+  </pre>
+  <p data-pid="87b94b">Grid-of-two-lines technique: <b>put the origin where two of the lines cross and write every point as so much along one plus so much along the other; lines become equations s/a + t/c = 1, midpoints become halves, and three points lie on one line when two displacements between them are parallel.</b> Nothing needs the two lines to be square to each other.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·math.6.1</span><span class="ph understand">understand</span>Why does writing points along two crossing lines make a claim about midpoints of joins into a short calculation, and when are three points on one line?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="20math7">
+  <h2 class="sthead"><span class="stno">20math7</span>A Line Moved Onto a Line</h2>
+  <p data-pid="c16ed1">Sarah lays a tape measure straight along the floor, then picks it up and lays it straight somewhere else: slid, turned, or turned over. For each mark she puts a dot halfway between its old place and its new one. All the dots lie on one line, evenly spaced, or they are all one dot.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the tape">
+P_t = A + te,\ \ |e| = 1 @@ the mark t
+f(P_t) = f(A) + te',\ \ |e'| = 1 @@ kept distances keep the marks in order (20a1)
+M_t = \tfrac12\big(A + f(A)\big) + t \cdot \tfrac12(e + e') @@ halfway (18a5)
+\htmlClass{new}{\text{a line, or one point when } e' = -e} @@ 
+  </pre>
+  <p data-pid="d18494">Midpoint-line technique: <b>for any isometry f and any line, the midpoints of each point of the line and its image lie on one line or are all one point, and evenly spaced points have evenly spaced midpoints.</b> The second line of working is the move: f sends A + te to the point at distance |t| from f(A) along the image line, on the same side as for t (20a1, 18b3).</p>
+  <p data-pid="076031">The dots are one point only when e′ = −e: then the move sends the tape back along itself the other way, and the one dot is the point the move keeps on that line. Every other way of moving the tape gives a line of dots.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·math.7.1</span><span class="ph understand">understand</span>What does the midpoint-line technique say about a line and its image under an isometry, and when are all the midpoints one point?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="20math8">
+  <h2 class="sthead"><span class="stno">20math8</span>A Square Stretched Into a Triangle</h2>
+  <p data-pid="12d015">Jean cuts the largest square tile she can from a triangular offcut with base 60 cm and height 40 cm, one side of the square along the base. She draws a square of the base’s size on the far side of the base, away from the top corner A. Lines from A to that square’s two far corners cross the base at the inner square’s base corners.</p>
+  <p data-pid="962ee5">Why: the stretch from A by k (20a2) sends a square to a square. Choose k so the far side, at height h + a below A, lands on the base, at height h. The near side then lands with its ends on AB and AC.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the stretch from A">
+k = \tfrac{h}{h + a} @@ the far side lands on the base
+\htmlClass{new}{s = ka = \tfrac{ah}{a + h}} @@ 60 · 40 / 100 = 24 cm
+\tfrac{a(h - s)}{h} = s @@ check: a parallel cut at height s (18f7)
+  </pre>
+  <p data-pid="38a79f">Stretch-from-a-corner technique: <b>to fit a figure of a given shape into a triangle with given contacts, draw any copy that meets all the contacts but one, then stretch it from the corner the copy and the triangle share until the last contact is met; the factor is a ratio of heights.</b> The side found satisfies 1/s = 1/a + 1/h.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·math.8.1</span><span class="ph understand">understand</span>How does a stretch from a corner place a square inside a triangle, and what decides the factor of the stretch?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="20math9">
+  <h2 class="sthead"><span class="stno">20math9</span>The Shortest Segment Through a Point</h2>
+  <p data-pid="efe1fd">Terry needs the shortest ladder that stands on the ground, clears the top of a garden wall 2 m high and 0.25 m in front of the house, and leans on the house. Put the house on the upright axis and the ground on the floor, so the wall top is (a, b) = (0.25, 2). A ladder through it with steepness m meets the ground at x and the house at y.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the ladder">
+x = a + \tfrac{b}{m},\ \ y = mx @@ through (a, b)
+L^2 = x^2(1 + m^2) @@ right triangle (18a4)
+\tfrac{d}{dm} L^2 = 2x\big(am - \tfrac{b}{m^2}\big) @@ product and chain (13c, 13e)
+\htmlClass{new}{m^3 = \tfrac{b}{a}} @@ zero slope (14a); − then + (14f)
+m = 2:\ x = 1.25,\ y = 2.5,\ L \approx 2.80 @@ Terry’s ladder
+  </pre>
+  <p data-pid="20eff7">The shortest ladder has a rule that needs no slopes. Let F be the foot of the perpendicular from the corner O onto the ladder, which runs from A on the ground to B on the house. Triangles AFO and AOB have the same angles, so AF = x²/L (18f7), and the wall top P is a/x of the way along from B (18a5).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the equal-foot rule">
+PB = AF \iff \tfrac{a}{x} L = \tfrac{x^2}{L} @@ 
+\iff aL^2 = x^3 \iff x = a(1 + m^2) @@ L² = x²(1 + m²)
+\htmlClass{new}{\iff \tfrac{b}{m} = am^2 \iff m^3 = \tfrac{b}{a}} @@ the shortest one
+  </pre>
+  <p data-pid="6453e5">Shortest-through-a-point technique: <b>the shortest segment through a point that joins two lines meeting at a corner is the one on which the piece from the point to one end equals the piece from the corner’s foot to the other end; for lines square to each other its steepness is the cube root of the point’s height over its distance.</b> With b = 2a the steepness is ∛2, the length that doubles a cube, which 18j5 says compass and straightedge cannot draw. For lines at any other angle the same equal-foot rule holds, and rung 21’s angles carry its proof.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·math.9.1</span><span class="ph understand">understand</span>What rule picks out the shortest segment through a point that joins two lines, and why can that segment draw a length the compass cannot?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="20math10">
+  <h2 class="sthead"><span class="stno">20math10</span>Moves to Watch Out For</h2>
+  <p data-pid="229043">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{one copy placed, so true for every copy}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; placing is allowed only when the moves used keep the claim; a claim about which way round is not kept by flips (20math2)
+\text{walks add to the height from outside too}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; outside, one triangle’s area is taken away from the whole, not added (20math3)
+PA = PB + PC \text{ for every } P \text{ on the rim}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only on the arc between B and C; elsewhere a different distance is the sum (20math5)
+s = \tfrac{a + h}{2}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the square’s side is ah/(a + h): its reciprocal is the sum of the reciprocals (20math8)
+\text{the midpoints always make a line}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; when the move sends the line back along itself, they are all one point (20math7)
+\text{shortest when square to the corner’s bisector}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only when the point is on the bisector; in general the equal-foot rule decides (20math9)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·math.10.1</span><span class="ph understand">understand</span>Which move above uses a placed proof for a claim that the placing moves do not keep, and what check catches it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">20·math.11.1</span><span class="tagq">do</span>Give a placed proof that the two segments joining midpoints of opposite sides of any four-sided figure cut each other in half, and say which moves your placing used.</div>
+  <div class="chq"><span class="chid">20·math.11.2</span><span class="tagq">make</span>Make a problem of your own that one extra parallel line solves, and write its solution in two lines of working.</div>
+  <div class="chq"><span class="chid">20·math.11.3</span><span class="tagq">converse</span>Inside a triangle with equal sides, the three square-on distances to the sides add to the same total at every point. If a triangle has that property, must its sides be equal? Prove it or find a triangle that fails.</div>
+  <div class="chq"><span class="chid">20·math.11.4</span><span class="tagq">edge</span>Find which sides of a triangle with a blunt angle can carry an inscribed square with a side along them, and say where the stretch from the corner breaks down for the others.</div>
+  <div class="chq"><span class="chid">20·math.11.5</span><span class="tagq">open</span>Every closed curve that does not cross itself is believed to have four points on it that are the corners of a square; this is proved for smooth curves and not in general. Find such a square on a curve of your own, and say what makes the general case hard.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r20eng3.html">← 20·eng3 · how does a flat drawing fix a solid?</a><a href="r20math2.html">20·math2 · what rules does a flat fold obey? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="f4ff57">An extra line is an <b>auxiliary line</b>. A placed proof is a proof <b>without loss of generality</b>, often written <b>WLOG</b>. Randy’s hall is the <b>British flag</b> result. Joy’s walks are <b>Viviani’s</b> result, the reciprocals the <b>inverse Pythagorean</b> relation, and the pane <b>de Gua’s</b> result, a Pythagorean relation for a corner of a box. Sarah’s path is the <b>Varignon parallelogram</b>, and the squares on the sides are <b>van Aubel’s</b> result. Evita’s beds make the outer <b>Napoleon triangle</b>; ω is a <b>primitive cube root of unity</b>, and the pond is <b>van Schooten’s</b> result, a case of <b>Ptolemy’s</b> relation for four points on a circle. Terry’s four paths are a <b>complete quadrilateral</b>, a cross join is a <b>diagonal</b>, and the line of the midpoints is the <b>Newton line</b> or <b>Newton-Gauss line</b>. The midpoint line is <b>Hjelmslev’s</b> result. A stretch from a point is a <b>homothety</b>, and Jean’s tile is the <b>inscribed square in a triangle</b>. The shortest segment is the <b>Philo line</b>, and doubling a cube is the <b>Delian problem</b>. The open question is the <b>inscribed square problem</b>, or <b>square peg problem</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="105cac">Extra lines are as old as written geometry: Euclid’s proofs, about 300 BC, draw them on nearly every page. Vincenzo Viviani, a pupil of Galileo, gave his result in the 1600s. Pierre Varignon’s parallelogram was printed in 1731, after his death. Jean-Paul de Gua de Malves published the corner result in 1783; Johann Faulhaber and René Descartes knew it earlier. Henri van Aubel published the squares in 1878. The equal-sided triangles were printed in 1825 and later tied to Napoleon Bonaparte’s name. Frans van Schooten, who taught in Leiden in the 1600s, gave the pond result. Isaac Newton studied the line of midpoints for four-sided figures, and Carl Friedrich Gauss proved in 1810 that the three midpoints of a complete quadrilateral are in line. Johannes Hjelmslev, a Danish geometer of the early 1900s, gave the midpoint line. Philo of Byzantium, about 200 BC, used the shortest segment to double the cube. Otto Toeplitz asked the square peg question in 1911.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

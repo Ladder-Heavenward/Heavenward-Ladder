@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>21·nav15 · Can You Find Home by Adding Up Your Steps?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r21nav14.html">← 21·nav14 how does a shadow tell the time?</a><a href="r21nav16.html">next: 21·nav16 why does a compass not point north? →</a></p>
+  <div class="tags"><span class="tag nav">21·nav15 · navigation</span></div>
+  <h1>Can You Find Home by Adding Up Your Steps?</h1>
+  <p data-pid="333b30">Can you find home by adding up your steps? A desert ant wanders for many metres over bare sand, finds food, and runs straight back to a nest hole it cannot see. What makes it hard is that every step adds its own small error, a heading needs something steady to be measured against, and an old list of stages or a map drawn in the dust gives lengths and turns but no coordinates. This page keeps a running arrow home on top of 21nav4’s reckoning, corrects a sun bearing for the hour, reads poleward from the slant of the earth’s field, rebuilds a coast from a list of stages, says what a map drawn on the spot can be trusted for, and runs the sum backwards to turn the fixes of drifting buoys into maps of ocean currents.</p>
+  <p class="gesture" data-pid="bb0bd2">Every leg is an arrow: its length times the sine of its heading east, times the cosine north (21nav4). Keep the running total and its negative points home. Run the sum the other way, two fixes differenced over the time between them, and you have a velocity. Ask each time what the heading was measured against, and how the errors of the legs add.</p>
+</header>
+
+<section class="class step" data-step="21nav151">
+  <h2 class="sthead"><span class="stno">21nav151</span>The Arrow Home</h2>
+  <p data-pid="b4a85e">A desert ant leaves its nest and searches the hot sand in loops. Model its search as three legs: 10 m on heading 060°, 6 m on 150°, 8 m on 300°. At the food it turns and runs home in one straight line. It cannot have kept a list of the loops; it keeps a running total, changed at every step.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the ant’s running total, east and north">
+10 \text{ at } 060^\circ:\ (8.66,\ 5.00) @@ d sin θ, d cos θ (21nav4)
+6 \text{ at } 150^\circ:\ (3.00,\ -5.20) \to (11.66,\ -0.20) @@ running total
+8 \text{ at } 300^\circ:\ (-6.93,\ 4.00) \to (4.73,\ 3.80) @@ 
+\text{home} = (-4.73,\ -3.80),\ \ \sqrt{4.73^2 + 3.80^2} \approx 6.07 \text{ m} @@ distance (18a2)
+\htmlClass{new}{\text{heading } 180^\circ + 51.2^\circ = 231.2^\circ} @@ tan backwards (21m2), quarter by signs (21c2)
+  </pre>
+  <p data-pid="05a8e2">From here on, the <i>home arrow</i> is the arrow from where you are to where you started: minus the running total of every step. 21nav4 added runs once, at the end; the ant adds each step as it is taken and throws the step away, so it carries two numbers, not a route.</p>
+  <p data-pid="8caa56">Home-arrow technique: <b>keep a running total of the east and north parts of every step, adding d sin θ and d cos θ as each step is taken; the home arrow is minus the total, its length the square root of the sum of the squares and its heading found backwards from its parts with the quarter chosen by their signs; small errors in each step’s heading and length add up along the way, so the arrow ends near home, not on it.</b> The ant runs the home arrow, then searches in widening loops round the spot where it expected the nest (16nav2’s growing error).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·nav15.1.1</span><span class="ph understand">understand</span>What does the home-arrow technique keep, and why does a traveller who uses it arrive near the start and not exactly on it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21nav152">
+  <h2 class="sthead"><span class="stno">21nav152</span>A Sun Bearing Corrected for the Hour</h2>
+  <p data-pid="972a7e">A honeybee finds flowers at bearing 164° from the hive at 10:00 sun time, at 40° N in early summer, when an almanac puts the sun at bearing 119°. Back on the upright comb she dances: her straight waggle run points 45° clockwise from straight up, because the food lies 45° clockwise from the sun. The others turn straight up into the sun’s bearing (20nav1’s turns) and fly.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the same food, three hours later">
+10{:}00:\ 164^\circ - 119^\circ = 45^\circ @@ clockwise from up
+13{:}00:\ \text{sun at } 217^\circ @@ the almanac
+164^\circ - 217^\circ = -53^\circ @@ anticlockwise from up
+\htmlClass{new}{\text{the sun moved } 98^\circ \text{ in } 3 \text{ h, not } 45^\circ} @@ fastest near noon (21nav144)
+  </pre>
+  <p data-pid="24d980">A bee shut in the hive for those three hours and then let out dances the new angle, not the old one: she has corrected for the sun’s move. From here on, a <i>sun compass</i> is a way of keeping a heading as a fixed bearing on the ground by holding an angle to the sun that changes with the hour.</p>
+  <p data-pid="e63b04">Sun-compass technique: <b>a ground bearing is the sun’s bearing plus the angle held to the sun, so to keep the same ground bearing, change the angle by exactly the sun’s change in bearing since the angle was set; that change must come from the hour, the date and the latitude, not from a steady 15° an hour, because the sun’s bearing runs fast when it is high and slow when it is low.</b> A traveller carrying a sun compass needs a clock as surely as one carrying a home arrow needs a compass.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·nav15.2.1</span><span class="ph understand">understand</span>Why must the angle held to the sun change through the day to keep one ground bearing, and why is a steady rate of change not good enough?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21nav153">
+  <h2 class="sthead"><span class="stno">21nav153</span>Poleward by the Slant of the Field</h2>
+  <p data-pid="ecaced">Robins that migrate by night keep their direction in a cage with no view of the sky, by the earth’s magnetism. Turn the field’s north-south part round and they turn round; turn its up-down part round and they also turn round; turn both and they keep their heading. They read the slant of the field lines against down, not which end of a needle is north.</p>
+  <p data-pid="f887e2">From here on, the field’s <i>dip</i> I is the angle its lines make below the level. In the northern half of the earth they slant down toward the north, in the southern half down toward the south, and at the magnetic equator they lie level. Poleward is the level direction toward which the lines slant down.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the dip of a magnet at the earth’s centre">
+\tan I = 2\tan\lambda @@ λ: latitude measured from the magnetic equator
+\lambda = 20^\circ:\ \tan I = 0.73,\ I \approx 36^\circ @@ 
+\lambda = 45^\circ:\ \tan I = 2,\ I \approx 63.4^\circ @@ tan backwards (21m2)
+\htmlClass{new}{\lambda = 0^\circ:\ I = 0^\circ} @@ level: no slant to read
+  </pre>
+  <p data-pid="075505">Slant technique: <b>a sense that reads only the slant of the field lines against down tells poleward from equatorward, not north from south; it gives nothing at the magnetic equator and must swap its meaning when an animal crosses it, and the steepness of the slant, near tan I = 2 tan λ, tells roughly how far from the magnetic equator it is.</b> The earth’s field is not quite a centred magnet, and its slant drifts year by year (21nav16 reads both).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·nav15.3.1</span><span class="ph understand">understand</span>Why can a sense that reads only the slant of the field lines tell poleward from equatorward but not north from south, and where does it fail?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21nav154">
+  <h2 class="sthead"><span class="stno">21nav154</span>A Map From a List of Stages</h2>
+  <p data-pid="05ef5a">Sarah has an old sailing guide for a coast. It lists three stages between four ports: 2 days’ sail with the coast running east, 3 days with it running north-east, 2 days with it running north. It gives no positions, and a day’s sail is not a fixed length. From another source she knows the first and last ports are 420 km apart in a straight line.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s three stages, in days">
+2 \text{ at } 090^\circ + 3 \text{ at } 045^\circ + 2 \text{ at } 000^\circ @@ 
+= (2 + 2.12,\ 2.12 + 2) = (4.12,\ 4.12) @@ parts add (21nav4)
+\text{straight: } 4.12 \times \sqrt2 \approx 5.83 \text{ days} @@ 
+\text{one day} \approx \tfrac{420}{5.83} \approx 72 \text{ km} @@ one scale fitted (5j)
+\htmlClass{new}{\text{third port} \approx (297,\ 153) \text{ km}} @@ east, north of the first
+  </pre>
+  <p data-pid="b4588c">Now the list can be tested. If the third port really lies near 297 km east and 153 km north of the first, the list holds together. If it lies far off while the end still fits, one stage is wrong, a copying slip or a day lost to calm, and the misfit points at it. A list of road stages in miles is rebuilt the same way, with the extra snag that a road winds, so its stage lengths are longer than the straight lines they are turned into.</p>
+  <p data-pid="68c85c">Stage technique: <b>turn each stage of a list into an arrow, with its length in the list’s own unit and its heading from the coast, the sun or the road’s known line, and add the arrows to get each stop’s position; fit the unit’s size to one span that is known, then test every other stop against what is known of it, and look for a stage whose change alone would remove the misfit.</b> Spreading a misfit evenly along all the stages, when no one stage is to blame, is 21·nav12’s business.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·nav15.4.1</span><span class="ph understand">understand</span>How is a list of stages with no positions turned into a map, and how does testing it against known places point to a wrong stage?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21nav155">
+  <h2 class="sthead"><span class="stno">21nav155</span>A Map Drawn on the Spot</h2>
+  <p data-pid="82c5c5">Mike asks a farmer the way to a house. The farmer draws in the dust with a stick: along the track, left at the water tank, through two gates, right at the big tree, and the house is just past the creek. The lines are crooked and the lengths are guesses, but Mike gets there.</p>
+  <p data-pid="ba0f1d">From here on, a <i>route sketch</i> is a map drawn from memory or from paces and a few bearings: true to the order of the turns and landmarks and to which side each lies on, rough in lengths and angles. Its errors are those of a home arrow: each leg carries its own, and a straight line across the sketch between two points sums every leg between them.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one turn drawn 20° too sharp">
+2 \text{ km east, then } 1.5 \text{ km north} @@ the ground
+\text{across: } \sqrt{4 + 2.25} = 2.5 \text{ km} @@ 18a4
+\text{drawn: } c^2 = 4 + 2.25 - 6\cos 110^\circ \approx 8.30 @@ third side (21h2)
+\htmlClass{new}{\text{across, on the sketch: } \approx 2.88 \text{ km}} @@ 15% too far, order still right
+  </pre>
+  <p data-pid="7aca64">Sketch technique: <b>a route sketch can be trusted for the order of turns and landmarks, the side each lies on, and their count, so a traveller who follows it leg by leg and checks each landmark arrives; it cannot be trusted for distances or bearings read straight across it between points not joined by a leg, because those carry the summed errors of every leg between.</b> A picture map, drawn with landmarks large and in view, is trusted the same way: for knowing a place when you see it, not for measuring.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·nav15.5.1</span><span class="ph understand">understand</span>What can a map drawn from memory be trusted for, and why does a shortcut read across it carry more error than any one of its legs?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21nav156">
+  <h2 class="sthead"><span class="stno">21nav156</span>Currents From Drifting Buoys</h2>
+  <p data-pid="455fe4">Claire’s team drops a drifting buoy into the sea at 20° N: a float at the surface tied to a long cloth drogue that hangs about 15 m down, so that it moves with the water there and not with the wind. A satellite fixes it every hour. Two fixes six hours apart differ by 1.8′ of latitude north and 3.0′ of longitude west.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one velocity from two fixes">
+\text{north: } 1.8^\prime = 1.8 \text{ nm} @@ a minute of latitude (21nav4)
+\text{east: } -3.0 \times \cos 20^\circ \approx -2.82 \text{ nm} @@ the latitude’s circle, radius R cos φ (21·cb18.3)
+\sqrt{2.82^2 + 1.8^2} \approx 3.34 \text{ nm in } 6 \text{ h} @@ 
+\htmlClass{new}{\approx 0.56 \text{ knots, toward about } 303^\circ} @@ the home arrow run backwards
+  </pre>
+  <p data-pid="cacf25">The float still catches a little wind, so the buoy slips through the water at a small share of the wind’s speed, less than 0.1 m/s in a 10 m/s wind for a buoy drogued like this one; that slip, along the wind, is taken off before the velocity is kept. Then thousands of such velocities from hundreds of buoys over years are dropped into boxes, say 1° of latitude by 1° of longitude, and averaged box by box.</p>
+  <p data-pid="b6dca0">Drifter technique: <b>a velocity is the difference of two fixes over the time between them: minutes of latitude are nautical miles north, minutes of longitude times cos φ are nautical miles east; take off the wind slip, then average many velocities box by box, so that the box’s mean is the steady current and the spread about it (8stat1) is the eddies.</b> A box visited by few buoys gives a mean to trust less.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·nav15.6.1</span><span class="ph understand">understand</span>How is a velocity found from two fixes of a drifting buoy, and why are many velocities averaged box by box before a current is drawn?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21nav157">
+  <h2 class="sthead"><span class="stno">21nav157</span>Moves to Watch Out For</h2>
+  <p data-pid="a056eb">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{home} = +\text{the running total}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the total points from home to here; the home arrow is minus it (21nav151)
+\text{hold the same angle to the sun all day}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the sun’s bearing moves, so the angle must change with it (21nav152)
+\text{sun bearing moves } 15^\circ \text{ every hour}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the even 15° is about the axis; the bearing runs fast near noon (21nav152)
+\text{a slant sense tells north from south}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it tells only poleward from equatorward, and nothing at the magnetic equator (21nav153)
+\text{a sketch’s shortcut is as good as its legs}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a line across sums the errors of every leg between (21nav155)
+\text{east} = \text{minutes of longitude as miles}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; times cos φ: lines of longitude close in toward the poles (21nav156)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·nav15.7.1</span><span class="ph understand">understand</span>Which move above reads a difference of longitude straight as miles, and what must it be multiplied by?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">21·nav15.8.1</span><span class="tagq">do</span>Walk a winding route of several legs, recording each leg’s pace count and compass heading, keep a running total, and walk the home arrow; measure how far from the start you end.</div>
+  <div class="chq"><span class="chid">21·nav15.8.2</span><span class="tagq">make</span>Make a route sketch of a walk you know from memory, then say which three things on it you would trust a stranger to rely on, and which one you would warn them against.</div>
+  <div class="chq"><span class="chid">21·nav15.8.3</span><span class="tagq">converse</span>A traveller who keeps a perfect home arrow arrives home. Decide whether a traveller who arrives home must have kept a correct running total all the way, and give a reason or an example.</div>
+  <div class="chq"><span class="chid">21·nav15.8.4</span><span class="tagq">edge</span>Say what an animal that reads only the slant of the field lines can do at the magnetic equator, and what other clue it would need there.</div>
+  <div class="chq"><span class="chid">21·nav15.8.5</span><span class="tagq">open</span>How animals sense the slant of the earth’s field is still argued over, and several mechanisms have been proposed. Say what you would test to tell apart a sense that reads the slant from one that reads the field’s strength.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r21nav14.html">← 21·nav14 · how does a shadow tell the time?</a><a href="r21nav16.html">21·nav16 · why does a compass not point north? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="1c403c">Keeping a running home arrow is <b>path integration</b>, and the arrow is the <b>home vector</b>; the ant is the desert ant <i>Cataglyphis</i>, which measures its legs by counting its strides. The bee’s dance is the <b>waggle dance</b>, and the sun compass corrected for the hour is the <b>time-compensated sun compass</b>. The dip is <b>magnetic inclination</b> or <b>magnetic dip</b>, and a sense that reads it is an <b>inclination compass</b>; tan I = 2 tan λ is the dip of the <b>geomagnetic dipole</b>. A list of stages is an <b>itinerary</b> (Latin <i>itinerarium</i>), like the <b>Antonine Itinerary</b> of Roman roads; a sailing guide of ports and days’ sail is a <b>periplus</b>, like the <b>Periplus of the Erythraean Sea</b>. A map drawn in the dust or sand is a <b>mud map</b>, and one drawn with landmarks in view a <b>pictorial map</b>. The drifting buoy is a <b>drifter</b> or <b>drifting surface buoy</b>, its cloth anchor a <b>drogue</b>, and the slip it suffers <b>windage</b> or <b>wind slip</b>; averaging in boxes is <b>binning</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="527384">Karl von Frisch decoded the waggle dance in the 1940s and shared a Nobel Prize for it in 1973. Wolfgang and Roswitha Wiltschko showed in 1972 that robins use an inclination compass. Rüdiger Wehner studied path integration in desert ants for decades, and in 2006 Matthias Wittlinger, Rüdiger Wehner and Harald Wolf showed by lengthening and shortening ants’ legs that they count their strides. The Antonine Itinerary dates from the Roman empire, probably the third century; the Periplus of the Erythraean Sea was written in Greek in the first century. Global drifter programmes with drogues near 15 m began in the late twentieth century.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

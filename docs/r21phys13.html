@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>21·phys13 · Where Will a Thrown Thing Land?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r21phys12.html">← 21·phys12 how hard can a vehicle turn, brake or climb?</a><a href="r21phys14.html">next: 21·phys14 how do you get from one orbit to another? →</a></p>
+  <div class="tags"><span class="tag phys">21·phys13 · physics</span></div>
+  <h1>Where Will a Thrown Thing Land?</h1>
+  <p data-pid="20ee9a">Where will a thrown thing land? r21phys’s sixth footing found how far a stone flies over level ground. This page runs the path backwards: from a point to be reached, it finds the angles that reach it, and the curve that every throw at one speed stays under, drawn in the air by a garden fountain. A ball aimed straight at a can let go at the instant of the throw always meets it. And a parachutist, who falls through layers of wind, works out where to leave the aircraft and how far the canopy can still reach.</p>
+  <p class="gesture" data-pid="d06bc1">Take the time out of the two parts of the path, and its equation is a quadratic in tan θ (1 + tan² θ = sec² θ, 21c4): two roots, one, or none, and the line between is a double root (18h4). Everything falls by the same ½gt², so seen from a falling frame paths are straight; and a drift is a sum of winds times times, added part by part.</p>
+</header>
+
+<section class="class step" data-step="21phys131">
+  <h2 class="sthead"><span class="stno">21phys131</span>Two Angles, One, or None</h2>
+  <p data-pid="9db73b">Mike throws a basketball from 6 m out at a hoop 1 m above his hands. He can give it 9 m/s. At what angles must it leave?</p>
+  <p data-pid="d463ac">r21phys’s sixth footing took the time out of the two parts: y = x tan θ − gx²/(2v² cos² θ). Write 1/cos² θ as 1 + tan² θ (21c4), and the path through a given point is a quadratic in T = tan θ.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s shot">
+k = \tfrac{gx^2}{2v^2} = \tfrac{9.8 \times 36}{162} \approx 2.18 @@ 
+y = xT - k(1 + T^2) @@ the path, in T = tan θ
+2.18T^2 - 6T + 3.18 = 0 @@ x = 6, y = 1
+T = \tfrac{6 \pm \sqrt{36 - 27.7}}{4.36} \approx 2.04,\ 0.72 @@ quadratic formula (8i4)
+\htmlClass{new}{\theta \approx 63.9^\circ \text{ or } 35.6^\circ} @@ a high arc and a flat one
+  </pre>
+  <p data-pid="12e489">From here on, the <i>aiming equation</i> is the path through the point, written as a quadratic in tan θ. Aiming technique: <b>to reach a point x across and y up at launch speed v, solve k tan² θ − x tan θ + (y + k) = 0 with k = gx²/(2v²); two roots give a low path and a high one, one root means the point is just reachable, and no root means it is out of reach at that speed.</b> The high arc stays up longer and comes down steeper, which suits a hoop; the low one arrives sooner.</p>
+<div class="eqline c6" data-tex="k\tan^2\theta - x\tan\theta + (y + k) = 0"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·phys13.1.1</span><span class="ph understand">understand</span>How are the launch angles that reach a given point found, and what do two roots, one root and no root each tell you?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21phys132">
+  <h2 class="sthead"><span class="stno">21phys132</span>Every Throw Stays Under One Curve</h2>
+  <p data-pid="f6a884">Claire’s garden fountain has a round nozzle head that sprays drops at 6 m/s in every direction upward. The spray fills a bell. Its outline is sharp: drops pass through every point inside it, and none outside.</p>
+  <p data-pid="b5e204">A point is reached exactly when the aiming equation has a root, that is, when its sum under the root is at least 0 (8i4). The edge of the bell is where that sum is 0: a double root, one path that just touches the edge (18h4).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the edge of the bell">
+x^2 - 4k(y + k) \ge 0 @@ a root exists
+y \le \tfrac{x^2}{4k} - k = \tfrac{v^2}{2g} - \tfrac{gx^2}{2v^2} @@ k = gx²/2v²
+\text{top: } \tfrac{36}{19.6} \approx 1.84 \text{ m} @@ thrown straight up
+\htmlClass{new}{\text{edge at the nozzle’s level: } \tfrac{36}{9.8} \approx 3.67 \text{ m}} @@ the 45° throw
+  </pre>
+  <p data-pid="949784">The edge is a parabola. Its focus is the nozzle itself, and its guide line is level at height v²/g above it (18e1): the drops reach exactly the points that are no farther from the nozzle than from that line. The line has a meaning: a drop thrown straight up at v would stop at v²/2g, and the guide line is twice as high.</p>
+  <p data-pid="d70649">From here on, the <i>reach curve</i> is the outline of every path at one speed. Reach-curve technique: <b>all throws at speed v from one point stay under the parabola y = v²/2g − gx²/(2v²), whose focus is the launch point; a point on it is reached by one path only, and a point under it by two.</b> To find the farthest reach along a sloping hillside, meet the hillside’s line with the reach curve: up the slope the reach is shorter than v²/g, and down it, longer.</p>
+<div class="eqline c6" data-tex="y = \tfrac{v^2}{2g} - \tfrac{g x^2}{2v^2}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·phys13.2.1</span><span class="ph understand">understand</span>Why do all throws at one speed from one point stay under a single parabola, and where is that parabola’s focus?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21phys133">
+  <h2 class="sthead"><span class="stno">21phys133</span>The Ball and the Falling Can</h2>
+  <p data-pid="0b4776">Evita sets up a classroom launcher that throws a ball at 8 m/s. A can hangs from a magnet 4 m away across the room and 1.5 m higher than the launcher’s mouth. She aims straight at the can. The switch that fires the ball also cuts the magnet, so the can drops at the instant the ball leaves.</p>
+  <p data-pid="796361">Without weight the ball would fly straight to where the can was, and the can would stay there. With weight both fall: after a time t, each is ½gt² below where it would have been, since weight acts on the up part alone and both start with no fall (r21phys’s sixth footing). So the ball is still aimed at the can at every instant, and meets it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: where they meet">
+\sqrt{4^2 + 1.5^2} \approx 4.27 \text{ m} @@ along the aiming line
+t = \tfrac{4.27}{8} \approx 0.53 \text{ s} @@ the ball covers it
+\htmlClass{new}{\text{both } \tfrac12 \times 9.8 \times 0.53^2 \approx 1.4 \text{ m below}} @@ they meet there
+  </pre>
+  <p data-pid="005be6">From here on, a <i>falling frame</i> is a point of view that falls freely with g. In it, weight seems to vanish and every freely moving thing goes straight. Falling-frame technique: <b>things that fall freely together keep their straight-line motion relative to one another, so a throw aimed straight at a thing let go at the instant of throwing meets it, at any speed, provided it gets there before the thing reaches the floor.</b> A slower ball meets the can lower down; a ball too slow meets the floor first.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·phys13.3.1</span><span class="ph understand">understand</span>Why does a throw aimed straight at a thing let go at the instant of throwing always meet it, and what limits it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21phys134">
+  <h2 class="sthead"><span class="stno">21phys134</span>Where to Leave the Aircraft</h2>
+  <p data-pid="cdae47">Sarah jumps for sport from 4000 m. She falls freely to 1000 m, then opens her canopy and sinks at 5 m/s. 21nav73 found a release point by taking away the wind’s drift during the fall. Over 4 km of height the wind changes with height, so she adds it layer by layer.</p>
+  <p data-pid="150c36">In free fall she soon falls steadily, at about 55 m/s, so each layer of height takes its depth over that speed. Each layer’s wind carries her by its velocity times that time, and the drifts add as vectors, east part with east part and north part with north part (r21phys’s first footing).</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>layer, m</th><th>fall speed</th><th>time, s</th><th>wind blows toward</th><th>drift east, m</th><th>drift north, m</th></tr>
+    <tr><th>4000 to 2500</th><td>55</td><td>27</td><td>east, 14 m/s</td><td>382</td><td>0</td></tr>
+    <tr><th>2500 to 1000</th><td>55</td><td>27</td><td>northeast, 10 m/s</td><td>193</td><td>193</td></tr>
+    <tr><th>1000 to 300</th><td>5</td><td>140</td><td>east, 6 m/s</td><td>840</td><td>0</td></tr>
+    <tr><th>300 to 0</th><td>5</td><td>60</td><td>east, 4 m/s</td><td>240</td><td>0</td></tr>
+    <tr><th>all</th><td></td><td>254</td><td></td><td>1655</td><td>193</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s spot">
+\text{northeast } 10:\ (10\cos 45^\circ,\ 10\sin 45^\circ) @@ 7.07 each way
+\text{drift} = \textstyle\sum \text{wind} \times \text{time} @@ layer by layer
+\htmlClass{new}{\text{leave } 1655 \text{ m west, } 193 \text{ m south}} @@ of the landing spot
+  </pre>
+  <p data-pid="dcbba4">Most of the drift comes under the canopy, where she falls slowly: a quarter of her height, but four fifths of her time. From here on, the <i>exit point</i> is where she leaves the aircraft. Exit-point technique: <b>split the fall into layers of steady wind; in each, the time is the layer’s depth over the fall speed, and the drift is the wind’s velocity times that time; add the drifts part by part, and leave the aircraft that far upwind of the landing spot.</b> The aircraft flies its run into the wind, so the jumpers leave along one line, with a gap in time between them that keeps their canopies apart.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·phys13.4.1</span><span class="ph understand">understand</span>How is the exit point found when the wind changes with height, and why does most of the drift come under the canopy?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21phys135">
+  <h2 class="sthead"><span class="stno">21phys135</span>How Far the Canopy Can Reach</h2>
+  <p data-pid="4a2774">Sarah’s canopy is a wing. It flies forward through the air at 10 m/s while sinking at 5 m/s, so in still air it glides 2 m across for every metre down: its lift over its drag (20nav24). She can steer it any way she likes.</p>
+  <p data-pid="cf4377">Through the air, from her opening point, she can reach any point within her glide ratio times her height. The air itself moves, and carries every one of those points with it by the wind’s drift. So the places she can land fill a circle, not round the opening point but round the point the wind would carry a canopy that only sank.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s reach from 1000 m">
+\text{radius} = 2 \times 1000 = 2000 \text{ m} @@ glide ratio times height
+\text{centre: } 840 + 240 = 1080 \text{ m east} @@ the canopy drift of the layers
+\htmlClass{new}{\text{she can open anywhere within } 2000 \text{ m}} @@ of a point 1080 m west of the spot
+  </pre>
+  <p data-pid="418d27">Facing into a wind w, her speed over the ground is 10 − w, and her glide over the ground is (10 − w)/5 for each metre down. In a wind of 10 m/s she hangs still over the ground; stronger, she goes backwards, and the circle no longer holds her opening point. Landing on a small mark, she makes her last run into the wind, where her ground speed is least and her glide steepest.</p>
+  <pre class="lines" data-k="ember" data-label="this page: into the wind">
+w = 4:\ \tfrac{10 - 4}{5} = 1.2 @@ metres across each metre down
+\htmlClass{new}{w \ge 10:\ \text{no headway}} @@ 
+  </pre>
+  <p data-pid="2fce29">From here on, the <i>reach circle</i> is the set of points a canopy can land on. Reach-circle technique: <b>a canopy that glides G across for each unit down, from height h, can land anywhere within Gh of the point the wind would carry it to by sinking alone; to land on a spot, open within Gh of the spot moved back upwind by the canopy drift.</b> A wind stronger than the canopy’s forward speed carries the whole circle past the opening point.</p>
+<div class="eqline c6" data-tex="\text{reach} = \text{drift point} \pm G h"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·phys13.5.1</span><span class="ph understand">understand</span>Why is the set of points a canopy can land on a circle round the drift point, and what happens when the wind is faster than the canopy?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21phys136">
+  <h2 class="sthead"><span class="stno">21phys136</span>Moves to Watch Out For</h2>
+  <p data-pid="8443b0">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{two angles reach every point}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; beyond the reach curve the aiming equation has no root (21phys131)
+\text{the farthest reach up a hill is } v^2/g\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; meet the hill’s line with the reach curve; up a slope it is shorter (21phys132)
+\text{aim above the can, it will fall}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the ball falls just as far as the can; aim straight at it (21phys133)
+\text{drift} = \text{ground wind} \times \text{whole time}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the wind changes with height; add each layer’s wind times its time (21phys134)
+\text{the reach circle is round the opening point}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; its centre is the point the wind carries a canopy that only sinks (21phys135)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·phys13.6.1</span><span class="ph understand">understand</span>Which move above aims a throw above a thing let go at the instant of throwing, and why does the straight aim meet it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">21·phys13.7.1</span><span class="tagq">do</span>Find the launch angles that reach a given point at a given speed, and check that the point lies under the reach curve.</div>
+  <div class="chq"><span class="chid">21·phys13.7.2</span><span class="tagq">make</span>Make a table of winds for four layers of your own and find the exit point and the reach circle for a canopy of a glide ratio you choose.</div>
+  <div class="chq"><span class="chid">21·phys13.7.3</span><span class="tagq">converse</span>Every point under the reach curve is reached by two paths. Decide whether every point reached by two paths lies strictly under the curve, and say why.</div>
+  <div class="chq"><span class="chid">21·phys13.7.4</span><span class="tagq">edge</span>Let the thing that is let go at the instant of throwing hang straight above the throwing point, and say what the falling-frame technique then predicts.</div>
+  <div class="chq"><span class="chid">21·phys13.7.5</span><span class="tagq">open</span>With drag, the outline of all throws is no longer a parabola, and it has no simple formula. Say how you would find it from a photograph of many paths at one speed, and what you would expect it to look like.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r21phys12.html">← 21·phys12 · how hard can a vehicle turn, brake or climb?</a><a href="r21phys14.html">21·phys14 · how do you get from one orbit to another? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="cd7c33">The aiming equation gives the <b>angle of reach</b> of a <b>projectile</b>, and its two roots the <b>low</b> and <b>high trajectories</b>. The reach curve is the <b>envelope</b> of the trajectories, also called the <b>bounding parabola</b> or <b>parabola of safety</b>; its guide line is the <b>directrix</b>. The ball and the falling can is a classic classroom demonstration of <b>projectile motion</b>, also told as a story about a monkey. The falling frame is a <b>free-falling reference frame</b>. Working out the exit point is <b>spotting</b>, the canopy drift <b>wind drift</b>, the steady fall speed <b>terminal velocity</b>, and the run of the aircraft the <b>jump run</b>. A canopy that is a wing is a <b>ram-air parachute</b> or <b>parafoil</b>; its headway into the wind is <b>penetration</b>, and landing on a small mark is <b>accuracy landing</b>, with longer flights in <b>canopy piloting</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="ad174f">Galileo Galilei showed in 1638 that a thrown body follows a parabola and that angles equally above and below 45° reach equally far. Evangelista Torricelli showed in 1644 that all the paths at one speed are bounded by a parabola. Domina Jalbert patented the ram-air wing in the 1960s. The first world parachuting championships, held in 1951, were won on accuracy landing and style.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

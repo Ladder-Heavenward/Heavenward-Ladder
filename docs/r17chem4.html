@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·chem4 · Why Do Ions in a Crowd Act Weaker Than Their Count?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17chem3.html">← 17·chem3 how many protons does an acid give up at each ph?</a><a href="r17chem5.html">next: 17·chem5 how do heavy and light atoms part ways? →</a></p>
+  <div class="tags"><span class="tag chem">17·chem4 · chemistry</span></div>
+  <h1>Why Do Ions in a Crowd Act Weaker Than Their Count?</h1>
+  <p data-pid="f3ba93">Why do ions in a crowd act weaker than their count? A pinch of salt in water splits into ions that move on their own. Add more, and each ion gathers round it a loose cloud of ions of the other charge, which shields it and drags on it. 9chem32 saw that cloud slow a current. This page counts the crowd, finds how much it discounts each ion, asks when the cloud cannot keep up, and follows the discount into a gas pushed out of water by salt, a water that lays down scale, a membrane that shares salt unevenly, and a stray voltage where two solutions meet. Each answer comes out as a log added on (17h).</p>
+  <p class="gesture" data-pid="ee5a06">Count the crowd: add each ion’s concentration times its charge squared, and halve. The log of an ion’s discount falls with the square root of that count. Wherever a settled number, a solubility or a voltage was read from concentrations, read it from discounted ones, and the change shows as a log term. Where a ratio of strengths sits across a boundary, a log of that ratio is a voltage.</p>
+</header>
+
+<section class="class step" data-step="17chem41">
+  <h2 class="sthead"><span class="stno">17chem41</span>Counting the Crowd</h2>
+  <p data-pid="c09a3c">Terry keeps a reef tank and two jugs of salt water beside it: table salt, NaCl, and Epsom salt, MgSO₄, each at 0.010 mol/L (5chem22). Both jugs hold the same number of ions. But an ion with two charges pulls its cloud twice as hard, and the cloud it pulls holds twice the charge, so in the crowd each charge counts twice over: squared.</p>
+  <p data-pid="8e949e">From here on, a solution’s <i>crowd count</i>, written I, is half the sum, over every kind of ion, of its concentration in mol/L times its charge squared.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three jugs at 0.010 mol/L">
+I = \tfrac12 \textstyle\sum c\,z^2 @@ c the concentration, z the charge
+\text{NaCl: } \tfrac12(0.010 + 0.010) = 0.010 @@ one charge each
+\text{MgSO}_4\text{: } \tfrac12(0.040 + 0.040) = 0.040 @@ two charges each: 4 times
+\htmlClass{new}{\text{CaCl}_2\text{: } \tfrac12(0.040 + 0.020) = 0.030} @@ two chlorides to each calcium
+  </pre>
+  <p data-pid="b02017">Crowd-count technique: <b>a solution’s crowd count is half the sum of each ion’s concentration times the square of its charge, so ions of higher charge count for far more than their number.</b> Sea water, mostly sodium and chloride with some magnesium and sulfate, has a crowd count near 0.7 mol/L.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·chem4.1.1</span><span class="ph understand">understand</span>Why does an ion’s charge enter the crowd count squared, and how is the count found for a salt whose ions carry unequal charges?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17chem42">
+  <h2 class="sthead"><span class="stno">17chem42</span>The Crowd’s Discount</h2>
+  <p data-pid="92ad33">Sarah makes a buffer as 17chem2 does, with equal amounts of vinegar’s acid and its sodium salt at 0.010 mol/L each. The buffer equation promises pH 4.74. Her meter reads 4.69, and it is not broken. Each acetate ion, shielded by its cloud, acts as if fewer of them were there.</p>
+  <p data-pid="853013">From here on, an ion’s <i>acting concentration</i> is the concentration it behaves with, and its <i>discount</i>, written γ (the Greek letter gamma), is the number its concentration is multiplied by to give it. A pH meter reads the acting concentration of H⁺, and 17chem2’s settled number is fixed for acting concentrations, not counted ones. For a dilute solution in water at 25 °C, measurement and a model of the cloud agree on one rule:</p>
+<div class="eqline c6" data-tex="\log_{10}\gamma = -0.51\,z^2\sqrt{I}"></div>
+  <pre class="lines" data-k="ember" data-label="this page: the acetate ion, crowd count 0.010">
+\log_{10}\gamma = -0.51 \times 1 \times \sqrt{0.010} @@ the square root (8f)
+= -0.051,\ \ \gamma = 10^{-0.051} \approx 0.89 @@ undo the log (17h)
+\text{pH} = 4.74 + \log_{10}\tfrac{0.010}{0.010} - 0.051 @@ the acid has no charge, no discount
+\htmlClass{new}{\text{pH} \approx 4.69} @@ what the meter reads
+  </pre>
+  <p data-pid="ff7bb7">Discount technique: <b>in a dilute solution each ion acts with its concentration times a discount whose log to base ten is about minus 0.51 times its charge squared times the square root of the crowd count, at 25 °C; settled numbers hold for acting concentrations, so each discount adds its log to the answer.</b> The rule is close below a crowd count of about 0.01 and drifts off above it, where the fall slows and a fuller rule is needed. An ion with two charges in the same crowd has four times the log: a discount near 0.63 where a single charge has 0.89.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·chem4.2.1</span><span class="ph understand">understand</span>What does an ion’s discount measure, how does it depend on the ion’s charge and on the crowd count, and why does it shift a settled number by a log?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17chem43">
+  <h2 class="sthead"><span class="stno">17chem43</span>When the Cloud Cannot Keep Up</h2>
+  <p data-pid="62b199">Randy measures how well a dilute salt solution carries current, as 9chem32 did, but with a current that swings back and forth. At a few thousand swings a second he gets the usual reading. Pushed to tens of millions of swings a second, the reading climbs toward the value with no crowd at all.</p>
+  <p data-pid="a78bba">The cloud is the reason. When an ion moves, its cloud lags behind it and pulls it back. The cloud needs time to rebuild round the ion’s new place. From here on, the cloud’s <i>settling time</i> is that time: about fifty billionths of a second in water holding a thousandth of a mole of salt in a litre, and shorter in proportion as the salt is stronger.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a thousandth-molar salt">
+\text{one swing} \gg \text{settling time} @@ the cloud keeps up and drags
+\text{one swing} \ll \text{settling time} @@ the cloud never forms behind
+\text{settling time} \approx 5 \times 10^{-8}\ \text{s} @@ 
+10^{7} \text{ swings a second: } 10^{-7}\ \text{s each} @@ 
+\htmlClass{new}{\tfrac{10^{-7}}{5 \times 10^{-8}} = 2} @@ near the turn: the reading starts to climb
+  </pre>
+  <p data-pid="56eed4">A very strong steady field lifts the drag by another road: it drives the ion so fast that it outruns its own cloud. In a melted salt, or a very strong solution, there is no cloud round each ion but a network of ions all touching, and this picture fails.</p>
+  <p data-pid="7e03ca">Keep-up technique: <b>compare the time of one swing of the field with the cloud’s settling time; when the swing is much longer the cloud drags and the usual conductance holds, and when it is much shorter, or a strong field outruns the cloud, the drag lifts and the conductance climbs toward its value with no crowd.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·chem4.3.1</span><span class="ph understand">understand</span>What two times are compared to say whether an ion’s cloud keeps up with a swinging field, and what happens to the conductance when it cannot?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17chem44">
+  <h2 class="sthead"><span class="stno">17chem44</span>Salt Pushes a Gas Out</h2>
+  <p data-pid="c1a427">Jean keeps fish in fresh water and in sea water. At 25 °C, water open to the air holds about 8.3 mg of oxygen in each litre when fresh and about 6.8 when it is sea water. The air above is the same (5chem29), so the salt has pushed oxygen out.</p>
+  <p data-pid="3f85ac">Measured over many strengths of salt, the log of a gas’s solubility falls in a straight line with the salt’s concentration. From here on, a gas’s <i>salt constant</i> is the step of that line (9e4): the fall in log₁₀ of the solubility for each mol/L of salt.</p>
+  <pre class="lines" data-k="ember" data-label="this page: oxygen at 25 °C">
+\log_{10}\tfrac{8.3}{6.8} \approx 0.087 @@ the fall in the log
+\text{sea water} \approx 0.55\ \text{mol/L of salt} @@ counted as table salt
+k \approx \tfrac{0.087}{0.55} \approx 0.16\ \text{L/mol} @@ the step
+\text{brine at } 2\ \text{mol/L: } 0.16 \times 2 = 0.32 @@ the predicted fall
+\htmlClass{new}{8.3 \div 10^{0.32} \approx 4.0\ \text{mg/L}} @@ about half the fresh value
+  </pre>
+  <p data-pid="8f9fd0">Proteins follow the same line at high salt, and a laboratory uses it to pull one protein out of a mixture: add ammonium sulfate in steps and collect what settles at each. At low salt the line bends the other way. A little salt first raises a charged protein’s solubility, because footing 2’s discount lowers its acting concentration. Salts differ in strength: sulfate and phosphate push hardest, and thiocyanate draws proteins into solution instead.</p>
+  <p data-pid="908fd0">Salt-line technique: <b>at a fixed temperature the log of a gas’s or a protein’s solubility falls in a straight line with the salt’s concentration; read the step from two measurements and predict the fall at any other strength, remembering that at low salt a charged protein first dissolves more.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·chem4.4.1</span><span class="ph understand">understand</span>How does a salt constant turn two solubility readings into a prediction at another salt strength, and why can a little salt raise a protein’s solubility?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17chem45">
+  <h2 class="sthead"><span class="stno">17chem45</span>Will the Water Lay Down Scale?</h2>
+  <p data-pid="ec4e0b">Mike’s kettle grows a white crust; his neighbour’s, filled from a softer supply, stays clean. The crust is calcium carbonate, CaCO₃, laid down from the water. Whether a water lays it down or eats it away is settled by comparing two numbers on a log scale.</p>
+  <p data-pid="a6d65a">From here on, a salt’s <i>settling product</i> is the product of its ions’ concentrations once solid and solution have stopped changing. Like 17chem2’s settled number it is measured and fixed at a given temperature; why it is fixed waits for 25·chem. For calcium carbonate at 25 °C it is about 3.3 × 10⁻⁹. The same product for the water as it stands is its <i>ion product</i>, and a water’s <i>scale index</i> is log₁₀ of the ion product over the settling product. Carbonate is hard to measure, but the water holds hydrogen carbonate, HCO₃⁻, a weak acid with pKa 10.33, so 17chem2’s buffer equation gives the pH at which the water would sit exactly at the settling product.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a hard water at 25 °C and pH 7.6">
+[\text{Ca}^{2+}] = 0.0020,\ \ [\text{HCO}_3^-] = 0.0030 @@ measured, mol/L
+[\text{CO}_3^{2-}] = 10^{-10.33}\,\tfrac{[\text{HCO}_3^-]}{[\text{H}^+]} @@ the buffer equation, rearranged
+\text{pH}_s = 10.33 - 8.48 + 2.70 + 2.52 @@ logs of the product at balance
+\text{pH}_s \approx 7.07 @@ the pH of exact balance
+\text{index} = \text{pH} - \text{pH}_s @@ the ion product over its balance value
+\htmlClass{new}{7.6 - 7.07 \approx +0.5} @@ it lays down scale
+  </pre>
+  <p data-pid="a8bbb5">Scale-index technique: <b>compare a water’s ion product with the settling product on a log scale: a positive index lays down scale, a negative one dissolves it, and zero is balance; for carbonate the index is the water’s pH less the pH at which it would balance.</b> Calcium carbonate is less soluble warm than cold, so a kettle tips a balanced water positive. In a careful sum each concentration is first multiplied by footing 2’s discount, which raises the balance pH a little.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·chem4.5.1</span><span class="ph understand">understand</span>What does the sign of a water’s scale index say, and how is the pH of exact balance found from the water’s calcium and hydrogen carbonate?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17chem46">
+  <h2 class="sthead"><span class="stno">17chem46</span>A Membrane That Holds One Ion Back</h2>
+  <p data-pid="df1021">Claire fills a bag of thin membrane with a protein solution and hangs it in salt water. Water, sodium and chloride pass the membrane; the protein, too big, does not. Each protein carries negative charges, balanced by sodium ions. When nothing more changes, the salt is not shared evenly: the bag holds more sodium and less chloride than the bath.</p>
+  <p data-pid="d91fa3">Sodium and chloride cross in pairs, so each side stays without net charge. They stop crossing when a pair is as likely to cross out as in, which happens when the product of their concentrations is the same on both sides.</p>
+  <pre class="lines" data-k="ember" data-label="this page: equal volumes, 0.10 mol/L of protein charge inside, 0.10 mol/L of salt outside">
+[\text{Na}^+]_{in}[\text{Cl}^-]_{in} = [\text{Na}^+]_{out}[\text{Cl}^-]_{out} @@ the stopping rule
+(0.10 + x)\,x = (0.10 - x)^2 @@ x mol/L of salt crosses in
+0.10x + x^2 = 0.01 - 0.20x + x^2 @@ the squares cancel
+x = \tfrac{0.01}{0.30} \approx 0.033 @@ 
+\htmlClass{new}{\text{in: } 0.133,\ 0.033 \quad \text{out: } 0.067,\ 0.067} @@ sodium two to one, chloride one to two
+  </pre>
+  <p data-pid="390daf">The uneven split holds a voltage across the membrane. A physical premise, measured, and derived from energy at 19·bio: where a one-charge ion stands at a ratio r across a boundary it can cross, at balance, the boundary holds 0.059 log₁₀ r volts at 25 °C, the side with more of the ion charged against it. Here r = 2, so about 18 mV, the bag negative. This is the log that 8chem33 left for rung 17. The bag also holds more dissolved particles than the bath, so water presses in (15chem5).</p>
+  <p data-pid="aec0e0">Held-ion technique: <b>when a membrane holds back one charged kind, the free ions settle with the products of their concentrations equal on both sides; solve that one equation for the uneven split, and the ratio of a one-charge ion across the membrane gives a voltage of 0.059 log₁₀ of it, in volts at 25 °C.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·chem4.6.1</span><span class="ph understand">understand</span>Why does a membrane that holds back one charged kind share a salt unevenly, and how are the split and its voltage found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17chem47">
+  <h2 class="sthead"><span class="stno">17chem47</span>The Stray Voltage Where Two Solutions Meet</h2>
+  <p data-pid="456423">Evita builds a cell in which strong and weak hydrochloric acid meet at a porous plug, a tenth and a hundredth of a mole per litre. Her meter shows about 38 mV that neither electrode makes. It comes from the plug. Both ions spread from strong to weak, but hydrogen ions carry 0.82 of the current and chloride 0.18 (9chem32), so hydrogen runs ahead and the weak side gains a positive charge. The charge grows until it holds hydrogen back and hurries chloride to the same pace.</p>
+  <p data-pid="f3d57e">Built on footing 6’s rule: for one salt of one-charge ions at two strengths, the voltage at the meeting is the difference of the two ions’ shares of the current, times 0.059 log₁₀ of the ratio of strengths, in volts at 25 °C.</p>
+  <pre class="lines" data-k="ember" data-label="this page: tenfold steps of three salts">
+\text{HCl: } (0.82 - 0.18) \times 0.059 \times \log_{10} 10 @@ 
+\approx 0.038\ \text{V} @@ Evita’s 38 mV
+\text{NaCl: } (0.40 - 0.60) \times 0.059 \approx -0.012\ \text{V} @@ sodium is the slower
+\htmlClass{new}{\text{KCl: } (0.49 - 0.51) \times 0.059 \approx -0.001\ \text{V}} @@ nearly equal shares
+  </pre>
+  <p data-pid="409365">That is why the bridge joining the two halves of a cell (6chem7) is filled with strong potassium chloride. Its two ions move at nearly the same speed, and at each end it is so much stronger than the solution it meets that its own ions carry nearly all the current across, so the stray voltage falls to a millivolt or two. The same reasoning holds where two liquids that do not mix meet, each holding ions that cross from one to the other.</p>
+  <p data-pid="a6c571">Junction technique: <b>where two solutions meet, the faster ions run ahead and charge the side they enter until the speeds match; for one salt of one-charge ions at two strengths the voltage is the difference of the ions’ shares times 0.059 log₁₀ of the ratio of strengths, in volts at 25 °C, and a strong bridge of a salt whose ions carry equal shares nearly cancels it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·chem4.7.1</span><span class="ph understand">understand</span>Why does a voltage appear where two strengths of one salt meet, and why does a strong bridge of a salt with equal shares nearly cancel it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17chem48">
+  <h2 class="sthead"><span class="stno">17chem48</span>Moves to Watch Out For</h2>
+  <p data-pid="5fd13e">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+0.010\ \text{M CaCl}_2 \Rightarrow I = 0.010\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; charges count squared and there are two chlorides: 0.030 (17chem41)
+\text{the discount rule in sea water}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it is close only below a crowd count near 0.01; sea water is near 0.7 (17chem42)
+\text{more salt, always less protein}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; at low salt a charged protein first dissolves more (17chem44)
+\text{index} > 0 \Rightarrow \text{it eats the pipe}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; a positive index lays down scale; a negative one dissolves it (17chem45)
+\text{salt crosses, so it ends evenly shared}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; with a charge held back, the products are equal, not the concentrations (17chem46)
+\text{one salt both sides} \Rightarrow \text{no stray voltage}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a ratio of strengths with unequal shares still makes one (17chem47)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·chem4.8.1</span><span class="ph understand">understand</span>Which move above treats a salt that can cross a membrane as ending evenly shared, and what is equal on both sides instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·chem4.9.1</span><span class="tagq">do</span>Find the crowd count of a dilute salt whose ions carry one and three charges, and each ion’s discount, and say which ion acts furthest below its count.</div>
+  <div class="chq"><span class="chid">17·chem4.9.2</span><span class="tagq">make</span>Make up a water, with its calcium, its hydrogen carbonate and its pH, that neither lays down nor dissolves scale, and show that its scale index is zero.</div>
+  <div class="chq"><span class="chid">17·chem4.9.3</span><span class="tagq">converse</span>A solution whose conductance climbs as the field swings faster holds ions with clouds. Decide whether a solution whose conductance stays level at every swing rate must hold no clouds, and give a reason.</div>
+  <div class="chq"><span class="chid">17·chem4.9.4</span><span class="tagq">edge</span>A membrane holds back one charged kind, and the salt outside is made far stronger than the held charge. Say what happens to the split and to its voltage, and why.</div>
+  <div class="chq"><span class="chid">17·chem4.9.5</span><span class="tagq">open</span>The discount rule fails in strong solutions, and no single rule from first principles yet covers every salt at every strength. Say what measurements you would make to test a rule offered for strong solutions.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17chem3.html">← 17·chem3 · how many protons does an acid give up at each ph?</a><a href="r17chem5.html">17·chem5 · how do heavy and light atoms part ways? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="ba5279">The crowd count is the <b>ionic strength</b>; the acting concentration is the <b>activity</b>, and the discount the <b>activity coefficient</b>. The rule of footing 2 is the <b>Debye-Hückel limiting law</b>, and the cloud is the <b>ionic atmosphere</b>, made of <b>counterions</b>; a salt that splits wholly into ions is a <b>strong electrolyte</b>. The climb of conductance with a fast-swinging field is the <b>Debye-Falkenhagen effect</b>, its settling time the <b>relaxation time</b> of the atmosphere, and the climb in a strong steady field the <b>Wien effect</b>; ions packed with no separate clouds form an <b>ion network</b>, as in an ionic liquid. The salt line is the <b>Sechenov equation</b> and its step the <b>Sechenov constant</b>; pushing out is <b>salting out</b>, raising is <b>salting in</b>, salts that push hardest are <b>kosmotropic</b>, and their ranking is the <b>Hofmeister</b> or <b>lyotropic series</b>. The settling product is the <b>solubility product</b>; the scale index is the <b>saturation index</b>, and for carbonate in water the <b>Langelier saturation index</b>, with pHs its balance pH. The held-ion split is the <b>Gibbs-Donnan effect</b> or <b>Donnan equilibrium</b>, and footing 6’s voltage rule the <b>Nernst equation</b>. The stray voltage is the <b>liquid junction potential</b>, the meeting place a <b>liquid junction</b>, an ion’s share of the current its <b>transport number</b>, and the formula of footing 7 the <b>Henderson equation</b> in its simplest case; the bridge is a <b>salt bridge</b>. Two liquids that do not mix make an <b>interface between two immiscible electrolyte solutions</b> (ITIES), and an ion crossing it makes an <b>ionic transfer</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="c8f295">Gilbert N. Lewis introduced activity in 1907, and Lewis and Merle Randall the ionic strength in 1921. Peter Debye and Erich Hückel gave the limiting law in 1923. Max Wien measured the field effect in the late 1920s, and Debye and Hans Falkenhagen predicted the frequency effect in 1928. Ivan Sechenov published his salt line for gases in 1889, and Franz Hofmeister ranked salts by how they push proteins out in 1888. Wilfred Langelier gave his index for water in 1936. Josiah Willard Gibbs foresaw the held-ion split in the 1870s and Frederick Donnan worked it out in 1911. Walther Nernst gave the log rule in 1889, Max Planck a junction formula in 1890, and Paul Henderson the simpler formula in 1907.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

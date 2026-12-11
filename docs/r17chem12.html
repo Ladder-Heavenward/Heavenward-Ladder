@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·chem12 · How Do Pressure and Heat Move a Boiling Point?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17chem11.html">← 17·chem11 how much can a membrane let through?</a><a href="r17comp2.html">next: 17·comp2 how well can you do without knowing what comes next? →</a></p>
+  <div class="tags"><span class="tag chem">17·chem12 · chemistry</span></div>
+  <h1>How Do Pressure and Heat Move a Boiling Point?</h1>
+  <p data-pid="30759c">How do pressure and heat move a boiling point? 6chem23 said a liquid boils when its vapour push reaches the push of the air, and that the vapour push grows as the liquid is warmed. Rung 17 can now say how fast it grows: its log falls nearly in a straight line against one over the temperature. This page fits that line with three constants and with the boiling point alone, reads how far a dissolved salt lifts a boiling point, finds how long a wet solid takes to dry and how much air it needs, works out how much of a hot mixture boils off when its pressure is let down, counts the steam it takes to make a thick oil flow, and finds the end of the boiling curve from 15chem3’s corrected law, where every gas starts to look alike.</p>
+  <p class="gesture" data-pid="b2c8af">Write the vapour push as a log against the temperature, or against one over the temperature, and the curve becomes nearly a line. Then every question here is one of three moves: set the push equal to the pressure and solve for the temperature, balance the heat that boiling takes against the heat that arrives, or scale a gas by its end point and read one chart.</p>
+</header>
+
+<section class="class step" data-step="17chem121">
+  <h2 class="sthead"><span class="stno">17chem121</span>Three Numbers Fit the Vapour Push</h2>
+  <p data-pid="a8d1f1">Jean cooks at a mountain hut where the air pushes with 70 kPa, not the usual 101.3. She wants to know at what temperature her pot will boil. A table of water’s vapour push would answer, but a short formula does the same job anywhere along the curve.</p>
+  <p data-pid="71c9cd">Measurement shows that the log of a liquid’s vapour push, plotted against the temperature, follows A less B over C plus the temperature, with three constants fitted to readings for each liquid. For water, with the push in kPa and the temperature in °C, they are 7.196, 1730.6 and 233.4, good from about 1 to 100 °C. The liquid boils where the push equals the air (6chem23), so set the formula equal to the log of the air and solve for T (5g7).</p>
+  <pre class="lines" data-k="ember" data-label="this page: water under the hut’s air">
+\log_{10} p = A - \dfrac{B}{C + T} @@ p in kPa, T in °C
+\log_{10} 70 \approx 1.845 @@ the hut’s air (17g)
+C + T = \tfrac{1730.6}{7.196 - 1.845} \approx 323.4 @@ solve for C + T
+\htmlClass{new}{T \approx 90.0\ ^\circ\text{C}} @@ C is 233.4
+  </pre>
+  <p data-pid="af2d59">Worked forward, the same constants give the push at a temperature: at 20 °C the log is 7.196 − 1730.6/253.4 ≈ 0.367, and 10 to that power is about 2.3 kPa, the value 9chem53 took off a gas caught over water.</p>
+  <p data-pid="fb4803">Fitted-curve technique: <b>a liquid’s vapour push is fitted by three constants, its log being A less B over C plus the temperature; work the formula forward for the push at a temperature, or set the push equal to the pressure above the liquid and solve for its boiling point there.</b> The constants hold only over the stretch of temperature they were fitted on, and tables list that stretch beside them.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·chem12.1.1</span><span class="ph understand">understand</span>How do three fitted constants give a liquid’s vapour push at a temperature, and how do they give its boiling point under a different pressure?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17chem122">
+  <h2 class="sthead"><span class="stno">17chem122</span>A Heat of Boiling From the Boiling Point Alone</h2>
+  <p data-pid="6bff5d">Evita has made a few millilitres of a new solvent and found, with 6chem24’s upturned tube, that it boils at 69 °C, 342 K, under the usual air. No one has fitted constants for it. She needs its vapour push at room temperature, to know how fast it will evaporate from an open dish.</p>
+  <p data-pid="0221a1">Two measured facts carry her there. First, if the log of the vapour push is plotted against one over the kelvin temperature, the points lie nearly on a straight line (17then1), and its slope is minus the heat of boiling per mole over R. Why the slope is that heat over R waits for 28·then; here it is a measured premise. Second, for most liquids the heat of boiling per mole, divided by the boiling point in kelvin, comes out near 88 J/(mol·K). So the boiling point fixes one point on the line and the heat fixes its slope (17h4).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the new solvent at 25 °C, 298 K">
+L \approx 88 \times 342 \approx 30\,100\ \text{J/mol} @@ heat of boiling from the boiling point
+\ln\tfrac{p}{101.3} = -\tfrac{L}{R}\Big(\tfrac{1}{T} - \tfrac{1}{342}\Big) @@ the line through the boiling point
+\tfrac{30\,100}{8.314}\Big(\tfrac{1}{298} - \tfrac{1}{342}\Big) \approx 1.56 @@ the bracket is about 0.000432
+\htmlClass{new}{p \approx 101.3\,e^{-1.56} \approx 21\ \text{kPa}} @@ undo the log (17e)
+  </pre>
+  <p data-pid="20f69f">Her solvent turns out to be hexane, whose measured push at 25 °C is about 20 kPa and whose measured heat of boiling is about 29 kJ/mol: the rule is good to a few parts in a hundred. It fails for liquids whose molecules cling to each other by their hydrogens (14chem8): water gives about 109 J/(mol·K), not 88, and the alcohols run high too.</p>
+  <p data-pid="2e8c4e">Boiling-point rule technique: <b>estimate a liquid’s heat of boiling per mole as about 88 J/(mol·K) times its boiling point in kelvin; then the log of its vapour push is a straight line in one over the kelvin temperature, through the boiling point, with slope minus that heat over R, and it gives the push at any nearby temperature.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·chem12.2.1</span><span class="ph understand">understand</span>How does a liquid’s boiling point alone give an estimate of its heat of boiling and its vapour push at another temperature, and which liquids break the rule?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17chem123">
+  <h2 class="sthead"><span class="stno">17chem123</span>A Straight Line for a Salt Solution’s Boiling Point</h2>
+  <p data-pid="876c30">Sarah runs an evaporator that boils down a caustic soda solution, heated by steam at 120 °C, with a pump holding the space above it at a low pressure. The solution boils hotter than water would under the same pressure: dissolved salt lowers a liquid’s vapour push. She has two readings from the lab. Under the usual air, where water boils at 100 °C, the solution boils at 117 °C; under 20 kPa, where water boils at 60 °C, it boils at 74 °C.</p>
+  <p data-pid="e0339a">Plot the solution’s boiling point against water’s boiling point under the same pressure. Measurement shows that for a solution of fixed strength the points fall on a straight line, so two readings draw it (5g8’s two equations fix its slope and start). Her evaporator runs where water boils at 50 °C.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the solution’s line">
+\text{slope} = \tfrac{117 - 74}{100 - 60} = 1.075 @@ two readings
+T_s = 74 - 1.075 \times 10 \approx 63.3\ ^\circ\text{C} @@ water at 50 °C
+\text{rise} = 63.3 - 50 = 13.3\ ^\circ\text{C} @@ the boiling-point rise
+\htmlClass{new}{120 - 63.3 = 56.7,\ \text{not } 70} @@ the gap the steam has to work with
+  </pre>
+  <p data-pid="209a0d">The rise matters because heat flows through the tubes in proportion to the gap in temperature (13mech3’s walls work the same way). A rise of 13 degrees takes a fifth of the gap away, so the tubes must be a fifth larger to boil off the same water. A second rule, found by measurement, often stands in for the line: a solution’s vapour push, over pure water’s at the same temperature, stays nearly the same as the temperature changes. Fuels are graded the other way round, by their vapour push read at one fixed temperature, 37.8 °C, in a closed cell; that standard reading holds some air, and differs from the push of the liquid alone.</p>
+  <p data-pid="8a546a">Solution-line technique: <b>plot a solution’s boiling point against pure water’s boiling point under the same pressure; for a fixed strength the points lie on a straight line, so two readings give the solution’s boiling point under any pressure, and the gap between the two is the boiling-point rise that the heating steam must overcome.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·chem12.3.1</span><span class="ph understand">understand</span>How do two readings of a solution’s boiling point give its boiling point under any pressure, and why does the boiling-point rise cost heating surface?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17chem124">
+  <h2 class="sthead"><span class="stno">17chem124</span>How Long a Wet Solid Takes to Dry</h2>
+  <p data-pid="829119">Terry dries a wet pigment cake on trays in a stream of warm air. The cake holds 50 kg of dry pigment spread over 2 m², with 0.40 kg of water for each kilogram of pigment, and he must bring it down to 0.03. The air comes in at 60 °C carrying 0.010 kg of water vapour for each kilogram of dry air.</p>
+  <p data-pid="ce49b3">From here on, the air’s <i>water load</i> is the mass of vapour it carries for each kilogram of dry air. It follows from the vapour’s push by footing 1’s kind of reading, and a chart of load against temperature (9e3) lets it be read off by eye. A wet surface in moving air does not reach the air’s temperature. It settles where the heat flowing in from the air just pays for the water leaving it (11chem4); from here on that is the <i>wet-surface temperature</i>, read off the same chart. For this air it is about 28 °C. While the cake’s surface stays wet, it dries at a steady rate set by that gap. Below a moisture found by trial, here 0.15, water must creep out from inside, and the rate falls in proportion to the water left: 17j’s decay, so the time is a log.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the cake, air at 60 °C">
+N = \tfrac{30 \times (60 - 28)}{2\,430\,000} \times 3600 \approx 1.42 @@ kg per m² per hour, steady stage
+t_1 = \tfrac{50 \times (0.40 - 0.15)}{2 \times 1.42} \approx 4.4\ \text{h} @@ the steady stage
+t_2 = \tfrac{50 \times 0.15}{2 \times 1.42}\,\ln\tfrac{0.15}{0.03} \approx 4.2\ \text{h} @@ the falling stage (17j)
+\htmlClass{new}{\text{air} \approx \tfrac{50 \times 0.37}{0.016 - 0.010} \approx 3100\ \text{kg}} @@ water out over the rise in load
+  </pre>
+  <p data-pid="4fdd99">The 30 is the heat each square metre takes in from the air for each degree of gap, in watts, and 2 430 000 J/kg is the heat of boiling near 28 °C. The air leaves cooler and wetter, at a load of 0.016; each kilogram of it carries off 0.006 kg of water, so the 18.5 kg of water removed needs about 3100 kg of air. The same wet-surface temperature is the floor for a cooling tower: no amount of airflow cools its water below the wet-surface temperature of the air drawn through it.</p>
+  <p data-pid="76fc7e">Drying technique: <b>while a solid’s surface stays wet it dries at a steady rate, the heat flow from the air across the gap between the air and the wet-surface temperature, divided by the heat of boiling; below the moisture where the steady stage ends, the rate falls in proportion to the water left, so that stage’s time is a log of the ratio of moistures; and the air needed is the water removed over the rise in the air’s water load.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·chem12.4.1</span><span class="ph understand">understand</span>How is a solid’s drying time split into a steady stage and a falling stage, and how is the air a dryer needs found from the air’s water load?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17chem125">
+  <h2 class="sthead"><span class="stno">17chem125</span>How Much Boils Off When the Pressure Drops</h2>
+  <p data-pid="b9cb04">Claire runs a flash drum. A hot liquid mix of three light hydrocarbons, 30, 30 and 40 parts in a hundred by moles, is let through a valve into a drum at lower pressure, where part of it boils at once, as 11chem43’s sea water did. Vapour leaves at the top and liquid at the bottom. She needs the share that boils off.</p>
+  <p data-pid="58cb32">From here on, a part’s <i>split ratio</i>, K, is its mole fraction in the vapour over its mole fraction in the liquid. For a mix that behaves simply, it is that part’s own vapour push at the drum’s temperature (footing 1) over the drum’s pressure. Here the three ratios are 2.5, 1.2 and 0.4. Count the moles of each part going in and coming out, and require the vapour’s fractions and the liquid’s to add to the same total: one equation in β, the share that leaves as vapour, remains. Each of its terms falls as β grows, so it has one root between 0 and 1, and 12e’s halving traps it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the drum’s equation and its halving">
+f(\beta) = \sum \tfrac{z\,(K - 1)}{1 + \beta\,(K - 1)} @@ one term for each part
+f(0) \approx 0.27,\ \ f(1) \approx -0.37 @@ a root between (12a5)
+f(0.5) \approx -0.031,\ \ f(0.25) \approx 0.102 @@ halve (12e)
+f(0.375) \approx 0.034,\ \ f(0.4375) \approx 0.0015 @@ halve again
+\htmlClass{new}{\beta \approx 0.44} @@ the share that boils off
+  </pre>
+  <p data-pid="2a5bf1">Each part’s liquid fraction is then its feed fraction over 1 + β(K − 1), and its vapour fraction is K times that. The lightest part makes up 0.18 of the liquid and 0.45 of the vapour; the heaviest 0.54 of the liquid and 0.22 of the vapour. If f(0) is below zero, nothing boils; if f(1) is above zero, all of it does.</p>
+  <p data-pid="d82f11">Flash technique: <b>to find the share of a mix that boils off in one stage, write each part’s split ratio, set the sum of z(K − 1) over 1 + β(K − 1) to zero, and trap its one root between 0 and 1 by halving; each part’s liquid fraction is then z over 1 + β(K − 1), and its vapour fraction K times that.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·chem12.5.1</span><span class="ph understand">understand</span>How does one equation give the share of a mixture that boils off in a single stage, and why does halving always find its root?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17chem126">
+  <h2 class="sthead"><span class="stno">17chem126</span>Steam for Each Barrel of Thick Oil</h2>
+  <p data-pid="50f781">Randy’s company works a bed of oil sand whose oil is as thick as cold tar: about a million times thicker than water at the bed’s 10 °C. It will not flow to a well. So steam is sent down one pipe, the oil sand around it warms to about 210 °C, and the thinned oil drains down to a second pipe below. The question that decides whether the field pays is how much water must be boiled for each barrel of oil.</p>
+  <p data-pid="b97ca5">Do the heat balance for one cubic metre of the bed (11chem7). Sand and its fluids take about 2.4 MJ per cubic metre for each degree, and about as much heat again is lost to the rock above and below. Each kilogram of steam gives up its heat of boiling, about 1.9 MJ at the pressure used, as it condenses. A third of the bed is pore space, three quarters of that is oil, and about six tenths of the oil comes out.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one cubic metre of the bed">
+2.4 \times 200 \times 2 = 960\ \text{MJ} @@ warm it 200 degrees, and the losses
+\tfrac{960}{1.9} \approx 505\ \text{kg of water} @@ as steam
+0.33 \times 0.75 \times 0.6 \approx 0.149\ \text{m}^3 @@ oil recovered
+\htmlClass{new}{\tfrac{0.505}{0.149} \approx 3.4} @@ volumes of water per volume of oil
+  </pre>
+  <p data-pid="646dba">Why warm it so far? Measurement shows that the log of a thick oil’s viscosity is close to a straight line in one over the kelvin temperature, the same shape as footing 2’s line. Two readings fit it: a million mPa·s at 283 K and 10 mPa·s at 473 K give a slope of about 8100 K, so at 100 °C, 373 K, the oil is about 10 e^(8100 × 0.000567) ≈ 990 mPa·s. Oil seeps through sand under a fixed push at a rate in proportion to one over its viscosity, so at 210 °C it drains about a hundred times faster than at 100 °C, and a hundred thousand times faster than cold.</p>
+<div class="eqline c6" data-tex="\ln\tfrac{\mu_1}{\mu_2} = b\Big(\tfrac{1}{T_1} - \tfrac{1}{T_2}\Big)"></div>
+  <p data-pid="fd0fea">Steam-ratio technique: <b>for oil freed by steam, divide the heat to warm a volume of the bed, with its losses, by the heat each kilogram of steam gives up, and divide that water by the oil the volume yields; the oil’s viscosity falls as a log line in one over the temperature, and the drainage rate rises in proportion to one over the viscosity.</b> Working fields run near 2 to 4 volumes of water to one of oil.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·chem12.6.1</span><span class="ph understand">understand</span>How is the water needed for each volume of oil found by a heat balance, and why does warming a thick oil speed its drainage so much?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17chem127">
+  <h2 class="sthead"><span class="stno">17chem127</span>Where the Boiling Curve Ends</h2>
+  <p data-pid="2085c8">Mike has a strong sealed glass tube holding liquid carbon dioxide with gas above it. As he warms it, the line between liquid and gas fades and vanishes near 31 °C: 12chem33’s end point. 15chem26 found a wiggle in the corrected law’s pressure curve at a cool temperature. As the temperature rises, the wiggle shrinks, and at one temperature it just flattens into a single point where the curve is level and its bend turns. That point is the end point.</p>
+  <p data-pid="cde74a">Level means the slope is zero (14a); the bend turning means the slope of the slope is zero too (14g2). Two equations fix the two unknowns, the volume and the temperature, for one mole.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the corrected law, one mole">
+p = \tfrac{RT}{V - b} - \tfrac{a}{V^2} @@ 15chem3
+p' = -\tfrac{RT}{(V - b)^2} + \tfrac{2a}{V^3} = 0 @@ level
+p'' = \tfrac{2RT}{(V - b)^3} - \tfrac{6a}{V^4} = 0 @@ the bend turns
+V - b = \tfrac{2V}{3} \;\Rightarrow\; V_c = 3b @@ divide one by the other
+\htmlClass{new}{T_c = \tfrac{8a}{27Rb},\ \ p_c = \tfrac{a}{27b^2}} @@ put V back
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: carbon dioxide, a = 3.64, b = 0.0427">
+T_c = \tfrac{8 \times 3.64}{27 \times 0.08314 \times 0.0427} \approx 304\ \text{K} @@ measured: 304.1 K
+\htmlClass{new}{p_c = \tfrac{3.64}{27 \times 0.0427^2} \approx 73.9\ \text{bar}} @@ measured: 73.8 bar
+  </pre>
+  <p data-pid="0fffd2">End-point technique: <b>the end of a liquid’s boiling curve is the point on its pressure curve at one temperature where the slope and the slope of the slope are both zero; for the corrected law this gives a volume of 3b, a temperature of 8a/(27Rb) and a pressure of a/(27b²).</b> The corrected law gets the temperature and pressure close and the volume less so: it predicts 0.128 L per mole where carbon dioxide measures about 0.094.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·chem12.7.1</span><span class="ph understand">understand</span>Why is a gas’s end point the place where its pressure curve is both level and turning its bend, and what does that give for the corrected law?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17chem128">
+  <h2 class="sthead"><span class="stno">17chem128</span>One Chart for Every Gas</h2>
+  <p data-pid="bef876">Sarah’s cavern in 9chem55 needed a squeeze factor for natural gas, and a table had one. Joy has a gas no one has tabled. Measurement shows that gases measured at the same share of their own end-point temperature and the same share of their own end-point pressure have nearly the same squeeze factor. From here on, a gas’s <i>scaled temperature</i> is its temperature over its end-point temperature, both in kelvin, and its <i>scaled pressure</i> its pressure over its end-point pressure.</p>
+  <p data-pid="73e6da">The corrected law already behaves this way. Put footing 7’s values into it and divide through: a and b vanish, and every gas obeys one law in scaled terms. The squeeze factor at the end point comes out 3/8 for all of them.</p>
+<div class="eqline c6" data-tex="\Big(p_r + \tfrac{3}{V_r^{\,2}}\Big)(3V_r - 1) = 8T_r"></div>
+  <pre class="lines" data-k="ember" data-label="this page: methane, end point 190.6 K and 46.0 bar">
+T_r = \tfrac{320}{190.6} \approx 1.68,\ \ p_r = \tfrac{180}{46.0} \approx 3.91 @@ the cavern’s top state
+Z \approx 0.86 @@ read off the one chart
+\htmlClass{new}{\text{carbon dioxide at } 511\ \text{K},\ 289\ \text{bar}: Z \approx 0.86} @@ the same scaled state
+  </pre>
+  <p data-pid="99aaae">A real gas does not act in a mixture or a solution with its whole pressure. From here on, its <i>acting pressure</i> f is the pressure to use in 5chem29’s dissolved-gas law and in the constants of 17chem2, in place of p. The log of f over p is the area under (Z − 1)/p from zero pressure up to p (15a); why that area is the right one waits for rung 28. For methane at 320 K and modest pressures, Z is close to 1 − 0.0013p with p in bar, so (Z − 1)/p is a constant and the area a box: at 50 bar, ln(f/p) ≈ −0.065, and f ≈ 0.94 × 50 ≈ 47 bar.</p>
+  <p data-pid="5b5e74">Scaled-state technique: <b>divide a gas’s temperature and pressure by those of its own end point, read the squeeze factor for those two scaled values off one chart that serves every simple gas, and, where a law of dissolving or balance calls for a pressure, use the acting pressure, whose log over p is the area under (Z − 1)/p.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·chem12.8.1</span><span class="ph understand">understand</span>How does scaling by the end point let one chart give the squeeze factor of many gases, and what is the acting pressure used for?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17chem129">
+  <h2 class="sthead"><span class="stno">17chem129</span>Moves to Watch Out For</h2>
+  <p data-pid="49351a">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{use the three constants far outside their range}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the constants fit only the stretch of temperature they were measured on (17chem121)
+L \approx 88 \times T_b \text{ for water}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; liquids that cling by their hydrogens run higher: water gives about 109 (17chem122)
+\text{the solution boils where water does}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the solution’s line sits above water’s, and the rise eats the steam’s temperature gap (17chem123)
+\text{drying time} = \text{water} \div \text{steady rate}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; below the moisture where the steady stage ends the rate falls with the water left, and that stage takes a log (17chem124)
+\beta = \text{the light part’s share of the feed}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the share that boils off is the root of the drum’s equation, trapped by halving (17chem125)
+Z = 1 \text{ because the gas is not near its end point}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; scale by the end point and read the chart: high scaled pressure moves Z far from 1 (17chem128)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·chem12.9.1</span><span class="ph understand">understand</span>Which move above treats a solid as drying at its steady rate to the end, and what does the last stage of drying follow instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·chem12.10.1</span><span class="tagq">do</span>Take a liquid with known fitted constants, find its boiling point under a thinner air of your choosing, then estimate the same boiling point from the boiling-point rule alone, and say how far apart the two are.</div>
+  <div class="chq"><span class="chid">17·chem12.10.2</span><span class="tagq">make</span>Make up a mixture of three parts and their split ratios for which a flash drum boils off nothing, and say what the drum’s equation shows at its two ends.</div>
+  <div class="chq"><span class="chid">17·chem12.10.3</span><span class="tagq">converse</span>At a gas’s end point its pressure curve is level and its bend turns. Decide whether a point where a pressure curve at one temperature is level must be the end point, and give a reason.</div>
+  <div class="chq"><span class="chid">17·chem12.10.4</span><span class="tagq">edge</span>Say what the falling stage of drying predicts as the water left is brought closer and closer to none, and what that means for a dryer asked to make a solid bone dry.</div>
+  <div class="chq"><span class="chid">17·chem12.10.5</span><span class="tagq">open</span>One chart of scaled states serves small round molecules well and others worse. Say what you would measure on a liquid to find a third number that could bring it onto the chart.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17chem11.html">← 17·chem11 · how much can a membrane let through?</a><a href="r17comp2.html">17·comp2 · how well can you do without knowing what comes next? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="1ad120">The three-constant formula is the <b>Antoine equation</b>. The heat of boiling over the boiling point, near 88 J/(mol·K), is <b>Trouton’s rule</b>; the straight line in one over the temperature is the <b>Clausius-Clapeyron relation</b>. The line of a solution’s boiling point against water’s is <b>Dühring’s rule</b>, drawn on a <b>Dühring plot</b>; the rise is the <b>boiling-point elevation</b>; the fixed ratio of vapour pushes is <b>Von Babo’s law</b>; the fuel reading at 37.8 °C is the <b>Reid vapor pressure</b>, and the push of the liquid alone its <b>true vapor pressure</b>. The water load is the <b>humidity ratio</b>, the chart the <b>psychrometric chart</b>, and the wet-surface temperature the <b>wet-bulb temperature</b>; the study is <b>psychrometrics</b>. The steady and falling stages are the <b>constant-rate</b> and <b>falling-rate periods</b> of the <b>drying-rate curve</b>, the moisture between them the <b>critical moisture content</b>; a cooling tower’s gap above the wet-bulb is its <b>approach</b>. The single-stage boil is a <b>flash</b>, or <b>flash evaporation</b>; the split ratio is the <b>K-value</b> or equilibrium ratio, and the drum’s equation the <b>Rachford-Rice equation</b>. Water for each volume of oil is the <b>steam-to-oil ratio</b>; the two-pipe method is <b>steam-assisted gravity drainage</b> (SAGD), one kind of <b>steam injection</b>; the log line for viscosity is the <b>Andrade equation</b>. The end point is the <b>critical point</b>, its values the <b>critical constants</b>; scaled values are <b>reduced temperature</b> and <b>reduced pressure</b>, the squeeze factor the <b>compressibility factor</b>, the one chart a <b>generalized compressibility chart</b>, and the idea the <b>law of corresponding states</b>. The acting pressure is the <b>fugacity</b>, and f/p the <b>fugacity coefficient</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="540e95">Louis Charles Antoine published his formula in 1888. Raoul Pictet noticed the boiling-point rule in 1876 and Frederick Trouton stated it in 1884. Ulrich Dühring gave his line in 1878; Lambert von Babo gave the fixed-ratio rule in the nineteenth century. Willis Carrier drew an early psychrometric chart in the first years of the twentieth century. H. H. Rachford and J. D. Rice published their equation in 1952. Roger Butler devised steam-assisted gravity drainage in the late 1970s. Edward Andrade gave his viscosity law in 1930. Johannes van der Waals found the critical constants of his law in 1873 and stated corresponding states in 1880. Gilbert N. Lewis introduced fugacity in 1901. Marshall Standing and Donald Katz published their chart for natural gas in 1942.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

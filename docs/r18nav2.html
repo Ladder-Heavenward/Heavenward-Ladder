@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>18·nav2 · How Do You Steer by Lines Drawn on a Chart?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r18math5.html">← 18·math5 why do three lines meet at one point?</a><a href="r18nav3.html">next: 18·nav3 how does a computer draw and cut a map? →</a></p>
+  <div class="tags"><span class="tag nav">18·nav2 · navigation</span></div>
+  <h1>How Do You Steer by Lines Drawn on a Chart?</h1>
+  <p data-pid="86213a">How do you steer by lines drawn on a chart? A pilot bringing a boat into harbour lines up two posts on the shore, a skipper in fog watches a sounder and a radar screen, and a walker on a hill counts paces and aims to one side of a bridge. None of them computes much. Each keeps the craft on the safe side of a line, and the lines come from 18c’s lines through two points, 18c3’s parallels and 18g2’s sides of a line. This page names the directions of the compass by halving, draws the old web of wind lines, carries lines across a chart with simple tools, steers by marks in line and by bearings that fence off danger, keeps a radar echo on a drawn line, fits a string of depths to the chart, and finds the way on land by paces and bearings.</p>
+  <p class="gesture" data-pid="fcb0bc">Turn every sighting into a line on the chart: two marks in line, a bearing to a mark, a depth contour, a stream or a fence. A line splits the chart into two sides; ask which side you are on and which side is safe. Where two lines cross, you are there.</p>
+</header>
+
+<section class="class step" data-step="18nav21">
+  <h2 class="sthead"><span class="stno">18nav21</span>Thirty-Two Points by Halving</h2>
+  <p data-pid="8e0e2b">An old sailing book gives a course as “north-east by east”, and Joy’s chart plotter wants degrees. The old names come from cutting the circle in halves again and again, as 18f3 halved the quarter turn.</p>
+  <p data-pid="de984d">From here on, a <i>bearing</i> is a direction measured clockwise from north, in degrees: east is 90°, south 180°, west 270°. The four main points are a quarter turn apart. Halve and you get north-east and the other three between them; halve again for north-north-east and its seven brothers; halve once more for north by east and the rest. From here on, a <i>point</i> is one of these last steps.</p>
+  <pre class="lines" data-k="ember" data-label="this page: halving the quarter turn">
+90 \div 2 = 45 @@ north-east
+45 \div 2 = 22.5 @@ north-north-east
+\htmlClass{new}{22.5 \div 2 = 11.25} @@ north by east: one point
+  </pre>
+  <p data-pid="217240">So the circle holds 32 points of 11.25° each, and a course named in points turns into degrees by counting points from north. North-east is 4 points, and north-east by east one point further: 5 points, 56.25°. Back the other way, 200° is 17.8 points, nearest to 18, south-south-west at 202.5°. Sailors also split each point into four quarter points of about 2.8°.</p>
+  <pre class="lines" data-k="ember" data-label="this page: named points to degrees and back">
+\text{NE by E} = 5 \times 11.25 = 56.25° @@ 
+\text{SW by W} = 21 \times 11.25 = 236.25° @@ 16 to south, 4 more to SW, 1 more
+200 \div 11.25 \approx 17.8 \to 18 @@ SSW, 202.5°
+  </pre>
+  <p data-pid="f038c9">Points technique: <b>the points of the compass are made by halving the quarter turn three times, so one point is 11.25°; a named point turns into degrees by counting points from north and multiplying by 11.25, and degrees turn back by dividing by 11.25 and taking the nearest whole point.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·nav2.1.1</span><span class="ph understand">understand</span>How are the points of the compass made by halving, and how do you turn a named point into degrees and back?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18nav22">
+  <h2 class="sthead"><span class="stno">18nav22</span>The Web of Wind Lines</h2>
+  <p data-pid="f5e181">Old sea charts of the Mediterranean are covered in a web of straight lines spreading from a ring of centres. Evita copies one: she draws a circle she will later rub out, places 16 points round it, and joins every point to every other.</p>
+  <p data-pid="3d0589">Placing 16 points evenly needs only 18j’s tools. Two perpendicular diameters give 4 points (18j4’s square). Bisecting each angle at the centre (18j3) gives 8, and bisecting again gives 16, each 22.5° from the next.</p>
+  <p data-pid="889ecf">Why does joining them give the compass? The chord from point i to point j has the centre equally far from its ends, so the radius halfway between them is its perpendicular bisector (18d2). That radius points at (i + j) halves of 22.5°, a whole number of 11.25° steps, and the chord crosses it at a right angle. So every chord runs along one of the 32 points, and as i + j runs through 0 to 30, every point is reached.</p>
+  <pre class="lines" data-k="ember" data-label="this page: which way the chord from i to j runs">
+\text{middle radius at } (i + j) \times 11.25° @@ perpendicular bisector (18d2)
+\text{chord at } (i + j) \times 11.25° + 90° @@ a right angle to it
+\htmlClass{new}{16 \times 15 \div 2 = 120 \text{ chords}} @@ all on the 32 points
+  </pre>
+  <p data-pid="fd5d2e">Wind-web technique: <b>place 16 points evenly on a hidden circle by two diameters and two rounds of angle bisection, and join every pair; each chord is perpendicular to the radius halfway between its ends, so the chords run in all 32 compass directions, and from any place on the chart a pilot finds a line already drawn close to the course wanted.</b> A course is then carried from the nearest line with the tools of the next footing.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·nav2.2.1</span><span class="ph understand">understand</span>Why does joining every pair of points spaced evenly round a circle give lines in every compass direction?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18nav23">
+  <h2 class="sthead"><span class="stno">18nav23</span>Carrying a Line to the Rose, and Measuring a Winding Track</h2>
+  <p data-pid="b3c556">Randy draws a course on a chart from a harbour mouth to a buoy and needs its bearing. The chart’s printed compass rose is far away. He lays a pair of parallel rulers along the course and walks them across the chart to the rose, opening and closing them, until one edge passes through the rose’s centre, and reads the bearing on the rose’s rim.</p>
+  <p data-pid="126911">The two rulers and their two equal links make a four-sided figure whose opposite sides are equal in pairs. A diagonal cuts it into two triangles with three sides equal (18f5), so it is a parallelogram however far it is opened, and the rulers stay parallel. So each step is 18c3’s parallel through a new point. A plotter does the same without walking: a square protractor whose rotating dial carries a grid. Its edge goes along the course, the grid is turned to lie along the chart’s north-south lines, and the bearing is read at the index.</p>
+  <p data-pid="afd054">For a winding river trip, Randy rolls a small toothed wheel along the river on his map; a dial counts its turns as length on the paper. It sums tiny chords along the curve, as 18i4 summed chords for a length. The map scale (18nav2) then turns paper into ground.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a winding trip on a map at 1 : 50 000">
+\text{wheel reads } 18.4 \text{ cm} @@ on the paper
+\htmlClass{new}{18.4 \times 50\,000 = 920\,000 \text{ cm} = 9.2 \text{ km}} @@ on the ground
+  </pre>
+  <p data-pid="28eed9">A grid reference is read with a small card ruled in tenths of a grid square at the map’s scale: lay its corner on the place and read how far east and north it sits within its square (18nav1). Chart-tool technique: <b>carry a line across a chart by stepping a parallelogram, or by turning a grid to the chart’s north-south lines, and read its bearing off a rose or a dial; measure a curved track by rolling a wheel that sums its chords and multiply by the scale; read a place within a grid square by a ruler ruled at the map’s own scale.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·nav2.3.1</span><span class="ph understand">understand</span>How do parallel rulers and a turning grid carry a course to a bearing, and how is a winding track measured on a map?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18nav24">
+  <h2 class="sthead"><span class="stno">18nav24</span>Two Marks in Line, and a Bearing That Fences Off Danger</h2>
+  <p data-pid="aa415d">The channel into Claire’s harbour is narrow. Two posts stand on the shore behind it, a low one in front and a tall one behind, placed so that the line through them runs down the middle of the channel. She steers to keep them one above the other. No instrument is needed, and no reading can be misread.</p>
+  <p data-pid="ec8a56">Two marks in line put her on the line through them (18c2). If she drifts off it, the near post seems to move against the far one. Put the posts at (0, 100) and (0, 300) and the boat 10 m to the east at (10, 0): the direction to the near post leans west by 10 in 100, to the far post by only 10 in 300. The near post appears to the left of the far one, so she is right of the line and steers left, towards the side the near post has moved to.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the boat 10 m right of the line">
+\text{near: } (-10, 100), \ \text{leans } 1 \text{ in } 10 @@ 
+\text{far: } (-10, 300), \ \text{leans } 1 \text{ in } 30 @@ 
+\htmlClass{new}{\text{near post appears left: steer left}} @@ 
+  </pre>
+  <p data-pid="1d2ab8">Outside the harbour a rock lies off a lighthouse at the origin. On the chart Claire draws the line through the lighthouse at bearing 045°, passing just clear of the rock on its seaward side: x − y = 0. The rock lies where x − y is above 0; safe water where it is below (18g2). From a boat in safe water the lighthouse lies more to the east than north-east, so its bearing is more than 045°.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the clearing line x − y = 0">
+(-3, -2): \ x - y = -1, \ \text{bearing} > 45° @@ safe side
+(-2, -3): \ x - y = 1, \ \text{bearing} < 45° @@ the rock’s side
+\htmlClass{new}{\text{keep the light not less than } 045°} @@ one comparison
+  </pre>
+  <p data-pid="786a1a">Line-of-sight technique: <b>two marks seen in line put you on the line through them, and the near mark moves to the side you must steer towards; a line drawn through one mark clear of a danger splits the water in two, and on the safe side the mark’s bearing stays on one side of the line’s bearing, so “not less than” or “not more than” keeps you safe with one comparison.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·nav2.4.1</span><span class="ph understand">understand</span>How do two marks in line give a position line, and how does a bearing on one mark fence off a danger?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18nav25">
+  <h2 class="sthead"><span class="stno">18nav25</span>Keeping an Echo on Its Line</h2>
+  <p data-pid="8e31a2">In fog, Terry steers due north up a coast, and a light on a point should pass 1.5 nautical miles to starboard. His radar draws his boat at the centre of the screen and each fixed mark where it lies from him. As the boat moves north, the light’s echo slides down the screen.</p>
+  <p data-pid="576341">If the boat runs along x = 0, its nearest approach to the light at (1.5, 6) is 1.5, the light’s distance from the track line (18c4). On the screen the echo sits at the light’s place less the boat’s place: at (1.5, 6 − y), so it slides straight down along x = 1.5, parallel to the track. From here on, an <i>index line</i> is a line drawn on the screen parallel to the heading, at a mark’s planned passing distance.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the light from the boat at (s, y)">
+\text{on track, } s = 0: \ (1.5, \ 6 - y) @@ on the index line
+\text{set east, } s = 0.3: \ (1.2, \ 6 - y) @@ inside it
+\htmlClass{new}{\text{echo inside the line: steer away from it}} @@ 
+  </pre>
+  <p data-pid="6e8d31">If a current sets the boat east by 0.3, every echo moves 0.3 west on the screen, and the light’s echo leaves the index line towards the centre. Terry sees the drift at once, without plotting a single fix, and turns away until the echo is back on its line.</p>
+  <p data-pid="fc96de">Index-line technique: <b>a fixed mark’s echo moves on the screen parallel to the track, at the mark’s distance from the track line, so draw an index line there before the passage; while the echo slides along it the boat is on track, and an echo leaving it shows at once how far and to which side the boat has drifted.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·nav2.5.1</span><span class="ph understand">understand</span>Why does a fixed mark’s echo move parallel to the track, and what does it mean when it leaves its index line?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18nav26">
+  <h2 class="sthead"><span class="stno">18nav26</span>Fitting a String of Depths to the Chart</h2>
+  <p data-pid="ae3cc6">Sarah’s boat runs east at 6 knots in fog with only a depth sounder. Every 10 minutes she notes the depth: 1 nautical mile apart.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>time</th><th>0</th><th>10 min</th><th>20 min</th><th>30 min</th><th>40 min</th></tr>
+    <tr><th>depth, m</th><td>42</td><td>37</td><td>31</td><td>24</td><td>20</td></tr>
+  </table></div>
+  <p data-pid="4e16f9">On tracing paper she draws a line, marks 5 points along it 1 mile apart at the chart’s scale (18nav2), and writes the depths beside them. Then she lays the paper on the chart with the line pointing east and slides it, always parallel to itself (18c3), until her depths sit on matching depths of the chart. Where they fit, the last mark is where she is.</p>
+  <p data-pid="ed4254">One depth fits a whole contour line (18nav5), so one sounding is only a line of position; a string of them, spaced by the run, fits in few places, and a sea floor that changes depth quickly along the run fits in only one. A flat floor fits everywhere and fixes nothing. Crossing a single clear contour, such as the 20 m line, tells her she is on that line and nowhere off it.</p>
+  <p data-pid="57b3fa">Depth-string technique: <b>note depths at steady times along a steady course, mark them on tracing paper at the run’s spacing and the chart’s scale, and slide the paper parallel to the course until the depths match the chart’s; a single depth gives only its contour as a line of position, and the more the floor changes along the run, the surer the fit.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·nav2.6.1</span><span class="ph understand">understand</span>How does a string of depths taken along a course fix a position, and what kind of sea floor makes the fix weak?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18nav27">
+  <h2 class="sthead"><span class="stno">18nav27</span>Paces, Handrails and Aiming Off</h2>
+  <p data-pid="7d4633">Mike walks across hills to a footbridge over a long stream, 800 m away through woods. He knows from a measured 100 m that he takes 62 double paces on flat ground, so 800 m is about 500 double paces. He counts them on the way, adding a few more for steep ground.</p>
+  <p data-pid="915eed">From here on, a <i>handrail</i> is a long line feature, a stream, wall or path, that you follow as a hand follows a rail; an <i>attack point</i> is a feature easy to find close to a hidden target, from which you take the last short leg carefully. Errors in place grow with the distance run (16nav2), so a short last leg keeps them small.</p>
+  <p data-pid="76160f">Mike’s compass and legs together put him off sideways by up to 1 m for every 10 m walked. After 800 m he may reach the stream 80 m to either side of the bridge, and not know which way to turn. So he aims off: he walks a bearing to a point 150 m to the left of the bridge. Whatever his error, he reaches the stream to the left of the bridge, and turns right.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 800 m to a stream">
+800 \div 100 \times 62 \approx 500 @@ double paces
+800 \times \tfrac{1}{10} = 80 \text{ m} @@ worst sideways error
+\htmlClass{new}{\text{aim off } 150 > 80 \text{ m, then turn right}} @@ always the same way
+  </pre>
+  <p data-pid="6fea73">Aiming-off technique: <b>measure distance by a pace count fixed on a known length; follow line features as handrails and take the last short leg from an attack point; and when the target lies on a line feature, aim deliberately to one side of it by more than your worst sideways error, so that on meeting the line you know which way to turn.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·nav2.7.1</span><span class="ph understand">understand</span>Why do you aim deliberately to one side of a target that lies on a line feature, and by how much?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18nav28">
+  <h2 class="sthead"><span class="stno">18nav28</span>Back Bearings, and a Fix From Two Peaks</h2>
+  <p data-pid="1ce64a">Jean stands on an open hillside and does not know where she is. She sees two summits she can name on her map. The bearing from her to the first, A at (6, 8) on the grid in kilometres, is 045°; to the second, B at (2, 8), it is 315°.</p>
+  <p data-pid="cae900">From here on, a <i>back bearing</i> is the bearing the other way: add 180° or take 180° away. From A, Jean lies on the line at 225°, south-west, and from B on the line at 135°, south-east. Each is a line through a known point with a known direction (18c1), and she is where they meet (18c3).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s fix">
+045° + 180° = 225°: \ y - 8 = x - 6 @@ from A, south-west
+315° - 180° = 135°: \ y - 8 = -(x - 2) @@ from B, south-east
+x + 2 = -x + 10 @@ two lines meet (18c3)
+\htmlClass{new}{x = 4, \ y = 6} @@ Jean is at (4, 6)
+  </pre>
+  <p data-pid="2a1bec">The two lines here cross at a right angle, which makes the fix firm: a small error in either bearing moves the crossing only a little. Lines that cross at a shallow angle, from two peaks nearly in line, move the crossing far for a small error, and a third peak, if one can be seen, shows by the small triangle the three lines make how good the fix is.</p>
+  <p data-pid="6e4ea6">Back-bearing technique: <b>to fix where you stand, take bearings to two known marks, turn each into its back bearing by adding or taking away 180°, draw each from its mark, and stand where the lines meet; choose marks whose lines cross near a right angle, and check with a third.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·nav2.8.1</span><span class="ph understand">understand</span>How do bearings to two known marks fix where you stand, and why do marks whose lines cross at a shallow angle give a poor fix?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18nav29">
+  <h2 class="sthead"><span class="stno">18nav29</span>Moves to Watch Out For</h2>
+  <p data-pid="0e86ee">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a point is } 10°\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; thirty-two points by three halvings of the quarter turn make a point 11.25° (18nav21)
+\text{near post left, so steer right}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the near post moves towards the side you must steer to (18nav24)
+\text{echo inside the index line: hold on}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; an echo leaving its index line shows the boat has drifted towards the mark (18nav25)
+\text{one depth fixes the boat}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; one depth puts you only on its contour; a string of depths fits in few places (18nav26)
+\text{aim straight at the bridge}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; with any sideways error you will not know which way to turn; aim off to one side (18nav27)
+\text{draw the bearing itself from the peak}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; from the peak you lie on the back bearing, 180° round (18nav28)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·nav2.9.1</span><span class="ph understand">understand</span>Which move above aims straight at a target on a line feature, and what does aiming deliberately to one side give instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">18·nav2.10.1</span><span class="tagq">do</span>Take a map of a place you can walk, choose two features you can see from one spot, take their bearings there, and fix the spot by back bearings; then compare with where you know you stood.</div>
+  <div class="chq"><span class="chid">18·nav2.10.2</span><span class="tagq">make</span>Make up a coast with a danger near a mark, draw a clearing line, and write the bearing rule a pilot would follow to stay on the safe side.</div>
+  <div class="chq"><span class="chid">18·nav2.10.3</span><span class="tagq">converse</span>Two marks in line put you on the line through them. Decide whether being on that line means you will see the marks in line from every place on it, and say what can go wrong behind the near mark.</div>
+  <div class="chq"><span class="chid">18·nav2.10.4</span><span class="tagq">edge</span>Say what a string of depths gives over a sea floor that slopes evenly in one direction, and which way of running across it gives the best fix.</div>
+  <div class="chq"><span class="chid">18·nav2.10.5</span><span class="tagq">open</span>Nobody knows for certain how the first makers of the old wind-line charts laid out their coasts. Say what you would measure on such a chart, against a modern one, to judge how they did it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r18math5.html">← 18·math5 · why do three lines meet at one point?</a><a href="r18nav3.html">18·nav3 · how does a computer draw and cut a map? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="2dd9f9">Naming the 32 points in order is <b>boxing the compass</b>; the points are the <b>points of the compass</b>, the drawn circle of them a <b>compass rose</b> or <b>wind rose</b>, and a quarter point a <b>quarter point</b>. The web of wind lines is a <b>rhumbline network</b> on a <b>portolan chart</b>. The tools are <b>parallel rulers</b>, the <b>Breton plotter</b> (with the <b>Portland plotter</b> and others like it), the wheel an <b>opisometer</b> or <b>map measurer</b>, and the grid card a <b>romer</b>. Two marks in line are a <b>transit</b> or <b>range</b>; a pair set to lead down a channel are <b>leading lights</b> or a <b>leading line</b>; the line through a mark clear of a danger is a <b>clearing line</b> and its bearing a <b>clearing bearing</b>, written NLT or NMT (not less than, not more than). The index line is <b>parallel indexing</b>; the string of depths is a <b>line of soundings</b>, and the single contour a <b>depth contour</b> used as a <b>line of position</b>. On land these are <b>pacing</b> with a <b>pace count</b>, <b>handrails</b>, <b>attack points</b> and <b>aiming off</b>, from orienteering; the fix from two peaks is a <b>resection</b> by <b>back bearings</b>, and the small triangle from three a <b>cocked hat</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="5b468b">Herodotus, in the fifth century BC, told sailors nearing Egypt to sound with a weighted line and find mud at eleven fathoms a day’s sail out. The oldest sea chart with a rhumbline network to survive, the Carta Pisana, was drawn about 1275. Fabrizio Mordente is credited with parallel rulers around 1584. The romer is named after Carrick Romer, who patented it in the twentieth century. Parallel indexing spread as radar came onto merchant ships in the middle of the twentieth century.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

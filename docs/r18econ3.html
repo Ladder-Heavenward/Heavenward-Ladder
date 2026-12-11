@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>18·econ3 · Can a Majority Be Steered Anywhere?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r18econ2.html">← 18·econ2 what do elasticities predict?</a><a href="r18eng.html">next: 18·eng how does a drafter draw curves with fixed tools? →</a></p>
+  <div class="tags"><span class="tag econ">18·econ3 · economics</span></div>
+  <h1>Can a Majority Be Steered Anywhere?</h1>
+  <p data-pid="49560d">Can a majority be steered anywhere? On a line, 8·econ2 found that the middle member’s choice beats every other. Put the choice in the plane, a spot on a map, and that comfort goes: almost every spot is beaten by some other, and a chain of majority wins can run from any spot to any other. This page draws each member’s preferences as circles, finds when a spot is beaten by none, builds a chain of wins out to the edge of the map and back, and shows how whoever sets the order of votes, makes the one offer, holds a right to say no, or trades votes can use it.</p>
+  <p class="gesture" data-pid="8728b3">Draw each member’s best spot, and for any standing spot, the circle round each best spot that passes through it: inside the circle the member is happier. A spot beats the standing one when it lies inside a majority of the circles. Then ask who chooses which pairs are voted on, and in what order.</p>
+</header>
+
+<section class="class step" data-step="18econ31">
+  <h2 class="sthead"><span class="stno">18econ31</span>Each Member Prefers the Nearer Spot</h2>
+  <p data-pid="3c6f93">Joy, Randy and Claire run a walking club and must choose one spot on a map for the summer camp. Put the map on coordinates in kilometres. Joy’s best spot is J = (0, 0), Randy’s R = (2, 0) and Claire’s C = (0, 2). Offered two spots, each votes for the one nearer his or her best spot (8econ22, now in the plane). Last year’s camp was at X = (2/3, 2/3).</p>
+  <p data-pid="2af1f3">From here on, a member’s <i>better-than disc</i> for a spot X is the set of spots nearer the member’s best spot than X is: the open disc centred at the best spot with X on its edge (18d1). A spot Y beats X when it lies in the better-than discs of a majority.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Y = (1, 1) against last year’s X">
+d(R, X)^2 = (\tfrac43)^2 + (\tfrac23)^2 = \tfrac{20}{9} @@ Randy to last year’s spot (18a2)
+d(R, Y)^2 = 1 + 1 = 2 = \tfrac{18}{9} @@ Randy is nearer Y
+d(C, Y)^2 = 2 \lt \tfrac{20}{9} = d(C, X)^2 @@ Claire too, by the same sums
+\htmlClass{new}{Y \text{ beats } X,\ 2 \text{ to } 1} @@ Joy keeps X: 8/9 against 2
+  </pre>
+  <p data-pid="e8af54">Every better-than disc has X on its edge, so the spots that beat X fill the places where two discs overlap: three lens shapes, one for each pair of members, all meeting at X.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·econ3.1.1</span><span class="ph understand">understand</span>When does one spot beat another by majority, and what shape do the spots that beat a given spot fill?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18econ32">
+  <h2 class="sthead"><span class="stno">18econ32</span>A Spot No Other Beats</h2>
+  <p data-pid="695385">Is there a camp spot that no other spot beats? Take any line through X. If a majority’s best spots lie strictly on one side of it, step X a little across the line toward them, along a normal n pointing to their side: each of them is then nearer.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one small step, for a best spot B">
+|X + tn - B|^2 = |X - B|^2 - 2t\,n\cdot(B - X) + t^2|n|^2 @@ square of a sum (18a4)
+n\cdot(B - X) \gt 0 @@ B strictly on n’s side (18g2)
+\htmlClass{new}{0 \lt t \lt \tfrac{2\,n\cdot(B - X)}{|n|^2} \Rightarrow \text{nearer}} @@ the last two terms add to less than 0
+  </pre>
+  <p data-pid="f61ea8">Conversely, if some Y beats X, the members who prefer Y have best spots strictly on Y’s side of the perpendicular bisector of XY (18d2), so strictly on one side of the line through X parallel to it: a majority on one side. From here on, a <i>balanced spot</i> is one where every line through it leaves no majority of best spots strictly on either side. Balanced-spot technique: <b>a spot is beaten by no other exactly when it is balanced; with an odd number of members that needs one best spot at the spot itself and the rest paired off in opposite directions across it, so with best spots spread over the plane it almost never holds.</b></p>
+  <p data-pid="a33a11">The club fails it everywhere. Through any spot X, the line parallel to RC has R and C strictly on one side, unless X is on the line RC; then the line through X parallel to JR has J and R on one side, unless X is R; and through R, the line parallel to JC has J and C on one side. Every spot of the map is beaten.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·econ3.2.1</span><span class="ph understand">understand</span>When is a spot beaten by no other, and why does a group of three whose best spots are not on one line have no such spot?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18econ33">
+  <h2 class="sthead"><span class="stno">18econ33</span>A Chain From Anywhere to Anywhere</h2>
+  <p data-pid="a36274">Randy wonders how far the camp could be moved, one winning vote at a time. From here on, the <i>mirror</i> of a spot X in a line is 2F − X, where F is the nearest point of the line to X (18c4). For a best spot B on the line, the mirror is exactly as far from B as X is, by the right triangle (18a4); moved a hair toward the line, it is strictly nearer. So the mirror in the line through two members’ best spots, nudged toward it, beats X two to one.</p>
+  <pre class="lines" data-k="ember" data-label="this page: mirrors in JR, RC and CJ in turn">
+(0.5,\ 0.5) \to (0.5,\ -0.5) @@ in JR, y = 0: Joy and Randy
+\to (2.5,\ 1.5) @@ in RC, x + y = 2: Randy and Claire
+\to (-2.5,\ 1.5) @@ in CJ, x = 0: Claire and Joy
+\to (-2.5,\ -1.5) \to (3.5,\ 4.5) @@ JR, then RC
+\htmlClass{new}{\to (-3.5,\ 4.5)} @@ after six mirrors: moved by (−4, 4)
+  </pre>
+  <p data-pid="9363ed">In coordinates the three mirrors send (x, y) to (x, −y), (2 − y, 2 − x) and (−x, y), and six of them in turn send (x, y) to (x − 4, y + 4), wherever the spot starts. The nudges are as small as we like, so they barely change the drift. The chain can be carried as far from the map’s middle as anyone wants, each step winning two votes to one. Once it is far enough that some chosen spot Z is nearer than it to all three best spots, Z beats it three to none.</p>
+  <p data-pid="b2cef1">Chain technique: <b>when no spot is balanced, from any spot there is a chain of spots, each beating the one before by majority, that ends at any spot chosen in advance.</b> This page proves it for the club’s three members; that six mirrors in the sides of any triangle make the same slide is rung 20’s work on flips, and the general case is longer still.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·econ3.3.1</span><span class="ph understand">understand</span>How does a chain of mirrors carry a spot far away with a majority at every step, and why does reaching far away let the chain end anywhere?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18econ34">
+  <h2 class="sthead"><span class="stno">18econ34</span>Whoever Sets the Order Can Steer the Result</h2>
+  <p data-pid="34a044">Claire chairs the meeting and wants the camp at her own best spot C. Last year’s spot X is the standing choice. By footing 3 she has a chain X, Y<sub>1</sub>, Y<sub>2</sub>, …, Y<sub>k</sub>, C, each beating the one before. She puts the chain to the meeting in order: X against Y<sub>1</sub>, the winner against Y<sub>2</sub>, and so on, with C last.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the order of the votes">
+X \text{ vs } Y_1 \to Y_1 @@ Y₁ beats X
+Y_1 \text{ vs } Y_2 \to Y_2 @@ Y₂ beats Y₁
+\dots \to Y_k @@ at each vote the newer spot wins
+\htmlClass{new}{Y_k \text{ vs } C \to C} @@ the chair’s spot, put last
+  </pre>
+  <p data-pid="603f7c">Order technique: <b>when the majority can be chained from the standing choice to any option, whoever sets the order of the votes between pairs can make any option the winner, as long as members vote at each step for the option they prefer.</b> 6econ4 found this with three options going round; in the plane the round runs everywhere.</p>
+  <p data-pid="ef77e0">Every vote is a fair majority; the steering lies only in the order. Members who look ahead can spoil it: one who sees C coming at the end may vote against an earlier step, reasoning from the last vote back (4econ2).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·econ3.4.1</span><span class="ph understand">understand</span>How can whoever sets the order of votes between pairs make any chosen option win, and what can members who look ahead do about it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18econ35">
+  <h2 class="sthead"><span class="stno">18econ35</span>The Setter’s Offer</h2>
+  <p data-pid="5d4599">The club’s yearly fee lies on a line (8econ21). Terry, the treasurer, alone may propose a new fee, once, and the meeting takes it or leaves it; if it leaves it, last year’s fee of 20 stays. The middle member wants 30, so by 8econ23 a proposal passes exactly when that member likes it at least as well as 20. Terry wants 50.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what the middle member will take">
+|p - 30| \le |20 - 30| = 10 @@ the middle member’s test (8h)
+20 \le p \le 40 @@ the fees that pass
+\htmlClass{new}{p = 40} @@ the passing fee nearest Terry’s 50
+  </pre>
+  <p data-pid="87bb77">Had last year’s fee been 5, the middle member would take anything from 5 to 55, and Terry would get the 50 he wants. The worse the fallback is for the middle member, the more the setter gets.</p>
+  <p data-pid="4ad6cc">From here on, the <i>setter</i> is the one member who may make the offer, and the <i>fallback</i> is what stands if it is left. Setter technique: <b>a setter facing a fallback q, with the middle member’s best at m, gets the point nearest the setter’s own best among the points from q to the mirror of q in m, which is 2m − q.</b></p>
+<div class="eqline c6" data-tex="\text{passes} \iff p \text{ lies from } q \text{ to } 2m - q"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·econ3.5.1</span><span class="ph understand">understand</span>Which offers will a meeting take against a fallback, and why does a worse fallback for the middle member give the setter more?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18econ36">
+  <h2 class="sthead"><span class="stno">18econ36</span>Members Who Can Say No</h2>
+  <p data-pid="22046f">Moving the camp needs the yes of both Evita, who owns the land, and Mike, who holds the lease; either can say no. Evita’s best spot is (0, 0) and Mike’s (4, 0). With the camp at Q = (1, 1), both prefer (1, 0.5). With the camp at Q = (1, 0), no spot is nearer to both, and nothing can move.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two better-than discs">
+1.25 \lt 2 @@ (1, 0.5) is nearer Evita than (1, 1)
+9.25 \lt 10 @@ and nearer Mike
+Q = (1, 0):\ \text{radii } 1 \text{ and } 3,\ \text{centres } 4 \text{ apart} @@ 1 + 3 = 4
+\htmlClass{new}{\text{the discs touch only at } Q} @@ two circles (18d4): no spot in both
+  </pre>
+  <p data-pid="0c201a">From here on, a <i>holder</i> is a member whose yes every change needs. Stuck-spot technique: <b>a standing choice cannot be changed exactly when no spot is nearer to every holder’s best spot; with two holders the stuck spots are the segment between their best spots, and with more, the smallest convex polygon round all their best spots.</b> Each holder added can only add stuck spots.</p>
+  <p data-pid="fd5e31">Why the polygon: if Y were nearer than Q to every holder, every holder’s best spot would lie strictly on Y’s side of the perpendicular bisector of QY (18d2), and so would every point between them, by the sides-of-a-line technique (18g2). But Q lies on its own side, so Q is not among them.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·econ3.6.1</span><span class="ph understand">understand</span>When can no change approved by every holder move a standing choice, and why do more holders leave more choices stuck?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18econ37">
+  <h2 class="sthead"><span class="stno">18econ37</span>Trading Votes</h2>
+  <p data-pid="2aa765">The club votes on a new gate and a new shed, each by majority. The gate is worth 3 to Jean and costs Sarah and Randy 2 each in fees; the shed is worth 3 to Sarah and costs Jean and Randy 2 each. Alone, each plan loses two to one.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>plan</th><th>Jean</th><th>Sarah</th><th>Randy</th><th>club</th></tr>
+    <tr><th>gate</th><td>3</td><td>−2</td><td>−2</td><td>−1</td></tr>
+    <tr><th>shed</th><td>−2</td><td>3</td><td>−2</td><td>−1</td></tr>
+    <tr><th>both</th><td>1</td><td>1</td><td>−4</td><td>−2</td></tr>
+  </table></div>
+  <p data-pid="03b951">Jean and Sarah agree to vote for each other’s plan. Both pass, two to one; each of them gains 1, while Randy loses 4 and the club as a whole loses 2. Had the gate been worth 6 to Jean and the shed 6 to Sarah, the same trade would have passed plans worth 4 to the club.</p>
+  <p data-pid="29e983">From here on, a <i>vote trade</i> is a promise to vote for another’s plan in return for a vote for one’s own. Trade technique: <b>a vote trade lets a pair pass plans that each would lose alone; the traders gain, the others pay, and whether the total rises depends only on sizes that no vote counts.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·econ3.7.1</span><span class="ph understand">understand</span>How can a vote trade pass two plans that each would lose alone, and why do the votes not show whether the group as a whole gains?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18econ38">
+  <h2 class="sthead"><span class="stno">18econ38</span>Moves to Watch Out For</h2>
+  <p data-pid="97ff02">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the middle spot always wins}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; on a line it does (8econ23); in the plane a balanced spot almost never exists (18econ32)
+\text{beaten nearby, so it can move only a little}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a chain of majority wins can carry it anywhere (18econ33)
+\text{every vote fair, so the result is fair}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; whoever sets the order of fair votes can steer the winner (18econ34)
+\text{the setter offers the middle member’s best}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the setter offers the passing point nearest the setter’s own best (18econ35)
+\text{more holders, more room to change}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; each holder can only add stuck spots, up to the polygon round their best spots (18econ36)
+\text{both plans passed, so the club gains}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a vote trade can pass plans whose total is below zero (18econ37)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·econ3.8.1</span><span class="ph understand">understand</span>Which move above trusts that fair votes taken one at a time must give a fair result, and what breaks it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">18·econ3.9.1</span><span class="tagq">do</span>Place three best spots of your own in the plane and choose a standing spot. Find a spot that beats it by majority, then a chain of three such wins that ends farther from every best spot than it began.</div>
+  <div class="chq"><span class="chid">18·econ3.9.2</span><span class="tagq">make</span>Make up five best spots with a balanced spot among them, and say what a small move of one best spot does to it.</div>
+  <div class="chq"><span class="chid">18·econ3.9.3</span><span class="tagq">converse</span>A balanced spot is beaten by no other. Decide whether a spot beaten by no other spot inside some small circle round it must be balanced, and give a reason.</div>
+  <div class="chq"><span class="chid">18·econ3.9.4</span><span class="tagq">edge</span>Through a standing spot, a line has equal numbers of best spots strictly on each side and one best spot on the line itself. Say whether a small step can still win a majority, and what decides it.</div>
+  <div class="chq"><span class="chid">18·econ3.9.5</span><span class="tagq">open</span>Chains of majority wins exist almost everywhere, yet real committees seldom wander far. Say what you would watch in a committee’s meetings to judge which limit, looking ahead, holders, or fixed rules of order, does most to stop steering.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r18econ2.html">← 18·econ2 · what do elasticities predict?</a><a href="r18eng.html">18·eng · how does a drafter draw curves with fixed tools? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="9c3a1f">Choices placed in the plane with members preferring the nearer one make the <b>spatial model of voting</b>; a best spot is an <b>ideal point</b>, distance-based preferences are <b>Euclidean preferences</b>, the edge of a better-than disc is an <b>indifference curve</b>, and the spots that beat a given one are its <b>win set</b>. A balanced spot is a <b>median in all directions</b>, and the pairing condition is <b>Plott’s condition</b>, or <b>radial symmetry</b>. The chain technique is the <b>McKelvey-Schofield chaos result</b>. Voting on pairs with the winner going on is an <b>amendment agenda</b>; voting for the preferred option at each step is <b>sincere voting</b>, and looking ahead is <b>sophisticated</b> or <b>strategic voting</b>; using the order is <b>agenda control</b> or <b>agenda manipulation</b>. The setter technique is the <b>agenda setter model</b>, with the fallback called the <b>reversion point</b> or <b>status quo</b>. Holders are <b>veto players</b>; the stuck spots are the <b>Pareto set</b>, the <b>convex hull</b> of their ideal points, and stability there is <b>policy stability</b>. A vote trade is <b>logrolling</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="70fef2">Duncan Black showed in 1948 that the middle member’s choice wins on a line. Charles Plott gave the condition for a spot beaten by no other in 1967. Richard McKelvey proved in 1976 that, failing it, majority chains reach everywhere, and Norman Schofield extended the result in 1978. Charles Plott and Michael Levine reported in 1978 on how the order of an agenda swayed the choices of a flying club. Thomas Romer and Howard Rosenthal published the setter model in 1978. George Tsebelis developed the account of veto players in the 1990s. Gordon Tullock analysed vote trading in 1959, and with James Buchanan in <i>The Calculus of Consent</i> of 1962.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

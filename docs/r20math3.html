@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>20·math3 · Which Shapes Can Tile a Floor?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r20math2.html">← 20·math2 what rules does a flat fold obey?</a><a href="r20phys2.html">next: 20·phys2 how many mirrors turn an image the right way round? →</a></p>
+  <div class="tags"><span class="tag math">20·math3 · mathematics</span></div>
+  <h1>Which Shapes Can Tile a Floor?</h1>
+  <p data-pid="a63aa4">Which shapes can tile a floor? Randy has tiles shaped as regular polygons and wants to cover a floor with them, edge to edge, no gaps and no overlaps. Squares work, and so do hexagons; regular pentagons leave gaps however he turns them. At every corner the angles must add to a full turn, and that one fact, with the moves of rung 20, decides a great deal. This page lists every corner that regular polygons can fill and finds which make a floor, makes new floors by joining centres, draws stars round a circle, tests any outline for tiling by slides and half turns, joins decorations across tiles, designs words that read the same after a turn, and sorts two-coloured patterns by the moves that keep or swap their colours.</p>
+  <p class="gesture" data-pid="331b13">At a corner the angles fill a full turn; round a tile its neighbours must fit every side. And a pattern is known by its moves: the slides, turns and flips that carry it onto itself form a group (20b4), and the questions of this page are questions about that group.</p>
+</header>
+
+<section class="class step" data-step="20math31">
+  <h2 class="sthead"><span class="stno">20math31</span>Corners That Close Up</h2>
+  <p data-pid="da4d72">Randy tries each regular polygon at a corner. A regular polygon with n sides cuts into n − 2 triangles from one corner, so its angles add to (n − 2) · 180° (18f6), and each is (n − 2) · 180°/n. Three hexagons fill a corner: 3 · 120° = 360°. Pentagons do not: three leave a gap of 36°, and four overlap.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s corners">
+\text{angle} = \tfrac{(n - 2) \cdot 180^\circ}{n} @@ n − 2 triangles (18f6)
+3 \cdot 108^\circ = 324^\circ,\ \ 4 \cdot 108^\circ = 432^\circ @@ pentagons fail
+\tfrac{1}{n_1} + \cdots + \tfrac{1}{n_k} = \tfrac{k}{2} - 1 @@ k polygons fill a corner
+\htmlClass{new}{3 \le k \le 6} @@ each angle at least 60°, less than 180°
+  </pre>
+  <p data-pid="3daf6d">Searching each k by hand (5h) gives every way regular polygons can fill a corner. Write a corner by the side counts of its polygons in order round it, so 3.6.3.6 is triangle, hexagon, triangle, hexagon.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>polygons at the corner</th><th>the sets of side counts</th></tr>
+    <tr><th>three</th><td>3.7.42, 3.8.24, 3.9.18, 3.10.15, 3.12.12, 4.5.20, 4.6.12, 4.8.8, 5.5.10, 6.6.6</td></tr>
+    <tr><th>four</th><td>3.3.4.12, 3.3.6.6, 3.4.4.6, 4.4.4.4</td></tr>
+    <tr><th>five</th><td>3.3.3.3.6, 3.3.3.4.4</td></tr>
+    <tr><th>six</th><td>3.3.3.3.3.3</td></tr>
+  </table></div>
+  <p data-pid="260f7c">Most fail at the next corner. Walk round a triangle at a 3.7.42 corner: each corner where it touches the 7-gon is 3.7.42, since no other set has a 7-gon, so its sides must border a 7-gon and a 42-gon in turn, and three sides cannot alternate. Odd-sides technique: <b>regular polygons fill a corner only when their angles add to 360°; there are seventeen such sets, and a polygon with an odd number of sides whose two neighbours at each corner differ cannot be surrounded, which rules out a set before any floor is laid.</b></p>
+  <p data-pid="99196c">The test removes 3.7.42, 3.8.24, 3.9.18, 3.10.15, 4.5.20 and 5.5.10. The arrangements with four or five polygons are checked the same way, walking round one polygon. Exactly eleven floors have every corner alike: three with one shape, 3.3.3.3.3.3, 4.4.4.4 and 6.6.6, and eight with more: 3.12.12, 4.6.12, 4.8.8, 3.6.3.6, 3.4.6.4, 3.3.3.3.6, 3.3.3.4.4 and 3.3.4.3.4. Floors with two or three kinds of corner are many more.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·math3.1.1</span><span class="ph understand">understand</span>How do the angles at a corner limit which regular polygons can meet there, and why can a polygon with an odd number of sides rule out a set?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="20math32">
+  <h2 class="sthead"><span class="stno">20math32</span>Joining the Centres</h2>
+  <p data-pid="901acd">Sarah draws a dot at the centre of every tile of Randy’s 3.6.3.6 floor, and joins the dots of every two tiles that share a side. The new lines make a floor of rhombuses, all alike. Each rhombus sits round one old corner, with a corner of its own at the centre of each tile that met there.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s new floors">
+360^\circ / 3 = 120^\circ,\ \ 360^\circ / 6 = 60^\circ @@ at a triangle’s and a hexagon’s centre
+3.6.3.6 \to 120^\circ, 60^\circ, 120^\circ, 60^\circ @@ a rhombus
+3.3.4.3.4 \to 120^\circ, 120^\circ, 90^\circ, 120^\circ, 90^\circ @@ a pentagon: 540° (18f6)
+\htmlClass{new}{4.6.12 \to 90^\circ, 60^\circ, 30^\circ} @@ half an equal-sided triangle
+  </pre>
+  <p data-pid="6e5df0">Why the angle: an n-sided tile’s centre is surrounded by n new tiles, and the tile’s own n turns (19f) carry them onto one another, so they share its 360° equally. Why all alike: every corner of the old floor is carried onto every other by a move that keeps the floor (20b4), and that move carries the new tile round one corner onto the new tile round the other.</p>
+  <p data-pid="f0b024">From here on, the <i>centre floor</i> of a floor is the one made by joining centres of tiles that share a side. Joined-centres technique: <b>in a floor whose corners are all alike, the centre floor has tiles all alike, one round each old corner, with as many corners as tiles met there and an angle of 360°/n at the centre of each old n-sided tile.</b> The centre floor of the centre floor is the old floor again: triangles and hexagons swap, and squares give squares.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·math3.2.1</span><span class="ph understand">understand</span>What does joining the centres of neighbouring tiles make, and how are the new tile’s angles read from the old corner?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="20math33">
+  <h2 class="sthead"><span class="stno">20math33</span>Stars Round a Circle</h2>
+  <p data-pid="07271d">Mike hammers 7 nails equally spaced round a circle and winds a thread from each nail to the one two places on. The thread visits every nail and comes home: a seven-pointed star in one loop. With 6 nails and the same step it closes after three nails, and a second loop is needed: two triangles.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s threads">
+n = 7,\ k = 2:\ 0, 2, 4, 6, 1, 3, 5, 0 @@ one loop
+n = 6,\ k = 2:\ 0, 2, 4, 0 @@ two loops of three
+\htmlClass{new}{\text{loops} = \gcd(n, k)} @@ remainders on dividing by n (4j)
+  </pre>
+  <p data-pid="90ac5f">The thread visits the remainders of 0, k, 2k, ... on dividing by n (4j), and first returns to 0 after n/gcd(n, k) steps, so it makes gcd(n, k) loops. For the angle: the turn about the centre that moves every nail k places on carries each stroke onto the next (20c4), so at each point the thread turns by that turn’s angle, k of the n equal parts of a full turn (18f2).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the points">
+180^\circ - \tfrac{360^\circ k}{n} @@ each point
+n = 5,\ k = 2:\ 180^\circ - 144^\circ = 36^\circ @@ the five-pointed star
+\htmlClass{new}{\text{all } n \text{ points: } 180^\circ (n - 2k)} @@ add them
+  </pre>
+  <p data-pid="e90fd6">Star technique: <b>joining every kth of n equally spaced points on a circle, with k less than half of n, draws gcd(n, k) separate loops, so it is one stroke exactly when n and k share no factor but 1; each point’s angle is 180° − 360°k/n, and the angles of the n points add to 180°(n − 2k).</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·math3.3.1</span><span class="ph understand">understand</span>When does joining every so many of a ring of equally spaced points draw a star in one stroke, and how are its point angles found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="20math34">
+  <h2 class="sthead"><span class="stno">20math34</span>Slides and Half Turns</h2>
+  <p data-pid="1ca279">Evita designs a floor tile that is not a polygon. She starts from a four-sided tile, bites a curve out of one side and adds the same curve, slid, to the opposite side. She replaces each of the other two sides by an S-shaped curve that looks the same after a half turn about the side’s midpoint. The new tile still covers the floor.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s outline">
+A, B, C, D, E, F \text{ round the outline} @@ some may coincide
+AB \to ED @@ a slide carries one onto the other (20c1)
+BC,\ CD,\ EF,\ FA @@ each kept by a half turn about its midpoint (20c4)
+\htmlClass{new}{\text{copies by slides and half turns fill the floor}} @@ 
+  </pre>
+  <p data-pid="5e4a74">Why: a half turn about the midpoint of BC carries the tile onto a copy that fits exactly along BC, since that arc is kept by the half turn. The slide that carries AB onto ED carries the tile onto a copy that fits along ED. A longer argument shows the copies made this way fill the floor with no gaps and no overlaps.</p>
+  <p data-pid="a943ed">Slide-and-half-turn technique: <b>a tile covers the floor when its outline can be cut at six points, some of which may coincide, into six arcs: two opposite arcs that a slide carries one onto the other, and four arcs each kept by a half turn about its own midpoint.</b> Every four-sided tile passes, even one with a dent: take its four straight sides as the four half-turn arcs, and the slid pair as two single points. The test is enough, not needed: some tiles cover the floor in other ways.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·math3.4.1</span><span class="ph understand">understand</span>What must the arcs of a tile’s outline satisfy for slides and half turns to cover the floor with its copies, and why does every four-sided tile pass?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="20math35">
+  <h2 class="sthead"><span class="stno">20math35</span>Decorations That Join Up</h2>
+  <p data-pid="819ac0">Claire lays square tiles each printed with two quarter circles, round two opposite corners, joining the midpoints of neighbouring sides. A quarter turn gives the tile’s other position. She lays them at random, and the arcs join into unbroken curves that wander across the floor.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s floor">
+2 \text{ ways for each tile} @@ as printed, or a quarter turn
+\htmlClass{new}{2^{nm} \text{ floors for } n \text{ by } m \text{ tiles}} @@ choices in stages multiply (4k)
+  </pre>
+  <p data-pid="8495ca">Why the curves never break: every arc ends at the midpoint of a side, square to it, and every tile has an arc ending at the midpoint of each of its four sides. Where two tiles meet, two arc ends meet, and the curve runs on. Edge-match technique: <b>a decoration that meets every side of a tile at its midpoint, at the same angle on every side, joins up across every shared side however the tiles are turned or chosen.</b></p>
+  <p data-pid="eded9d">Claire’s second floor uses five tiles with all sides of one length and all angles whole multiples of 36°: a regular ten-sided tile, a regular pentagon, a rhombus, a bow tie and a long six-sided tile. Each is printed with lines that cross the midpoint of every side at one fixed angle, so by the edge-match technique the lines join into an interlaced band across the whole floor.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the five tiles’ angles">
+144^\circ = 4 \cdot 36^\circ,\ \ 108^\circ = 3 \cdot 36^\circ @@ ten sides, five sides
+72^\circ,\ 108^\circ @@ the rhombus
+72^\circ,\ 216^\circ @@ the bow tie, with a dent
+\htmlClass{new}{72^\circ,\ 144^\circ} @@ the long six-sided tile
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·math3.5.1</span><span class="ph understand">understand</span>What must a decoration do at the sides of a tile for it to join up across every shared side, however the tiles are laid?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="20math36">
+  <h2 class="sthead"><span class="stno">20math36</span>Words That Read the Same After a Turn</h2>
+  <p data-pid="42959f">Jean letters the word SWIMS so that, turned upside down, it still reads SWIMS. A half turn of the word reverses the order of the letters and turns each one: the first letter goes to the last place, the second to the fourth. So she pairs the places from the two ends, and designs each pair so the half turn carries one letter onto the other.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s word">
+\text{place } i \leftrightarrow \text{place } 6 - i @@ five letters
+S \leftrightarrow S,\ \ W \leftrightarrow M @@ each a half turn of the other
+I \leftrightarrow I @@ the middle letter keeps itself
+\htmlClass{new}{\text{the word is kept by the half turn}} @@ 
+  </pre>
+  <p data-pid="a80fb3">From here on, a <i>turn-kept design</i> is a figure that some turn other than doing nothing carries onto itself. Turn-pair technique: <b>to make a design kept by the turn by one nth of a full turn about a point, draw one nth of it and copy it by that turn n − 1 times; for a word kept by a half turn, pair each place with the place as far from the other end, and design each pair so the half turn carries one letter onto the other, with a middle letter that the half turn keeps.</b></p>
+  <p data-pid="62f480">Jean’s logo of three curved arms is kept by the third turn: she drew one arm and turned it twice. The moves that keep it are the three turns, and no flips, since a flip would make the arms curl the other way (20g3). By 19d the size of any part of that group divides three.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·math3.6.1</span><span class="ph understand">understand</span>How is a design made that a turn carries onto itself, and how must the places of a word be paired so that a half turn keeps it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="20math37">
+  <h2 class="sthead"><span class="stno">20math37</span>Two-Colour Patterns</h2>
+  <p data-pid="dcf3e3">Terry’s tile is a square cut by its two diagonals into four triangles, the top and bottom ones dark and the left and right ones light. The square’s 8 symmetries (19f2) all keep the four triangles. Four of them also keep each colour, and four swap the colours.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s tile">
+\text{keep: do nothing, half turn, two flips} @@ across the upright and the level line
+\text{swap: two quarter turns, two flips} @@ across the diagonals
+\text{swap after swap} = \text{keep} @@ a quarter turn twice is a half turn
+\htmlClass{new}{8 = 4 + 4} @@ two copies of the part-group (19d)
+  </pre>
+  <p data-pid="da23ba">From here on, a <i>colour swap</i> of a two-coloured pattern is a move that keeps the shapes and exchanges the colours. Swap technique: <b>in a two-coloured pattern, the moves that keep the shapes form a group; the moves that also keep each colour form a part-group, and if there is any colour swap s, the colour swaps are exactly its shifted copy s followed by the part-group, so two swaps make a keep, and for a finite pattern half the moves swap.</b></p>
+  <p data-pid="a0afc4">The same holds with more colours: each move that keeps the shapes shuffles the colours (19a), and the moves that keep every colour form a part-group whose shifted copies match the shuffles of colours that occur. A floor laid like a chessboard has endless moves, slides among them: a slide by one square swaps, a slide by two keeps. Sorting all repeating patterns, coloured or not, by their groups is rung 44’s work.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·math3.7.1</span><span class="ph understand">understand</span>In a two-coloured pattern, how are the moves that keep the colours related to the moves that swap them, and why does a swap followed by a swap keep the colours?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="20math38">
+  <h2 class="sthead"><span class="stno">20math38</span>Moves to Watch Out For</h2>
+  <p data-pid="192cde">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{angles add to } 360^\circ \text{, so it tiles}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; every corner round each polygon must also fit; an odd polygon between two different neighbours cannot (20math31)
+\text{joined centres give the old tiles}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the new tiles sit round the old corners, with as many corners as tiles met there (20math32)
+\text{every } k\text{th of } n \text{ points: one stroke}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; one stroke only when n and k share no factor but 1 (20math33)
+\text{point angle} = \tfrac{360^\circ k}{n}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; that is how far the thread turns at the point; the point’s angle is 180° less that (20math33)
+\text{any copy of a side opposite will do}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; opposite arcs must be slid copies, and the other four each kept by a half turn about its midpoint (20math34)
+\text{swap after swap swaps}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; two colour swaps put each colour back, so together they keep the colours (20math37)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·math3.8.1</span><span class="ph understand">understand</span>Which move above mistakes how far a thread turns at a point of a star for the angle at that point, and how is the angle found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">20·math3.9.1</span><span class="tagq">do</span>List every way regular polygons can fill a corner using exactly four of them, in every order round the corner, and say which orders make a floor with every corner alike.</div>
+  <div class="chq"><span class="chid">20·math3.9.2</span><span class="tagq">make</span>Make a tile of your own by the slide-and-half-turn rule, starting from a four-sided shape, and draw enough copies to show that it covers the floor.</div>
+  <div class="chq"><span class="chid">20·math3.9.3</span><span class="tagq">converse</span>Every tile built by the slide-and-half-turn rule covers the floor. Find a tile that covers the floor but whose outline cannot be cut up that way, and say which moves its copies need.</div>
+  <div class="chq"><span class="chid">20·math3.9.4</span><span class="tagq">edge</span>Say what joining every kth of n points on a circle draws when k is exactly half of n, and what the angle rule for the points then gives.</div>
+  <div class="chq"><span class="chid">20·math3.9.5</span><span class="tagq">open</span>Some shapes that cannot cover a floor can still be surrounded by copies of themselves, ring after ring, a few times over. Nobody knows which numbers of rings are possible. Find a shape that can be surrounded once but not twice.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r20math2.html">← 20·math2 · what rules does a flat fold obey?</a><a href="r20phys2.html">20·phys2 · how many mirrors turn an image the right way round? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="723f02">A floor of tiles is a <b>tiling</b> or <b>tessellation</b>; edge to edge is <b>edge-to-edge</b>. The names 3.6.3.6 are <b>vertex configurations</b>. Floors with one regular shape are the three <b>regular tilings</b>, the eight with more shapes and every corner alike are the <b>semiregular</b> or <b>Archimedean tilings</b>, and floors of regular polygons with two or three kinds of corner include the <b>demiregular tilings</b>. A centre floor is a <b>dual tiling</b>; the duals of these floors are the <b>Laves tilings</b>, their tiles <b>planigons</b>: the <b>rhombille</b>, the <b>Cairo pentagonal</b>, the <b>kisrhombille</b>, the <b>tetrakis square</b>, the <b>floret pentagonal</b> and the <b>prismatic pentagonal</b> tilings, with others. A star of every kth of n points is the <b>star polygon</b> {n/k}: the <b>pentagram</b>, <b>heptagram</b>, <b>octagram</b>, <b>enneagram</b>, <b>decagram</b> and <b>hendecagram</b>, and two triangles make a <b>compound</b>. The slide-and-half-turn test is the <b>Conway criterion</b>. Claire’s quarter circles are <b>Truchet tiles</b>; her five tiles are <b>girih tiles</b>, and their bands are <b>strapwork</b>. A turn-kept word is a <b>rotational ambigram</b>. Colour swaps are studied as <b>colour symmetry</b>: <b>dichromatic</b>, <b>black-and-white</b> or <b>antisymmetry</b> groups for two colours, <b>polychromatic</b> groups for more, and a pattern whose colours swap is a <b>counterchange</b> pattern. The ring question is <b>Heesch’s problem</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="1d396f">Johannes Kepler listed the eleven floors with every corner alike in 1619. Fritz Laves studied the centre floors in the 1930s; the Cairo floor is named for paving in that city. Thomas Bradwardine studied star polygons in the 1300s, and Kepler again in 1619. John Conway gave the slide-and-half-turn test, reported by Doris Schattschneider in 1980. Sébastien Truchet studied tiles cut by a diagonal in 1704, and Cyril Stanley Smith drew the quarter-circle version in 1987. Girih tiles were used in buildings in Iran and Central Asia from about 1200, and Peter Lu and Paul Steinhardt described them in 2007. Scott Kim and John Langdon designed turn-kept words in the 1970s, and Douglas Hofstadter coined the accepted name in the 1980s. Heinrich Heesch studied two-colour groups in 1929, and Aleksei Shubnikov developed antisymmetry in 1951; Heesch posed the ring question in 1968.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

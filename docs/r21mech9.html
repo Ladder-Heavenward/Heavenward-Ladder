@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>21·mech9 · How Are a Vehicle’s Wheels Set Out?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r21mech8.html">← 21·mech8 how is flat sheet bent into shape?</a><a href="r21mech10.html">next: 21·mech10 how do pilots trade speed for height? →</a></p>
+  <div class="tags"><span class="tag mech">21·mech9 · mechanical engineering</span></div>
+  <h1>How Are a Vehicle’s Wheels Set Out?</h1>
+  <p data-pid="1886ab">How are a vehicle’s wheels set out? A wheel that rolls where it points wears little and grips well; a wheel dragged sideways scrubs its tyre and fights the others. This page reads the size code on a tyre’s wall, sets the two front wheels at different angles so that all four roll about one centre, reads the tilts that are set at each wheel, finds from a vehicle’s lengths whether it can cross a ramp or a crest, and tilts a railway curve with 21phys4’s rule. Last, it finds the heaviest train an engine can start up a grade, with the sines that 9rail4 held in trust.</p>
+  <p class="gesture" data-pid="d989f5">Draw the vehicle from the front, the side or above, put a right triangle where a wheel meets the road, and read the angle with 21c3’s tangent or 21b5’s sides. Then ask one question every time: does each wheel roll the way it points, and if not, what drags it?</p>
+</header>
+
+<section class="class step" data-step="21mech91">
+  <h2 class="sthead"><span class="stno">21mech91</span>Reading a Tyre Code</h2>
+  <p data-pid="32d164">Jean’s car has tyres marked 205/55 R16. The first number is the tyre’s width across, in millimetres. The second is the height of its sidewall as a percentage of that width (5h10). The R says the tyre is built with its cords running straight out from the rim, and 16 is the rim’s diameter in inches. An inch is 25.4 mm.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s tyre">
+\text{sidewall} = 0.55 \times 205 \approx 112.8 \text{ mm} @@ the percentage of the width
+\text{rim} = 16 \times 25.4 = 406.4 \text{ mm} @@ inches to millimetres (5j)
+\text{diameter} = 406.4 + 2 \times 112.8 \approx 631.9 @@ a sidewall above and below
+\text{round} = \pi \times 0.6319 \approx 1.985 \text{ m} @@ the round quotient (21a2)
+\htmlClass{new}{1000 \div 1.985 \approx 504 \text{ turns per km}} @@ one turn, one round
+  </pre>
+  <p data-pid="ca71b1">From here on, a tyre’s <i>roll length</i> is the ground it covers in one turn: π times its whole diameter. Tyre-code technique: <b>a tyre’s whole diameter is the rim’s diameter plus twice the width times the sidewall percentage; the roll length is π times that, and the turns per kilometre are a thousand metres over the roll length.</b></p>
+  <p data-pid="37fc2c">The speedometer counts the wheel’s turns and multiplies by the roll length it was set for. Jean fits 205/60 R16 tyres in their place. Each sidewall grows to 123 mm, the diameter to 652.4 mm, and every turn now covers more road than the meter counts.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the new size">
+\tfrac{652.4}{631.9} \approx 1.032 @@ true speed over shown speed
+\htmlClass{new}{\text{true } 100 \Rightarrow \text{shown } \approx 96.9} @@ the meter reads about 3% low
+  </pre>
+  <p data-pid="5812c7">So a tyre of another size changes the shown speed by the ratio of the two diameters. A taller tyre makes the meter read low; a shorter one makes it read high.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·mech9.1.1</span><span class="ph understand">understand</span>How is a tyre’s whole diameter read from its size code, and why does a change of size make the speedometer read wrong?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21mech92">
+  <h2 class="sthead"><span class="stno">21mech92</span>Every Wheel Round One Centre</h2>
+  <p data-pid="bb7672">Claire’s van turns to the left. Its back wheels cannot steer, so each rolls without dragging only if the centre of the turn lies on the line through the back axle. A body turning about a point carries each of its places round that point (12auto5), so each front wheel must point square to the line from it to that centre.</p>
+  <p data-pid="fa2656">Her van’s front wheels are 2.6 m ahead of the back axle and swivel about uprights 1.5 m apart. For a turn about a centre 6 m to the left of the back axle’s middle, the inner wheel is 5.25 m across from the centre and the outer one 6.75 m. Each wheel’s angle has the wheelbase as the side facing it (21b5).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s turn">
+\tan\delta_i = \tfrac{2.6}{5.25} \Rightarrow \delta_i \approx 26.3^\circ @@ the inner wheel (21m)
+\tan\delta_o = \tfrac{2.6}{6.75} \Rightarrow \delta_o \approx 21.1^\circ @@ the outer wheel
+\cot\delta_o - \cot\delta_i = \tfrac{6.75 - 5.25}{2.6} @@ 
+\htmlClass{new}{\cot\delta_o - \cot\delta_i = \tfrac{1.5}{2.6}} @@ the turn’s radius has dropped out
+  </pre>
+  <p data-pid="04f3e8">From here on, <i>one-centre steering</i> is setting the inner wheel more sharply than the outer so that every wheel rolls about one centre. One-centre technique: <b>with wheelbase L and the steering uprights a distance t apart, every wheel rolls about one centre when the cotangent of the outer wheel’s angle less the cotangent of the inner wheel’s angle is t/L, for every turn.</b></p>
+<div class="eqline c6" data-tex="\cot\delta_o - \cot\delta_i = \tfrac{t}{L}"></div>
+  <p data-pid="540a5f">A common linkage comes close: tilt the two steering arms inward so their lines meet near the middle of the back axle. The outer front wheel runs the widest circle, of radius L over the sine of its angle: 2.6 m over sin 21.1°, about 7.2 m, for Claire’s van.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·mech9.2.1</span><span class="ph understand">understand</span>Why must the inner front wheel turn more sharply than the outer one, and what stays fixed between their angles whatever the turn?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21mech93">
+  <h2 class="sthead"><span class="stno">21mech93</span>Three Angles Set at the Wheel</h2>
+  <p data-pid="22d3ad">Terry’s car is on the aligning rig. Seen from the front, the tops of its front wheels lean in a little. Seen from the side, the line its wheel swivels about leans back at the top. Seen from above, the fronts of the two wheels point slightly toward each other.</p>
+  <p data-pid="f63750">From here on, a wheel’s <i>lean</i> is its tilt from upright seen from the front, its <i>swivel lean</i> is the tilt of its steering line seen from the side, and its <i>toe</i> is the angle between where it points and straight ahead, seen from above.</p>
+  <p data-pid="aca06a">Terry’s swivel lean is 6°, and his wheel’s radius is 0.31 m. The steering line, leaning back, meets the road ahead of the point where the tyre touches. So the tyre trails behind its own steering line, as a trolley’s wheel trails behind its pivot, and the road’s drag on it pulls the wheel back straight.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the trail">
+\text{trail} = r \tan(\text{swivel lean}) @@ the side facing the lean (21c3)
+\htmlClass{new}{0.31 \times \tan 6^\circ \approx 33 \text{ mm}} @@ the tyre runs behind the line
+  </pre>
+  <p data-pid="092469">Three-angles technique: <b>a wheel’s lean sets how flat its tyre sits on the road when the body rolls in a turn; a swivel lean that tips the top back makes the tyre trail its steering line by the radius times the lean’s tangent, so the wheel steers itself back straight; and a little toe-in takes up the play in the linkage, so the wheel runs straight under load.</b> Too much toe of either kind drags the tyre sideways at every turn of the wheel.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·mech9.3.1</span><span class="ph understand">understand</span>What does each of the three angles set at a wheel do, and why does a steering line that leans back make the wheel return to straight?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21mech94">
+  <h2 class="sthead"><span class="stno">21mech94</span>Where the Steering Line Meets the Road</h2>
+  <p data-pid="645ac5">Seen from the front, Terry’s steering line also leans: its top is tipped toward the car’s middle by 12°. At the wheel’s centre height it is 70 mm in from the middle of the tyre. Followed down to the road, it moves outward by the radius times the lean’s tangent.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the scrub length">
+310 \times \tan 12^\circ \approx 65.9 \text{ mm} @@ how far out it moves
+\htmlClass{new}{70 - 65.9 \approx 4 \text{ mm}} @@ nearly under the tyre’s middle
+  </pre>
+  <p data-pid="11e3e3">From here on, the <i>scrub length</i> is the distance, on the road, from the tyre’s middle to where the steering line meets the road. Scrub technique: <b>the scrub length is the inset of the steering line at the wheel’s centre height less the radius times the tangent of its lean seen from the front; when it is small, the tyre pivots nearly on the spot, and a bump or a braking pull on one side hardly turns the steering.</b></p>
+  <p data-pid="2d5129">As the wheel rises over a bump, its steering arm swings with the suspension arm, on an arc about that arm’s inner pivot. The track rod that steers it swings on an arc about its own inner joint. Terry’s suspension arm is 0.35 m long and his track rod 0.30 m; both start level, and the wheel rises 50 mm.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the toe change">
+0.35 - \sqrt{0.35^2 - 0.05^2} \approx 3.59 \text{ mm} @@ the arm’s end moves in
+0.30 - \sqrt{0.30^2 - 0.05^2} \approx 4.20 \text{ mm} @@ the rod’s end moves in
+\text{gap} \approx 0.61 \text{ mm on a } 150 \text{ mm arm} @@ the steering arm turns
+\htmlClass{new}{\tfrac{0.61}{150} \approx 0.004 \text{ rad} \approx 0.23^\circ} @@ arc over radius (21j3)
+  </pre>
+  <p data-pid="35b093">Bump-steer technique: <b>a wheel steers itself as it rises when its track rod and its suspension arm swing on arcs about different centres; give the rod the arm’s length and put its inner joint on the line of the arm’s pivots, and the two arcs agree.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·mech9.4.1</span><span class="ph understand">understand</span>Where does the steering line meet the road, and why does a wheel change its toe as it rises when the track rod and the suspension arm swing about different centres?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21mech95">
+  <h2 class="sthead"><span class="stno">21mech95</span>Clearing a Ramp and a Crest</h2>
+  <p data-pid="b812b6">Randy drives his truck from a flat yard up a ramp onto a trailer. The front bumper reaches 0.8 m ahead of the front wheels, and its lowest edge is 0.35 m above the ground. As the front wheels meet the ramp, the bumper hits it if the ramp is steeper than the line from the front tyre’s foot to the bumper’s edge.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s truck">
+\tan\alpha = \tfrac{0.35}{0.8} \Rightarrow \alpha \approx 23.6^\circ @@ the front ramp limit
+\tan\beta = \tfrac{0.35}{1.0} \Rightarrow \beta \approx 19.3^\circ @@ the back, with 1.0 m behind
+2\arctan\tfrac{2 \times 0.22}{2.8} \approx 17.9^\circ @@ the belly, 0.22 m up, 2.8 m
+\htmlClass{new}{\text{crest of } 12^\circ + 12^\circ = 24^\circ > 17.9^\circ} @@ the belly grounds
+  </pre>
+  <p data-pid="e746e2">From here on, the <i>front ramp limit</i> and <i>back ramp limit</i> are the steepest ramps the overhangs clear, and the <i>belly limit</i> is the sharpest crest the middle clears. Over a crest, the wheels sit on two slopes and the belly’s lowest point, at the middle, must clear their meeting point. Each half of the wheelbase, with half the belly height, makes a right triangle.</p>
+  <p data-pid="633c34">Clearance technique: <b>the steepest ramp an overhang clears has tangent equal to its height over its length; the sharpest crest the middle clears, as the change of slope between its two sides, is twice the angle whose tangent is the belly height over half the wheelbase.</b></p>
+<div class="eqline c6" data-tex="\text{belly limit} = 2\arctan\tfrac{2h}{L}"></div>
+  <p data-pid="cf47fb">Raising the body raises all three limits at once. A short wheelbase helps the belly, and short overhangs help the ends.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·mech9.5.1</span><span class="ph understand">understand</span>How are the steepest ramp and the sharpest crest a vehicle can cross read from its overhangs, its wheelbase and its ground clearance?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21mech96">
+  <h2 class="sthead"><span class="stno">21mech96</span>Tilting a Railway Curve</h2>
+  <p data-pid="99501d">Jean plans a railway curve of radius 1000 m for trains at 40 m/s. A road curve is tilted so that tan α = v²/(rg) (21phys4); a track is tilted by raising the outer rail. From here on, the <i>lift</i> of a curve is the height of its outer rail over its inner one. Her rails’ centres are 1.5 m apart, so the lift is the side facing the tilt (21b5).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s curve">
+\tan\alpha = \tfrac{40^2}{1000 \times 9.81} \approx 0.163 @@ the tilt rule (21phys4)
+\alpha \approx 9.3^\circ @@ arctan (21m)
+\htmlClass{new}{\text{lift} = 1500 \sin\alpha \approx 241 \text{ mm}} @@ the side facing the tilt
+  </pre>
+  <p data-pid="187295">Railways cap the lift, about 150 mm on many lines, because a slow or stopped train on a tilted track leans on its inner rail. At Jean’s cap, the tilt balances a lower speed, and faster trains feel the rest of the turn as a sideways push.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the shortfall">
+\sin\alpha = \tfrac{150}{1500},\ \ v = \sqrt{rg\tan\alpha} \approx 31.4 @@ the balanced speed, m/s
+\htmlClass{new}{\tfrac{241 - 150}{1500} \approx 0.061} @@ about 6% of g felt sideways
+  </pre>
+  <p data-pid="de0227">From here on, the <i>shortfall</i> is the lift a speed needs less the lift laid. Lift technique: <b>a railway curve balances speed v when its lift is the rail spacing times the sine of the angle whose tangent is v²/(rg); a train faster than that feels its shortfall over the rail spacing as a share of g pushing outward, and a slower train presses its inner rail.</b> The lift is set between the needs of the fastest and slowest trains on the line.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·mech9.6.1</span><span class="ph understand">understand</span>How is the lift of a railway curve found from the speed and the radius, and why is it capped below what the fastest trains need?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21mech97">
+  <h2 class="sthead"><span class="stno">21mech97</span>The Heaviest Train a Grade Will Start</h2>
+  <p data-pid="3b7d8d">Mike’s engine of 80 t has all its weight on its driving wheels, and steel grips steel with a fifth of the push between them (9rail4). His line’s steepest grade rises 1 in 50. To start, the engine must lift the train along the slope and also overcome a starting drag, taken here as one two-hundredth of the push of the wheels on the rail.</p>
+  <p data-pid="8947a8">On a slope of angle θ, weight W has the part W sin θ along the slope and W cos θ pressing square into it (21b5). The grip comes from the square part, so it too shrinks by cos θ. This is the exact working that 9rail4 held in trust.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s train">
+\tan\theta = \tfrac{1}{50}:\ \sin\theta \approx 0.0200,\ \cos\theta \approx 0.9998 @@ the grade
+\text{grip} = 0.2 \times 80 \times 0.9998 \approx 16.0 \text{ t} @@ a weight’s worth, on the driving wheels
+\text{need} = M(0.0200 + 0.005 \times 0.9998) @@ along the slope, plus drag
+M \le 16.0 \div 0.0250 \approx 640 \text{ t} @@ grip at least need
+\htmlClass{new}{\text{train behind} \approx 640 - 80 = 560 \text{ t}} @@ the engine lifts itself too
+  </pre>
+  <p data-pid="27ab9c">From here on, the line’s <i>limiting grade</i> is its steepest grade, the one that fixes the heaviest train its engines can start. Start technique: <b>an engine can start a train of total mass M on a slope θ while the grip share times the driving mass times cos θ is at least M times the sum of sin θ and the drag share times cos θ; so the heaviest train is set by the steepest grade on the line.</b></p>
+<div class="eqline c6" data-tex="\mu\, m_d \cos\theta \ge M(\sin\theta + c\cos\theta)"></div>
+  <p data-pid="08dc5d">The drag share matters as much as the grade itself here: without it Mike could start 800 t in all. On a curve, 9rail5’s climb worth adds to the grade.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·mech9.7.1</span><span class="ph understand">understand</span>What limits the heaviest train an engine can start on a slope, and why do the sine and the cosine of the slope both enter?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21mech98">
+  <h2 class="sthead"><span class="stno">21mech98</span>Moves to Watch Out For</h2>
+  <p data-pid="6deac8">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{tyre diameter} = \text{rim} + \text{sidewall}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; there is a sidewall above the rim and one below it (21mech91)
+\text{both front wheels steered alike}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the inner wheel runs a smaller circle and must turn more, or the tyres scrub (21mech92)
+\cot\delta_o - \cot\delta_i \text{ depends on the turn}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the difference is the spacing over the wheelbase for every turn (21mech92)
+\text{belly limit} = \arctan\tfrac{h}{L}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; take half the wheelbase against the height, then double the angle (21mech95)
+\text{lift} = \text{rail spacing} \times \tfrac{v^2}{rg}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; that uses the tangent for the sine; close at small tilts, off at large ones (21mech96)
+\text{start pull} = M\sin\theta \text{ only}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the starting drag is added, and the grip shrinks with cos θ (21mech97)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·mech9.8.1</span><span class="ph understand">understand</span>Which move above treats the two front wheels as if they ran the same circle, and what does the one-centre rule give in its place?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">21·mech9.9.1</span><span class="tagq">do</span>Take a tyre size code of your own choosing, find its turns per kilometre, and find how far a speedometer set for it is out on a tyre one size taller.</div>
+  <div class="chq"><span class="chid">21·mech9.9.2</span><span class="tagq">make</span>Make a cardboard model of a front axle with steering arms whose lines meet at the middle of the back axle, and measure how near it comes to the one-centre rule at small and large turns.</div>
+  <div class="chq"><span class="chid">21·mech9.9.3</span><span class="tagq">converse</span>The one-centre rule says the wheels roll without scrub when the cotangents differ by the spacing over the wheelbase. Say whether the converse holds: if the wheels roll without scrub, must the cotangents differ by that amount?</div>
+  <div class="chq"><span class="chid">21·mech9.9.4</span><span class="tagq">edge</span>Find what the belly limit, the front ramp limit and the back ramp limit become as the ground clearance shrinks toward nothing, and say what that means for a low car on a steep driveway.</div>
+  <div class="chq"><span class="chid">21·mech9.9.5</span><span class="tagq">open</span>A railway that carries fast and slow trains on one curve can satisfy neither fully. Propose a rule for choosing the lift from the mix of speeds, and say what you would measure to decide whether it is the best rule.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r21mech8.html">← 21·mech8 · how is flat sheet bent into shape?</a><a href="r21mech10.html">21·mech10 · how do pilots trade speed for height? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="11e988">The tyre code is the <b>tire code</b> or <b>ISO metric tyre code</b>; the percentage is the <b>aspect ratio</b>, the R means <b>radial</b> construction, and the roll length is the <b>rolling circumference</b>. One-centre steering is <b>Ackermann steering geometry</b>; both wheels steered alike is <b>parallel steering</b>, and the outer wheel’s circle is the <b>turning circle</b>. The lean is <b>camber</b>, the swivel lean <b>caster</b>, the trail the <b>mechanical trail</b> or <b>caster trail</b>, and the toe <b>toe-in</b> or <b>toe-out</b>; together they are <b>wheel alignment</b>. The steering line is the <b>steering axis</b> or <b>kingpin axis</b>, its lean seen from the front the <b>steering axis inclination</b> or <b>kingpin inclination</b>, the scrub length the <b>scrub radius</b>, and the self-steering on a bump <b>bump steer</b>. The ramp limits are the <b>approach angle</b> and <b>departure angle</b>, the belly limit the <b>breakover angle</b> or <b>ramp breakover angle</b>, the belly height the <b>ground clearance</b> or <b>ride height</b>, and the spacing of the wheels across the vehicle the <b>axle track</b>. The lift of a railway curve is its <b>cant</b>, on a road the <b>superelevation</b>; the shortfall is <b>cant deficiency</b>. The engine’s pull is its <b>tractive effort</b>, the grip share the <b>adhesion factor</b> or <b>coefficient of adhesion</b>, the most it can pull the <b>adhesion limit</b>, the starting drag the <b>starting resistance</b>, and the limiting grade the <b>ruling gradient</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="2ef557">Georg Lankensperger, a Munich carriage builder, worked out one-centre steering about 1817; Rudolph Ackermann, his agent in London, patented it in 1818, and the name stuck to him. Charles Jeantaud improved the linkage in 1878. Richard Trevithick’s locomotive of 1804 showed that smooth iron wheels can grip smooth iron rails enough to pull a load, though for some years after, some lines used toothed rails in case they could not. Michelin brought the radial tyre to market in 1949, and the metric size code is kept today by tyre and rim standards bodies in Europe and North America.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

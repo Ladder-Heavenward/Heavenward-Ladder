@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>21·comp3 · How Did Gears and Scales Do Sums Before Chips?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r21comp2.html">← 21·comp2 how do you wrap a fence around scattered posts?</a><a href="r21eng.html">next: 21·eng can a simple rule steer a vehicle? →</a></p>
+  <div class="tags"><span class="tag comp">21·comp3 · computing</span></div>
+  <h1>How Did Gears and Scales Do Sums Before Chips?</h1>
+  <p data-pid="363bfd">How did gears and scales do sums before chips? Arithmetic can be done with beads, wheels, rods, printed charts and small rolling wheels. Each one turns a number into something a hand can move: a bead slid, a wheel turned a tenth of a turn, a length laid along a line. This page counts in columns of beads with 4i’s places, carries from wheel to wheel, takes away by adding, multiplies and divides by turns and shifts, multiplies on rods, divides and multiplies by laying a straight edge across three log scales (17h5), measures an area by rolling a wheel round its edge, and builds a whole table of a polynomial by adding alone.</p>
+  <p class="gesture" data-pid="537822">Find the move that the machine can make over and over, and write the sum as a run of those moves. A wheel can only add a digit and pass a carry; a straight edge can only average two heights; a column of wheels can only add its neighbour. Then check the machine’s answer against the arithmetic of rungs 4 to 17 at one case you can work by hand.</p>
+</header>
+
+<section class="class step" data-step="21comp31">
+  <h2 class="sthead"><span class="stno">21comp31</span>Beads in Columns</h2>
+  <p data-pid="93fc5c">Claire keeps a market stall and adds the takings on a bead frame. Each rod of the frame is one place of 4i8’s numeral: units, tens, hundreds. On each rod one upper bead counts five and four lower beads count one each, so a rod shows any digit from 0 to 9 by the beads pushed to the bar.</p>
+  <p data-pid="5e0f13">She adds 7 to a rod that shows 8. The rod has no room for 15, so she pushes one bead up on the tens rod and takes 3 away from the units rod: adding 10 and taking away 3 is adding 7. The 3 is what 7 lacks of ten.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 8 + 7 on the frame">
+8 + 7 = 8 + 10 - 3 @@ 10 − 7 = 3
+\text{tens rod } +1,\ \text{units rod } -3 @@ one bead up, three down
+\htmlClass{new}{1 \text{ ten and } 5 \text{ units} = 15} @@ adding in columns (4i12)
+  </pre>
+  <p data-pid="281201">From here on, the <i>partner</i> of a digit d is 10 − d, what d lacks of ten. Bead technique: <b>on a frame of place rods, add a digit to a rod that cannot take it by adding one to the next rod up and taking away the digit’s partner; take away a digit the rod cannot spare by taking one from the next rod up and adding the partner.</b> The frame does 4i12’s column adding, with the carry made by hand, one rod at a time.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·comp3.1.1</span><span class="ph understand">understand</span>How does a frame of bead rods add a digit to a rod that has no room for it, and what does the digit’s partner have to do with it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21comp32">
+  <h2 class="sthead"><span class="stno">21comp32</span>A Wheel That Carries Itself</h2>
+  <p data-pid="945075">Jean has her grandfather’s desk calculator, a brass box with a crank. Along the top, sliders set a number, one slider per place. Below, a row of result wheels, each printed 0 to 9, shows the running total. One turn of the crank adds the set number into the result wheels.</p>
+  <p data-pid="f9d804">Under each slider turns a drum with nine ribs of graded lengths: the shortest rib runs a ninth of the way along, the longest all the way. The slider moves a small gear along the drum’s length. Set at d, the gear sits where d ribs pass it, so one turn of the drum turns the gear, and its result wheel, by d tenths of a turn.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one turn of the crank, set at 4 0 7">
+\text{units: } 7 \text{ ribs pass} @@ wheel turns 7 tenths
+\text{tens: } 0 \text{ ribs pass} @@ wheel stays
+\text{hundreds: } 4 \text{ ribs pass} @@ wheel turns 4 tenths
+\htmlClass{new}{\text{total} + 407} @@ one place per wheel (4i8)
+  </pre>
+  <p data-pid="dcf1e9">When a result wheel passes from 9 to 0, a tooth on it trips a lever, and later in the same turn the lever pushes the next wheel on by one tenth. Adding 1 to 999 trips three levers in a row, one after another, as 4comp6’s carry ripples through four bits. The delay matters: the levers act after the drums, so a carry never fights a wheel that is still being turned.</p>
+  <p data-pid="aba5b0">Carry technique: <b>a wheel with ten places adds a digit by turning that many tenths of a turn, and passes a carry by tripping a lever as it goes from 9 to 0 that moves the next wheel on by one; set the digits by how many teeth or ribs meet each wheel, and do the carries after the digits, in order from the lowest place up.</b> A wheel with nine pins that slide out, in place of a drum, does the same job in a thinner machine.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·comp3.2.1</span><span class="ph understand">understand</span>How does a wheel of ten places add a digit and pass a carry, and why are the carries done after the digits?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21comp33">
+  <h2 class="sthead"><span class="stno">21comp33</span>Taking Away by Adding</h2>
+  <p data-pid="5f18c8">Mike works an adding machine with keys: pressing a key in a column pushes that column’s wheel on by the key’s digit. Its wheels only turn forward. To take 187 from 532 he presses, in each column, the key 9 less the digit he wants to take away. Each key carries that second digit in small print.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 532 − 187 on three wheels">
+999 - 187 = 812 @@ each digit from 9: no borrowing
+532 + 812 = 1344 @@ the machine adds
+\text{drop the } 1000,\ \text{add } 1 @@ the carry falls off the top
+\htmlClass{new}{344 + 1 = 345 = 532 - 187} @@ checked by 4i12
+  </pre>
+  <p data-pid="4f0ebb">From here on, the <i>nines partner</i> of a number on n wheels is the number made by taking each digit from 9; it is 10ⁿ − 1 less the number, found digit by digit with no borrowing. Adding the nines partner and one more is adding 10ⁿ less the number, and a carry out of the top wheel is lost, which takes the 10ⁿ away again.</p>
+<div class="eqline c6" data-tex="a + (10^n - b) = (a - b) + 10^n"></div>
+  <p data-pid="50c8ab">Partner technique: <b>on a machine of n wheels that only adds, take b away from a by adding b’s nines partner and one more, and let the carry out of the top wheel fall off; if no carry falls off, b was the larger, and the wheels show the partner of b − a, a negative answer (5b13) in disguise.</b> The same move lets a crank that turns only one way take away: the drum carries a second set of ribs for the partner digits.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·comp3.3.1</span><span class="ph understand">understand</span>How can a machine whose wheels only turn forward take one number from another, and how does it show that the answer is negative?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21comp34">
+  <h2 class="sthead"><span class="stno">21comp34</span>Multiplying and Dividing by Turns and Shifts</h2>
+  <p data-pid="9ab13b">Sarah has a pocket calculator shaped like a pepper mill, with a crank on top and a carriage of result wheels that lifts and turns to shift one place. To find 237 × 46 she sets 237, turns the crank 6 times, shifts the carriage one place, and turns it 4 times more.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 237 × 46">
+6 \times 237 = 1422 @@ six turns, units place
+4 \times 2370 = 9480 @@ shift: the tens place
+\htmlClass{new}{1422 + 9480 = 10902} @@ times spreads over plus (4g8)
+  </pre>
+  <p data-pid="a2efbc">Ten turns cost time, so she turns less. For a digit 6 she can add 237 ten times by one turn at the next place up, and take it away 4 times at this place: 10 − 4 = 6. Pulling the crank up makes each turn take away, by the partner technique of 21comp33.</p>
+  <p data-pid="8df527">Dividing runs the other way. To find 9821 ÷ 237 she sets 9821 in the result wheels and 237 in the sliders, shifts to the tens place and takes 2370 away while the total stays positive: 4 times, leaving 341. At the units place it goes once, leaving 104. The turns counted at each place are the quotient’s digits.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 9821 ÷ 237">
+9821 - 4 \times 2370 = 341 @@ four turns at the tens
+341 - 1 \times 237 = 104 @@ one turn at the units
+\htmlClass{new}{9821 = 41 \times 237 + 104} @@ division with remainder (4j7)
+  </pre>
+  <p data-pid="074a2b">Shift technique: <b>multiply by adding the number once for each unit of each digit of the multiplier, shifting the number one place for each place of the digit; divide by taking the shifted divisor away as many times as it goes at each place, from the highest place down, and count the turns: the counts are the quotient’s digits and what is left is the remainder.</b> It is 4i13’s column multiplying and 4j7’s long division, done by a crank.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·comp3.4.1</span><span class="ph understand">understand</span>How does a calculator with a crank and a shifting carriage multiply and divide, and which column methods of earlier rungs is it carrying out?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21comp35">
+  <h2 class="sthead"><span class="stno">21comp35</span>Rods That Multiply</h2>
+  <p data-pid="0327ba">Evita has a box of wooden rods. Each rod has a digit at the top and, below it, the nine multiples of that digit, one to a square. Each square is split by a slanted line from bottom left to top right, with the tens digit above the line and the units below. She lays the rods for 2, 3 and 7 side by side to make 237, and reads across the row for 6.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the row for 6, rods 2, 3, 7">
+1\,/\,2 \quad 1\,/\,8 \quad 4\,/\,2 @@ twelve, eighteen, forty-two
+\text{units: } 2 @@ the last slanted strip
+\text{tens: } 8 + 4 = 12 @@ write 2, carry 1
+\text{hundreds: } 2 + 1 + 1 = 4 @@ 
+\htmlClass{new}{\text{thousands: } 1;\ \ 237 \times 6 = 1422} @@ matches 21comp34
+  </pre>
+  <p data-pid="891021">Why the slanted strips: the units of 7 × 6 and the tens of 3 × 6 both count tens of the answer, because 3 sits one place to the left of 7. Laid side by side, the square for each place has its tens part in the same slanted strip as the units part of the square to its left. So each strip collects one place of the answer, and 4i12’s carries finish it.</p>
+  <p data-pid="44fe95">Rod technique: <b>write each digit’s times table on its own rod, with each product split into tens and units across a slanted line; lay the rods of a number side by side, and the slanted strips of the row for a digit gather the parts that belong to each place, so adding along the strips, with carries, gives the number times that digit.</b> For a multiplier of several digits, read one row per digit and add the rows, shifted as in 21comp34.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·comp3.5.1</span><span class="ph understand">understand</span>Why do the slanted strips of the multiplying rods gather the parts of a product that belong to one place?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21comp36">
+  <h2 class="sthead"><span class="stno">21comp36</span>Three Scales and a Straight Edge</h2>
+  <p data-pid="c3bc5a">Randy must buy paint for walls of many sizes. His chart has three upright scales, evenly spaced. The left scale gives a wall’s width, the right scale its height, and the middle scale its area. He lays a ruler from the width on the left to the height on the right and reads the area where it crosses the middle.</p>
+  <p data-pid="aa62c4">The outer scales are 17h5’s log rulers set upright: a width w is marked at height log w, a height h at height log h. A straight line crosses the middle upright at the average of its heights on the outer two, since midpoints are averages (18g3). So the middle scale marks the area A at height half of log A.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a wall 4 by 2.5">
+\log 4 \approx 0.602,\ \ \log 2.5 \approx 0.398 @@ the outer heights
+\tfrac12 (0.602 + 0.398) = 0.5 @@ the middle crossing (18g3)
+\tfrac12 \log A = 0.5 @@ how the middle is marked
+\htmlClass{new}{A = 10} @@ log of a product (17c1)
+  </pre>
+  <p data-pid="a76d8c">Laid from an area on the middle through a width on the left, the ruler reads the height on the right: the same chart divides. If the uprights are not evenly spaced, and the middle one stands a share t of the way across, the crossing is (1 − t) times the left height plus t times the right, and the middle scale is marked to suit.</p>
+  <p data-pid="da6135">Chart technique: <b>a rule of the shape f(c) = p(a) + q(b) is drawn as three parallel scales, a marked at height p(a) on one outer line, b at height q(b) on the other, and c at height f(c)/2 on the line midway; a straight edge through any two readings gives the third.</b> With logs for p, q and f, products and quotients of any three quantities read off one sheet with no arithmetic at all.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·comp3.6.1</span><span class="ph understand">understand</span>How does a straight edge laid across three parallel scales work out a product, and how must the middle scale be marked?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21comp37">
+  <h2 class="sthead"><span class="stno">21comp37</span>A Rolling Wheel Measures Area</h2>
+  <p data-pid="cf511c">Terry wants the area of a lake drawn on a map. He has a measuring arm 10 cm long. One end of the arm runs in a straight groove; at the other end is a pointer, which he takes once round the lake’s outline. A small wheel on the arm, its axle along the arm, rolls when the arm moves sideways and slides when it moves along itself. The wheel rolled 3.2 cm.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s lake">
+10 \times 3.2 = 32 \ \text{cm}^2 @@ arm times roll
+1 \ \text{cm} \to 100 \ \text{m} @@ the map’s scale
+\htmlClass{new}{32 \times 10^4 \ \text{m}^2 = 320000 \ \text{m}^2} @@ one square cm is 10⁴ square m
+  </pre>
+  <p data-pid="290fef">Why: any small move of the arm is a slide of its groove end and a small turn about that end. In a slide of s sideways, the arm sweeps a thin parallelogram of area L times s, and the wheel rolls s. In a turn by a small angle φ, it sweeps a thin slice of area ½L²φ, and the wheel, a distance c from the end, rolls cφ (21j3). Round a closed outline the arm ends at the angle it started, so the turns add to zero, and so do their areas and their rolling.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why arm times roll">
+\text{slide: area } L s,\ \text{roll } s @@ base times height
+\text{turn: area } \tfrac12 L^2 \varphi,\ \text{roll } c\varphi @@ arc = radius × angle (21j3)
+\textstyle\sum \varphi = 0 @@ back to the starting angle
+\htmlClass{new}{\text{area} = L \textstyle\sum s = L \times \text{roll}} @@ the groove end sweeps nothing
+  </pre>
+  <p data-pid="2f17be">Area-wheel technique: <b>an arm of length L, one end kept on a line and the other taken once round a closed outline, sweeps, counted with signs, exactly the area inside; a wheel on the arm that rolls only for sideways motion records that sweep divided by L.</b> Points outside the outline are swept forward and back equally and cancel; turning that idea into a proof with sums of thin strips round a closed path is the work of rung 28.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·comp3.7.1</span><span class="ph understand">understand</span>Why does a wheel that rolls only for sideways motion, on an arm traced round a closed outline, record the area inside it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21comp38">
+  <h2 class="sthead"><span class="stno">21comp38</span>Tables by Adding Alone</h2>
+  <p data-pid="54375a">Joy needs a table of how far a dropped stone has fallen after each second, 4.9t² metres (15d4). She works the first few values, then writes the differences between neighbours, and the differences of those. The second differences are all the same.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>t, s</th><th>fallen, m</th><th>first difference</th><th>second difference</th></tr>
+    <tr><th>0</th><td>0</td><td>4.9</td><td>9.8</td></tr>
+    <tr><th>1</th><td>4.9</td><td>14.7</td><td>9.8</td></tr>
+    <tr><th>2</th><td>19.6</td><td>24.5</td><td>9.8</td></tr>
+    <tr><th>3</th><td>44.1</td><td>34.3</td><td>9.8</td></tr>
+    <tr><th>4</th><td>78.4</td><td>44.1</td><td></td></tr>
+    <tr><th>5</th><td>122.5</td><td></td><td></td></tr>
+  </table></div>
+  <p data-pid="4e3d08">So she never multiplies again. The next first difference is 44.1 + 9.8 = 53.9, and the next value is 122.5 + 53.9 = 176.4, which is 4.9 times 36. Each later row is two additions.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why the second difference stays">
+\Delta f(t) = f(t + 1) - f(t) @@ the difference of neighbours
+\Delta (a t^2 + b t + c) = 2 a t + a + b @@ multiply out (5i2)
+\Delta (2 a t + a + b) = 2 a @@ a linear function: one more step
+\htmlClass{new}{a = 4.9:\ \ 2a = 9.8} @@ the stone
+  </pre>
+  <p data-pid="545eca">Each difference of a polynomial lowers its degree by one, since (t + 1)ⁿ − tⁿ has degree n − 1 by 4k15’s power of a sum. Difference technique: <b>a polynomial of degree n has the same n-th difference at every step, so from its first value and its first n differences every later value follows by additions alone, each column adding the column to its right.</b> A machine of n + 1 columns of wheels can print the whole table. One wrong starting digit spoils every later row, so tables were checked against values worked out separately at intervals. Logs and sines are not polynomials; rung 22 finds the polynomials that stand in for them over a short stretch.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·comp3.8.1</span><span class="ph understand">understand</span>Why does a polynomial of a given degree have the same difference at every step once you have differenced it that many times, and how does that turn a table into additions?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21comp39">
+  <h2 class="sthead"><span class="stno">21comp39</span>Moves to Watch Out For</h2>
+  <p data-pid="b3bc0a">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{nines partner of } 187 \text{ is } 813\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; each digit from 9 gives 812; 813 is the nines partner and one more (21comp33)
+\text{no carry fell off, so the answer is small}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; no carry out of the top means the answer is negative, shown as a partner (21comp33)
+\text{six turns, then six more at the tens}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; each digit is turned at its own place: 6 at the units, 4 at the tens (21comp34)
+\text{carry first, then add the digits}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the digits turn first and the tripped levers act after (21comp32)
+\text{the middle scale is the same log ruler}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the straight edge averages, so the middle marks half the log (21comp36)
+\text{one wheel slip, one row wrong}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a wrong difference is added into every later row; check at intervals (21comp38)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·comp3.9.1</span><span class="ph understand">understand</span>Which move above forgets that the straight edge takes an average, and how must the middle scale be marked to put it right?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">21·comp3.10.1</span><span class="tagq">do</span>Take a larger number from a smaller one on a machine that only adds, by the nines partner, and read the negative answer off the wheels.</div>
+  <div class="chq"><span class="chid">21·comp3.10.2</span><span class="tagq">make</span>Make a three-scale chart for an area found as a length times a width, or for a speed found as a distance over a time, and check it at a case you can work by hand.</div>
+  <div class="chq"><span class="chid">21·comp3.10.3</span><span class="tagq">converse</span>A polynomial has the same difference at every step once differenced enough times. Decide whether every list whose differences are eventually all the same comes from a polynomial, and give a reason.</div>
+  <div class="chq"><span class="chid">21·comp3.10.4</span><span class="tagq">edge</span>Say what an area-measuring arm records when its pointer goes round an outline that crosses itself in a figure of eight, and why.</div>
+  <div class="chq"><span class="chid">21·comp3.10.5</span><span class="tagq">open</span>Chart makers found shapes of rule that three straight scales cannot draw and that need curved scales. Choose a rule of three quantities and try to find out whether any chart of straight scales can draw it, saying what would decide the matter.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r21comp2.html">← 21·comp2 · how do you wrap a fence around scattered posts?</a><a href="r21eng.html">21·eng · can a simple rule steer a vehicle? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="c880d6">The bead frame is the <b>abacus</b>; the Japanese form with one five-bead and four one-beads is the <b>soroban</b>, and a digit’s partner is its <b>complement</b> (ten’s complement). Jean’s machine is an <b>arithmometer</b>, its ribbed drum the <b>Leibniz wheel</b> or <b>stepped drum</b>, first used in the <b>stepped reckoner</b>; the wheel with sliding pins is the <b>pinwheel calculator</b>. The first adding machine with wheels and carries to be sold in numbers was the <b>Pascaline</b> (<b>Pascal’s calculator</b>). Mike’s machine is a <b>comptometer</b>, a <b>key-driven calculator</b>, and taking away by adding is the <b>method of complements</b>, with the <b>nines’ complement</b> and the <b>tens’ complement</b>. Sarah’s pepper mill is the <b>Curta</b>. The rods are <b>Napier’s bones</b> (Napier’s rods), and their slanted strips are <b>lattice multiplication</b>. The three-scale chart is a <b>nomogram</b>, or <b>nomograph</b>, here a <b>parallel-scale nomogram</b>; the study is <b>nomography</b>. The area-measuring arm is a <b>planimeter</b>, Terry’s a <b>linear planimeter</b>; one whose arm end swings on a pivot is a <b>polar planimeter</b>. Building a table by additions is the <b>method of finite differences</b>, Δ the <b>forward difference</b>, and the machine is a <b>difference engine</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="903192">Bead and counting frames were used in China, Rome and elsewhere for well over a thousand years; the soroban took its modern form in Japan in the 1900s. Wilhelm Schickard designed a calculating clock in 1623. Blaise Pascal built his calculator from 1642. Gottfried Wilhelm Leibniz devised the stepped drum and showed his stepped reckoner in London in 1673. Charles Xavier Thomas de Colmar patented the arithmometer in 1820, and it was made in numbers from the 1850s. Willgodt Odhner and Frank Baldwin built pinwheel machines in the 1870s. Dorr Felt patented the comptometer in 1887. Curt Herzstark designed the Curta, which was sold from 1948. John Napier described his rods in 1617. Maurice d’Ocagne named and set out nomography in the 1880s and 1890s. Johann Martin Hermann made an early planimeter in 1814, and Jakob Amsler made the polar planimeter in 1854. Johann Helfrich Müller proposed a difference machine in 1786; Charles Babbage designed his difference engine from 1822, and London’s Science Museum built his second design in 1991, and it worked.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

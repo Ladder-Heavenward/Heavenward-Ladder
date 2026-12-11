@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>21·phys11 · How Fast Does a Small Thing Settle?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r21phys10.html">← 21·phys10 what can surface tension move?</a><a href="r21phys12.html">next: 21·phys12 how hard can a vehicle turn, brake or climb? →</a></p>
+  <div class="tags"><span class="tag phys">21·phys11 · physics</span></div>
+  <h1>How Fast Does a Small Thing Settle?</h1>
+  <p data-pid="f82fe4">How fast does a small thing settle? 17mech5 found that in slow flow drag grows only as the speed, and 9bio29 that a fine drop’s fall speed goes as its width squared. This page finds that speed for a small ball, uses it to sort grains in a rising stream, sizes dust by the plate it hits, sizes the pores of a solid by the push that forces a liquid in, earns 9bio42’s spinning rule from the turn and times how long a spin takes, and sorts rising bubbles by shape and speed.</p>
+  <p class="gesture" data-pid="f2f25a">A small thing quickly stops speeding up: its drag grows until it matches the push on it, weight less lift, or the pull of a spin, or the push of a moving stream. Find that steady speed, set it against the speed of whatever carries the thing, and the size it must have falls out.</p>
+</header>
+
+<section class="class step" data-step="21phys111">
+  <h2 class="sthead"><span class="stno">21phys111</span>The Steady Fall of a Small Ball</h2>
+  <p data-pid="67dba0">Jean shakes a jar of pond water and sets it down. Sand drops at once; fine silt takes minutes to clear; the finest clay leaves the water cloudy for hours. Each grain, a moment after it starts, falls at a steady speed of its own.</p>
+  <p data-pid="3343c7">A ball of diameter d pushes aside its own volume of water, so its weight less the water’s lift is the density gap Δρ times g times its volume (21o3; 12phys26). Slow-flow drag is C μ v L (17mech5); for a ball, with L its diameter, C is 3π, a given. The steady speed is where they balance.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a silt grain, d = 20 µm, in water">
+3\pi\mu d\,v = \Delta\rho\,g\,\tfrac{\pi d^3}{6} @@ drag equals weight less lift
+v = \tfrac{\Delta\rho\,g\,d^2}{18\,\mu} @@ 
+\tfrac{1650 \times 9.8 \times (2 \times 10^{-5})^2}{18 \times 0.001} @@ quartz less water; water’s thickness
+\htmlClass{new}{v \approx 0.36\ \text{mm/s}} @@ 10 cm in under 5 minutes
+  </pre>
+  <p data-pid="4cf983">A clay grain a tenth as wide falls a hundred times slower and takes about eight hours for the same 10 cm. Check the flow is slow: ρ v d/μ is under one hundredth here (17mech4); for grains much above a tenth of a millimetre in water it is not, and the faster-flow drag of 17mech7 takes over.</p>
+  <p data-pid="650f7e">Steady-fall technique: <b>a small ball in slow flow falls at the speed where its drag, 3πμdv, equals its weight less the lift, so v = Δρ g d²/(18μ): in proportion to the density gap and to the diameter squared, and in inverse proportion to the liquid’s thickness.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·phys11.1.1</span><span class="ph understand">understand</span>What balances at a small ball’s steady fall, and why does its speed go as the square of its diameter?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21phys112">
+  <h2 class="sthead"><span class="stno">21phys112</span>A Rising Stream Sorts by Size</h2>
+  <p data-pid="f66863">Terry sorts fine sand for a filter by feeding it into the bottom of an upright glass column and running water up through it at 1 mm/s. Coarse grains settle to the bottom; fine ones ride up and out of the top into a second, wider column, and from that into a third, wider again.</p>
+  <p data-pid="c911d8">In water rising at speed u, a grain moves at its steady fall less u. Grains whose fall is slower than u go up. The cut size is the diameter whose fall speed is u. The same water flows through each column, so the speed falls as the area grows, as 13cvl3’s catching area is the flow over the sinking speed: a column twice as wide has four times the area and a quarter the speed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s three columns">
+d_{\text{cut}} = \sqrt{\tfrac{18\,\mu\,u}{\Delta\rho\,g}} @@ fall speed equals stream speed
+u = 0.001:\ \sqrt{\tfrac{1.8 \times 10^{-5}}{16{,}170}} \approx 33\ \mu\text{m} @@ the first column
+\text{twice as wide: } u \to \tfrac{u}{4},\ d \to \tfrac{d}{2} @@ area goes as width squared
+\htmlClass{new}{33,\ 17,\ 8\ \mu\text{m}} @@ three cuts, coarse to fine
+  </pre>
+  <p data-pid="06975e">A real stream runs faster in the middle of a column than at its walls, so the cut is blurred: a few grains near the size go the wrong way. Air rising through a dust collector sorts dust the same way, with air’s far lower thickness and density in the line.</p>
+  <p data-pid="2c788a">Rising-stream technique: <b>in a stream rising at speed u, grains whose steady fall is slower than u are carried up and faster ones sink, so the cut size is the diameter whose fall speed is u, √(18μu/(Δρ g)); columns of growing width in a row, each fed from the last, slow the stream by the ratio of their areas and take a finer cut in each.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·phys11.2.1</span><span class="ph understand">understand</span>How does the speed of a rising stream set the size of grain it carries away, and why does a wider column take a finer cut?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21phys113">
+  <h2 class="sthead"><span class="stno">21phys113</span>Which Plate a Grain Hits</h2>
+  <p data-pid="853522">Sarah samples the dust in a stone-cutting shop. Her sampler draws air through a stack of plates. At each plate the air rushes through narrow jets and turns sharply sideways round the next plate; grains too heavy to turn in time hit the plate and stay. The jets get narrower and faster down the stack, so each plate catches finer dust than the one above.</p>
+  <p data-pid="1193c7">A grain moving at speed w through still air is slowed by drag 3πμdw, so it loses speed at the rate w/τ, with τ below: its speed falls as e<sup>−t/τ</sup> (17j), and it coasts Uτ in all (16i) after the air stops pushing. From here on, a grain’s <i>coast ratio</i> is that coast over half the jet’s width, the room the air takes to turn.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a jet 1 mm wide at 10 m/s">
+\tau = \tfrac{\rho_p d^2}{18\mu} @@ mass over drag per unit speed
+\text{coast ratio} = \tfrac{U\tau}{W/2} = \tfrac{\rho_p d^2 U}{9\mu W} @@ 
+\text{half hit at about } 0.24 @@ a given, for round jets
+d = \sqrt{\tfrac{0.24 \times 9 \times 1.8 \times 10^{-5} \times 0.001}{1000 \times 10}} @@ air’s thickness
+\htmlClass{new}{d \approx 2\ \mu\text{m}} @@ for a grain as dense as water
+  </pre>
+  <p data-pid="8ec6e0">Only ρ<sub>p</sub>d² counts, so a dense small grain acts as a lighter larger one. From here on, a grain’s <i>air width</i> is the diameter of a ball as dense as water that settles and coasts as it does, d√(ρ<sub>p</sub>/1000): a stone grain of 2 µm, density 2650, acts as 3.3 µm. It is 21meas34’s same-ball width matched by sinking speed. Sarah’s second meter shines a narrow beam through the air: each grain throws light into a bright middle and faint rings, the first dark ring at an angle of about 1.22λ/d, a given, so finer grains throw light wider, as narrower slits did (21then4).</p>
+  <p data-pid="cb7332">Plate technique: <b>a grain coasts its speed times τ = ρ<sub>p</sub>d²/(18μ) before the air can turn it, and hits a plate when that coast is a large enough share of half the jet’s width; jets that get narrower and faster down a stack catch finer grains on each plate, and they sort by air width, d√(ρ<sub>p</sub>/1000), not by size alone.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·phys11.3.1</span><span class="ph understand">understand</span>Why does a grain that cannot turn with the air hit the plate, and why does the sampler sort grains by the product of their density and the square of their size rather than by size alone?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21phys114">
+  <h2 class="sthead"><span class="stno">21phys114</span>Forcing a Liquid Into Pores</h2>
+  <p data-pid="f690b3">Claire wants the sizes of the pores in a fired clay filter. She cannot see them. She puts a dry piece in a sealed chamber, covers it with mercury, which wets almost nothing, and raises the push step by step, reading how much mercury the piece takes in at each step.</p>
+  <p data-pid="b2fcdd">A liquid at an edge angle θ pulls round the rim of a round pore of width d with γ cos θ on each metre (21chem72). For mercury θ is about 140°, so cos θ is below 0 and the rim pushes the mercury out. It goes in only when the push across it times the pore’s area beats that.</p>
+  <pre class="lines" data-k="ember" data-label="this page: mercury, γ = 0.485 N/m, θ = 140°">
+p\,\tfrac{\pi d^2}{4} = -\pi d\,\gamma\cos\theta @@ push on the area, pull round the rim
+p = -\tfrac{4\gamma\cos\theta}{d} @@ 
+-4 \times 0.485 \times \cos 140^\circ \approx 1.49\ \text{N/m} @@ p times d
+d = 1\ \mu\text{m}:\ p \approx 1.5 \times 10^6\ \text{Pa} @@ about 15 times the air’s push
+\htmlClass{new}{d = 10\ \text{nm}:\ p \approx 1.5 \times 10^8\ \text{Pa}} @@ a hundred times more
+  </pre>
+  <p data-pid="67ec3d">The volume taken in between two pushes is the pore space whose widths lie between the two widths those pushes give. The other way round: fill the piece with a liquid that wets fully, cos θ = 1, and push gas at it. The gas first gets through where the pores are widest, at 4γ/d; with a wetting liquid of γ = 0.016 N/m, a 1 µm pore lets gas through at 64,000 Pa, and the gas flow at higher pushes counts the narrower pores.</p>
+  <p data-pid="29ecda">Pore technique: <b>a liquid enters a round pore of width d when the push across it reaches −4γ cos θ/d; a liquid that will not wet must be pushed in, harder the narrower the pore, so the volume taken in at each push counts the pore space of each width; a wetting liquid is pushed out of a filled pore by gas at 4γ/d, so the first gas through finds the widest pore.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·phys11.4.1</span><span class="ph understand">understand</span>What push forces a liquid into a narrow pore, and how do readings at rising pushes count the pore space of each width?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21phys115">
+  <h2 class="sthead"><span class="stno">21phys115</span>Spinning to Settle Faster</h2>
+  <p data-pid="fc768a">Jean grades fine clay for a glaze. Left to settle in a tube, the finest grains would take days. She spins the tube in 9bio42’s spinner instead, 3,000 turns a minute, the clay between 6 and 10 cm from the axle. 9bio42 left the circle’s part of its rule to this rung.</p>
+  <p data-pid="38b041">A turn is 2π (21a), so N turns a minute is an angle rate ω = 2πN/60. A point at radius r moves at ω r and needs a pull of (ω r)²/r = ω² r toward the axle (r21phys’s third footing, and 21chem86); in the tube’s frame the grains feel it outward. A grain’s settling number s is its fall speed over the pull (9bio43), Δρ d²/(18μ) by footing 1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the spinner’s rule earned">
+\tfrac{\omega^2 r}{g} = \left(\tfrac{2\pi}{60}\right)^2 \tfrac{r_{\text{cm}}}{100 \times 9.81}\,N^2 @@ 
+= 1.118 \times 10^{-5}\, r_{\text{cm}}\,N^2 @@ 9bio42’s fixed number
+\tfrac{dr}{dt} = s\,\omega^2 r @@ the drift grows outward
+\htmlClass{new}{t = \tfrac{\ln(r_2/r_1)}{s\,\omega^2}} @@ the log’s slope (17b)
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s clay at 3,000 turns a minute">
+d = 1\ \mu\text{m}:\ s = \tfrac{1650 \times 10^{-12}}{0.018} \approx 9.2 \times 10^{-8}\ \text{s} @@ 
+\omega^2 = 314^2 \approx 98{,}700 @@ 
+\tfrac{\ln(10/6)}{9.2 \times 10^{-8} \times 98{,}700} \approx 56\ \text{s} @@ from 6 cm to 10 cm
+\htmlClass{new}{d = 0.2\ \mu\text{m}:\ 25 \times 56 \approx 1400\ \text{s}} @@ settling number as d squared
+  </pre>
+  <p data-pid="52868c">After one minute every grain of 1 µm or more is packed at the bottom, but so is every fine grain that started near the bottom: in that minute a grain of 0.2 µm moves outward by only 2%, so those from the last 2 mm join the pack. Pour off the liquid, spin it faster or longer for the next grade, and wash and spin each pack again to clean it. Spinning technique: <b>a tube spun at N turns a minute feels (2πN/60)² r, which over g is 1.118 × 10⁻⁵ times r in centimetres times N²; a grain with settling number s drifts out at s times that pull, so its time from r₁ to r₂ is ln(r₂/r₁)/(sω²); spun in stages of rising speed, each stage packs the largest grains still afloat, with some finer ones that started near the bottom.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·phys11.5.1</span><span class="ph understand">understand</span>Where does the spinning rule’s fixed number come from, and why does each pack of a spin in stages still hold some finer grains?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21phys116">
+  <h2 class="sthead"><span class="stno">21phys116</span>Round, Flattened or Capped</h2>
+  <p data-pid="12a2e8">Terry lets air into the bottom of a tall tube of water in bubbles of different sizes. Bubbles a millimetre across rise as round balls. Bubbles of a few millimetres are flattened and wobble from side to side as they rise. Bubbles a few centimetres across rise as caps, round on top and flat underneath.</p>
+  <p data-pid="df78a0">From here on, a bubble’s <i>weight-to-skin number</i> is the density gap times g times d², over γ: the square of the diameter over 21chem24’s length ℓ. When it is small the skin wins and keeps the bubble round. A second number belongs to the liquid alone: its <i>thick-to-skin number</i> combines how thick it is with how strongly its skin pulls. A third number, the ρvd/μ of 17mech, follows from these two once the bubble rises steadily.</p>
+  <pre class="lines" data-k="ember" data-label="this page: air in water, ℓ ≈ 2.7 mm">
+\tfrac{\Delta\rho\,g\,d^2}{\gamma} = \left(\tfrac{d}{\ell}\right)^2 @@ weight to skin
+1\ \text{mm}: 0.14,\ \ 5\ \text{mm}: 3.4,\ \ 2\ \text{cm}: 55 @@ 
+\tfrac{g\,\mu^4\,\Delta\rho}{\rho^2\gamma^3} = \tfrac{9.8 \times 10^{-12} \times 1000}{10^6 \times 0.072^3} @@ thick to skin
+\htmlClass{new}{\approx 2.6 \times 10^{-11}} @@ water: tiny
+  </pre>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>weight-to-skin number</th><th>shape in water</th><th>in a very thick liquid</th></tr>
+    <tr><th>below about 1</th><td>round</td><td>round</td></tr>
+    <tr><th>about 1 to 40</th><td>flattened, wobbling</td><td>round to larger sizes</td></tr>
+    <tr><th>above about 40</th><td>a cap</td><td>a cap, or a dimpled or skirted shape</td></tr>
+  </table></div>
+  <p data-pid="0e2c8b">Shape-map technique: <b>place a bubble on the map of its weight-to-skin number, (d/ℓ)², against its liquid’s thick-to-skin number, gμ⁴Δρ/(ρ²γ³); a small first number keeps it round, a large one makes it a cap, and between them it flattens, wobbling in a thin liquid like water and staying round to larger sizes in a thick one.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·phys11.6.1</span><span class="ph understand">understand</span>Which two numbers place a rising bubble on the shape map, and what does each say about whether the skin or the weight wins?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21phys117">
+  <h2 class="sthead"><span class="stno">21phys117</span>The Small Clean Bubble Rises Faster</h2>
+  <p data-pid="d6d274">Mike times tiny bubbles, a tenth of a millimetre across, rising in very pure water and in tap water. In pure water they rise half as fast again as footing 1’s speed for a solid ball of the same size. In tap water they rise at the solid-ball speed.</p>
+  <p data-pid="746b34">A solid ball’s surface cannot move, so the water beside it is held still. A bubble’s skin can slide: the gas inside barely resists, and the water drags the skin round from front to back. With the skin sliding, the drag is a given 2πμdv, not 3πμdv. The lift on the bubble is the same, so its steady speed is 3/2 of the solid ball’s.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a bubble 0.1 mm across">
+\text{solid: } \tfrac{1000 \times 9.8 \times 10^{-8}}{18 \times 0.001} \approx 5.4\ \text{mm/s} @@ footing 1
+2\pi\mu d\,v = \Delta\rho\,g\,\tfrac{\pi d^3}{6} @@ a sliding skin
+\htmlClass{new}{v = \tfrac{\Delta\rho\,g\,d^2}{12\,\mu} \approx 8.2\ \text{mm/s}} @@ 3/2 of the solid speed
+\text{drop: } \tfrac{3(\mu + \mu_i)}{2\mu + 3\mu_i} \text{ times the solid speed} @@ inside thickness μᵢ, a given
+  </pre>
+  <p data-pid="d606e7">In tap water, traces of soap-like matter sit on the skin. The sliding skin sweeps them to the back, where the skin then pulls less; the tighter front pulls the skin forward (21phys102), and it stops sliding. The bubble rises like a solid ball. A drop much thicker than the liquid round it also cannot slide, and the factor above falls to 1.</p>
+  <p data-pid="d3465f">Sliding-skin technique: <b>a small bubble whose skin is clean slides it round from front to back, meets drag 2πμdv in place of 3πμdv, and so rises at 3/2 of the speed of a solid ball of its size; a drop rises or falls at 3(μ + μᵢ)/(2μ + 3μᵢ) of the solid speed, and traces gathered on the skin stop it sliding and bring the speed back down to the solid ball’s.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·phys11.7.1</span><span class="ph understand">understand</span>Why does a small clean bubble rise faster than a solid ball of the same size and density gap, and why do traces on its skin take that away?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21phys118">
+  <h2 class="sthead"><span class="stno">21phys118</span>Moves to Watch Out For</h2>
+  <p data-pid="edb281">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{half the size, half the fall speed}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the steady fall goes as the diameter squared: a quarter (21phys111)
+\text{double the stream, double the cut size}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the cut goes as the root of the stream speed: about 1.4 times (21phys112)
+\text{the grains on the top plate are the biggest}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; plates sort by density times size squared, the air width (21phys113)
+\text{mercury fills the narrowest pores first}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the push needed grows as the pore narrows, so the widest fill first (21phys114)
+\text{twice the turns, twice the pull}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the pull goes as the turns squared: four times (21phys115)
+\text{a small bubble in tap water rises at 3/2 the solid speed}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; traces on its skin stop it sliding (21phys117)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·phys11.8.1</span><span class="ph understand">understand</span>Which move above forgets that a settling speed goes as the square of a size, and what is the true change?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">21·phys11.9.1</span><span class="tagq">do</span>Choose a grain, a liquid and a spinner, and find how long the grain takes to reach the bottom of the tube, and how long it would take under its weight alone.</div>
+  <div class="chq"><span class="chid">21·phys11.9.2</span><span class="tagq">make</span>Make a row of rising-stream columns that cut a grain mix into grades of your choosing, and say how wide each column must be for a given flow.</div>
+  <div class="chq"><span class="chid">21·phys11.9.3</span><span class="tagq">converse</span>Two grains with the same air width settle and coast alike. Decide whether two grains that settle alike in water must have the same air width, and say what changes between water and air.</div>
+  <div class="chq"><span class="chid">21·phys11.9.4</span><span class="tagq">edge</span>Say what the pore technique gives for a liquid whose edge angle is exactly a right angle, and what then happens to it at the mouth of a pore.</div>
+  <div class="chq"><span class="chid">21·phys11.9.5</span><span class="tagq">open</span>Why some very clean small bubbles still rise more slowly than the sliding-skin speed is not fully settled for every liquid. Say what you would measure to tell whether traces on the skin are the cause.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r21phys10.html">← 21·phys10 · what can surface tension move?</a><a href="r21phys12.html">21·phys12 · how hard can a vehicle turn, brake or climb? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="9cdce8">The steady fall is the <b>terminal velocity</b> and its slow-flow line <b>Stokes’ law</b>, with the speed called the <b>Stokes settling velocity</b>. Sorting in a rising stream is <b>elutriation</b>; in air it is done in a <b>dust collector</b> or air classifier, and an <b>air filter</b> catches grains by hitting, by settling and by wandering. The sampler is a <b>cascade impactor</b>, τ the <b>relaxation time</b>, the coast its <b>stopping distance</b>, the coast ratio the <b>Stokes number</b>, and the air width the <b>aerodynamic diameter</b>; for grains near a micrometre in air a <b>slip correction</b> is added. The light meter is <b>laser diffraction</b> sizing, and the ring angle that of the <b>Airy disk</b>. Forcing mercury into pores is <b>mercury intrusion porosimetry</b>, and its line the <b>Washburn equation</b>; pushing gas through a wetted piece is <b>capillary flow porometry</b>, and the first gas through the <b>bubble point</b>. Spinning grades in stages is <b>differential centrifugation</b>, the pull over g the <b>relative centrifugal force</b>, and the settling number, counted in 10⁻¹³ s, the <b>sedimentation coefficient</b> in <b>svedbergs</b>. The weight-to-skin number is the <b>Eötvös number</b> or <b>Bond number</b>, the thick-to-skin number the <b>Morton number</b>, and the map the shape regime chart of bubbles and drops. The sliding-skin speed is the <b>Hadamard-Rybczynski equation</b>, and traces stiffening the skin are surfactant contamination.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="1ba0bf">George Stokes gave the slow-flow drag on a ball in 1851. Jacques Hadamard and Witold Rybczynski each gave the sliding-skin drag in 1911 (not yet revisited). Edward Washburn gave the pore line in 1921, and Henry Ritter and Lloyd Drake built mercury porosimetry on it in 1945 (not yet revisited). Kenneth May described the cascade impactor in 1945 (not yet revisited). The Svedberg built the ultracentrifuge in the 1920s, and the unit of settling number bears his name. Roland Clift, John Grace and Martin Weber drew the bubble shape map in their book of 1978 (not yet revisited).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

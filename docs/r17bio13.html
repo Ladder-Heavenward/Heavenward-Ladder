@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·bio13 · How Do You Read Growth on Log Paper?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17bio11.html">← 17·bio11 how do you track a tracer that is decaying?</a><a href="r17stat9.html">next: 17·stat9 how fast does something spread through a network? →</a></p>
+  <div class="tags"><span class="tag bio">17·bio13 · biology</span></div>
+  <h1>How Do You Read Growth on Log Paper?</h1>
+  <p data-pid="dcaf46">How do you read growth on log paper? A seedling, a flask of bacteria, a spreading animal and the price of reading genes all grow or shrink by a steady factor for long stretches. 17then1 showed that such a run is a straight line when its log is plotted against time, and that the slope is the rate. This page reads that slope in many corners of biology: growth per gram of plant, two sugars eaten one after the other, rabbits from two counts, a falling price, the speed of evolution, warmth, light through leaves. Then it meets growth that multiplies by a different factor each year, where the fair average is the geometric mean, and ends with the longest message a sloppy copier can keep.</p>
+  <p class="gesture" data-pid="559b71">Take the log, and steady growth becomes a straight line: the rate is the change in the log over the change in time, and the doubling time is ln 2 over the rate (17j). When factors change from year to year, average their logs, not the factors: that is the geometric mean, and it is what a lineage lives by.</p>
+</header>
+
+<section class="class step" data-step="17bio131">
+  <h2 class="sthead"><span class="stno">17bio131</span>Growth Per Gram</h2>
+  <p data-pid="cde250">Joy weighs dried sunflower seedlings from one sowing: 0.40 g each on day 10, 1.20 g on day 17. A big plant adds more grams a day than a small one simply because it has more leaf, so grams a day hides how hard each gram works.</p>
+  <p data-pid="228452">From here on, a plant’s <i>growth per gram</i> is the change in the log of its weight over the time taken: the slope of ln W on semi-log paper (17then1). Divide it by the leaf area per gram of plant, and what is left is the growth per square metre of leaf.</p>
+  <pre class="lines" data-k="ember" data-label="this page: sunflower seedlings, one week">
+\tfrac{\ln 1.20 - \ln 0.40}{17 - 10} = \tfrac{\ln 3}{7} \approx 0.157 @@ per day (17c)
+\text{leaf: } 0.02 \text{ m}^2 \text{ per g of plant} @@ measured
+\htmlClass{new}{\tfrac{0.157}{0.02} \approx 7.8 \text{ g per m}^2 \text{ per day}} @@ growth per square metre of leaf
+  </pre>
+  <p data-pid="a0205f">Growth-per-gram technique: <b>a living thing’s growth per gram over an interval is the change in the log of its weight over the time; it equals the growth per unit of leaf times the leaf per unit of weight, so a plant can grow faster by working its leaves harder or by having more leaf for its weight.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·bio13.1.1</span><span class="ph understand">understand</span>What is growth per gram, why is it read from the log of the weight, and into which two parts does it split?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17bio132">
+  <h2 class="sthead"><span class="stno">17bio132</span>Two Sugars, Two Slopes</h2>
+  <p data-pid="5d8065">Claire grows bacteria in a flask with a little glucose and a little lactose. On semi-log paper the cloudiness climbs in a straight line, goes flat for a while, then climbs in a second, shallower line.</p>
+  <pre class="lines" data-k="ember" data-label="this page: cloudiness of the flask">
+0.05 \to 0.40 \text{ in } 90 \text{ min} @@ 3 doublings: 30 min each
+0.40 \text{ for } 40 \text{ min} @@ the pause
+\htmlClass{new}{0.40 \to 1.60 \text{ in } 100 \text{ min}} @@ 2 doublings: 50 min each
+  </pre>
+  <p data-pid="cebf3d">The bacteria eat glucose first. The genes for lactose switch on only when lactose is there and glucose is not, and making the new enzymes takes the pause. As a statement in 1c’s ands and 1b’s nots, with L for “lactose present” and G for “glucose present”:</p>
+<div class="eqline c6" data-tex="\text{lactose genes on} \iff L \land \lnot G"></div>
+  <p data-pid="03af11">Two-slope technique: <b>a growth curve with two straight stretches on semi-log paper is read as two phases, each with its own doubling time, ln 2 over its slope, joined by a flat pause whose length is read along the time axis; the order of the phases is set by which food switches off the genes for the other.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·bio13.2.1</span><span class="ph understand">understand</span>How is a two-step growth curve read on semi-log paper, and what decides which food is eaten first?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17bio133">
+  <h2 class="sthead"><span class="stno">17bio133</span>Rabbits From Two Counts</h2>
+  <p data-pid="6461a7">Twenty-four rabbits were set free on a farm in 1859. About sixty years later the rabbits of the continent were put at some ten billion. Two counts fix an exponential by their ratio (17h).</p>
+  <pre class="lines" data-k="ember" data-label="this page: 24 rabbits to ten billion in 61 years">
+\ln \tfrac{10^{10}}{24} \approx 19.85 @@ the log of the ratio
+k \approx \tfrac{19.85}{61} \approx 0.325 \text{ per year} @@ the average rate
+\htmlClass{new}{\tfrac{\ln 2}{0.325} \approx 2.1 \text{ years}} @@ the average doubling time
+  </pre>
+  <p data-pid="43f3d1">The front moved too: from a map of where rabbits were found each year, distance over time gave on the order of a hundred kilometres a year. Fences were built across the land to stop them. A fence costs by its length, but it guards an area, and for a square of side s that is s² for a length 4s: area per kilometre of fence grows in step with the side, so long fences round big regions pay best.</p>
+<div class="eqline c6" data-tex="\tfrac{\text{area}}{\text{fence}} = \tfrac{s^2}{4s} = \tfrac{s}{4}"></div>
+  <p data-pid="bbcbac">A virus set loose among them in 1950 first killed more than ninety-nine in a hundred rabbits it reached. Milder strains, which kept their rabbits alive long enough to be passed on, soon won out, and the kill rate fell; rung 28 weighs that trade. Two-count technique: <b>two counts of a growing population fix its average growth rate as the log of their ratio over the time between them, and so its doubling time; it is an average, and a third count tests whether the growth was steady.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·bio13.3.1</span><span class="ph understand">understand</span>How do two counts give a population’s average doubling time, and why does a long fence round a big region cost less per area guarded?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17bio134">
+  <h2 class="sthead"><span class="stno">17bio134</span>A Falling Price on Log Paper</h2>
+  <p data-pid="30cde0">The price of reading a million letters of DNA fell from about $5,300 in 2001 to about $400 by late 2007. Plotted as a log against the year, those years lie near a straight line.</p>
+  <pre class="lines" data-k="ember" data-label="this page: price per million letters, 2001 to 2007">
+\ln \tfrac{5300}{400} \approx 2.58 @@ over 6 years
+k \approx \tfrac{2.58}{6} \approx 0.43 \text{ per year} @@ the rate of fall
+\htmlClass{new}{\tfrac{\ln 2}{0.43} \approx 1.6 \text{ years}} @@ the halving time
+  </pre>
+  <p data-pid="3d8770">The number of switches on a computer chip doubled about every two years in the same period, so the price of reading DNA was falling a little faster than chips were improving. After 2008, new machines bent the line much steeper. A straight stretch on log paper says nothing about where the next bend comes.</p>
+  <p data-pid="2568ac">Halving-time technique: <b>a price, or any amount, falling by a steady factor is a straight line when its log is plotted against time; the slope gives the rate, ln 2 over it the halving time, and two such lines are compared by their slopes, never by their heights.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·bio13.4.1</span><span class="ph understand">understand</span>How is a halving time read from a price plotted on log paper, and why is a straight stretch no promise about the future?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17bio135">
+  <h2 class="sthead"><span class="stno">17bio135</span>Change Measured in Logs</h2>
+  <p data-pid="eb3973">Randy measures fossil snail shells in two layers of rock two million years apart: the average length grew from 10.0 mm to 12.0 mm. How fast is that? A change of 2 mm means more in a small shell than in a large one, so evolution is measured by the change in the log of the size.</p>
+  <p data-pid="ed959c">From here on, a <i>log-rate</i> of change is the change in ln x per million years. A <i>spread-rate</i> is the change in ln x measured in spreads of ln x among the snails of one layer (rung 30 builds the spread), per generation.</p>
+  <pre class="lines" data-k="ember" data-label="this page: snail shells; spread 0.08, one generation a year">
+\ln \tfrac{12.0}{10.0} \approx 0.182 @@ change in ln length
+\tfrac{0.182}{2} \approx 0.091 \text{ per million years} @@ the log-rate
+\htmlClass{new}{\tfrac{0.182 / 0.08}{2\,000\,000} \approx 1.1 \times 10^{-6}} @@ the spread-rate, per generation
+  </pre>
+  <p data-pid="9ab4fa">Measured over a few generations, as in fish moved to a new stream, log-rates come out thousands of times larger. Sizes zigzag, and the net change over a long time is far smaller than the sum of the zigs. Plotted on log-log paper against the length of the interval, measured rates fall in a line of slope near −1. Log-rate technique: <b>measure evolutionary change as the change in the log of a trait per unit time, or in spreads per generation, and compare two rates only when they were measured over intervals of like length, since measured rates fall as the interval grows.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·bio13.5.1</span><span class="ph understand">understand</span>Why is evolutionary change measured in logs, and why can a rate measured over a short interval not be set against one measured over a long one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17bio136">
+  <h2 class="sthead"><span class="stno">17bio136</span>Ten Degrees Warmer</h2>
+  <p data-pid="5c435b">Jean measures how fast potato slices give off carbon dioxide: 2.0 units at 12 °C and 3.4 units at 20 °C. Rates in living things often multiply by a steady factor for each step of warmth, so the log of the rate is a straight line against temperature.</p>
+  <p data-pid="cad891">From here on, the <i>ten-degree factor</i> is the factor by which a rate is multiplied for ten degrees of warming.</p>
+  <pre class="lines" data-k="ember" data-label="this page: potato slices">
+\tfrac{3.4}{2.0} = 1.7 \text{ over } 8 \text{ degrees} @@ the measured factor
+\htmlClass{new}{1.7^{10/8} \approx 1.94} @@ the ten-degree factor (17g)
+2.0 \times 1.94^{(25 - 12)/10} \approx 4.7 @@ the rate at 25 °C
+  </pre>
+  <p data-pid="8c59c5">Ten-degree technique: <b>if a rate multiplies by a steady factor for each degree, the ten-degree factor is the ratio of two rates raised to ten over their difference in temperature, and the rate at any other temperature is a measured rate times that factor raised to the difference over ten.</b> The rule holds only over a middle range: too hot, and the enzymes break.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·bio13.6.1</span><span class="ph understand">understand</span>What is the ten-degree factor, how is it found from two rates, and where does it stop holding?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17bio137">
+  <h2 class="sthead"><span class="stno">17bio137</span>Light Down Through the Leaves</h2>
+  <p data-pid="c99146">Sunlight falls on a wheat field. Each layer of leaves catches a fixed share of what reaches it, so light fades down through the crop by a steady factor per layer, like 17bio11’s beams per centimetre.</p>
+  <p data-pid="14ca3c">From here on, the <i>leaf cover</i> is the area of leaf above each square metre of ground. Light at the ground is the light at the top times e to the minus k times the leaf cover, with k about 0.5 for many crops.</p>
+  <pre class="lines" data-k="ember" data-label="this page: k = 0.5">
+e^{-0.5 \times 4} \approx 0.135 @@ leaf cover 4: 13.5% reaches the ground
+e^{-0.5\,L} = 0.05 \iff L = 2 \ln 20 @@ to catch 95% (17h)
+\htmlClass{new}{L \approx 6} @@ leaf cover needed
+  </pre>
+  <p data-pid="0a41b6">A leaf’s food-making rises with light and then levels off under a ceiling, the shape of 10bio’s enzymes. Top leaves in full sun sit near their ceiling and waste the extra; light spread over many lower leaves is used better. Canopy technique: <b>light through a canopy falls as e to the minus a catch rate times the leaf cover above, so the cover needed to catch a given share is the log of one over the share left, over the catch rate.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·bio13.7.1</span><span class="ph understand">understand</span>How does light fade down through a canopy, and how is the leaf cover needed to catch a given share found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17bio138">
+  <h2 class="sthead"><span class="stno">17bio138</span>Water Runs Downhill in Potential</h2>
+  <p data-pid="ce960e">Water climbs from the soil into Mike’s tomato plant and out of its leaves into the air. It moves by a signed sum, the arithmetic of rung 8, not by logs. From here on, a cell’s <i>water pull</i> is its solute part, never above 0, plus its pressure part, the push of a full cell against its wall. Water moves from higher water pull to lower.</p>
+  <pre class="lines" data-k="ember" data-label="this page: water pull in megapascals">
+\text{soil: } -0.3 @@ 
+\text{root cell: } -0.9 + 0.4 = -0.5 @@ solute part plus pressure part
+\text{leaf cell: } -1.2 + 0.4 = -0.8 @@ 
+\htmlClass{new}{-0.3 \gt -0.5 \gt -0.8 \gt \text{air}} @@ downhill all the way
+  </pre>
+  <p data-pid="dc322b">Water-pull technique: <b>a cell’s water pull is its solute part plus its pressure part, and water moves from where the sum is higher to where it is lower; a plant lifts water by keeping each step on the way, soil to root to leaf to air, a little lower than the last.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·bio13.8.1</span><span class="ph understand">understand</span>What are the two parts of a cell’s water pull, and how do they decide which way water moves?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17bio139">
+  <h2 class="sthead"><span class="stno">17bio139</span>One Index From Many Species</h2>
+  <p data-pid="7f1148">Three species are counted each year: a shrew, a beetle and a frog. Their counts go 100, 80, 60; 1,000, 1,100, 1,210; and 50, 25, 30. Added up, the total rises from 1,150 to 1,300. But two of the three species fell.</p>
+  <p data-pid="95c28a">Each species gives a ratio of this year’s count to last year’s. Average the logs of the ratios across species, and turn the average back with exp. From here on, that is the <i>log-average</i> of the ratios. Multiplying the yearly log-averages gives an index that starts at 1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the three species, two years">
+\tfrac13(\ln 0.8 + \ln 1.1 + \ln 0.5) \approx -0.274 @@ year 1: e to that is 0.761
+\tfrac13(\ln 0.75 + \ln 1.1 + \ln 1.2) \approx -0.003 @@ year 2: e to that is 0.997
+\htmlClass{new}{1 \to 0.761 \to 0.758} @@ the index, chained
+  </pre>
+  <p data-pid="8d2367">The index falls while the total rises, because the common beetle no longer drowns out the others: each species counts the same, whatever its numbers. A species that halves and one that doubles cancel, as they should. Index technique: <b>for each species take the ratio of this year’s count to last year’s, average the logs of the ratios across species, and chain the yearly log-averages by multiplying, from 1 at the start; logs turn the products of ratios into sums.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·bio13.9.1</span><span class="ph understand">understand</span>How is one index built from the trends of many species, and why does it weigh a rare species the same as a common one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17bio1310">
+  <h2 class="sthead"><span class="stno">17bio1310</span>Hedging Bets Across Years</h2>
+  <p data-pid="7ed754">An annual weed lives where half the years are good and half are dry. In a good year each seed that sprouts leaves 10 seeds; in a dry year a sprouted seed dies with none. A seed that stays asleep in the soil lives through the year with chance 0.8. What share g of the seeds should sprout?</p>
+  <p data-pid="e49e15">A lineage’s numbers are multiplied by the year’s factor, year after year. Over many years what counts is the product, so the fair average of the factors is the log-average of footing 9, here the square root of a good year times a dry year.</p>
+  <pre class="lines" data-k="ember" data-label="this page: factor per seed per year">
+\text{good: } 10g + 0.8(1 - g),\ \ \text{dry: } 0.8(1 - g) @@ 
+g = 1:\ \ \text{plain average } 5,\ \ \text{log-average } 0 @@ one dry year ends the line
+\tfrac{9.2}{9.2g + 0.8} = \tfrac{1}{1 - g} @@ slope of the log-average is 0 (14a)
+\htmlClass{new}{g = \tfrac{8.4}{18.4} \approx 0.46,\ \ \text{log-average} \approx 1.47} @@ the best share to sprout
+  </pre>
+  <p data-pid="0e1785">The plain average of the factors is greatest when every seed sprouts, but that line dies in its first dry year. Holding about half the seeds back lowers the plain average and raises the log-average from 0 to about 1.47. Hedging technique: <b>compare ways of living under years that change by the log-average of the yearly factors, not the plain average, and find the best share held in reserve where the slope of the log-average is 0.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·bio13.10.1</span><span class="ph understand">understand</span>Why are ways of living under changing years compared by the log-average of their factors, and how is the best share held in reserve found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17bio1311">
+  <h2 class="sthead"><span class="stno">17bio1311</span>Too Long to Copy</h2>
+  <p data-pid="9055ef">A virus copies its genes, a string of letters, and each letter is copied wrong with a small chance u. The best string out-breeds the rest by a factor called its advantage, but only a copy with no mistakes stays best. The chance of no mistake in a string of length L is (1 − u) to the power L.</p>
+  <p data-pid="4ae831">The best string holds on only if its advantage times that chance is more than 1. Take logs (17h), and use ln(1 − u) close to −u for small u, the tangent line of 13k.</p>
+  <pre class="lines" data-k="ember" data-label="this page: advantage 10, u = 1 in 10,000">
+10 \times (1 - u)^L \gt 1 @@ the best string holds on
+\ln 10 + L \ln(1 - u) \gt 0 @@ take logs
+\htmlClass{new}{L \lt \tfrac{\ln 10}{u} \approx 23\,000} @@ longest string kept
+  </pre>
+  <p data-pid="1dc5d6">Copying technique: <b>a best string of length L, copied with a chance u of error per letter, survives only while its advantage times (1 − u) to the L is more than 1, so its length is capped near the log of its advantage over u; a sloppier copier can keep only a shorter message.</b> Viruses that copy their genes this sloppily do carry strings of some ten to thirty thousand letters.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·bio13.11.1</span><span class="ph understand">understand</span>Why does a sloppy copier set a cap on the length of a message it can keep, and how does the cap depend on the error rate and the advantage?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17bio1312">
+  <h2 class="sthead"><span class="stno">17bio1312</span>Moves to Watch Out For</h2>
+  <p data-pid="2e27b5">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{grams a day compares plants fairly}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a big plant adds more grams just for being big; use the slope of ln W (17bio131)
+\text{one doubling time for the whole flask}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; two straight stretches mean two phases and two doubling times (17bio132)
+\text{the line was straight, so it stays straight}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the price line bent steeper after new machines came in (17bio134)
+\text{short-interval rates beat long ones, so evolution sped up}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; measured rates fall with the interval; compare like intervals (17bio135)
+\text{the total rose, so the species are doing well}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a common species drowns out the others; average the logs of each one’s ratio (17bio139)
+\text{the best plan has the highest plain average}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the line lives by the product of its years: one zero ends it (17bio1310)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·bio13.12.1</span><span class="ph understand">understand</span>Which move above judges a lineage’s way of living by its plain average over changing years, and what average should be used instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·bio13.13.1</span><span class="tagq">do</span>A culture is counted at two times and then at a third. Find its doubling time from the first two counts, and say what the third count tells you about whether the growth was steady.</div>
+  <div class="chq"><span class="chid">17·bio13.13.2</span><span class="tagq">make</span>Make up a few species with counts over a few years so that the total falls while the index built from their ratios rises.</div>
+  <div class="chq"><span class="chid">17·bio13.13.3</span><span class="tagq">converse</span>Steady growth gives a straight line on semi-log paper. Decide whether points that lie near a straight line on semi-log paper prove the growth was steady between them, and give a reason.</div>
+  <div class="chq"><span class="chid">17·bio13.13.4</span><span class="tagq">edge</span>Say what the best share of seeds to hold back becomes when dry years kill nothing, and when seeds asleep in the soil never die.</div>
+  <div class="chq"><span class="chid">17·bio13.13.5</span><span class="tagq">open</span>Measured rates of evolution fall as the interval grows. Say what you would measure to tell whether that comes from sizes zigzagging or from the way the intervals were chosen.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17bio11.html">← 17·bio11 · how do you track a tracer that is decaying?</a><a href="r17stat9.html">17·stat9 · how fast does something spread through a network? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="e08f87">Growth per gram is the <b>relative growth rate</b>, RGR; growth per square metre of leaf the <b>net assimilation rate</b>, and leaf per weight the <b>leaf area ratio</b>. A curve with two phases is <b>diauxic growth</b>, the pause the <b>diauxic lag</b>, and the glucose switch <b>catabolite repression</b> of the <b>lac operon</b>. The falling price of reading DNA is the <b>Carlson curve</b>; the doubling of switches on chips is <b>Moore’s law</b>. The log-rate is measured in <b>darwins</b> and the spread-rate in <b>haldanes</b>, the subject the <b>rate of evolution</b>. The ten-degree factor is the <b>temperature coefficient</b>, <b>Q₁₀</b>. Leaf cover is the <b>leaf area index</b>, the fading the <b>Beer-Lambert law</b> for canopies with an <b>extinction coefficient</b> k, and the levelling rise the <b>light-response curve</b>. Water pull is <b>water potential</b>, Ψ, with its <b>solute potential</b> and <b>pressure potential</b>. The index is the <b>Living Planet Index</b>, and the log-average the <b>geometric mean</b>. Holding seeds back is <b>bet hedging</b>, judged by <b>geometric mean fitness</b>. The cap on length is the <b>error threshold</b>, and the cloud of near-copies a <b>quasispecies</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="a5c1f1">Thomas Austin set free twenty-four rabbits near Geelong in 1859; the first rabbit-proof fence across Western Australia was finished in 1907, and the myxoma virus was released in 1950. Jacques Monod described diauxic growth in 1941. Rob Carlson drew his curve in 2003, and Gordon Moore made his forecast in 1965. J. B. S. Haldane proposed the darwin in 1949, and Philip Gingerich named the haldane and showed rates falling with the interval in 1983 and 1993. V. H. Blackman described growth per gram as compound interest in 1919. Manfred Eigen set out the error threshold in 1971. Dan Cohen worked out the best share of seeds to sprout in 1966. The Living Planet Index was first published in 1998.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

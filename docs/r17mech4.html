@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·mech4 · How Fast Does Heat Cross a Gap?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17mech3.html">← 17·mech3 how much push does a pipe or a network need?</a><a href="r17elec.html">next: 17·elec which fuse blows first? →</a></p>
+  <div class="tags"><span class="tag mech">17·mech4 · mechanical engineering</span></div>
+  <h1>How Fast Does Heat Cross a Gap?</h1>
+  <p data-pid="5f8c72">How fast does heat cross a gap? Heat leaves a chip through a joint into a fin, soaks into a brick core at night and out again by day, spreads from a borehole into rock, boils water off a heater and warms the skin of a fast airliner. Each rate is set by a temperature difference over a resistance, as 13mech2’s layers were, and each resistance can be measured from a temperature drop. This page measures how well a bar or a sheet carries heat, adds the jump at a joint, follows a storage heater down 17j3’s cooling curve, reads rock from a straight line against log time, reads the boiling curve as a power law with its cliff, and finds the warmth the air’s own speed brings to a skin.</p>
+  <p class="gesture" data-pid="3d9881">Hold a steady temperature drop across the thing, catch or count the heat that passes, and divide: heat flow over area times drop per length gives the material’s figure. Where the temperature changes in time, write the heat a body loses as its slope, and 17f’s proportional slope or 17c’s logs turn the readings into a straight line whose slope is the answer.</p>
+</header>
+
+<section class="class step" data-step="17mech41">
+  <h2 class="sthead"><span class="stno">17mech41</span>A Metal Bar Cooled at One End</h2>
+  <p data-pid="b7f829">Joy wants to know how well her copper carries heat. Copper carries it so well that a short sample hardly shows a drop. So she uses a thick bar 40 mm across, lagged all round, with steam at one end and a coil of running water soldered to the other. Two thermometers set 100 mm apart in the bar read 70.0 and 52.0 °C once everything is steady.</p>
+  <p data-pid="a1dec4">From here on, a material’s <i>heat figure</i> k is the heat flow through it over the area times the temperature drop per metre, as in 13mech2. The heat that passes the thermometers is all caught by the water at the cold end, so the water’s flow times its heat per kilogram per degree times its rise in temperature counts it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s bar, water 3.5 g/s warmed by 6.0 °C">
+Q = 0.0035 \times 4186 \times 6.0 \approx 87.9 @@ W, caught by the water
+A = \pi \times 0.02^2 \approx 0.00126 @@ m²
+\text{drop per metre} = \tfrac{18.0}{0.1} = 180 @@ K per m
+\htmlClass{new}{k = \tfrac{87.9}{0.00126 \times 180} \approx 390} @@ W per m per K
+  </pre>
+  <p data-pid="60055e">Cooled-bar technique: <b>for a good conductor, hold a long lagged bar steady between hot and cold, read the drop between two points on it, and catch the heat at the cold end in running water; k is the heat caught over the area times the drop per length.</b> The bar must be long and lagged so that the drop is big enough to read and no heat slips out of the sides between the thermometers and the water.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·mech4.1.1</span><span class="ph understand">understand</span>For a good conductor, why is the heat caught at the cold end and not taken from the heater’s power, and why must the bar be long?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17mech42">
+  <h2 class="sthead"><span class="stno">17mech42</span>A Poor Conductor Read by a Cooling Disc</h2>
+  <p data-pid="ced12c">Randy wants the heat figure of a cardboard sheet 2.0 mm thick. Here the trouble is the opposite of Joy’s: the drop is large and the heat is tiny, too little to catch in water. He clamps the sheet between a steam chest above and a brass disc 110 mm across below, and waits until the disc holds steady at 74.0 °C with the steam at 98.0 °C.</p>
+  <p data-pid="592373">Once steady, the disc loses to the room exactly the heat that comes through the sheet. To measure that loss, Randy takes the sheet away, heats the disc a little above 74 °C alone, and lets it cool, reading its temperature every half minute. The slope of that cooling curve at 74 °C, read by 13k’s tangent line, times the disc’s mass times brass’s heat per kilogram per degree, is the heat it loses at 74 °C.</p>
+  <pre class="lines" data-k="ember" data-label="this page: disc 0.85 kg of brass, 380 J per kg per K">
+\text{slope at } 74\ ^\circ\text{C} \approx 0.030 @@ K per s, from the cooling curve
+Q = 0.85 \times 380 \times 0.030 \approx 9.7 @@ W lost, so W through the sheet
+k = \tfrac{Q \times 0.002}{A \times 24}, \ \ A \approx 0.0095 @@ m²
+\htmlClass{new}{k \approx 0.085} @@ W per m per K
+  </pre>
+  <p data-pid="b03a74">Cooling-disc technique: <b>for a poor conductor, clamp a thin sheet between a hot chest and a metal disc until steady, then find the heat the disc loses at that temperature from the slope of its own cooling curve times its heat per degree; k is that heat times the thickness over the area times the drop.</b> The sheet is thin and wide so that enough heat crosses it and little leaves by its rim. While steady the disc’s top face was covered, so the heat found is scaled by the share of its surface that was open then over the share open while it cooled.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·mech4.2.1</span><span class="ph understand">understand</span>For a poor conductor, why is the heat flow found from a cooling curve, and why must the sheet be thin and wide?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17mech43">
+  <h2 class="sthead"><span class="stno">17mech43</span>The Jump at a Joint</h2>
+  <p data-pid="4f128f">Mike’s computer chip makes 100 W, and a fan-cooled fin block takes it to the air. The chip’s case and the fin block have resistances of 0.1 and 0.3 K per W by 13mech2’s layer technique: 40 K above the room. Yet bolted on dry, the chip runs about 30 K hotter than that.</p>
+  <p data-pid="1919dd">Two flat metal faces touch only at the tops of their bumps; between them is air, and air is a poor conductor. From here on, a joint’s <i>touch figure</i> is the heat that crosses it per square metre per degree of jump. It is a resistance in the row like any layer, one over the touch figure times the area.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a 40 mm square joint, area 0.0016 m²">
+\text{dry: } \tfrac{1}{2000 \times 0.0016} \approx 0.31 @@ K per W, touch figure about 2000
+\text{paste: } \tfrac{0.00005}{3 \times 0.0016} \approx 0.01 @@ K per W, a film 0.05 mm, k = 3
+\text{dry: } 100 \times (0.1 + 0.31 + 0.3) \approx 71 @@ K above the room
+\htmlClass{new}{\text{paste: } 100 \times (0.1 + 0.01 + 0.3) \approx 41} @@ K above the room
+  </pre>
+  <p data-pid="27512d">Joint technique: <b>add a resistance for every joint, one over its touch figure times its area, to the row of layers; a dry joint can outweigh a whole fin block, and a thin film of paste or more clamping pressure, which flattens the bumps, cuts it to almost nothing.</b> Paste is worth it where the joint’s resistance is a large share of the row, and only then: on a wall of brick and fibre, 13mech2’s joints hardly matter.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·mech4.3.1</span><span class="ph understand">understand</span>Why does a dry joint between two flat metal faces add a resistance, and when is it worth filling with paste?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17mech44">
+  <h2 class="sthead"><span class="stno">17mech44</span>A Brick Core That Stores the Night</h2>
+  <p data-pid="153b2a">Claire’s flat is heated by a box of dense bricks with heating wires through them, charged in the seven cheap hours of the night. Her rooms need 20 kWh of heat a day, and the bricks may swing between 600 °C after charging and 150 °C. How heavy must the core be, and how warm is the room in the evening?</p>
+  <p data-pid="be6b0d">The heat a core stores is its mass times its heat per kilogram per degree times its temperature swing. Once charged, it leaks through its case to the room at its temperature above the room over the case’s resistance R, and that leak is the fall of its stored heat. That is 17j3’s law of cooling, with its rate equal to one over the mass times the heat per degree times R.</p>
+  <pre class="lines" data-k="ember" data-label="this page: core bricks, 850 J per kg per K, room 20 °C">
+m = \tfrac{20 \times 3.6\times10^6}{850 \times 450} \approx 188 @@ kg
+mc\,T^{\prime} = -\tfrac{T - 20}{R} @@ the leak is the fall in stored heat
+T = 20 + 580\,e^{-t/(mcR)} @@ proportional slope (17f), from 600 °C
+\htmlClass{new}{mcR = 10 \text{ h}: \ \text{output falls to } e^{-1.1} \approx \tfrac13 \text{ by } 6 \text{ pm}} @@ from 2.6 kW at 7 am to 0.86 kW
+  </pre>
+  <p data-pid="a640b2">From here on, mcR is the core’s <i>holding time</i>: the time in which its excess over the room, and so its output, falls by the factor e. A long holding time keeps more for the evening but needs a better case. Real heaters close a damper over the core by day and open it in the evening, which lengthens the holding time when heat is not wanted.</p>
+  <p data-pid="82595e">Storage technique: <b>size a storage core by the day’s heat over its heat per kilogram per degree times its swing, charge it in the cheap hours, and follow its output down an exponential with holding time mc times the case’s resistance; the output starts high and falls by e every holding time.</b> A heavy bench of clay and stone round the flue of a small hot fire works the same sum. Heaters that burn or heat as they go store nothing, and their output follows their fuel or wires, not a curve.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·mech4.4.1</span><span class="ph understand">understand</span>How is a storage core sized, and why does its output fall as an exponential with a holding time set by its mass, its heat per degree and its case?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17mech45">
+  <h2 class="sthead"><span class="stno">17mech45</span>The Ground Measured by Heating a Borehole</h2>
+  <p data-pid="ac8d0b">Before Sarah’s school drills thirty boreholes for ground-source heat pumps, it drills one 150 m deep and tests it. A trailer pumps water round the loop in the borehole and heats it with a steady 6 kW for three days, logging the water’s mean temperature every few minutes. The temperature climbs fast at first and then ever more slowly.</p>
+  <p data-pid="109877">Heat fed steadily into a long thin line in rock warms it so that, after the first hours, the temperature rises by the same amount each time the time is multiplied by a fixed factor: a straight line against ln t. Its slope is the heat per metre over 4π times the rock’s heat figure. Why it is a straight line against ln t comes from the spread of heat round a line, worked at rung 33.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 6 kW, 150 m, slope 1.9 K per unit of ln t">
+T = \tfrac{q}{4\pi k}\ln t + \text{fixed} @@ q the heat per metre, 40 W/m
+\text{slope} = \tfrac{q}{4\pi k} = 1.9 @@ read off the straight part
+\htmlClass{new}{k = \tfrac{6000}{4\pi \times 150 \times 1.9} \approx 1.68} @@ W per m per K
+  </pre>
+  <p data-pid="e67878">The line’s height gives the borehole’s own resistance, the grout and pipes between water and rock. The rock’s part at 50 hours is the slope times ln(4αt/r²) less a fixed number, 0.577, where α is the rock’s heat spread, k over its heat per cubic metre per degree, and r the hole’s radius. What is left over, divided by q, is the borehole’s resistance: with the rock at 12 °C and the water at 23.5 °C, the rock’s part is 7.7 K, leaving 3.8 K, and 3.8/40 is 0.095 K per W per metre.</p>
+  <p data-pid="fca390">Borehole technique: <b>feed steady heat into a borehole, plot the water’s temperature against the log of time, and once the line is straight its slope gives the ground’s heat figure as the heat per metre over 4π times the slope, and its height gives the borehole’s own resistance.</b> The first ten hours or so belong to the borehole itself and are left out. A thin heated wire in a liquid or a powder is the same test in miniature, read in seconds.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·mech4.5.1</span><span class="ph understand">understand</span>Why does a steadily heated borehole give a straight line against the log of time, and why are its first hours left out?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17mech46">
+  <h2 class="sthead"><span class="stno">17mech46</span>The Boiling Curve and Burnout</h2>
+  <p data-pid="f10bc0">Terry heats a wire in a pot of water at its boiling point and raises the power step by step, reading the wire’s temperature from its resistance. From here on, the <i>wall excess</i> is the hot surface’s temperature above the boiling point. At a few degrees, warm water just rises off the wire; at about 5 degrees bubbles start to form on it, and the heat carried leaps up.</p>
+  <p data-pid="fa8801">In the bubbling band the heat per square metre grows as a high power of the wall excess. Two readings find the power, by 17c’s logs: 40 kW per m² at 10 degrees and 320 at 20 degrees.</p>
+  <pre class="lines" data-k="ember" data-label="this page: water at the boiling point, open to the air">
+\tfrac{320}{40} = 2^n \Rightarrow n = \tfrac{\ln 8}{\ln 2} = 3 @@ heat grows as the excess cubed
+\text{at } 30 \text{ degrees: } 40 \times 3^3 = 1080 @@ kW per m²
+\htmlClass{new}{\text{the peak, about } 1.1 \text{ MW per m}^2} @@ bubbles crowd the surface
+  </pre>
+  <p data-pid="024a23">Past the peak, the bubbles join into a blanket of vapour, which carries heat badly, and the heat carried falls as the wall gets hotter, down to a low point where the film is whole, about 100 degrees above boiling for water. That is why a drop of water on a very hot pan skates about on its own vapour and lasts longer than on a merely hot one. Terry’s wire is set by its power, not its temperature: push it past the peak and nothing on the curve near the peak can carry that heat, so the wire jumps to the far branch, a thousand degrees hotter, and may melt.</p>
+  <p data-pid="0c0a45">Boiling technique: <b>read heat per area against wall excess off the boiling curve: a steep power law in the bubbling band up to a peak heat flux, then a fall into film boiling; a heater set by its power must stay well below the peak, or its wall jumps to the film branch and burns out.</b> A kettle’s element runs near a tenth of the peak.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·mech4.6.1</span><span class="ph understand">understand</span>What happens on the boiling curve beyond its peak, and why does a heater set by its power burn out there while one set by its temperature does not?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17mech47">
+  <h2 class="sthead"><span class="stno">17mech47</span>Drops or a Film: Steam Turning Back to Water</h2>
+  <p data-pid="f6673c">Evita runs a condenser in which steam turns back to water on the outside of cooled tubes. On clean metal the water spreads into a film, and the film is a layer the heat must cross. On a surface the water cannot wet, it gathers in drops that roll off, leaving bare metal between them, and the steam side carries ten times the heat per degree or more.</p>
+  <p data-pid="5483e9">But the steam side is one layer in a row, as in 13mech2: the tube wall and the cooling water inside are the others. Per square metre, their figures are 10 000 for a film, 50 000 for the wall and 5000 for the water side, in W per m² per K. Resistances in the row add.</p>
+  <pre class="lines" data-k="ember" data-label="this page: heat per square metre per degree, overall">
+\text{film: } 1/\big(\tfrac{1}{10\,000} + \tfrac{1}{50\,000} + \tfrac{1}{5000}\big) \approx 3100 @@ W per m² per K
+\text{drops: } 1/\big(\tfrac{1}{100\,000} + \tfrac{1}{50\,000} + \tfrac{1}{5000}\big) \approx 4300 @@ the steam side ten times better
+\htmlClass{new}{\text{overall gain} \approx 39 \text{ per cent}} @@ the water side now rules
+  </pre>
+  <p data-pid="c295d1">Condensing technique: <b>steam turning back to water in drops leaves bare metal and carries several times the heat of a film; but the steam side is one resistance in a row, so the overall gain is set by how large a share it was of the total.</b> Coatings that keep drops forming tend to wear off, which is why most condensers are still designed for a film.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·mech4.7.1</span><span class="ph understand">understand</span>Why does steam turning to water in drops carry more heat than a film, and why is the overall gain in a condenser smaller than the gain on the steam side?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17mech48">
+  <h2 class="sthead"><span class="stno">17mech48</span>Heat From the Air’s Own Speed</h2>
+  <p data-pid="f920c2">Randy’s airliner cruises at 250 m/s where the air is at 220 K. At the very tip of its nose the air is brought to rest, and its energy of motion turns back into warmth. A kilogram of air moving at v has ½v² of motion; a kilogram warms by one degree for c_p, about 1005 J, of heat. So the stopped air is warmer by v²/(2c_p).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s airliner">
+T_0 = T + \tfrac{v^2}{2c_p} @@ the stopped air
+220 + \tfrac{250^2}{2 \times 1005} \approx 220 + 31 = 251 @@ K
+\htmlClass{new}{\text{skin} \approx 220 + 0.89 \times 31 \approx 248} @@ K, a churning layer
+  </pre>
+  <p data-pid="aca939">Along the skin the air is slowed by rubbing, not stopped cleanly, and some of the warmth spreads away, so the skin settles at the air’s temperature plus a share r of the full rise: about 0.85 under a smooth layer and 0.89 under a churning one, set by how fast air spreads heat against how fast it spreads motion. From here on, the <i>sound-speed ratio</i> M is the speed over the speed of sound, √(γRT), with γ = 1.4 and R = 287 for air. Then c_p = γR/(γ − 1), and the rise is a share of T.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the same, in the sound-speed ratio">
+\tfrac{v^2}{2c_p} = \tfrac{M^2 \gamma R T (\gamma - 1)}{2\gamma R} = \tfrac{\gamma - 1}{2} M^2 T @@ v = M√(γRT)
+\htmlClass{new}{T_{\text{skin}} = T\big(1 + r\tfrac{\gamma - 1}{2}M^2\big)} @@ the skin’s temperature
+M = 2.02,\ T = 217: \ T_0 \approx 217 \times 1.82 \approx 394 @@ K, about 121 °C
+  </pre>
+  <p data-pid="9f62a8">Speed-warmth technique: <b>air brought to rest on a body is warmer by v²/(2c_p), which is T times (γ − 1)/2 times the sound-speed ratio squared; a skin under moving air settles at a share of that rise, about 0.85 to 0.89.</b> The supersonic airliner Concorde, at about twice the speed of sound, had its nose near 120 °C, so it was built of aluminium alloys that keep their strength there, and it grew some 20 cm longer in flight.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·mech4.8.1</span><span class="ph understand">understand</span>Why is air brought to rest on a body warmer than the air around it, and why does a skin under moving air settle at only a share of that rise?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17mech49">
+  <h2 class="sthead"><span class="stno">17mech49</span>Why a Blunt Nose Runs Cooler</h2>
+  <p data-pid="eef173">A capsule returning from orbit meets the upper air at about 7.5 km/s. The stopped air would be tens of thousands of degrees warmer, far beyond any skin. What matters is how fast heat flows into the skin per square metre, and that depends on the nose’s shape.</p>
+  <p data-pid="883ff0">Ahead of the nose the air piles up in a sharp wall of squeezed, hot air that stands off from the surface. Behind a blunt nose this hot layer is thick, so the temperature drop across it to the skin is spread over a longer distance and the heat flowing in is less; most of the heat stays in the air, which streams away round the sides. Measured and worked rules give the heat flow at the nose in step with the root of the air’s density over the nose’s radius, times the speed cubed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 7.5 km/s, density 10⁻⁴ kg/m³">
+q = c\,\sqrt{\rho / R_{\text{n}}}\; v^3,\ \ c \approx 1.74\times10^{-4} @@ SI units, for Earth’s air
+R_{\text{n}} = 0.1 \text{ m}: \ q \approx 2.3 \text{ MW per m}^2 @@ a sharp nose
+R_{\text{n}} = 4 \text{ m}: \ q \approx 0.37 \text{ MW per m}^2 @@ a broad, blunt face
+\htmlClass{new}{\text{forty times the radius, } \sqrt{40} \approx 6.3 \text{ times less heat}} @@ per square metre
+  </pre>
+  <p data-pid="9299b2">Blunt-nose technique: <b>the heat flowing into the nose of a very fast body grows as the speed cubed and the root of the air’s density, and falls as the root of the nose’s radius, because a blunt nose stands its hot layer off and sends most of the heat round the sides.</b> So returning capsules meet the air with a broad, gently curved face, and slow down high up where the air is thin.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·mech4.9.1</span><span class="ph understand">understand</span>Why does a blunt nose take in less heat per square metre than a sharp one at the same speed, and where does most of the heat go instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17mech410">
+  <h2 class="sthead"><span class="stno">17mech410</span>Moves to Watch Out For</h2>
+  <p data-pid="d21737">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+k \text{ from the heater’s power for a good conductor}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; heat slips out on the way; catch it at the cold end, past the thermometers (17mech41)
+\text{leave the joints out of the row}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; allowed where they are small beside the layers; a dry metal joint can outweigh a fin block (17mech43)
+\text{a storage core gives even heat all day}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; its output falls by e every holding time (17mech44)
+\text{fit the borehole line from the first hour}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the early hours belong to the borehole itself; use the straight part against ln t (17mech45)
+\text{more power always boils more}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; past the peak the wall jumps to the film branch and burns out (17mech46)
+\text{the skin is at the outside air’s temperature}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; add a share of v²/(2c_p), the warmth of air brought to rest (17mech48)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·mech4.10.1</span><span class="ph understand">understand</span>Which move above pushes a heater set by its power past the peak of the boiling curve, and what happens to its wall there?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·mech4.11.1</span><span class="tagq">do</span>Plan a test to find the heat figure of a plastic sheet with a cooling disc, and say which readings carry the largest share of the error in the result.</div>
+  <div class="chq"><span class="chid">17·mech4.11.2</span><span class="tagq">make</span>Make a design for a storage heater for a room with a given daily need and a given cheap-rate window, choosing the core’s mass and the case’s resistance so that a set share of the heat is still coming out at a set evening hour.</div>
+  <div class="chq"><span class="chid">17·mech4.11.3</span><span class="tagq">converse</span>Resistances in a row add, so the largest sets the flow. Decide whether, for paths side by side, it is the smallest resistance that sets the flow, and give a reason or a set of paths that shows otherwise.</div>
+  <div class="chq"><span class="chid">17·mech4.11.4</span><span class="tagq">edge</span>Say what the speed-warmth rule gives for a body moving very slowly, and what would have to be added to it at speeds where the air itself begins to break apart.</div>
+  <div class="chq"><span class="chid">17·mech4.11.5</span><span class="tagq">open</span>The peak of the boiling curve limits how hard a heater can be driven. Say what you would change about a surface, and what you would measure, to find whether the peak could be raised.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17mech3.html">← 17·mech3 · how much push does a pipe or a network need?</a><a href="r17elec.html">17·elec · which fuse blows first? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="74340e">The heat figure is <b>thermal conductivity</b>. The cooled-bar method is <b>Searle’s bar</b> and the cooling-disc method <b>Lee’s disc</b> (Lees’ disc). The touch figure is <b>thermal contact conductance</b>, its inverse the <b>thermal contact resistance</b>, and the paste a <b>thermal interface material</b>. The brick heater is a <b>storage heater</b>, the holding time a <b>time constant</b>, and the bench round a small fire a <b>rocket mass heater</b>; heaters that store nothing include <b>space heaters</b>, <b>forced-air</b> gas furnaces and <b>kerosene heaters</b>. The borehole test is a <b>thermal response test</b>, read by the <b>infinite line source</b> model; 0.577 is the <b>Euler and Mascheroni constant</b>, α the <b>thermal diffusivity</b>, and the hole’s own resistance the <b>borehole thermal resistance</b>; the thin heated wire is the <b>transient hot-wire method</b>. The wall excess is the <b>wall superheat</b>, the bubbling band <b>nucleate boiling</b>, the peak the <b>critical heat flux</b>, the blanket <b>film boiling</b>, its low point the <b>Leidenfrost point</b>, and the jump <b>burnout</b> (departure from nucleate boiling). Drops and film are <b>dropwise</b> and <b>filmwise condensation</b>. The stopped air’s temperature is the <b>stagnation temperature</b>, the skin’s the <b>recovery temperature</b> or <b>adiabatic wall temperature</b>, r the <b>recovery factor</b>, the sound-speed ratio the <b>Mach number</b>, and the rule for the nose’s heat the <b>Sutton and Graves</b> relation for <b>stagnation-point heating</b>; the whole is <b>aerodynamic heating</b>, and the standing wall of hot air a <b>bow shock</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="890f2f">G. F. C. Searle described his bar for Cambridge students around 1900, and Charles Lees his disc method in 1898. Palne Mogensen proposed the borehole test in 1983. Shiro Nukiyama drew the boiling curve in 1934, Novak Zuber worked out its peak in 1959, and Johann Gottlob Leidenfrost described dancing drops in 1756. Ernst Schmidt and colleagues reported dropwise condensation in 1930. H. Julian Allen and Alfred Eggers showed in 1953 that a blunt body takes in less heat than a sharp one. Concorde first flew in 1969 and carried passengers from 1976 to 2003.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

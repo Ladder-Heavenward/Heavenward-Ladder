@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>21·rail · How Does a Train Take a Curve?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r21marine.html">← 21·marine how is a sail shaped and trimmed?</a><a href="r21space.html">next: 21·space how much room is there in orbit? →</a></p>
+  <div class="tags"><span class="tag rail">21·rail · trains</span></div>
+  <h1>How Does a Train Take a Curve?</h1>
+  <p data-pid="69e319">How does a train take a curve? A railway wheelset is two wheels fixed to one axle, so both wheels turn together, yet on a curve the outer rail is longer than the inner one. Coaches and engines are long and stiff, and the track bends under them. This page finds how a wheelset with coned treads steers itself round a curve by rolling on two different sizes, how far a stiff frame of axles stands off the curve, using 21nav13’s middle offset, how the axles of a bogie meet the rail at a slant and how linked axles remove it, how far a long car leans in at its middle and out at its ends, and, with 21phys’s forces on a slope, how hard a wheel must be pushed sideways before its flange climbs the rail.</p>
+  <p class="gesture" data-pid="3a4ad7">On a curve every length that matters is an arc, so 21j3’s radius times angle compares the two rails. Every stiff thing on the curve is a chord, so 21nav131’s middle offset, the chord squared over eight times the radius, says how far the curve bends away from it. For the flange, split the forces into parts along the flange’s face and square to it, as 21phys1 did on a slope, and find when the push up the face wins.</p>
+</header>
+
+<section class="class step" data-step="21rail1">
+  <h2 class="sthead"><span class="stno">21rail1</span>A Coned Wheel Steers Itself</h2>
+  <p data-pid="9fd455">Randy looks closely at a wheelset in the depot. The treads are not flat: each is a shallow cone, wider toward the flange, which sits on the inside of the rail. When the wheelset shifts sideways toward the outer rail, the outer wheel rolls on a wider part of its cone and the inner wheel on a narrower part.</p>
+  <p data-pid="b2d9b7">From here on, the <i>cone slope</i> λ is how much a tread’s radius grows for each unit the rail contact moves toward the flange, and the <i>side shift</i> y is how far the wheelset has moved sideways from the middle of the track. Shifted by y, the outer wheel rolls on r₀ + λy and the inner on r₀ − λy, where r₀ is the radius at the middle.</p>
+  <p data-pid="f7f254">On a curve of radius R, take a the half-spacing of the two contact points. Through an angle θ the outer rail is (R + a)θ long and the inner (R − a)θ, by 21j3. Both wheels make the same number of turns, so they roll without slip only when their radii stand in the same ratio as the rails.</p>
+  <pre class="lines" data-k="ember" data-label="this page: rolling without slip">
+\dfrac{r_0 + \lambda y}{r_0 - \lambda y} = \dfrac{R + a}{R - a} @@ radii in the ratio of the rails
+2\lambda y R = 2 r_0 a @@ multiply across; most terms cancel
+y = \dfrac{r_0\, a}{\lambda R} @@ the side shift needed
+\tfrac{0.45 \times 0.75}{0.05 \times 1000} = 0.00675 @@ Randy’s wheels, R = 1000 m
+\htmlClass{new}{y \approx 7 \text{ mm}} @@ within 8 mm of flange play
+  </pre>
+  <p data-pid="0ce477">Randy’s wheels have about 8 mm of <i>flange play</i>, the side shift before a flange touches the rail. On a curve of 300 m the same sum asks for 22.5 mm. The wheelset cannot shift that far, so the outer flange presses the rail and the rest is made up by the treads slipping, which is the extra drag 9rail5 measured on curves.</p>
+  <p data-pid="c416dd">Cone technique: <b>a wheelset whose treads are cones of slope λ, shifted sideways by y, rolls on radii r₀ + λy and r₀ − λy; it runs round a curve of radius R with no slip when y = r₀a/(λR), where a is the half-spacing of the contact points; on curves too tight for that shift to fit inside the flange play, the flange meets the rail and the treads slip.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·rail.1.1</span><span class="ph understand">understand</span>How does a wheelset with coned treads roll round a curve without slipping, and what decides the tightest curve on which it can do so?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21rail2">
+  <h2 class="sthead"><span class="stno">21rail2</span>A Stiff Frame of Axles</h2>
+  <p data-pid="77a3a5">Terry drives a steam engine with five driving axles held in one stiff frame, the end axles 6 m apart, on a curve of radius 150 m. The end axles sit on the curve, so the frame between them is a chord. The track at the middle of the chord stands off it by the middle offset of 21nav131.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s engine, R = 150 m">
+s \approx \dfrac{L^2}{8R} @@ middle offset (21nav131)
+\tfrac{6^2}{8 \times 150} = \tfrac{36}{1200} = 0.03 @@ metres
+\htmlClass{new}{30 \text{ mm at the middle axle}} @@ far more than 8 mm of play
+  </pre>
+  <p data-pid="f95884">The middle axle, held square in the frame, would ride 30 mm off where the track wants it, and its flanges allow only a few millimetres. Builders gave such an axle side play in its bearings, or thinner flanges, or left the flanges off the middle wheels altogether. From here on, the <i>stiff wheelbase</i> is the distance between the outer axles held in one frame.</p>
+  <p data-pid="0118ca">The offset goes as the square of the stiff wheelbase. Halving it to 3 m cuts the 30 mm to 7.5 mm; a short group of 2.5 m needs only about 5 mm. So the cure is to break a long engine into short groups that can each follow the curve.</p>
+  <p data-pid="d36e73">Stiff-wheelbase technique: <b>a frame whose outer axles are L apart is a chord of the curve, and the track at its middle stands about L²/(8R) off it; an axle held there needs that much side play, less its flange play, so long engines are split into short groups, since the offset falls as the square of L.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·rail.2.1</span><span class="ph understand">understand</span>Why does a middle axle in a stiff frame need side play on a curve, and why does shortening the stiff wheelbase help so much?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21rail3">
+  <h2 class="sthead"><span class="stno">21rail3</span>Axles That Turn Toward the Centre</h2>
+  <p data-pid="726a19">Mike’s coach rides on two bogies. Each bogie is a short frame with two axles 2.5 m apart, free to turn on a pivot under the coach. The coach is long, but each bogie lays its own short chord on a curve of 250 m.</p>
+  <p data-pid="b7b649">An axle rolls straight along the rail only when it lies along a radius of the curve. The radius to the middle of a chord is square to it (18d2). The bogie’s axles are square to the bogie, so they lie along that middle radius, not along the radii through their own places. Each is turned off its own radius by half the angle the chord spans, and on a large circle the chord is nearly the arc, so that angle is the wheelbase over the radius, by 21j3.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s bogie, R = 250 m">
+\text{angle spanned} \approx \tfrac{b}{R} @@ chord nearly the arc (21j3)
+\text{meeting angle} \approx \tfrac{b}{2R} @@ half of it at each axle
+\htmlClass{new}{\tfrac{2.5}{500} = 0.005 \text{ rad}} @@ about 0.3 degrees
+  </pre>
+  <p data-pid="c2cd78">From here on, the <i>meeting angle</i> is the angle between the way a wheel is rolling and the rail. At the front axle it points the outer wheel into the outer rail, so the flange rubs and the tread scrubs sideways; that wears both and makes the squeal heard on tight curves. A pivoted bogie keeps the meeting angle set by its own short wheelbase, not the coach’s length. A single axle on a swinging arm ahead of an engine does the same job, leading it into the curve.</p>
+  <p data-pid="6deeef">Better still, link the two axles of a bogie with arms so that, as the front axle turns one way, the back axle turns the other. Each then lies along its own radius, and the meeting angle falls almost to nothing. The cones of footing 1 supply the turning: the wheelset that steers itself also steers its partner.</p>
+  <p data-pid="0f1058">Meeting-angle technique: <b>axles held square in a frame of wheelbase b meet the rail at about b/(2R) radians on a curve of radius R; a pivoted bogie makes b short, and axles linked to turn opposite ways can each lie along a radius, so the meeting angle falls toward nothing.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·rail.3.1</span><span class="ph understand">understand</span>Why do axles held square in a frame meet the rail at a slant on a curve, and how can a bogie be built so that the slant all but vanishes?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21rail4">
+  <h2 class="sthead"><span class="stno">21rail4</span>In at the Middle, Out at the Ends</h2>
+  <p data-pid="2f7c12">Evita plans a curved platform on a curve of radius 200 m. The coaches are 23 m long, with their bogie pivots 16 m apart. The pivots follow the middle of the track, so the coach’s centre line is a chord between them, and the curve bends away from it.</p>
+  <p data-pid="2a08b0">From here on, the <i>middle pull-in</i> is how far the middle of a car stands inside the track’s middle line, and the <i>end swing-out</i> is how far its ends stand outside it. The car’s line is a chord of the track’s circle, s long. It is also a chord, L long, of a larger circle round the same centre that passes through the car’s ends. Both chords lie on one line, so the two middle offsets are measured from the same point.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s coaches, R = 200 m">
+\text{pull-in} \approx \tfrac{s^2}{8R} = \tfrac{256}{1600} @@ chord of the track (21nav131)
+= 0.16 \text{ m} @@ 
+\text{swing-out} \approx \tfrac{L^2}{8R} - \tfrac{s^2}{8R} @@ outer circle less track circle
+\tfrac{529 - 256}{1600} \approx 0.17 \text{ m} @@ 
+\htmlClass{new}{\text{sum} = \tfrac{L^2}{8R} \approx 0.33 \text{ m}} @@ the whole car
+  </pre>
+  <p data-pid="8c9b24">A platform on the outside of the curve must stand back 0.17 m so that the car’s ends clear it, and then the middle doors stand 0.33 m further off than on a straight. On the inside the middle would strike first, and the gap opens at the ends instead. Either way some door faces a gap that a straight platform never has. Pivots set at L/√2 apart make the two equal, each L²/(16R).</p>
+  <p data-pid="408287">Two tracks side by side on a curve are set wider apart for the same reason: the inner car’s ends swing out toward the outer car’s middle, which pulls in. Throw technique: <b>a car with pivots s apart and length L on a curve of radius R pulls in at its middle by about s²/(8R) and swings out at its ends by about (L² − s²)/(8R); the clearance outline, the gap at a curved platform and the spacing of two tracks are each widened by these, and two equal cars passing need about L²/(8R) more between tracks.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·rail.4.1</span><span class="ph understand">understand</span>How far does a long car stand in at its middle and out at its ends on a curve, and what does that mean for a curved platform and for two tracks side by side?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21rail5">
+  <h2 class="sthead"><span class="stno">21rail5</span>When a Flange Climbs the Rail</h2>
+  <p data-pid="48dc4f">Sarah tests wagons on a sharp curve with a wheelset that measures, at each instant, the sideways push of the wheel against the rail and the load pressing it down. The outer wheel’s flange leans on the rail’s corner, on a face steeply sloped at an angle δ to the level. A sideways push tends to drive the flange up that slope; the load holds it down.</p>
+  <p data-pid="f6b604">From here on, the <i>climb ratio</i> is the sideways push Y over the downward load Q. Split every force into parts along the face and square to it, as 21phys1 added forces part by part. With a meeting angle, the turning wheel slides down the face as it rolls, so friction on the wheel acts up the face, helping the climb. The friction is the share μ times the force square to the face, as on 21phys2’s slope.</p>
+  <pre class="lines" data-k="ember" data-label="this page: forces on the flange">
+N = Q\cos\delta + Y\sin\delta @@ square to the face
+Y\cos\delta + \mu N = Q\sin\delta @@ along the face, at the edge
+Y(\cos\delta + \mu\sin\delta) = Q(\sin\delta - \mu\cos\delta) @@ 
+\dfrac{Y}{Q} = \dfrac{\tan\delta - \mu}{1 + \mu\tan\delta} @@ divide by Q cos δ (21c3)
+  </pre>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>flange angle δ</th><th>friction share μ</th><th>climb ratio</th></tr>
+    <tr><th>70°</th><td>0.3</td><td>about 1.34</td></tr>
+    <tr><th>70°</th><td>0.5</td><td>about 0.95</td></tr>
+    <tr><th>60°</th><td>0.5</td><td>about 0.66</td></tr>
+  </table></div>
+  <p data-pid="e0f35c">Climb-ratio technique: <b>a flange on a face sloped at δ, with friction share μ, starts to climb when the sideways push over the downward load passes (tan δ − μ)/(1 + μ tan δ); a steeper flange raises the limit and more friction lowers it.</b> A greased flange is safer than a dry one, and a wheel lightly loaded, on a twisted track or a lightly laden wagon, reaches the ratio with a small push.</p>
+  <p data-pid="7f6c25">The sum assumes the full friction acts. A small meeting angle, footing 3’s gift, leaves less of it working up the face, so the true limit is a little higher, and railways set their working limit below the ratio to keep a margin.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·rail.5.1</span><span class="ph understand">understand</span>What decides how hard a wheel must be pushed sideways before its flange climbs the rail, and why does more friction make the climb easier?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21rail6">
+  <h2 class="sthead"><span class="stno">21rail6</span>Moves to Watch Out For</h2>
+  <p data-pid="a0cfb5">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{coned treads need no flanges}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; past the side shift the flange play allows, only the flange keeps the wheelset on (21rail1)
+\text{half the stiff wheelbase, half the offset}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the offset goes as the square: half the wheelbase, a quarter of the offset (21rail2)
+\text{a bogie coach meets the rail at } \tfrac{\text{coach length}}{2R}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the meeting angle is set by the bogie’s own wheelbase, not the coach’s (21rail3)
+\text{end swing-out} = \tfrac{L^2}{8R}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; take away the middle pull-in: (L² − s²)/(8R) (21rail4)
+\text{set the platform back by the pull-in only}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it clears on one side of the curve but leaves the doors far from the edge on the other (21rail4)
+\text{more friction holds the flange down}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; friction acts up the face and lowers the climb ratio (21rail5)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·rail.6.1</span><span class="ph understand">understand</span>Which move above forgets that the car’s middle pulls in, and how does the footing that catches it find the ends’ true swing-out?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">21·rail.7.1</span><span class="tagq">do</span>Choose a cone slope, a wheel radius, a track and a flange play, and find the tightest curve your wheelset rounds without slip; then find the meeting angle of a bogie of your choice on that curve.</div>
+  <div class="chq"><span class="chid">21·rail.7.2</span><span class="tagq">make</span>Make a model wheelset from two cones glued base to base, or point to point, and roll each along two rulers set a little apart; say which one centres itself, which runs off, and why.</div>
+  <div class="chq"><span class="chid">21·rail.7.3</span><span class="tagq">converse</span>A car with zero end swing-out must have its pivots at its very ends. Decide whether a car with zero middle pull-in must have its pivots together at its middle, and what each would mean for riding the curve.</div>
+  <div class="chq"><span class="chid">21·rail.7.4</span><span class="tagq">edge</span>Let the flange face’s slope shrink until its tangent equals the friction share, and say what the climb ratio becomes and what that means for the wheel.</div>
+  <div class="chq"><span class="chid">21·rail.7.5</span><span class="tagq">open</span>A real wheel meets the rail at a slant, slides and rolls at once, and its friction varies with weather. Say what you would measure on the track to decide how far below the climb ratio a safe working limit should be set.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r21marine.html">← 21·marine · how is a sail shaped and trimmed?</a><a href="r21space.html">21·space · how much room is there in orbit? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="6ce774">The cone slope is the <b>conicity</b> of the wheel profile, the side shift the <b>lateral displacement</b>, and the difference of the two radii the <b>rolling radius difference</b>; the rule for the shift on a curve is sometimes called <b>Redtenbacher’s formula</b>. The swaying a coned wheelset makes on straight track is <b>hunting oscillation</b>. The stiff wheelbase is the <b>rigid wheelbase</b>, the middle offset the <b>versine</b>, and side play is given by <b>lateral motion devices</b>, <b>flangeless</b> or <b>blind drivers</b>, the <b>Klien-Lindner axle</b> or the <b>Beugniot lever</b>. A pivoted frame is a <b>bogie</b> or <b>truck</b>; a single swinging axle is a <b>pony truck</b> or <b>Bissel truck</b>, and a pony truck coupled to the first driving axle is a <b>Krauss-Helmholtz bogie</b>. The meeting angle is the <b>angle of attack</b>; axles that turn onto the radius are <b>radial axles</b>, and a bogie with linked axles is a <b>radial steering truck</b> or <b>self-steering bogie</b>, such as the <b>Scheffel bogie</b>. The middle pull-in and end swing-out are the <b>centre throw</b> and <b>end throw</b>; the outline a train must stay inside is the <b>loading gauge</b>, the outline the lineside must stay outside is the <b>structure gauge</b>, and the gap is the <b>platform gap</b>. The climb ratio is the <b>L/V ratio</b> or <b>Y/Q ratio</b>, its limit the <b>Nadal formula</b> or <b>Nadal criterion</b>, and the climb itself <b>flange climb derailment</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="d9fc2d">Coned treads were used on railways from their early years. Ferdinand Redtenbacher gave the shift a coned wheelset needs on a curve in 1855, and Johann Klingel described its swaying in 1883. John B. Jervis put a leading bogie under an engine in New York in 1832, and Levi Bissell patented his swinging pony truck in 1857. Édouard Beugniot’s lever, Richard von Helmholtz’s bogie of 1888 and the axle of Ewald Klien and Heinrich Lindner let long engines take tight curves. Herbert Scheffel developed his self-steering bogie in South Africa in the 1970s. M. J. Nadal, a French engineer, set out the flange-climb limit in 1908.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

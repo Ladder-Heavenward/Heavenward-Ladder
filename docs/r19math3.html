@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>19·math3 · How Many Ways Can a Puzzle Cube Be Scrambled?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r19math2.html">← 19·math2 how many chords hide in twelve notes?</a><a href="r19concl.html">next: 19·∎ conclusion →</a></p>
+  <div class="tags"><span class="tag math">19·math3 · mathematics</span></div>
+  <h1>How Many Ways Can a Puzzle Cube Be Scrambled?</h1>
+  <p data-pid="574e70">How many ways can a puzzle cube be scrambled? 19comp3 counted them: about 4.3 × 10¹⁹ positions, every one a shuffle of the pieces. This page takes the shuffle apart instead of counting it. It draws any shuffle with swaps of neighbours, follows a shuffle round its loops to read how many repeats bring it home and whether it is even or odd, and uses the loops on a deck dealt by perfect shuffles, a game of a hundred boxes, a stack sorted by flips, a shuffle made by a machine, a riffled deck and a turntable worked blind. Then it comes back to the cube, with one more tool that solvers lean on: set up, do, put back.</p>
+  <p class="gesture" data-pid="a82f00">Start at one place and follow the shuffle until you come back: that is a loop, and every shuffle splits into loops that share no place. A shuffle comes home after the least number of repeats that every loop length divides, and a loop of k places is k − 1 swaps. To make a tool work somewhere new, carry the pieces to it, use it, and carry them back.</p>
+</header>
+
+<section class="class step" data-step="19math31">
+  <h2 class="sthead"><span class="stno">19math31</span>Any Shuffle From Neighbour Swaps</h2>
+  <p data-pid="79b1ff">Claire shares four chores among Joy, Evita, Sarah and Mike. She draws four upright lines, writes a name at the top of each and a chore at the bottom, and adds short bars between neighbouring lines. Each person runs down their line, and crosses over every bar they meet. From here on, a <i>crossbar</i> is a bar joining two neighbouring lines; meeting one swaps the two people on those lines. So the drawing is a string of neighbour swaps, read top to bottom, and it is a shuffle (19a). Two people can never end on one chore.</p>
+  <p data-pid="9cf042">Claire wants Evita on chore 1, Mike on 2, Joy on 3 and Sarah on 4. Joy, Evita, Sarah, Mike start on lines 1 to 4.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s three crossbars">
+\text{start: Joy, Evita, Sarah, Mike} @@ 
+\text{bar 1 to 2: Evita, Joy, Sarah, Mike} @@ one neighbour swap
+\text{bar 3 to 4: Evita, Joy, Mike, Sarah} @@ 
+\htmlClass{new}{\text{bar 2 to 3: Evita, Mike, Joy, Sarah}} @@ three bars, three pairs out of order
+  </pre>
+  <p data-pid="9f1047">Crossbar technique: <b>every shuffle of a row can be drawn with crossbars between neighbours only, and the fewest crossbars that draw it is its number of pairs out of order.</b> A swap of neighbours changes that number by exactly one (19e3), so fewer bars cannot reach it. And while any two neighbours are out of order, one bar between them lowers the number by one, so that many bars are enough.</p>
+<div class="eqline c6" data-tex="\text{fewest crossbars} = N(\sigma)"></div>
+  <p data-pid="153314">So the number of crossbars is even exactly when the shuffle is (19e4). Reversing a row of n needs every pair swapped: n(n − 1)/2 bars, the doubled sum of 4k8 halved.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">19·math3.1.1</span><span class="ph understand">understand</span>What does the crossbar technique say, and why can no drawing use fewer crossbars than the pairs out of order?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="19math32">
+  <h2 class="sthead"><span class="stno">19math32</span>Following a Shuffle Round Its Loops</h2>
+  <p data-pid="e6ac8e">Jean deals eight cards face down in a row and moves them by one fixed rule: the card in place 1 goes to place 4, the card in 4 to 7, and so on. In 19a’s list it is [4 5 6 7 2 8 1 3]. How many times must she repeat the rule to see the row as dealt?</p>
+  <p data-pid="8d23bd">From here on, a <i>loop</i> of a shuffle is the list of places met by starting at one place and following the shuffle until it comes back. Jean’s rule has three loops.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s loops">
+1 \to 4 \to 7 \to 1 @@ a loop of 3
+2 \to 5 \to 2 @@ a loop of 2
+3 \to 6 \to 8 \to 3 @@ a loop of 3
+\text{home after } 6:\ 3 \mid 6,\ 2 \mid 6 @@ the least number both divide
+\htmlClass{new}{\text{swaps: } 2 + 1 + 2 = 5,\ \text{odd}} @@ a loop of k is k − 1 swaps
+  </pre>
+  <p data-pid="db499f">Loop technique: <b>every shuffle of a finite set splits its places into loops that share no place; it comes home after the least number of repeats that every loop length divides; and it is a string of (loop length − 1) swaps, added over its loops, so its parity is that of the number of places less the number of loops.</b></p>
+  <p data-pid="33b210">Why: the walk from a place must come back, since some power of the shuffle is e (19b5), and the first place met twice is the start, since a shuffle is one-to-one. A loop of k places is home after m repeats exactly when k divides m, by division with remainder (4j7). The loop 1, 4, 7 is the swap of 1 and 7 after the swap of 1 and 4: each swap puts one more card in its place.</p>
+<div class="eqline c6" data-tex="\text{parity} = n - (\text{number of loops})"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">19·math3.2.1</span><span class="ph understand">understand</span>What is a loop of a shuffle, and how do its loops give the number of repeats that bring a shuffle home and whether it is even or odd?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="19math33">
+  <h2 class="sthead"><span class="stno">19math33</span>Eight Perfect Shuffles</h2>
+  <p data-pid="82aafc">Randy cuts a deck of 52 cards exactly in half and drops them one from each half in turn, keeping the top card on top. Number the places 0 to 51 from the top. The top half’s card in place k lands in place 2k; the bottom half’s card in place k lands in place 2k − 51. The card in 51 stays at the bottom.</p>
+  <p data-pid="ae2280">Both rules say one thing: place k goes to the remainder of 2k on dividing by 51 (4j7), for k from 0 to 50. Repeat it m times, and place k goes to the remainder of 2ᵐk. Every card is home when 51 divides 2ᵐ − 1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: powers of 2, remainders on 51">
+2,\ 4,\ 8,\ 16,\ 32 @@ 
+64 \to 13,\ 26,\ 52 \to 1 @@ take away 51 when past it
+2^8 = 256 = 5 \cdot 51 + 1 @@ 
+\htmlClass{new}{8 \text{ shuffles bring the deck home}} @@ and no fewer
+17 \to 34 \to 17 @@ one loop of 2; six loops of 8
+  </pre>
+  <p data-pid="e5ce2a">Perfect-shuffle technique: <b>a shuffle that sends place k to the remainder of a·k on dividing by p comes home after the least m for which p divides aᵐ − 1, and every loop length divides that m.</b> Keep the top card second instead, and place k, counted from 1, goes to the remainder of 2k on dividing by 53: then 52 shuffles are needed. Rung 43 makes this arithmetic of remainders a subject of its own.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">19·math3.3.1</span><span class="ph understand">understand</span>What does the perfect-shuffle technique say, and why do the loop lengths of such a shuffle all divide the number of repeats that bring it home?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="19math34">
+  <h2 class="sthead"><span class="stno">19math34</span>A Hundred Boxes and Their Loops</h2>
+  <p data-pid="19c17b">Sarah’s club plays a game. A hundred players are numbered 1 to 100. In a back room a hundred numbered boxes each hold one player’s number, shuffled. Each player goes in alone, opens at most 50 boxes, and leaves everything as found. The club wins only if every player finds their own number. Picking boxes at random, the club would almost never win.</p>
+  <p data-pid="af01c0">The chain plan: open the box with your own number, then the box whose number you just found, and so on. The boxes are a shuffle, and the chain walks your number’s loop (19math32), ending at the box that holds your number. So you succeed exactly when your loop has at most 50 places, and the whole club succeeds exactly when the shuffle has no loop longer than 50.</p>
+  <pre class="lines" data-k="ember" data-label="this page: shuffles of 2n with a loop of k, k &gt; n">
+\tbinom{2n}{k}\,(k - 1)!\,(2n - k)! @@ choose, loop, shuffle the rest (4k)
+= \dfrac{(2n)!}{k} @@ a share of 1/k of all shuffles
+\text{losing share} = \tfrac1{51} + \cdots + \tfrac1{100} @@ two loops past 50 cannot fit
+\ln \tfrac{101}{51} \le \text{that} \le \ln 2 @@ box sums under 1/t (17a)
+\htmlClass{new}{\text{winning share} \approx 0.31} @@ about 31 shuffles in 100
+  </pre>
+  <p data-pid="806eff">Chain technique: <b>when each searcher follows the shuffle from their own place, all succeed together exactly when no loop is longer than the number of looks each is allowed.</b> The players’ successes are not separate: one long loop sinks everyone on it, and no long loop saves everyone. Rung 22 shows the losing share settles at ln 2 as the club grows.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">19·math3.4.1</span><span class="ph understand">understand</span>What does the chain technique say, and why do the searchers all succeed or fail together?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="19math35">
+  <h2 class="sthead"><span class="stno">19math35</span>Sorting a Stack by Flips</h2>
+  <p data-pid="5b374c">Mike has a stack of pancakes, all of different sizes. His only move is to slide a spatula under one pancake and flip over everything above it, in one piece. He wants the biggest at the bottom and each one smaller than the one below.</p>
+  <p data-pid="cf541f">Number the sizes 1 for smallest up to n, and give the plate size n + 1. From here on, a <i>break</i> is a pair of touching layers, pancake or plate, whose sizes are not next to each other. A sorted stack has no breaks. A flip changes which layers touch at one place only, under the spatula, so it removes at most one break.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s stack, top first">
+3,\ 1,\ 4,\ 2 \mid \text{plate} @@ 4 breaks: at least 4 flips
+\text{flip top } 3:\ 4,\ 1,\ 3,\ 2 @@ biggest to the top
+\text{flip all } 4:\ 2,\ 3,\ 1,\ 4 @@ biggest to the bottom
+\text{flip top } 2:\ 3,\ 2,\ 1,\ 4 @@ 
+\htmlClass{new}{\text{flip top } 3:\ 1,\ 2,\ 3,\ 4} @@ four flips: the fewest
+  </pre>
+  <p data-pid="999223">Flip technique: <b>any stack of n can be sorted in at most 2n − 3 flips, and never in fewer flips than it has breaks.</b> Flip the biggest unsorted pancake to the top, then flip it down to its place: two flips each, for n − 2 pancakes, and one flip at most for the last two. Each flip is a shuffle of the places, so the flips build every shuffle of the stack.</p>
+<div class="eqline c6" data-tex="\text{breaks} \le \text{fewest flips} \le 2n - 3"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">19·math3.5.1</span><span class="ph understand">understand</span>What does the flip technique say, and why can one flip remove at most one break?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="19math36">
+  <h2 class="sthead"><span class="stno">19math36</span>A Fair Shuffle by Machine</h2>
+  <p data-pid="301c07">Evita writes a program to shuffle a playlist of n songs. Her machine can pick a whole number from a range, each as often as any other. Call a method fair when every shuffle comes from the same number of lists of picks.</p>
+  <p data-pid="65abec">Her first try: for each place in turn, pick any place from 1 to n and swap the two. That is n picks with n choices each: nⁿ lists (4k9). With three songs, 27 lists fall on 6 shuffles, and 6 does not divide 27. Three shuffles come from 5 lists each, three from 4.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why the first try is never fair">
+n \ge 3:\ \ p \mid n - 1 \text{ for a prime } p @@ 4j10
+p \mid n! @@ n − 1 is one of its factors
+p \mid n^n \Rightarrow p \mid n @@ a prime that divides a product (4j14)
+p \mid n - 1,\ p \mid n \Rightarrow p \mid 1 @@ divides-the-rest (4j3)
+\htmlClass{new}{n! \nmid n^n:\ \text{not fair}} @@ the lists cannot share out evenly
+  </pre>
+  <p data-pid="82f48d">Fair-shuffle technique: <b>for each place from the last down to the second, pick a place from the first up to it and swap the two; then there are n! lists of picks, and each shuffle comes from exactly one.</b> The pick for the last place decides which item ends there, from all n; the next pick decides the next from the n − 1 left, and so on. Stages multiply (4k6) to n!, and a list of picks and the shuffle it makes match one to one (4k1).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">19·math3.6.1</span><span class="ph understand">understand</span>What does the fair-shuffle technique say, and why can a method with a whole number of equally likely lists be fair only if the number of shuffles divides it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="19math37">
+  <h2 class="sthead"><span class="stno">19math37</span>Rising Runs in a Riffled Deck</h2>
+  <p data-pid="711fd2">Joy riffles a deck: she cuts it into two packets and lets the cards fall together, so each packet keeps its own order. Number the cards 1 to n in their order before. From here on, a <i>rising run</i> is a longest list of numbers in a row, such as 4, 5, 6, whose cards lie in that order from top to bottom, not always touching.</p>
+  <pre class="lines" data-k="ember" data-label="this page: eight cards, one riffle">
+4,\ 1,\ 5,\ 2,\ 6,\ 3,\ 7,\ 8 @@ cut after 3, top to bottom
+1,\ 2,\ 3 @@ first run: 4 lies above 3
+\htmlClass{new}{4,\ 5,\ 6,\ 7,\ 8} @@ second run: two in all
+  </pre>
+  <p data-pid="11145c">Riffle technique: <b>one riffle at most doubles the number of rising runs, so k riffles leave at most 2ᵏ.</b> The cut splits each run into its part in the top packet and its part in the bottom packet, and a run lies in order, so each part is numbers in a row; the fall keeps each packet’s order. A deck turned upside down has n runs, one card each.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a deck of 52">
+2^5 = 32 \lt 52 @@ five riffles cannot turn it over
+\htmlClass{new}{2^6 = 64 \ge 52} @@ six riffles might
+  </pre>
+  <p data-pid="91364a">So fewer than six riffles leave many orders out of reach. How close seven riffles come to every order being equally likely is a question of chances, and rung 30 carries it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">19·math3.7.1</span><span class="ph understand">understand</span>What does the riffle technique say, and why does a cut and a fall at most double the rising runs?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="19math38">
+  <h2 class="sthead"><span class="stno">19math38</span>A Turntable Worked Blind</h2>
+  <p data-pid="14359a">Randy sets four glasses at the corners of a square tray. Joy, blindfolded, may pick up any two glasses, feel them, and turn either or both over. Then Murphy the cat spins the tray to a turn nobody sees. A bell rings when all four face the same way. Joy cannot know where any glass is from one move to the next.</p>
+  <p data-pid="a5a229">From here on, two positions are in one <i>class</i> when a turn of the square (19f) or turning every glass over carries one to the other. Classes sort the positions (2i): all alike, one odd out, two odd ones touching, two odd ones across. The spin never changes the class, so Joy reasons about classes. She may pick two across or two touching, and that much she controls.</p>
+  <pre class="lines" data-k="ember" data-label="this page: five moves, whatever the spins">
+\text{1. across: both up} @@ one pair across is up
+\text{2. touching: both up} @@ at least three up
+\text{3. across: one down? turn it up;} @@ else turn one down
+\quad \text{now two touching are down} @@ if no bell
+\text{4. touching: turn both over} @@ bell, or two across
+\htmlClass{new}{\text{5. across: turn both over}} @@ bell
+  </pre>
+  <p data-pid="bb7ca0">Blind-move technique: <b>when an unseen move is made between yours, sort the positions into classes that the unseen moves cannot change, and choose moves whose result on each class is fixed whatever the unseen move, until only the goal class is left.</b> A touching pair always holds one glass from each across pair, which is why move 2 leaves at least three up.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">19·math3.8.1</span><span class="ph understand">understand</span>What does the blind-move technique say, and why must the classes be ones the unseen moves cannot change?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="19math39">
+  <h2 class="sthead"><span class="stno">19math39</span>Set Up, Do, Put Back</h2>
+  <p data-pid="a7c05a">Terry is solving a puzzle cube. He has the string of 19comp4 that moves three corners round a loop and nothing else; call it c, in 19comp’s time order. Its loop holds two corners of the top layer and one of the bottom. He needs a different bottom corner in that loop.</p>
+  <p data-pid="6509bb">He twists the bottom layer, D, to bring the corner he wants to c’s bottom place. D moves only bottom pieces, so c’s two top corners stay where c needs them. Then he does c, and then D′. In 19a’s product, written right to left, D then c then D′ is s⁻¹cs with s = D.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what the set-up keeps">
+(s^{-1} c\, s)^m = s^{-1} c^m s @@ the inner s s⁻¹ cancel
+= e \iff c^m = e @@ cancel s⁻¹ and s (19b3)
+\text{parity of } s^{-1} c\, s = \text{parity of } c @@ s and s⁻¹ have one parity (19c3)
+\htmlClass{new}{\text{same loop lengths, new places}} @@ follow a piece through s, c, s⁻¹
+  </pre>
+  <p data-pid="0cbcb9">Set-up technique: <b>doing s, then x, then undoing s moves the pieces in the places that s carries into x’s loops, round loops of the same lengths as x’s; it has x’s order and x’s parity.</b> A piece that s carries off x’s places is left alone by x and carried back by s undone. Solvers fill the first layers by hand, where there is room, and finish the last layer with loops of three and corners turned in place, each moved where needed by a set-up.</p>
+  <p data-pid="db573b">The same tools, loops, set-ups and do, do, undo, undo, solve the whole family: the two-layer cube, the four-layer cube, the twelve-faced and the four-faced puzzles. The position with every edge turned round in its place and everything else home passes 19comp3’s three checks, so it can be reached. How few twists can solve every position is a question about paths, and it hangs on rung 42.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">19·math3.9.1</span><span class="ph understand">understand</span>What does the set-up technique say, and why does the set-up string keep the order and the parity of the string it moves?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="19math310">
+  <h2 class="sthead"><span class="stno">19math310</span>Moves to Watch Out For</h2>
+  <p data-pid="020072">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{order} = \text{product of the loop lengths}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the least number every loop length divides: loops of 3, 2 and 3 come home after 6, not 18 (19math32)
+\text{fewer crossbars than pairs out of order}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; each crossbar changes that count by exactly one (19math31)
+n \text{ picks of } n \text{ each: fair}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; nⁿ lists cannot share out evenly among n! shuffles (19math36)
+\text{each finds theirs half the time, so all rarely do}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; on the chain plan all succeed together exactly when no loop is too long (19math34)
+\text{five riffles reach every order}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; at most 32 rising runs, and the deck turned over has 52 (19math37)
+s,\ x \text{ and leave } s \text{ in place}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the set-up must be undone after x, or the pieces stay where s carried them (19math39)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">19·math3.10.1</span><span class="ph understand">understand</span>Which move above multiplies the loop lengths, and what should be found instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">19·math3.11.1</span><span class="tagq">do</span>Write down a shuffle of your own on a row of places, find its loops, its order and its parity, and check the parity by counting its pairs out of order.</div>
+  <div class="chq"><span class="chid">19·math3.11.2</span><span class="tagq">make</span>Make a crossbar drawing with the fewest bars for the shuffle that reverses a row, and say how the number of bars grows with the length of the row.</div>
+  <div class="chq"><span class="chid">19·math3.11.3</span><span class="tagq">converse</span>A set-up keeps the loop lengths of a shuffle. Decide whether two shuffles of one set with the same loop lengths are always a set-up of each other, and give a reason.</div>
+  <div class="chq"><span class="chid">19·math3.11.4</span><span class="tagq">edge</span>Perfect shuffles that put the top card second: find how many bring a deck home for several deck sizes, and say what the deck size must be for that count to be as large as it can.</div>
+  <div class="chq"><span class="chid">19·math3.11.5</span><span class="tagq">open</span>For large stacks nobody knows the most flips a stack of a given size can need. Say what you would compute to find it for small stacks, and why the work grows so fast with the size.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r19math2.html">← 19·math2 · how many chords hide in twelve notes?</a><a href="r19concl.html">19·∎ · conclusion →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="7b36ce">A crossbar drawing is a <b>ghost leg</b>, or <b>Amidakuji</b>, and its crossbars are its legs. The pairs out of order are <b>inversions</b>, and lowering them one neighbour swap at a time is <b>bubble sort</b>. A loop is a <b>cycle</b>, and writing a shuffle as its loops is <b>cycle notation</b>; the number that every loop length divides is their <b>least common multiple</b>. Randy’s shuffle is a <b>perfect</b> or <b>faro out-shuffle</b>, and keeping the top card second is an <b>in-shuffle</b>. Sarah’s game is the <b>100 prisoners problem</b>, a name kept from its first telling. The stack is <b>pancake sorting</b>, and a break is a <b>breakpoint</b>. Evita’s fair method is the <b>Fisher-Yates shuffle</b>, in the form of <b>Durstenfeld</b>; her first try is the <b>naive shuffle</b>. A riffle in which each packet keeps its order is modelled by the <b>Gilbert-Shannon-Reeds model</b>, and a rising run is a <b>rising sequence</b>. The turntable is the <b>four glasses puzzle</b>. Set up, do, put back is a <b>conjugate</b>; do, do, undo, undo is a <b>commutator</b>. The cube is <b>Rubik’s Cube</b>, its twists the <b>Rubik’s Cube group</b>; the family includes the <b>Pocket Cube</b>, <b>Rubik’s Revenge</b>, the <b>Professor’s Cube</b>, the <b>Megaminx</b>, the <b>Pyraminx</b> and the <b>Skewb</b>. Layer by layer with tools for the last layer is the <b>CFOP method</b>. Every edge turned in place is the <b>superflip</b>, and the fewest twists for the hardest position is <b>God’s number</b>, found by <b>God’s algorithm</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="08474a">The ghost leg is an old way of drawing lots in Japan and China. Ronald Fisher and Frank Yates printed their method in 1938, done by hand with a table of random numbers; Richard Durstenfeld gave the swapping form for computers in 1964, and Donald Knuth spread it. Persi Diaconis, Ron Graham and William Kantor worked out the perfect shuffles of every deck size in 1983. Edgar Gilbert and Claude Shannon in 1955 and Jim Reeds in 1981 gave the riffle model, and Dave Bayer and Persi Diaconis showed in 1992 that about seven riffles mix a deck of 52. Anna Gál and Peter Bro Miltersen posed the hundred boxes in 2003. Jacob Goodman posed the pancakes in 1975 under the name Harry Dweighter, and Bill Gates and Christos Papadimitriou gave bounds in 1979. Martin Gardner printed the four glasses puzzle in 1979. Ernő Rubik made the cube in 1974. Michael Reid showed in 1995 that the superflip needs 20 face turns, and Tomas Rokicki, Herbert Kociemba, Morley Davidson and John Dethridge showed in 2010 that 20 are enough for every position.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

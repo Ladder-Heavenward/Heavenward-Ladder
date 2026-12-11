@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>19·crypt2 · Can a Turning Wheel Give Every Letter a New Alphabet?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r19logi.html">← 19·logi why ship gas as a cold liquid?</a><a href="r19mech3.html">next: 19·mech3 how does a fridge move heat from cold to hot? →</a></p>
+  <div class="tags"><span class="tag crypt">19·crypt2 · cryptography</span></div>
+  <h1>Can a Turning Wheel Give Every Letter a New Alphabet?</h1>
+  <p data-pid="21c5d7">Can a turning wheel give every letter a new alphabet? 10crypt broke a single swapped alphabet by its tallies, and 11crypt broke a keyword of several shifts by lining up its columns. A machine that uses a different alphabet for every letter seems to leave no tallies and no columns. This page builds such ciphers from wheels, strips and rotors, all of them shuffles composed as in 19a, and breaks them: by a guessed word, by sliding letters back by their places, and by the lengths of a shuffle’s loops, which no relabelling can change.</p>
+  <p class="gesture" data-pid="ce77ed">Write each cipher as a product of shuffles and ask what stays fixed. A turn relabelled is ρ conjugated, σρᵏσ⁻¹; a wheel stepped is σ conjugated, ρᵗσρ⁻ᵗ; a board relabels the whole machine. Conjugating keeps the lengths of the loops, so a catalogue of loop lengths ignores the board.</p>
+</header>
+
+<section class="class step" data-step="19crypt21">
+  <h2 class="sthead"><span class="stno">19crypt21</span>A Cylinder of Mixed Alphabets</h2>
+  <p data-pid="4ba23a">Sarah and Claire each own the same cylinder: six wheels on one spindle, each with the 26 letters round its rim in its own mixed order. Their key is the order of the wheels on the spindle, here 3, 5, 1, 6, 2, 4. To lock GARDEN, Sarah turns the wheels until GARDEN reads along one row, then copies any other row.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>rows on</th><th>letters</th></tr>
+    <tr><th>0</th><td>GARDEN</td></tr>
+    <tr><th>1</th><td>EGOQMA</td></tr>
+    <tr><th>2</th><td>NWNRIY</td></tr>
+    <tr><th>3</th><td>RVJCDJ</td></tr>
+    <tr><th>7</th><td>ANYTKV, sent</td></tr>
+    <tr><th>8</th><td>JEDAOG</td></tr>
+  </table></div>
+  <p data-pid="16cf9c">Claire sets ANYTKV along a row of her cylinder and looks round it for the one row that reads as a word. Each place uses its own wheel. If a wheel holds letter σ(i) at position i round its rim, then moving k rows on sends x to σ(σ⁻¹(x) + k).</p>
+  <pre class="lines" data-k="ember" data-label="this page: one place of the cylinder">
+x \mapsto \sigma\,\rho^{k}\,\sigma^{-1}\,x @@ find x, step k, read the letter
+\text{the same } k \text{ at every place} @@ one row is sent
+6! = 720 \text{ orders} @@ counting by stages (4k)
+\htmlClass{new}{25! \approx 1.6 \times 10^{25} \approx 2^{84}} @@ twenty-five wheels: about 84 bits (17crypt2)
+  </pre>
+  <p data-pid="3b9412">Cylinder technique: <b>a cylinder of wheels locks each place of a block with its own wheel’s shuffle σρᵏσ⁻¹, a turn by k relabelled by that wheel’s mixed order, with one k for the whole block; the key is the order of the wheels, k may be chosen afresh for every block, and a longer message is locked block by block.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">19·crypt2.1.1</span><span class="ph understand">understand</span>How does a cylinder of mixed-alphabet wheels lock each place of a message, and which part of it is the key?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="19crypt22">
+  <h2 class="sthead"><span class="stno">19crypt22</span>Breaking a Known Cylinder With a Guessed Word</h2>
+  <p data-pid="5f5c8e">Randy has a copy of the six wheels, since every user of this kind of cylinder holds the same set, but not Sarah’s order. He guesses that ANYTKV hides GARDEN. For each wheel and each place he counts how many rows on, round that wheel, the secret letter stands from the guessed one.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>wheel</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
+    <tr><th>1</th><td>15</td><td>18</td><td><b>7</b></td><td>1</td><td>17</td><td>17</td></tr>
+    <tr><th>2</th><td>23</td><td>21</td><td>14</td><td>7</td><td><b>7</b></td><td>14</td></tr>
+    <tr><th>3</th><td><b>7</b></td><td>21</td><td>18</td><td>19</td><td>10</td><td>13</td></tr>
+    <tr><th>4</th><td>19</td><td>25</td><td>13</td><td>1</td><td>17</td><td><b>7</b></td></tr>
+    <tr><th>5</th><td>25</td><td><b>7</b></td><td>11</td><td>15</td><td>8</td><td>22</td></tr>
+    <tr><th>6</th><td>23</td><td>13</td><td>21</td><td><b>7</b></td><td>14</td><td>4</td></tr>
+  </table></div>
+  <p data-pid="bb4244">The true count k must appear at every place, from a different wheel each time. Only k = 7 does. Place 5 can only be wheel 2, so place 4, which shows 7 for wheels 2 and 6, must be wheel 6. The order falls out: 3, 5, 1, 6, 2, 4.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s search">
+\text{try } k = 1, 2, \ldots, 25 @@ 25 tries, not 720 orders
+k \text{ at every place, wheels used once} @@ the test
+\htmlClass{new}{k = 7:\ 3, 5, 1, 6, 2, 4} @@ the only count that passes
+  </pre>
+  <p data-pid="dd3010">Known-cylinder technique: <b>with the wheels known and a word guessed, list for each place and each wheel how many rows on the secret letter stands from the guessed one; the true count appears at every place, and the wheels showing it there, each used once, give the order; a wrong guess or a wrong count leaves some place with no wheel.</b> The search runs over the row counts, not the orders, so the 84 bits of footing 1 protect nothing once the wheels are out.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">19·crypt2.2.1</span><span class="ph understand">understand</span>How does a guessed word reveal the order of known wheels, and why does the number of possible orders not protect it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="19crypt23">
+  <h2 class="sthead"><span class="stno">19crypt23</span>One Stepping Wheel, Slid Back</h2>
+  <p data-pid="370b34">Terry’s machine has one wheel σ and no bounce wheel. After each letter the wheel steps one place, so the letter at place t, counting from 0, is locked by the turned wheel ρᵗσρ⁻ᵗ (19crypt1). Every place has a new alphabet, and the plain letter E at three places comes out as L, T and X.</p>
+  <pre class="lines" data-k="ember" data-label="this page: undoing the step">
+c_t = \rho^{t} \sigma \rho^{-t}\, p_t @@ the turned wheel (19crypt1)
+\rho^{-t} c_t = \sigma\,(\rho^{-t} p_t) @@ apply ρ⁻ᵗ: ρ⁻ᵗρᵗ = e (19b)
+\htmlClass{new}{\text{one fixed shuffle } \sigma \text{ at every place}} @@ slide both letters back by t
+  </pre>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>place</th><th>plain</th><th>secret</th><th>plain slid back</th><th>secret slid back</th></tr>
+    <tr><th>0</th><td>T</td><td>G</td><td>T</td><td>G</td></tr>
+    <tr><th>1</th><td>E</td><td>L</td><td>D</td><td>K</td></tr>
+    <tr><th>2</th><td>A</td><td>T</td><td>Y</td><td>R</td></tr>
+    <tr><th>3</th><td>T</td><td>S</td><td>Q</td><td>P</td></tr>
+    <tr><th>4</th><td>R</td><td>L</td><td>N</td><td>H</td></tr>
+    <tr><th>5</th><td>E</td><td>T</td><td>Z</td><td>O</td></tr>
+    <tr><th>6</th><td>E</td><td>X</td><td>Y</td><td>R</td></tr>
+  </table></div>
+  <p data-pid="d70394">Slid back, each guessed letter gives one wire of σ: T to G, D to K, Y to R and so on, and places 2 and 6 agree that Y goes to R. A few guessed words give the whole wiring, and then every message on that machine opens. Even with no guess, the alphabets repeat every 26 letters, so a long message falls into 26 columns as in 11crypt.</p>
+  <p data-pid="4a2952">Slide-back technique: <b>when a wheel steps one place per letter, slide each secret letter and each plain letter back by its place number; then every place uses the same fixed shuffle, so guessed letters at different places all read off wires of that one shuffle.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">19·crypt2.3.1</span><span class="ph understand">understand</span>Why does sliding each letter back by its place turn a stepping wheel into one fixed shuffle, and what does a guessed word then give away?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="19crypt24">
+  <h2 class="sthead"><span class="stno">19crypt24</span>Wheels That Decide Each Other’s Steps</h2>
+  <p data-pid="fbb8eb">Joy’s machine has three wheels that step like a mileage counter: the fast wheel every letter, the middle wheel when the fast one completes a turn, the slow wheel when the middle one does. For 26 letters at a time only the fast wheel moves, so in each such run the other two are one fixed shuffle, and the run is footing 3’s machine with a fixed relabelling around it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a schedule fixed in advance">
+\text{runs of } 26 \text{ with two wheels still} @@ footing 3 inside each run
+26 \times 26 \times 26 = 17\,576 @@ then every alphabet repeats
+\htmlClass{new}{\text{period and runs: both regular}} @@ 11crypt’s columns return
+  </pre>
+  <p data-pid="58290b">Claire’s machine adds a second bank of wheels that does not lock letters. It steps on a fixed schedule, and after each letter a few of its outputs say which of the locking wheels step: one, several, or none. No run leaves all but one wheel still, and the gaps between repeats of a wheel’s position follow no fixed pattern. Both ends still agree, because both banks start from the key and move the same way.</p>
+  <p data-pid="7760b6">Stepping technique: <b>wheels that step on a fixed schedule leave long runs in which all but one stand still, and the whole repeats after the product of their sizes; let another bank of wheels decide, letter by letter, which locking wheels step, and the runs and the regular period are gone, while the receiver, holding the same key, follows exactly.</b></p>
+  <p data-pid="d8da0d">Other makers kept the schedule but varied it: more wheels, wheels that step in both directions, or wheels that step at several notches a turn. Each lengthens the runs’ pattern; only letting wheels drive other wheels removes it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">19·crypt2.4.1</span><span class="ph understand">understand</span>What do wheels stepping on a fixed schedule leave for an attacker, and how does letting another bank decide the steps take it away?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="19crypt25">
+  <h2 class="sthead"><span class="stno">19crypt25</span>An Alphabet Shuffled by Each Letter It Sends</h2>
+  <p data-pid="64dcf9">Joy and Evita each make two paper wheels, a left one for secret letters and a right one for plain letters, each with the 26 letters in a mixed order. To lock a letter, Joy finds it on the right wheel and writes the letter at the same place on the left. Then she reshuffles both wheels by a fixed rule.</p>
+  <p data-pid="e9333f">The left wheel: turn it so the secret letter just written is first; take out the second letter, slide the third to the fourteenth up one, and put the one taken out at fourteenth. The right wheel: turn it so the plain letter is first, then one more, so it is last; take out the third letter, slide the fourth to the fourteenth up one, and put it at fourteenth.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy locks E">
+\text{left: CKEMJNZWSYGDRPVFBHOAQULXIT} @@ 
+\text{right: DOYWZSKXBGLTMFPCHUVQAJENRI} @@ E is 23rd, so is L on the left
+\text{left: LITCKEMJNZWSYXGDRPVFBHOAQU} @@ L first, X moved to 14th
+\text{right: NRDOYWZSKXBGLITMFPCHUVQAJE} @@ E last, I moved to 14th
+\htmlClass{new}{\text{EEEEEEEE} \to \text{LUQAOHBF}} @@ eight letters, eight alphabets
+  </pre>
+  <p data-pid="140724">Each reshuffle is a turn chosen by the letter, ρ⁻ᵏ, followed by a fixed shuffle, so the wheels after n letters are a product of n shuffles that depend on the text itself (19a). Evita reads each letter as she unlocks it and makes the same reshuffle.</p>
+  <p data-pid="04f83d">Self-shuffling technique: <b>after each letter, reshuffle the alphabets by a fixed shuffle following a turn set by that letter; the receiver, who recovers the same letter, makes the same reshuffle, and since the product depends on the text, the alphabets follow no schedule and no fixed period.</b> The key is the two starting orders, 26! squared, about 177 bits; as 19crypt4 warned, a large count is not by itself a proof of safety.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">19·crypt2.5.1</span><span class="ph understand">understand</span>How can both ends reshuffle their alphabets after every letter by a rule driven by the text, and why does that leave no fixed period?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="19crypt26">
+  <h2 class="sthead"><span class="stno">19crypt26</span>Loops, and Why Relabelling Keeps Them</h2>
+  <p data-pid="5d308b">Mike writes a shuffle of six letters: A to C, B to D, C to E, D to B, E to A, F to F. Follow a letter until it comes back. From here on, a <i>loop</i> of a shuffle is the round a letter makes under it before returning: here A to C to E to A, B to D to B, and F alone. The lengths are 3, 2 and 1.</p>
+  <p data-pid="a2fa63">Now he relabels: τ swaps A with B and C with F. The relabelled shuffle is τστ⁻¹, the same shape as 19crypt1’s turned wheel and 19crypt3’s board.</p>
+  <pre class="lines" data-k="ember" data-label="this page: τστ⁻¹ with τ = (A↔B, C↔F)">
+\sigma x = y \;\Rightarrow\; \tau\sigma\tau^{-1}(\tau x) = \tau y @@ τ⁻¹τx = x (19b)
+A \to C \to E \to A \ \text{ becomes }\ B \to F \to E \to B @@ length 3
+B \to D \to B \ \text{ becomes }\ A \to D \to A @@ length 2
+\htmlClass{new}{F \to F \ \text{ becomes }\ C \to C} @@ length 1
+  </pre>
+  <p data-pid="beb39e">Loop-length technique: <b>relabelling a shuffle σ by any shuffle τ, to τστ⁻¹, carries each loop of σ, letter by letter, onto a loop of the same length; so the list of loop lengths does not change under relabelling.</b> The letters in the loops change; only their lengths are kept. A turned wheel ρᵏσρ⁻ᵏ has σ’s loop lengths at every turn.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">19·crypt2.6.1</span><span class="ph understand">understand</span>What is a loop of a shuffle, and why does relabelling by another shuffle leave the lengths of the loops unchanged?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="19crypt27">
+  <h2 class="sthead"><span class="stno">19crypt27</span>A Catalogue of Loop Lengths</h2>
+  <p data-pid="cbe1d0">Jean studies a day of messages from a model of 19crypt’s machine. Each message starts with three letters, a fresh start for that message, typed twice at the day’s setting: places 1 to 6 are locked by the machine’s shuffles E₁ to E₆. The same letter x stands at places 1 and 4.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the first and fourth places">
+c_1 = E_1 x,\ \ c_4 = E_4 x @@ one letter, two places
+x = E_1 c_1 @@ self-undo (19crypt3)
+c_4 = E_4 E_1\, c_1 @@ so each message gives one arrow
+E_i = P^{-1} F_i P @@ the board P around the wheels (19crypt3)
+\htmlClass{new}{E_4 E_1 = P^{-1} (F_4 F_1) P} @@ P P⁻¹ = e: a relabelling
+  </pre>
+  <p data-pid="002836">With enough messages every letter appears at place 1, and Jean has the whole shuffle E₄E₁. By the loop-length technique its loop lengths are those of F₄F₁, which depends only on the order of the wheels and their turns: the board drops out. So a catalogue made once lists the loop lengths for every wheel order and every start, 6 × 17,576 = 105,456 entries. Jean’s day shows loops of lengths 12, 12, 1 and 1.</p>
+  <p data-pid="313306">In her model, that one list fits about 13,600 entries; adding the lists for E₅E₂ and E₆E₃ leaves 50, and each is tried by hand. The board’s 1.5 × 10¹⁴ settings of 19crypt4 never enter the search.</p>
+  <p data-pid="3d8e1c">Catalogue technique: <b>when one part of a key only relabels a shuffle that can be collected, list in advance, for every setting of the other parts, the loop lengths that shuffle would have; read off the day’s loop lengths and look them up, and the relabelling part drops out of the search.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">19·crypt2.7.1</span><span class="ph understand">understand</span>Why does the board drop out of the loop lengths of the product of two places, and how does a catalogue use that?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="19crypt28">
+  <h2 class="sthead"><span class="stno">19crypt28</span>Habits That Narrow the Key</h2>
+  <p data-pid="780186">Mike’s office uses machines whose wheels carry letter rings, turned against the wiring by a secret offset each day; the window shows the ring’s letter. Each message’s start is sent openly, and is only useful with the day’s offsets. Each morning every clerk sets the offsets with the wheels out, puts them in, and starts the first message.</p>
+  <p data-pid="bd30b2">A careful clerk turns to a fresh, random start. A hurried one sends from wherever the wheels stand, which is near the offset letters, or a step or two on. Randy collects the day’s first openly sent starts.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>clerk</th><th>first start</th></tr>
+    <tr><th>1</th><td>KTR</td></tr>
+    <tr><th>2</th><td>KUR</td></tr>
+    <tr><th>3</th><td>QBX</td></tr>
+    <tr><th>4</th><td>LTR</td></tr>
+    <tr><th>5</th><td>KTS</td></tr>
+    <tr><th>6</th><td>ZMA</td></tr>
+    <tr><th>7</th><td>KTT</td></tr>
+  </table></div>
+  <p data-pid="4ba743">Five of seven bunch round KTR. Randy tries KTR and its near neighbours first, a few dozen settings in place of 17,576, and checks each against a guessed word. Other habits work the same way: starts of three equal letters, letters along a row of the keyboard, or the setting where the last message ended.</p>
+  <p data-pid="9070a8">Habit technique: <b>a key chosen by a person is not drawn evenly; list the habits that could have made it, try first the keys those habits give, and read a bunch of choices near one value as a pointer to the secret the habit started from.</b> The cure is to draw keys by a random process, not by a person’s choice.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">19·crypt2.8.1</span><span class="ph understand">understand</span>Why does a key chosen by a person leak more than its count suggests, and how does an attacker use a bunch of choices near one value?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="19crypt29">
+  <h2 class="sthead"><span class="stno">19crypt29</span>Moves to Watch Out For</h2>
+  <p data-pid="3b125b">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+25! \text{ orders, so the cylinder is safe}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; once the wheels are known, a guessed word finds the order by trying the row counts (19crypt22)
+\text{new alphabet every place, so no fixed shuffle}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; slide each letter back by its place, and one fixed shuffle is left (19crypt23)
+\text{more wheels on a schedule remove the period}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a fixed schedule still repeats after the product of the sizes (19crypt24)
+\tau\sigma\tau^{-1} \text{ has the same loops as } \sigma\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the same lengths, not the same letters: each loop moves to τ of its letters (19crypt26)
+\text{the board changes the loop lengths}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the board only relabels, and relabelling keeps loop lengths (19crypt27)
+\text{clerks choose starts evenly}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; choices by habit bunch near the secret they start from (19crypt28)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">19·crypt2.9.1</span><span class="ph understand">understand</span>Which move above treats the board as changing a shuffle’s loop lengths, and why can it not?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">19·crypt2.10.1</span><span class="tagq">do</span>Make a cylinder of a few paper strips of your own, each a mixed alphabet, lock a short word with it, and then break it from the guessed word by listing the row counts as an attacker would.</div>
+  <div class="chq"><span class="chid">19·crypt2.10.2</span><span class="tagq">make</span>Make a stepping rule for two locking wheels, driven by a third wheel, under which neither locking wheel stands still for long, and say what the receiver must hold to follow it.</div>
+  <div class="chq"><span class="chid">19·crypt2.10.3</span><span class="tagq">converse</span>Relabelling keeps a shuffle’s loop lengths. Decide whether two shuffles of the same letters with the same loop lengths must be relabellings of each other, and give a reason or an example.</div>
+  <div class="chq"><span class="chid">19·crypt2.10.4</span><span class="tagq">edge</span>Say what it means when every loop of the product of the first and fourth places has length one, and what such a day would tell an attacker about those two shuffles.</div>
+  <div class="chq"><span class="chid">19·crypt2.10.5</span><span class="tagq">open</span>For many hand ciphers that reshuffle their alphabets by their own text, nobody knows how little secret text is enough to break them with no guessed words. Say what you would collect and test to look for a leak, and why failing to find a break does not prove there is none.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r19logi.html">← 19·logi · why ship gas as a cold liquid?</a><a href="r19mech3.html">19·mech3 · how does a fridge move heat from cold to hot? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="2f9270">The cylinder is a <b>wheel cypher</b>, the <b>Jefferson disk</b> or <b>Bazeries cylinder</b>; its twenty-five-wheel form is the <b>M-94</b>, and breaking it from a guessed word with known wheels is <b>de Viaris’s attack</b>, a <b>known-plaintext attack</b>. A machine of stepping wired wheels is a <b>rotor machine</b>; Terry’s is a single-rotor <b>Hebern machine</b>, and Joy’s stepping is <b>odometer stepping</b>. Claire’s machine, with a <b>control rotor</b> bank deciding the steps, is the <b>SIGABA</b>; machines that kept a schedule with changes include the <b>Typex</b>, the <b>Combined Cipher Machine</b> and the <b>Fialka</b>, whose wheels step in both directions. Joy and Evita’s wheels are the <b>Chaocipher</b>. A loop is a <b>cycle</b>, the list of loop lengths the <b>cycle type</b>, and τστ⁻¹ a <b>conjugate</b> of σ. The start typed twice is a <b>doubled indicator</b>, the loop lengths of E₄E₁, E₅E₂ and E₆E₃ the <b>characteristic</b> of the day, and the catalogue the <b>card catalog</b>, made with a device called the <b>cyclometer</b>. The letter rings’ offsets are the <b>ring setting</b>; the bunching of first starts is the <b>Herivel tip</b>, and starts chosen by habit are <b>cillies</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="b32250">Thomas Jefferson described a wheel cypher in the 1790s, and Étienne Bazeries built his cylinder in 1891; Gaëtan de Viaris published the attack with known wheels in 1893. The M-94 came into use in 1922. Edward Hebern built rotor machines from about 1917, and William Friedman broke the single-rotor design in the 1920s. Friedman and Frank Rowlett designed the SIGABA in the 1930s, and no break of it is known. John F. Byrne invented the Chaocipher in 1918; its rule stayed secret until 2010, when his family gave his papers to the National Cryptologic Museum and Moshe Rubin published it. Marian Rejewski worked out the characteristic and, about 1935 to 1937, built the card catalog of 105,456 entries. John Herivel found his tip in 1940, and the habit starts were named and used by Dilly Knox’s group at Bletchley Park.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

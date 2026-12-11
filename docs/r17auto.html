@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·auto · How Do You Choose a Car’s Gears and Boost?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17aero.html">← 17·aero how do engines breathe thin air?</a><a href="r17mech9.html">next: 17·mech9 how is steam used twice? →</a></p>
+  <div class="tags"><span class="tag auto">17·auto · cars</span></div>
+  <h1>How Do You Choose a Car’s Gears and Boost?</h1>
+  <p data-pid="b78474">How do you choose a car’s gears and boost? An engine pulls well only over a band of speeds, but the car must crawl off from a standstill and run fast on the open road, so a gearbox carries it from one to the other in steps. And an engine burns fuel in proportion to the air it swallows, so squeezing more air in gives more power, if the heat of the squeeze is dealt with. This page spaces the gears by 9h’s steps that multiply, finds with 17c’s logs how many gears a band needs, sets top gear and overdrive from the power the road takes, and then works out how hot a squeezed charge gets, how much a cooler gives back, and what each way of turning the squeezer is good for.</p>
+  <p class="gesture" data-pid="d230ea">Make each gear the one before divided by the same step, so every upshift drops the engine by the same factor; the number of steps is the log of the spread over the log of the band. For boost, turn the gauge reading into a ratio of absolute pressures, warm the air by that ratio to the power 0.286 and a little more for waste, and read the gain in air as pressure over temperature.</p>
+</header>
+
+<section class="class step" data-step="17auto1">
+  <h2 class="sthead"><span class="stno">17auto1</span>The Same Drop on Every Upshift</h2>
+  <p data-pid="8ea691">Evita’s hatchback has a five-speed gearbox. Its engine gives most power near 6000 turns a minute and pulls well down to about 4000; below that it feels weak. From here on, the engine’s <i>strong band</i> is the range of engine speeds where it pulls well.</p>
+  <p data-pid="8d2dc3">The engine turns the wheels through a gear and then a fixed final gear, and the ratios multiply (5mech3). At the moment of a shift the car’s speed hardly changes, so the wheels turn as before, and the engine speed falls in the ratio of the new gear to the old.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one upshift">
+N_{\text{new}} = N_{\text{old}} \times \dfrac{g_{\text{new}}}{g_{\text{old}}} @@ same wheel speed
+6000 \times \tfrac{g_{\text{new}}}{g_{\text{old}}} = 4000 @@ shift at the top, land at the bottom
+\htmlClass{new}{g_{\text{old}} \div g_{\text{new}} = 1.5} @@ the largest step the band allows
+  </pre>
+  <p data-pid="9a2004">From here on, a gearbox’s <i>step</i> between two neighbouring gears is the lower gear’s ratio over the higher’s. If every step is the same, the ratios are steps that multiply (9h), and every upshift made at the top of the band lands the engine at the same speed.</p>
+<div class="eqline c6" data-tex="g_n = g_1 \div s^{\,n-1}"></div>
+  <p data-pid="65c262">Even-step technique: <b>space the gears so that each is the one before divided by the same step s; then every upshift made at the top of the strong band lands the engine at the top speed over s, and the band is never left as long as s is no more than the band’s top speed over its bottom.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·auto.1.1</span><span class="ph understand">understand</span>Why does spacing the gears by one fixed step make every upshift land the engine at the same speed, and what limits how large that step may be?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17auto2">
+  <h2 class="sthead"><span class="stno">17auto2</span>How Many Gears a Band Needs</h2>
+  <p data-pid="912bb5">Evita’s first gear must give the pull to start on a steep hill, and her top gear the speed of the open road (the next footing). Say first is 3.5 and top is 0.70. From here on, the gearbox’s <i>spread</i> is first gear’s ratio over top gear’s.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s five gears">
+\text{spread} = 3.5 \div 0.70 = 5 = s^{4} @@ four steps
+s = 5^{1/4} \approx 1.495 @@ a fourth root (17g)
+\htmlClass{new}{3.5,\ 2.34,\ 1.57,\ 1.05,\ 0.70} @@ each over 1.495
+  </pre>
+  <p data-pid="399a28">The step just fits under the band’s 1.5. To find the fewest gears for any spread and band, take logs (17c): the number of steps n − 1 must satisfy s to that power equal to the spread, with s no more than the band.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the fewest steps">
+\text{band}^{\,n-1} \ge \text{spread} @@ 
+n - 1 \ge \dfrac{\ln \text{spread}}{\ln \text{band}} @@ logs keep order (17a)
+\dfrac{\ln 5}{\ln 1.5} \approx \dfrac{1.609}{0.405} \approx 3.97 @@ 
+\htmlClass{new}{4 \text{ steps, so } 5 \text{ gears}} @@ 
+  </pre>
+  <p data-pid="556d0d">How-many technique: <b>the fewest evenly stepped gears is one more than the log of the spread over the log of the strong band, rounded up, and the step is then the spread’s root of that many steps.</b> Real gearboxes often close the steps up in the higher gears, where the car spends most of its time and a big drop would cost pull against the wind; this keeps the same first and top gear with smaller steps at the top and larger at the bottom.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·auto.2.1</span><span class="ph understand">understand</span>How do the spread of the gears and the width of the strong band fix the fewest gears, and why does the count come out as a ratio of logs?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17auto3">
+  <h2 class="sthead"><span class="stno">17auto3</span>Top Gear and Overdrive</h2>
+  <p data-pid="8289bf">On a level road, the power that holds Evita’s car at a steady speed is the push against the road and the air times the speed. The tyres take a nearly fixed push, here 150 N; the air’s push grows as the square of the speed (17mech3), here 0.40 v² newtons.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>speed, m/s</th><th>50</th><th>55</th><th>60</th><th>61</th></tr>
+    <tr><th>road power, kW</th><td>57.5</td><td>74.8</td><td>95.4</td><td>99.9</td></tr>
+  </table></div>
+  <p data-pid="f88cbe">The engine gives at most 100 kW, at 6000 turns a minute, so the car can reach about 61 m/s, but only if top gear puts the engine at 6000 at that speed. The wheel’s rim is 1.95 m round and the final gear is 4.57.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s top gear">
+61 \div 1.95 \approx 31.3 \text{ wheel turns a second} @@ about 1877 a minute
+6000 \div 1877 \approx 3.20 @@ the whole ratio
+\htmlClass{new}{3.20 \div 4.57 \approx 0.70} @@ top gear
+  </pre>
+  <p data-pid="71f803">From here on, an <i>overdrive</i> is a gear taller than that one. At a steady cruise it turns the engine slower, where it wastes less fuel in rubbing and pumping; but at full throttle the engine can no longer reach its peak-power speed before the road takes all it gives, so the top speed falls.</p>
+  <p data-pid="ab1051">Top-gear technique: <b>set the top gear so that the engine reaches its peak-power speed just where the road takes all of its peak power; a taller overdrive lowers the engine speed at a cruise to save fuel, and pays for it in top speed and in pull.</b> Where the road’s power meets the engine’s is read from a table, as here, since the road power rises as the cube of the speed.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·auto.3.1</span><span class="ph understand">understand</span>Where should top gear put the engine’s peak-power speed, and what does an overdrive trade away for what it gains?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17auto4">
+  <h2 class="sthead"><span class="stno">17auto4</span>Boost and the Heat of Squeezing</h2>
+  <p data-pid="a571bc">Mike’s car has a turbocharger: a compressor that squeezes air into the engine, turned by a turbine in the exhaust. His gauge reads 0.8 bar of boost, and a boost gauge reads how far the pressure is above the outside air’s, here 1.0 bar.</p>
+  <p data-pid="9bc6a4">An engine fills each cylinder with a fixed volume of charge, so the air it swallows goes as the charge’s density, which the gas law (9chem) gives as pressure over temperature. From here on, the <i>squeeze ratio</i> is the absolute pressure the compressor gives out over the pressure it draws from.</p>
+  <p data-pid="a208d0">Squeezing quickly warms the air, and each equal factor of squeeze warms it by an equal factor, so the logs grow in proportion (17c): for air, the log of the temperature ratio is 0.286 times the log of the squeeze ratio. A real compressor turns some of its work into extra heat, so its rise is the ideal rise over its efficiency, here 0.72.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s charge, outside air at 298 K">
+r = (1.0 + 0.8) \div 1.0 = 1.8 @@ absolute, not gauge
+298 \times 1.8^{0.286} \approx 353 \text{ K} @@ ideal: a rise of 55
+55 \div 0.72 \approx 76 \Rightarrow T_2 \approx 374 \text{ K} @@ about 101 degrees C
+\htmlClass{new}{1.8 \times 298/374 \approx 1.43} @@ the density gain
+  </pre>
+  <p data-pid="a43cdb">Boost technique: <b>the squeeze ratio is the gauge boost plus the outside pressure, over the outside pressure; the charge warms by the ideal rise T₁(r<sup>0.286</sup> − 1) over the compressor’s efficiency, and the gain in density is r times T₁ over T₂, always less than r.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·auto.4.1</span><span class="ph understand">understand</span>Why must a boost reading be turned into a ratio of absolute pressures, and why is the gain in density always less than the squeeze ratio?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17auto5">
+  <h2 class="sthead"><span class="stno">17auto5</span>Cooling the Charge</h2>
+  <p data-pid="50c5ab">Mike fits a cooler between the compressor and the engine: the hot charge runs through a core of thin tubes that the oncoming air blows across. From here on, a cooler’s <i>effectiveness</i> is the share of the gap between the charge and the cooling air that it takes away. Mike’s takes 0.75 of it and loses 0.05 bar of pressure in the core.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s cooled charge">
+T_3 = 374 - 0.75\,(374 - 298) @@ 
+\approx 317 \text{ K} @@ 
+p = 1.8 - 0.05 = 1.75 \text{ bar} @@ the core’s loss
+\htmlClass{new}{1.75 \times 298/317 \approx 1.65} @@ up from 1.43
+  </pre>
+  <p data-pid="2adab9">With the fuel matched to the air, the power goes nearly as the air swallowed, so the engine gives about 1.65 times its unboosted power, less the work of turning the compressor. A turbocharger takes that work from the exhaust; a squeezer belted to the crank takes it from the engine’s own output.</p>
+  <p data-pid="4864b0">The same counts before the compressor. Air drawn from under the hot bonnet at 328 K instead of from outside at 298 K is thinner by 298 over 328, and leaves the compressor hotter by the same factor. A cold-air intake draws from outside the engine bay.</p>
+  <p data-pid="b295ab">Charge-density technique: <b>an engine’s air, and with the fuel matched its power, goes as the charge’s pressure over its temperature: a cooler takes back its effectiveness times the gap to the cooling air at the price of a small loss of pressure, and cooler air drawn in helps in the ratio of the temperatures, before and after the squeeze.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·auto.5.1</span><span class="ph understand">understand</span>How does cooling the charge raise an engine’s power, and what does a cooler cost in return?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17auto6">
+  <h2 class="sthead"><span class="stno">17auto6</span>Four Ways to Turn the Squeezer</h2>
+  <p data-pid="203ed8">Claire’s old roadster has a blower of two meshing lobed rotors, belted to the crank. It carries a fixed volume round each turn (9mech4) and squeezes nothing inside: the air is squeezed only when it is shoved into the higher pressure of the intake pipe, which wastes more work as heat as boost rises. But it gives boost from the first turn.</p>
+  <p data-pid="661194">Sarah’s car has a squeezer that flings air outward from a fast wheel, also belted to the crank. Matching units (17mech2), the pressure such a wheel gives grows as the air’s density times the square of the wheel’s rim speed, and the rim speed follows the engine speed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a flinging wheel at part speed">
+\Delta p \propto \rho\,u^{2},\quad u \propto N @@ units matched
+\htmlClass{new}{N \to N/2:\ \Delta p \to \Delta p / 4} @@ little boost low down
+  </pre>
+  <p data-pid="c4e51d">Mike’s turbocharger is a flinging wheel turned by the exhaust, so it takes nothing from the crank directly, but it waits for the exhaust to build up, and its boost would keep climbing with engine speed. A valve that lets exhaust bypass the turbine, opened at the set boost, caps it. Some engines pair a lobed blower for low speeds with a turbocharger for high ones.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>squeezer</th><th>turned by</th><th>boost at low engine speed</th><th>what it needs</th></tr>
+    <tr><th>lobed blower</th><td>belt from the crank</td><td>from the first turn</td><td>heats more at high boost</td></tr>
+    <tr><th>flinging wheel</th><td>belt from the crank</td><td>little: goes as speed squared</td><td>high gearing</td></tr>
+    <tr><th>turbocharger</th><td>exhaust</td><td>little, and late</td><td>a bypass valve to cap it</td></tr>
+    <tr><th>pair</th><td>both</td><td>from the blower</td><td>a hand-over between them</td></tr>
+  </table></div>
+  <p data-pid="84cf94">Drive-choice technique: <b>a blower that carries a fixed volume each turn gives boost from the lowest speeds but heats the charge more at high boost; a flinging wheel gives boost that grows as the square of its speed; one turned by the exhaust costs the crank nothing directly but lags and needs a bypass valve to cap it; pairing a blower with a turbocharger covers both ends of the band.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·auto.6.1</span><span class="ph understand">understand</span>Why does a flinging-wheel squeezer give little boost at low engine speed, and what does the bypass valve do on one turned by the exhaust?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17auto7">
+  <h2 class="sthead"><span class="stno">17auto7</span>Moves to Watch Out For</h2>
+  <p data-pid="12e95f">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{equal gaps between the ratios}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; equal differences make the drop larger in each higher gear; equal steps keep it the same (17auto1)
+\text{gears} = \text{spread} \div \text{band}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the steps needed are the log of the spread over the log of the band (17auto2)
+\text{overdrive raises the top speed}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it lowers it: the engine never reaches its peak-power speed (17auto3)
+r = 0.8 \text{ from the gauge}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the gauge reads above the outside air; add the outside pressure and divide by it (17auto4)
+\text{density gain} = r\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the squeeze warms the charge, so the gain is r times the old temperature over the new (17auto4)
+\text{the biggest cooler gives the most power}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it cools more, but loses more pressure and adds weight and drag (17auto5)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·auto.7.1</span><span class="ph understand">understand</span>Which move above reads the squeeze ratio straight off a boost gauge, and what must be done to the reading first?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·auto.8.1</span><span class="tagq">do</span>Choose a strong band and a first and top gear, and set out the fewest evenly stepped gears that never leave the band on an upshift.</div>
+  <div class="chq"><span class="chid">17·auto.8.2</span><span class="tagq">make</span>Make a gearbox with chosen first and top gears whose steps shrink toward the top, and check that no upshift leaves a chosen strong band.</div>
+  <div class="chq"><span class="chid">17·auto.8.3</span><span class="tagq">converse</span>Even steps make every upshift from the top of the band land at the same engine speed. Decide whether a gearbox in which every such upshift lands at the same engine speed must have even steps, and give a reason.</div>
+  <div class="chq"><span class="chid">17·auto.8.4</span><span class="tagq">edge</span>Say what happens to the gain in density as a squeezer’s efficiency falls toward nothing, and whether boost can then leave the charge thinner than the outside air.</div>
+  <div class="chq"><span class="chid">17·auto.8.5</span><span class="tagq">open</span>Say how you would choose, for a given car and its use, between a lobed blower, a flinging wheel and a turbocharger, and what you would measure on the road to decide.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17aero.html">← 17·aero · how do engines breathe thin air?</a><a href="r17mech9.html">17·mech9 · how is steam used twice? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="be0102">The strong band is the <b>power band</b>. The step is the <b>ratio step</b> or gear step, evenly stepped gears are a <b>geometric progression</b> of ratios, the spread is the <b>ratio spread</b> or gear span, and steps that close up toward the top are <b>progressive gearing</b>. The fixed final gear is the <b>final drive</b>, the road’s push is the <b>road load</b>, and a gear taller than the one for top speed is an <b>overdrive</b>; the gearbox itself is a <b>manual transmission</b>. The squeeze ratio is the <b>pressure ratio</b>, gauge boost is <b>boost pressure</b>, and the efficiency is the compressor’s <b>isentropic efficiency</b>; the 0.286 is (γ − 1)/γ with γ = 1.4. The cooler is an <b>intercooler</b> or charge-air cooler, and drawing outside air is a <b>cold air intake</b>. The lobed blower is a <b>Roots blower</b>, the flinging wheel a <b>centrifugal-type supercharger</b>, the exhaust-turned one a <b>turbocharger</b> with its wait called <b>turbo lag</b>, the bypass valve the <b>wastegate</b>, and the pair a <b>twincharger</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="9fd083">Philander and Francis Roots patented their lobed blower in 1860, for blowing air into furnaces. Alfred Büchi patented the exhaust-turned compressor for engines in 1905. Rally cars of the mid 1980s paired a blower with a turbocharger, and road cars followed in the 2000s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

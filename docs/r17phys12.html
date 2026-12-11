@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·phys12 · How Much Work Is Stored in Hot or Squeezed Gas?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17phys11.html">← 17·phys11 how do you split a mixture by small steps?</a><a href="r17phys13.html">next: 17·phys13 how fast does a capacitor let go? →</a></p>
+  <div class="tags"><span class="tag phys">17·phys12 · physics</span></div>
+  <h1>How Much Work Is Stored in Hot or Squeezed Gas?</h1>
+  <p data-pid="7eb562">How much work is stored in hot or squeezed gas? A dive shop fills cylinders from a row of big tanks, a town once kept a day’s gas under a floating steel bell, and a workshop drives its clamps from an air line. Each of them stores work in gas, and each needs to know how much. This page shares gas between tanks with 9chem’s gas law, finds the push of a piston and the pressure of a bell as a force over an area, and then adds up the work a gas gives as it expands, as 16phys3 added up work, to find that at a steady temperature it is a logarithm (17b). Last it turns to heat: how fast a jet of steam can leave, and how much hot water turns to steam when its pressure goes.</p>
+  <p class="gesture" data-pid="a07165">Pressure is force over area, so a push is pressure times area, and a small move of a piston does pressure times the volume it sweeps as work. Add those slivers of work from the start volume to the end volume: the total is the area under pressure against volume. Hold the temperature steady and the pressure is a constant over the volume, so the area is a constant times a log.</p>
+</header>
+
+<section class="class step" data-step="17phys121">
+  <h2 class="sthead"><span class="stno">17phys121</span>Filling From a Row of Tanks, Lowest First</h2>
+  <p data-pid="a48a64">Terry runs a dive shop. He fills a 10 L cylinder, nearly empty, from two bank tanks of 50 L each: one at 100 bar and one at 200 bar, where 1 bar is 100 kPa, about the open air’s pressure. A nearly empty cylinder counts as 0 beside hundreds of bar. He opens a valve between the cylinder and one tank, gas flows until the two pressures match, and he shuts it.</p>
+  <p data-pid="27ce86">Once the gas settles back to the room’s temperature, the gas law (9chem5) holds each P V fixed for a fixed amount of gas, so the P V of the two vessels adds to the P V of the joined pair. The shared pressure is the mean of the two pressures, weighted by their volumes.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one valve opened">
+P_1V_1 + P_2V_2 = P(V_1 + V_2) @@ the amounts add (9chem6)
+P = \tfrac{P_1V_1 + P_2V_2}{V_1 + V_2} @@ a mean weighted by volume
+  </pre>
+  <p data-pid="29e8d8">Terry tries three orders. The cylinder takes most when he opens the 100 bar tank first and the 200 bar tank second, and that order also leaves the top tank fullest for the next customer.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three orders, bar">
+\text{top tank only: } \tfrac{200 \times 50}{60} \approx 167 @@ top tank left at 167
+\text{low: } \tfrac{100 \times 50}{60} \approx 83 @@ then the top tank
+\text{then top: } \tfrac{200 \times 50 + 83 \times 10}{60} \approx 181 @@ top tank left at 181
+\htmlClass{new}{\text{top, then low: } 167 \to 111} @@ gas runs back into the low tank
+  </pre>
+  <p data-pid="35e73b">Lowest-first technique: <b>joining two vessels of gas at one temperature gives the mean of their pressures weighted by their volumes; to fill from a row of tanks, open them in order of pressure from lowest to highest, and never join a tank whose pressure is below the vessel being filled.</b> Each tank then gives only the gas the lower tanks could not, and the top tank keeps its gas high.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys12.1.1</span><span class="ph understand">understand</span>When two vessels of gas at one temperature are joined, what is the shared pressure, and why does filling from the lowest tank upward leave the most in the vessel and in the top tank?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17phys122">
+  <h2 class="sthead"><span class="stno">17phys122</span>A Floating Bell Gives One Pressure</h2>
+  <p data-pid="2c2ff0">Before towns piped gas from far away, each kept a day’s gas in a holder: a huge steel bell, open at the bottom, floating in a tank of water with the gas trapped underneath. The bell rises as gas comes in and sinks as gas goes out. Take a bell 40 m across, of mass 250 tonnes.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the bell’s pressure">
+A = \pi \times 20^2 \approx 1257 \text{ m}^2 @@ the area it covers
+W = 250\,000 \times 9.8 \approx 2.45 \times 10^6 \text{ N} @@ its weight
+\htmlClass{new}{\tfrac{W}{A} \approx 1950 \text{ Pa above the air}} @@ the same at every height
+  </pre>
+  <p data-pid="3bc949">Bell technique: <b>a floating bell holds its gas at its weight over its area above the open air’s pressure, whatever its height, and the store it must hold is the area between the steady supply and the demand over the times when demand is higher.</b> It is 12phys312’s loaded ram with gas for water. The store comes from 16g’s area between two graphs.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a day’s demand, steady supply">
+\text{18 h at } 1000,\ \text{6 h at } 3000 \text{ m}^3/\text{h} @@ demand over the day
+\text{supply: } \tfrac{36\,000}{24} = 1500 \text{ m}^3/\text{h} @@ the day’s mean, steady
+\htmlClass{new}{(3000 - 1500) \times 6 = 9000 \text{ m}^3} @@ the store; the bell rises about 7 m
+  </pre>
+  <p data-pid="d36378">Town gas has little smell of its own, so a strongly smelling liquid is added in proportion to the flow, so that a leak can be smelt. If the rule asks for 20 mg in each cubic metre, the day’s 36,000 m³ take 720 g. The amount added is a ratio, as 5j’s ratios were, and the pump that adds it follows the flow meter.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys12.2.1</span><span class="ph understand">understand</span>Why does a floating bell give the same gas pressure at every height, and how is the store a holder must hold found from a day’s supply and demand?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17phys123">
+  <h2 class="sthead"><span class="stno">17phys123</span>The Push and the Air of a Piston</h2>
+  <p data-pid="e152b2">Randy’s workshop clamp is a piston in a cylinder 50 mm across, fed from an air line at 600 kPa on the gauge, which is 700 kPa in all (9chem1). The open air pushes on the back of the piston, so the push is the gauge pressure times the area.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the clamp">
+A = \pi \times 0.025^2 \approx 1.96 \times 10^{-3} \text{ m}^2 @@ the piston
+F = 600\,000 \times 1.96 \times 10^{-3} \approx 1180 \text{ N} @@ gauge pressure times area
+\text{stroke } 0.2 \text{ m: } 0.39 \text{ L at } 700 \text{ kPa} @@ the volume swept
+\htmlClass{new}{0.39 \times 7 \approx 2.7 \text{ L of open air}} @@ the gas law (9chem5)
+  </pre>
+  <p data-pid="ea2f9a">Piston technique: <b>a piston’s push is the difference of the pressures on its two faces times its area, and the air it uses each stroke is the volume it sweeps, scaled to open-air pressure by the gas law.</b> Double the bore and the push grows four times, and so does the air.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys12.3.1</span><span class="ph understand">understand</span>What sets the push of a piston, and how is the open air a cylinder uses each stroke found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17phys124">
+  <h2 class="sthead"><span class="stno">17phys124</span>A Train Pushed by the Open Air</h2>
+  <p data-pid="61ea26">An old railway ran with no engine on the train. A pipe lay between the rails with a piston inside, joined to the train through a slot sealed by a leather flap. Engines beside the line pumped the air out of the pipe ahead of the piston, and the open air behind it pushed the train along. Take a pipe 38 cm across.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the pipe’s push">
+A = \pi \times 0.19^2 \approx 0.113 \text{ m}^2 @@ the piston
+\text{half pumped out: } 50\,000 \times 0.113 \approx 5700 \text{ N} @@ the difference times the area
+\htmlClass{new}{\text{all pumped out: } 101\,300 \times 0.113 \approx 11\,500 \text{ N}} @@ the most it can ever give
+  </pre>
+  <p data-pid="97426e">Open-air technique: <b>a piston with the gas pumped out ahead of it is pushed by the open air’s pressure less what is left ahead, times its area, so no pumping can make it push harder than the open air’s pressure times its area.</b> To pull a heavier train, the only roads are a wider pipe or a lighter train.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys12.4.1</span><span class="ph understand">understand</span>What pushes a piston when the pipe ahead of it is pumped out, and why can no pump make it push harder than a fixed limit?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17phys125">
+  <h2 class="sthead"><span class="stno">17phys125</span>Work Is the Area Under the Pressure</h2>
+  <p data-pid="ec71fb">Mike keeps a 50 L tank of air at 20,000 kPa (200 bar) for his tools. How much work can it give? As the air pushes a piston out a little way, the push is P A and the distance is the change in volume over A, so the work is P times the change in volume (16phys3). Add the slivers from the start volume to the end.</p>
+  <p data-pid="7e080f">From here on, on this page, the steady-temperature line of a gas is its pressure against its volume while it expands slowly enough to take heat from the air and stay at the air’s temperature. On it P V stays at its start value P₁V₁, so P is P₁V₁ over V, and 17b’s log appears.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the work, at steady temperature">
+W = \textstyle\int_{V_1}^{V_2} P\,dV = \int_{V_1}^{V_2} \tfrac{P_1V_1}{V}\,dV @@ work as an area (16phys3)
+= P_1V_1 \ln \tfrac{V_2}{V_1} = P_1V_1 \ln \tfrac{P_1}{P_2} @@ 17b; V₂/V₁ = P₁/P₂
+20\,000 \text{ kPa} \times 50 \text{ L} = 10^6 \text{ J} @@ kPa times L is J
+10^6 \times \ln 200 \approx 5.3 \times 10^6 \text{ J} @@ down to the open air
+  </pre>
+  <p data-pid="c220a5">The open air takes some back. As the gas swells from 50 L to 10,000 L it must push the air aside, which costs the air’s pressure times the change in volume. What is left for the tools is a little over four fifths.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what the tools can have">
+100 \text{ kPa} \times 9950 \text{ L} \approx 1.0 \times 10^6 \text{ J} @@ pushing the air aside
+\htmlClass{new}{5.3 - 1.0 \approx 4.3 \times 10^6 \text{ J}} @@ about 1.2 kWh, at best
+  </pre>
+  <p data-pid="014f21">Area technique: <b>the work a gas gives as it expands is the area under its pressure against its volume; at a steady temperature it is the start pressure times the start volume times the log of the pressure ratio, less the open air’s pressure times the swell if the gas ends in the open.</b> A gas let out fast cools and gives less, so the steady-temperature figure is the most a tank can give.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys12.5.1</span><span class="ph understand">understand</span>Why is the work a gas gives as it expands an area, and why does a steady temperature make that area a logarithm?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17phys126">
+  <h2 class="sthead"><span class="stno">17phys126</span>Cold Liquid Boiled by the Air</h2>
+  <p data-pid="6ce915">Claire’s test car runs on liquid nitrogen. A pump presses the cold liquid to 20,000 kPa, which costs little because a liquid barely squeezes. Then the air around the car boils it, warms the gas to the air’s 293 K, and keeps it there as it expands through an engine to the open air.</p>
+  <p data-pid="42b719">Each kilogram is a fixed number of moles, so the gas law gives P₁V₁ = nRT without knowing any tank. The area technique of 17phys125 then gives the most work per kilogram.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one kilogram of nitrogen">
+n = \tfrac{1000}{28} \approx 35.7 \text{ mol} @@ 28 g a mole
+nRT \approx 35.7 \times 8.314 \times 293 \approx 87\,000 \text{ J} @@ the gas law (9chem3)
+\htmlClass{new}{87\,000 \times \ln 200 \approx 4.6 \times 10^5 \text{ J}} @@ the most per kilogram
+  </pre>
+  <p data-pid="be923b">Cold-store technique: <b>a kilogram of liquid boiled and expanded at the air’s temperature T from P₁ to P₂ gives at most nRT ln(P₁/P₂), where n is its moles; the heat comes from the air, and the work grows only with the log of the pressure ratio.</b> Doubling the pressure adds only nRT ln 2, about 60,000 J. A good lithium battery holds roughly 0.5 to 0.9 million joules per kilogram, so the cold liquid gives about as much as the weaker end, and making it costs more work than it gives back.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys12.6.1</span><span class="ph understand">understand</span>What limits the work a kilogram of cold liquid can give when the air boils it and it expands at the air’s temperature, and why does raising the pressure help so little?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17phys127">
+  <h2 class="sthead"><span class="stno">17phys127</span>Speed From a Drop in Heat</h2>
+  <p data-pid="9acea4">A steam rocket is a tank of water heated to about 250 °C under pressure. Opened at the back, the hot water flashes partly to steam as it rushes out, and the jet pushes the tank forward. How fast does the jet leave?</p>
+  <p data-pid="ef2dc0">From here on, a jet’s heat drop is the energy each kilogram of the fluid gives up as it expands through the nozzle. If it all becomes motion, each kilogram leaves with ½v² equal to that drop (16phys3). For water from 250 °C, steam tables, met at rung 29, give a drop of about 110,000 J for each kilogram.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the jet, then 17phys2’s rocket">
+\tfrac12 v^2 = \Delta h \Rightarrow v = \sqrt{2\Delta h} @@ motion from the drop
+v = \sqrt{2 \times 110\,000} \approx 470 \text{ m/s} @@ about a sixth of a fuel engine’s
+\text{mass ratio } 3:\ 470 \ln 3 \approx 520 \text{ m/s} @@ the rocket technique (17phys22)
+\htmlClass{new}{\text{for } 1000 \text{ m/s: } e^{1000/470} \approx 8.4} @@ the mass ratio needed
+  </pre>
+  <p data-pid="c43670">Heat-drop technique: <b>a jet whose fluid gives up a heat drop Δh per kilogram leaves at √(2Δh), and that speed goes into the rocket equation as the exhaust speed.</b> The water is cheap and safe, but its jet is slow, so its mass ratio climbs fast with the speed asked for, as 17phys2 found.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys12.7.1</span><span class="ph understand">understand</span>How does a jet’s heat drop set its speed, and why does a slow jet make the mass ratio climb so fast?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17phys128">
+  <h2 class="sthead"><span class="stno">17phys128</span>When Hot Water Loses Its Pressure</h2>
+  <p data-pid="8de923">Jean cooks beans in a pressure cooker at about 200 kPa, where water boils near 120 °C. If she took the lid off at once, the water would be 20 degrees above its open-air boiling point, with nowhere to put that heat but into boiling. Some of it boils at once, and the rest cools to 100 °C.</p>
+  <p data-pid="cf3ab8">The heat held above 100 °C is 11chem3’s mass times specific heat times the drop; the heat to boil each gram is 11chem4’s 2260 J. Their ratio is the share that turns to steam.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the share that flashes">
+\text{share} = \tfrac{4.18 \times (T - 100)}{2260} @@ heat held over heat to boil
+T = 120:\ \tfrac{4.18 \times 20}{2260} \approx 0.037 @@ about one part in 27
+T = 180:\ \tfrac{4.18 \times 80}{2260} \approx 0.15 @@ a boiler near 1000 kPa
+  </pre>
+  <p data-pid="9588b7">Steam at 100 °C and the open air’s pressure fills about 1700 times the volume of its water. A boiler holding 10 tonnes of water at 180 °C would make 1.5 tonnes of steam in an instant, about 2500 m³. That is why boilers carry relief valves and are inspected, and why a pressure cooker is cooled before it is opened.</p>
+  <p data-pid="41b171">Flash technique: <b>when water held hot above its open-air boiling point loses its pressure, the share that turns to steam at once is the heat it holds above that boiling point over the heat to boil each kilogram.</b> The work the swelling steam can do takes steam tables, and rung 29 carries it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys12.8.1</span><span class="ph understand">understand</span>When hot water held under pressure loses that pressure, what share turns to steam at once, and why does that share grow with how far it is held above its open-air boiling point?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17phys129">
+  <h2 class="sthead"><span class="stno">17phys129</span>Moves to Watch Out For</h2>
+  <p data-pid="aaed86">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{open the fullest tank first}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; gas then runs back into the lower tanks; open lowest first (17phys121)
+\text{a higher bell pushes harder}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the pressure is weight over area at every height (17phys122)
+\text{stored work} = P V\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it is P₁V₁ times the log of the pressure ratio, less the air’s share (17phys125)
+\text{twice the pressure, twice the work}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the work grows with the log of the pressure ratio (17phys126)
+v = \Delta h\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the drop is ½v² per kilogram, so v is the root of twice it (17phys127)
+\text{it all turns to steam}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only the heat above the open-air boiling point boils any (17phys128)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys12.9.1</span><span class="ph understand">understand</span>Which move above treats the work a squeezed gas stores as pressure times volume, and what does the area under the pressure give instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·phys12.10.1</span><span class="tagq">do</span>Choose a tank size and pressure of your own. Find the most work it can give at a steady temperature down to the open air, and how much of that the open air takes back.</div>
+  <div class="chq"><span class="chid">17·phys12.10.2</span><span class="tagq">make</span>Make up a row of bank tanks and a vessel to fill, and find the order that leaves the vessel fullest and the order that leaves the top tank fullest. Say whether they are the same order.</div>
+  <div class="chq"><span class="chid">17·phys12.10.3</span><span class="tagq">converse</span>At a steady temperature the expansion work is the start pressure times the start volume times the log of the pressure ratio. Decide whether a gas whose expansion gave exactly that work must have kept a steady temperature, and give a reason or an example.</div>
+  <div class="chq"><span class="chid">17·phys12.10.4</span><span class="tagq">edge</span>Let the end pressure of a steady-temperature expansion fall toward zero. Say what the area technique predicts for the work, and what in a real tank and a real gas stops that.</div>
+  <div class="chq"><span class="chid">17·phys12.10.5</span><span class="tagq">open</span>Squeezed air, cold liquid and batteries all store work. Say what you would measure to decide which loses least between storing and giving back, and why the answer may change with how long the work must be kept.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17phys11.html">← 17·phys11 · how do you split a mixture by small steps?</a><a href="r17phys13.html">17·phys13 · how fast does a capacitor let go? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="0df456">Filling from tanks lowest first is a <b>cascade filling system</b>, and a row of joined tanks a <b>cylinder manifold</b>. P V fixed at fixed temperature is <b>Boyle’s law</b>. A floating bell is a <b>gas holder</b> or gasometer; the smelly liquid is an <b>odorant</b>, added by an <b>odorizer</b>. A piston driven by air is a <b>pneumatic cylinder</b>, and the railway pushed along a pumped-out pipe an <b>atmospheric railway</b>. The steady-temperature line is an <b>isotherm</b>, and expansion along it <b>isothermal expansion</b>; the area under P against V is <b>P dV work</b>. A car run on liquid nitrogen has a <b>liquid nitrogen engine</b>. The heat drop is the drop in <b>enthalpy</b>, and the water rocket a <b>steam rocket</b> or hot-water rocket. Water boiling at once when its pressure goes is <b>flash steam</b>, and a boiler that bursts this way suffers a <b>boiler explosion</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="aa9705">Robert Boyle published the pressure and volume law in 1662, and Edme Mariotte found it again in 1676. Samuel Clegg and Jacob and Joseph Samuda patented the atmospheric railway in 1838, and one ran in Ireland from 1843. The packet’s steam cannon is left out of this page.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

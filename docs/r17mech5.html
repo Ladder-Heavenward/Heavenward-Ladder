@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·mech5 · How Long Will a Bearing Last?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17elec2.html">← 17·elec2 how do sound engineers budget level and delay?</a><a href="r17mech6.html">next: 17·mech6 how much water can the air hold? →</a></p>
+  <div class="tags"><span class="tag mech">17·mech5 · mechanical engineering</span></div>
+  <h1>How Long Will a Bearing Last?</h1>
+  <p data-pid="c499e4">How long will a bearing last? A bronze bush on a farm gate wears a little with every swing, a crankshaft rides on a film of oil thinner than a hair, a ball bearing in a conveyor fails after a count of turns that falls steeply as its load grows, and the seals beside them must keep oil in and dirt out the whole time. This page finds the wear of a plain bush by proportion, the friction of an oil film from 17mech4’s unit-free numbers, the life of a ball bearing from a power law that is a straight line on 17h5’s two log rulers, and the pressures and counts that make a seal hold.</p>
+  <p class="gesture" data-pid="8c4779">For a plain bush, multiply the pressure on it by the sliding speed and keep that product under the material’s limit. For an oil film, form the unit-free number of viscosity times turns per second over pressure, and read friction and film from it. For a ball bearing, divide its rated load by the load it carries, cube the answer, and read millions of turns. For a seal, compare the push that holds it shut with the push that tries to open it.</p>
+</header>
+
+<section class="class step" data-step="17mech51">
+  <h2 class="sthead"><span class="stno">17mech51</span>A Bush Wears in Proportion</h2>
+  <p data-pid="572a57">Randy fits a bronze bush, 25 mm across and 25 mm long, on the shaft of a conveyor roller that turns 300 times a minute under a load of 2000 N. From here on, a bush’s <i>pressure</i> is its load over its shadow area, length times width, and its <i>rub speed</i> is how fast the shaft’s face slides past it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s bush">
+p = \tfrac{2000}{0.025 \times 0.025} = 3.2 \text{ MPa} @@ load over shadow area
+v = \pi \times 0.025 \times 5 \approx 0.39 \text{ m/s} @@ one face length per turn
+\htmlClass{new}{pv \approx 1.26 \text{ MPa·m/s}} @@ under 1.75 for oiled sintered bronze
+  </pre>
+  <p data-pid="2bdcd2">Friction turns a share of the load into heat at the rub speed, so the heat made on each square metre is the friction share times p times v. The bush can shed only so much heat before its oil thins and its face scuffs, so makers give the most pv each material can take. Wear goes by proportion too: the volume worn away grows as the load and as the distance slid, so the depth worn is a measured wear figure times p times the distance slid.</p>
+<div class="eqline c6" data-tex="\text{depth} = k \, p \, s, \quad s = v t"></div>
+  <p data-pid="3f2a16">Bush technique: <b>a plain bush runs cool while its pressure times its rub speed stays under the material’s limit, and its face wears away to a depth in proportion to the pressure and the distance slid, so halving the load or the turns doubles its life.</b> A longer bush lowers p; a slower shaft lowers v; both lower pv.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·mech5.1.1</span><span class="ph understand">understand</span>Why does a plain bush have a limit on pressure times rub speed, and how does the depth worn grow with load and distance slid?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17mech52">
+  <h2 class="sthead"><span class="stno">17mech52</span>A Film of Oil Carries the Shaft</h2>
+  <p data-pid="f34982">Inside a car engine, each crankshaft journal, 60 mm across and 25 mm long, turns 50 times a second inside a shell, with a gap of 0.03 mm all round filled with oil. The oil sticks to both faces, so it is sheared across the gap. The drag on each square metre of a thin film is its viscosity μ (17mech4) times the sliding speed over the gap: in units, kg/(m·s) times m/s over m is a pressure, as it must be.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one journal, oil at μ = 0.01 Pa·s">
+U = \pi \times 0.06 \times 50 \approx 9.4 \text{ m/s} @@ the journal’s face speed
+\tau = \tfrac{\mu U}{c} = \tfrac{0.01 \times 9.4}{0.00003} \approx 3140 \text{ Pa} @@ drag per square metre
+F = \tau \, \pi d L \approx 14.8 \text{ N} @@ over the face
+\htmlClass{new}{f = \tfrac{14.8}{6000} \approx 0.0025} @@ friction share at 6000 N
+F U \approx 140 \text{ W} @@ heat the oil carries away
+  </pre>
+  <p data-pid="85b455">Put letters in place of the numbers, with r the radius, c the gap, N the turns per second and P the load over shadow area. From here on, the <i>bearing number</i> S is (r/c)² μN/P. It has no unit, and the friction comes out in it alone.</p>
+<div class="eqline c6" data-tex="f \, \tfrac{r}{c} = 2\pi^2 \, \big(\tfrac{r}{c}\big)^2 \tfrac{\mu N}{P} = 2\pi^2 S"></div>
+  <p data-pid="2f7bb5">Film technique: <b>a journal riding on a full oil film has friction share times radius over gap equal to 2π² times its bearing number, (r/c)² μN/P; makers’ charts read the thinnest film, the oil flow and the heat from the same number.</b> A small S means a heavy, slow or thin-oiled journal pressed close to the wall; a large S, a journal riding near the middle.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·mech5.2.1</span><span class="ph understand">understand</span>How is the friction of a journal on a full oil film found from its bearing number, and what does a small bearing number say about where the shaft runs?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17mech53">
+  <h2 class="sthead"><span class="stno">17mech53</span>Three Ways of Running</h2>
+  <p data-pid="a1856c">Mike starts his lathe from cold. At first the spindle grinds metal on metal; as it speeds up, oil is dragged into the narrowing gap and lifts it; at full speed the friction creeps back up as the film is sheared faster. From here on, the <i>film number</i> is μN/P alone.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>film number</th><th>how it runs</th><th>friction share</th></tr>
+    <tr><th>small</th><td>metal touches through a thin layer</td><td>about 0.1</td></tr>
+    <tr><th>middle</th><td>film forming, some touching</td><td>falls to its least</td></tr>
+    <tr><th>large</th><td>full film, footing 2’s line</td><td>rises with μN/P</td></tr>
+  </table></div>
+  <p data-pid="21d1aa">Plotted against the film number, the friction falls steeply, reaches a least value where the film first carries the whole load, and then climbs along footing 2’s straight line. Designers run a few times to the right of the least point, so that a warm day or a heavy hour does not push the shaft down into touching.</p>
+  <p data-pid="2d05c9">Oil thins as it warms, its viscosity falling nearly as an exponential in the temperature, so a hot bearing slides left on the curve. From here on, an oil’s <i>thinning score</i> rates how little it thins between 40 °C and 100 °C, against two old reference oils scored 0 and 100. Running-curve technique: <b>friction share plotted against the film number μN/P falls from touching friction to a least value and then rises along the full-film line; run well to the right of the least value, with an oil whose thinning score keeps μ up when hot.</b></p>
+<div class="eqline c6" data-tex="\mu N / P \uparrow:\ \text{touching} \to \text{mixed} \to \text{full film}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·mech5.3.1</span><span class="ph understand">understand</span>What three ways of running does the friction curve show against the film number, and why do designers run well to the right of its least value?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17mech54">
+  <h2 class="sthead"><span class="stno">17mech54</span>A Ball Bearing’s Life Falls as the Cube of Load</h2>
+  <p data-pid="c18707">Jean’s conveyor pulley turns 1000 times a minute on a ball bearing whose maker rates it at 14 kN, and it carries 1.4 kN. Balls rolling over a track fatigue the steel just under its face until a flake breaks away. Test many alike and their lives spread widely. From here on, a bearing’s <i>tenth-fail life</i> is the count of turns by which a tenth of a large batch has failed, the 10th percentile (15stat4); nine in ten last longer.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s bearing">
+L = \big(\tfrac{C}{P}\big)^3 \text{ million turns} @@ balls; rollers use 10/3
+\big(\tfrac{14}{1.4}\big)^3 = 1000 \text{ million turns} @@ 
+\htmlClass{new}{\tfrac{1000 \times 10^6}{1000 \times 60} \approx 16\,700 \text{ h}} @@ at 1000 turns a minute
+P = 2.8:\ \ \tfrac{1000}{8} = 125 \text{ million} @@ double the load, an eighth the life
+  </pre>
+  <p data-pid="0c607b">Take ln of both sides: ln L = 3 ln C − 3 ln P (17c). On two log rulers, life against load is a straight line falling 3 for every 1 across, which is how makers draw their test results and read the rating C: the load for a tenth-fail life of one million turns.</p>
+  <p data-pid="29c09a">Life technique: <b>a rolling bearing’s tenth-fail life, in millions of turns, is its rated load over the load it carries, raised to the power 3 for balls and 10/3 for rollers; divide by the turns per hour for hours.</b> How the other nine tenths spread out is rung 24’s statistics.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·mech5.4.1</span><span class="ph understand">understand</span>How does a rolling bearing’s tenth-fail life change when its load is doubled, and why does the rule draw as a straight line on two log rulers?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17mech55">
+  <h2 class="sthead"><span class="stno">17mech55</span>Side and End Loads Made One</h2>
+  <p data-pid="a6eb21">Jean’s pulley belt also pulls a little along the shaft. The bearing now carries 1200 N across the shaft and 500 N along it. A ball bearing takes both, but the rating is for a load across. From here on, its <i>one-load</i> P is the load across that would wear it as fast as the two together.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one-load, maker’s table X = 0.56, Y = 1.6">
+\tfrac{500}{1200} \approx 0.42 > e = 0.3 @@ end load counts
+P = X F_r + Y F_a @@ the maker’s weighted sum
+P = 0.56 \cdot 1200 + 1.6 \cdot 500 = 1472 \text{ N} @@ 
+\htmlClass{new}{\big(\tfrac{14\,000}{1472}\big)^3 \approx 860 \text{ million}} @@ about 14 300 h
+\big(\tfrac{14\,000}{1200}\big)^3 \approx 1590 \text{ million} @@ with no end load
+  </pre>
+  <p data-pid="40ccd0">If the end load is a small share of the load across, under the maker’s figure e, it is ignored and P is the load across. Above e, the end load is weighted more heavily than the load across, since it presses the balls into the side of their groove.</p>
+  <p data-pid="0ba877">One-load technique: <b>a load across and a load along a rolling bearing are made one load by the maker’s weighted sum, X times the one plus Y times the other, used only when the end load’s share passes the maker’s figure e; then the life rule takes that one load.</b> A small end load can nearly halve the life, since the cube magnifies every change in P.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·mech5.5.1</span><span class="ph understand">understand</span>How are a load across and a load along a rolling bearing made into one load, and why does a modest end load cut the life so much?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17mech56">
+  <h2 class="sthead"><span class="stno">17mech56</span>A Seal That Squeezes Harder Than the Fluid</h2>
+  <p data-pid="0b0394">Terry builds a press to squeeze samples to very high pressure. The piston, 20 mm across, pushes oil; behind its head is a ring of soft packing, and behind that a stem 8 mm across. The fluid pushes on the whole head, but the packing presses back only on the ring that is left around the stem.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s packing">
+A_{\text{head}} \propto 20^2 = 400 @@ areas go as the square of the width
+A_{\text{ring}} \propto 400 - 8^2 = 336 @@ the stem is not supported
+\htmlClass{new}{p_{\text{packing}} = p \cdot \tfrac{400}{336} \approx 1.19\,p} @@ force over a smaller area (9mech1)
+  </pre>
+  <p data-pid="f0e94f">The packing is always squeezed harder than the fluid it holds back, so the fluid cannot push into it, however high its pressure rises. The higher the pressure, the tighter the seal.</p>
+  <p data-pid="63499d">Unsupported-area technique: <b>leave part of the area behind a seal unsupported, so the fluid’s force lands on a smaller ring of packing and presses it harder than the fluid’s own pressure; the seal then tightens itself as the pressure rises.</b> A pump’s gland works the same way by hand: a nut squeezes rings of packing round the shaft until their push on it passes the fluid’s, and a slight drip is left to cool them.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·mech5.6.1</span><span class="ph understand">understand</span>Why does leaving part of the area behind a seal unsupported make it tighten as the pressure rises?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17mech57">
+  <h2 class="sthead"><span class="stno">17mech57</span>Knife Edges Across a Leak</h2>
+  <p data-pid="a3756c">Where a shaft spins too fast for anything to touch it, a compressor uses a row of thin rings, knife edges, standing close round the shaft. Gas squirts through each narrow gap, its speed is lost as swirl in the space behind, and it must start again at the next. From here on, each edge is a <i>throttle</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one leak, n throttles, gap area a">
+\dot m = a\sqrt{2\rho\,\Delta p} @@ a jet through one gap (15meas1)
+\rho = \tfrac{p}{R T}:\ \ \dot m^2 \approx \tfrac{a^2 (p_i^2 - p_{i+1}^2)}{R T} @@ 2pΔp is the drop in p² (9chem)
+n \dot m^2 = \tfrac{a^2 (p_0^2 - p_n^2)}{R T} @@ add over every throttle
+\htmlClass{new}{\dot m = a\sqrt{\tfrac{p_0^2 - p_n^2}{n R T}}} @@ the leak falls as 1/√n
+  </pre>
+  <p data-pid="39dfbc">The same flow passes every throttle, so each takes a share of the drop in pressure squared. With 4 edges the leak is half the leak through 1; to halve it again needs 16. A closer count puts n less ln(pₙ/p₀) in place of n, which matters only when the edges are few.</p>
+  <p data-pid="130722">Throttle technique: <b>a row of n knife edges leaks as one gap divided by the square root of n, because each edge takes an equal share of the drop in pressure squared; to cut the leak by a factor, multiply the edges by that factor squared.</b> Each space behind an edge must be deep enough to waste the jet’s speed, or the gas runs straight on.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·mech5.7.1</span><span class="ph understand">understand</span>Why does a row of knife edges leak as one over the square root of their number, and how many more edges does it take to halve the leak?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17mech58">
+  <h2 class="sthead"><span class="stno">17mech58</span>An O-Ring and Its Groove</h2>
+  <p data-pid="a6e0ed">Joy seals a pump cover with a rubber ring whose cross section is 3.53 mm across, in a groove 2.8 mm deep and 4.8 mm wide. From here on, the ring’s <i>squeeze</i> is how much the groove flattens it, as a share of its section; makers ask for 10 to 30 per cent.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s groove">
+\tfrac{3.53 - 2.8}{3.53} \approx 21\% @@ squeeze
+\tfrac{\pi}{4} \times 3.53^2 \approx 9.8 \text{ mm}^2 @@ the ring’s section
+\tfrac{9.8}{2.8 \times 4.8} \approx 73\% @@ groove filled, under about 85
+\htmlClass{new}{\tfrac{51 - 50}{50} = 2\%} @@ stretched onto the groove, under about 5
+  </pre>
+  <p data-pid="f347a4">Rubber keeps its volume when squeezed, as 12mech5’s metal did, so the flattened ring must have room to spread sideways; and oil can swell it a few per cent. Under pressure the ring is pushed against the far wall of the groove and tries to flow into the gap between the parts. Makers chart the largest gap for each pressure and each hardness of rubber; a stiff back-up ring behind it allows a larger gap.</p>
+  <p data-pid="f9ab39">Groove technique: <b>choose the groove depth for a squeeze of 10 to 30 per cent of the ring’s section, check the ring fills no more than about 85 per cent of the groove’s area and is stretched no more than about 5 per cent, and keep the gap behind it under the chart’s figure for the pressure and hardness.</b> A spinning shaft takes a lip seal pressed on by a small spring instead, and very hot joints take a hollow metal ring.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·mech5.8.1</span><span class="ph understand">understand</span>What three checks does an O-ring groove need, and what decides the largest gap the ring can bridge under pressure?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17mech59">
+  <h2 class="sthead"><span class="stno">17mech59</span>Moves to Watch Out For</h2>
+  <p data-pid="de7821">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the bush is long enough, so any speed is fine}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a long bush lowers pressure but not rub speed; it is the product that heats it (17mech51)
+\text{a thicker oil always means more wear}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a thicker oil raises the film number and lifts the shaft off the wall (17mech53)
+\text{run at the least friction point}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but a hot hour pushes the shaft into touching; run to its right (17mech53)
+\text{double the load, half the life}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; life goes as the cube of rated load over load, so an eighth (17mech54)
+P = F_r + F_a\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the maker weights the two loads by X and Y, and only past e (17mech55)
+\text{twice the knife edges, half the leak}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the leak falls as one over the square root, so four times the edges (17mech57)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·mech5.9.1</span><span class="ph understand">understand</span>Which move above treats a rolling bearing’s life as falling in plain proportion to its load, and what power does the life rule use instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·mech5.10.1</span><span class="tagq">do</span>Choose the length of a plain bush on a given shaft, load and speed so that its pressure times rub speed sits at half its material’s limit, and find how deep it wears in a year of running.</div>
+  <div class="chq"><span class="chid">17·mech5.10.2</span><span class="tagq">make</span>Make a table of the life of one ball bearing at several loads, plot it on two log rulers, and read its rated load back from the line.</div>
+  <div class="chq"><span class="chid">17·mech5.10.3</span><span class="tagq">converse</span>A full oil film has friction that rises with the film number. Decide whether a bearing whose friction rises when it is run faster must be running on a full film, and give a reason or a case.</div>
+  <div class="chq"><span class="chid">17·mech5.10.4</span><span class="tagq">edge</span>Say what the knife-edge rule gives as the outlet pressure approaches the inlet pressure, and what a single edge does when the outlet pressure is far below the inlet.</div>
+  <div class="chq"><span class="chid">17·mech5.10.5</span><span class="tagq">open</span>Rolling bearings run well below their rated load seem to last far longer than the cube rule says. Say what you would test to decide whether there is a load below which they do not fatigue at all.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17elec2.html">← 17·elec2 · how do sound engineers budget level and delay?</a><a href="r17mech6.html">17·mech6 · how much water can the air hold? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="1bbfbc">The wear rule is <b>Archard’s wear equation</b>, with k the <b>specific wear rate</b>, and the bush’s limit is its <b>PV limit</b> or <b>limiting pressure velocity</b>. The film rule is <b>Petroff’s equation</b>, the bearing number the <b>Sommerfeld number</b>, the film number the <b>Hersey number</b>, and the friction curve the <b>Stribeck curve</b>, with <b>boundary</b>, <b>mixed</b> and <b>hydrodynamic lubrication</b> its three ways of running; the thinning score is the <b>viscosity index</b>. The tenth-fail life is the <b>L10 life</b> or <b>basic rating life</b>, C the <b>basic dynamic load rating</b>, and the one-load the <b>equivalent dynamic load</b>. The unsupported-area seal is the <b>Bridgman seal</b>, the gland a <b>stuffing box</b> or <b>gland packing</b>, the row of knife edges a <b>labyrinth seal</b>, and the closer count <b>Martin’s formula</b>. The rubber ring is an <b>O-ring</b>, with its <b>back-up ring</b>; the lip seal is a <b>radial shaft seal</b>, and the hollow metal ring a <b>Wills ring</b>. Other seals of the family are the face seal, dry gas seal, piston ring, diaphragm seal, hydrostatic seal, bonded seal and wiper seal.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="13cf00">Nikolai Petroff and Beauchamp Tower both studied oiled journals in 1883, and Osborne Reynolds explained the film’s lift in 1886; Arnold Sommerfeld solved the film in 1904, and Richard Stribeck published his friction curves in 1902. Edwin Dean and George Davis proposed the viscosity index in 1929. John Archard published his wear rule in 1953. Gustaf Lundberg and Arvid Palmgren set out the cube rule for ball bearings in 1947. Percy Bridgman used his seal in his high-pressure work from about 1909, Charles Parsons used labyrinths on his steam turbines in the 1880s, and H. M. Martin gave his leak formula in 1908. J. O. Lundberg patented an O-ring in Sweden in 1896, and Niels Christensen applied for his United States patent in 1937.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

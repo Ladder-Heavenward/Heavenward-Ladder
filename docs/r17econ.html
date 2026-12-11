@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·econ · What Do Growth Rates Say About Towns and Countries?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17crypt3.html">← 17·crypt3 can a login be copied and replayed?</a><a href="r17econ2.html">next: 17·econ2 how unequal is it, in one number? →</a></p>
+  <div class="tags"><span class="tag econ">17·econ · economics</span></div>
+  <h1>What Do Growth Rates Say About Towns and Countries?</h1>
+  <p data-pid="2a098e">What do growth rates say about towns and countries? A report says a country is four tenths urban, its towns grow by three in a hundred a year, and the urban share is rising fast. Those are three different numbers, and mixing them up leads to wrong forecasts. This page reads every growth rate as the slope of a log (17i1), splits the change in the urban share into its parts, finds the year a growing town’s water per head crosses a warning mark (17j), and plots years of life against the log of income to split a country’s gain into two parts.</p>
+  <p class="gesture" data-pid="f9460c">Take ln of everything that multiplies, so that growth rates add and subtract (17c). The growth rate of a share is the growth rate of the part less that of the whole. To find when a falling ratio crosses a mark, set it equal to the mark and solve with ln. On a log ruler of income, a doubling counts the same wherever it happens.</p>
+</header>
+
+<section class="class step" data-step="17econ1">
+  <h2 class="sthead"><span class="stno">17econ1</span>A Share, Its Growth, and the Growth of the Share</h2>
+  <p data-pid="3c4bdf">Terry plans for a region of 100 thousand people: 40 thousand in towns and 60 thousand on the land. The town population grows by 3 in a hundred a year, the rural one by 1 in a hundred. He wants to know how fast the town share is rising.</p>
+  <p data-pid="366916">From here on, a quantity’s <i>growth rate</i> is the slope of its ln: y′/y, by 17i1’s log-slope. For y = y₀e<sup>kt</sup> it is k (17j). The <i>town share</i> is the town population over the whole: here 0.4. A share is a level, not a rate.</p>
+  <pre class="lines" data-k="ember" data-label="the whole and the share">
+N = U + R,\ \ s = U/N @@ whole and share
+\tfrac{N'}{N} = s\,\tfrac{U'}{U} + (1 - s)\,\tfrac{R'}{R} @@ split N′ = U′ + R′
+\ln s = \ln U - \ln N @@ log of a quotient (17c2)
+\htmlClass{new}{\tfrac{s'}{s} = (1 - s)\big(g_U - g_R\big)} @@ take slopes, use the line above
+  </pre>
+  <p data-pid="88f185">For Terry’s region the whole grows at 0.4 × 0.03 + 0.6 × 0.01 = 0.018. The share grows at 0.6 × (0.03 − 0.01) = 0.012, that is 1.2 in a hundred of itself a year. The share itself rises by 0.4 × 0.012 = 0.0048 a year: about half a point.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>number</th><th>what it is</th><th>value</th></tr>
+    <tr><th>town share</th><td>a level</td><td>0.4</td></tr>
+    <tr><th>town growth rate</th><td>slope of ln U</td><td>0.03</td></tr>
+    <tr><th>growth rate of the share</th><td>slope of ln s</td><td>0.012</td></tr>
+    <tr><th>yearly change in the share</th><td>slope of s</td><td>0.0048</td></tr>
+  </table></div>
+  <p data-pid="c86a02">Share technique: <b>the growth rate of a part’s share of a whole is the share left outside times the gap between the part’s growth rate and the rest’s; it shrinks to nothing as the share nears one, even when the part keeps growing faster than the rest.</b> A country nine tenths urban, with the same gap, raises its share at a sixth of Terry’s growth rate.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·econ.1.1</span><span class="ph understand">understand</span>Why are a share, the growth rate of the part and the growth rate of the share three different numbers, and why does the last shrink as the share nears one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17econ2">
+  <h2 class="sthead"><span class="stno">17econ2</span>Where a Town’s Growth Comes From</h2>
+  <p data-pid="f48258">Terry’s largest town grew from 200 thousand to 260 thousand people in ten years. The register shows 30 thousand more births than deaths in the town, 18 thousand more people moving in than out, and 12 thousand people in edge villages that a new boundary counted as town.</p>
+  <pre class="lines" data-k="ember" data-label="this page: ten years of one town">
+260 - 200 = 30 + 18 + 12 @@ births less deaths, moves, boundary
+\tfrac{30}{60},\ \tfrac{18}{60},\ \tfrac{12}{60} = 0.5,\ 0.3,\ 0.2 @@ shares of the growth
+k = \tfrac{\ln 1.3}{10} \approx 0.026 @@ growth rate a year (17j)
+\htmlClass{new}{0.5k,\ 0.3k,\ 0.2k} @@ the rate split the same way
+  </pre>
+  <p data-pid="51887a">Only the moves and the boundary take people from the rural count to the town count. Births in the town raise the town share only if the town’s births less deaths run faster than the countryside’s. A new boundary adds people without anyone moving.</p>
+  <p data-pid="543404">Towns also spread past their boundary. Houses and workshops grow along roads into villages that are still counted as rural. From here on, the <i>edge belt</i> is that ring: town in how it lives, rural in the count until a boundary is redrawn. Comparing towns between countries needs one rule for what counts as town.</p>
+  <p data-pid="3be87b">Sources technique: <b>a town’s growth over a span is its births less deaths, plus people moving in less people moving out, plus people in places newly counted as town; only the second and third move people from the rural count to the town count, and the third moves nobody.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·econ.2.1</span><span class="ph understand">understand</span>Into which three parts does a town’s growth split, and which of them can raise the town share without anyone moving?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17econ3">
+  <h2 class="sthead"><span class="stno">17econ3</span>Water per Head Against a Mark</h2>
+  <p data-pid="570b72">A river basin renews about 6,000 million cubic metres of water a year, from rain and snow. The town and farms in it hold 2.5 million people, growing by 2.5 in a hundred a year. Today each person has 6,000/2.5 = 2,400 cubic metres a year.</p>
+  <p data-pid="38c53d">Water planners use three marks, in cubic metres per person a year: below 1,700 a place is under stress, below 1,000 it is short, below 500 it is very short. From here on, the <i>water per head</i> is the renewable supply over the people.</p>
+  <pre class="lines" data-k="ember" data-label="when the basin crosses each mark">
+\tfrac{W}{P_0 e^{kt}} = T \iff t = \tfrac{1}{k}\ln\tfrac{W/P_0}{T} @@ solve with ln (17h2)
+T = 1700:\ \tfrac{\ln(2400/1700)}{0.025} \approx 13.8 @@ years
+T = 1000:\ \tfrac{\ln 2.4}{0.025} \approx 35.0 @@ years
+\htmlClass{new}{T = 500:\ \tfrac{\ln 4.8}{0.025} \approx 62.7} @@ years
+  </pre>
+  <p data-pid="49f442">From 1,000 to 500 takes 27.7 years: one doubling time of the people, ln 2/0.025 (17j2). Each halving of the mark costs the same span, whatever the start.</p>
+  <p data-pid="32f5c2">Threshold technique: <b>with a fixed renewable supply and people growing at a steady rate k, the time until water per head falls to a mark is ln of today’s water per head over the mark, divided by k; each halving of the mark takes one more doubling time.</b> The marks are rough. A basin also loses supply in dry years, shares it with farms, and brings in water hidden in the food it buys.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·econ.3.1</span><span class="ph understand">understand</span>How is the year found when a growing population’s water per head crosses a mark, and why does each halving of the mark take the same span?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17econ4">
+  <h2 class="sthead"><span class="stno">17econ4</span>Years of Life Against the Log of Income</h2>
+  <p data-pid="b09476">Five countries, A to E, have incomes per head of 1,000, 2,000, 4,000, 8,000 and 16,000 dollars a year, and people there live 55, 60, 64, 69 and 72 years on average. Plotted against income, the points climb steeply and then flatten.</p>
+  <p data-pid="9af690">Each income is double the last, so on a log ruler of income (17h5) they sit at equal steps. From here on, a <i>doubling step</i> is one such step: ln 2 along the log ruler. Fit 13stat2’s best line of years against the number of doublings j from 1,000.</p>
+  <pre class="lines" data-k="ember" data-label="best line against doublings">
+\bar j = 2,\ \ \bar y = 64 @@ means
+S_{jy} = 18 + 4 + 0 + 5 + 16 = 43 @@ products of gaps
+S_{jj} = 4 + 1 + 0 + 1 + 4 = 10 @@ squared gaps
+\htmlClass{new}{y \approx 64 + 4.3\,(j - 2)} @@ slope 43/10 per doubling (13stat2)
+  </pre>
+  <p data-pid="238fee">Each doubling of income goes with about 4.3 more years, at the poor end and the rich end alike. So an extra 1,000 dollars means far more where income is low: from 1,000 to 2,000 is a whole doubling, from 15,000 to 16,000 is log₂(16/15) ≈ 0.09 of one, about 0.4 years.</p>
+  <p data-pid="4d2c4f">Log-income technique: <b>when a quantity rises steeply with income and then flattens, plot it against the log of income and fit a straight line; the slope is the gain for each doubling of income, the same at every level.</b> Check the misses as 13stat9 does: a curve left in them says the log ruler did not straighten it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·econ.4.1</span><span class="ph understand">understand</span>Why is a quantity that flattens with income plotted against the log of income, and what does the slope of the fitted line then mean?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17econ5">
+  <h2 class="sthead"><span class="stno">17econ5</span>Moving Along the Curve, and the Curve Moving</h2>
+  <p data-pid="637532">Country C had an income of 2,000 dollars and lived 60 years thirty years ago. Now it has 4,000 and lives 71. Over the same thirty years the whole line, fitted again to all countries, rose: at every income people live longer than the old line says.</p>
+  <pre class="lines" data-k="ember" data-label="splitting the 11 years">
+2000 \to 4000 @@ one doubling
+60 + 4.3 = 64.3 @@ along the old line from C’s point
+71 - 64.3 = 6.7 @@ the rest: the line moved
+\htmlClass{new}{11 = 4.3 + 6.7} @@ along, then shift
+  </pre>
+  <p data-pid="a6d89f">From here on, the <i>along part</i> of a gain is what the old line predicts from the rise in income, and the <i>shift part</i> is the rest: how far the line itself moved at the new income. Here less than two fifths of the gain came from income; more came from things that raised the line, such as new knowledge and public works.</p>
+  <p data-pid="928f00">If the old and new lines are parallel, the order does not matter. If their slopes differ, going along the new line first gives a different split, so report both.</p>
+  <p data-pid="360051">Along-and-shift technique: <b>split a change in an outcome into the part the old line predicts from the change in income, and the rest, the move of the line itself; when the lines are not parallel, the split depends on which line is used for the along part, and both splits should be shown.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·econ.5.1</span><span class="ph understand">understand</span>How is a gain split into a part along the old line and a part from the line moving, and when does the order of the split matter?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17econ6">
+  <h2 class="sthead"><span class="stno">17econ6</span>Moves to Watch Out For</h2>
+  <p data-pid="72744f">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{share up half a point, so towns grow half a percent}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the yearly change in a share and the town growth rate are different numbers (17econ1)
+\text{towns grow fast, so the share keeps rising fast}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the share’s growth rate carries the factor of the share left outside, which shrinks to nothing (17econ1)
+\text{all town growth is people leaving the land}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; births less deaths and redrawn boundaries are also town growth (17econ2)
+\text{water per head falls by the same amount each year}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; with people growing by a steady factor it falls by the same factor; solve with ln (17econ3)
+\text{plot years of life against income itself}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the points flatten; on a log ruler each doubling counts the same and a line fits (17econ4)
+\text{income rose, so income caused the gain}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; split the gain into the along part and the shift of the line (17econ5)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·econ.6.1</span><span class="ph understand">understand</span>Which move above confuses the yearly change in a share with a growth rate, and which footing keeps them apart?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·econ.7.1</span><span class="tagq">do</span>Take any two counts you can find over two dates, such as pupils in two schools of one district, and work out the share of one, the growth rate of each, the growth rate of the share and the yearly change in the share.</div>
+  <div class="chq"><span class="chid">17·econ.7.2</span><span class="tagq">make</span>Make up a region where the town share falls even though the town population grows every year, and check it with the share technique.</div>
+  <div class="chq"><span class="chid">17·econ.7.3</span><span class="tagq">converse</span>A town that grows faster than the countryside raises its share. Decide whether a rising town share means the town grew faster than the countryside, and give a reason or a case.</div>
+  <div class="chq"><span class="chid">17·econ.7.4</span><span class="tagq">edge</span>Say what the share technique gives when the share is zero and when it is one, and what the threshold technique gives when the people are not growing at all.</div>
+  <div class="chq"><span class="chid">17·econ.7.5</span><span class="tagq">open</span>The along and shift parts of a gain in years of life depend on which countries are fitted and how. Say what you would test to decide how much of a country’s gain came from its own income.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17crypt3.html">← 17·crypt3 · can a login be copied and replayed?</a><a href="r17econ2.html">17·econ2 · how unequal is it, in one number? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="d4dd67">The town share is the <b>level of urbanisation</b> (urban population as a percent of the total); the growth rate of the town population is the <b>urban growth rate</b>, and the growth rate of the share is the <b>rate of urbanisation</b>. The three parts of town growth are <b>natural increase</b>, <b>net migration</b> and <b>reclassification</b>; the edge belt is <b>peri-urbanisation</b> or the <b>peri-urban</b> zone. Water per head against the three marks is the <b>Falkenmark water stress indicator</b>, its marks <b>water stress</b>, <b>water scarcity</b> and <b>absolute water scarcity</b>. Years of life against income per head is the <b>Preston curve</b>, read as a <b>log-linear</b> fit; the along and shift parts are a <b>decomposition</b> into movement along the curve and a shift of the curve.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="e331cc">Malin Falkenmark proposed water marks per person in 1989. Samuel Preston drew life expectancy against national income in 1975 and estimated that rising income explained only a small part, between a tenth and a quarter, of the gain in life expectancy between the 1930s and the 1960s. The United Nations Population Division, in its World Urbanization Prospects, reports both the urban growth rate and the rate of urbanisation, and splits urban growth into natural increase, migration and reclassification.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

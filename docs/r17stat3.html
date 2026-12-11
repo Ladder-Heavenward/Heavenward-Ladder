@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·stat3 · How Does a Points Score Stand In for a Formula?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17stat2.html">← 17·stat2 why measure on a log scale?</a><a href="r17stat4.html">next: 17·stat4 does it fall off by the same share each step? →</a></p>
+  <div class="tags"><span class="tag stat">17·stat3 · statistics</span></div>
+  <h1>How Does a Points Score Stand In for a Formula?</h1>
+  <p data-pid="f2c284">How does a points score stand in for a formula? A fitted formula with many decimals is hard to use in a field, at a roadside or on a boat. A sum of whole points, or of readings with simple weights, can be written on a card and added in the head, and read straight off as an expected count, a chance or an age. This page builds such sums five ways: points read as a count and checked against what happened, readings in standard scores added with weights of one, fitted weights rounded to whole points, logs of readings with a floor and a cap, and a weighted sum of marked shares that reads an age.</p>
+  <p class="gesture" data-pid="704704">Turn each reading into something that adds: points, a standard score, or a log. Add with simple weights. Read the total off a line or a table fitted beforehand. Then check the card against cases it was not built on, and see what the simplicity cost.</p>
+</header>
+
+<section class="class step" data-step="17stat31">
+  <h2 class="sthead"><span class="stno">17stat31</span>Points Added Up and Read as a Count</h2>
+  <p data-pid="06ce76">Mike clears overgrown gardens. Before he quotes a price he scores a plot on four things: its size (1 to 5 points), how long it was left (1 to 4), the kind of weeds (1 to 4), and how hard the ground is (1 to 3). The sum is his guess of the number of visits the job takes, with no further arithmetic.</p>
+  <p data-pid="71c6ef">From here on, a <i>points card</i> is a list of graded factors whose points are added and the total read directly as an expected count. A card reads well when, plotted against what really happened, the points sit along the line where count equals total: slope 1 through 0 (13stat2).</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>plot</th><th>points</th><th>visits it took</th><th>miss</th></tr>
+    <tr><th>first</th><td>6</td><td>5</td><td>−1</td></tr>
+    <tr><th>second</th><td>8</td><td>9</td><td>1</td></tr>
+    <tr><th>third</th><td>9</td><td>8</td><td>−1</td></tr>
+    <tr><th>fourth</th><td>11</td><td>12</td><td>1</td></tr>
+    <tr><th>fifth</th><td>13</td><td>14</td><td>1</td></tr>
+    <tr><th>sixth</th><td>15</td><td>17</td><td>2</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: checking Mike’s card">
+\text{mean miss} = \tfrac{-1 + 1 - 1 + 1 + 1 + 2}{6} = 0.5 @@ reads a little low
+\text{best line: slope } \approx 1.29 @@ best-line (13stat2)
+\htmlClass{new}{\text{big jobs take more than the points say}} @@ slope above 1
+  </pre>
+  <p data-pid="b9b69d">Points-card technique: <b>add graded points over a few factors and read the sum directly as the expected count; check the card by plotting actual counts against totals, where a mean miss near 0 and a best-line slope near 1 say it reads true, and a slope away from 1 says which end of the scale needs its points changed.</b> Mike adds a point for the largest size grade and checks again on the next season’s jobs.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·stat3.1.1</span><span class="ph understand">understand</span>How is a points card read as an expected count, and what do the mean miss and the slope of actual against total say about it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17stat32">
+  <h2 class="sthead"><span class="stno">17stat32</span>Every Reading Counts Once</h2>
+  <p data-pid="3694ab">Randy wants to guess which allotment plots will give the most tomatoes, from three readings: hours of sun, depth of soil, and shade from trees. They come in different units, so he turns each into a standard score (8stat6): its distance from its mean in spreads.</p>
+  <p data-pid="dbff5f">He could fit a weight for each score from last year’s twelve plots. Or he could give sun and soil a weight of one, and shade a weight of minus one, since more shade means fewer tomatoes, and just add. From here on, a <i>count-once sum</i> adds standard scores with weights of plus or minus one, the sign chosen in advance.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>weights</th><th>tie with yield, last year’s plots</th><th>tie with yield, this year’s plots</th></tr>
+    <tr><th>fitted on last year</th><td>0.80</td><td>0.55</td></tr>
+    <tr><th>count-once</th><td>0.70</td><td>0.62</td></tr>
+  </table></div>
+  <p data-pid="02cf8f">The fitted weights tie best with the data they were fitted on, because they follow its accidents too; on new plots the accidents are different, and the count-once sum ties better. The tie here is 13stat41’s correlation. When the readings each lean the same way on the outcome and on one another, many sets of weights give nearly the same totals, so little is lost by choosing the simplest.</p>
+  <p data-pid="352cae">Count-once technique: <b>turn each reading into a standard score, choose its sign from what is known in advance, and add with weights of one; judge it, and any fitted weights, only by how well it predicts cases it was not built on, where with few cases it often does as well or better.</b> Fitting several weights at once waits for rung 30.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·stat3.2.1</span><span class="ph understand">understand</span>How is a count-once sum built, and why can it predict new cases as well as weights fitted to old ones, or better?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17stat33">
+  <h2 class="sthead"><span class="stno">17stat33</span>Fitted Weights Rounded to Whole Points</h2>
+  <p data-pid="53388c">Claire runs a bus line. A model fitted on thousands of past trips gives the log of the odds (11stat3) that a bus runs late: start at −2.2, add 0.9 for rain, 1.4 for the rush hour, 0.45 for roadworks and 0.5 on a school day. Drivers cannot carry decimals in their heads.</p>
+  <p data-pid="2cc510">Divide every weight by the smallest, 0.45, and round to whole points. Then each point is worth 0.45 on the log-odds, and a total turns back into a chance: odds e to the log-odds (17e), and chance the odds over one plus the odds.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s points">
+\tfrac{0.9}{0.45} = 2,\ \ \tfrac{1.4}{0.45} \approx 3 @@ rain, rush hour
+\tfrac{0.45}{0.45} = 1,\ \ \tfrac{0.5}{0.45} \approx 1 @@ roadworks, school day
+\text{log-odds} \approx -2.2 + 0.45 \times \text{points} @@ 
+\text{chance} = \tfrac{\text{odds}}{1 + \text{odds}} @@ from odds = chance over the rest
+\htmlClass{new}{7 \text{ points: } \tfrac{e^{0.95}}{1 + e^{0.95}} \approx 0.72} @@ the full model gives 0.74
+  </pre>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>points</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr>
+    <tr><th>chance late</th><td>0.10</td><td>0.15</td><td>0.21</td><td>0.30</td><td>0.40</td><td>0.51</td><td>0.62</td><td>0.72</td></tr>
+  </table></div>
+  <p data-pid="26b544">Rounded-points technique: <b>divide each fitted log-odds weight by one chosen unit, round to whole points, and print a table from total points to chance; the card stands in for the model, and the cost of rounding is checked by comparing the two on the same cases.</b> The S-shaped curve that turns log-odds into a chance is studied at rung 26.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·stat3.3.1</span><span class="ph understand">understand</span>How are fitted log-odds weights turned into whole points, and how is a total of points turned back into a chance?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17stat34">
+  <h2 class="sthead"><span class="stno">17stat34</span>Logs With a Floor and a Cap</h2>
+  <p data-pid="69cc2c">Evita ranks a town’s water pipes for replacement. Three readings each multiply the chance of a burst: leaks in the past year, age in decades, and drop in pressure along the pipe. Things that multiply add once logged (17c), so a score fitted beforehand is a weighted sum of logs.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s pipe score">
+S = 4\ln L + 8\ln A + 6\ln P + 5 @@ fitted on past bursts
+  </pre>
+  <p data-pid="3997fd">Two things go wrong with raw logs. A pipe with no leaks has ln 0, which has no value (17a), and a reading below 1 has a negative log that can cancel the others without limit. So each reading is first raised to 1 if it is below 1. And one wild reading could push a score past every other; so the score is cut at 40.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three pipes, floored and capped">
+\text{North: } 3,\ 5,\ 0.5 \to 3,\ 5,\ 1 @@ the drop floored at 1
+4.39 + 12.88 + 0 + 5 \approx 22.3 @@ 
+\text{East: } 0,\ 6,\ 4 \to 1,\ 6,\ 4 @@ no leaks: floored
+0 + 14.33 + 8.32 + 5 \approx 27.7 @@ 
+\htmlClass{new}{\text{West: } 12,\ 8,\ 6:\ 42.3 \to 40} @@ capped
+  </pre>
+  <p data-pid="8da78c">From here on, a <i>log score</i> is a weighted sum of logs of readings, each floored at 1, the total capped. Log-score technique: <b>when readings act by multiplying, score them by a weighted sum of their logs, floor each reading at 1 so no log is negative or undefined, cap the total so one reading cannot run away, and read the score off a table fitted beforehand; rank by the score.</b> Evita replaces West first, then East, then North.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·stat3.4.1</span><span class="ph understand">understand</span>Why does a weighted sum of logs suit readings that act by multiplying, and what do the floor on each reading and the cap on the total protect against?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17stat35">
+  <h2 class="sthead"><span class="stno">17stat35</span>A Clock Read From Marked Sites</h2>
+  <p data-pid="df968a">Claire studies humpback whales, whose ages are hard to tell by looking. A small skin sample can be taken from a passing whale. At certain sites along the DNA in its cells, some copies carry a small chemical mark and some do not, and at a few chosen sites the marked share drifts steadily with age: up at some sites, down at others.</p>
+  <p data-pid="447147">From here on, a <i>mark clock</i> is a weighted sum of the marked shares at chosen sites, plus a constant, fitted beforehand to animals of known age, so that it reads an age. Real clocks use tens to a few hundred sites; here, three.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a three-site clock">
+\text{age} \approx 2 + 60\,s_1 - 40\,s_2 + 25\,s_3 @@ fitted on whales of known age
+s = 0.55,\ 0.30,\ 0.20 @@ one whale’s marked shares
+2 + 33 - 12 + 5 = 28 @@ 
+\htmlClass{new}{\text{known age } 25:\ \text{runs } 3 \text{ years ahead}} @@ the gap
+  </pre>
+  <p data-pid="e5d009">For a whale first photographed as a calf, the clock’s reading can be set beside its true age, and the gap is itself a result: whether some groups of animals run ahead of their years, and why, is a question about their lives. For a whale of unknown age the clock is the estimate, give or take its typical miss on whales of known age.</p>
+  <p data-pid="df4019">Mark-clock technique: <b>measure the marked share at chosen sites, add them with weights fitted beforehand to cases of known age, and read off an age; report it with the clock’s typical miss on known cases, and where the true age is known, the gap between the two is the finding.</b> A one-site clock is a straight line (13stat2); choosing among many sites and fitting all the weights waits for rung 30.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·stat3.5.1</span><span class="ph understand">understand</span>How does a weighted sum of marked shares read an age, and what does the gap between that reading and a known age measure?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17stat36">
+  <h2 class="sthead"><span class="stno">17stat36</span>Moves to Watch Out For</h2>
+  <p data-pid="77571a">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the card fits its own cases, so it is right}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; judge a card only on cases it was not built on (17stat32)
+\text{mean miss } 0, \text{ so the card reads true}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the slope of actual against total must also be near 1 (17stat31)
+\text{fitted weights always beat weights of one}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; on new cases, with few cases to fit on, weights of one often do as well or better (17stat32)
+\text{add the points straight to the chance}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; points add on the log-odds; the chance comes from a table or from odds over one plus odds (17stat33)
+\ln 0 \text{ for a pipe with no leaks}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; floor each reading at 1 before taking its log (17stat34)
+\text{clock age} = \text{true age}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a clock reads with a typical miss, and where the true age is known the gap is the finding (17stat35)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·stat3.6.1</span><span class="ph understand">understand</span>Which move above trusts a card because it fits the cases it was built on, and what test should it face instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·stat3.7.1</span><span class="tagq">do</span>Make a points card of your own for a household job, score a few past cases with it, and check it by the mean miss and the slope of actual against total.</div>
+  <div class="chq"><span class="chid">17·stat3.7.2</span><span class="tagq">make</span>Take a fitted log-odds model of your own with four yes-or-no factors, round it to whole points with two different units, and say which unit loses less.</div>
+  <div class="chq"><span class="chid">17·stat3.7.3</span><span class="tagq">converse</span>Weights of one predict new cases well when the readings lean the same way. Decide whether a sum that predicts new cases well must have readings that lean the same way, and give a reason or an example.</div>
+  <div class="chq"><span class="chid">17·stat3.7.4</span><span class="tagq">edge</span>Say what a log score does to two cases whose readings all sit below the floor, whether the floor makes them tie, and whether that matters for ranking.</div>
+  <div class="chq"><span class="chid">17·stat3.7.5</span><span class="tagq">open</span>Mark clocks fitted on one kind of animal often read poorly on another. Say what you would measure to decide whether one clock could be built to read across many kinds.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17stat2.html">← 17·stat2 · why measure on a log scale?</a><a href="r17stat4.html">17·stat4 · does it fall off by the same share each step? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="7ca166">A count-once sum is a <b>unit-weighted regression</b>, also called an <b>improper linear model</b>; a model with fitted weights tested on new cases is tested <b>out of sample</b>, and following the accidents of the old cases is <b>overfitting</b>. Points cards and rounded points are <b>scoring systems</b> or <b>point scores</b>; the weights rounded are <b>regression coefficients</b> on the <b>log-odds</b>, or <b>logit</b>. Raising a reading to a floor and cutting a total at a cap is <b>clamping</b> or <b>truncation</b>. A mark clock is an <b>epigenetic clock</b>: the marks are <b>DNA methylation</b> at <b>CpG sites</b>, the reading is the <b>epigenetic age</b>, and the gap is <b>epigenetic age acceleration</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="b36758">Samuel Wilks showed in 1938 that when readings are tied together, different weights give nearly the same totals. Howard Wainer argued in 1976 that equal weights lose little, and Robyn Dawes in 1979, in “The robust beauty of improper linear models”, that unit weights often beat expert judgement and hold up out of sample. Steve Horvath published a clock of 353 sites in 2013, the same year as Gregory Hannum’s of 71 sites; Andrea Polanowski and colleagues built one for humpback whales from skin samples in 2014.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

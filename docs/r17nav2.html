@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·nav2 · How Does Air Change as You Climb?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17nav.html">← 17·nav how much fuel does a rocket need?</a><a href="r17nav3.html">next: 17·nav3 what do weather scales and indices measure? →</a></p>
+  <div class="tags"><span class="tag nav">17·nav2 · navigation</span></div>
+  <h1>How Does Air Change as You Climb?</h1>
+  <p data-pid="d9744a">How does air change as you climb? A barometer carried up a mountain falls, a station on a hill reads lower than one on the shore, a breeze comes in off the sea on a hot afternoon, the air a satellite flies through is not the air we breathe, and the wind at a masthead is stronger than at the deck. This page builds the fall of pressure with height from 17f’s slope-in-proportion, uses it to compare stations and columns of air, sorts the gases of the upper air by their own rates, and finds the wind’s log law with height from 17a’s log as an area.</p>
+  <p class="gesture" data-pid="793962">A slab of air weighs on everything below it, and its weight is in proportion to the pressure there, so pressure has a slope in proportion to itself and falls by equal factors for equal climbs. Compare two places by asking what their columns weigh. For the wind, ask what eddies carry up and down, and integrate one over the height.</p>
+</header>
+
+<section class="class step" data-step="17nav21">
+  <h2 class="sthead"><span class="stno">17nav21</span>Pressure Falls by Equal Factors</h2>
+  <p data-pid="0fa41b">Evita drives up a mountain road with the barometer on her phone. It reads 1013 hPa at the shore, about 900 hPa at 1000 m and about 710 hPa at 3000 m. The second thousand metres and the third each multiply the reading by about the same factor as the first: equal steps, equal factors (17j1).</p>
+  <p data-pid="64072d">Why: pressure is the weight of the air above, per square metre (16nav24). Climb a little, dz, and you leave below you a slab weighing ρg dz on each square metre. By the gas law (9chem3), air’s density is ρ = p/(RT), with R = 287 J per kg per K for air. So the slab’s weight is in proportion to the pressure itself.</p>
+  <pre class="lines" data-k="ember" data-label="this page: pressure with height">
+\tfrac{dp}{dz} = -\rho g @@ the slab’s weight
+\rho = \tfrac{p}{RT} @@ the gas law (9chem3)
+\tfrac{dp}{dz} = -\tfrac{p}{H},\quad H = \tfrac{RT}{g} @@ slope in proportion
+\htmlClass{new}{p = p_0\,e^{-z/H}} @@ proportional slope (17f)
+  </pre>
+  <p data-pid="4156e5">From here on, the <i>e-fold height</i> H is RT/g: the climb over which pressure falls by the factor e. At 15 °C, 288 K, it is about 8.4 km, so the 1000 m climb multiplies the pressure by e to the power −1/8.4, about 0.89.</p>
+<div class="eqline c6" data-tex="H = \tfrac{287 \times 288}{9.8} \approx 8.4 \text{ km}"></div>
+  <p data-pid="ee5e2e">Pressure-height technique: <b>in air at a steady temperature T, pressure falls by the same factor for every equal climb, p = p₀e^{−z/H} with H = RT/g; so the climb between two pressures is H ln(p₁/p₂).</b> Real air cools as it rises, so T is taken as the column’s average; colder air has a smaller H and its pressure falls faster.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·nav2.1.1</span><span class="ph understand">understand</span>Why does pressure fall by equal factors, not equal amounts, for equal climbs, and what sets the climb for one factor of e?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17nav22">
+  <h2 class="sthead"><span class="stno">17nav22</span>Reducing Station Pressure to Sea Level</h2>
+  <p data-pid="87e075">A weather station in a hill town at 500 m reads 955 hPa at 15 °C. A station on the coast reads 1011 hPa. Is the hill town under higher pressure or lower? The raw readings cannot say: the hill station simply has 500 m less air above it.</p>
+  <p data-pid="28817e">Imagine the column of air continued down from the station to sea level, and add its weight. Its temperature is a guess: the station’s temperature, warmed by half the usual cooling rate of 6.5 K a kilometre times the height, as if the column were real air.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the hill station, 500 m">
+\bar T = 288.15 + 0.0065 \times 250 \approx 289.8 \text{ K} @@ the column’s average
+H = \tfrac{287 \times 289.8}{9.81} \approx 8480 \text{ m} @@ 
+p_0 = 955\, e^{500/8480} @@ pressure-height, run downward
+\htmlClass{new}{= 955 \times 1.061 \approx 1013 \text{ hPa}} @@ higher than the coast
+  </pre>
+  <p data-pid="e68f0c">The hill town is under slightly higher pressure than the coast. Near sea level, footing 1 gives a quick rule: H over 1013 is about 8 m for each hectopascal.</p>
+  <p data-pid="6e32c1">Sea-level technique: <b>to compare stations at different heights, add the weight of an imagined column from each station down to sea level: multiply the station’s pressure by e^{h/H}, with H from the column’s assumed average temperature.</b> The guess is the weak point. Over a high plateau on a cold night the imagined column is very cold, very heavy, and the map can show a high that the air does not feel; forecasters read pressure over mountains with care.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·nav2.2.1</span><span class="ph understand">understand</span>Why must a station’s pressure be reduced to sea level before it goes on a map, and what guess does the reduction rest on?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17nav23">
+  <h2 class="sthead"><span class="stno">17nav23</span>Two Columns: the Sea Breeze</h2>
+  <p data-pid="bbcff7">Claire runs a sailing school on a sunny coast. At dawn the air over land and sea is calm and the pressure at the ground is 1000 hPa on both sides. By noon the land has warmed the air above it to 20 °C, while the air over the sea stays at 15 °C. Early in the afternoon a breeze sets in from the sea.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the two columns at 1000 m">
+\text{sea, 288 K: } 1000\,e^{-1000/8430} \approx 888.1 @@ hPa
+\text{land, 293 K: } 1000\,e^{-1000/8580} \approx 889.9 @@ hPa
+\htmlClass{new}{\text{aloft: land higher by } 1.8 \text{ hPa}} @@ the warm column is taller
+  </pre>
+  <p data-pid="77c89e">Aloft, air flows from higher pressure to lower, from over the land out over the sea. Air leaving the land column lowers its weight, so pressure at the ground over land falls; air piling up over the sea raises it there. At the ground the push now runs from sea to land: the sea breeze. Air rises over the land and sinks over the sea, and the loop closes.</p>
+  <p data-pid="916c35">How strong? The difference at the ground is part of the difference aloft, about 1 hPa, 100 Pa. If all of that push became speed, ½ρv² would equal it, 14nav3’s push of stopped air read backwards. Friction with the ground and the earth’s turning hold real sea breezes to about 3 to 8 m/s. At night the land cools below the sea, every step reverses, and a weaker land breeze blows out to sea.</p>
+<div class="eqline c6" data-tex="v \le \sqrt{2\Delta p/\rho} = \sqrt{200/1.2} \approx 13 \text{ m/s}"></div>
+  <p data-pid="26635f">Two-column technique: <b>a warmer column has a larger e-fold height, so its pressure falls more slowly with height; at equal pressure at the ground it holds higher pressure aloft, air flows aloft from warm to cold, and the flow at the ground runs from cold to warm, reversing when the warmer side changes.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·nav2.3.1</span><span class="ph understand">understand</span>Why does a warmer column of air hold higher pressure aloft, and how does that turn into a wind at the ground from the cooler side?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17nav24">
+  <h2 class="sthead"><span class="stno">17nav24</span>Mixed Below, Sorted Above</h2>
+  <p data-pid="16425b">A satellite at 400 km flies through air made mostly of single oxygen atoms, not the nitrogen molecules of the air at the ground. Below about 100 km, eddies stir the air faster than any gas can settle, so every gas keeps the same share, and the whole air has one e-fold height, worked with the average mass of air.</p>
+  <p data-pid="4e1f12">Above, the air is so thin that each gas settles by its own weight faster than stirring can mix it. Each then falls off with its own e-fold height, H = RT/(Mg), where M is the mass of a mole in kg and R = 8.314 per mole; light gases thin out slowly. From here on, the <i>stirring ceiling</i> is the height, about 100 km, above which each gas keeps its own e-fold height.</p>
+  <pre class="lines" data-k="ember" data-label="this page: e-fold heights at 1000 K, g ≈ 9.0">
+\text{N}_2:\ \tfrac{8.314 \times 1000}{0.028 \times 9.0} \approx 33 \text{ km} @@ 
+\text{O}: \approx 58 \text{ km},\quad \text{He}: \approx 231 \text{ km} @@ 
+\text{H}: \approx 924 \text{ km} @@ the lightest thins slowest
+  </pre>
+  <p data-pid="21ffff">Suppose at 150 km there are twice as many nitrogen molecules as oxygen atoms. Their ratio shrinks by the factor e every time the climb grows by one over the difference of their one-over-H. They are equal when that ratio has fallen to 1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: where each gas takes over">
+2\,e^{-z(1/33 - 1/58)} = 1 @@ z above 150 km
+z = \tfrac{\ln 2}{1/33 - 1/58} \approx 53 \text{ km} @@ O leads above about 200 km
+\tfrac{\ln 1000}{1/58 - 1/231} \approx 530 \text{ km} @@ 1000 O per He at 200 km
+\htmlClass{new}{\tfrac{\ln 10}{1/231 - 1/924} \approx 710 \text{ km}} @@ 10 He per H at 700 km
+  </pre>
+  <p data-pid="4ff986">Sorting technique: <b>below the stirring ceiling all gases share one e-fold height; above it each has its own, RT/(Mg), and two gases whose counts are in the ratio r at one height become equal after a further climb of ln r over the difference of their one-over-H, the lighter leading above.</b> So oxygen atoms lead from about 200 km, helium from about 700 km and hydrogen from about 1400 km. The upper air’s temperature swings with the sun and g weakens with height, which moves these heights; the method stays.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·nav2.4.1</span><span class="ph understand">understand</span>Why does each gas thin out at its own rate above a certain height but not below, and how do you find where a lighter gas overtakes a heavier one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17nav25">
+  <h2 class="sthead"><span class="stno">17nav25</span>Wind From the Water to the Masthead</h2>
+  <p data-pid="dc6feb">The forecast gives the wind at 10 m over open sea: 12 knots. Sarah’s dinghy carries its sail at about 2 m; the masthead of Randy’s yacht is at 30 m. Drag on the water slows the air near it, so the wind grows with height, quickly near the surface and slowly higher up.</p>
+  <p data-pid="c3b9fc">Measured over flat water, the speed gains equal amounts for equal factors of height: from 1 m to 10 m it gains as much as from 10 m to 100 m. That is a log. From here on, a surface’s <i>still height</i> z₀ is the height where the fitted log line reaches zero speed: about 0.0002 m over open sea, a few centimetres over short grass, near a metre over a town.</p>
+  <pre class="lines" data-k="ember" data-label="this page: open sea, z₀ = 0.0002 m">
+\tfrac{u(z)}{u(10)} = \tfrac{\ln(z/z_0)}{\ln(10/z_0)} @@ the log law
+2 \text{ m: } \tfrac{\ln 10\,000}{\ln 50\,000} \approx 0.85 @@ about 10 knots
+\htmlClass{new}{30 \text{ m: } \tfrac{\ln 150\,000}{\ln 50\,000} \approx 1.10} @@ about 13 knots
+  </pre>
+  <p data-pid="5fc503">A cruder rule uses one power: u(z) = u(10)(z/10)^{1/7}. The power one seventh fits open land; over smooth sea it gives too much at the masthead, and a smaller power, about one ninth, comes closer.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the same masthead by powers">
+3^{1/7} \approx 1.17,\quad 3^{1/9} \approx 1.13 @@ against 1.10 by the log
+  </pre>
+  <p data-pid="69833c">Wind-height technique: <b>near the surface, in steadily stirred air, wind speed grows with the log of height: the speeds at two heights are in the ratio of ln(z/z₀) at each, where z₀ is the surface’s still height; a single power of height is a rougher fit, with a power that depends on the surface.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·nav2.5.1</span><span class="ph understand">understand</span>Why does wind speed gain the same amount for every equal factor of height, and what does a surface’s still height set?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17nav26">
+  <h2 class="sthead"><span class="stno">17nav26</span>Why a Log: Blobs That Carry Their Speed</h2>
+  <p data-pid="294d23">Footing 5’s log was a measurement over the sea. To see where it comes from, picture the air over the water as blobs jumping up and down. A blob from below carries its slower speed up a distance before it mixes in; a blob from above carries faster speed down. The two together pass drag downward, layer to layer, to the water.</p>
+  <p data-pid="c4881e">From here on, a blob’s <i>carry distance</i> ℓ is how far it travels before mixing. Near the surface a blob cannot jump farther than its height allows, so ℓ = κz, with κ about 0.4. A blob arrives differing in speed by ℓ du/dz, and it moves up or down at about that speed, so the drag on each square metre is ρ(ℓ du/dz)².</p>
+  <pre class="lines" data-k="ember" data-label="this page: from blobs to a log">
+\tau = \rho\,\ell^2 \big(\tfrac{du}{dz}\big)^2 @@ drag passed down
+\tau = \rho\,u_*^2 \text{ at every low height} @@ the drag speed
+\tfrac{du}{dz} = \tfrac{u_*}{\kappa z} @@ with ℓ = κz
+\htmlClass{new}{u = \tfrac{u_*}{\kappa} \ln \tfrac{z}{z_0}} @@ ln is the area under 1/z (17a, 17b)
+  </pre>
+  <p data-pid="15e16b">In the lowest tens of metres, the drag the water takes is passed through every layer unchanged; write it ρu*², where u* is the <i>drag speed</i>. For 12 knots, 6.2 m/s, at 10 m over the sea, the drag speed is about 0.23 m/s, and the drag about 1.2 × 0.23², near 0.06 N on each square metre of sea.</p>
+<div class="eqline c6" data-tex="u_* = \tfrac{0.4 \times 6.2}{\ln 50\,000} \approx 0.23 \text{ m/s}"></div>
+  <p data-pid="53429d">Carry-distance technique: <b>if eddies carry speed a distance in proportion to height, and the drag passed down is the same at every low height, the slope of speed with height is the drag speed over κz, and the speed is the drag speed over κ times ln(z/z₀).</b> Where warm water stirs the air harder, or a cold sea holds it still, the carry distance changes and the measured profile bends away from the log.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·nav2.6.1</span><span class="ph understand">understand</span>What two assumptions about eddies near the surface turn the drag passed down into a log law of wind with height?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17nav27">
+  <h2 class="sthead"><span class="stno">17nav27</span>Moves to Watch Out For</h2>
+  <p data-pid="e09a6e">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+p = p_0 - kz\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; pressure falls by equal factors, not equal amounts: each slab’s weight shrinks with the pressure above it (17nav21)
+\text{compare raw station readings}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a high station has less air above it; reduce both to sea level first (17nav22)
+\text{warm land, so lower pressure all the way up}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the warm column holds higher pressure aloft; only at the ground does its pressure fall, once air flows out above (17nav23)
+\text{nitrogen leads at every height}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; above the stirring ceiling each gas has its own e-fold height, and the lighter ones overtake (17nav24)
+u(30) = 3\,u(10)\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; speed grows with the log of height, not in proportion to it (17nav25)
+\ell \text{ the same at every height}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a fixed carry distance gives speed growing in a straight line with height, not a log; near the surface it grows with height (17nav26)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·nav2.7.1</span><span class="ph understand">understand</span>Which move above treats pressure as falling by equal amounts for equal climbs, and what does the weight of a thin slab say instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·nav2.8.1</span><span class="tagq">do</span>Find the e-fold height of air at the coldest temperature you have felt outdoors, and the climb over which pressure halves in such air.</div>
+  <div class="chq"><span class="chid">17·nav2.8.2</span><span class="tagq">make</span>Make up two stations at different heights whose raw readings say one is under higher pressure and whose readings reduced to sea level say the other is.</div>
+  <div class="chq"><span class="chid">17·nav2.8.3</span><span class="tagq">converse</span>A warmer column holds higher pressure aloft when the pressures at the ground are equal. Decide whether higher pressure aloft over a place means its column is warmer, and say what else could make it so.</div>
+  <div class="chq"><span class="chid">17·nav2.8.4</span><span class="tagq">edge</span>Say what would happen to the sorting of gases above the stirring ceiling if the upper air were as cold as the air at the ground, and whether the heights where the lighter gases take over would rise or fall.</div>
+  <div class="chq"><span class="chid">17·nav2.8.5</span><span class="tagq">open</span>The log law assumes air neither stirred by warm water nor held still by a cold one. Say what you would measure over a cold sea under warm air to find how far, and which way, the profile bends.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17nav.html">← 17·nav · how much fuel does a rocket need?</a><a href="r17nav3.html">17·nav3 · what do weather scales and indices measure? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="072c8a">The pressure-height law is the <b>barometric formula</b>, and the climb between two pressures with an average temperature is the <b>hypsometric equation</b>; the e-fold height is the <b>scale height</b>. Footing 2 is <b>reduction of station pressure to mean sea level</b>; the result with the real temperature is called <b>QFF</b>, and the one with a standard atmosphere, set on aircraft altimeters, <b>QNH</b>. Footing 3 is the <b>sea breeze</b> and <b>land breeze</b>, a <b>thermal circulation</b>. The stirring ceiling is the <b>turbopause</b> (or homopause), with the <b>homosphere</b> below and the <b>heterosphere</b> above. The still height is the <b>roughness length</b>, the drag speed the <b>friction velocity</b>, κ the <b>von Kármán constant</b>; the log law is the <b>log wind profile</b> (the <b>law of the wall</b>), the one-power rule the <b>wind profile power law</b> with its <b>Hellmann exponent</b>, and the carry distance the <b>mixing length</b>, in Prandtl’s <b>mixing length model</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="fc4292">Florin Périer carried a barometer up the Puy de Dôme in 1648 at Blaise Pascal’s request and found it fell with height. Edmond Halley gave the logarithmic rule between height and pressure in 1686, and Pierre-Simon Laplace refined it with temperature early in the nineteenth century. Ludwig Prandtl proposed the mixing length in 1925, and Theodore von Kármán gave the log profile with its constant in 1930. Gustav Hellmann fitted the power law to wind measured on towers in 1915.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>21·math9 · Which Substitution Cracks This Integral?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r21math8.html">← 21·math8 which extra line cracks a geometry puzzle?</a><a href="r21math10.html">next: 21·math10 why does a coin rolled round another turn twice? →</a></p>
+  <div class="tags"><span class="tag math">21·math9 · mathematics</span></div>
+  <h1>Which Substitution Cracks This Integral?</h1>
+  <p data-pid="6b8f0b">Which substitution cracks this integral? 21n traded a root for the circle’s coordinates, and 16h chose between substitution and parts by the signs in the integrand. This page gives sharper rules: three lines that clear the square root of any quadratic, a table that runs parts again and again without losing a sign, one swap that integrates the undoing of a function, and three symmetry tests that pick the substitution for a quotient built from sin and cos.</p>
+  <p class="gesture" data-pid="9a55cb">A good substitution is chosen by looking, not by luck. Ask what the integrand keeps: a quadratic under a root, a factor whose slopes die out, a function that is the undoing of one you can integrate, a symmetry of sin and cos. Each answer names its substitution, and each substitution ends in a quotient of polynomials or in the table.</p>
+</header>
+
+<section class="class step" data-step="21math91">
+  <h2 class="sthead"><span class="stno">21math91</span>Clearing a Root by a Line</h2>
+  <p data-pid="118857">Sarah’s playground slide follows y = x²/2 for x from 0 to 1, in metres. Its length is ∫₀¹ √(1 + x²) dx (18i5). The sine trade of 21n3 needs 1 − x² under the root, and the tan trade of 21n4 leads to a harder integral. Sarah clears the root another way: she sets √(x² + 1) = t − x, so that squaring cancels the x² on both sides.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the slide’s length">
+x^2 + 1 = t^2 - 2tx + x^2,\ \ x = \tfrac{t^2 - 1}{2t} @@ square; the x² cancel
+\sqrt{x^2 + 1} = t - x = \tfrac{t^2 + 1}{2t} @@ 
+dx = \tfrac{t^2 + 1}{2t^2}\,dt @@ quotient technique (13i3)
+\sqrt{x^2 + 1}\,dx = \big(\tfrac{t}{4} + \tfrac{1}{2t} + \tfrac{1}{4t^3}\big)dt @@ multiply and split
+= \tfrac{t^2}{8} + \tfrac12\ln t - \tfrac{1}{8t^2} + C @@ the table; ln (17b)
+x:\ 0 \to 1,\ \ t:\ 1 \to 1 + \sqrt2 @@ t = x + √(x² + 1)
+\htmlClass{new}{\tfrac{\sqrt2}{2} + \tfrac12\ln(1 + \sqrt2) \approx 1.148\ \text{m}} @@ t² − 1/t² = 4√2 at the top end
+  </pre>
+  <p data-pid="cea7ae">Moving-line technique: <b>to clear √(ax² + bx + c) from a quotient of polynomials in x and that root, set the root equal to an expression straight in x with a new letter t, chosen so that squaring cancels x²: t − √a x when a > 0, xt + √c when c > 0, or (x − α)t when α is a root of the quadratic; then x, the root and dx are quotients of polynomials in t, and partial fractions (17k) with the table finish.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: x in t, for each choice">
+\sqrt{ax^2 + bx + c} = t - \sqrt a\,x:\ \ x = \tfrac{t^2 - c}{b + 2\sqrt a\,t} @@ a > 0
+\sqrt{ax^2 + bx + c} = xt + \sqrt c:\ \ x = \tfrac{2\sqrt c\,t - b}{a - t^2} @@ c > 0
+\htmlClass{new}{\sqrt{a(x - \alpha)(x - \beta)} = (x - \alpha)t:\ \ x = \tfrac{a\beta - \alpha t^2}{a - t^2}} @@ a real root α
+  </pre>
+  <p data-pid="b83f34">Why it works: y² = ax² + bx + c is a conic (18h3). Each choice is a line through a point of it, or parallel to one of its asymptotes y = ±√a x, with t setting the line’s slope or its height; such a line meets the conic just once more, at a point whose coordinates are fractions in t. When a < 0, as under a circle’s root, the root is real only between two roots of the quadratic, so the third choice is always there to use.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·math9.1.1</span><span class="ph understand">understand</span>How does setting the root of a quadratic equal to a line in the new letter clear the root, and which of the three lines applies to which quadratic?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21math92">
+  <h2 class="sthead"><span class="stno">21math92</span>Parts Run as a Table</h2>
+  <p data-pid="85f7de">A passing shower fills Joy’s rain barrel at t² e<sup>−t</sup> litres a minute, t minutes after it starts: a slow start, a peak, and a long tail. The total is ∫₀<sup>∞</sup> t² e<sup>−t</sup> dt. Parts twice would do it (16h3); Joy keeps the bookkeeping in a table instead.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>sign</th><th>slopes of t²</th><th>undoings of e<sup>−t</sup></th></tr>
+    <tr><th>+</th><td>t²</td><td>e<sup>−t</sup></td></tr>
+    <tr><th>−</th><td>2t</td><td>−e<sup>−t</sup></td></tr>
+    <tr><th>+</th><td>2</td><td>e<sup>−t</sup></td></tr>
+    <tr><th></th><td>0</td><td>−e<sup>−t</sup></td></tr>
+  </table></div>
+  <p data-pid="8299e2">Each term of the answer is a slope from the left column times the undoing one row lower on the right, with the sign of its row. The run stops when the left column reaches 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the shower’s total">
+\int t^2 e^{-t}\,dt = -t^2e^{-t} - 2te^{-t} - 2e^{-t} + C @@ the three diagonals
+= -e^{-t}(t^2 + 2t + 2) + C @@ 
+\htmlClass{new}{\int_0^\infty t^2 e^{-t}\,dt = 0 - (-2) = 2\ \text{litres}} @@ exponentials outrun powers (17i3); out to forever (16i)
+  </pre>
+  <p data-pid="7f5e4a">Table technique: <b>to integrate f times g, list f and its slopes down one column and g and its undoings down the other; the answer is the sum of each slope times the undoing one row lower, with signs +, −, +, … in turn, since each row is one use of parts (16e1) and each use brings a minus; if the slopes never reach 0, stop at a row whose product is a multiple of the starting integrand and collect it, as 16h4 did.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: a run that never reaches 0">
+I = \int e^x\sin x\,dx = e^x\sin x - e^x\cos x - \int e^x\sin x\,dx @@ rows sin x, cos x, −sin x against eˣ
+2I = e^x(\sin x - \cos x) @@ the last row is −I: collect
+\htmlClass{new}{I = \tfrac12 e^x(\sin x - \cos x) + C} @@ check by its slope
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·math9.2.1</span><span class="ph understand">understand</span>How does the table keep track of repeated parts, why do its signs take turns, and when does it stop?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21math93">
+  <h2 class="sthead"><span class="stno">21math93</span>The Area Under an Undoing</h2>
+  <p data-pid="3a91ae">Terry’s water trough has a cross section shaped like y = x², in decimetres, and he fills it to a depth h. At height y the water is 2√y wide, so its cross section has area ∫₀ʰ 2√y dy. Square root is the undoing of squaring, and squaring Terry can integrate at once.</p>
+  <p data-pid="98863d">Draw the box from (0, 0) to (√h, h). The curve y = x² splits it into the area under the curve and the area beside it, between the curve and the upright axis. The area beside is the integral of the undoing. The two fill the box.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s trough">
+\int_0^h \sqrt y\,dy = \sqrt h \cdot h - \int_0^{\sqrt h} x^2\,dx @@ box less the area under
+= h^{3/2} - \tfrac13 h^{3/2} = \tfrac23 h^{3/2} @@ power for areas
+\htmlClass{new}{\text{water} = 2 \cdot \tfrac23 h^{3/2} = \tfrac43 h^{3/2}} @@ h = 4 dm: 32/3 ≈ 10.7 dm²
+  </pre>
+  <p data-pid="ba661b">Undoing-area technique: <b>if f is continuous and keeps order on an interval, with undoing f⁻¹, and F′ = f, then ∫ f⁻¹(y) dy = y f⁻¹(y) − F(f⁻¹(y)) + C.</b> Put y = f(x) (16d): the integral becomes ∫ x f′(x) dx, and parts (16e1) gives x f(x) − F(x). The picture is 16e7’s parts without slopes, with the box’s corner at the ends.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three undoings, one swap each">
+\int \ln y\,dy = y\ln y - y + C @@ f = exp, F = exp (17f)
+\int \arcsin y\,dy = y\arcsin y + \sqrt{1 - y^2} + C @@ f = sin, F = −cos; cos(arcsin y) = √(1 − y²)
+\htmlClass{new}{\int \arctan y\,dy = y\arctan y - \tfrac12\ln(1 + y^2) + C} @@ f = tan, F = −ln |cos| (21n1)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·math9.3.1</span><span class="ph understand">understand</span>How does the area under the undoing of a function follow from the area under the function, and what picture shows it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21math94">
+  <h2 class="sthead"><span class="stno">21math94</span>Reading the Symmetry First</h2>
+  <p data-pid="58db94">Gomez runs laps of a round track of radius 1 hectometre. Downhill on one side he is fast, uphill on the other slow: at turn θ his speed is 2 + cos θ hectometres a minute. A short stretch dθ of track takes dθ/(2 + cos θ) minutes, so a lap takes ∫₀<sup>2π</sup> dθ/(2 + cos θ).</p>
+  <p data-pid="3df718">From here on, the <i>form</i> of an integral is its integrand together with its dθ. Swapping θ for −θ or for π − θ flips the sign of dθ; swapping θ for π + θ leaves it alone. Test Gomez’s form under all three.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Gomez’s lap">
+\theta \to -\theta,\ \pi - \theta,\ \pi + \theta:\ \text{none keeps the form} @@ cos θ or dθ changes sign
+t = \tan\tfrac{\theta}{2}:\ \ \cos\theta = \tfrac{1 - t^2}{1 + t^2},\ \ d\theta = \tfrac{2\,dt}{1 + t^2} @@ doubles (21d4) with 21c4; arctan’s slope (21m3)
+\tfrac{d\theta}{2 + \cos\theta} = \tfrac{2\,dt}{3 + t^2} @@ 
+\int_0^{\pi} = \tfrac{2}{\sqrt3}\arctan\tfrac{t}{\sqrt3}\Big|_0^{\infty} = \tfrac{\pi}{\sqrt3} @@ tan trade (21n4); t runs off as θ nears π
+\htmlClass{new}{\text{lap} = \tfrac{2\pi}{\sqrt3} \approx 3.63\ \text{min}} @@ the second half matches the first (21e1)
+  </pre>
+  <p data-pid="32fe6e">Symmetry-test technique: <b>for a quotient of polynomials in sin θ and cos θ, test the form: if θ → −θ leaves it unchanged, put u = cos θ; if θ → π − θ does, put u = sin θ; if θ → π + θ does, put u = tan θ; if none does, put t = tan(θ/2). Each choice turns the form into a quotient of polynomials in the new letter.</b></p>
+  <p data-pid="03525a">Why the first test works: if the form is unchanged by θ → −θ, the integrand is odd, so it is sin θ times something even in sin θ, which is a function of sin² θ = 1 − cos² θ and cos θ alone; with u = cos θ, sin θ dθ is −du. That is 21n2’s odd power: the form sin³ θ dθ passes the first test. The second test is the first with sin and cos swapped. If the form passes the third, it is a function of tan θ and cos² θ = 1/(1 + tan² θ) (21c4), and dθ = du/(1 + u²).</p>
+  <pre class="lines" data-k="ember" data-label="this page: a form that passes the third test">
+\tfrac{d\theta}{1 + \sin^2\theta}:\ \ \theta \to \pi + \theta \text{ keeps it} @@ sin² and dθ both kept
+u = \tan\theta:\ \ \sin^2\theta = \tfrac{u^2}{1 + u^2},\ \ d\theta = \tfrac{du}{1 + u^2} @@ 21c4, 21m3
+\htmlClass{new}{\int \tfrac{du}{1 + 2u^2} = \tfrac{1}{\sqrt2}\arctan(\sqrt2\,u) + C} @@ tan trade (21n4)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·math9.4.1</span><span class="ph understand">understand</span>What are the three symmetry tests for a form built from sine and cosine, which substitution does each one choose, and what is used when none passes?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21math95">
+  <h2 class="sthead"><span class="stno">21math95</span>Moves to Watch Out For</h2>
+  <p data-pid="22729f">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{substitute } t,\ \text{keep the old ends}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the ends move with the letter: x from 0 to 1 is t from 1 to 1 + √2 (21math91)
+\text{table: every diagonal with a plus}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; each row is one use of parts, and each brings a minus (21math92)
+\int f^{-1} = \tfrac{1}{F}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the undoing is not the reciprocal: y f⁻¹(y) − F(f⁻¹(y)) (21math93)
+\text{test } f(-\theta) = f(\theta) \text{ and forget } d\theta\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; dθ flips under the first two swaps; test the whole form (21math94)
+t = \tan\tfrac{\theta}{2} \text{ over a whole lap at once}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; t runs off as θ nears π; split the lap there (21math94)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·math9.5.1</span><span class="ph understand">understand</span>Which move above tests a swap on the integrand alone, and what does the forgotten part of the form do under that swap?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">21·math9.6.1</span><span class="tagq">do</span>Find the length of an arc of a parabola of your choice with the first moving-line substitution, and check it against a strip sum.</div>
+  <div class="chq"><span class="chid">21·math9.6.2</span><span class="tagq">make</span>Make an integral of a polynomial times a sine whose table needs exactly four rows, run the table, and check the answer by its slope.</div>
+  <div class="chq"><span class="chid">21·math9.6.3</span><span class="tagq">converse</span>The undoing-area technique finds the integral of an undoing from the integral of the function. Turn it round: find an integral of a function from a known integral of its undoing, and say what the function must do for the swap to hold.</div>
+  <div class="chq"><span class="chid">21·math9.6.4</span><span class="tagq">edge</span>Find what the moving-line substitutions do when the quadratic under the root is a perfect square, and say which of the three choices then breaks and why.</div>
+  <div class="chq"><span class="chid">21·math9.6.5</span><span class="tagq">open</span>The half-arc letter always works, but its polynomials can grow large. Propose a rule, like the symmetry tests, for picking the cheapest substitution for integrals built from roots of quadratics, say what “cheapest” should mean, and test your rule on two integrals.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r21math8.html">← 21·math8 · which extra line cracks a geometry puzzle?</a><a href="r21math10.html">21·math10 · why does a coin rolled round another turn twice? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="58a226">The moving-line substitutions are <b>Euler substitutions</b>, often numbered first, second and third in the order given here. The table is <b>tabular integration</b>, also called the <b>DI method</b>, a form of <b>integration by parts</b>. The undoing-area technique is the <b>integral of inverse functions</b>. The symmetry tests are <b>Bioche’s rules</b>, the form is a <b>differential form</b>, and t = tan(θ/2) is the <b>Weierstrass substitution</b>, also called the <b>tangent half-angle substitution</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="00235b">Leonhard Euler gave the substitutions that clear a root of a quadratic, and used t = tan(θ/2), in his Institutiones calculi integralis of 1768. Brook Taylor stated integration by parts in 1715. Charles-Ange Laisant published the integral of an inverse function in 1905. Charles Bioche, a French teacher, gave the symmetry tests around 1900.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

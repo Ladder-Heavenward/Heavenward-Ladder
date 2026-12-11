@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>18·nav6 · How Do Differences in Arrival Time Fix a Place?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r18nav5.html">← 18·nav5 how is a map drawn and scaled?</a><a href="r18phys3.html">next: 18·phys3 what can radiation see through? →</a></p>
+  <div class="tags"><span class="tag nav">18·nav6 · navigation</span></div>
+  <h1>How Do Differences in Arrival Time Fix a Place?</h1>
+  <p data-pid="241105">How do differences in arrival time fix a place? A boat can hear radio pulses sent together from stations on shore without owning a clock that agrees with theirs: it can still time how much later one pulse arrives than another. That lag, times the speed of radio, is a difference of two distances, and 18e3 showed that a fixed difference of distances to two points traces a hyperbola. A second pair of stations gives a second hyperbola, and the place is where they cross. An echo heard away from its sender works the other way round: it fixes a sum of two distances, which 18e2 showed traces an ellipse, and how fast that sum changes, a rate in 13a’s sense, shows in the echo’s pitch.</p>
+  <p class="gesture" data-pid="abc0b1">Multiply a lag in arrival times by the signal’s speed to get a difference of distances; the receiver lies on the branch of the hyperbola with the two stations as foci nearer the station heard first. Subtract squared distances to turn two such facts into two straight lines in one unknown distance, and solve the quadratic. An echo’s delay after the direct signal, times the speed, plus the gap between sender and listener, is a sum of distances: an ellipse. The pitch shift is minus the rate of that sum over the wavelength.</p>
+</header>
+
+<section class="class step" data-step="18nav61">
+  <h2 class="sthead"><span class="stno">18nav61</span>One Lag, One Curve</h2>
+  <p data-pid="cc9937">Terry’s boat carries a receiver for timed radio pulses from two shore stations, M and X, 168 km apart. The stations send their pulses together. Terry’s receiver cannot tell when the pulses left, but it hears X’s pulse 140 millionths of a second after M’s. Radio travels about 0.3 km in each millionth of a second.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s first lag">
+140 \times 0.3 = 42 \text{ km} @@ the lag, as a distance
+\htmlClass{new}{d_X - d_M = 42 \text{ km}} @@ Terry is 42 km farther from X
+  </pre>
+  <p data-pid="9d0e66">From here on, a <i>difference line</i> is the set of places whose distances to two stations differ by a fixed amount. By 18e3, with the stations as foci, it is one branch of a hyperbola: the gap between the stations is 2c, the difference is 2α, and Terry is on the branch nearer M, the station heard first.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s difference line">
+2c = 168,\ 2\alpha = 42 @@ gap and difference
+b^2 = c^2 - \alpha^2 = 7056 - 441 @@ as in 18e3
+\htmlClass{new}{\tfrac{x^2}{441} - \tfrac{y^2}{6615} = 1,\ x < 0} @@ centre midway, M on the left
+  </pre>
+  <p data-pid="43adb6">If the pulses arrive together the line is the set of places equally far from both stations, 18d2’s perpendicular bisector. Lag technique: <b>a lag between signals sent together from two stations, times the signal speed, is a difference of distances, so the receiver lies on the branch of the hyperbola with the stations as foci that is nearer the station heard first; no clock on board need agree with the stations’ clocks.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·nav6.1.1</span><span class="ph understand">understand</span>What does one measured lag between two stations’ signals tell a receiver, and why does it need no clock that agrees with the stations?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18nav62">
+  <h2 class="sthead"><span class="stno">18nav62</span>A Second Pair Fixes the Place</h2>
+  <p data-pid="1b3930">A third station, Y, sends with the other two. Terry hears its pulse 40 millionths of a second after M’s, so he is 12 km farther from Y than from M. On a grid in km, M = (0, 0), X = (168, 0) and Y = (0, 108). Let r be his distance from M, still unknown. Subtracting squared distances (18a2), as 18e’s proofs did, turns each lag into a straight line.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s fix">
+(x - 168)^2 + y^2 = (r + 42)^2 @@ distance to X
+-336x + 28\,224 = 84r + 1764 @@ take off x² + y² = r²
+x = 78.75 - \tfrac{r}{4} @@ a straight line in r
+-216y + 11\,664 = 24r + 144 @@ the same for Y
+y = \tfrac{160}{3} - \tfrac{r}{9} @@ a second line in r
+x^2 + y^2 = r^2:\ r = 75 \text{ or } r < 0 @@ the quadratic formula (8i)
+\htmlClass{new}{r = 75:\ (60,\ 45)} @@ Terry’s place
+  </pre>
+  <p data-pid="993871">The negative root is no distance: a stranger brought in by squaring, as 8i warned. Checking the place: its distances to M, X and Y are 75, 117 and 87 km, and 117 less 75 is 42, 87 less 75 is 12.</p>
+  <p data-pid="c93bfa">Where the two curves cross at a wide angle, a small timing error moves the crossing a little; where they cross at a shallow angle, as they do beyond the ends of a pair of stations, it moves it far. If both roots had been real distances, a place reckoned from speed and course (16nav1) would pick between them. Fix technique: <b>two station pairs give two difference lines, and the receiver is where they cross; subtracting squared distances makes each a straight line in the unknown distance from a shared station, and a quadratic gives the crossing, which is surest where the curves cross near a right angle.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·nav6.2.1</span><span class="ph understand">understand</span>How do two lags from three stations fix a place, and where is such a fix weakest?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18nav63">
+  <h2 class="sthead"><span class="stno">18nav63</span>One Echo, One Ellipse</h2>
+  <p data-pid="051def">Randy’s research boat sends a short sound pulse into the sea. A listening buoy moored 8 km away hears the pulse arrive straight from the boat, and then, 1.33 seconds later, hears an echo of it from a school of fish. Sound travels about 1.5 km a second in sea water.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s echo">
+1.5 \times 1.33 \approx 2 \text{ km} @@ the echo’s extra path
+\htmlClass{new}{d_{\text{boat}} + d_{\text{buoy}} = 8 + 2 = 10 \text{ km}} @@ out to the fish and back to the buoy
+  </pre>
+  <p data-pid="d5677c">From here on, a <i>sum line</i> is the set of places whose distances to two points add to a fixed amount. By 18e2 it is an ellipse with the boat and the buoy as foci: the sum is 2α and the gap between them is 2c.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s sum line">
+2\alpha = 10,\ 2c = 8 @@ sum and gap
+b = \sqrt{25 - 16} = 3 @@ as in 18e2
+\htmlClass{new}{\tfrac{x^2}{25} + \tfrac{y^2}{9} = 1} @@ the fish are somewhere on it
+  </pre>
+  <p data-pid="f29fa2">One echo gives only the ellipse. A direction to the echo, heard at the buoy, is a line from a focus, and it crosses the ellipse once on that side (18h). If sender and listener stood at one place, c would be 0 and the ellipse a circle: an ordinary echo gives a plain distance. Echo technique: <b>with sender and listener apart, the delay of an echo after the direct signal, times the signal speed, plus the distance between them, is the sum of the echo’s two path lengths, so the echoing thing lies on the ellipse with sender and listener as foci; a direction from either crosses it to fix the place.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·nav6.3.1</span><span class="ph understand">understand</span>What does the delay of an echo heard away from its sender fix, and what more is needed to fix the place?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18nav64">
+  <h2 class="sthead"><span class="stno">18nav64</span>How Fast the Sum Changes</h2>
+  <p data-pid="e30d49">The fish are moving. Randy’s boat now sends a steady tone of 1500 waves a second instead of a pulse. In sea water those waves are 1 m apart. The buoy hears the echo at 1503 waves a second, 3 more than were sent.</p>
+  <p data-pid="f672f8">Count the waves along the echo’s path, out to the fish and back to the buoy: there are S over the wavelength of them, where S is the sum of the two distances. Each time S shrinks by one wavelength, one wave fewer is on the path, so the buoy hears one wave more than was sent. From here on, the <i>sum rate</i> is the slope of S against time (13a), written dS/dt (13e).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s tone">
+\text{shift} = -\tfrac{1}{\lambda}\,\tfrac{dS}{dt} @@ extra waves heard each second
+\lambda = \tfrac{1500 \text{ m a second}}{1500 \text{ a second}} = 1 \text{ m} @@ the wavelength
+\htmlClass{new}{3 = -\tfrac{dS}{dt}:\ S \text{ shrinks 3 m a second}} @@ the fish close the sum
+  </pre>
+  <p data-pid="f60e36">Fish swimming along the ellipse keep S fixed and give no shift at all, however fast they go: the shift sees only motion across the sum line. When sender and listener stand together, S is twice the distance and the shift is twice its rate over the wavelength. Shift technique: <b>the shift in an echo’s pitch, in waves a second, is minus the sum rate over the wavelength; motion along the sum line gives no shift, and with sender and listener together the shift is minus twice the distance’s rate over the wavelength.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·nav6.4.1</span><span class="ph understand">understand</span>What does the shift in an echo’s pitch measure when sender and listener are apart, and which motion gives no shift at all?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18nav65">
+  <h2 class="sthead"><span class="stno">18nav65</span>Moves to Watch Out For</h2>
+  <p data-pid="eef777">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{one lag fixes the place}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; one lag gives a whole curve; a second pair of stations is needed (18nav61)
+\text{the receiver may be on either branch}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it is on the branch nearer the station heard first (18nav61)
+\text{keep both roots of the quadratic}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a negative distance is a stranger brought in by squaring (18nav62)
+\text{a fix beyond the stations is as good}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; there the curves cross at a shallow angle and a small timing error moves the fix far (18nav62)
+\text{delay} \times \text{speed} = \text{distance to the echo}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; it is the extra path; add the sender to listener gap to get the sum of two distances (18nav63)
+\text{no shift, so nothing is moving}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; motion along the sum line leaves the sum fixed and gives no shift (18nav64)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·nav6.5.1</span><span class="ph understand">understand</span>Which move above reads an echo’s delay as a single distance, and what does the delay really give?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">18·nav6.6.1</span><span class="tagq">do</span>Choose three stations on a grid and a place for a receiver, work out the two lags it would hear, then fix the place from the lags alone by subtracting squared distances, and check it.</div>
+  <div class="chq"><span class="chid">18·nav6.6.2</span><span class="tagq">make</span>Make up three stations and two lags whose difference lines cross at two places, both at real distances, and say what else a navigator would use to choose between them.</div>
+  <div class="chq"><span class="chid">18·nav6.6.3</span><span class="tagq">converse</span>Every place on a difference line hears the same lag. Decide whether every hyperbola with the two stations as foci is a difference line that some lag could give, and which cannot.</div>
+  <div class="chq"><span class="chid">18·nav6.6.4</span><span class="tagq">edge</span>Say where a receiver can be when its lag, as a distance, equals the whole gap between the two stations, and what happens to a sum line when the sum equals the gap between sender and listener.</div>
+  <div class="chq"><span class="chid">18·nav6.6.5</span><span class="tagq">open</span>Say how you would place stations along a coast so that fixes are good wherever ships are likely to be, and what you would give up to get that.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r18nav5.html">← 18·nav5 · how is a map drawn and scaled?</a><a href="r18phys3.html">18·phys3 · what can radiation see through? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="fe5347">Fixing a place from lags is <b>hyperbolic navigation</b>, also called <b>time difference of arrival</b> or <b>multilateration</b>; a difference line is a <b>hyperbolic line of position</b>, and the weak region beyond the ends of a pair of stations lies along the <b>baseline extension</b>. The best-known systems were <b>LORAN</b> and the <b>Decca Navigator</b>, which compared the phases of steady waves and counted <b>lanes</b> between lines of equal phase. An echo heard away from its sender is <b>bistatic</b>, and with sender and listener together it is <b>monostatic</b>. The sum of the two path lengths is the <b>bistatic range</b>, a sum line is an <b>isorange contour</b>, the sum rate is the <b>bistatic range rate</b>, and the pitch shift is the <b>bistatic Doppler shift</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="d0a517">William J. O’Brien, an American engineer, devised the phase-comparison method of the Decca Navigator in 1937; the system served ships in British waters until 2000. LORAN was proposed by Alfred Loomis in the United States in 1940; its successor, LORAN-C, ran until the United States switched it off in 2010. Christian Doppler described the shift of pitch with motion in 1842.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

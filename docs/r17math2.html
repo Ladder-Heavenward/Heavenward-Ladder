@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·math2 · What Other Ways Can You Add Up a Curve?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17math.html">← 17·math how many games of chess could there be?</a><a href="r17nav.html">next: 17·nav how much fuel does a rocket need? →</a></p>
+  <div class="tags"><span class="tag math">17·math2 · mathematics</span></div>
+  <h1>What Other Ways Can You Add Up a Curve?</h1>
+  <p data-pid="2f6cb7">What other ways can you add up a curve? Rung 15 added strips under a curve, and 16e5 weighed each strip by the change in a rising function instead of by its width. This page asks how much a function goes up and down in all, writes a function that goes up and down as one rising function less another, shows that a rising function’s jumps can be put in one list, lets the strip width change from point to point so that every slope function gets an integral, and multiplies factors over the pieces of a partition instead of adding strips, which lands on e to the power of an ordinary integral.</p>
+  <p class="gesture" data-pid="147c2f">Keep rung 15’s partitions and tags, and change one thing at a time: add the sizes of the changes instead of the changes, let each tag choose how wide its piece may be, or multiply one plus a strip instead of adding the strip. Then use the techniques of rungs 15 to 17 to see what each change buys.</p>
+</header>
+
+<section class="class step" data-step="17math21">
+  <h2 class="sthead"><span class="stno">17math21</span>The Total Climb of a Walk</h2>
+  <p data-pid="ad4b92">Claire’s watch records her height on a hill walk. She starts at 100 m and ends at 100 m, so the net change is nothing, yet her legs know better. Her readings were 100, 250, 180, 300 and 100 m.</p>
+  <pre class="lines" data-k="ember" data-label="this page: up and down, added by size">
+|250 - 100| + |180 - 250| + |300 - 180| + |100 - 300| @@ 
+= 150 + 70 + 120 + 200 @@ every change counted as a size
+\htmlClass{new}{= 540 \text{ m}} @@ net change 0
+  </pre>
+  <p data-pid="2ec4a1">Reading more often can only raise the total or leave it: a point c between readings a and b replaces |b − a| by |c − a| + |b − c|, which is at least as big by the triangle inequality (8h3). From here on, the <i>total swing</i> of f on [u, v] is the sup (8c), over all partitions, of the sum of the sizes |f(xᵢ) − f(xᵢ₋₁)|, and f has <i>bounded swing</i> when that sup is a number. Swing technique: <b>the total swing of a function on an interval is the sup over partitions of the sizes of its changes, added; adding points never lowers the sum, a rising function’s total swing is its rise, and a function whose slope stays within M has total swing at most M times the length.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: total swing in general">
+V = \sup_P \textstyle\sum_i |f(x_i) - f(x_{i-1})| @@ the definition
+f \text{ rising: } V = f(v) - f(u) @@ the sum collapses (15g2)
+\htmlClass{new}{|f'| \le M:\ \ V \le M\,(v - u)} @@ a bound on the slope (14c2)
+  </pre>
+  <p data-pid="da0b2a">Continuous is not enough. Over each piece [1/(k + 1), 1/k] of [0, 1] put a tent of height 1/k, with f(0) = 0. The tents shrink toward 0, so f is continuous there too; but going up and down the first n tents swings at least twice the sum below, which passes ln(n + 1) since each 1/k is at least the area under 1/t from k to k + 1 (17a1). By 17d1 that passes every bound.</p>
+<div class="eqline c6" data-tex="1 + \tfrac12 + \cdots + \tfrac1n \ge \ln(n + 1)"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·math2.1.1</span><span class="ph understand">understand</span>What is the total swing of a function on an interval, and why can adding points to a partition never lower the sum?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17math22">
+  <h2 class="sthead"><span class="stno">17math22</span>A Climb Less a Descent</h2>
+  <p data-pid="4fdbf0">Claire’s watch also shows two more numbers: the climb so far and the descent so far. Neither ever goes down. Her height at every reading is her starting height plus the climb so far less the descent so far.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two numbers that only rise">
+\text{climb so far: } 0,\ 150,\ 150,\ 270,\ 270 @@ 
+\text{descent so far: } 0,\ 0,\ 70,\ 70,\ 270 @@ 
+100 + \text{climb} - \text{descent} @@ at each reading
+\htmlClass{new}{= 100,\ 250,\ 180,\ 300,\ 100} @@ her heights
+  </pre>
+  <p data-pid="f3dbfc">Any function of bounded swing splits the same way. Let V(x) be the total swing of f on [u, x]. For x below y, a partition of [u, x] with y added is a partition of [u, y], so the swing grows by at least |f(y) − f(x)|. Then V rises, and so does V − f.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the split, for any f of bounded swing">
+V(y) - V(x) \ge |f(y) - f(x)| @@ for x < y: one more piece
+(V - f)(y) - (V - f)(x) \ge 0 @@ since f(y) − f(x) is at most its size
+\htmlClass{new}{f = V - (V - f)} @@ one rising function less another
+  </pre>
+  <p data-pid="fc9b74">Rise-less-fall technique: <b>a function has bounded swing on an interval exactly when it is one rising function less another: the swing so far, less the swing so far minus the function.</b> The way back is short: a rising function less a rising function swings by at most the sum of their two rises. This is what 16e5’s totals against a rising function were waiting for: a total against f of bounded swing is the total against V less the total against V − f, so the weights may fall as well as rise.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·math2.2.1</span><span class="ph understand">understand</span>How is a function of bounded swing written as one rising function less another, and why is the swing so far, less the function, rising?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17math23">
+  <h2 class="sthead"><span class="stno">17math23</span>The Jumps of a Rising Function Can Be Listed</h2>
+  <p data-pid="57def0">Terry keeps a savings jar, and the money in it, plotted against time, rises and jumps each time a coin goes in. A year holds only so many coins. A rising function on paper can jump infinitely often: one that jumps by 1/2ᵏ at 1 − 1/2ᵏ for every k still rises by at most 1 in all (15i3).</p>
+  <p data-pid="fe3558">From here on, the <i>jump</i> of a rising f at c is its limit from the right less its limit from the left (10e). Both exist: from the left f climbs toward the sup of its values there, and from the right it falls toward the inf (8c). Between jumps f can only rise further, so any finitely many jumps add to at most the whole rise f(v) − f(u).</p>
+  <pre class="lines" data-k="ember" data-label="this page: listing the jumps">
+\text{jumps} \gt \tfrac1k:\ \text{at most } k\,(f(v) - f(u)) @@ their sizes add to at most the rise
+k = 1,\ 2,\ 3,\ \ldots @@ list those, then the next batch
+\htmlClass{new}{\text{every jump is on the list}} @@ each is bigger than some 1/k (8e3)
+  </pre>
+  <p data-pid="35fa02">Listed-jumps technique: <b>a rising function on a closed interval jumps at points that can be put in one list, first, second, third: list the finitely many jumps bigger than 1, then those bigger than 1/2, and so on; every jump is bigger than some 1/k, so every jump is reached.</b> By footing 2 the same holds for every function of bounded swing. Rung 35 shows that the points of an interval cannot be put in one list, so such a function is continuous at most points.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·math2.3.1</span><span class="ph understand">understand</span>Why can the jumps of a rising function on a closed interval be put in one list, and what does that say about where it is continuous?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17math24">
+  <h2 class="sthead"><span class="stno">17math24</span>A Strip Width That Changes From Point to Point</h2>
+  <p data-pid="e5e94d">Sarah finds the area of a pond by measuring widths across it at stakes along one bank. Where the shore runs straight she sets the stakes far apart; where it bends sharply, close together. The strip width she allows depends on where she stands.</p>
+  <p data-pid="ea73e5">From here on, a <i>gauge</i> on [u, v] is a function δ with δ(c) above 0 at every c. A tagged partition (15h1) is <i>fine</i> for δ when each piece lies within δ of its own tag. f has <i>gauge integral</i> A when for every ε above 0 there is a gauge δ such that every tagged partition fine for δ has a strip sum within ε of A. A constant gauge is 15h’s mesh, so every integral of rung 15 is a gauge integral.</p>
+<div class="eqline c6" data-tex="[x_{i-1}, x_i] \subset \big(c_i - \delta(c_i),\ c_i + \delta(c_i)\big)"></div>
+  <p data-pid="48334f">Every gauge has a fine partition. If [u, v] had none, one of its halves would have none, since two fine halves join to a fine whole; halving for ever traps a point c (12e7), and once the trapped piece is narrower than δ(c), that piece with tag c is fine on its own, which cannot be.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 15c5’s function, now with an integral">
+q = 1 \text{ at fractions},\ 0 \text{ elsewhere} @@ not integrable on rung 15 (15c5)
+\text{fractions of } [0, 1]:\ q_1,\ q_2,\ q_3,\ \ldots @@ one list (5h12)
+\delta(q_k) = \varepsilon / 2^{k+2},\ \ \delta = 1 \text{ elsewhere} @@ a narrow gauge at each fraction
+q_k \text{ tags at most two pieces, each under } \varepsilon / 2^{k+1} @@ a piece lies within δ of its tag
+\htmlClass{new}{S \le \tfrac{\varepsilon}{2} + \tfrac{\varepsilon}{4} + \cdots \le \varepsilon} @@ so the gauge integral is 0 (15i3)
+  </pre>
+  <p data-pid="0a6bbe">Gauge technique: <b>let the allowed width of each piece depend on its tag, and call A the integral when, for a well-chosen gauge, every fine tagged partition gives a strip sum within ε of A; a fine partition always exists, every integral of rung 15 is one of these, and every slope function has one, equal to the change in the function it is the slope of.</b> For the last part, the slope promise at each point c gives a δ(c) within which the strip at c matches the change in F to within ε times its width, and the changes collapse (15g2). The slope functions rung 15 cannot integrate wobble ever faster near a point; the simplest are built from rung 21’s functions.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·math2.4.1</span><span class="ph understand">understand</span>What does it mean for a tagged partition to be fine for a gauge, and why does every gauge have a fine partition?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17math25">
+  <h2 class="sthead"><span class="stno">17math25</span>Multiplying Instead of Adding</h2>
+  <p data-pid="ea534f">Jean’s savings account pays a rate that changes through the year, r(t) a year at time t. Over a short span of length Δt the money multiplies by about 1 + r(t)Δt. Over the year it multiplies by the product of all those factors: 17e4’s interest added ever more often, with a rate that does not stay put.</p>
+  <p data-pid="309988">From here on, the <i>product total</i> of r on [u, v] is the limit, as the mesh shrinks, of the product of the factors 1 + r(cᵢ)Δxᵢ over a tagged partition. Logs turn the product into a sum, and 17a3’s log bounds squeeze each term.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the product total, for r integrable">
+\ln \textstyle\prod_i (1 + r_i\,\Delta x_i) @@ the log of the product
+= \textstyle\sum_i \ln(1 + r_i\,\Delta x_i) @@ log of a product (17c)
+\tfrac{a}{1 + a} \le \ln(1 + a) \le a @@ log-bounds (17a3) at 1 + a
+a - \tfrac{a}{1 + a} = \tfrac{a^2}{1 + a} @@ the gap, tiny when a is
+\textstyle\sum_i r_i\,\Delta x_i \to \int_u^v r @@ strip sums (15h); the gaps add to almost 0
+\htmlClass{new}{\textstyle\prod_i (1 + r_i\,\Delta x_i) \to e^{\int_u^v r}} @@ exp is continuous (17d2)
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: a rate rising evenly from 0 to 0.1 over the year">
+\textstyle\int_0^1 0.1\,t\,dt = 0.05 @@ power backwards (16c)
+\htmlClass{new}{e^{0.05} \approx 1.0513} @@ the money grows by about 5.1%
+  </pre>
+  <p data-pid="f475f6">Product-total technique: <b>multiply factors 1 + r Δx over the pieces of a partition instead of adding r Δx; as the mesh shrinks the product tends to e to the power of the ordinary integral of r, because logs turn the product into a sum and each log is within a square of its factor’s excess over 1.</b> Factors 1 − r Δx give e to the minus the integral, 17j’s decay with a rate that changes. When each factor is a grid of numbers instead of one number, the factors cannot be swapped and no log turns their product into a sum; those grids arrive at rung 27, and their product total keeps the order of the pieces.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·math2.5.1</span><span class="ph understand">understand</span>How does a product of factors over the pieces of a partition become e to the power of an ordinary integral, and which log facts carry the step?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17math26">
+  <h2 class="sthead"><span class="stno">17math26</span>Moves to Watch Out For</h2>
+  <p data-pid="752256">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{net change } 0,\ \text{so swing } 0\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the swing adds the sizes of every change, ups and downs alike (17math21)
+\text{continuous, so bounded swing}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the shrinking tents are continuous and swing past every bound (17math21)
+f = \text{climb} + \text{descent}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; height is the start plus the climb less the descent (17math22)
+\text{a rising function may jump on a whole stretch}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; its jumps can be put in one list, and a stretch cannot (17math23)
+\text{one width for every tag}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it serves rung 15’s integrals but misses some slope functions; let the width follow the tag (17math24)
+\textstyle\prod (1 + r_i\,\Delta x_i) \to 1 + \int r\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; logs turn the product into a sum: the limit is e to the integral (17math25)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·math2.6.1</span><span class="ph understand">understand</span>Which move above confuses a function’s net change with its total swing, and what does the swing add up instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·math2.7.1</span><span class="tagq">do</span>Find the total swing of a function that rises, falls and rises again on an interval, and write it as one rising function less another.</div>
+  <div class="chq"><span class="chid">17·math2.7.2</span><span class="tagq">make</span>Make a rising function on a closed interval that jumps at every fraction whose bottom is a power of two, and check that its total rise is finite.</div>
+  <div class="chq"><span class="chid">17·math2.7.3</span><span class="tagq">converse</span>Every slope function has a gauge integral. Decide whether every function with a gauge integral is the slope of some function at every point, and give an example or a reason.</div>
+  <div class="chq"><span class="chid">17·math2.7.4</span><span class="tagq">edge</span>Say what the product total gives for a rate that is zero everywhere, and for a rate that is zero except at a single point.</div>
+  <div class="chq"><span class="chid">17·math2.7.5</span><span class="tagq">open</span>The gauge integral handles every slope function, yet most later work uses another integral. Say what you would want an integral to do that would decide between them.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17math.html">← 17·math · how many games of chess could there be?</a><a href="r17nav.html">17·nav · how much fuel does a rocket need? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="bf8f3c">The total swing is the <b>total variation</b>, and a function of bounded swing has <b>bounded variation</b>. Writing it as one rising function less another is the <b>Jordan decomposition</b>. That a rising function jumps only at points that can be listed is usually stated as “a monotone function has at most countably many discontinuities”, and is credited to Froda. The gauge integral is the <b>Henstock-Kurzweil integral</b>, also called the <b>gauge integral</b> or the <b>generalized Riemann integral</b>, and the existence of a fine partition carries Cousin’s name. Totals against a rising function or a function of bounded variation are <b>Riemann-Stieltjes integrals</b>. The product total is the <b>product integral</b>, and its form for grids of numbers is the <b>ordered exponential</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="1259d5">Camille Jordan defined bounded variation in 1881 and split such functions into two rising ones. Thomas Stieltjes introduced totals against a rising function in 1894, and Pierre Cousin proved that every gauge has a fine partition in 1895. Alexandru Froda published the result on jumps in 1929. Jaroslav Kurzweil gave the gauge integral in 1957, and Ralph Henstock found it independently around 1961. Vito Volterra introduced the product integral in 1887.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

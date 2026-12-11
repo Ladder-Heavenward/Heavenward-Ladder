@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>21·stat2 · What Changes When the Data Are Angles?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r21stat.html">← 21·stat how can a shadow or a scrap of evidence tell what happened?</a><a href="r21aero.html">next: 21·aero how big must a tail be, and how is a kite trimmed? →</a></p>
+  <div class="tags"><span class="tag stat">21·stat2 · statistics</span></div>
+  <h1>What Changes When the Data Are Angles?</h1>
+  <p data-pid="d3f513">What changes when the data are angles? A clock, a compass and a turning wheel all come back to where they started, and a list of readings that wraps round cannot be averaged as plain numbers: the mean of just before midnight and just after it is not noon. This page averages directions and times of day as arrows, finds the middle that is nearest all the readings along the circle, pictures how close a forecast is to what happened with 21h’s cosine rule, and finds where the bottom of a bending hole has got to from the angles read down it.</p>
+  <p class="gesture" data-pid="30bc4e">Turn each angle into an arrow of length 1, (cos θ, sin θ), and do the sums on the arrows. The angle of their sum is the average direction, and its length says how much the readings agree. Wherever two lists, or two directions, meet at an angle, the cosine rule turns the angle into a distance.</p>
+</header>
+
+<section class="class step" data-step="21stat21">
+  <h2 class="sthead"><span class="stno">21stat21</span>Averaging Directions That Have an Arrowhead</h2>
+  <p data-pid="f3ab04">Serena comes to the cat flap each night, and Jean writes down the times: 22:00, 23:00, 23:30, 00:30 and 01:30. The plain mean of the clock readings, 22, 23, 23.5, 0.5 and 1.5, is 14.1: six minutes past two in the afternoon, when she has never once come.</p>
+  <p data-pid="e85a54">The clock wraps round: 23:30 and 00:30 are an hour apart, not 23 hours. So turn each time into an angle round a 24-hour circle, 15° an hour, and each angle into an arrow of length 1, (cos θ, sin θ). Arrows add part by part (r21phys’s Vectors Add Part by Part); 21phys55 did this for lines with no arrowhead by doubling the angles first. A time has an arrowhead, so no doubling.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Serena’s times as arrows">
+\theta:\ 330^\circ,\ 345^\circ,\ 352.5^\circ,\ 7.5^\circ,\ 22.5^\circ @@ 15° an hour
+\textstyle\sum\cos\theta \approx 4.739,\ \ \sum\sin\theta \approx -0.376 @@ add the parts
+\arctan\tfrac{-0.376}{4.739} \approx -4.5^\circ @@ the angle of the sum (21m2)
+\htmlClass{new}{-4.5^\circ \to 23{:}42} @@ eighteen minutes before midnight
+\bar R = \tfrac{\sqrt{4.739^2 + 0.376^2}}{5} \approx 0.95 @@ the agreement
+  </pre>
+  <p data-pid="64a27c">From here on, the <i>agreement</i> of a list of angles is the length of their arrows’ sum over the count, R̄. It is 1 when every reading is the same and falls toward 0 as the readings spread round the circle; one less the agreement plays the part of a spread. When the agreement is near 0 there is no useful average direction at all: arrows spread evenly cancel, and the angle of a tiny sum is noise.</p>
+  <p data-pid="c728b7">Arrow-mean technique: <b>to average angles that wrap round, such as directions or times of day, turn each into the arrow (cos θ, sin θ), add the arrows part by part, and take the angle of the sum; the sum’s length over the count, from 0 to 1, measures how well they agree.</b> Wind directions are averaged the same way, with 360° for the whole circle in place of 24 hours.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·stat2.1.1</span><span class="ph understand">understand</span>Why can angles that wrap round not be averaged as plain numbers, and how do arrows give both an average and a measure of agreement?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21stat22">
+  <h2 class="sthead"><span class="stno">21stat22</span>The Middle That Is Nearest Everyone</h2>
+  <p data-pid="0b4bfc">Jean tries a second meaning of the middle for her cat’s times. For a plain list the mean is the number with the least sum of squared misses (8stat1). On the circle, a miss is the shorter arc from the guess to the reading, between −180° and 180°. The middle with the least sum of squared arc misses is found by repeated averaging: guess, read each reading’s arc miss from the guess, move the guess by the average miss, and repeat until it stops moving.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Serena’s times, guess at midnight">
+\text{misses: } -30,\ -15,\ -7.5,\ 7.5,\ 22.5 @@ arcs from 0°
+\text{average miss} = -4.5^\circ @@ move the guess
+\htmlClass{new}{\text{new misses average } 0:\ 23{:}42} @@ it has stopped
+  </pre>
+  <p data-pid="45d286">For readings bunched together it agrees with the arrow mean. For spread readings the two differ, and repeated averaging can stop at the wrong place. Jean’s three sightings of Murphy are at 00:00, 06:00 and 13:20, angles 0°, 90° and 200°.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Murphy’s three times">
+\text{arrow mean} \approx 84.8^\circ \to 05{:}39,\ \ \bar R \approx 0.22 @@ low agreement
+\text{start at } 90^\circ:\ \text{misses } -90,\ 0,\ 110 \to 96.7^\circ @@ one step
+\text{misses } -96.7,\ -6.7,\ 103.3:\ \text{average } 0 @@ stopped: sum 20,067
+\text{start at } 0^\circ:\ \text{stops at } 336.7^\circ @@ sum 32,067: worse
+\htmlClass{new}{\text{least at } 96.7^\circ \to 06{:}27} @@ 
+  </pre>
+  <p data-pid="4db317">From here on, the <i>nearest middle</i> of a list of points is the point with the least sum of squared distances to them, the distance measured along the space they live in. Nearest-middle technique: <b>on the circle, the nearest middle is found by guessing, averaging the arc misses from the guess and moving by that average until it stops; a stop is only a local least, so start near the arrow mean and compare the sums of squared misses of every stop.</b> On a sphere the distance is the arc of a great circle, which 29m2 carries, and the same repeated averaging works there.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·stat2.2.1</span><span class="ph understand">understand</span>What is the nearest middle of a set of points, how is it found by repeated averaging on the circle, and why can that averaging stop at the wrong place?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21stat23">
+  <h2 class="sthead"><span class="stno">21stat23</span>How Close Is a Forecast? A Picture by the Cosine Rule</h2>
+  <p data-pid="faaa94">Randy compares two forecasts of the day’s highest temperature with what his thermometer read, over five days. Measured: 14, 18, 16, 12 and 20 degrees. Forecast A: 15, 17, 17, 13, 18. Forecast B: 13, 21, 15, 9, 22. All three lists have mean 16, so only the swings about the mean differ. From here on, the <i>shared part</i> of two lists is the mean of the products of their swings, paired day by day.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the swings about 16">
+\text{measured: } -2,\ 2,\ 0,\ -4,\ 4 @@ σ² = 8
+\text{A: } -1,\ 1,\ 1,\ -3,\ 2 @@ σ² = 3.2, shared part 4.8
+\text{B: } -3,\ 5,\ -1,\ -7,\ 6 @@ σ² = 24, shared part 13.6
+r_A = \tfrac{4.8}{\sqrt{3.2 \times 8}} \approx 0.95,\ \ r_B = \tfrac{13.6}{\sqrt{24 \times 8}} \approx 0.98 @@ correlation (8stat4)
+  </pre>
+  <p data-pid="814612">From here on, a forecast’s <i>centred miss</i> E′ is the root of the mean squared difference between its swings and the measured swings. Square the difference of the two swings and average: the forecast’s σ², plus the measured σ², less twice the shared part, and the shared part is r times the two spreads. That is the cosine rule (21h2), with the two spreads as sides and the angle whose cosine is r (21m1) between them.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the miss as a third side">
+E^{\prime 2} = \sigma_f^2 + \sigma_m^2 - 2\sigma_f\sigma_m r @@ cosine-side (21h2)
+E_A^{\prime 2} = 3.2 + 8 - 9.6 = 1.6,\ \ E_A^\prime \approx 1.26 @@ 
+E_B^{\prime 2} = 24 + 8 - 27.2 = 4.8,\ \ E_B^\prime \approx 2.19 @@ 
+\htmlClass{new}{\text{B swings in step better, and misses more}} @@ its swings are too big
+  </pre>
+  <p data-pid="4a4f0e">So draw each list as a point by turn and reach (21r1): reach its spread, turn the angle whose cosine is its correlation with the measured list. The measured list sits on the turn-0 line at reach √8 ≈ 2.83; A at reach 1.79, turn 18.4°; B at reach 4.90, turn 11.0°. Each forecast’s distance from the measured point is its centred miss. Forecast-picture technique: <b>place each list at reach its spread and turn the angle whose cosine is its correlation with the measured list; by the cosine rule, its distance from the measured point is its centred miss, so one picture shows spread, correlation and miss together.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·stat2.3.1</span><span class="ph understand">understand</span>How does the cosine rule let one picture show a forecast’s spread, its correlation with what happened and its centred miss together?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21stat24">
+  <h2 class="sthead"><span class="stno">21stat24</span>Where Has the Bottom of the Hole Got To?</h2>
+  <p data-pid="fca3f0">Terry drills a water well that drifts from straight down. At stations down the hole a tool reads the length drilled, the slant from straight down and the bearing of the slant. At 100 m the slant is 10° toward bearing 40°; at 200 m it is 20° toward bearing 50°. Where is the 200 m station, north, east and down from the 100 m one?</p>
+  <p data-pid="b62cf6">A slant I toward bearing A is the arrow of length 1, (sin I cos A, sin I sin A, cos I), in north, east and down (18a7). A cave survey (21nav125) treats each leg as straight; but a hole is a smooth bend, and taking the whole leg along the lower arrow pushes the station too far. Half the leg along each end’s arrow is better; best is a circular arc that leaves along the upper arrow and arrives along the lower one.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the bend between the stations">
+\cos\beta = \cos I_1\cos I_2 + \sin I_1\sin I_2\cos(A_2 - A_1) @@ the dot product (18a3, 21b5)
+= \cos 10^\circ\cos 20^\circ + \sin 10^\circ\sin 20^\circ\cos 10^\circ @@ 
+\cos\beta \approx 0.9839,\ \ \beta \approx 10.29^\circ \approx 0.1797 @@ in radians (21j3)
+\htmlClass{new}{F = \tfrac{2}{\beta}\tan\tfrac{\beta}{2} \approx 1.0027} @@ the arc’s factor
+  </pre>
+  <p data-pid="fe94b0">Why the factor: an arc of length L that turns through β has radius L/β (21j3). The tangent lines at its two ends meet at a point R tan(β/2) from each end, so the arc’s two ends are joined by R tan(β/2) along the upper arrow and the same along the lower. Halves of the leg along each arrow use L/2 instead; the ratio is F.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the 100 m to 200 m leg, north, east, down">
+\text{whole leg on lower arrow: } 21.99,\ 26.20,\ 93.97 @@ too far out
+\text{half on each: } 17.64,\ 18.68,\ 96.23 @@ 
+\htmlClass{new}{\text{arc: } \times F \to 17.69,\ 18.73,\ 96.49} @@ metres
+  </pre>
+  <p data-pid="5d0a28">From here on, the <i>bend</i> of a leg is the angle β between the arrows at its two ends. Arc-leg technique: <b>between two stations, find the bend from the dot product of the two slant arrows, put half the leg along each arrow, and multiply the sum by (2/β) tan(β/2); the result is where a circular arc of that length, leaving along the first arrow and arriving along the second, ends.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·stat2.4.1</span><span class="ph understand">understand</span>How do the slant and bearing read at two stations give where the lower station lies, and why does a circular arc need a factor on the half-and-half answer?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21stat25">
+  <h2 class="sthead"><span class="stno">21stat25</span>Moves to Watch Out For</h2>
+  <p data-pid="ec817a">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{mean of clock readings} = \text{mean time}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; readings that wrap round must be averaged as arrows (21stat21)
+\text{double the angles of a time of day}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; doubling is for lines with no arrowhead; a time has one (21stat21)
+\bar R \approx 0 \text{, so report its angle}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; with almost no agreement the angle of the sum is noise (21stat21)
+\text{the averaging stopped, so it is the least}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a stop is only a local least; compare the sums of every stop (21stat22)
+\text{higher correlation} \Rightarrow \text{smaller miss}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a forecast that swings too far misses more though it swings in step (21stat23)
+\text{whole leg along the lower slant}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it pushes each station out; half on each end, times the arc factor (21stat24)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·stat2.5.1</span><span class="ph understand">understand</span>Which move above trusts that a list of angles has an average direction whatever its spread, and what number warns against it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">21·stat2.6.1</span><span class="tagq">do</span>Write down the times you wake on several days, average them as arrows and as plain clock readings, and find their agreement.</div>
+  <div class="chq"><span class="chid">21·stat2.6.2</span><span class="tagq">make</span>Make up three times of day whose arrow mean and nearest middle differ by more than an hour, and check both.</div>
+  <div class="chq"><span class="chid">21·stat2.6.3</span><span class="tagq">converse</span>Two forecasts sit at the same distance from the measured point of the forecast picture. Decide whether they must have the same spread and the same correlation, and give a reason or an example.</div>
+  <div class="chq"><span class="chid">21·stat2.6.4</span><span class="tagq">edge</span>A hole runs perfectly straight between two stations, so the bend is zero and the factor reads zero over zero. Say what the factor tends to and why the arc answer still makes sense.</div>
+  <div class="chq"><span class="chid">21·stat2.6.5</span><span class="tagq">open</span>On a sphere, three points spread far apart can have more than one nearest middle. Say how you would search for all of them and decide which to report.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r21stat.html">← 21·stat · how can a shadow or a scrap of evidence tell what happened?</a><a href="r21aero.html">21·aero · how big must a tail be, and how is a kite trimmed? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="67dc28">The study of angles as data is <b>directional statistics</b>, or <b>circular statistics</b> on the circle; the arrow mean is the <b>circular mean</b> or <b>mean direction</b>, the agreement R̄ the <b>mean resultant length</b>, and one less it the <b>circular variance</b>. The nearest middle is the <b>Fréchet mean</b>, or <b>Karcher mean</b> when it is a local least, and on a curved surface the distance is the <b>geodesic distance</b>. The centred miss is the <b>centred root-mean-square difference</b>, and the forecast picture is a <b>Taylor diagram</b>. A hole’s slant is its <b>inclination</b> and the bearing its <b>azimuth</b>; the length drilled is the <b>measured depth</b>, the reading of stations a <b>deviation survey</b>, the bend the <b>dogleg angle</b>, half on each end the <b>balanced tangential method</b>, the arc the <b>minimum curvature method</b>, and the factor the <b>ratio factor</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="0850a9">Richard von Mises gave a bell curve for the circle in 1918, and Ronald Fisher one for the sphere in 1953. Maurice Fréchet defined the nearest middle in any space with a distance in 1948, and Hermann Karcher studied its local form in 1977. Karl Taylor published his forecast picture in 2001. The arc method for bending holes came from well surveyors around 1970; W. A. Zaremba described a circular-arc method in 1973.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

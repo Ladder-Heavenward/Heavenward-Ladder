@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>21·mech10 · How Do Pilots Trade Speed for Height?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r21mech9.html">← 21·mech9 how are a vehicle’s wheels set out?</a><a href="r21eng4.html">next: 21·eng4 how do clothes and suits keep a body warm? →</a></p>
+  <div class="tags"><span class="tag mech">21·mech10 · mechanical engineering</span></div>
+  <h1>How Do Pilots Trade Speed for Height?</h1>
+  <p data-pid="d6a81e">How do pilots trade speed for height? An aircraft pulled up loses speed and gains height; pointed down, it gains speed and loses height. Neither is lost, only moved from one store to the other. This page adds speed and height into one height, reads how fast an engine can raise it, follows that one height through a zoom, a climbing half turn, a loop and its halves, and finds the one height at which a turning aircraft’s wingtip stays fixed on a point on the ground, with 21phys4’s tilt rule.</p>
+  <p class="gesture" data-pid="94332e">Turn speed into height with v²/(2g), and add. Through any figure that height changes only by the engine’s spare power, so first ask how much there is, then share it between climbing and speeding up. Where the path curves, 21phys3’s pull of v²/r tells how hard the wings must lift.</p>
+</header>
+
+<section class="class step" data-step="21mech101">
+  <h2 class="sthead"><span class="stno">21mech101</span>One Height for Speed and Height</h2>
+  <p data-pid="948612">Sarah’s glider is 500 m up, flying at 50 m/s. If she pulled up and the air took nothing, it would climb until it stopped, by its speed squared over twice g (13phys3). That climb is 127 m, so the glider holds the energy of 627 m of height, part as height and part as speed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s glider">
+\tfrac{50^2}{2 \times 9.81} \approx 127 \text{ m} @@ speed, read as height
+500 + 127 \approx 627 \text{ m} @@ the one height
+\htmlClass{new}{\text{at } 25 \text{ m/s}:\ 627 - 32 \approx 595 \text{ m}} @@ the highest it can be at that speed
+  </pre>
+  <p data-pid="662654">From here on, an aircraft’s <i>energy height</i> is its height plus its speed squared over twice g: its energy of height and of motion added, over its weight, which is a length. Energy-height technique: <b>height and speed trade at v²/(2g) for every unit of height, so with no engine and no drag the energy height stays fixed, and any height can be reached at the speed that energy height leaves.</b></p>
+<div class="eqline c6" data-tex="h_E = h + \tfrac{v^2}{2g}"></div>
+  <p data-pid="260007">It is 14phys2’s rule of height and energy of motion across a swing, written per unit of weight. In real air the glider’s energy height falls slowly all the time, by its drag times its speed over its weight.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·mech10.1.1</span><span class="ph understand">understand</span>What is an aircraft’s energy height, and what does it tell a pilot about the heights and speeds the aircraft can reach without an engine?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21mech102">
+  <h2 class="sthead"><span class="stno">21mech102</span>Spare Power Sets the Climb</h2>
+  <p data-pid="322956">Evita’s light aircraft weighs 10 kN. At 40 m/s its engine’s push beats its drag by 1.5 kN. How fast can she raise her energy height? Take the slope of h + v²/(2g) in time by the chain technique, then use the forces along the path, at climb angle γ.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the rate of the one height">
+h_E' = h' + \tfrac{v\,v'}{g} @@ the chain technique
+\tfrac{W}{g}v' = T - D - W\sin\gamma @@ forces along the path
+h' = v\sin\gamma @@ the up part of the speed (21b5)
+h_E' = \tfrac{v(T - D)}{W} @@ the sin γ parts cancel
+\htmlClass{new}{\tfrac{40 \times 1.5}{10} = 6 \text{ m/s}} @@ Evita’s spare climb
+  </pre>
+  <p data-pid="3a783e">From here on, the <i>spare climb</i> is the speed times the push less the drag, over the weight: the power left over after drag (16phys6), per unit of weight. Spare-climb technique: <b>an aircraft’s energy height rises at its spare climb, v(T − D)/W, however the pilot shares it between climbing and speeding up.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: two ways to spend it">
+\text{all on height: climb at } 6 \text{ m/s} @@ speed held
+\htmlClass{new}{\text{all on speed: } v' = \tfrac{9.81 \times 6}{40} \approx 1.5} @@ level, in m/s each second
+  </pre>
+  <p data-pid="d21167">A turn spends it too. Turning harder needs more lift, and more lift brings more drag, so the spare climb falls as the turn tightens. The tightest turn that can be held without losing energy height is the one where the spare climb falls to zero.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·mech10.2.1</span><span class="ph understand">understand</span>What is the spare climb, and why can it be spent on climbing, on speeding up or on turning, but not on all three at full rate at once?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21mech103">
+  <h2 class="sthead"><span class="stno">21mech103</span>Zoom, Climbing Turn and Wingover</h2>
+  <p data-pid="0d8e1c">Joy flies level at 60 m/s and pulls up into a steep climb with the engine just paying for the drag. She must keep at least 30 m/s to keep flying. Her energy height is fixed, so the height she can gain is the fall in v²/(2g).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s zoom">
+\tfrac{60^2 - 30^2}{2 \times 9.81} \approx 138 \text{ m} @@ zoom from 60 to 30 m/s
+\tfrac{55^2 - 30^2}{2 \times 9.81} \approx 108 \text{ m} @@ climbing half turn from 55
+\htmlClass{new}{+\ \textstyle\int p\,dt} @@ whatever the spare climb p adds
+  </pre>
+  <p data-pid="e06103">Next she flies a climbing half turn: she banks, pulls up and turns until she faces back the way she came, arriving at her slowest speed just as the turn ends. It gains at most 108 m from 55 m/s, plus whatever spare climb the engine gives during the turn, counted as an area under it in time (rung 16). A wingover climbs into a steep turn, slows at its top and runs back down, so it ends near the height and speed it began with.</p>
+  <p data-pid="2e7514">Trade technique: <b>through any figure, the height gained is the fall in v²/(2g) plus the area under the spare climb over the figure’s time; when drag beats the push, that area is negative and the figure ends lower than the trade alone promises.</b></p>
+<div class="eqline c6" data-tex="\Delta h = \tfrac{v_1^2 - v_2^2}{2g} + \textstyle\int_{t_1}^{t_2} p\,dt"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·mech10.3.1</span><span class="ph understand">understand</span>How is the height a figure can gain found from the speeds at its start and end, and what changes it from the simple trade?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21mech104">
+  <h2 class="sthead"><span class="stno">21mech104</span>The Loop and Its Halves</h2>
+  <p data-pid="8f3429">Randy flies a round loop of radius 70 m, entering at 60 m/s, with the engine just paying for the drag. From here on, the <i>load</i> is the wings’ lift over the aircraft’s weight, the number of g the pilot feels. Going round takes a pull of v²/r toward the centre (21phys3). At the bottom, lift points up and weight down; at the top, both point down.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s loop">
+\text{bottom: } n = 1 + \tfrac{60^2}{9.81 \times 70} \approx 6.24 @@ lift less weight pulls in
+v_{\text{top}}^2 = 60^2 - 4 \times 9.81 \times 70 \approx 853 @@ he has climbed 2r
+\htmlClass{new}{\text{top: } n = \tfrac{853}{9.81 \times 70} - 1 \approx 0.24} @@ lift and weight both pull in
+  </pre>
+  <p data-pid="bc2eea">Loop technique: <b>on a circle of radius r the load is 1 + v²/(gr) at the bottom and v²/(gr) − 1 at the top; with energy height kept, a round loop whose top needs no push from the wings needs a load of at least 6 at the bottom, whatever its size.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: why at least 6">
+n_{\text{top}} \ge 0 \iff v_{\text{top}}^2 \ge gr @@ 
+v_{\text{bot}}^2 = v_{\text{top}}^2 + 4gr \ge 5gr @@ energy height kept
+\htmlClass{new}{n_{\text{bot}} \ge 1 + 5 = 6} @@ the radius has dropped out
+  </pre>
+  <p data-pid="0882f6">So pilots do not fly loops as true circles: they pull less at the bottom, let the loop grow, and tighten it over the slow top. A half loop with a half roll at its top ends upright, facing back, 2r higher and slower. Most of two loops, joined by half rolls on downward slants, makes a figure of eight on its side.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·mech10.4.1</span><span class="ph understand">understand</span>Why do the loads at the bottom and top of a loop differ, and why must a round loop flown on its energy height alone pull hard at the bottom?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21mech105">
+  <h2 class="sthead"><span class="stno">21mech105</span>Holding a Point on the Wingtip</h2>
+  <p data-pid="0c5934">Claire practises turning round a farm gate seen from the air, so that the line from her eye along the wing stays fixed on it. In a steady level turn at bank φ, the tilt rule of 21phys4 holds, with her speed over the ground. Her line along the wing points down at the same angle φ from level, to a point r across and h below.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s turn">
+\tan\varphi = \tfrac{v^2}{rg} @@ the tilt for the turn (21phys4)
+\tan\varphi = \tfrac{h}{r} @@ the line along the wing (21c3)
+h = \tfrac{v^2}{g} @@ r cancels
+\htmlClass{new}{\tfrac{50^2}{9.81} \approx 255 \text{ m}} @@ at 50 m/s over the ground
+  </pre>
+  <p data-pid="eeb5f0">From here on, the <i>pivot height</i> is v²/g, with v the speed over the ground. Pivot-height technique: <b>a turning aircraft’s wingtip stays on one point on the ground only at the pivot height, v²/g, whatever the bank and the radius; a faster speed over the ground needs a greater height.</b></p>
+  <p data-pid="c9d1a8">In a wind, Claire’s speed over the ground grows when the wind is behind her and shrinks when it is ahead. At 45 m/s the pivot height is about 206 m, at 55 m/s about 308 m. So round two points in a figure of eight she climbs as she turns downwind and descends as she turns into the wind, trading speed and height as she goes.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·mech10.5.1</span><span class="ph understand">understand</span>Why does the height at which a wingtip stays on a point on the ground not depend on the bank, and why must it change in a wind?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21mech106">
+  <h2 class="sthead"><span class="stno">21mech106</span>Moves to Watch Out For</h2>
+  <p data-pid="cdc90d">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+h_E = h + \tfrac{v^2}{g}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the speed’s height is its square over twice g (21mech101)
+\text{spare climb} = \tfrac{T}{W}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it is the speed times the push less the drag, over the weight (21mech102)
+\text{zoom gain} = \tfrac{v_1^2}{2g}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; only if the aircraft could stop; it must keep its least flying speed (21mech103)
+n_{\text{top}} = 1 + \tfrac{v^2}{gr}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; at the top weight pulls toward the centre, so one is taken away (21mech104)
+\text{a tighter turn costs nothing}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; more lift brings more drag and eats the spare climb (21mech102)
+\text{pivot height from airspeed}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the point is on the ground, so the speed over the ground is used (21mech105)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·mech10.6.1</span><span class="ph understand">understand</span>Which move above forgets that the aircraft must keep flying speed at the top of a climb, and how does the energy height correct it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">21·mech10.7.1</span><span class="tagq">do</span>Choose a light aircraft’s weight, speed, push and drag, find its spare climb, and say how long it takes to gain a chosen energy height by climbing and by speeding up.</div>
+  <div class="chq"><span class="chid">21·mech10.7.2</span><span class="tagq">make</span>Make a table of the bottom and top loads of round loops flown on energy height alone at several entry speeds and radii, and find which are possible at all.</div>
+  <div class="chq"><span class="chid">21·mech10.7.3</span><span class="tagq">converse</span>Energy height kept means no drag and no engine. Say whether the converse holds: if the energy height stays fixed through a figure, must the push equal the drag at every instant?</div>
+  <div class="chq"><span class="chid">21·mech10.7.4</span><span class="tagq">edge</span>Find what the pivot height becomes as the speed over the ground falls toward nothing, and say what that means for a slow aircraft turning in a strong headwind.</div>
+  <div class="chq"><span class="chid">21·mech10.7.5</span><span class="tagq">open</span>Real loops are shaped to keep the load below a limit. Propose a shape for a loop that keeps the load as low as possible with a given entry speed and energy height, and say what you would need to show it is the best.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r21mech9.html">← 21·mech9 · how are a vehicle’s wheels set out?</a><a href="r21eng4.html">21·eng4 · how do clothes and suits keep a body warm? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="de0df6">Energy height is the <b>energy height</b> or <b>specific energy</b> of an aircraft, and the spare climb is <b>specific excess power</b>, written P<sub>s</sub>; reading performance from them is the <b>energy method</b> of aircraft performance, and sharing them out in flight is <b>energy management</b>. The load is the <b>load factor</b>, said as so many <b>g</b>. The zoom is a <b>zoom climb</b>, the climbing half turn a <b>chandelle</b>, and the climb and fall back a <b>wingover</b>. The half loop with a half roll is an <b>Immelmann turn</b>, and the eight on its side a <b>Cuban eight</b>. The pivot height is the <b>pivotal altitude</b>, and turning round two ground points at it is the training figure <b>eights on pylons</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="879da1">The first loops were flown in 1913, in Russia and in France. Edward Rutowski set out the energy method of aircraft performance in 1954. The Cuban eight is said to be named for a figure flown in Cuba in 1936 by Len Povey. Flight training manuals give the pivotal altitude as the speed over the ground squared over g, in their own units.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

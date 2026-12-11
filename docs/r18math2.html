@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>18·math2 · How Far Apart Are Two Colours or Two Shapes?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r18math.html">← 18·math can any shape be cut and rebuilt as a square?</a><a href="r18math3.html">next: 18·math3 what else can a conic do? →</a></p>
+  <div class="tags"><span class="tag math">18·math2 · mathematics</span></div>
+  <h1>How Far Apart Are Two Colours or Two Shapes?</h1>
+  <p data-pid="852ad3">How far apart are two colours or two shapes? A paint shop mixes a touch-up for Jean’s wall, and the question is whether the patch will show. A workshop cuts a part to a drawing, and the question is whether it is close enough. Both need a distance between things that are not points on a page. This page puts colours in a space of three numbers and uses 18a7’s distance on them, meets a family of distances that score gaps differently, reads shine and haze as shares of light, grades a sample by its nearest standard, and measures how far apart two whole shapes are, by the largest of the nearest distances, both ways.</p>
+  <p class="gesture" data-pid="b45a46">Turn each thing into points: a colour into one point of a space, a shape into all the points of its outline. Then a distance between points does the work. For two sets of points, find for each point its nearest partner in the other set, take the worst of those, and do it from both sides.</p>
+</header>
+
+<section class="class step" data-step="18math21">
+  <h2 class="sthead"><span class="stno">18math21</span>Colours as Points in Space</h2>
+  <p data-pid="3b8b38">Jean’s wall was painted years ago, and the shop mixes a touch-up. A colour meter reads three numbers for each: lightness L, from 0 for black to 100 for white; a, from green up to red; and b, from blue up to yellow. The wall reads (62, 8, 21), the touch-up (63, 10, 19).</p>
+  <p data-pid="5fce9a">From here on, a colour’s <i>reading</i> is its three numbers, taken as a point of space (18a7). The scale was built so that equal steps anywhere look roughly equally different, and the meter’s recipe for making the three numbers from light is rung 36’s.</p>
+  <pre class="lines" data-k="ember" data-label="this page: wall and touch-up">
+(62, 8, 21) \text{ and } (63, 10, 19) @@ the two readings
+\sqrt{1^2 + 2^2 + 2^2} = \sqrt9 = 3 @@ distance in space (18a7)
+\htmlClass{new}{3 \gt 2} @@ the patch will show
+  </pre>
+  <p data-pid="b7b11a">Colour-gap technique: <b>to score how different two colours look, take their readings as points of space and find the straight-line distance between them; a gap of about 2 is the smallest most people can see side by side.</b> The shop adjusts the touch-up until the gap is under 2.</p>
+<div class="eqline c6" data-tex="\Delta E = \sqrt{(\Delta L)^2 + (\Delta a)^2 + (\Delta b)^2}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·math2.1.1</span><span class="ph understand">understand</span>How is the difference between two colours scored as a distance, and roughly what size of gap can a person just see?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18math22">
+  <h2 class="sthead"><span class="stno">18math22</span>A Family of Distances</h2>
+  <p data-pid="fed165">Terry counts three kinds of water insect in two ponds: (20, 2, 0) in the first and (22, 0, 1) in the second. The gaps are 2, 2 and 1. How far apart are the ponds? It depends on how gaps are combined.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the two ponds">
+2 + 2 + 1 = 5 @@ add the gaps: city blocks
+\sqrt{2^2 + 2^2 + 1^2} = 3 @@ straight line (18a7)
+(2^3 + 2^3 + 1^3)^{1/3} \approx 2.57 @@ cubes, then cube root
+\htmlClass{new}{\max(2, 2, 1) = 2} @@ the largest gap alone
+  </pre>
+  <p data-pid="157a36">From here on, the <i>power-p distance</i> raises each gap to the power p, adds, and takes the root of power p, for any real p of at least 1 (17g’s real powers). Power 1 is 18a8’s city-block distance, power 2 the straight line, and as p grows the largest gap takes over. Distance-family technique: <b>for every p of at least 1, the power-p distance passes distance-basics (18a2) and the triangle inequality (18b2); below 1 the triangle inequality fails.</b> The proof for every p is rung 34’s, where distances in general are set up.</p>
+<div class="eqline c6" data-tex="d_p = \big(|\Delta_1|^p + |\Delta_2|^p + |\Delta_3|^p\big)^{1/p}"></div>
+  <p data-pid="000048">Terry notices that the first gap is 2 insects out of about 21, while the second is 2 out of 2. A scaled gap divides each gap by the sum of the two counts, so a gap in a rare kind weighs as much as a big gap in a common one. Scaled-gap technique: <b>to compare counts of very different sizes, add the gaps each divided by the sum of its two counts, taking 0 where both counts are 0.</b></p>
+<div class="eqline c6" data-tex="\tfrac{2}{42} + \tfrac{2}{2} + \tfrac{1}{1} \approx 2.05"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·math2.2.1</span><span class="ph understand">understand</span>How does the choice of power change the way gaps are combined into one distance, and when is dividing each gap by the sum of its two counts the better choice?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18math23">
+  <h2 class="sthead"><span class="stno">18math23</span>Shine and Haze as Shares of Light</h2>
+  <p data-pid="2c8c61">Two painted panels can have the same colour reading and still look different: one shines, the other is dull. Evita’s shine meter sends a beam at the panel at 60° from straight on and measures the light that comes off in the mirror direction, at 60° on the other side.</p>
+  <p data-pid="19af9d">From here on, a <i>shine reading</i> is that light divided by what a polished black glass standard sends back at the same angle, times 100. Panel one reads 92, panel two 15. Above 70 at 60°, readings crowd together, so the meter is tilted to 20° to spread them; below 10, to 85°.</p>
+  <pre class="lines" data-k="ember" data-label="this page: which angle">
+60°:\ 92 \gt 70 @@ panel one: measure again at 20°
+60°:\ 10 \lt 15 \lt 70 @@ panel two: 60° is right
+\htmlClass{new}{\text{shine} = 100 \times \tfrac{\text{sample}}{\text{standard}}} @@ a share against a standard
+  </pre>
+  <p data-pid="6ef6b0">A clear food wrap has its own reading. Of the light that goes through it, some is bent more than 2.5° away from the beam, and the wrap looks milky. Jean’s wrap lets 90 parts in 100 through, and 4.5 of those are bent beyond 2.5°: its haze is 4.5 over 90, which is 5%.</p>
+  <p data-pid="ca7fbf">Share-of-light technique: <b>a surface reading is a share: the light a sample sends into a set direction, or beyond a set angle, divided by what a standard or the total sends; as a share, it is the same whatever the lamp’s strength.</b> How much light the black glass itself returns at each angle comes from the physics of light at a surface, for a later physics page.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·math2.3.1</span><span class="ph understand">understand</span>Why is a shine or haze reading given as a share rather than an amount of light, and why is the angle changed for very shiny or very dull surfaces?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18math24">
+  <h2 class="sthead"><span class="stno">18math24</span>The Nearest Standard</h2>
+  <p data-pid="a420c4">Sarah brews beer and grades its colour with a comparator: a disc of tinted glasses, each a standard with its own number. She turns the disc until one glass matches the glass of beer beside it best, and reads that glass’s number.</p>
+  <p data-pid="9f9caf">In readings, the beer is (60, 10, 40), and three glasses are near it. The match she sees is the one with the smallest colour gap.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three glasses">
+(62, 8, 38):\ \sqrt{4 + 4 + 4} \approx 3.5 @@ nearest
+(60, 14, 40):\ \sqrt{16} = 4 @@ 
+(58, 12, 44):\ \sqrt{4 + 4 + 16} \approx 4.9 @@ 
+\htmlClass{new}{\text{grade: the first glass}} @@ the smallest of the distances
+  </pre>
+  <p data-pid="d183fa">From here on, the <i>distance from a point to a set</i> of points is the smallest of its distances to the set’s points. Nearest-standard technique: <b>grade a sample by the standard nearest to it; if the standards are spaced so that every possible sample lies within a stated distance of one, that distance is the worst error the grading can make.</b></p>
+<div class="eqline c6" data-tex="d(P, S) = \min_{Q \in S} d(P, Q)"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·math2.4.1</span><span class="ph understand">understand</span>How is a sample graded against a set of standards, and what does the spacing of the standards say about the worst error?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18math25">
+  <h2 class="sthead"><span class="stno">18math25</span>How Far Apart Two Shapes Are</h2>
+  <p data-pid="5f97eb">Randy saws along a pencil line 10 cm long, from (0, 0) to (10, 0). His cut runs 1 cm off, along y = 1, and stops at x = 6. How far is the cut from the line?</p>
+  <p data-pid="3d693e">Every point of the cut is within 1 cm of the pencil line: 18c4’s nearest point is straight below it. But the end of the pencil line, (10, 0), is far from every point of the cut; its nearest is the cut’s end, (6, 1). Measured from the cut, the two look close; measured from the line, they do not.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the saw cut">
+\text{from the cut: at most } 1 @@ nearest point (18c4)
+d\big((10, 0), (6, 1)\big) = \sqrt{16 + 1} \approx 4.1 @@ from the pencil line, worst point
+\htmlClass{new}{\text{shape gap} = \max(1, \sqrt{17}) = \sqrt{17}} @@ the larger of the two
+  </pre>
+  <p data-pid="09bda6">From here on, the <i>shape gap</i> between two shapes is the largest distance from a point of either one to the other, as 18math24 measured a point to a set. Shape-gap technique: <b>to measure how far apart two shapes are, find each point’s distance to the other shape, take the largest over the first shape, the largest over the second, and keep the larger of the two; it is 0 only when every point of each lies on the other.</b></p>
+  <p data-pid="ae841e">One way alone is not enough: a cut that stops halfway is close to the line at every one of its own points. For whole curves with endlessly many points, the largest and smallest exist when the shapes include their edges and stay within bounds; that, and the proof that the shape gap passes the triangle inequality, are rung 34’s.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·math2.5.1</span><span class="ph understand">understand</span>How is the gap between two shapes measured, and why must it be measured from both shapes?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18math26">
+  <h2 class="sthead"><span class="stno">18math26</span>A Shadow Drawn Larger</h2>
+  <p data-pid="d31d62">Mike’s workshop checks a small gear tooth on a projector: lenses throw the tooth’s shadow onto a screen 20 times larger. On the screen is a chart with the drawn outline and two lines 1 mm either side of it.</p>
+  <p data-pid="ae22e0">Enlarging keeps shape and multiplies every length by 20 (18f7’s same shape, another size). So 1 mm on the screen is 0.05 mm on the part. The tooth passes when its shadow lies inside the band all along, and reaches near every part of the drawn outline.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the projector">
+\text{screen length} = 20 \times \text{true length} @@ same shape, another size (18f7)
+1 \text{ mm on screen} = 0.05 \text{ mm} @@ divide by 20
+\htmlClass{new}{\text{pass: shape gap} \le 1 \text{ mm on screen}} @@ both ways (18math25)
+  </pre>
+  <p data-pid="3ce1d8">Enlarged-check technique: <b>to check a part against a drawing, enlarge its outline by a known factor, measure the shape gap to the drawing on the screen, and divide by the factor; the part is within a tolerance when that true gap is at most the tolerance.</b> The band on the chart does the measuring: the shadow inside the band is one way, and no stretch of the drawn outline left bare is the other.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·math2.6.1</span><span class="ph understand">understand</span>How is a part checked against its drawing by enlarging its shadow, and how does a tolerance band drawn round the outline stand for the gap measured both ways?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18math27">
+  <h2 class="sthead"><span class="stno">18math27</span>Moves to Watch Out For</h2>
+  <p data-pid="2edf1e">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\Delta E = |\Delta L| + |\Delta a| + |\Delta b|\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the colour gap is the straight-line distance, not city blocks (18math21)
+\text{power } \tfrac12 \text{ is a distance too}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; below power 1 the triangle inequality fails (18math22)
+\text{a very shiny panel read at } 60°\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; legal, but the readings crowd together; tilt to the steeper angle (18math23)
+\text{every point of the cut is near the line, so they match}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; measure from both shapes; a cut that stops short fails the other way (18math25)
+\text{the screen gap is the part’s error}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; divide by the enlargement first (18math26)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·math2.7.1</span><span class="ph understand">understand</span>Which move above measures the gap between two shapes from one side only, and what does the other side catch?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">18·math2.8.1</span><span class="tagq">do</span>Find the shape gap between a square and the circle drawn inside it, touching its sides, measured both ways.</div>
+  <div class="chq"><span class="chid">18·math2.8.2</span><span class="tagq">make</span>Make a set of colour standards along one line of the colour space, spaced so that every sample on that line is within a stated colour gap of one, using as few standards as you can.</div>
+  <div class="chq"><span class="chid">18·math2.8.3</span><span class="tagq">converse</span>A shape gap of zero follows when the two shapes are the same. Decide whether a shape gap of zero forces the shapes to be the same, for shapes that include their edges and for shapes that leave some out.</div>
+  <div class="chq"><span class="chid">18·math2.8.4</span><span class="tagq">edge</span>Show that as the power grows, the power-p distance between two points closes in on their largest gap, and say what happens to the scaled gap when one of the counts is zero.</div>
+  <div class="chq"><span class="chid">18·math2.8.5</span><span class="tagq">open</span>No straight-line distance on three numbers matches how different colours look everywhere at once. Say what shape the space of seen colours might have instead, and what tests could tell.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r18math.html">← 18·math · can any shape be cut and rebuilt as a square?</a><a href="r18math3.html">18·math3 · what else can a conic do? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="f80bff">A colour reading is a point of the <b>CIELAB</b> space, written L*, a*, b*, and the colour gap is the <b>colour difference</b> ΔE; the straight-line version is <b>ΔE 1976</b>, later replaced by corrected formulas, and the smallest visible gap is the <b>just noticeable difference</b>. The power-p distance is the <b>Minkowski distance</b>; power 1 is the <b>Manhattan</b> or <b>taxicab</b> distance, power 2 the <b>Euclidean</b> distance, and the largest gap the <b>Chebyshev distance</b>. The scaled gap is the <b>Canberra distance</b>. The shine meter is a <b>glossmeter</b>, its reading in <b>gloss units</b>, and the milky share is <b>haze</b>, read by a <b>haze meter</b>. The disc of tinted glasses is a <b>Lovibond comparator</b>. The distance from a point to a set is that; the shape gap is the <b>Hausdorff distance</b>. The projector is a <b>profile projector</b> or <b>optical comparator</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="4b9135">The CIE set out its L*, a*, b* space and the straight-line colour difference in 1976. Hermann Minkowski studied distances of this family in his geometry of numbers in the 1890s, and G. N. Lance and W. T. Williams defined the Canberra distance in 1966 and 1967. Richard Hunter built gloss meters at the US National Bureau of Standards in the 1930s. Joseph Lovibond, a brewer, made his tinted glass standards in the 1880s. Dimitrie Pompeiu measured the gap between shapes in 1905, and Felix Hausdorff set it out in 1914. James Hartness built a profile projector for screw threads in the 1920s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

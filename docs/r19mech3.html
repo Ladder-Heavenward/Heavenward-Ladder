@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>19·mech3 · How Does a Fridge Move Heat From Cold to Hot?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r19crypt2.html">← 19·crypt2 can a turning wheel give every letter a new alphabet?</a><a href="r19math.html">next: 19·math how do you map out a small group? →</a></p>
+  <div class="tags"><span class="tag mech">19·mech3 · mechanical engineering</span></div>
+  <h1>How Does a Fridge Move Heat From Cold to Hot?</h1>
+  <p data-pid="1c7cdf">How does a fridge move heat from cold to hot? Heat flows by itself from hot to cold, so a fridge must be paid to push it the other way. 19mech6 ran the engine’s loop backwards and said what each part does; this page puts numbers on it. It reads a fridge’s loop from a table of the heat its fluid holds, finds the work of squeezing a gas in one stage and in several, shows where a spinning compressor’s flow turns back, carries heat by boiling water in a sealed pipe and by evaporating it in a cooling tower, drives a fridge with a flame instead of a motor, and keeps a very cold liquid for weeks.</p>
+  <p class="gesture" data-pid="f922a1">A fluid picks heat up by boiling at low pressure and sets it down by condensing at high pressure; the work is spent raising the pressure. Count every leg by the heat held per kilogram (11chem). Wherever a liquid boils or evaporates, the mass that changes is the heat over the latent heat.</p>
+</header>
+
+<section class="class step" data-step="19mech31">
+  <h2 class="sthead"><span class="stno">19mech31</span>Running a Fridge by the Numbers</h2>
+  <p data-pid="8ca22d">Terry’s kitchen fridge keeps its cold coils at −20 °C and its back coils at 40 °C. A table for its working fluid gives the heat held per kilogram, the H of 11chem, at the four corners of 19mech6’s loop. Rounded, they read as below.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>corner</th><th>the fluid there</th><th>heat held, kJ per kg</th></tr>
+    <tr><th>1</th><td>leaving the cold coils, all vapour</td><td>387</td></tr>
+    <tr><th>2</th><td>leaving the pump, hot vapour</td><td>428</td></tr>
+    <tr><th>3</th><td>leaving the back coils, all liquid</td><td>256</td></tr>
+    <tr><th>4</th><td>after the narrow valve, cold liquid and vapour</td><td>256</td></tr>
+  </table></div>
+  <p data-pid="8738aa">Through the valve the fluid does no work and has no time to take in heat, so the heat it holds stays the same: corners 3 and 4 match. In each coil the pressure is fixed, and the heat taken in or given out is the change in heat held. The pump adds the rest.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s fridge, per kilogram">
+387 - 256 = 131 \text{ kJ} @@ taken from the food
+428 - 387 = 41 \text{ kJ} @@ work put in by the pump
+428 - 256 = 172 = 131 + 41 @@ given to the kitchen
+\htmlClass{new}{131 / 41 \approx 3.2} @@ heat moved for each unit of work
+  </pre>
+  <p data-pid="388df2">From here on, a fridge’s <i>moving ratio</i> is the heat it takes from the cold side over the work put in. Fridge-table technique: <b>read the heat held per kilogram at the four corners of the loop; the moving ratio is the cold coils’ gain over the pump’s gain, and the same loop used as a heater gives exactly one more, since the pump’s work comes out at the warm side too.</b> Drawn with pressure up the side and heat held across, the loop is two flat lines, a straight drop at the valve, and the pump’s slant. To pull 100 W from the box, the fluid flows at 100 / 131 000 kg each second, under a gram.</p>
+  <p data-pid="29c04f">Rung 28 shows (28·then) that no fridge between these two temperatures can do better than T_cold / (T_hot − T_cold) = 253 / 60 ≈ 4.2, so Terry’s fridge reaches three quarters of the best.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">19·mech3.1.1</span><span class="ph understand">understand</span>How is a fridge’s moving ratio read from the heat held at the corners of its loop, and why does the same loop used as a heater give one more?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="19mech32">
+  <h2 class="sthead"><span class="stno">19mech32</span>Squeezing in Stages</h2>
+  <p data-pid="2ee273">Claire’s workshop compressor draws air at 1 bar and 300 K and delivers it at 9 bar. Each turn the piston draws air in at the low pressure, squeezes it fast (19mech2), and pushes it out at the high pressure. On 19mech3’s chart the loop is the intake line, the squeeze curve and the delivery line, so its area, read across the pressure axis, is the work.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one stage, per kilogram of air">
+W = \int_{P_1}^{P_2} V\,dP @@ the loop’s area (19mech3)
+P V^{\gamma} = P_1 V_1^{\gamma},\ \ r = P_2 / P_1 @@ the fast squeeze
+W = \tfrac{\gamma}{\gamma - 1}\, P_1 V_1 \big(r^{(\gamma - 1)/\gamma} - 1\big) @@ a real power, integrated (15, 17g)
+P_1 V_1 = 287 \cdot 300 = 86\,100 \text{ J} @@ the gas law for a kilogram of air
+\htmlClass{new}{W \approx 3.5 \cdot 86\,100 \cdot 0.873 \approx 263 \text{ kJ}} @@ 9 to the power 0.286 is 1.873
+  </pre>
+  <p data-pid="72c45d">The air leaves at 300 · 9^0.286 ≈ 562 K. Claire’s second compressor squeezes in two stages, from 1 to 3 bar and from 3 to 9, with a finned pipe between them that cools the air back to 300 K.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two stages, and many">
+2 \cdot 301\,350 \cdot (3^{0.286} - 1) \approx 222 \text{ kJ} @@ two equal stages
+300 \cdot 3^{0.286} \approx 411 \text{ K} @@ the hottest air now
+\htmlClass{new}{R\,T \ln 9 \approx 189 \text{ kJ}} @@ endless stages: the fixed-temperature squeeze (19mech1)
+  </pre>
+  <p data-pid="332931">Stage technique: <b>with the gas cooled back to the intake temperature between stages, the work of squeezing is least when every stage squeezes by the same ratio, the k-th root of the whole ratio for k stages, and it falls toward the fixed-temperature work as stages are added.</b> For two stages with middle ratio x, the work is c(u − 1) + c(v − 1), with c = 3.5 · P₁V₁ as above, u = x to the power a and v = (r/x) to the power a, where a = (γ − 1)/γ. Whatever x is, uv = r to the power a, and (u + v)² = 4uv + (u − v)², so u + v is least when u = v: x = √r.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">19·mech3.2.1</span><span class="ph understand">understand</span>Why does squeezing a gas in stages with cooling between them save work, and why are equal stage ratios the best choice?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="19mech33">
+  <h2 class="sthead"><span class="stno">19mech33</span>Where the Flow Turns Back</h2>
+  <p data-pid="57b393">A factory’s air main is fed by a spinning-vane compressor: blades fling the air outwards instead of a piston pushing it. At a fixed speed, the pressure rise it gives depends on the flow through it, and the curve has a hump: from little flow the rise climbs to a peak, then falls as the flow grows. The pipes it feeds need more pressure for more flow. The compressor runs where the two curves cross.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a small dip in flow">
+\text{rise } P_c(m),\ \ \text{need } P_s(m) @@ m the flow
+\text{flow dips by } \delta:\ P_c \text{ changes by about } -P_c^{\prime}\delta @@ slope (14)
+\text{the need changes by about } -P_s^{\prime}\delta @@ 
+\htmlClass{new}{\text{the dip heals when } P_c^{\prime} < P_s^{\prime}} @@ the push then beats the need
+  </pre>
+  <p data-pid="935111">To the right of the hump the rise falls with flow, so the dip heals. To the left the rise can climb with flow faster than the need does; then a dip leaves the blades short of push, the flow falls further, air from the pipes rushes back through the blades, the pressure behind drops, the flow starts again, and the whole cycle repeats a few times a second with loud bangs. From here on, that cycle is <i>surge</i>, and the <i>surge line</i> joins the humps of the curves for each speed.</p>
+  <p data-pid="d3b012">Surge technique: <b>a compressor runs steadily only where its pressure rise climbs with flow less steeply than the pipes’ need; mark the surge line through the humps of its speed curves and keep the running point on the high-flow side of it, with room to spare.</b> When the flow nears the line, a controller opens a valve that sends some air back to the inlet, wasting its work but keeping the flow up. Claire’s piston compressor of 19mech32 pushes a fixed volume each stroke and has no such hump.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">19·mech3.3.1</span><span class="ph understand">understand</span>What makes the flow through a spinning-vane compressor turn back on itself, and how is the running point kept away from it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="19mech34">
+  <h2 class="sthead"><span class="stno">19mech34</span>A Pipe That Carries Heat by Boiling</h2>
+  <p data-pid="2b9066">Mike’s laptop has a flat copper tube from its chip to its fan. Inside, with the air pumped out, is a little water and a lining of fine wick. With no air pressing on it, the water boils at the chip’s temperature; the vapour runs to the cool end, condenses there, and gives up its latent heat (11chem4); the wick draws the water back by soaking.</p>
+  <pre class="lines" data-k="ember" data-label="this page: carrying 40 W">
+L \approx 2.4 \times 10^6 \text{ J per kg} @@ water’s latent heat near room temperature
+40 / (2.4 \times 10^6) \approx 1.7 \times 10^{-5} \text{ kg/s} @@ the water boiled each second
+\htmlClass{new}{\approx 1 \text{ g a minute}} @@ and condensed again at the cool end
+  </pre>
+  <p data-pid="e127e8">From here on, a <i>boiling pipe</i> is a sealed tube holding a liquid and its vapour alone, which carries heat from its warm end to its cool end by boiling and condensing. A solid copper bar the same size would need a large gap in temperature to pass 40 W (13·mech2); the boiling pipe passes it with its two ends only a few degrees apart, since boiling and condensing both happen at nearly one temperature.</p>
+  <p data-pid="81e10f">Boiling-pipe technique: <b>a boiling pipe carries heat equal to the mass of fluid it boils each second times the fluid’s latent heat; choose a fluid that boils at the warm end’s temperature at the pressure inside, and size the wick to return that mass each second.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">19·mech3.4.1</span><span class="ph understand">understand</span>How does a boiling pipe carry heat, and how is the mass of fluid it must circulate found from the heat it carries?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="19mech35">
+  <h2 class="sthead"><span class="stno">19mech35</span>Cooling Water by Evaporating Some</h2>
+  <p data-pid="d81109">A factory’s cooling tower must shed 10 MW from warm water coming back from its machines. The water is sprayed down through air rising in the tower. A little of it evaporates, taking its latent heat from the rest, which falls 8 degrees cooler and is pumped back round.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the tower">
+10^7 / (2.4 \times 10^6) \approx 4.2 \text{ kg/s} @@ evaporated
+10^7 / (4180 \cdot 8) \approx 300 \text{ kg/s} @@ water pumped round, 4180 J per kg per degree (11chem)
+\htmlClass{new}{4.2 / 300 \approx 1.4\%} @@ lost to the air, about 1% for each 6 degrees of cooling
+  </pre>
+  <p data-pid="b66bb9">Evaporating-cooler technique: <b>water that evaporates takes its latent heat from what is left, so the share of the water that must evaporate is the heat removed per kilogram over the latent heat; the lost water is made up from outside.</b> The water can be cooled below the air’s temperature, toward the temperature of a wet cloth in the breeze, which is lower the drier the air.</p>
+  <p data-pid="b456d8">The same bookkeeping cools air. Blown through a wet pad, air gives up warmth to evaporate water, and its total heat per kilogram (13mech3) stays the same: the warmth lost is the hidden heat gained.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a wet pad cooling air by 10 degrees">
+1.005 \cdot 10 \approx 10 \text{ kJ per kg of air} @@ warmth lost
+\htmlClass{new}{10 / 2440 \approx 4 \text{ g of water per kg of air}} @@ evaporated into it
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">19·mech3.5.1</span><span class="ph understand">understand</span>How does evaporating part of a stream of water cool the rest, and what sets the share of the water that is lost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="19mech36">
+  <h2 class="sthead"><span class="stno">19mech36</span>A Fridge Driven by a Flame</h2>
+  <p data-pid="a0352a">Sarah’s camping fridge has no motor; a small gas flame or an electric heater runs it. As in Terry’s fridge, a fluid, here ammonia, boils in the cold coils at low pressure and condenses in the back coils at high pressure. The difference is how the vapour gets from low pressure to high.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the loop with no vapour pump">
+\text{cold coils: ammonia boils} @@ heat in from the food
+\text{water soaks up the vapour} @@ heat out to the air
+\text{the liquid is raised to high pressure} @@ little work: a liquid’s V in ∫V dP is tiny (19mech32)
+\text{the flame drives the ammonia back out} @@ heat in from the flame
+\htmlClass{new}{\text{back coils, valve, and round again}} @@ as in 19mech31
+  </pre>
+  <p data-pid="5c3e58">Heat-driven technique: <b>an absorption fridge replaces the vapour pump with a liquid that soaks the vapour up at low pressure and gives it back when heated at high pressure; raising a liquid’s pressure takes almost no work, so heat drives the loop, and its moving ratio is the heat taken from the cold side over the heat put in to drive the vapour out.</b> Heat in from the food plus heat in from the flame is the heat given out to the air.</p>
+  <p data-pid="d2138f">Large chillers of this kind, using water as the fluid and a salt solution to soak it up, move about 0.7 of the driving heat. That is less than 1, but the driving heat can be waste heat that would otherwise be thrown away. By rung 28’s best engine (28·then) driving a best fridge, heat at 120 °C cooling water to 5 °C with the air at 35 °C could at most give (1 − 308/393) · 278/30 ≈ 2.0.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">19·mech3.6.1</span><span class="ph understand">understand</span>How can heat instead of work drive a fridge, and how is its moving ratio defined and bounded?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="19mech37">
+  <h2 class="sthead"><span class="stno">19mech37</span>Cold Liquids Kept and Vented</h2>
+  <p data-pid="d3213d">Joy’s school science room keeps liquid nitrogen in a 25-litre flask whose double wall holds a vacuum lined with shiny sheets (13·mech2’s sheets). Heat leaks in at about 1 W. Liquid nitrogen boils at 77 K, weighs 0.807 kg per litre, and takes 199 kJ to boil a kilogram.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the flask’s hold time">
+25 \cdot 0.807 \approx 20 \text{ kg} @@ a full flask
+20.2 \cdot 199\,000 \approx 4.0 \times 10^6 \text{ J} @@ heat to boil it all
+4.0 \times 10^6 \text{ s} \approx 46 \text{ days} @@ at 1 W
+\htmlClass{new}{86\,400 / 199\,000 \approx 0.43 \text{ kg a day}} @@ about half a litre, as in 19logi4
+  </pre>
+  <p data-pid="a05fc3">The boiled gas must leave. Nitrogen gas at 20 °C weighs 1.165 kg per cubic metre, so a litre of liquid becomes about 690 litres of gas. If the vacuum fails and the leak jumps to 500 W, the flask makes gas fast, and its neck must let it all out.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what the vent must pass">
+807 / 1.165 \approx 690 @@ liquid over gas density
+500 / 199\,000 \approx 2.5 \text{ g/s} @@ boiled at the worst leak
+\htmlClass{new}{0.0025 / 1.165 \approx 2.2 \text{ L of gas a second}} @@ so the flask is never sealed
+  </pre>
+  <p data-pid="17c72b">Cold-store technique: <b>a cold liquid’s hold time is its mass times its latent heat over the heat leak; the gas it gives off fills its volume times the liquid-over-gas density ratio, and the vent is sized for the worst leak, not the usual one.</b></p>
+  <p data-pid="2a006d">Liquid helium boils at 4.2 K, weighs 0.125 kg per litre and takes only 20.7 kJ per kilogram: 2.6 kJ a litre, against nitrogen’s 161, sixty times less. So a helium store hangs inside a shield cooled by nitrogen, and the leak through its inner wall falls with the gap in temperature (19logi3), from 289 degrees to 73. Liquid air stored when electricity is cheap, and boiled and warmed later to drive a turbine, is kept by the same bookkeeping.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">19·mech3.7.1</span><span class="ph understand">understand</span>How are a cold liquid’s hold time and the gas its vent must pass found from its heat leak, latent heat and densities?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="19mech38">
+  <h2 class="sthead"><span class="stno">19mech38</span>Moves to Watch Out For</h2>
+  <p data-pid="75e93d">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{moving ratio} = \text{work} / \text{heat moved}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; it is heat moved from the cold side over work put in (19mech31)
+\text{a ratio above 1 makes energy from nothing}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the heat is moved, not made; the warm side gives out heat moved plus work (19mech31)
+\text{one big stage instead of two}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but takes about a fifth more work and makes hotter air (19mech32)
+\text{cut the flow to calm the compressor}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; less flow pushes the running point toward the surge line (19mech33)
+\text{the tower loses all the water pumped round}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only heat over latent heat evaporates: about 1% for each 6 degrees (19mech35)
+\text{seal the flask to stop the boil-off}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the leak still boils liquid into about 690 times its volume of gas; the vent must pass it (19mech37)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">19·mech3.8.1</span><span class="ph understand">understand</span>Which move above stops a cold liquid’s gas from leaving, and what must its vent be sized for?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">19·mech3.9.1</span><span class="tagq">do</span>Find a fridge’s moving ratio from the heat held at the four corners of its loop, and the heat its warm side gives out per kilogram of fluid.</div>
+  <div class="chq"><span class="chid">19·mech3.9.2</span><span class="tagq">make</span>Design a squeeze in several stages, with cooling between them, for an overall ratio of your choosing, and find the work saved against a single stage.</div>
+  <div class="chq"><span class="chid">19·mech3.9.3</span><span class="tagq">converse</span>Equal stage ratios give the least work when the gas is cooled back to the intake temperature between stages. Decide whether equal ratios are still best when the cooling between stages is incomplete, and say why.</div>
+  <div class="chq"><span class="chid">19·mech3.9.4</span><span class="tagq">edge</span>Say what happens to the best possible moving ratio as the cold side’s temperature rises toward the warm side’s, and as it falls toward the coldest temperature there can be.</div>
+  <div class="chq"><span class="chid">19·mech3.9.5</span><span class="tagq">open</span>Fridges with no working fluid, using solids that warm when magnetised or stretched, are being developed, and nobody yet knows whether they can match a fluid loop in a kitchen. Say what you would measure to compare one with a fluid fridge.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r19crypt2.html">← 19·crypt2 · can a turning wheel give every letter a new alphabet?</a><a href="r19math.html">19·math · how do you map out a small group? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="e0263e">Terry’s loop is the <b>vapour-compression refrigeration cycle</b>; the moving ratio is the <b>coefficient of performance</b>, COP; the heat held per kilogram is <b>specific enthalpy</b>, and the chart with pressure up the side is a <b>pressure-enthalpy chart</b>. The cold coils are the <b>evaporator</b>, the back coils the <b>condenser</b>, the narrow valve an <b>expansion valve</b> where the fluid is <b>throttled</b>, and the fluid a <b>refrigerant</b>; a loop used for warming is a <b>heat pump</b>, and the best possible ratio the <b>Carnot COP</b>. Claire’s compressor is a <b>reciprocating compressor</b>; the fast squeeze is <b>adiabatic</b> and, in general, <b>polytropic</b>; cooling between stages is <b>intercooling</b> in <b>multistage compression</b>, toward the <b>isothermal</b> limit. The spinning-vane compressor is a <b>centrifugal</b> or <b>axial compressor</b>, its curves the <b>compressor characteristic</b> or <b>compressor map</b>; surge is <b>compressor surge</b>, with its <b>surge line</b>, <b>surge margin</b> and <b>anti-surge valve</b>. A boiling pipe is a <b>heat pipe</b>, and its wick works by <b>capillary action</b>. The tower is a <b>cooling tower</b>, its loss the <b>evaporation loss</b>, and the wet cloth’s temperature the <b>wet-bulb temperature</b>; the wet pad is an <b>evaporative cooler</b>. The flame-driven fridge is an <b>absorption refrigerator</b>, its hot part the <b>generator</b>, its soaking part the <b>absorber</b>; the water and salt pair is <b>water and lithium bromide</b>. The flask is a <b>Dewar flask</b> or <b>cryogenic storage dewar</b>, the liquid-over-gas ratio the <b>expansion ratio</b>, a vessel holding something very cold a <b>cryostat</b> with a <b>radiation shield</b>, and liquid air stored for later use <b>cryogenic energy storage</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="f7b8a7">William Cullen cooled water by evaporating ether under a pump in Glasgow in the 1750s. Jacob Perkins patented a vapour-compression machine in 1834. Ferdinand Carré built an ammonia absorption machine around 1858, and Baltzar von Platen and Carl Munters made one with no pump at all in 1922. Richard Gaugler described a heat pipe in a patent of 1944, and George Grover named and built it in 1963. Frederik van Iterson and Gerard Kuypers built the first curved concrete cooling towers in 1918. James Dewar made the vacuum flask in 1892, and Heike Kamerlingh Onnes first made liquid helium in 1908.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·nav4 · How Do You Add Up Decibels?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17nav3.html">← 17·nav3 what do weather scales and indices measure?</a><a href="r17nav5.html">next: 17·nav5 what can a straight line on log paper reveal? →</a></p>
+  <div class="tags"><span class="tag nav">17·nav4 · navigation</span></div>
+  <h1>How Do You Add Up Decibels?</h1>
+  <p data-pid="add78a">How do you add up decibels? An echo sounder’s click spreads and is soaked up on its way to a fish and back, a buoy’s radar beacon outshines its own echo, a phone guesses how far away a beacon on a museum wall is, and an airport keeps its night flights inside a budget of points. Each is a chain of factors on a signal’s power. This page keeps the power on 17then’s decibel scale, where 17c’s logs turn the factors into sums, finds the range where two signals falling as different powers cross, and shows when decibels add and when they must not.</p>
+  <p class="gesture" data-pid="971a4e">Write every gain and loss along a path in decibels and add them; solve for the range where the sum reaches what is needed. Where two signals fall as different powers of range, subtract their decibels to find where they cross. Where separate events are combined, add their powers, never their decibels.</p>
+</header>
+
+<section class="class step" data-step="17nav41">
+  <h2 class="sthead"><span class="stno">17nav41</span>Losses Along a Path Add</h2>
+  <p data-pid="ef9553">Randy’s fishing boat has an echo sounder that clicks at 200 kHz. The sound spreads from the hull over a growing sphere, and the sea water soaks up a little of it on every metre. Signal levels are kept in decibels, as 17then kept sound: 10 log₁₀ of a power ratio, so a factor of 10 in power is 10 dB and a factor of 2 is about 3 dB.</p>
+  <p data-pid="6088e8">Spreading: at r metres the sound covers a sphere r² times the area it covered at 1 m, so the power on each square metre is 1/r² as much. Absorption: each metre removes the same share, so the power falls as e^{−βr} (17f). In decibels both factors become sums, and the exponential becomes a fixed loss per metre.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the sounder’s losses, 200 kHz">
+10 \log_{10} r^2 = 20 \log_{10} r @@ spreading
+10 \log_{10} e^{-\beta r} = -4.34\,\beta r = -\alpha r @@ absorption, α dB per metre
+TL(r) = 20 \log_{10} r + \alpha r @@ they add (17c)
+\htmlClass{new}{TL(100) = 40 + 0.05 \times 100 = 45 \text{ dB}} @@ α ≈ 0.05 dB per metre
+  </pre>
+  <p data-pid="91d422">From here on, the <i>path loss</i> TL(r) is the decibels lost from 1 m out to r. Spreading dominates near the hull, absorption far out: the log grows slower than any straight line (17d), so far enough out, the fixed loss per metre always wins.</p>
+  <p data-pid="67bd52">Path-loss technique: <b>along a path, every gain and loss is a factor on the power, so in decibels they add; spreading over a sphere costs 20 log₁₀ r, and absorption, an exponential decay, costs a fixed number of decibels per metre.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·nav4.1.1</span><span class="ph understand">understand</span>Why do the factors along a signal’s path become a sum in decibels, and why does absorption become a fixed loss per metre?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17nav42">
+  <h2 class="sthead"><span class="stno">17nav42</span>The Echo Sum and the Greatest Range</h2>
+  <p data-pid="79e6e2">Randy wants to know how deep his sounder can still show a fish about 30 cm long. The sounder sends at a source level of 210 dB at 1 m. The sound loses TL going down and TL again coming back. The fish sends back a share of what hits it, its target strength, about −38 dB. The echo must stand above the noise the sounder hears, 70 dB, less the 20 dB its narrow beam gains by listening one way, by a threshold of 10 dB.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the echo sum, in dB">
+SL - 2\,TL + TS - (NL - DI) \ge DT @@ the echo stands clear
+210 - 2\,TL - 38 - 50 \ge 10 @@ 
+\htmlClass{new}{2\,TL \le 112,\ \ TL \le 56} @@ the spare, halved
+  </pre>
+  <p data-pid="898baa">From here on, a sounder’s <i>spare</i> is the most two-way path loss it can stand: source level plus target strength, less the noise after the beam’s gain, less the threshold. Solve TL(R) = 56 for R. Without absorption, 20 log₁₀ R = 56. With it, the log and the straight line together cannot be undone by a log, so try values: TL rises with R (17a), so there is one answer.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the greatest range">
+\text{no absorption: } R = 10^{56/20} \approx 630 \text{ m} @@ too hopeful
+R = 150:\ 43.5 + 7.5 = 51.0 @@ short of 56
+\htmlClass{new}{R = 200:\ 46.0 + 10.0 = 56.0} @@ the greatest range, about 200 m
+  </pre>
+  <p data-pid="47a4ac">Echo-sum technique: <b>an echo’s level is the source level, less the path loss out and back, plus the target’s strength; it is heard while it stands above the noise, less the beam’s gain, by the threshold; so the greatest range is where the path loss reaches half the spare.</b> Lower frequencies are soaked up far less, so sounders for the deep sea click lower and see thousands of metres, with less detail.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·nav4.2.1</span><span class="ph understand">understand</span>How do the terms of an echo’s sum combine into the most path loss a sounder can stand, and why is the greatest range found by trial when absorption counts?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17nav43">
+  <h2 class="sthead"><span class="stno">17nav43</span>An Echo Against a One-Way Signal</h2>
+  <p data-pid="f9fd94">Evita steers a ship along a channel at night by radar. A buoy marks the channel and carries a radar beacon: when the ship’s pulse reaches it, it answers with a pulse of its own, which paints a bright mark on the screen. The buoy’s metal also sends back an ordinary echo.</p>
+  <p data-pid="ffb6c9">The echo makes the trip twice: its power falls as 1/R² going out and 1/R² coming back, 1/R⁴ in all, a loss of 40 log₁₀ R. The beacon’s answer travels once, 1/R², a loss of 20 log₁₀ R. Halve the range and the echo gains 12 dB, the beacon only 6.</p>
+  <pre class="lines" data-k="ember" data-label="this page: echo less beacon, R in nautical miles">
+\text{at } R = 1:\ -20 \text{ dB} @@ the beacon is stronger
+\text{echo} - \text{beacon} = -20 - 20 \log_{10} R @@ 40 log less 20 log
+-20 \log_{10} R = 20 \Rightarrow R = 0.1 @@ 
+\htmlClass{new}{R \approx 185 \text{ m}} @@ inside it, the echo wins
+  </pre>
+  <p data-pid="b0a6de">From here on, the <i>crossing range</i> is where two signals falling as different powers of range are equal. Far out, the beacon wins by more and more, which is why beacons are fitted to marks that must be found from far off. The same sum tells when an echo will rise above an unwanted transmitter on the same band near the target: only inside the crossing range.</p>
+  <p data-pid="4149a9">Crossing technique: <b>two powers falling as 1/R^a and 1/R^b, with a greater than b, differ by 10(a − b) log₁₀ R decibels plus a constant; if the faster-falling one is D decibels below at range R₁, they are equal at R₁ × 10^{−D/(10(a − b))}, and the faster-falling one wins inside that range.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·nav4.3.1</span><span class="ph understand">understand</span>Why does an echo gain on a one-way signal as the range shrinks, and how is the range where they are equal found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17nav44">
+  <h2 class="sthead"><span class="stno">17nav44</span>Distance From the Drop in Strength</h2>
+  <p data-pid="27763f">Joy visits a museum whose rooms have small radio beacons on the walls. Her phone reads each beacon’s strength in dBm, decibels against a thousandth of a watt. Each beacon’s strength at 1 m is listed as −59 dBm; the nearest now reads −75 dBm.</p>
+  <p data-pid="d7d019">In open air the power falls as 1/d², a loss of 20 log₁₀ d. Indoors, walls, furniture and people soak up more, and the loss grows faster. From here on, the <i>loss power</i> n is the power of distance the loss follows, 10n log₁₀ d decibels: 2 in open air, 3 or more indoors.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s nearest beacon">
+P = P_1 - 10n \log_{10} d @@ the loss from 1 m
+d = 10^{(P_1 - P)/(10n)} @@ undone with a power (17g)
+n = 2:\ 10^{16/20} \approx 6.3 \text{ m} @@ 
+\htmlClass{new}{n = 3:\ 10^{16/30} \approx 3.4 \text{ m}} @@ the loss power matters
+  </pre>
+  <p data-pid="572138">The strength wobbles by several decibels as people move and signals bounce off walls. A wobble of 4 dB multiplies the distance by a factor, whatever the distance: far beacons are placed less surely than near ones. With three beacons the phone takes the spot where three circles of these sizes come closest.</p>
+<div class="eqline c6" data-tex="n = 2:\ 10^{4/20} \approx 1.6"></div>
+  <p data-pid="8a6cfa">Strength-ranging technique: <b>if the path loss is 10n log₁₀ d decibels, the distance is 10 to the power of the drop in decibels from the one-metre strength over 10n; an error of a few decibels multiplies the distance by a factor, so far transmitters place a reader less surely than near ones.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·nav4.4.1</span><span class="ph understand">understand</span>How is a distance recovered from a drop in signal strength, and why does an error of a few decibels matter more for a far transmitter than a near one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17nav45">
+  <h2 class="sthead"><span class="stno">17nav45</span>Matching a Pattern of Strengths</h2>
+  <p data-pid="a71efc">Because walls make the loss power uncertain, the museum tries another way. Before opening, Terry walks the rooms and, at each marked spot, records the strengths of three beacons: a map of patterns. Later, Joy’s phone reads −62, −58 and −79 dBm.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>spot</th><th>beacon 1</th><th>beacon 2</th><th>beacon 3</th></tr>
+    <tr><th>A</th><td>−50</td><td>−70</td><td>−80</td></tr>
+    <tr><th>B</th><td>−65</td><td>−55</td><td>−75</td></tr>
+    <tr><th>C</th><td>−78</td><td>−68</td><td>−52</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: sum of squared differences, dB²">
+A:\ 12^2 + 12^2 + 1^2 = 289 @@ 
+B:\ 3^2 + 3^2 + 4^2 = 34 @@ 
+C:\ 16^2 + 10^2 + 27^2 = 1085 @@ 
+\htmlClass{new}{\text{nearest pattern: } B} @@ Joy is near spot B
+  </pre>
+  <p data-pid="05ea7b">From here on, the <i>pattern map</i> is the surveyed table. Differences are taken in decibels, so equal differences mean equal factors and a weak beacon counts as much as a strong one; in watts the strongest would swamp the rest. The coarsest form keeps only which transmitter is heard best: a phone that knows only its strongest mobile tower is somewhere in that tower’s patch, which in open country can be kilometres wide.</p>
+  <p data-pid="10c897">Pattern technique: <b>survey the strengths of several transmitters at known spots, then place a new reading at the surveyed spot whose strengths, in decibels, differ least by the sum of squared differences; the coarsest form keeps only which transmitter is strongest.</b> The map must be walked again when the rooms change.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·nav4.5.1</span><span class="ph understand">understand</span>Why are surveyed patterns of strength compared in decibels rather than in watts, and what does the coarsest form of matching keep?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17nav46">
+  <h2 class="sthead"><span class="stno">17nav46</span>A Night Budget in Points</h2>
+  <p data-pid="8d03f8">An airport near a town limits its night flights not by their number but by a budget of points for each season. Each aircraft type is certified with a noise level in decibels, separately for take-off and landing, and the table gives its points.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>certified level, dB</th><th>points</th></tr>
+    <tr><th>87 to 89.9</th><td>0.25</td></tr>
+    <tr><th>90 to 92.9</th><td>0.5</td></tr>
+    <tr><th>93 to 95.9</th><td>1</td></tr>
+    <tr><th>96 to 98.9</th><td>2</td></tr>
+    <tr><th>99 to 101.9</th><td>4</td></tr>
+  </table></div>
+  <p data-pid="350253">Each 3 dB more doubles the points. Since 3 dB is a doubling of sound power (17then), the points follow the sound energy a flight makes. A season’s use is the sum of the points of its flights.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one season’s night flights">
+\text{points} = 2^{(L - 93)/3}, \text{ power rounded down} @@ 
+40 \times 0.25 + 60 \times 0.5 + 20 \times 1 + 5 \times 2 @@ flights times points
+\htmlClass{new}{= 10 + 30 + 20 + 10 = 70} @@ against the budget
+  </pre>
+  <p data-pid="83837d">Separate flights are added by their points, which follow their powers, not by their decibels: two flights at 94 dB cost 2 points, as does one flight 3 dB louder, and never anything like 188 dB. Swapping a 2-point type for a 0.5-point type frees room for three more such flights. Along one path decibels add, as in footing 1; for separate events, powers add.</p>
+  <p data-pid="c603d4">Points technique: <b>give each event points that double for every 3 dB, so that the points follow sound energy; add the points of separate events, never their decibels, and keep the season’s total within its budget.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·nav4.6.1</span><span class="ph understand">understand</span>Why do points that double every few decibels follow sound energy, and why are separate events added by points rather than by decibels?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17nav47">
+  <h2 class="sthead"><span class="stno">17nav47</span>Moves to Watch Out For</h2>
+  <p data-pid="facc45">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+94 \text{ dB} + 94 \text{ dB} = 188 \text{ dB}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; separate events add by their powers or points, not their decibels: two equal ones make 3 dB more (17nav46)
+TL = 10 \log_{10} r\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; spreading over a sphere is 1/r² in power, so 20 log₁₀ r (17nav41)
+R = 10^{56/20} \text{ with absorption}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; leaving out absorption overstates the range: by trial it is near 200 m, not 630 (17nav42)
+\text{echo falls as } 1/R^2\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; an echo travels out and back, so it falls as 1/R⁴, twice as fast in decibels as a one-way signal (17nav43)
+n = 2 \text{ indoors}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; walls and people make the loss grow faster, and a wrong loss power multiplies every distance by a factor (17nav44)
+\text{match patterns in watts}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; in watts the strongest transmitter swamps the rest; compare in decibels (17nav45)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·nav4.7.1</span><span class="ph understand">understand</span>Which move above adds the decibels of separate events, and what should be added instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·nav4.8.1</span><span class="tagq">do</span>Find how much farther a sounder can see when its source level is raised by a few decibels, first with no absorption and then with absorption, and say why the two answers differ.</div>
+  <div class="chq"><span class="chid">17·nav4.8.2</span><span class="tagq">make</span>Make up a points scale for something noisy near you, with points that double for each doubling of sound power, and a weekly budget that would halve the noise energy.</div>
+  <div class="chq"><span class="chid">17·nav4.8.3</span><span class="tagq">converse</span>Points that double every three decibels follow sound energy. Decide whether every points scale that follows sound energy must double its points every three decibels, and say what fixes the step.</div>
+  <div class="chq"><span class="chid">17·nav4.8.4</span><span class="tagq">edge</span>Say what happens to the crossing range when two signals fall as the same power of range, and what then decides which one wins.</div>
+  <div class="chq"><span class="chid">17·nav4.8.5</span><span class="tagq">open</span>Ranging by strength indoors is spoiled by bodies, walls and bouncing signals. Say what you would add to a pattern map, or measure, to place a phone to within a stride, and how you would test it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17nav3.html">← 17·nav3 · what do weather scales and indices measure?</a><a href="r17nav5.html">17·nav5 · what can a straight line on log paper reveal? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="4f9376">The <b>decibel</b> and <b>dBm</b>; the path loss is <b>transmission loss</b>, made of <b>spherical spreading</b> and <b>absorption</b> (<b>acoustic attenuation</b>). The echo sum is the <b>active sonar equation</b>, with <b>source level</b>, <b>target strength</b>, <b>noise level</b>, <b>directivity index</b> and <b>detection threshold</b>, and the spare is the <b>figure of merit</b>; the sounder is an <b>echosounder</b> or <b>fish finder</b>, and its ear a <b>hydrophone</b>. The buoy’s beacon is a <b>racon</b>, the 1/R⁴ law the <b>radar range equation</b>, and the unwanted transmitter <b>co-channel interference</b>. The loss power is the <b>path loss exponent</b> of the <b>log-distance path loss model</b>, the phone’s reading <b>received signal strength</b> (RSSI), the pattern map <b>fingerprinting</b>, and the coarsest form <b>cell ID</b> positioning. The points are the <b>Quota Count system</b> under <b>night flying restrictions</b>, and the certified level is in <b>EPNdB</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="e9dc01">The decibel was named in the 1920s at the Bell Telephone Laboratories, after Alexander Graham Bell. Robert Urick set out the sonar equations in <i>Principles of Underwater Sound</i>, 1967. Yoshihisa Okumura measured radio path loss in Tokyo in 1968 and Masaharu Hata fitted formulas to it in 1980. Paramvir Bahl and Venkata Padmanabhan placed people indoors by matching patterns of radio strength in 2000. London’s airports introduced the Quota Count system in 1993.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

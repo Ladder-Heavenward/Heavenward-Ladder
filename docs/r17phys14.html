@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·phys14 · Where Does the Weight Sit, and What Does It Do?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17phys13.html">← 17·phys13 how fast does a capacitor let go?</a><a href="r17phys15.html">next: 17·phys15 how do cosmic rays get so fast, and what do they do here? →</a></p>
+  <div class="tags"><span class="tag phys">17·phys14 · physics</span></div>
+  <h1>Where Does the Weight Sit, and What Does It Do?</h1>
+  <p data-pid="f29076">Where does the weight sit, and what does it do? 15phys found a plate’s balance point by adding up each strip’s weight times its place. Add up mass times the square of the distance instead, and the sum says how hard a body is to set spinning. Follow the balance point as a body moves, and a cone that seems to roll uphill turns out to be rolling down. This page finds a door’s spin sum with no new integral, settles an old puzzle about two rims on one wheel, sums the weight below each turn of a hanging spring, and builds from 17e’s exponentials a bumpy road on which a square wheel rolls level.</p>
+  <p class="gesture" data-pid="2bad80">Cut the body into bits and ask, for each bit, how much mass and where. Mass times place, added up and shared by the total, gives the balance point; mass times the square of the distance from an axis, added up, gives the spin sum. Then ask what really moves: the balance point, the axle, the bit that touches the ground.</p>
+</header>
+
+<section class="class step" data-step="17phys141">
+  <h2 class="sthead"><span class="stno">17phys141</span>A Door Spins Like a Rod</h2>
+  <p data-pid="136f47">Joy pushes open a door 0.8 m wide and 2 m tall, of mass 20 kg, that turns on its hinges. How much work does it take to set it turning? Each bit of the door moves on a circle round the hinge line. A bit at distance r from that line, when the door turns f times a second, moves 2πr each turn, so its speed is 2πrf and its moving energy ½m(2πrf)² (16phys3).</p>
+  <p data-pid="3d6e06">From here on, a body’s spin sum about an axis is the sum of each bit’s mass times the square of its distance from the axis. Added over all the bits, the door’s moving energy is ½(2πf)² times its spin sum, so the spin sum is what makes a body hard to set turning. Rung 27 carries it on into turning pushes.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a thin rod about one end">
+\textstyle\int_0^{w} \tfrac{M}{w}\, x^2\,dx = \tfrac{M}{w}\cdot\tfrac{w^3}{3} = \tfrac13 M w^2 @@ mass M spread over w; the table (16f)
+  </pre>
+  <p data-pid="ffdb27">The door is that rod stretched up along the hinge line. Slide every bit of the door straight down the hinge direction onto one level and each keeps its distance from the hinges, so each keeps its share of the sum. The height never enters.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s door">
+\tfrac13 \times 20 \times 0.8^2 \approx 4.3 \text{ kg m}^2 @@ the rod’s sum, with no new integral
+f = \tfrac12:\ \tfrac12 (2\pi \cdot \tfrac12)^2 \times 4.3 \approx 21 \text{ J} @@ half a turn a second
+\htmlClass{new}{\text{a door twice as tall, same mass: the same}} @@ height does not enter
+  </pre>
+  <p data-pid="4480c7">Stretch technique: <b>sliding or stretching a body’s mass parallel to an axis, so that each bit keeps its distance from the axis, leaves its spin sum about that axis unchanged.</b> By the same move a tall solid drum turning on its own axis has the spin sum of a flat disc of the same mass and radius.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys14.1.1</span><span class="ph understand">understand</span>What does a body’s spin sum about an axis add up, and why does sliding its mass along the axis leave the sum unchanged?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17phys142">
+  <h2 class="sthead"><span class="stno">17phys142</span>Two Rims, One Turn</h2>
+  <p data-pid="2c5e21">A train wheel rolls on its tread, a rim 0.46 m in radius that rests on the rail. Its flange is a larger rim, 0.49 m in radius, fixed to the same wheel, that reaches down beside the rail to keep the wheel on. In one turn the wheel goes forward the length of the tread’s circle, and so does every part fixed to it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one turn of the wheel">
+2\pi \times 0.46 \approx 2.89 \text{ m} @@ the tread rolls: the whole wheel moves this
+2\pi \times 0.49 \approx 3.08 \text{ m} @@ the flange’s circle is longer
+\htmlClass{new}{2\pi(0.49 - 0.46) \approx 0.19 \text{ m}} @@ the flange slides this along the rail
+  </pre>
+  <p data-pid="9e3301">An old puzzle asks how two circles of different lengths, fixed together, can lay themselves along two equal lines in one turn. They cannot both roll. Only the rim that rests on the rail rolls without sliding; the other is carried forward by the axle, and slides along any line it touches. The flange even moves backward at its lowest point, where it sits below the rail top.</p>
+  <p data-pid="23f4c6">Rolling technique: <b>circles fixed on one axle all move forward by the same distance each turn, 2π times the radius of the one that rolls without sliding; any other circle of radius r slides along a line it touches by 2π times the difference of the radii each turn.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys14.2.1</span><span class="ph understand">understand</span>When two circles fixed on one axle roll through one turn, how far does each move forward, and which of them must slide?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17phys143">
+  <h2 class="sthead"><span class="stno">17phys143</span>A Cone That Seems to Climb</h2>
+  <p data-pid="27c1c0">Evita sets a double cone, two cones joined at their wide ends, on two straight rails that rise as they spread apart. Let go at the low, narrow end, it rolls toward the high, wide end. It seems to climb. Its widest radius is 5 cm, and each cone narrows to a point 15 cm from the middle.</p>
+  <p data-pid="427538">Its balance point is at its middle, on its axis (15phys). Where the rails are a half-spread s from the middle line, the cone rests on them at its radius there, 5(1 − s/15) cm, so its axis sits that much above the rails. Over 40 cm the rails rise 1.5 cm, and their half-spread grows from 3 cm to 10 cm.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the axis height, above the rails’ start">
+\text{start: } 0 + 5\big(1 - \tfrac{3}{15}\big) = 4 \text{ cm} @@ rails low, close together
+\text{end: } 1.5 + 5\big(1 - \tfrac{10}{15}\big) \approx 3.17 \text{ cm} @@ rails high, far apart
+\htmlClass{new}{\text{the balance point falls } 0.83 \text{ cm}} @@ it rolls downhill
+  </pre>
+  <p data-pid="79a466">Balance-point technique: <b>to tell which way a body moves when let go, follow the height of its balance point, not the height of what it touches; it moves the way its balance point falls.</b> For straight rails and a straight-sided cone the axis falls whenever the rails rise more slowly than the cone’s radius shrinks along the way.</p>
+<div class="eqline c6" data-tex="\text{rise per cm} &lt; \tfrac{R}{L} \times \text{spread per cm}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys14.3.1</span><span class="ph understand">understand</span>How can a body roll toward the high end of its rails while still rolling downhill, and what should be followed to tell which way it will go?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17phys144">
+  <h2 class="sthead"><span class="stno">17phys144</span>A Hanging Spring, and Its Fall</h2>
+  <p data-pid="05ebb7">Randy holds a soft toy spring by its top turn and lets the rest hang. Its turns lie touching when slack; leave the wire’s thickness out. Each gap between turns holds up the turns below it, and stretches by that weight over the stiffness of one gap, by the spring law (13k). The gaps near the top carry the most and open widest.</p>
+  <pre class="lines" data-k="ember" data-label="this page: N turns, each of mass m">
+\text{gap } j \text{ from the bottom: } \tfrac{j\,mg}{k} @@ j turns hang below it
+h_n = \tfrac{mg}{k}(1 + 2 + \cdots + n) = \tfrac{mg}{k}\cdot\tfrac{n(n+1)}{2} @@ height of turn n
+\htmlClass{new}{h_n \approx \tfrac{mg}{2k}\, n^2} @@ the square of the count from the bottom
+  </pre>
+  <p data-pid="f3be36">Now Randy lets go. The bottom turn feels its weight and the pull of the gap above it, which balance; nothing changes for it until that pull changes, and the pull changes only when the collapse coming down from the top reaches it. So the bottom hangs still in the air while the top falls onto it.</p>
+  <p data-pid="157b38">The whole spring’s balance point moves at the total momentum over the total mass (14phys21), and the only outside force is its weight, so the balance point falls freely. With turn heights growing as n², the balance point is the average height, a third of the length L up (16g5). When the collapse reaches the bottom, every turn sits there, so the balance point has fallen L/3.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the wait, for a spring hanging 1.2 m">
+\tfrac1N \textstyle\int_0^N a n^2\,dn = \tfrac13 a N^2 = \tfrac{L}{3} @@ the average height (16g5)
+t = \sqrt{\tfrac{2L/3}{g}} = \sqrt{\tfrac{2 \times 1.2}{3 \times 9.8}} \approx 0.29 \text{ s} @@ free fall (13phys31)
+  </pre>
+  <p data-pid="fcb104">Hanging-spring technique: <b>in a soft spring hanging from its top, each gap stretches by the weight of the turns below it, so a turn’s height above the bottom grows as the square of its count from the bottom; let go, the bottom stays still until the whole spring has gathered onto it, which takes the time for the balance point to fall freely a third of the length.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys14.4.1</span><span class="ph understand">understand</span>Why does a soft hanging spring stretch as the square of the count from its bottom, and why does its bottom stay still for a while after the top is let go?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17phys145">
+  <h2 class="sthead"><span class="stno">17phys145</span>A Square Wheel on Bumps</h2>
+  <p data-pid="6e2ea7">Science museums show a tricycle with square wheels that rides smoothly on a road of curved bumps. The rider does not bob, because the axle stays level. Take a square of half-side 1, so its centre is 1 above the middle of each side and √2 above each corner.</p>
+  <p data-pid="ffb7a7">A wheel’s axle stays level when, at every instant, the point it touches lies straight below the axle, and when the road it has rolled over is as long as the rim it has turned through. From here on, the hanging-chain curve is half of eˣ + e⁻ˣ, the shape of a chain hung by its ends; turned upside down and lowered, it makes one bump.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one bump, y = −(eˣ + e⁻ˣ)/2">
+x = 0:\ y = -1 @@ the flat side lies on top; centre at 0
+a = \ln(1 + \sqrt2):\ e^{-a} = \sqrt2 - 1 @@ 17d gives one x for each height
+x = \pm a:\ y = -\tfrac{(1+\sqrt2) + (\sqrt2 - 1)}{2} = -\sqrt2 @@ corner in the dip; centre at 0
+\htmlClass{new}{\text{slope at } \pm a:\ \mp\tfrac{(1+\sqrt2) - (\sqrt2-1)}{2} = \mp 1} @@ two bumps meet square, as the corner does (17f)
+  </pre>
+  <p data-pid="ee19f1">At the top of a bump and in each dip, the centre sits exactly at 0, and the dips are right-angled, so the corner fits. The same half of eˣ − e⁻ˣ that gives the slope also gives the bump’s length from its top, which at a is 1: half a side. Showing that the axle stays level at every point between needs the length of a curve, and rung 26 carries it, with the bumps for every regular polygon.</p>
+  <p data-pid="340c3f">Level-road technique: <b>a wheel rolls level when the point it touches is always straight below its axle and the road rolled over is as long as the rim turned through; for a square of half-side 1 the road is upside-down hanging-chain bumps, y = −(eˣ + e⁻ˣ)/2, each running from −ln(1 + √2) to ln(1 + √2).</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys14.5.1</span><span class="ph understand">understand</span>What two things must hold for a wheel’s axle to stay level as it rolls, and how do the top, the ends and the slopes of a hanging-chain bump fit a square wheel?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17phys146">
+  <h2 class="sthead"><span class="stno">17phys146</span>Moves to Watch Out For</h2>
+  <p data-pid="aa5a41">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a taller door, same mass, is harder to swing}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; height lies along the axis and leaves the spin sum unchanged (17phys141)
+\text{the small rim rolls a shorter way}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; every rim on the axle goes forward the same; the small one slides (17phys142)
+\text{the cone climbs the rails}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; its balance point falls as the rails spread (17phys143)
+\text{a hanging spring stretches evenly}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; each gap carries the turns below it, so the top gaps open widest (17phys144)
+\text{let go, the bottom falls at once}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; it waits until the collapse from the top reaches it (17phys144)
+\text{half circles make a road for a square}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only hanging-chain bumps keep the axle level (17phys145)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys14.6.1</span><span class="ph understand">understand</span>Which move above judges a rolling body by the height of what it touches, and what should be followed instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·phys14.7.1</span><span class="tagq">do</span>Choose the size and mass of a flat rectangular plate. Find its spin sum about one edge by the stretch technique, and the work to set it turning at a rate you choose.</div>
+  <div class="chq"><span class="chid">17·phys14.7.2</span><span class="tagq">make</span>Make up a double cone and a pair of straight rails of your own sizes on which the cone seems to climb, and check that its balance point falls along the whole run.</div>
+  <div class="chq"><span class="chid">17·phys14.7.3</span><span class="tagq">converse</span>A square wheel rolls level on hanging-chain bumps. Decide whether every road on which some wheel rolls level must be built from hanging-chain bumps, and give a reason or an example.</div>
+  <div class="chq"><span class="chid">17·phys14.7.4</span><span class="tagq">edge</span>Hang a heavy weight from the bottom of a soft spring. Say how the stretch of its gaps and the bottom’s wait after the top is let go change, and what happens as the weight grows large beside the spring.</div>
+  <div class="chq"><span class="chid">17·phys14.7.5</span><span class="tagq">open</span>Say which road shapes have some wheel that rolls level on them, and what you would try first to find the wheel for a road of your own making.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17phys13.html">← 17·phys13 · how fast does a capacitor let go?</a><a href="r17phys15.html">17·phys15 · how do cosmic rays get so fast, and what do they do here? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="e59ac5">The spin sum is the <b>moment of inertia</b>, and the rule that sliding mass along the axis leaves it unchanged is the <b>stretch rule</b>; the rod’s sum is one of the standard <b>list of moments of inertia</b>. The puzzle of the two rims is <b>Aristotle’s wheel paradox</b>, and the cone that seems to climb is the <b>double cone</b> or uphill roller, a <b>mechanical paradox</b>. The soft toy spring is a <b>Slinky</b>, and its hanging bottom a <b>falling Slinky</b>. The balance point is the <b>centre of mass</b>. The hanging-chain curve is the <b>catenary</b>, and half of eˣ + e⁻ˣ is the <b>hyperbolic cosine</b>, cosh x; the square wheel’s road is the subject of <b>roads and wheels</b> or the <b>square wheel</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="47e9fb">The two-rims puzzle is in the <i>Mechanica</i>, a Greek work once credited to Aristotle, and Galileo Galilei took it up in 1638. William Leybourn described the climbing double cone in 1694. Leonhard Euler named the moment of inertia in 1765. Christiaan Huygens, Gottfried Leibniz and Johann Bernoulli found the hanging-chain curve in 1691. Richard James made the first Slinky in 1943. Leon Hall and Stan Wagon worked out the roads for every regular polygon in 1992.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

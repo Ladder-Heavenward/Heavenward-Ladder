@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·bio4 · How Do Animals and People Weigh Up Rewards?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17bio3.html">← 17·bio3 how long can a diver stay down?</a><a href="r17meas2.html">next: 17·meas2 how do you read a reading on a log scale? →</a></p>
+  <div class="tags"><span class="tag bio">17·bio4 · biology</span></div>
+  <h1>How Do Animals and People Weigh Up Rewards?</h1>
+  <p data-pid="2b3ff6">How do animals and people weigh up rewards? Serena the cat comes running at the sound of the tin opener. Nobody taught her a rule; a few meals after the sound were enough. This page finds the arithmetic under that and a family of choices like it: an expectation that moves a fixed share of the way toward what happened, a ratio that measures a learned fear, a record whose slope shows the rule that pays, rewards cut by waiting, shares of choices that follow shares of rewards, the value of a signal that ends a wait, a rating that depends on the company, pressure that grows more slowly than the crowd, and sums that say whether to stay or go.</p>
+  <p class="gesture" data-pid="d96e33">Move an expectation a fixed share of the gap between it and the outcome, and the gap shrinks by a fixed factor each time (9h, 17j1); add the expectations of every cue present before taking the gap. Read rates as slopes of a running count, cut rewards by one over one plus a constant times the wait, split choices in the ratio of rewards, and fit a power by taking logs of two readings (17h4).</p>
+</header>
+
+<section class="class step" data-step="17bio41">
+  <h2 class="sthead"><span class="stno">17bio41</span>Learning by Surprise</h2>
+  <p data-pid="a5d8b5">Each evening the tin opener whirs and then Serena is fed. Score her expectation of food after the sound from 0, nothing, to 1, sure. Before the first evening it is 0. After each evening it moves a fixed share, say 0.3, of the way from where it was to what happened.</p>
+  <p data-pid="e7835e">From here on, the <i>surprise</i> on a trial is the outcome less the expectation. The rule says: the new expectation is the old one plus a fixed share of the surprise.</p>
+  <pre class="lines" data-k="ember" data-label="this page: share 0.3, food every time">
+V \leftarrow V + 0.3\,(1 - V) @@ a share of the surprise
+0,\ 0.3,\ 0.51,\ 0.657,\ 0.76 @@ the first four evenings
+1 - V_n = 0.7^n @@ the gap shrinks by a factor (9h1)
+\htmlClass{new}{0.7^n \le 0.1 \iff n \ge \tfrac{\ln 0.1}{\ln 0.7} \approx 6.5} @@ seven evenings to within a tenth (17h2)
+  </pre>
+  <p data-pid="1c1aba">Surprise technique: <b>if each trial moves the expectation a fixed share a of the surprise, the gap to a steady outcome shrinks by the factor 1 − a each trial, so learning is fast at first and slows as surprise runs out; the trials needed to close the gap to a fraction g are ln g / ln(1 − a).</b> If the food stops, the outcome is 0 and the same rule walks the expectation back down by the same factor.</p>
+  <p data-pid="200db2">A later version puts the next moment’s expectation into the outcome. Then a sound that predicts the tin opener gains value from the tin opener, before any food appears, and value runs back along a chain of signals.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·bio4.1.1</span><span class="ph understand">understand</span>How does moving an expectation a fixed share of the surprise make learning fast at first and slow later, and how many trials close the gap to a given fraction?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17bio42">
+  <h2 class="sthead"><span class="stno">17bio42</span>A Cue That Adds Nothing</h2>
+  <p data-pid="c88b08">Murphy has learned that a light means food: his expectation from the light is near 1. Now the light and a buzzer come on together, and food follows. Does Murphy learn the buzzer?</p>
+  <p data-pid="556dac">Change one thing in footing 1: the surprise is the outcome less the sum of the expectations of all the cues present. Each cue present then moves by its share of that one surprise.</p>
+  <pre class="lines" data-k="ember" data-label="this page: light learned, buzzer new">
+\text{surprise} = 1 - (V_{\text{light}} + V_{\text{buzz}}) @@ the cues add
+= 1 - (1 + 0) = 0 @@ nothing left to learn
+\htmlClass{new}{V_{\text{buzz}} \text{ stays } 0} @@ the buzzer is blocked
+  </pre>
+  <p data-pid="f5b23e">Tested later with the buzzer alone, Murphy barely stirs. A second cat that met the light and buzzer together from the start learns both, each to about half. Sum technique: <b>when several cues come together, the surprise is the outcome less the sum of their expectations, and every cue present moves by a share of that single surprise; a cue added to one that already predicts the outcome learns nothing, and cues met together share the outcome between them.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: two cues from the start, shares equal">
+\text{each moves by } a\,(1 - 2V) @@ the same surprise
+\htmlClass{new}{1 - 2V \to 0 \Rightarrow V \to \tfrac12} @@ each holds half
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·bio4.2.1</span><span class="ph understand">understand</span>Why does a cue added to one that already predicts the outcome learn nothing, and what happens to two cues met together from the start?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17bio43">
+  <h2 class="sthead"><span class="stno">17bio43</span>Measuring a Learned Fear</h2>
+  <p data-pid="1969af">A rat presses a lever for food at a steady pace. A tone has often been followed by a short, unpleasant blast of noise. When the tone comes on, the rat slows down. Count presses in the minute before the tone, A, and the minute of the tone, B.</p>
+  <p data-pid="2ccac2">From here on, the <i>slowing ratio</i> is B over A + B. If the tone changes nothing, B equals A and the ratio is a half; if the rat stops entirely, it is 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one rat, one test">
+A = 40,\ \ B = 10 @@ presses per minute
+\tfrac{B}{A + B} = \tfrac{10}{50} = 0.2 @@ 
+\htmlClass{new}{0 \le \tfrac{B}{A + B} \le \tfrac12 \text{ when } B \le A} @@ from half to none
+  </pre>
+  <p data-pid="7b3453">Slowing technique: <b>measure a learned fear by how much it slows a steady activity, as the ratio of responses during the signal to responses during and before it; a half means no fear and 0 means the activity stopped, and dividing by the sum makes rats that press fast and slow comparable.</b> Without the division a fast presser would look more afraid for the same share of slowing.</p>
+  <p data-pid="ef788d">Other readings use the same comparison. A sudden noise makes an animal jump, and it jumps harder when a feared cue is on: the extra jump over the plain jump measures the fear. A cue paired with food speeds up pressing for that food, the reverse effect. And a learned signal can teach an animal to act so the unpleasant thing never comes, which is learning to avoid.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·bio4.3.1</span><span class="ph understand">understand</span>Why is a learned fear measured as responses during a signal over responses during and before it, and what do its two ends mean?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17bio44">
+  <h2 class="sthead"><span class="stno">17bio44</span>Reading the Rule From a Running Count</h2>
+  <p data-pid="55f94d">A pigeon pecks a key for grain. A pen moves steadily across a paper roll and steps up a little with every peck, so the line climbs. From here on, such a line is a <i>running count</i>: its slope at any moment is the pecking rate (13a).</p>
+  <p data-pid="d215f5">Who pays and when is set by a rule. Grain after every twentieth peck, a fixed count. Grain for the first peck after a fixed time. Or either, varied at random about an average. Each rule leaves its own shape.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>rule</th><th>shape of the running count</th></tr>
+    <tr><th>fixed count</th><td>flat pause after grain, then a steep straight run</td></tr>
+    <tr><th>fixed time</th><td>flat after grain, bending up as the time nears: a scallop</td></tr>
+    <tr><th>varied count</th><td>steep and steady, no pauses</td></tr>
+    <tr><th>varied time</th><td>steady but gentler</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: a fixed count of 20">
+\text{pause } 10\ \text{s},\ \text{run } 20 \text{ pecks at } 2 \text{ per s} @@ one cycle
+\htmlClass{new}{\tfrac{20 \text{ pecks}}{10 + 10\ \text{s}} = 1 \text{ peck per s}} @@ the average slope (13n1)
+  </pre>
+  <p data-pid="110f4f">Running-count technique: <b>draw the total number of responses against time; the slope is the rate, flat stretches are pauses, and the shape tells the paying rule: pauses then runs for a fixed count, scallops for a fixed time, straight lines for varied rules, steeper when pay depends on count.</b> The steady slopes under varied rules show the animal has no clock or count to wait out.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·bio4.4.1</span><span class="ph understand">understand</span>How does a running count of responses show the rule that pays, and what is the slope of the running count?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17bio45">
+  <h2 class="sthead"><span class="stno">17bio45</span>Waiting Cuts a Reward</h2>
+  <p data-pid="1ebeb5">15econ8 met people who count a wait as one over one plus a constant times it. Pigeons do the same, and the cut can be seen as a change of mind. Pecking one key gives a small reward, 2 s of grain, 1 s later; the other gives 4 s of grain 5 s later.</p>
+  <pre class="lines" data-k="ember" data-label="this page: V = A/(1 + kD), k = 1 per s">
+\text{small: } \tfrac{2}{1 + 1} = 1,\ \ \text{big: } \tfrac{4}{1 + 5} \approx 0.67 @@ at the moment of choice
+\text{both 10 s later: } \tfrac{2}{12} \approx 0.17,\ \ \tfrac{4}{16} = 0.25 @@ chosen ahead of time
+\tfrac{2}{2 + x} = \tfrac{4}{6 + x} \Rightarrow x = 2 @@ where the curves cross
+\htmlClass{new}{\text{more than } 2\ \text{s ahead: big; less: small}} @@ the choice reverses
+  </pre>
+  <p data-pid="3f026e">Compare a steady cut by a factor each second (17j1): the values are A times e to the minus kD, and pushing both waits back by x multiplies both by the same factor. Their ratio never changes, so the choice never flips.</p>
+<div class="eqline c6" data-tex="\tfrac{4e^{-k(5 + x)}}{2e^{-k(1 + x)}} = 2e^{-4k}"></div>
+  <p data-pid="58c294">Wait-cut technique: <b>a reward cut by one over one plus a constant times its wait loses value fast near the moment and slowly far off, so two such curves can cross: a chooser prefers the bigger later reward when both are far away and the smaller sooner one when it is close; a steady cut by a factor never crosses.</b> A pigeon given the chance to lock in the big reward early, by pecking a key that removes the small option, will often take it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·bio4.5.1</span><span class="ph understand">understand</span>Why can a reward cut by one over one plus a constant times its wait change a choice as the moment nears, when a steady cut by a factor cannot?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17bio46">
+  <h2 class="sthead"><span class="stno">17bio46</span>Shares That Follow Shares</h2>
+  <p data-pid="3ebfbc">Two keys each pay grain at random times, the left about 40 times an hour, the right about 20. The pigeon is free to switch. Over a session it pecks the left about twice as often as the right.</p>
+  <pre class="lines" data-k="ember" data-label="this page: rewards 40 and 20 an hour">
+\tfrac{\text{left pecks}}{\text{all pecks}} = \tfrac{40}{40 + 20} = \tfrac23 @@ pecks share as rewards share
+  </pre>
+  <p data-pid="4e1a14">Share technique: <b>when two options pay at their own rates and the chooser may switch freely, the share of responses given to each matches the share of rewards it brings.</b> Under these rules it is close to the best the pigeon can do: a key paying at random times keeps its reward waiting, so visiting the poorer key now and then collects rewards that would be lost.</p>
+  <p data-pid="103db3">Now a guessing game. Jean guesses which of two lamps will light; the left lights 70 times in 100 at random. Many people guess left about 70 times in 100, matching. But here nothing waits to be collected, and matching costs.</p>
+  <pre class="lines" data-k="ember" data-label="this page: left lamp 0.7, right 0.3">
+\text{match: } 0.7 \cdot 0.7 + 0.3 \cdot 0.3 = 0.58 @@ right on 58 in 100
+\htmlClass{new}{\text{always left: } 0.7} @@ right on 70 in 100
+  </pre>
+  <p data-pid="906a43">With chances p and q = 1 − p, matching is right p² + q² of the time. Since p² + q² ≤ p when p is the larger (multiply p + q = 1 by p and compare), always choosing the likelier option is never worse.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·bio4.6.1</span><span class="ph understand">understand</span>When does splitting choices in the share of rewards do well, and why does matching do worse than always choosing the likelier option when guessing at random events?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17bio47">
+  <h2 class="sthead"><span class="stno">17bio47</span>How Much of the Wait a Signal Removes</h2>
+  <p data-pid="0d7244">A pigeon first pecks two keys that, at random times, light up; the average time until one lights is 30 s. If the left lights, grain comes 10 s later; if the right, 20 s later. Each happens half the time, so from the start the average wait for grain is 30 + 15 = 45 s.</p>
+  <p data-pid="cd5c10">From here on, a signal’s <i>wait removed</i> is the average wait from the start, T, less the wait left once the signal appears, t, as a share of T: (T − t)/T. Predict the pigeon’s split between the keys in the ratio of their waits removed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: T = 45 s">
+\text{left: } \tfrac{45 - 10}{45} \approx 0.78,\ \ \text{right: } \tfrac{45 - 20}{45} \approx 0.56 @@ waits removed
+\text{left share: } \tfrac{35}{35 + 25} \approx 0.58 @@ 
+\text{start waits of } 10\ \text{s}:\ T = 25 @@ the same two delays
+\htmlClass{new}{\text{left share: } \tfrac{15}{15 + 5} = 0.75} @@ a stronger lean
+  </pre>
+  <p data-pid="bb27b4">Wait-removed technique: <b>a signal is worth as much as the share of the expected wait it removes, (T − t)/T, and a chooser splits between two signals in the ratio of those shares; so the same two delays are chosen between more sharply when the wait before them is short.</b> Footing 6’s rule, by the delays alone, would give the same split both times; the pigeons follow the wait removed.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·bio4.7.1</span><span class="ph understand">understand</span>How is a signal valued by the share of the wait it removes, and why does a short wait before two signals sharpen the choice between them?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17bio48">
+  <h2 class="sthead"><span class="stno">17bio48</span>Where an Item Sits Among Others</h2>
+  <p data-pid="2ba451">Terry is shown five apples, 100, 110, 120, 130 and 200 g, and asked to rate each from small to large on a scale of 0 to 1. The 130 g apple sits low in the range, but it is bigger than three of the four others.</p>
+  <p data-pid="e3a0eb">From here on, an item’s <i>range place</i> is how far it sits from the smallest to the largest, as a fraction (5j), and its <i>rank place</i> is the share of the other items it beats. The rating is predicted as the average of the two, a weighted mean with equal weights.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the 130 g apple">
+\text{range: } \tfrac{130 - 100}{200 - 100} = 0.3 @@ 
+\text{rank: } \tfrac{3}{4} = 0.75 @@ beats three of four
+\htmlClass{new}{\tfrac12(0.3 + 0.75) \approx 0.53} @@ the predicted rating
+  </pre>
+  <p data-pid="a17cf5">Range-and-rank technique: <b>a judged rating is a weighted mean of where the item sits in the range of the items shown and the share of them it beats; the same item rates higher among many small items than among many large ones, even when the smallest and largest are unchanged.</b> Swap the 110 and 120 g apples for two of 180 g, and the 130 g apple’s range place stays 0.3 while its rank place drops to a quarter.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·bio4.8.1</span><span class="ph understand">understand</span>How do an item’s place in the range and its rank among the items shown combine into a rating, and why can the same item rate differently in a different set?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17bio49">
+  <h2 class="sthead"><span class="stno">17bio49</span>Pressure That Grows Slower Than the Crowd</h2>
+  <p data-pid="e633b7">Evita plays the piano to audiences of different sizes and scores her nerves from 0 to 10. With 4 listeners she scores 3; with 64, 6. Sixteen times the audience only doubled the nerves.</p>
+  <p data-pid="97297c">Try nerves = s · N<sup>t</sup>. Then ln of the nerves is ln s plus t ln N, a straight line in ln N, and two readings fix it (17h4); on paper with log rulers on both axes it is a straight line of slope t (17h5).</p>
+  <pre class="lines" data-k="ember" data-label="this page: 4 and 64 listeners">
+\tfrac{6}{3} = \big(\tfrac{64}{4}\big)^t \Rightarrow 2 = 16^t @@ divide one reading by the other
+\htmlClass{new}{t = \tfrac{\ln 2}{\ln 16} = 0.25} @@ below 1
+  </pre>
+  <p data-pid="67a750">From here on, t is the <i>crowd power</i>. If Evita shares the stage with three others, the pressure spreads across the four of them, as the number of targets to the same power: 6 over 4<sup>0.25</sup>, about 4.2 each.</p>
+  <p data-pid="c2b286">Crowd technique: <b>the pressure of N sources on a target grows as a constant times N to a power below 1, so each added source adds less than the one before; spread over several targets it falls as their number to a power; the power is fitted from logs of two or more readings.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·bio4.9.1</span><span class="ph understand">understand</span>Why does pressure modelled as a constant times the number of sources to a power below one grow more slowly than the crowd, and how is that power fitted?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17bio410">
+  <h2 class="sthead"><span class="stno">17bio410</span>Stay or Leave</h2>
+  <p data-pid="92310f">Sarah sings in a choir and wonders whether to stay. She scores, from 0 to 10, how much she enjoys it, 6; how good the best other way to spend those evenings looks, 4; and how much she has put in that she would lose by leaving, friends and learned parts, 3.</p>
+  <p data-pid="1f2b61">From here on, her <i>holding score</i> is enjoyment less the best alternative plus what she has put in. A positive score predicts she stays.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah and the choir">
+6 - 4 + 3 = 5 @@ holding score
+\htmlClass{new}{\text{alternative rises to } 9:\ 6 - 9 + 3 = 0} @@ on the edge
+  </pre>
+  <p data-pid="bbde30">Claire is deciding whether to cycle to work. Each belief she holds about it has a likelihood from 0 to 1 and a value from −3 to 3. Her leaning is the sum of likelihood times value; her intention adds what people around her expect, with weights.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s leaning on cycling">
+0.9 \cdot 2 + 0.6 \cdot (-2) + 0.8 \cdot 1 @@ fit, wet, cheap
+\htmlClass{new}{= 1.8 - 1.2 + 0.8 = 1.4} @@ leaning toward it
+  </pre>
+  <p data-pid="179039">Weighted-sum technique: <b>score staying as satisfaction less the best alternative plus what would be lost by leaving, and score a leaning as the sum over beliefs of likelihood times value; an intention is a weighted sum of the leaning, what others expect, and how much control the person feels they have.</b> The weights are fitted from many people, and the sums predict choices better than any one term alone.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·bio4.10.1</span><span class="ph understand">understand</span>How does a holding score weigh satisfaction, the best alternative and what would be lost, and how is a leaning built from beliefs?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17bio411">
+  <h2 class="sthead"><span class="stno">17bio411</span>Moves to Watch Out For</h2>
+  <p data-pid="81a7c4">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{every pairing adds the same amount}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; each trial moves a share of the surprise, so the gains shrink (17bio41)
+\text{a new cue paired with food is always learned}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; not if the cues already present predict the food: no surprise is left (17bio42)
+\text{fear} = A - B\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; divide by A + B, or fast pressers look more afraid (17bio43)
+\text{prefers big when far, so prefers big when near}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; one over one plus kD curves cross as the moment nears (17bio45)
+\text{matching the odds is the best guessing}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; p² + q² is below the larger of p and q (17bio46)
+\text{twice the crowd, twice the pressure}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the power is below 1, so pressure grows more slowly (17bio49)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·bio4.11.1</span><span class="ph understand">understand</span>Which move above expects a chooser to keep a preference as the moment nears, and what shape of value curve makes the preference flip?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·bio4.12.1</span><span class="tagq">do</span>Choose a share for the surprise rule, and find how many trials of an outcome that stops take an expectation from near full back below a tenth.</div>
+  <div class="chq"><span class="chid">17·bio4.12.2</span><span class="tagq">make</span>Make up two delayed rewards whose curves, cut by one over one plus a constant times the wait, cross at an added wait of your choice.</div>
+  <div class="chq"><span class="chid">17·bio4.12.3</span><span class="tagq">converse</span>Matching shares of responses to shares of rewards is close to best when rewards wait to be collected. Decide whether doing close to best always means matching, and give a reason or an example.</div>
+  <div class="chq"><span class="chid">17·bio4.12.4</span><span class="tagq">edge</span>Let the share in the surprise rule be the whole surprise. Say what the expectation does after each trial, and what that would mean for an animal facing outcomes that vary.</div>
+  <div class="chq"><span class="chid">17·bio4.12.5</span><span class="tagq">open</span>The wait-removed rule and the rule that splits choices by delays alone disagree when the wait before two signals changes. Say what experiment, and what results, would tell you which describes choice better.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17bio3.html">← 17·bio3 · how long can a diver stay down?</a><a href="r17meas2.html">17·meas2 · how do you read a reading on a log scale? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="6ad453">Learning by surprise is the <b>Rescorla-Wagner model</b>, the surprise the <b>prediction error</b>, and the later version <b>temporal difference learning</b>; the cue that adds nothing shows <b>blocking</b>, and cues sharing an outcome show <b>overshadowing</b>. The slowing ratio is the <b>conditioned suppression ratio</b>, the extra jump <b>fear-potentiated startle</b>, the speeding of pressing <b>Pavlovian-instrumental transfer</b>, and learning to act so the thing never comes <b>avoidance learning</b>; a rise in one response when another is paid less is <b>behavioural contrast</b>. The running count is the <b>cumulative record</b>, the paying rules <b>schedules of reinforcement</b> (fixed ratio, fixed interval, variable ratio, variable interval), the pause the <b>post-reinforcement pause</b>, the curve the <b>fixed-interval scallop</b>, and cue, act and outcome the <b>three-term contingency</b>. The wait cut is <b>hyperbolic discounting</b> and the flip a <b>preference reversal</b>; locking in early is <b>precommitment</b>. Shares that follow shares are the <b>matching law</b>, and guessing in the odds is <b>probability matching</b>, against <b>maximising</b>. The wait removed is the <b>delay reduction hypothesis</b>, with <b>concurrent chains</b>. Range and rank are <b>range-frequency theory</b>. The crowd power is <b>social impact theory</b>. The holding score is the <b>investment model of commitment</b>, from <b>social exchange theory</b>; the leaning is the <b>theory of reasoned action</b>, and with felt control the <b>theory of planned behavior</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="d5fbd2">Robert Rescorla and Allan Wagner published their model in 1972, after Leon Kamin showed blocking in 1968; Richard Sutton set out temporal difference learning in 1988. William Estes and B. F. Skinner measured conditioned suppression in 1941, and Judson Brown, Harry Kalish and I. E. Farber fear-potentiated startle in 1951. Skinner built the cumulative recorder in the 1930s, and Charles Ferster and Skinner catalogued the schedules in 1957; Peter Killeen gave mathematical principles of reinforcement in 1994. Howard Rachlin and Leonard Green showed precommitment in pigeons in 1972, and James Mazur fitted the hyperbola to pigeon choice in 1987. Richard Herrnstein stated the matching law in 1961, and Edmund Fantino the delay reduction hypothesis in 1969. Allen Parducci proposed range-frequency theory in 1965, Bibb Latané social impact theory in 1981, and Caryl Rusbult the investment model in 1980. John Thibaut and Harold Kelley set out social exchange in 1959; Martin Fishbein and Icek Ajzen the theory of reasoned action in 1975, and Ajzen planned behavior in 1985 to 1991.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

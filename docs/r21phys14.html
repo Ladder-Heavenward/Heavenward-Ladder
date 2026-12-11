@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>21·phys14 · How Do You Get From One Orbit to Another?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r21phys13.html">← 21·phys13 where will a thrown thing land?</a><a href="r21phys15.html">next: 21·phys15 how do you weigh a star you cannot visit? →</a></p>
+  <div class="tags"><span class="tag phys">21·phys14 · physics</span></div>
+  <h1>How Do You Get From One Orbit to Another?</h1>
+  <p data-pid="ebb71d">How do you get from one orbit to another? 21nav2 found the cheapest way to Mars with two pushes, and 21nav18 found how a craft coasts between them. This page asks where flying on wings gives way to orbit, where on its ellipse a planet is on a given day, why a push is worth most where the craft is fastest, how far a planet’s pull counts, why the asteroids leave empty lanes where their years fit Jupiter’s, how a stream of pellets could hold a tower up, and how big a lens must be to push a sail with a beam of light.</p>
+  <p class="gesture" data-pid="3f8b9d">An orbit is fixed by its energy, ½v² − GM/r, and its period, T² in proportion to a³ (18phys7). Push where the speed is greatest, since the energy gained is about v times the push; cut a trip into pieces where one pull counts more than the other; and a tug repeated at the same point of an orbit adds up instead of cancelling.</p>
+</header>
+
+<section class="class step" data-step="21phys141">
+  <h2 class="sthead"><span class="stno">21phys141</span>Where a Wing Would Need Orbit Speed</h2>
+  <p data-pid="199f42">Jean flies a light, wide-winged research aircraft. Its weight on each square metre of wing, with its wing at its greatest lift, needs a speed of 22 m/s in the air at sea level. Each time she climbs about 5.5 km the air’s density halves. How high could such a wing fly before the speed it needs reaches orbit speed, about 7.8 km/s?</p>
+  <p data-pid="a0919a">A wing’s lift grows as the air’s density times the speed squared (12mech2’s push of a rushing fluid), so to hold the same weight in air of a quarter the density, the speed must double: it grows as one over the square root of the density. The density falls by equal factors in equal steps of height (17j1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s wing">
+v = v_0 \cdot 2^{h / (2 \times 5.5)} @@ density halves each 5.5 km
+2^{h/11} = \tfrac{7800}{22} \approx 355 @@ set v to orbit speed
+h = 11 \log_2 355 \approx 11 \times 8.5 @@ log to base 2 (17g4)
+\htmlClass{new}{h \approx 93 \text{ km}} @@ 
+  </pre>
+  <p data-pid="f42547">Above that height a wing cannot hold itself up at any speed short of orbit, and at orbit speed it needs no wing at all: the path curves down as fast as the ground falls away (21nav21). So the change from flight to orbit is spread over a band of heights, and a heavier wing reaches it lower. The line where space begins is set by agreement, 100 km, near where this sum lands; 21nav18 found the hop that reaches it.</p>
+  <p data-pid="18d07e">From here on, the <i>wing’s ceiling</i> is the height at which the speed a wing needs equals orbit speed. Wing-ceiling technique: <b>the speed a wing needs grows as one over the square root of the air’s density; with the density halving every H of height, it reaches orbit speed v_o at h = 2H log₂(v_o/v₀), where v₀ is the speed it needs at sea level.</b> The halving height itself changes with height, between about 5 and 7 km, so the sum gives a band, not a line.</p>
+<div class="eqline c6" data-tex="h = 2H\log_2\tfrac{v_o}{v_0}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·phys14.1.1</span><span class="ph understand">understand</span>How is the height found at which the speed a wing needs reaches orbit speed, and why is it a band rather than a sharp line?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21phys142">
+  <h2 class="sthead"><span class="stno">21phys142</span>Where on Its Ellipse, Today?</h2>
+  <p data-pid="696463">Randy wants to know where Mars is a quarter of its year after its nearest point to the sun. Its ellipse has half-long-axis a = 1.524 in earth distances and stretch e = 0.0934 (18phys4). A quarter of the time is not a quarter of the way round: Mars sweeps equal areas in equal times (18phys7), and it moves fastest near the sun.</p>
+  <p data-pid="3f3c25">Draw the circle of radius a round the ellipse’s centre. Squash it toward the long axis by b/a and it becomes the ellipse, and every area squashes by b/a too. From here on, a point’s <i>circle angle</i> E is the angle, at the centre, of the point of the circle that squashes onto it. The area swept from the sun, at distance ae from the centre, is a slice of the circle less a triangle, squashed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the area swept">
+\tfrac12 a^2 E - \tfrac12 (ae)(a\sin E) @@ slice (21r4) less triangle, on the circle
+\times \tfrac{b}{a}:\ \tfrac{ab}{2}(E - e\sin E) @@ squashed onto the ellipse
+\tfrac{ab}{2}(E - e\sin E) = \tfrac{t}{T}\,\pi a b @@ equal areas in equal times
+\htmlClass{new}{M = E - e\sin E,\ \ M = \tfrac{2\pi t}{T}} @@ a share of the time, as a turn (21i4)
+  </pre>
+  <p data-pid="0c330d">Given the time, M is known, but E cannot be pulled out by any of the moves so far. Walk down the tangent line instead (13m1): the slope of E − e sin E is 1 − e cos E (21g1). Or put E = M + e sin E back into itself; for a small e each round gains about one more figure.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s Mars, M = π/2">
+E_1 = 1.5708 + \tfrac{0.0934}{1} \approx 1.6642 @@ tangent step from E = M
+E_2 = 1.6642 - \tfrac{0.00041}{1.0087} \approx 1.6638 @@ a second step
+x = a(\cos E - e) \approx -0.284 @@ from the centre’s circle, moved to the sun
+y = b\sin E \approx 1.511,\ \ r \approx 1.537 @@ b = a√(1 − e²)
+\htmlClass{new}{\text{about } 100.6^\circ \text{ round, not } 90^\circ} @@ ahead: fast near the sun
+  </pre>
+  <p data-pid="ccf12d">Place-on-ellipse technique: <b>to find where a body is on its ellipse a time t after its nearest point, set M = 2πt/T, solve M = E − e sin E for the circle angle E by tangent steps or by putting E back into itself, and read the place from the sun as a(cos E − e) along the long axis and b sin E across it.</b></p>
+<div class="eqline c6" data-tex="M = E - e\sin E"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·phys14.2.1</span><span class="ph understand">understand</span>How is a body’s place on its ellipse found from the time since its nearest point, and why can the time not be turned into an angle directly?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21phys143">
+  <h2 class="sthead"><span class="stno">21phys143</span>Push Where You Are Fastest</h2>
+  <p data-pid="f318e5">Terry’s probe falls in toward a planet from far away, almost at rest relative to it, so it arrives at its lowest point at that planet’s escape speed there, 11.0 km/s (16phys5). It has fuel for one push of 1 km/s. Should it push far away, or at the lowest point?</p>
+  <p data-pid="bd4a14">The energy of motion per kilogram is ½v² (13mech43), and its slope in v is v (13d1): a small push Δv adds about vΔv. The same push adds more energy where the craft is already fast. 21nav183 found that the leftover speed far away and the escape speed add in squares; that is this rule seen from the far end.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s push, per kilogram">
+\tfrac12(v + \Delta v)^2 - \tfrac12 v^2 = v\Delta v + \tfrac12\Delta v^2 @@ exactly
+\text{far away: } 0 + \tfrac12 = 0.5 \text{ MJ} @@ v near 0
+\text{lowest point: } 11 + \tfrac12 = 11.5 \text{ MJ} @@ v = 11 km/s
+\htmlClass{new}{v_\infty = \sqrt{12^2 - 11^2} \approx 4.8 \text{ km/s}} @@ against 1 km/s (21nav183)
+  </pre>
+  <p data-pid="905af5">The energy is not free. The exhaust is left deep in the pull, moving slowly, and the energy it would have had far away, it has not got. Burning there uses the fuel’s own height energy.</p>
+  <p data-pid="e9143e">From here on, the <i>deep-push gain</i> is the extra energy a push gives where the craft is fast. Deep-push technique: <b>a push Δv given at speed v adds vΔv + ½Δv² of energy per kilogram, so push where the craft is fastest, at the lowest point of its orbit, deepest in the pull; leaving or arriving at a planet, push at the closest pass.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·phys14.3.1</span><span class="ph understand">understand</span>Why does the same push add more energy where a craft is already moving fast, and where on an orbit should it be given?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21phys144">
+  <h2 class="sthead"><span class="stno">21phys144</span>How Far a Planet’s Pull Counts</h2>
+  <p data-pid="fd781c">Sarah plans a probe from the earth to Mars. 21nav183 cut the trip into pieces, the earth’s pull alone near the earth and the sun’s alone far away, joined at the earth’s reach of about 925 000 km. Where does that number come from? Not from where the two pulls are equal.</p>
+  <pre class="lines" data-k="ember" data-label="this page: equal pulls">
+\tfrac{Gm}{r^2} = \tfrac{GM}{a^2} \Rightarrow r = a\sqrt{m/M} @@ m the earth, M the sun
+\htmlClass{new}{1.496 \times 10^8 \times \sqrt{3.0 \times 10^{-6}} \approx 259\,000 \text{ km}} @@ far too small
+  </pre>
+  <p data-pid="75055f">The sun pulls the earth and the craft nearly alike, so near the earth what spoils the earth-only picture is only the difference of the sun’s two pulls, about GM r/a³ (the slope of 1/a² times r, 13d1, dropping a factor near 1). Far away, what spoils the sun-only picture is the earth’s whole pull. Use whichever picture is spoiled less; the reach is where the two shares are equal.</p>
+  <pre class="lines" data-k="ember" data-label="this page: weighing the two pictures">
+\tfrac{GMr/a^3}{Gm/r^2} = \tfrac{M r^3}{m a^3} @@ earth picture, share spoiled
+\tfrac{Gm/r^2}{GM/a^2} = \tfrac{m a^2}{M r^2} @@ sun picture, share spoiled
+r^5 = a^5 (m/M)^2 @@ set them equal
+\htmlClass{new}{r = a\,(m/M)^{2/5} \approx 925\,000 \text{ km}} @@ (3.0 × 10⁻⁶)^0.4 ≈ 0.0062
+  </pre>
+  <p data-pid="fd8e5f">The moon, with 0.0123 of the earth’s mass at 384 400 km, has a reach of about 66 000 km by the same rule, the figure 21nav184 used. 21nav185 has already compared three pushes with two on such pieces; nothing more about that is added here.</p>
+  <p data-pid="a96058">From here on, a body’s <i>reach</i> is as in 21nav183. Reach technique: <b>a body of mass m going round a larger one of mass M at distance a has its pull counted alone within a(m/M)^{2/5}, where the shares by which the two one-body pictures are spoiled are equal; the reach is much wider than the point of equal pulls, because near the small body the large one’s pull mostly moves both alike.</b></p>
+<div class="eqline c6" data-tex="r_{\text{reach}} = a\left(\tfrac{m}{M}\right)^{2/5}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·phys14.4.1</span><span class="ph understand">understand</span>Why is a planet’s reach not where its pull equals the sun’s, and how is its size found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21phys145">
+  <h2 class="sthead"><span class="stno">21phys145</span>Empty Lanes Among the Asteroids</h2>
+  <p data-pid="978ec7">Claire counts asteroids by the half-long-axes of their orbits, between Mars and Jupiter. Her chart has gaps: lanes with almost none. Jupiter goes round the sun in 11.86 years at 5.203 earth distances. Where would an asteroid’s year be a simple fraction of Jupiter’s?</p>
+  <p data-pid="316686">By the period-and-size law (18phys7) a is T^(2/3), so a year p/q of Jupiter’s sits at 5.203 times (p/q)^(2/3).</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>years per Jupiter year</th><th>a, earth distances</th><th>Claire’s gap</th></tr>
+    <tr><th>3 to 1</th><td>2.50</td><td>2.50</td></tr>
+    <tr><th>5 to 2</th><td>2.82</td><td>2.82</td></tr>
+    <tr><th>7 to 3</th><td>2.96</td><td>2.95</td></tr>
+    <tr><th>2 to 1</th><td>3.28</td><td>3.27</td></tr>
+  </table></div>
+  <p data-pid="6ebf38">Why empty? An asteroid whose year is a third of Jupiter’s meets Jupiter at the same points of its orbit every three of its own laps. The tugs then fall at the same place each time and add up, like pushes on a swing given at its own rhythm, and over long times they stretch the orbit until it crosses Mars’s and the asteroid is thrown out. Away from such fractions, the tugs fall all round the orbit and cancel.</p>
+  <p data-pid="36227b">From here on, a <i>lock</i> is two orbits whose periods are in a ratio of small whole numbers. Lock technique: <b>find where a small body’s period is a simple fraction p/q of a large one’s by a = a_large (p/q)^{2/3}; there the tugs repeat at the same points and add, which can empty the lane or, when they pull the small body back toward the lock, hold it there.</b> Both happen: the 3 to 2 lock with Jupiter, at 3.97, holds a family of asteroids, and Neptune holds a family of small icy bodies at 3 to 2 of its own year.</p>
+<div class="eqline c6" data-tex="a = a_{\text{large}}\left(\tfrac{p}{q}\right)^{2/3}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·phys14.5.1</span><span class="ph understand">understand</span>Where do an asteroid’s and a large planet’s periods make a simple fraction, and why can such a place be emptied or filled?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21phys146">
+  <h2 class="sthead"><span class="stno">21phys146</span>A Tower Held Up by a Stream</h2>
+  <p data-pid="60c0df">Mike sketches a tower 100 km tall with no strength of its own to stand. Up a tube inside it runs a stream of iron pellets. At the top, magnets turn each pellet round and send it back down; at the bottom, it is turned up again. Turning a pellet round takes a force, and the pellet pushes back on what turned it (14phys2): the stream holds the top up.</p>
+  <p data-pid="82ebe4">Force is momentum each second (14phys1). A pellet arriving at the top at v_t and leaving down at v_t changes its momentum by 2v_t, so a stream of ṁ kilograms each second pushes up with 2ṁv_t. Each pellet slows on the way up as a thrown stone does (13phys3). Mike’s top station weighs 100 t, about 950 kN where g is near 9.5.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s tower">
+v_t = 1000 \text{ m/s}:\ \dot m = \tfrac{950\,000}{2 \times 1000} = 475 \text{ kg/s} @@ push at the top
+v_0^2 = v_t^2 + 2gh \approx 10^6 + 1.93 \times 10^6 @@ slowing on the way up
+v_0 \approx 1710 \text{ m/s} @@ speed at the bottom
+\tfrac12 v_0^2 + \tfrac12 v_t^2 \approx 1.96 \times 10^6 \text{ J/kg} @@ both turns of one loop
+\htmlClass{new}{1\%\ \text{lost: } 0.01 \times 475 \times 1.96 \times 10^6 \approx 9.3 \text{ MW}} @@ power to make good
+  </pre>
+  <p data-pid="d23c9d">The bottom turn pushes the ground down with 2ṁv₀, more than the top is held up with: the difference is the weight of the pellets in flight. A perfect stream would need no power at all; the engines only make good what each turn and the tube’s drag take. It is 21nav174’s ring, which a spinning mass held up, stood on its end.</p>
+  <p data-pid="80fd08">From here on, a <i>stream tower</i> is a structure held up by a stream of mass turned round at its top. Stream-tower technique: <b>a stream of ṁ each second turned round at the top at speed v_t holds up 2ṁv_t; it slows on the way up as v_t² = v₀² − 2gh, and the power needed is only the losses, each turn’s share of the stream’s energy of motion times the flow.</b> The stream must never stop: the top has nothing else to stand on.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·phys14.6.1</span><span class="ph understand">understand</span>How does a stream of mass turned round at the top of a tower hold the top up, and why does it need power only for its losses?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21phys147">
+  <h2 class="sthead"><span class="stno">21phys147</span>A Sail Pushed by a Beam</h2>
+  <p data-pid="ac089a">Joy designs a light sail 4 m wide, weighing 1 g with its chip, to be pushed by a laser of 100 GW from the ground. 14nav21 found that light reflected by a mirror pushes with twice its power over the speed of light.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s push">
+F = \tfrac{2P}{c} = \tfrac{2 \times 10^{11}}{3 \times 10^8} \approx 670 \text{ N} @@ a mirror (14nav21)
+\htmlClass{new}{a = \tfrac{670}{0.001} \approx 6.7 \times 10^5 \text{ m/s}^2} @@ about 68 000 g
+  </pre>
+  <p data-pid="a0df7c">The push lasts only while the beam’s spot is no wider than the sail. Light through an opening of width D spreads at an angle of about λ/D (21then4); for a round lens the first dark ring is at 1.22λ/D, taken here as given, so the spot at distance L is about 2.44λL/D wide. Joy’s light has λ = 1 µm.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s lens">
+\text{spot} \approx \tfrac{2.44\,\lambda L}{D} \le 4 \text{ m} @@ the whole spot on the sail
+L = 2 \times 10^9 \text{ m}:\ D \ge \tfrac{2.44 \times 10^{-6} \times 2 \times 10^9}{4} \approx 1220 \text{ m} @@ 
+v = \sqrt{2aL} \approx \sqrt{2 \times 6.7 \times 10^5 \times 2 \times 10^9} @@ steady push over L (9phys4)
+\htmlClass{new}{v \approx 5.2 \times 10^7 \text{ m/s},\ \text{about a sixth of } c} @@ 
+  </pre>
+  <p data-pid="26ace0">At a sixth of light’s speed small corrections begin, carried by a later rung. A wider lens keeps the spot small farther out: the reach L grows in step with D, and the final speed as √D. That is why the lens is a field of many small lasers kept in step, about a kilometre across.</p>
+  <p data-pid="5cdcb4">Beam-sail technique: <b>a reflecting sail of mass m in a beam of power P speeds up at 2P/(mc) while the whole spot is on it; the spot at distance L is about 2.44λL/D wide, so a sail of width s is pushed out to L = sD/(2.44λ), and reaches speed √(2aL) there.</b></p>
+<div class="eqline c6" data-tex="L = \tfrac{sD}{2.44\,\lambda}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·phys14.7.1</span><span class="ph understand">understand</span>What sets how long a beam can push a sail, and how does the width of the sending lens set the sail’s final speed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21phys148">
+  <h2 class="sthead"><span class="stno">21phys148</span>Moves to Watch Out For</h2>
+  <p data-pid="3b7d25">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{space begins where the air ends}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the air thins by factors with no end; the line is where a wing would need orbit speed (21phys141)
+\text{a quarter of the year, a quarter of the turn}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; equal areas, not equal angles: solve M = E − e sin E (21phys142)
+\text{a push adds the same energy anywhere}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it adds vΔv + ½Δv²: most where the craft is fastest (21phys143)
+\text{reach} = \text{where the pulls are equal}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; compare the shares by which each picture is spoiled: a(m/M)^{2/5} (21phys144)
+\text{gaps where } a \text{ is a simple fraction}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the periods make the fraction, and a goes as T^{2/3} (21phys145)
+\text{a stream tower burns its holding power}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it needs power only for the losses at each turn and in the tube (21phys146)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·phys14.8.1</span><span class="ph understand">understand</span>Which move above finds a planet’s reach where the two pulls are equal, and what should be compared instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">21·phys14.9.1</span><span class="tagq">do</span>Find where a body is on its ellipse a given share of its year after its nearest point, by tangent steps, and say how far it is ahead of or behind the same share of a turn.</div>
+  <div class="chq"><span class="chid">21·phys14.9.2</span><span class="tagq">make</span>Make a table of the lanes where an asteroid’s year makes a simple fraction of a large planet’s, for a planet of your own, and say which you would expect to be empty.</div>
+  <div class="chq"><span class="chid">21·phys14.9.3</span><span class="tagq">converse</span>A push at the lowest point adds the most energy. Decide whether a push to slow down is also best given at the lowest point, and say why.</div>
+  <div class="chq"><span class="chid">21·phys14.9.4</span><span class="tagq">edge</span>Let the stretch of an ellipse shrink toward nothing in the equation for the circle angle, and say what the circle angle and the share of the turn become.</div>
+  <div class="chq"><span class="chid">21·phys14.9.5</span><span class="tagq">open</span>Nobody has built a stream tower or a lens a kilometre wide. Choose one, and say which loss or which error you would measure first to learn whether it could ever work.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r21phys13.html">← 21·phys13 · where will a thrown thing land?</a><a href="r21phys15.html">21·phys15 · how do you weigh a star you cannot visit? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="145355">The wing’s ceiling is the reasoning behind the <b>Kármán line</b>; the halving height is tied to the <b>scale height</b> of the atmosphere. The circle angle is the <b>eccentric anomaly</b>, M the <b>mean anomaly</b>, M = E − e sin E is <b>Kepler’s equation</b>, and the circle round the ellipse the <b>auxiliary circle</b>. The deep-push gain is the <b>Oberth effect</b>, and a push at the closest pass a <b>powered flyby</b>. Cutting a trip into one-body pieces is the <b>patched conic approximation</b>, and the reach is the <b>sphere of influence</b>, also called the <b>Laplace sphere</b>. A lock is an <b>orbital resonance</b>; the empty lanes are the <b>Kirkwood gaps</b>, the family held at 3 to 2 the <b>Hilda asteroids</b>, and the icy bodies held by Neptune the <b>plutinos</b>. The stream tower is a <b>space fountain</b>, a kind of <b>non-rocket spacelaunch</b> with <b>dynamic support</b>, kin to the <b>orbital ring</b> and the <b>launch loop</b>; a maglev tube that throws craft is <b>StarTram</b>. The beam-sail is a <b>laser-pushed lightsail</b>, the push <b>radiation pressure</b>, and the spot’s spreading the <b>diffraction limit</b> of the <b>Airy disk</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="aedae3">Theodore von Kármán reasoned in the 1950s that wings give way to orbit near 80 to 100 km; the World Air Sports Federation uses 100 km. Johannes Kepler wrote his equation in 1609, in his New Astronomy. Hermann Oberth described the deep-push gain in 1929. Pierre-Simon Laplace gave the reach of a planet. Daniel Kirkwood pointed out the empty lanes in 1866. The space fountain was proposed in the 1980s. Robert Forward worked out laser-pushed sails with huge lenses in 1984, and the Breakthrough Starshot study of 2016 took up a beam from a ground array to sails of about a gram.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

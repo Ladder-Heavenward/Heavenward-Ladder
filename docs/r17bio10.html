@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·bio10 · How Hard Do Molecules Hold On and Let Go?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17chem13.html">← 17·chem13 will it go into the oil or stay in the water?</a><a href="r17bio11.html">next: 17·bio11 how do you track a tracer that is decaying? →</a></p>
+  <div class="tags"><span class="tag bio">17·bio10 · biology</span></div>
+  <h1>How Hard Do Molecules Hold On and Let Go?</h1>
+  <p data-pid="38398d">How hard do molecules hold on and let go? A protein grips a small molecule, folds into its shape and falls apart again, and two strands of DNA find each other and pair; each of these has a rate or a balance, and the useful number is nearly always its log. This page turns a holding level into an energy and shares it among atoms, reads a blocker that never lets go from straight lines on 17then’s semi-log paper, finds a protein’s melting point at the steepest rise of an S-curve, reads folding and unfolding rates from the two arms of a V, and compares two logs to see how far a fold has got at its hardest point. It ends with a timer set by two half-lives (17j) and a pairing curve whose half-point measures the size of a genome.</p>
+  <p class="gesture" data-pid="cd81b5">Turn every constant into a log before comparing: an energy is RT times the log of a holding level, a decay is a straight line on semi-log paper, and two straight lines on a log plot meet where two rates are equal. Where a curve is an S, read its middle, where it rises fastest.</p>
+</header>
+
+<section class="class step" data-step="17bio101">
+  <h2 class="sthead"><span class="stno">17bio101</span>Holding Energy per Atom</h2>
+  <p data-pid="773f0e">Joy is looking for a small molecule that grips a protein, to build a sensor that glows when the protein is there. From here on, a pair’s <i>holding level</i> K is the level of free small molecule, in moles per litre, at which half the protein’s pockets are filled: 10bio5’s half-way level, for holding instead of working. The smaller K, the tighter the hold.</p>
+  <p data-pid="888651">Each tenfold drop in K turns out to be worth the same energy. From here on, the <i>holding energy</i> of a pair is RT ln(1/K) per mole, the energy it gives up coming together, counted so that a tighter hold is larger. Rung 25 shows why an energy is the log of a constant (25chem).</p>
+  <pre class="lines" data-k="ember" data-label="this page: holding energy at 298 K">
+E = RT \ln \dfrac{1}{K} @@ K in moles per litre
+RT \approx 2.48 \text{ kJ/mol} @@ 
+\htmlClass{new}{2.48 \times \ln 10 \approx 5.71 \text{ kJ/mol}} @@ each tenfold
+  </pre>
+  <p data-pid="e01776">Joy has a small piece with 12 heavy atoms (atoms other than hydrogen) holding at a thousandth of a mole per litre, and a large molecule with 40 heavy atoms holding at a hundred-millionth.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s two molecules">
+\text{small: } 3 \times 5.71 \approx 17.1 \text{ kJ/mol} @@ 17.1 / 12 ≈ 1.43 per atom
+\text{large: } 8 \times 5.71 \approx 45.7 \text{ kJ/mol} @@ 45.7 / 40 ≈ 1.14 per atom
+\htmlClass{new}{45.7 \div 1.43 \approx 32 \text{ atoms}} @@ the small one, grown at its rate, matches the large
+  </pre>
+  <p data-pid="d27b8a">Per-atom technique: <b>turn a holding level into a holding energy, RT ln(1/K), and divide by the number of heavy atoms; a small weak molecule with more energy per atom is the better place to start, because atoms added later rarely add more each than those already there.</b> The large molecule holds a hundred thousand times tighter, but spends its atoms worse.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·bio10.1.1</span><span class="ph understand">understand</span>Why is a holding level turned into an energy before it is shared among atoms, and why can a weak small molecule rank above a strong large one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17bio102">
+  <h2 class="sthead"><span class="stno">17bio102</span>A Blocker That Never Lets Go</h2>
+  <p data-pid="eddbb0">Randy tests a molecule on an enzyme from yeast. The enzyme takes it for its substrate, starts work on it, and is left joined to it by a firm bond, shut off for good. From here on, a <i>one-way blocker</i> is a molecule that first sits in the pocket, held at a holding level, and then locks there for good at a fixed rate.</p>
+  <p data-pid="8422b9">At a fixed blocker level, each active enzyme has the same chance of being locked in each minute, so the active share decays (17j): on semi-log paper it is a straight line (17then), and its slope is the locking rate.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>blocker level, micromoles per litre</th><th>5</th><th>10</th><th>20</th><th>40</th></tr>
+    <tr><th>time to half active, minutes</th><td>10.4</td><td>6.9</td><td>5.2</td><td>4.3</td></tr>
+    <tr><th>locking rate ln 2 over that, per minute</th><td>0.067</td><td>0.100</td><td>0.133</td><td>0.160</td></tr>
+  </table></div>
+  <p data-pid="66c1c2">The lines get steeper as the level rises, but the steepening levels off: only blocker sitting in the pocket can lock, and the pocket fills by 10bio3’s saturation curve. So the reciprocal plot of 10bio8 turns the rates into a straight line.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s top rate and holding level">
+k = \dfrac{k_{\max}\,b}{K + b} @@ b the blocker level
+\dfrac{1}{k} = \dfrac{1}{k_{\max}} + \dfrac{K}{k_{\max}} \cdot \dfrac{1}{b} @@ 10bio8
+1/k:\ 15,\ 10,\ 7.5,\ 6.25 \text{ against } 1/b @@ slope 50, start 5
+\htmlClass{new}{k_{\max} = 0.20 \text{ per minute},\ K = 10} @@ 
+  </pre>
+  <p data-pid="437550">Lock-rate technique: <b>plot the log of the active share against time at each blocker level; each slope is a locking rate, and the rates level off toward a top rate as the blocker fills the pocket, reaching half of it at the blocker’s holding level, so a reciprocal plot gives both.</b> A blocker that lets go only very slowly gives the same lines over a short run; to tell them apart, dilute the blocker away and watch whether activity comes back.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·bio10.2.1</span><span class="ph understand">understand</span>What does each straight line on a semi-log plot of active share give for a one-way blocker, and why do the slopes level off as the blocker level rises?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17bio103">
+  <h2 class="sthead"><span class="stno">17bio103</span>A Protein’s Melting Point, Read by a Dye</h2>
+  <p data-pid="b3c6ad">Sarah wants to know, quickly, which small molecules grip her protein. She warms the protein slowly with a dye that glows faintly in water and brightly where it can cling to the oily inside of an unfolded chain, and reads the glow as a share of its greatest.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>temperature, °C</th><th>44</th><th>48</th><th>50</th><th>52</th><th>54</th><th>56</th><th>60</th></tr>
+    <tr><th>glow, share</th><td>0.02</td><td>0.12</td><td>0.27</td><td>0.50</td><td>0.73</td><td>0.88</td><td>0.98</td></tr>
+  </table></div>
+  <p data-pid="50b5da">The share unfolded follows an S-curve, the logistic curve of 17then, and like 17bio’s it rises fastest at its middle. From here on, the protein’s <i>melting point</i> is the temperature at which it is half unfolded, where the glow rises fastest.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s melting point">
+\text{share} = \dfrac{1}{1 + e^{-(T - T_m)/w}} @@ logistic
+50 \to 52:\ 0.115 \text{ a degree} @@ 
+52 \to 54:\ 0.115 \text{ a degree} @@ the steepest pair
+\htmlClass{new}{T_m \approx 52^\circ\text{C}} @@ where the share is a half
+  </pre>
+  <p data-pid="b3484c">With a sugar that grips the folded protein, the folded form is held together harder, and the whole curve moves up: Sarah’s sugar moves the melting point to 56.5 °C. A molecule that held the unfolded chain better would move it down.</p>
+  <p data-pid="e1f3ed">Melt-shift technique: <b>take the melting point at the steepest rise of the dye’s S-curve, and read a molecule’s grip from how far it moves the melting point: up for a molecule that holds the folded form, further for a firmer hold.</b> The shift ranks molecules quickly; turning it into a holding level needs how the protein’s energy changes with temperature, which waits for rung 25’s energies.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·bio10.3.1</span><span class="ph understand">understand</span>Why is the melting point read where the glow rises fastest, and what does the shift a molecule gives the melting point say about it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17bio104">
+  <h2 class="sthead"><span class="stno">17bio104</span>Folding and Unfolding Rates in a V</h2>
+  <p data-pid="afaeef">Mike times how fast a small protein folds and unfolds in water holding different strengths of urea, which loosens a protein’s hold on its shape. After each mix he watches the protein’s own glow change as it settles, and reads one settling rate.</p>
+  <p data-pid="eb056c">Urea slows folding and speeds unfolding, and the log of each rate is a straight line in the urea strength D. The unfolded share u moves toward its balance with a proportional slope (17f3), and the rate it settles at is the sum of the two.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s protein, D in moles per litre">
+u' = k_u(1 - u) - k_f u @@ 
+u' = -(k_f + k_u)(u - \bar u) @@ settles at the sum
+\ln k_f = \ln 100 - D @@ folding, per second
+\htmlClass{new}{\ln k_u = \ln 0.01 + D} @@ unfolding, per second
+  </pre>
+  <p data-pid="bbcacc">From here on, a <i>V-plot</i> is the log of the settling rate against the urea strength. In weak urea folding wins and the falling arm shows it; in strong urea unfolding wins and the rising arm shows it. The arms cross where the two rates are equal, half folded, and the stability is RT times the log of their ratio.</p>
+  <pre class="lines" data-k="ember" data-label="this page: reading Mike’s V">
+100\,e^{-D} = 0.01\,e^{D} @@ arms cross
+e^{2D} = 10^4,\ D \approx 4.6 @@ half folded
+\htmlClass{new}{RT \ln 10^4 \approx 2.48 \times 9.21 \approx 22.8} @@ kJ/mol, with no urea
+  </pre>
+  <p data-pid="d6d7fe">V technique: <b>plot the log of the settling rate against the urea strength; the falling arm, run back to no urea, gives the folding rate, the rising arm gives the unfolding rate, their crossing marks half folded, and RT times the log of the folding rate over the unfolding rate is the stability.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·bio10.4.1</span><span class="ph understand">understand</span>How do the two arms of a V-plot give the folding and unfolding rates, and why is the measured rate their sum?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17bio105">
+  <h2 class="sthead"><span class="stno">17bio105</span>How Far the Fold Has Got at Its Hardest Point</h2>
+  <p data-pid="83f019">Mike changes one building block of the chain and makes the V-plot again. The changed protein folds at 50 a second instead of 100, and unfolds at 0.08 a second instead of 0.01.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s changed protein">
+\text{folding: slower by } 2 @@ log change ln 2
+\text{balance: weaker by } 2 \times 8 = 16 @@ log change ln 16
+\htmlClass{new}{\ln 2 \div \ln 16 = \tfrac14} @@ 17c: ln 16 = 4 ln 2
+  </pre>
+  <p data-pid="734025">From here on, a spot’s <i>fold-progress ratio</i> is the change in the log of the folding rate over the change in the log of the balance, which is energy over energy. At 1, the spot already holds its folded contacts at the hardest point of the fold, and all the lost stability slows folding. At 0, the spot is still loose there, and only unfolding speeds up.</p>
+  <p data-pid="ed9ddb">Progress technique: <b>change one building block, and divide the change in the log of the folding rate by the change in the log of the balance; the ratio, between 0 and 1, says how much of that spot’s folded hold is in place at the hardest point of the fold.</b> Mapped spot by spot along the chain, the ratios sketch that hardest point. A change that barely alters the balance makes the bottom of the ratio nearly zero, and then the ratio means little.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·bio10.5.1</span><span class="ph understand">understand</span>What does the ratio of a change in folding rate to a change in balance say about a spot in the chain, and what do its two ends mean?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17bio106">
+  <h2 class="sthead"><span class="stno">17bio106</span>A Timer Set by Two Half-Lives</h2>
+  <p data-pid="7c5155">Some bacteria carry a plasmid (4bio4) that makes two things: a long-lived poison for the cell and a short-lived antidote that clings to it, one to one. A daughter cell that loses the plasmid at division makes neither any more. The antidote decays faster, and once free poison builds up the cell stops growing, so cells that keep the plasmid take over.</p>
+  <p data-pid="e49e7a">Take the antidote at four times the poison when the plasmid is lost, with half-lives of 20 minutes for the antidote and 180 for the poison. Free poison appears when the antidote falls below the poison. Logs to base 2 make it one line (17g).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the moment free poison appears">
+4 \cdot 2^{-t/20} = 2^{-t/180} @@ 
+2 - \dfrac{t}{20} = -\dfrac{t}{180} @@ log to base 2
+\htmlClass{new}{t = 2 \div \big(\tfrac{1}{20} - \tfrac{1}{180}\big) = 45} @@ minutes
+  </pre>
+  <p data-pid="e58a49">If the cell goes on dividing, both levels are thinned by the same extra factor, which leaves this crossing where it is. A threshold above zero is passed later, and is read from a table of the free poison, the poison less the antidote.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>minutes</th><th>0</th><th>30</th><th>45</th><th>60</th><th>90</th><th>120</th></tr>
+    <tr><th>poison</th><td>1</td><td>0.89</td><td>0.84</td><td>0.79</td><td>0.71</td><td>0.63</td></tr>
+    <tr><th>antidote</th><td>4</td><td>1.41</td><td>0.84</td><td>0.50</td><td>0.18</td><td>0.06</td></tr>
+    <tr><th>free poison</th><td>0</td><td>0</td><td>0</td><td>0.29</td><td>0.53</td><td>0.57</td></tr>
+  </table></div>
+  <p data-pid="88cd51">Two-clock technique: <b>with a long-lived poison and a short-lived antidote made together, free poison appears when the antidote’s faster decay brings it below the poison, at the log of their starting ratio over the difference of their decay rates; a threshold above zero is passed later, read from a table of their difference.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·bio10.6.1</span><span class="ph understand">understand</span>Why does a long-lived poison paired with a short-lived antidote act as a timer once a cell stops making both, and what fixes when free poison appears?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17bio107">
+  <h2 class="sthead"><span class="stno">17bio107</span>Pairing Curves and the Size of a Genome</h2>
+  <p data-pid="4da82d">Jean heats the DNA of a living thing until its strands part, chopped into short pieces, then cools it and measures the share still single as time passes. A strand pairs only when it meets its partner, so the rate goes as the square of the single level: 17chem’s second-order technique. From here on, the starting level times the time is the <i>meeting product</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the pairing curve">
+\dfrac{1}{c} = \dfrac{1}{c_0} + kt @@ 17chem
+\dfrac{c}{c_0} = \dfrac{1}{1 + k\,c_0 t} @@ share single
+\text{half at } c_0 t = 1/k @@ 
+\htmlClass{new}{0.9 \text{ at } \tfrac19,\ 0.1 \text{ at } 9} @@ spans 81 times: about two tenfold steps
+  </pre>
+  <p data-pid="2de963">Plotted against the log of the meeting product, every such curve is the same S, only slid along. At a fixed mass of DNA per litre, a genome a thousand times larger holds each piece a thousand times more thinly, so it takes a thousand times the meeting product to pair: its curve slides three tenfold steps to the right.</p>
+  <p data-pid="2c7bd6">A piece repeated many times in a genome pairs early, as if it came from a small genome. So a curve with a separate early step shows repeats, and the height of each step their share of the DNA.</p>
+  <p data-pid="3101a3">Pairing technique: <b>pairing strands follow second-order meeting, so the share single is 1/(1 + kc₀t); against the log of the meeting product it is an S that halves at 1/k, and at a fixed mass of DNA that half-point moves in proportion to the genome’s size, while repeated pieces pair in an earlier step.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·bio10.7.1</span><span class="ph understand">understand</span>Why does the half-point of a pairing curve, plotted on a log scale, measure the size of a genome, and how do repeated pieces show in it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17bio108">
+  <h2 class="sthead"><span class="stno">17bio108</span>Moves to Watch Out For</h2>
+  <p data-pid="4fdf57">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the tightest hold is the best start}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a large molecule can hold tightly yet spend its atoms badly; share the energy per atom (17bio101)
+E = RT \times K\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the energy is RT times the log of one over the holding level (17bio101)
+\text{more blocker, ever faster locking}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the rate levels off as the pocket fills, toward a top rate (17bio102)
+T_m = \text{where the glow first rises}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the melting point is the middle of the S, where it rises fastest (17bio103)
+\text{settling rate} = k_f\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the share settles at the sum of the folding and unfolding rates (17bio104)
+\text{ratio near } 1 \text{, so the spot is loose}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; near 1 the spot is already in place at the hardest point; near 0 it is loose (17bio105)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·bio10.8.1</span><span class="ph understand">understand</span>Which move above ranks molecules by holding level alone, and what should be compared instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·bio10.9.1</span><span class="tagq">do</span>Choose two molecules with their holding levels and heavy-atom counts, rank them by holding energy per atom, and find how many atoms the better start could grow to, keeping its energy per atom, before it matched the other.</div>
+  <div class="chq"><span class="chid">17·bio10.9.2</span><span class="tagq">make</span>Make a set of locking rates at several blocker levels from a chosen top rate and holding level, and show that the reciprocal plot gives both back.</div>
+  <div class="chq"><span class="chid">17·bio10.9.3</span><span class="tagq">converse</span>A one-way blocker gives straight lines on semi-log paper. Decide whether straight lines on semi-log paper prove that a blocker never lets go, and say what test would settle it.</div>
+  <div class="chq"><span class="chid">17·bio10.9.4</span><span class="tagq">edge</span>Say what happens to the fold-progress ratio when a change barely alters the balance, and why such a spot’s ratio should not be trusted.</div>
+  <div class="chq"><span class="chid">17·bio10.9.5</span><span class="tagq">open</span>Say what you would measure to decide whether the hardest point of a fold is one narrow arrangement or a spread of many, and what the progress ratios along a chain would look like in each case.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17chem13.html">← 17·chem13 · will it go into the oil or stay in the water?</a><a href="r17bio11.html">17·bio11 · how do you track a tracer that is decaying? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="69f348">The holding level is the <b>dissociation constant</b> K<sub>d</sub>, and the holding energy is the <b>binding free energy</b>, ΔG = RT ln K<sub>d</sub>, written negative. Holding energy per heavy atom is <b>ligand efficiency</b>, and starting from small pieces and growing them is <b>fragment-based</b> design. A one-way blocker is a <b>mechanism-based inactivator</b>, long called <b>suicide inhibition</b>; the locking rate is k<sub>obs</sub>, the top rate k<sub>inact</sub>, the holding level K<sub>I</sub>, and the reciprocal plot is the <b>Kitz-Wilson</b> plot. One that lets go very slowly is a <b>quasi-irreversible inhibitor</b>. The dye melt is the <b>thermal shift assay</b> or differential scanning fluorimetry, and the melting point is T<sub>m</sub>. The V-plot is the <b>chevron plot</b>, the hardest point of the fold is the <b>transition state</b>, and the fold-progress ratio is the <b>phi-value</b>, read in <b>phi-value analysis</b>. The poison and antidote are a <b>toxin-antitoxin system</b>, and the takeover by cells that keep the plasmid is <b>post-segregational killing</b>. In some systems, such as <b>LdrD-RdlD</b> and <b>TisB-IstR</b>, the antidote is a short RNA that stops the poison being made rather than a protein that clings to it; the timer works the same way. Some bacteria also aim <b>polymorphic toxins</b> at their neighbours. The pairing curve is a <b>C<sub>0</sub>t curve</b> (Cot curve) of <b>DNA reassociation</b>, its half-point is C<sub>0</sub>t<sub>½</sub>, and the size it measures is <b>genome complexity</b>; the early steps are <b>repetitive DNA</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="1d07d6">Roy Britten and David Kohne showed in 1968 that pairing curves measure genome size and reveal repeated DNA. Robert Kitz and Irwin Wilson gave the plot for one-way blockers in 1962. Alan Fersht and his group set out phi-value analysis around 1989 to 1992. Teru Ogura and Sota Hiraga, and Kenn Gerdes and his group, found plasmids that keep themselves by a poison and antidote in 1983 and 1986. Thermal shift screening was set out by Michael Pantoliano and colleagues in 2001. Andrew Hopkins and colleagues named ligand efficiency in 2004.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>18·strc2 · How Do You Find the Force in Any Bar of a Truss?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r18meas.html">← 18·meas how does a machine know where it is?</a><a href="r18strc3.html">next: 18·strc3 how were arches, columns and walls laid out with compass and rule? →</a></p>
+  <div class="tags"><span class="tag strc">18·strc2 · structural engineering</span></div>
+  <h1>How Do You Find the Force in Any Bar of a Truss?</h1>
+  <p data-pid="b5826f">How do you find the force in any bar of a truss? 18·strc solved a footbridge joint by joint and cut it through three bars (18strc7). Real trusses have sloping chords, curved chords, webs shaped like a W, and loads that push sideways as well as down, and a designer must know which bars are pulled before drawing a single one. This page cuts any truss and takes turning effects about a point that may lie outside it, reads which bars are pulled and which pushed from the way the slants lean, shapes a chord so the slants rest, finds how far each joint moves when the bars stretch, follows a sideways push to the ground, and predicts which bar of a model bridge breaks first.</p>
+  <p class="gesture" data-pid="c0db62">Cut through three bars and take turning effects about the point where two of them meet; if those two are parallel, balance the forces across them instead. A slant carries its panel’s shear, so the way it leans says whether it is pulled or pushed. A joint moves so that each bar’s stretch is the part of the movement along that bar.</p>
+</header>
+
+<section class="class step" data-step="18strc21">
+  <h2 class="sthead"><span class="stno">18strc21</span>Cutting Where Two Cut Bars Meet</h2>
+  <p data-pid="89e697">Randy’s workshop roof sits on trusses 12 m wide and 3 m high. The bottom chord has joints A = (0, 0), C = (3, 0), D = (6, 0), E = (9, 0) and B = (12, 0); the rafters run through F = (3, 1.5) and K = (9, 1.5) to the peak G = (6, 3). Uprights CF, DG and EK and slants FD and KD fill the web. The roof puts 10 kN on each of F, G and K, and each wall pushes up 15 kN. He wants the slant FD without solving A, C and F first.</p>
+  <p data-pid="161f88">Cut through FG, FD and CD and keep the piece on the left. The rafter FG, run on, passes through A, and so does the bottom chord. So about A only FD turns the piece against the load. Its arm is its line’s distance from A, by nearest-point (18c4).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the cut through FG, FD and CD">
+\text{about } A:\ 10 \times 3 = |T_{FD}| \cdot \tfrac{6}{\sqrt5} @@ FG and CD pass through A
+|T_{FD}| = 5\sqrt5 \approx 11.2 \text{ kN, pushed} @@ it turns the piece back up
+\text{about } F:\ 15 \times 3 = T_{CD} \times 1.5 @@ FG and FD meet at F
+T_{CD} = 30 \text{ kN, pulled} @@ 
+\text{about } D:\ 15 \times 6 - 10 \times 3 = |T_{FG}| \cdot \tfrac{6}{\sqrt5} @@ FD and CD meet at D
+\htmlClass{new}{|T_{FG}| = 10\sqrt5 \approx 22.4 \text{ kN, pushed}} @@ each bar alone
+  </pre>
+  <p data-pid="639581">Any-cut technique: <b>cut a truss through three bars whose lines do not all pass through one point; take turning effects of one piece about the point where two of the bars’ lines meet, inside the truss or outside it, and the third bar’s force comes out alone; when those two lines are parallel, they meet nowhere, so balance the forces at right angles to them instead.</b> It is 18strc7’s cut with the meeting point set free.</p>
+  <p data-pid="21ebed">In a truss with level chords the top and bottom chords are parallel, so the slant between them comes from the parts up alone: its part up equals the net push up on the piece, the support less the loads on that side. From here on, that net push is the panel’s <i>shear</i>, as in 16strc2.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·strc2.1.1</span><span class="ph understand">understand</span>How does a cut through three bars give each bar’s force alone, and what replaces the turning effects when two of the cut bars are parallel?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18strc22">
+  <h2 class="sthead"><span class="stno">18strc22</span>Which Way the Slants Lean</h2>
+  <p data-pid="61cdb8">Jean’s footbridge truss has six panels, each 4 m wide and 4 m deep, with level chords and the deck on the bottom. Each of the five inner bottom joints carries 10 kN, so each support pushes up 25 kN. In each half, the slants lean down toward the middle.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the second panel from the left">
+\text{shear} = 25 - 10 = 15 \text{ kN} @@ support less the load at the first joint
+\text{slant} = \sqrt{4^2 + 4^2} = \sqrt{32} \approx 5.66 \text{ m} @@ right-triangle (18a4)
+T = 15 \times \tfrac{5.66}{4} \approx 21.2 \text{ kN} @@ part up equals the shear
+\htmlClass{new}{\text{leaning down to the middle: pulled}} @@ it pulls the left piece down
+  </pre>
+  <p data-pid="2a8719">Turn every slant the other way, leaning up toward the middle, and each slant’s force keeps its size but is pushed; the inner uprights, which were pushed, are now pulled. Joint by joint (18strc4) gives the whole of both forms.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>bar</th><th>leaning down to the middle</th><th>leaning up to the middle</th></tr>
+    <tr><th>slant, second panel</th><td>+21.2</td><td>−21.2</td></tr>
+    <tr><th>slant, third panel</th><td>+7.1</td><td>−7.1</td></tr>
+    <tr><th>inner uprights</th><td>−5, 0, −5</td><td>+15, +10, +15</td></tr>
+    <tr><th>top chord, middle</th><td>−45</td><td>−40</td></tr>
+    <tr><th>bottom chord, middle</th><td>+40</td><td>+45</td></tr>
+  </table></div>
+  <p data-pid="d5af18">Slant-lean technique: <b>in a truss with level chords on two supports, each slant carries its panel’s shear, scaled by its length over the depth; a slant leaning down toward the middle of the span is pulled, one leaning up toward the middle is pushed, and the uprights take the other sign.</b> So the form follows the material. Thin iron and steel bars carry pulls well, but a long thin pushed bar bows sideways long before it crushes, so steel suits the form with pulled slants. Timber takes pushes in short thick pieces, with iron rods for the pulled uprights, so timber suits the form with pushed slants.</p>
+  <p data-pid="2cf77b">With no uprights at all, the slants zigzag and alternate: pushed, pulled, pushed, each carrying its panel’s shear. Long panels can be split by half slants and short struts, so that no pushed bar and no deck beam is very long. The shear falls toward the middle, so the slants there carry least and the chords most.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·strc2.2.1</span><span class="ph understand">understand</span>How does the way a slant leans tell whether it is pulled or pushed, and why does that steer the choice of form for steel or for timber?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18strc23">
+  <h2 class="sthead"><span class="stno">18strc23</span>A Curved Chord Takes the Shear</h2>
+  <p data-pid="912f92">Sarah’s bridge spans 24 m in six panels of 4 m, with a level bottom chord and a curved top chord, deepest at the middle. At the uprights the top chord stands 10/3, 16/3 and 6 m high. The deck puts 10 kN on each inner bottom joint, and each support pushes up 25 kN.</p>
+  <p data-pid="d4f33f">Cut at each upright and turn about its top joint: the bottom chord’s pull times the depth there is the bending at that point (16strc2). The depths were chosen in proportion to the bending.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the bottom chord at each upright">
+4 \text{ m}:\ 25 \times 4 = 100,\ \ 100 \div \tfrac{10}{3} = 30 @@ bending over depth
+8 \text{ m}:\ 25 \times 8 - 10 \times 4 = 160,\ \ 160 \div \tfrac{16}{3} = 30 @@ 
+12 \text{ m}:\ 300 - 80 - 40 = 180,\ \ 180 \div 6 = 30 @@ 
+\htmlClass{new}{\text{bottom chord } 30 \text{ kN throughout}} @@ so the slants carry nothing
+  </pre>
+  <p data-pid="327000">The bottom chord pulls the same everywhere, so at each bottom joint it adds nothing up or down, and the top chord’s own slope supplies each panel’s shear. The slants are idle; the uprights simply hang the deck, 10 kN each. Put 10 kN on one joint only, and the slants wake up, pulled in some panels and pushed in others.</p>
+  <p data-pid="622d68">Curved-chord technique: <b>shape a chord so the truss’s depth at each joint is in proportion to the bending of the load it carries most; the chords then carry that load’s shear in their own slope, the slants rest under it, and they work only for the uneven part of other loads.</b> A bow-shaped top chord does this for an even load. A humped top chord of straight pieces does it roughly, and a lens with both chords curved, one arching up and one hanging down, shares it between them.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·strc2.3.1</span><span class="ph understand">understand</span>Why does a chord shaped to the bending of a load leave the slants idle under that load, and when do the slants have to work again?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18strc24">
+  <h2 class="sthead"><span class="stno">18strc24</span>Roof Trusses With W-Shaped and Lifted Webs</h2>
+  <p data-pid="12428a">Terry’s garage roof spans 8 m and rises 2 m, with heels A = (0, 0) and B = (8, 0) and peak C = (4, 2). Its web is a W: from points F = (8/3, 0) and G = (16/3, 0) on the tie, short struts run up to the rafter midpoints D = (2, 1) and E = (6, 1), and longer members run up to C. The roof puts 10 kN on each of D, C and E.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the W roof, joint by joint (18strc4)">
+\text{rafters: } -33.5 \text{ below } D,\ \ -28.0 \text{ above} @@ pushed, as in 18strc4
+\text{tie: } +30 \text{ at the heels},\ \ +20 \text{ between } F, G @@ pulled
+DF,\ EG:\ -9.0 \text{ kN},\ \ \text{length } 1.2 \text{ m} @@ short, pushed
+\htmlClass{new}{FC,\ GC:\ +9.0 \text{ kN},\ \ \text{length } 2.4 \text{ m}} @@ long, pulled
+  </pre>
+  <p data-pid="c36bca">The W puts every push in a short piece and every pull in a long one, which suits timber: short pushed pieces bow least. Other roof forms read the same way. A single post from the peak to the tie’s middle hangs the tie, so it is pulled. Two posts with a beam between them leave a four-sided middle, which racks (18strc1) under a load on one side unless its joints are stiff or it is braced.</p>
+  <p data-pid="0b06d0">A scissor roof lifts the tie into a V for a higher ceiling. With one load P at the peak of a roof of half-span s and rise h, 18strc4 found the tie pulls P · s/(2h). Lift the tie’s middle halfway to the peak and the depth that carries the bending halves: the forces roughly double.</p>
+<div class="eqline c6" data-tex="\text{tie lifted halfway: } 10 \to 20.6,\ \ 11.2 \to 22.4 \text{ kN}"></div>
+  <p data-pid="4fd138">Roof-form technique: <b>in a roof truss the rafters are pushed and the tie pulled; read each web member’s sign by a cut or by joints, choose a web that puts pushes in short members, and expect every force to grow as any lift of the tie shrinks the depth.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·strc2.4.1</span><span class="ph understand">understand</span>In a roof truss, which members are pushed and which pulled, and what does lifting the tie for headroom cost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18strc25">
+  <h2 class="sthead"><span class="stno">18strc25</span>How Far Each Joint Moves</h2>
+  <p data-pid="f37f57">Claire’s shop sign hangs from a steel bracket: a level tie from a wall pin A = (0, 0) to the end C = (2, 0), in metres, and a strut from a lower wall pin B = (0, −1.5) to C, 2.5 m long. The sign puts 3 kN on C. The joint technique gives the tie +4 kN and the strut −5 kN.</p>
+  <p data-pid="46edf8">A bar stretches by its pull over its stiffness (9strc2): T times its length over its material’s stiffness E and its area. Steel’s E is about 200 kN per mm²; the tie is 100 mm² and the strut 250 mm².</p>
+  <pre class="lines" data-k="ember" data-label="this page: the stretches, and where C goes">
+e = \tfrac{T\,\ell}{E\,A} @@ stretch is pull over stiffness
+e_{AC} = \tfrac{4 \times 2000}{200 \times 100} = 0.4 \text{ mm} @@ longer
+e_{BC} = \tfrac{-5 \times 2500}{200 \times 250} = -0.25 \text{ mm} @@ shorter
+(1, 0) \cdot u = 0.4 @@ the part of C’s movement along AC
+(0.8, 0.6) \cdot u = -0.25 @@ the part along BC
+\htmlClass{new}{u = (0.4,\ -0.95) \text{ mm}} @@ out a little, down more
+  </pre>
+  <p data-pid="cf6278">Why the part along the bar: if C moves by u, the bar’s new length squared is ℓ² + 2(C − A) · u + |u|², by 18a4. For a movement thousands of times smaller than the bar, |u|² is negligible, and the stretch is (C − A) · u over ℓ. Each equation is a line at right angles to its bar, and C’s movement is where the two lines meet (18c3).</p>
+  <p data-pid="15552f">Joint-movement technique: <b>a joint moves so that, for each bar to it, the part of its movement along the bar, less that of the bar’s other end, is the bar’s stretch; draw from a fixed point each stretch along its bar, to a large scale, with a line at right angles through its end, and the lines meet at the joint’s movement; then go on joint by joint, starting from joints already found.</b> If no bar keeps its direction, the drawing comes out turned, and one more step turns it back; the cellar names it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·strc2.5.1</span><span class="ph understand">understand</span>How is a joint’s movement found from the stretches of the bars that hold it, and why may the movement squared be left out?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18strc26">
+  <h2 class="sthead"><span class="stno">18strc26</span>Following a Sideways Push to the Ground</h2>
+  <p data-pid="7a892b">Mike’s workshop has three storeys, each 3 m high. Wind, or a quake shaking the ground, pushes each floor sideways by about 10 kN. Nothing in a frame of pinned uprights and beams stops it racking (18strc1), so each storey needs something that does.</p>
+  <p data-pid="9f4ce9">He puts crossed steel rods in one bay, 4 m wide, so each rod is 5 m long. A thin rod bows under a push, so only the rod being pulled counts; when the wind turns, the other rod is pulled. The ground storey carries the push of all three floors, 30 kN.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s workshop">
+\text{rod: } 30 \times \tfrac{5}{4} = 37.5 \text{ kN} @@ its part across equals the push
+\text{each floor: brace } 30,\ \text{two frames } 5, 5 \text{ kN/mm} @@ stiffness of each
+\text{brace takes } \tfrac{30}{40} = \tfrac34 \text{ of the push} @@ one floor, one movement
+\text{drifts: } \tfrac{10}{40},\ \tfrac{20}{40} = 0.25,\ 0.5 \text{ mm} @@ top two storeys
+\text{ground, no brace: } \tfrac{30}{10} = 3 \text{ mm} @@ frames only
+\htmlClass{new}{\text{ground takes } 3 \text{ of } 3.75 \text{ mm}} @@ a soft storey
+  </pre>
+  <p data-pid="a0d332">Each floor moves as one, so every brace or frame on it moves the same distance, and each takes its stiffness times that distance: the push is shared in proportion to stiffness, not equally. The storeys stand one on another, so each carries the push from all the floors above it. When Mike leaves out the ground-floor brace for a wide door, the soft ground storey takes four fifths of the sway, and its uprights bend hard at top and bottom.</p>
+  <p data-pid="3b893e">Sideways technique: <b>follow a sideways load floor by floor to the ground through whatever stops each storey racking: braces, solid walls or frames with stiff joints; on one floor, share the push in proportion to stiffness; each storey carries the push of all the floors above it and sways by that push over its stiffness, so a storey much softer than the one above takes most of the sway.</b> A solid wall does a brace’s work across its whole width. A tower can wrap its whole face in slants with no uprights, or hang trusses one storey deep on alternate floors, staggered from bay to bay; 16strc28’s tower is the whole of this, seen as one upright beam.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·strc2.6.1</span><span class="ph understand">understand</span>How is a sideways push shared among the braces and frames of one floor, and why does a storey much softer than the one above it take most of the sway?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18strc27">
+  <h2 class="sthead"><span class="stno">18strc27</span>A Model Bridge Loaded Until It Breaks</h2>
+  <p data-pid="09cba5">Jean builds a model bridge of dry spaghetti for a class contest: the score is the load it carries, divided by its mass. Her truss has four bottom panels of 100 mm and equilateral triangles, with the load hung at the middle bottom joint. For a load W the joint technique gives each bar a share of W.</p>
+  <p data-pid="74e942">She tests strands first. One strand pulled breaks at about 40 N. A pushed strand bows sideways at far less, and less the longer it is; how much less is 24·strc’s work, so she tests each length she uses: a glued bundle of four strands, 100 mm long, bows at about 25 N.</p>
+  <pre class="lines" data-k="ember" data-label="this page: capacity over force, for each kind of bar">
+\text{top middle, } -\tfrac{2}{\sqrt3} W:\ 25 \div 1.15 \approx 22 \text{ N} @@ bundle of four
+\text{pushed slants, } -0.58 W:\ 25 \div 0.58 \approx 43 \text{ N} @@ bundle of four
+\text{pulled slants, } +0.58 W:\ 40 \div 0.58 \approx 69 \text{ N} @@ one strand
+\text{bottom middle, } +0.87 W:\ 80 \div 0.87 \approx 92 \text{ N} @@ two strands
+\htmlClass{new}{\text{the top middle goes first, near } 22 \text{ N}} @@ the smallest quotient
+  </pre>
+  <p data-pid="5520e0">Weakest-bar technique: <b>find every bar’s force for a load of one; divide each bar’s tested capacity by its force; the smallest quotient is the load at which the bridge first fails, and it names the bar; then add material where the quotient is smallest and take it from where it is largest, since material on a bar that will not fail is weight that scores nothing.</b></p>
+  <p data-pid="1efbdc">Jean doubles the top middle bundle; her test of eight strands bows at about 90 N, a quotient near 78 N, so the pushed slants now go first, near 43 N. On the day the bridge gives way at a glued joint: joints need testing too, and a capacity that was never measured cannot be divided.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·strc2.7.1</span><span class="ph understand">understand</span>How does dividing each bar’s capacity by its force predict which bar of a model truss fails first, and where should material be added or taken away?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18strc28">
+  <h2 class="sthead"><span class="stno">18strc28</span>Moves to Watch Out For</h2>
+  <p data-pid="a7e7ae">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{take turning effects about any point}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; about the meeting point of two cut bars only one force is left; elsewhere three are (18strc21)
+\text{every slant of a bridge is pushed}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a slant leaning down toward the middle is pulled (18strc22)
+\text{a curved chord changes nothing}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; shaped to the bending, it carries the shear and leaves the slants idle under that load (18strc23)
+\text{lift the tie, same forces}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; headroom bought with force: the forces grow as the depth shrinks (18strc24)
+\text{the joint moves along one bar by its stretch}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it moves so that each bar’s stretch is the part along that bar; two bars fix it (18strc25)
+\text{share the wind equally among frames}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; one floor moves as one, so each takes a share in proportion to its stiffness (18strc26)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·strc2.8.1</span><span class="ph understand">understand</span>Which move above shares a sideways push out evenly, and what should set each part’s share?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">18·strc2.9.1</span><span class="tagq">do</span>Draw a roof truss of your own with sloping rafters, cut it through three bars, and find each cut bar’s force by turning effects about the meeting point of the other two; check one of them by the joint technique.</div>
+  <div class="chq"><span class="chid">18·strc2.9.2</span><span class="tagq">make</span>Make a roof truss for a span and rise of your choosing in which every pushed member is shorter than every pulled one, and find all its forces under loads at the rafter joints.</div>
+  <div class="chq"><span class="chid">18·strc2.9.3</span><span class="tagq">converse</span>A chord shaped to the bending of an even load leaves the slants idle. Decide whether a truss whose slants are idle under some load must have its depth in proportion to that load’s bending, and give a reason or an example.</div>
+  <div class="chq"><span class="chid">18·strc2.9.4</span><span class="tagq">edge</span>Say what the joint-movement drawing gives when the two bars holding a joint lie nearly in one line, and what that tells you about such a joint.</div>
+  <div class="chq"><span class="chid">18·strc2.9.5</span><span class="tagq">open</span>No simple rule is known that gives the lightest truss of separate bars for every span and every set of loads. Say how you would search for a light truss for a model bridge contest, and what would make you trust that no lighter one exists.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r18meas.html">← 18·meas · how does a machine know where it is?</a><a href="r18strc3.html">18·strc3 · how were arches, columns and walls laid out with compass and rule? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="ec6638">The any-cut technique is the <b>method of sections</b>, also <b>Ritter’s method</b>; the turning effects are <b>moments</b>. The form with slants leaning down to the middle is the <b>Pratt truss</b>, with slants leaning up the <b>Howe truss</b>, the zigzag the <b>Warren truss</b>, and a Pratt with split panels the <b>Baltimore truss</b>. A bow-shaped top chord on a level tie is a <b>bowstring truss</b>, a humped top chord of straight pieces a <b>Parker truss</b> (or camelback), and both chords curved a <b>lenticular truss</b>. The W roof is the <b>Fink truss</b>, the single post a <b>king post truss</b>, the two posts and beam a <b>queen post truss</b>, and the lifted tie a <b>scissors truss</b>. The joint-movement drawing is the <b>Williot diagram</b>, and the step that turns it back is <b>Mohr’s correction</b>, together the <b>Williot-Mohr diagram</b>. Bracing a storey with crossed rods is <b>cross bracing</b>; a solid bracing wall is a <b>shear wall</b>; a frame with stiff joints is a <b>moment-resisting frame</b>; a face of slants with no uprights is a <b>diagrid</b>; storey-deep trusses on alternate floors form a <b>staggered truss</b> system; a storey much softer than the one above is a <b>soft storey</b>. The contest is a <b>spaghetti bridge</b> contest, and the score is a <b>strength-to-weight ratio</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="84c664">August Ritter published the method of sections in 1862. William Howe patented his truss in 1840, Thomas and Caleb Pratt theirs in 1844, and James Warren and Willoughby Monzani theirs in 1848. Squire Whipple patented an iron bowstring truss in 1841. Albert Fink patented a bridge truss in 1854, and the W roof carries his name. Victor Joseph Williot published his drawing in 1877, and Otto Mohr added the correction in 1887. Building codes in the United States call a storey soft when its stiffness is less than seven tenths of the storey above. The staggered truss system was worked out at the Massachusetts Institute of Technology in the 1960s. Spaghetti bridge contests have been held at colleges since the early 1980s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

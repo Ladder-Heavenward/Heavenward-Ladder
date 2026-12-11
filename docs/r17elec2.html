@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·elec2 · How Do Sound Engineers Budget Level and Delay?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17elec.html">← 17·elec which fuse blows first?</a><a href="r17mech5.html">next: 17·mech5 how long will a bearing last? →</a></p>
+  <div class="tags"><span class="tag elec">17·elec2 · electrical engineering</span></div>
+  <h1>How Do Sound Engineers Budget Level and Delay?</h1>
+  <p data-pid="129933">How do sound engineers budget level and delay? A signal passes from a microphone through cables, desks, converters, amplifiers and loudspeakers to an ear. Each stage multiplies its strength by some factor and adds some delay. Multiplying factors is awkward, so engineers take logs, as 17then3 did for sound levels: then each stage adds or takes away so many decibels, and the budget is a sum. Delays are a sum already. This page cuts a level by a set number of decibels with two or three resistors, measures a programme’s loudness as one number, finds how much gain a hall allows before the loudspeakers howl, adds up the delay a player hears, and scores a squeezed picture against its original in decibels.</p>
+  <p class="gesture" data-pid="78f378">Turn every ratio of powers into ten times its log, and every ratio of voltages into twenty times its log; then add along the path. Average squares, not decibels, and take the log last. Keep the sound that comes back round a loop weaker than the sound that started it, and add each stage’s delay to compare with what a player can bear.</p>
+</header>
+
+<section class="class step" data-step="17elec21">
+  <h2 class="sthead"><span class="stno">17elec21</span>A Pad That Cuts by Set Decibels</h2>
+  <p data-pid="945961">Terry’s loudspeaker has a tweeter that is 6 decibels too loud beside its woofer. He wants to cut the tweeter’s voltage without changing the 8 ohms the amplifier sees. Power goes as the voltage squared over the resistance (7phys6, 7phys3), so a voltage ratio counts twice in decibels.</p>
+  <pre class="lines" data-k="ember" data-label="this page: decibels of voltage">
+10\log_{10}\tfrac{P_2}{P_1} = 10\log_{10}\big(\tfrac{V_2}{V_1}\big)^2 @@ same resistance
+= 20\log_{10}\tfrac{V_2}{V_1} @@ log of a power (17c)
+\htmlClass{new}{-6\ \text{dB} \Rightarrow k = 10^{-6/20} \approx 0.501} @@ k: the voltage kept
+  </pre>
+  <p data-pid="4c8e8a">From here on, a <i>pad</i> is a few resistors that cut a signal by a set number of decibels while each side sees a chosen resistance. Two resistors make the simplest: one in a row with the tweeter, one across it. The pair across must keep the share k of the voltage, as 8elec1’s divider does, and the whole must still look like 8 ohms.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the two-resistor pad, load Z">
+R_1 + (R_2 \parallel Z) = Z @@ the amplifier sees Z
+(R_2 \parallel Z) / Z = k @@ the divider keeps k (8elec1)
+R_1 = Z(1 - k),\ \ R_2 = \tfrac{kZ}{1 - k} @@ 
+\htmlClass{new}{Z = 8:\ \ R_1 \approx 4\ \Omega,\ R_2 \approx 8\ \Omega} @@ Terry’s pad
+  </pre>
+  <p data-pid="4a2971">Looking back from the tweeter, the two-resistor pad does not show 8 ohms. Terry also runs an old desk into a recorder, where both sides must see the same 600 ohms. A third resistor makes a T: two in a row with one across between them. For a cut of 20 decibels, k is 0.1, the arms are 600 × 0.9/1.1 ≈ 491 ohms and the middle 1,200 × 0.1/0.99 ≈ 121. His newer gear skips the matching: its outputs of about 100 ohms feed inputs of 10,000, which keep 10,000/10,100 of the voltage, under a tenth of a decibel lost.</p>
+  <p data-pid="f304cf">Pad technique: <b>to cut by A decibels keep the voltage share k = 10 to the minus A over 20; choose the resistor across the load so that, with the load, it keeps k of the voltage by the divider rule, and the resistor in the row so that the whole shows the wanted resistance; a third resistor makes both sides show it, and an input far larger than its source keeps nearly all the voltage with no pad at all.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·elec2.1.1</span><span class="ph understand">understand</span>How does a pad cut a signal by a set number of decibels while showing a chosen resistance, and why does a voltage ratio count twice in decibels?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17elec22">
+  <h2 class="sthead"><span class="stno">17elec22</span>One Number for a Programme’s Loudness</h2>
+  <p data-pid="3756de">Evita has made an hour of talk and music for a radio station, which asks that every programme come out at the same loudness: minus 23 on its scale. Peaks say little about how loud a programme seems; what counts is the power over time, so the meter works with mean squares, as 8stat1 did for spread.</p>
+  <p data-pid="4253d2">The meter first weights the signal, lifting the high sounds a little and cutting the lowest, roughly as the ear does; how such a filter treats each pitch is carried at 32·elec2. Then it cuts the programme into blocks of 0.4 seconds and finds each block’s mean square m. From here on, a block’s <i>loudness</i> is −0.691 + 10 log₁₀ m.</p>
+  <pre class="lines" data-k="ember" data-label="this page: five blocks, gated">
+m:\ 0.010,\ 0.020,\ 0.005,\ 0.0001,\ 10^{-9} @@ each block’s mean square
+-20.7,\ -17.7,\ -23.7,\ -40.7,\ -90.7 @@ their loudness
+\text{drop below } -70:\ \text{mean } m \to -21.3 @@ silence left out
+\text{drop 10 below that: } \tfrac{0.035}{3} \to -20.0 @@ quiet gaps left out
+\htmlClass{new}{\text{gain} = -23 - (-20.0) = -3\ \text{dB}} @@ voltage × 0.708
+  </pre>
+  <p data-pid="f569de">Average the mean squares, not the loudness figures: the meter adds powers, and only then takes the log. The two gates leave out silence and the quiet stretches between phrases, so a programme with long pauses is not judged quiet. After the gain is set, the highest peak must still sit a little under the most the system can carry.</p>
+  <p data-pid="6dda56">Evita’s desk also has a peak meter, which shows the other side: it jumps up at once to each peak and falls back at a fixed number of decibels a second. A fixed fall in decibels each second is a fixed factor each second, so its needle falls as a decay curve (17j). Loudness technique: <b>weight the signal, find the mean square of each short block, leave out blocks below a fixed floor and then those well below the average of the rest, average the remaining mean squares, take ten times the log, and set the gain to the target minus that figure.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·elec2.2.1</span><span class="ph understand">understand</span>Why does a loudness meter average mean squares before taking the log, and what do its two gates leave out?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17elec23">
+  <h2 class="sthead"><span class="stno">17elec23</span>How Loud Before It Howls</h2>
+  <p data-pid="c7c841">Sarah sets up loudspeakers in a hall for Mike’s talk. Mike stands 0.5 metres from the microphone, the microphone is 6 metres from the loudspeaker, the loudspeaker is 8 metres from the back row, and Mike is 10 metres from the back row. Sound spreads over spheres, so its power on each square metre goes as one over the distance squared (8phys4): in decibels, it falls by twenty times the log of the distance.</p>
+  <p data-pid="d3d6fe">Sound from the loudspeaker reaches the microphone and goes round again. From here on, the <i>loop gain</i> is the factor a sound is multiplied by on one trip round. If it is 1 or more the sound grows each trip and the system howls; in decibels, the loop gain must stay below 0. Turn the gain up until the loop just reaches 0, and compare the back row with what it hears from Mike unaided.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the most gain before it howls">
+20\log_{10}\tfrac{D_0 D_1}{D_s D_2} @@ the four distances
+= 20\log_{10}\tfrac{10 \times 6}{0.5 \times 8} = 20\log_{10} 15 @@ 
+\approx 23.5\ \text{dB} @@ at the edge of howling
+\htmlClass{new}{23.5 - 6 = 17.5\ \text{dB}} @@ less a margin
+  </pre>
+  <p data-pid="755db9">Six decibels of margin keep the system from ringing on the edge. Each doubling of open microphones takes 3 more, since twice as many paths send sound round. To sound to the back row as if Mike stood 2 metres away needs 20 log₁₀ 5 ≈ 14 decibels: one microphone gives 17.5, two give 14.5, just enough. Halving the 0.5 metres adds 6.</p>
+  <p data-pid="50e892">The hall makes some pitches ring more than others, and those howl first. To ring a system out, raise the gain slowly until a tone begins to ring, cut that one pitch with a narrow filter by a few decibels, and go on; a feedback suppressor does the same by itself. Loudspeakers on stage that face the performers make a loop of their own, and are placed where the microphone hears least. Feedback technique: <b>the gain available before howling is twenty times the log of the talker-to-listener distance times the microphone-to-loudspeaker distance, over the talker-to-microphone distance times the loudspeaker-to-listener distance, less a margin and less three decibels for each doubling of open microphones; the loop gain must stay under one.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·elec2.3.1</span><span class="ph understand">understand</span>What sets how much gain a system can give before it howls, and which distance is cheapest to change?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17elec24">
+  <h2 class="sthead"><span class="stno">17elec24</span>Adding Up the Delay</h2>
+  <p data-pid="135581">Joy plays guitar into a computer and hears herself through headphones. The computer gathers sound in blocks of samples and works on a whole block at once, so each block waits to be filled. Her interface takes 48,000 samples a second, and its blocks hold 256.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s delay budget">
+256 / 48\,000 \approx 5.3\ \text{ms} @@ one block
+\text{in and out: } 2 \times 5.3 = 10.7\ \text{ms} @@ two blocks
+\text{converters: } 0.5 + 0.5 = 1\ \text{ms} @@ sound to numbers and back
+\htmlClass{new}{\text{total} \approx 11.7\ \text{ms}} @@ what she hears
+  </pre>
+  <p data-pid="e9cfb1">Sound in air takes about 2.9 milliseconds to go a metre, so 11.7 milliseconds is like standing 4 metres from an amplifier. Most players are content below about 10; a singer hearing herself in headphones notices less, because the late copy mixes with the sound through her own head. Halving the block to 128 samples saves 5.3 milliseconds, but gives the computer half as long to finish each block before the sound breaks up.</p>
+<div class="eqline c6" data-tex="11.7 / 2.9 \approx 4\ \text{metres}"></div>
+  <p data-pid="48de26">Delay technique: <b>add the delay of every stage, each block of samples over the sample rate, each converter, and each metre of air at about 2.9 milliseconds, and compare the total with what the player can bear; shrink the largest term first.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·elec2.4.1</span><span class="ph understand">understand</span>How is the delay a player hears added up, and what does shrinking the block of samples cost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17elec25">
+  <h2 class="sthead"><span class="stno">17elec25</span>Scoring a Squeezed Picture</h2>
+  <p data-pid="7b52a7">Claire squeezes photos for a website to make them load quickly. Squeezing throws detail away, and she wants one number for how much. She compares the squeezed picture with the original, pixel by pixel. Each pixel holds a brightness from 0 to 255; four of them read 52, 55, 61, 66 in the original and 54, 55, 59, 70 squeezed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the score of four pixels">
+\text{misses: } 2,\ 0,\ -2,\ 4 @@ squeezed less original
+\text{mean square: } (4 + 0 + 4 + 16)/4 = 6 @@ as 8stat1
+10\log_{10}\tfrac{255^2}{6} = 10\log_{10} 10\,837.5 @@ peak power over miss power
+\htmlClass{new}{\approx 40.3\ \text{dB}} @@ higher is closer
+  </pre>
+  <p data-pid="dd5059">From here on, the <i>picture score</i> is ten times the log of the largest brightness squared over the mean square miss. Halve the mean square and the score rises 3 decibels; double every miss and it falls 6. Squeezed photos usually score between about 30 and 50. Two pictures can share a score and look very different, one blurred and one speckled, because the score adds misses without asking where they fall; other scores compare patterns in small patches.</p>
+<div class="eqline c6" data-tex="\text{misses} \times 2 \Rightarrow -20\log_{10} 2 \approx -6\ \text{dB}"></div>
+  <p data-pid="fb95b3">Picture-score technique: <b>score a copy against its original by ten times the log of the largest possible value squared over the mean square difference; it rises as the copy comes closer, by 3 decibels for each halving of the mean square, and it says how big the misses are, not where they fall.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·elec2.5.1</span><span class="ph understand">understand</span>How is a squeezed picture scored in decibels against its original, and what can the score not tell?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17elec26">
+  <h2 class="sthead"><span class="stno">17elec26</span>Moves to Watch Out For</h2>
+  <p data-pid="13608a">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+-6\ \text{dB} \Rightarrow k = 10^{-6/10}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; a voltage ratio counts twice: k is 10 to the minus A over 20 (17elec21)
+\text{average the block loudness figures}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; average the mean squares first and take the log last (17elec22)
+\text{turn the gain up until it howls, then back a little}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; leave a margin of about 6 dB below the edge, and ring out the first pitches (17elec23)
+\text{move the loudspeaker nearer the microphone}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a shorter microphone-to-loudspeaker distance lowers the gain before howling (17elec23)
+\text{the block is the only delay}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; input and output blocks, converters and the air all add (17elec24)
+\text{same score, same look}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the score adds misses without asking where they fall (17elec25)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·elec2.6.1</span><span class="ph understand">understand</span>Which move above takes the log too early when finding a programme’s loudness, and what goes wrong?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·elec2.7.1</span><span class="tagq">do</span>Design a two-resistor pad for a load and a cut of your own choosing, and check that the source sees the load’s resistance.</div>
+  <div class="chq"><span class="chid">17·elec2.7.2</span><span class="tagq">make</span>Make up a room with a talker, a microphone, a loudspeaker and a listener, place them so the system gives the gain the farthest listener needs, and say which distance you moved and why.</div>
+  <div class="chq"><span class="chid">17·elec2.7.3</span><span class="tagq">converse</span>A copy that scores higher has smaller misses on average. Decide whether the copy with the smaller misses on average always looks closer to the original, and give a reason.</div>
+  <div class="chq"><span class="chid">17·elec2.7.4</span><span class="tagq">edge</span>Say what the picture score gives when the copy is exactly the original, and what that means for comparing scores of near-perfect copies.</div>
+  <div class="chq"><span class="chid">17·elec2.7.5</span><span class="tagq">open</span>People differ in the delay they notice when hearing themselves. Say what you would test, and with whom, to find the delay at which most players start to notice.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17elec.html">← 17·elec · which fuse blows first?</a><a href="r17mech5.html">17·mech5 · how long will a bearing last? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="b56b31">Pads are <b>attenuators</b>; the two-resistor pad is an <b>L pad</b>, the three-resistor one a <b>T pad</b>, and its turned-about form with two resistors across and one in the row a <b>Π pad</b>. Feeding a large input from a small source is <b>impedance bridging</b>, and showing each side its own resistance is <b>impedance matching</b>. The loudness scale is <b>LUFS</b> (loudness units relative to full scale), set out in <b>EBU R 128</b> and the measuring rule <b>ITU-R BS.1770</b>; the weighting is <b>K-weighting</b>, the two gates the <b>absolute gate</b> and <b>relative gate</b>, and the highest peak is the <b>true peak</b>, read in dBTP. Watching loudness through a broadcast is <b>loudness monitoring</b>; a meter that jumps up and falls slowly is a <b>peak programme meter</b> (PPM), a scale with a fixed working level and room above it is the <b>K-system</b>, and a steady tone sent to line up levels is a <b>reference tone</b> or line-up tone. The most gain before howling is <b>gain before feedback</b> or potential acoustic gain, the needed gain <b>needed acoustic gain</b>, and the margin the <b>feedback stability margin</b>; cutting the ringing pitches is <b>ringing out</b>, the automatic version a <b>feedback suppressor</b>, and stage loudspeakers facing performers are <b>foldback</b> or monitors. The delay is <b>latency</b>, the block a <b>buffer</b>, and the converters <b>analog-to-digital</b> and <b>digital-to-analog converters</b>. The picture score is <b>peak signal-to-noise ratio</b> (PSNR), its mean square miss the <b>mean squared error</b>, and a score that compares patches is the <b>structural similarity index</b> (SSIM).</p>
+  <h3>Who said it first</h3>
+  <p data-pid="29df8b">The decibel was named in the 1920s by engineers of the Bell Telephone Laboratories, after Alexander Graham Bell, replacing the transmission unit. Otto Zobel and others worked out pad and filter networks for telephone lines in the 1920s. The International Telecommunication Union published BS.1770 in 2006, and the European Broadcasting Union issued R 128 in 2010; Bob Katz proposed the K-system in the late 1990s. The peak programme meter was developed at the BBC in the 1930s. Don Davis and Carolyn Davis set out the gain-before-feedback sums in their book on sound system engineering in 1975, building on the work of C. P. Boner and Rosalie Boner in the 1960s. Zhou Wang, Alan Bovik and colleagues introduced the structural similarity index in 2004.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

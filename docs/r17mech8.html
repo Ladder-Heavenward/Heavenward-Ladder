@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·mech8 · How Do Gases Store and Lose Pressure?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17eng4.html">← 17·eng4 what changes when you scale a design up?</a><a href="r17logi2.html">next: 17·logi2 how far can supplies reach? →</a></p>
+  <div class="tags"><span class="tag mech">17·mech8 · mechanical engineering</span></div>
+  <h1>How Do Gases Store and Lose Pressure?</h1>
+  <p data-pid="85e745">How do gases store and lose pressure? A pump on a sealed chamber takes away the same volume of gas each second, whatever the pressure inside. So each second it takes the same share of what is left, and by 17j1 that is an exponential fall. Going the other way, air squeezed slowly into a tank holds work, and the work is an area under 9chem5’s one over the volume: by 17a, a log. This page times a chamber pumped down, finds how a pipe slows the pump, finds the floor no pump gets under and why two pumps work in turn, and counts the work held in an air tank and in a bottle of gas behind oil.</p>
+  <p class="gesture" data-pid="2f5707">The pump takes S litres a second from a chamber of V litres, so the pressure falls by the factor e every V over S seconds, and the time to reach a pressure is V over S times the log of the pressure ratio. A pipe in the way adds its own slowness, as resistances add on one path. Gas leaking in from the walls sets a floor, the leak over the speed. Squeezing gas slowly from the open air into a tank stores its pressure times its volume times the log of how many times it was squeezed.</p>
+</header>
+
+<section class="class step" data-step="17mech81">
+  <h2 class="sthead"><span class="stno">17mech81</span>Pumping a Chamber Down</h2>
+  <p data-pid="09b8c9">Terry has a steel chamber of 100 litres for testing parts in near-empty space. His pump has blades that slide in and out of a turning drum, and each turn sweeps a pocket of gas from the inlet round to the outlet. It takes in 5 litres of gas each second at whatever pressure it finds there.</p>
+  <p data-pid="908826">In a short time δt the pump takes in S δt litres of the chamber’s gas, at the chamber’s pressure p. At a fixed temperature the amount of gas goes as pressure times volume (9chem5), so the chamber loses the share S δt over V of what it holds, and its pressure falls by that share.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the pressure in time">
+V\,\delta p = -\,p\,S\,\delta t @@ gas out, at p
+\tfrac{dp}{dt} = -\tfrac{S}{V}\,p @@ a slope proportional to the value
+p = p_0\,e^{-St/V} @@ the only one (17f2)
+\htmlClass{new}{t = \tfrac{V}{S}\ln \tfrac{p_0}{p}} @@ undo the exp (17e)
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s chamber, air to 10 Pa">
+\tfrac{V}{S} = \tfrac{100}{5} = 20 \text{ s} @@ falls by e each 20 s
+\ln \tfrac{100\,000}{10} = \ln 10^4 \approx 9.21 @@ from air pressure
+\htmlClass{new}{t \approx 20 \times 9.21 \approx 184 \text{ s}} @@ about three minutes
+  </pre>
+  <p data-pid="e598cc">From here on, a pump’s <i>speed</i> is the volume of gas it takes in each second, measured at its inlet. A pump that uses a spinning ring of water as its blades works the same way. Pump-down technique: <b>a pump of steady speed takes the same share of the gas each second, so the pressure falls exponentially with the chamber’s volume over the speed as its time scale, and the time to reach a pressure is that scale times the log of the starting pressure over the pressure wanted.</b> Each tenfold fall takes the same time, the scale times ln 10.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·mech8.1.1</span><span class="ph understand">understand</span>Why does a pump of steady speed make a chamber’s pressure fall exponentially, and what sets the time to reach a given pressure?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17mech82">
+  <h2 class="sthead"><span class="stno">17mech82</span>A Pipe Slows the Pump</h2>
+  <p data-pid="a86485">Joy’s pump sits on the floor and her chamber on a bench, joined by a hose. Gas only goes through the hose if the pressure at the chamber end is higher than at the pump end, so the pump sees a lower pressure than the chamber has, and takes away less gas each second than its speed promises.</p>
+  <p data-pid="3ca926">From here on, a <i>flow</i> of gas is its pressure times its volume per second, the gas law’s measure of how much gas passes (9chem5), and a pipe’s <i>ease</i> is its flow over the pressure difference across it, in litres a second. The same flow Q goes through the hose and into the pump.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a pump behind a pipe">
+Q = C\,(p - p_{\text{pump}}) @@ through the pipe
+Q = S\,p_{\text{pump}} @@ into the pump
+\tfrac{p}{Q} = \tfrac{1}{C} + \tfrac{1}{S} @@ add the two drops
+\htmlClass{new}{\tfrac{1}{S_{\text{eff}}} = \tfrac{1}{S} + \tfrac{1}{C}} @@ the speed the chamber feels
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s pump and hose">
+S = 5,\ C = 5:\ \ S_{\text{eff}} = 2.5 \text{ L/s} @@ half the pump
+S = 10,\ C = 5:\ \ S_{\text{eff}} \approx 3.3 \text{ L/s} @@ a pump twice as big
+\htmlClass{new}{S = 5,\ C = 20:\ \ S_{\text{eff}} = 4 \text{ L/s}} @@ a wider, shorter hose
+  </pre>
+  <p data-pid="b50009">Pipe technique: <b>a pipe and a pump in a row add their slownesses, one over the ease and one over the speed, as resistances add on one path (7phys4); two pipes in a row add their slownesses, two side by side add their eases, and the chamber is pumped down at the speed that results.</b> A big pump on a narrow hose is wasted: the hose sets the pace. At low pressure a short, wide pipe has far more ease than a long, thin one.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·mech8.2.1</span><span class="ph understand">understand</span>How does a pipe between a chamber and its pump change the speed the chamber feels, and why can a bigger pump do little?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17mech83">
+  <h2 class="sthead"><span class="stno">17mech83</span>A Floor, and Two Pumps in Turn</h2>
+  <p data-pid="c8af81">Claire’s 100 litre chamber is clean steel, but its walls keep giving off gas, mostly water that clung to them in the open air. A steady flow Q comes in while the pump takes S times p out.</p>
+  <pre class="lines" data-k="ember" data-label="this page: gas in from the walls">
+V\,\tfrac{dp}{dt} = Q - S\,p @@ in less out
+p - \tfrac{Q}{S} \text{ falls as } e^{-St/V} @@ as a cup cools to the room (17j3)
+\htmlClass{new}{p_{\text{floor}} = \tfrac{Q}{S}} @@ in equals out
+  </pre>
+  <p data-pid="e772cf">Claire’s first pump, of the kind on Terry’s chamber, stops working well below about a tenth of a pascal, where gas creeps back through it. So she uses a second, fine pump: blades turning faster than the molecules fly, which knock each molecule that strikes them toward the outlet. It only works below a handover pressure, about 10 Pa, and its outlet must be held low by the first pump behind it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s two pumps, Q = 0.001 Pa·L/s">
+\text{first pump, } 5 \text{ L/s: air to } 10 \text{ Pa} @@ about 184 s, as before
+\text{fine pump, } 300 \text{ L/s: } \tfrac{V}{S} \approx 0.33 \text{ s} @@ fast to the floor
+\htmlClass{new}{p_{\text{floor}} = \tfrac{0.001}{300} \approx 3 \times 10^{-6} \text{ Pa}} @@ set by the walls
+  </pre>
+  <p data-pid="a29652">Other fine pumps sweep molecules away in a jet of hot oil vapour, or trap them on cold or freshly coated surfaces with no outlet at all. Where molecules hardly ever meet one another, a narrow channel between a warm and a cool chamber even moves gas on its own, with no moving parts. Floor technique: <b>with gas leaking in at a steady flow, the pressure falls exponentially toward a floor, the flow in over the speed, and never below it; a first pump takes the chamber from air to a handover pressure, then a fine pump that only works below it takes over, exhausting into the first.</b> A lower floor needs a cleaner chamber or a faster pump.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·mech8.3.1</span><span class="ph understand">understand</span>What sets the lowest pressure a pump can reach on a chamber, and why are two pumps used one after the other?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17mech84">
+  <h2 class="sthead"><span class="stno">17mech84</span>Work Kept in an Air Tank</h2>
+  <p data-pid="936888">Evita drives a small town car that runs on squeezed air. Its tank holds 300 litres at 30 MPa, three hundred times the pressure of the open air. The air was squeezed in slowly, so it stayed at the temperature of the room, and pressure times volume stayed fixed (9chem5).</p>
+  <p data-pid="1c70bd">Letting the air out slowly, through an engine, it does work pushing a piston: the area under its pressure against its volume, from the tank’s volume out to the volume it would fill in the open air (15meas22). Under one over the volume, that area is a log (17a).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s tank, slowly emptied">
+p\,V = p_1 V_1 \text{ throughout} @@ temperature fixed
+W = \int_{V_1}^{V_0} \tfrac{p_1 V_1}{V}\,dV @@ area under the curve
+= p_1 V_1 \ln \tfrac{V_0}{V_1} = p_1 V_1 \ln \tfrac{p_1}{p_0} @@ the log as an area (17a)
+30 \text{ MPa} \times 0.3 \text{ m}^3 = 9 \text{ MJ} @@ 
+W \approx 9 \times \ln 300 \approx 51 \text{ MJ} @@ ln 300 ≈ 5.7
+\htmlClass{new}{51 - (9 - 0.03) \approx 42 \text{ MJ}} @@ less pushing back the open air
+  </pre>
+  <p data-pid="e6454b">Part of the work goes in pushing back the open air as the gas swells, the open air’s pressure times the volume gained, so about 42 MJ, roughly 12 kWh, is left to drive the car. The air in the full tank has no more energy than the same air outside at the same temperature: the work of squeezing went out as heat while the tank was filled, and the air must draw heat back in from its surroundings as it does work. Let out fast, it cools and gives less; that fast case is rung 19’s.</p>
+  <p data-pid="4425e1">Squeezed-air technique: <b>gas squeezed slowly at a fixed temperature stores its pressure times its volume times the log of the pressure ratio, less the work of pushing back the outside air; the work leaves as heat when the gas is squeezed and must come back in as heat when it expands.</b> A battery that fits in the same space holds several times as much, so an air car’s range is short.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·mech8.4.1</span><span class="ph understand">understand</span>How much work does gas squeezed slowly into a tank store, why does a log appear, and where does the heat go?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17mech85">
+  <h2 class="sthead"><span class="stno">17mech85</span>A Bottle of Gas Behind Oil</h2>
+  <p data-pid="921675">Mike drives a delivery truck of 7 tonnes that stops and starts all day. When he brakes, the wheels drive a pump that pushes oil into a steel bottle. Inside the bottle a rubber bag holds nitrogen gas. Oil hardly squeezes at all, so the oil only carries the push: it is the gas that is squeezed and holds the work.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one stop into Mike’s bottle">
+50 \text{ L at } 10 \text{ MPa} \to 25 \text{ L at } 20 \text{ MPa} @@ pV fixed
+W = 10 \text{ MPa} \times 0.05 \text{ m}^3 \times \ln 2 @@ pV times the log
+\approx 0.5 \text{ MJ} \times 0.69 \approx 0.35 \text{ MJ} @@ stored
+\tfrac12 \times 7000 \times 13.9^2 \approx 0.68 \text{ MJ} @@ the truck at 50 km/h
+\htmlClass{new}{\text{about half of one stop}} @@ kept, not burnt in the brakes
+  </pre>
+  <p data-pid="9cbd26">On the next start the gas pushes the oil back through the pump, now working as a motor, and helps turn the wheels. The bottle takes in and gives out its work in seconds, which suits a truck that stops every few hundred metres, but it holds little: enough for a start or two, not a journey.</p>
+  <p data-pid="045bb1">Gas-bottle technique: <b>to store work in a liquid that does not squeeze, push it against a pocket of gas; the work stored is the gas’s pressure times its volume times the log of how many times it is squeezed, so a bottle that starts at a high pressure stores more for the same squeeze.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·mech8.5.1</span><span class="ph understand">understand</span>Why does a store of work that uses oil need a pocket of gas, and what sets how much it holds?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17mech86">
+  <h2 class="sthead"><span class="stno">17mech86</span>Moves to Watch Out For</h2>
+  <p data-pid="513e06">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the pressure falls the same amount each second}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the pump takes the same share each second, so it falls by the same factor (17mech81)
+\text{twice the pump, half the time}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the pipe’s slowness adds to the pump’s; a narrow pipe keeps its pace (17mech82)
+\text{pump long enough and the pressure reaches zero}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; gas from the walls sets a floor, the flow in over the speed (17mech83)
+\text{start the fine pump at air pressure}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the first pump must bring the chamber down to the handover pressure first (17mech83)
+W = p\,V \text{ for a full tank}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the area under one over the volume brings in the log of the pressure ratio (17mech84)
+\text{the squeezed air holds the work as heat}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; at a fixed temperature the heat leaves while squeezing and comes back while expanding (17mech84)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·mech8.6.1</span><span class="ph understand">understand</span>Which move above expects the pressure in a pumped chamber to keep falling to nothing, and what stops it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·mech8.7.1</span><span class="tagq">do</span>Choose a chamber, a pump and a hose, find the speed the chamber feels, and find how long it takes to fall from air pressure to a pressure of your choosing.</div>
+  <div class="chq"><span class="chid">17·mech8.7.2</span><span class="tagq">make</span>Make a plan of a first pump and a fine pump for a chamber that must reach a floor you choose, saying the fine pump’s least speed for the gas its walls give off.</div>
+  <div class="chq"><span class="chid">17·mech8.7.3</span><span class="tagq">converse</span>A pump of steady speed gives an exponential fall. Decide whether a pressure that falls exponentially must come from a pump of steady speed with no gas coming in, and give a reason or a case.</div>
+  <div class="chq"><span class="chid">17·mech8.7.4</span><span class="tagq">edge</span>Let the gas from the walls be zero, and then let the pump’s speed be zero. Say what the pressure does in each case, and what the floor rule gives.</div>
+  <div class="chq"><span class="chid">17·mech8.7.5</span><span class="tagq">open</span>A tank of squeezed air gives out less work if it is emptied fast. Say what you would measure on a real air engine to find how much of the slow work it gets, and what would have to change to get more.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17eng4.html">← 17·eng4 · what changes when you scale a design up?</a><a href="r17logi2.html">17·logi2 · how far can supplies reach? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="def048">A pump’s speed is its <b>pumping speed</b>, the flow is the <b>throughput</b> (in pascal litres a second), a pipe’s ease is its <b>conductance</b>, and the time to empty a chamber is the <b>pump-down time</b>. The blades in a turning drum make a <b>rotary vane pump</b>, the spinning water a <b>liquid ring pump</b>; the first pump is the <b>roughing</b> or <b>backing pump</b>, the handover the <b>crossover pressure</b>, and the gas from the walls <b>outgassing</b>, the walls’ share of the <b>gas load</b>. The fast blades are a <b>turbomolecular pump</b>; the oil jet a <b>diffusion pump</b>; pumps that trap gas are <b>sorption</b>, <b>ion</b> and <b>titanium sublimation pumps</b>; a spinning drum that drags gas along is a <b>molecular drag pump</b>; a jet of steam or air that carries gas away is a <b>vacuum ejector</b>; and the warm and cool chambers make a <b>Knudsen pump</b>, using <b>thermal transpiration</b>. The old mercury pumps are the <b>Sprengel</b> and <b>Toepler pumps</b>. The air car is a <b>compressed-air car</b>, the slow squeeze <b>isothermal compression</b>, the gas bottle a <b>hydraulic accumulator</b>, and the truck a <b>hydraulic hybrid vehicle</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="58b8f3">Otto von Guericke built the first air pump around 1650. August Toepler made his mercury pump in 1862 and Hermann Sprengel his in 1865. Martin Knudsen studied thermal transpiration around 1909 to 1910. Wolfgang Gaede made the molecular drag pump in 1913 and the diffusion pump in 1915, and Irving Langmuir improved the diffusion pump in 1916. Willi Becker made the turbomolecular pump in 1958. Louis Mékarski’s compressed-air trams ran in Nantes from 1879.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

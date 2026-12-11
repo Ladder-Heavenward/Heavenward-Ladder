@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·phys11 · How Do You Split a Mixture by Small Steps?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17phys10.html">← 17·phys10 how fast does something wash out?</a><a href="r17phys12.html">next: 17·phys12 how much work is stored in hot or squeezed gas? →</a></p>
+  <div class="tags"><span class="tag phys">17·phys11 · physics</span></div>
+  <h1>How Do You Split a Mixture by Small Steps?</h1>
+  <p data-pid="6154c1">How do you split a mixture by small steps? A box on a ship turns air into nearly pure nitrogen. A fuel plant raises a rare kind of uranium from under one percent to a few percent, through thousands of machines that each change it a little. A laboratory pulls one protein out of a broth by adding salt in two cuts. Each one makes a small separation, often repeated, and keeps the books with a balance at every stage: what goes in comes out, in total and for each part. This page writes those balances as two equations in two unknowns, prices the work of a cascade with 17a’s log, follows fuel from the mine to the store with chained ratios, and corrects concentrations in strong salt water before using them.</p>
+  <p class="gesture" data-pid="5749d1">Draw a box round a stage. One stream goes in, two come out. Write one balance for the whole flow and one for the part you care about, and solve the pair. To compare jobs, price each stream by a value that depends only on its share of the wanted part. To chain stages, multiply ratios. To use a concentration in strong salt, multiply it by its discount first.</p>
+</header>
+
+<section class="class step" data-step="17phys111">
+  <h2 class="sthead"><span class="stno">17phys111</span>One Stream In, Two Out</h2>
+  <p data-pid="628b44">A tanker’s nitrogen box pumps in 100 m³ of air an hour, about 21% oxygen and the rest nitrogen. Inside, a bundle of fine hollow fibres lets oxygen through its walls faster than nitrogen. Out of one end comes 40 m³ an hour of gas that is only 5% oxygen, to fill the space over the cargo; out of the other comes the rest, vented.</p>
+  <p data-pid="0fcdac">From here on, a stage’s <i>two balances</i> are: total in equals total out, and the wanted part in equals the wanted part out. Its <i>purity</i> is the wanted part’s share in the product, and its <i>recovery</i> the share of all the wanted part fed in that leaves in the product.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the nitrogen box, per hour">
+100 = 40 + W @@ total: W = 60 vented
+100 \times 0.21 = 40 \times 0.05 + 60\,y @@ oxygen
+y = \tfrac{21 - 2}{60} \approx 0.32 @@ the vented gas: 32% oxygen
+\htmlClass{new}{\tfrac{40 \times 0.95}{100 \times 0.79} \approx 0.48} @@ nitrogen recovery
+  </pre>
+  <p data-pid="cb3693">The same balances set a blend. Ordinary materials will not keep burning in air below about 15% oxygen, about what a person meets in a town 2700 m up. To hold a store room at 15%, blend box gas with air in the share s that brings the oxygen there.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a blend at 15% oxygen">
+0.21(1 - s) + 0.05\,s = 0.15 @@ oxygen balance
+\htmlClass{new}{s = \tfrac{0.06}{0.16} \approx 0.38} @@ box gas, the rest air
+  </pre>
+  <p data-pid="e769ff">Two-balance technique: <b>for a stage with one stream in and two out, write the total balance and the wanted part’s balance; any two unknown flows or shares then follow, and purity and recovery are read from them.</b> A sieve that takes up oxygen faster, or a cold column in which oxygen boils off last, is a different stage with the same two balances.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys11.1.1</span><span class="ph understand">understand</span>What are the two balances on a stage with one stream in and two out, and what do purity and recovery measure?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17phys112">
+  <h2 class="sthead"><span class="stno">17phys112</span>Feed, Product and Tails</h2>
+  <p data-pid="5579fd">Natural uranium is 0.711% of the kind that splits easily, and a power reactor’s fuel needs about 4.5%. A fuel plant feeds natural uranium, as a gas, into a long chain of spinning machines and draws off two streams: product at 4.5%, and leftover, called tails, at 0.25%. Each machine changes the share only a little, so many are fed one by the next, as 9h’s steps multiply.</p>
+  <p data-pid="8d4726">From here on, the plant’s <i>feed</i>, <i>product</i> and <i>tails</i> are its three streams, and x with a letter is each one’s share of the wanted kind. The two balances of footing 1 hold for the plant as a whole, whatever happens inside.</p>
+  <pre class="lines" data-k="ember" data-label="this page: per kilogram of product">
+F = 1 + T @@ total
+0.00711\,F = 0.045 + 0.0025\,T @@ the wanted kind
+F = \tfrac{0.045 - 0.0025}{0.00711 - 0.0025} \approx 9.2 @@ kg of feed
+\htmlClass{new}{T \approx 8.2} @@ kg of tails
+  </pre>
+  <p data-pid="2983e1">Leaner tails need less feed but more machines: at 0.20% tails the feed falls to about 8.4 kg, at 0.30% it rises to about 10.2. So the tails share is a choice between the price of feed and the price of the work, which footing 3 counts.</p>
+<div class="eqline c6" data-tex="\tfrac{F}{P} = \tfrac{x_P - x_T}{x_F - x_T}"></div>
+  <p data-pid="fdb985">Feed technique: <b>for a separating plant, the feed for each unit of product is the product’s share less the tails’ share, over the feed’s share less the tails’ share; the tails are feed less product.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys11.2.1</span><span class="ph understand">understand</span>How do the two balances fix a separating plant’s feed and tails for each unit of product, and what does choosing a leaner tails trade?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17phys113">
+  <h2 class="sthead"><span class="stno">17phys113</span>Pricing the Work of a Cascade</h2>
+  <p data-pid="0dc34c">Two plants each make a kilogram of product from natural feed, one with leaner tails than the other. Which did more work? A count of machines will not do, since machines differ. The work needs one measure for every stream.</p>
+  <p data-pid="3f3893">From here on, a stream’s <i>value</i> per kilogram is a function V of its share x alone. A plant’s <i>separating work</i> is the value of what comes out less the value of what goes in. The V in use is chosen so that a small stage’s work, counted in it, is the same wherever in the chain the stage sits: its second slope is one over the square of x(1 − x).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the value function">
+V(x) = (2x - 1)\ln\tfrac{x}{1 - x} @@ logs (17c)
+V\,''(x) = \tfrac{1}{x^2(1 - x)^2} @@ check with 13c, 13e and 17b
+W = P\,V(x_P) + T\,V(x_T) - F\,V(x_F) @@ out less in
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: one kilogram at 4.5%, tails 0.25%">
+V(0.045) \approx 2.78 @@ 
+V(0.0025) \approx 5.96,\ \ V(0.00711) \approx 4.87 @@ 
+2.78 + 8.2 \times 5.96 - 9.2 \times 4.87 @@ footing 2’s F and T
+\htmlClass{new}{W \approx 6.9} @@ units of separating work
+  </pre>
+  <p data-pid="c8e08d">Leaner tails at 0.20% raise the work to about 7.7 units, and 0.30% lowers it to about 6.2: footing 2’s trade, now priced on both sides. Separating-work technique: <b>price every stream by its mass times V of its share, and count a plant’s work as the value out less the value in; with the feed and the work each priced, the cheapest tails share can be chosen.</b> Why this V and no other makes a stage’s work independent of where it sits takes a stage-by-stage account that a later rung’s sums of small changes carry.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys11.3.1</span><span class="ph understand">understand</span>How is the work of a separating plant counted from the shares of its streams, and why is the value function chosen as it is?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17phys114">
+  <h2 class="sthead"><span class="stno">17phys114</span>From the Mine to the Store</h2>
+  <p data-pid="b3efca">A power station sends out 1 GW of electricity for a year, turning about a third of its reactor’s heat into electricity. Its fuel gives about 45 GW-days of heat per tonne before it is taken out. Follow the uranium back to the mine and forward to the store.</p>
+  <pre class="lines" data-k="ember" data-label="this page: heat, then fuel">
+3 \text{ GW} \times 3.16 \times 10^7 \text{ s} \approx 9.5 \times 10^{16} \text{ J} @@ heat for the year
+45 \times 10^9 \times 86\,400 \approx 3.9 \times 10^{15} \text{ J/t} @@ heat from a tonne of fuel
+\htmlClass{new}{\tfrac{9.5 \times 10^{16}}{3.9 \times 10^{15}} \approx 24 \text{ t}} @@ fuel a year
+  </pre>
+  <p data-pid="8de93b">Back up the chain each stage is a ratio. Footing 2 gives 9.2 kg of natural uranium per kilogram of fuel. The mine sends out a powder of uranium oxide that is about 85% uranium by mass, and ore that is 0.1% of that oxide is a common grade.</p>
+  <pre class="lines" data-k="ember" data-label="this page: back to the mine">
+24 \times 9.2 \approx 220 \text{ t} @@ natural uranium
+220 - 24 \approx 200 \text{ t} @@ tails, stored
+220 / 0.85 \approx 260 \text{ t} @@ oxide powder
+\htmlClass{new}{260 / 0.001 \approx 260\,000 \text{ t}} @@ ore dug, before mill losses
+  </pre>
+  <p data-pid="c966ef">Forward, the spent fuel is still about 95% uranium. About 1% is plutonium made in the reactor, about 0.1% heavier kinds made the same way, and about 5% the fragments of split atoms. That share checks against the heat: splitting a kilogram gives about 0.95 GW-days, so 45 GW-days a tonne splits about 47 kg, near 5%. Fuel-chain technique: <b>to follow a material through a chain of stages, multiply the ratio each stage passes on, using the two balances where a stage splits a stream; the mass dug, stored and spent per unit of energy then follows from one figure for the energy per tonne.</b> Recycling the plutonium and uranium into fresh fuel changes the ratios, not the method.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys11.4.1</span><span class="ph understand">understand</span>How do chained ratios and the two balances carry a figure for energy per tonne back to the ore dug and forward to the spent fuel?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17phys115">
+  <h2 class="sthead"><span class="stno">17phys115</span>Concentrations in Strong Salt</h2>
+  <p data-pid="34b79a">Claire’s lab needs the behaviour of table salt solution at 1 mole of salt per kilogram of water. Measured by how strongly it holds on to the water, the salt acts as if only about two thirds of its ions were there. Crowded ions shield each other, and act weaker than their count.</p>
+  <p data-pid="a5c09e">From here on, an ion’s <i>discount</i> γ is the number its concentration is multiplied by to give the concentration it acts with. For a salt with one charge on each ion, a rule fitted to many salts needs one number per salt, B, and the concentration c alone, with A = 0.511 at 25 °C. In very dilute water only the first part counts, and the log of γ falls as A times the square root of c.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the one-number rule; table salt, B = 0.0574, c = 1">
+\log_{10}\gamma = -\tfrac{A\sqrt{c}}{1 + \sqrt{c}} @@ the dilute part
+\quad + \tfrac{(0.06 + 0.6B)\,c}{(1 + 1.5c)^2} + Bc @@ the strong-salt part
+-\tfrac{0.511}{2} = -0.256 @@ table salt at c = 1
+\tfrac{0.0944}{6.25} \approx 0.015,\ \ Bc = 0.057 @@ 
+\log_{10}\gamma \approx -0.183 @@ 
+\htmlClass{new}{\gamma = 10^{-0.183} \approx 0.66} @@ measured: 0.657
+  </pre>
+  <p data-pid="a9737e">The very dilute rule, with the log falling as A√c, would give 0.31, far too low; the dilute part alone gives 0.56, and the strong-salt part lifts it to the measured value. In a mixture of two liquids the two discounts are tied: as the mixture’s share shifts, the share-weighted changes in their logs cancel, so measuring one fixes the other, and a pair of fits that breaks the tie is wrong.</p>
+<div class="eqline c6" data-tex="x_A\,d\ln\gamma_A + x_B\,d\ln\gamma_B = 0"></div>
+  <p data-pid="4e963c">Discount technique: <b>in strong salt water, multiply each concentration by its discount before using it, with the discount’s log from a rule of one fitted number per salt; in a two-part mixture, check that the two discounts’ log changes, weighted by the shares, cancel.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys11.5.1</span><span class="ph understand">understand</span>Why must a concentration in strong salt water be discounted before use, and what ties the two discounts in a mixture of two liquids?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17phys116">
+  <h2 class="sthead"><span class="stno">17phys116</span>Two Salt Cuts Purify a Protein</h2>
+  <p data-pid="55c76e">Jean’s broth holds 6 g a litre of the protein she wants and 4 g of one she does not. Adding ammonium sulfate makes proteins come out as a solid: the log of each protein’s solubility falls in a straight line as the salt rises, with the same step for both here but different heights.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the two salt lines, solubility in g/L">
+\log_{10} S_{\text{wanted}} = 4 - 2c @@ c the salt, mol/L
+\log_{10} S_{\text{other}} = 3 - 2c @@ the other comes out first
+  </pre>
+  <p data-pid="5c8b0b">From here on, a <i>cut</i> is a step of salt followed by spinning the solid down. Cut at 1.6 mol/L and throw the solid away; then raise the salt to 2.2 and keep the solid. At each cut, the solid of each protein is what was there less what the water still holds, its two balances.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s two cuts, g per litre">
+1.6:\ S_{\text{other}} = 10^{-0.2} \approx 0.63 @@ 3.37 g of it thrown away
+1.6:\ S_{\text{wanted}} = 10^{0.8} \approx 6.3 > 6 @@ all of it stays
+2.2:\ 6 - 10^{-0.4} \approx 5.60 @@ wanted, in the solid
+2.2:\ 0.63 - 10^{-1.4} \approx 0.59 @@ other, in the solid
+\htmlClass{new}{\tfrac{5.60}{5.60 + 0.59} \approx 0.90} @@ purity, recovery 0.93
+  </pre>
+  <p data-pid="d5e7c8">One cut straight to 2.2 would keep almost all of both, a purity near 0.59. The first cut, which throws away little of the wanted, is what lifts it. Salts differ in how hard they push proteins out; sulfate and phosphate push hardest, which is why ammonium sulfate is the usual choice. Salt-cut technique: <b>from each protein’s salt line, choose a first cut that brings out the unwanted while the wanted stays dissolved, and a second that brings out the wanted while little else is left; at each cut, the solid is what was there less what the water holds.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys11.6.1</span><span class="ph understand">understand</span>How do two salt cuts, each with its balance, purify one protein when one cut cannot?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17phys117">
+  <h2 class="sthead"><span class="stno">17phys117</span>Moves to Watch Out For</h2>
+  <p data-pid="f72d68">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{average the two outlet shares}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the shares weigh by their flows: write both balances (17phys111)
+\text{leaner tails are always better}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; they save feed but cost separating work (17phys113)
+\text{count the work in machines}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; machines differ; price each stream by its value (17phys113)
+\text{fuel a year from the electricity}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the reactor makes three times as much heat as electricity (17phys114)
+\text{use the counted salt concentration}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; multiply by the discount first (17phys115)
+\text{one cut at the high salt}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; a first cut must take out the unwanted (17phys116)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys11.7.1</span><span class="ph understand">understand</span>Which move above averages the shares of two outlet streams, and what should be written instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·phys11.8.1</span><span class="tagq">do</span>Take a separator of your own choosing with one feed and two outlets, measure or look up three of its flows and shares, and find the rest with the two balances.</div>
+  <div class="chq"><span class="chid">17·phys11.8.2</span><span class="tagq">make</span>Make a three-cut scheme for a mixture of three proteins with known salt lines, and say the purity and recovery of the one in the middle.</div>
+  <div class="chq"><span class="chid">17·phys11.8.3</span><span class="tagq">converse</span>The value function was chosen so a stage’s work does not depend on where it sits. Decide whether a simpler value, such as the share itself, could do the same job, and show why or why not.</div>
+  <div class="chq"><span class="chid">17·phys11.8.4</span><span class="tagq">edge</span>Find what the feed per unit of product does as the tails share approaches the feed share, and say what that means for a plant.</div>
+  <div class="chq"><span class="chid">17·phys11.8.5</span><span class="tagq">open</span>A one-number rule for salt discounts fits many salts well to a few moles a litre. Say what such a rule would have to include to work for a mixture of several salts at once, and how you would test it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17phys10.html">← 17·phys10 · how fast does something wash out?</a><a href="r17phys12.html">17·phys12 · how much work is stored in hot or squeezed gas? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="57d6d7">A stage’s two balances are a <b>mass balance</b>, and purity and recovery keep those names. The fibre box is a <b>nitrogen generator</b> using <b>membrane gas separation</b>; the sieve is <b>pressure swing adsorption</b> on a carbon molecular sieve; the cold column is <b>cryogenic air separation</b> in an <b>air separation plant</b> or <b>oxygen plant</b>. Gas for a tanker’s cargo space comes from an <b>inert gas generator</b>; air at about 15% oxygen is <b>lean air</b>, and its use against fire <b>hypoxic air technology</b>. The easily split kind is uranium-235, its share in <b>natural uranium</b> 0.711%; fuel at a few percent is <b>enriched uranium</b>, and tails are <b>depleted uranium</b>, stored as <b>uranium hexafluoride</b>, the gas fed to the machines, which are <b>gas centrifuges</b> in a <b>cascade</b>. Separating work is counted in <b>separative work units</b> (SWU) with the <b>value function</b>. The oxide powder is <b>yellowcake</b>, mostly <b>triuranium octoxide</b>, and the mine’s waste <b>uranium tailings</b>; heat per tonne is <b>burnup</b>, the used fuel <b>spent nuclear fuel</b>, its heavier made kinds <b>minor actinides</b>, and recovery of its uranium and plutonium <b>nuclear reprocessing</b>, giving <b>reprocessed uranium</b>, <b>MOX fuel</b> or <b>Remix fuel</b>. <b>TRISO fuel</b> is a coated-particle fuel, and a <b>nuclear fuel bank</b> a reserve held for supply. The discount is the <b>activity coefficient</b>, the one-number rule the <b>Bromley equation</b>, its dilute part the <b>Debye-Hückel</b> form, and the tie in a two-liquid mixture the <b>Gibbs-Duhem</b> relation in the form of the <b>Duhem-Margules equation</b>. A salt cut is <b>ammonium sulfate precipitation</b>, pushing proteins out is <b>salting out</b>, the straight salt line the <b>Cohn equation</b>, and the ranking of salts the <b>Hofmeister series</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="d92c25">Carl von Linde liquefied air in 1895 and built a plant separating oxygen by cold in 1902. Paul Dirac worked out the value function for separating work in the early 1940s. Pierre Duhem stated the tie between discounts in 1886 and Max Margules used it in 1895. Leroy Bromley published his one-number rule in 1973. Franz Hofmeister ranked salts by how they push proteins out in 1888, and Edwin Cohn wrote the straight salt line in 1925.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

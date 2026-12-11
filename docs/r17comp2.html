@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·comp2 · How Well Can You Do Without Knowing What Comes Next?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17chem12.html">← 17·chem12 how do pressure and heat move a boiling point?</a><a href="r17comp3.html">next: 17·comp3 how does a search engine rank pages for words? →</a></p>
+  <div class="tags"><span class="tag comp">17·comp2 · computing</span></div>
+  <h1>How Well Can You Do Without Knowing What Comes Next?</h1>
+  <p data-pid="34474c">How well can you do without knowing what comes next? Someone searching for a gate in fog does not know which way it lies. A computer with a full memory must throw a page out before it knows which pages the program will ask for. A person deciding each morning whether to carry an umbrella hears several forecasts and does not know which forecaster to trust. Each has to act now and learn the truth later. This page judges such a plan against the best plan made with hindsight, keeps a searcher within a fixed factor by doubling (15i’s sums), counts the faults of memory rules on a list of requests, and keeps the umbrella’s mistakes within a log factor of the best forecaster’s by halving weights (17c’s logs).</p>
+  <p class="gesture" data-pid="665ad0">Write down what the plan did and what the best plan with hindsight would have done, on the worst case you can build, and divide. To keep that ratio small, grow your guesses by a fixed factor, or keep a weight for every option and cut it each time the option is wrong.</p>
+</header>
+
+<section class="class step" data-step="17comp21">
+  <h2 class="sthead"><span class="stno">17comp21</span>Searching Both Ways by Doubling</h2>
+  <p data-pid="237fa1">Sarah walks a long straight fence in fog, looking for a gate. She knows it is at least one metre from where she stands, but not which way or how far. Walk one way for ever and she may never come back to the gate behind her.</p>
+  <p data-pid="6672fa">Her plan: walk 1 metre right and back, 2 metres left and back, 4 right and back, 8 left and back, doubling each time and swapping sides. From here on, a plan’s <i>ratio to hindsight</i> is the largest value, over every place the gate could be, of the walk the plan makes divided by the walk made by someone who knew where the gate was. The worst gate sits just past a turning point: say just past 4 metres on the right. She turns back a hair short of it, walks 8 left and back, then finds it on the 16 trip.</p>
+  <pre class="lines" data-k="ember" data-label="this page: gate just past a turning point">
+2(1 + 2 + 4 + 8) + 4 = 34 @@ four trips there and back, then out
+34 / 4 = 8.5 @@ against walking straight there
+2\textstyle\sum_{i=0}^{k+1} 2^i + 2^k @@ turning point 2ᵏ in general
+= 2(2^{k+2} - 1) + 2^k @@ the finite sum (15i)
+\htmlClass{new}{= 9 \cdot 2^k - 2 < 9 \cdot 2^k} @@ so the ratio is below 9
+  </pre>
+  <p data-pid="e4844e">Why double, and not triple? Turning points that grow by a factor r give, by the same sum, a ratio that heads to 1 + 2r²/(r − 1) as the turning points grow. Find its least value as 14h did: set the slope to zero.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the best factor">
+f(r) = \dfrac{2r^2}{r-1},\ r > 1 @@ the extra walk, per metre
+f'(r) = \dfrac{2r^2 - 4r}{(r-1)^2} @@ quotient technique (13i)
+\htmlClass{new}{f'(r) = 0 \text{ at } r = 2,\ f(2) = 8} @@ ratio 1 + 8 = 9
+  </pre>
+  <p data-pid="7ffd56">Doubling technique: <b>to search both ways along a line for a point at least one unit away, walk out and back to turning points that double each time, swapping sides; the walk is never more than nine times the distance to the point, and no factor other than two does as well.</b> No plan of any kind does better than nine; the proof of that is long, and the page uses its result.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·comp2.1.1</span><span class="ph understand">understand</span>Where does the worst place for the target sit, and why does a fixed growth factor keep the ratio to hindsight bounded?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17comp22">
+  <h2 class="sthead"><span class="stno">17comp22</span>Counting Faults on a List of Requests</h2>
+  <p data-pid="dbffb9">A computer keeps the pages a program is using in fast memory, and the rest in a slow store. Here the fast memory holds three pages. When the program asks for a page that is not in fast memory, the computer must fetch it, and throw out one of the three to make room.</p>
+  <p data-pid="1698e4">From here on, a <i>fault</i> is a request for a page not in fast memory, and a <i>trace</i> is the list of pages a program asks for, in order. Three rules for which page to throw out: the <i>first-in rule</i> throws out the page that has been in longest; the <i>least-recent rule</i> throws out the page whose last use is longest ago; the <i>clock rule</i> keeps one mark per page, set when the page is used, and sweeps a pointer round the pages, clearing marks, until it finds a page with no mark, which goes. The clock is a cheap stand-in for least-recent: one mark instead of a time for every page.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>request</th><th>first-in</th><th>least-recent</th></tr>
+    <tr><th>1</th><td><b>1</b></td><td><b>1</b></td></tr>
+    <tr><th>2</th><td><b>1 2</b></td><td><b>1 2</b></td></tr>
+    <tr><th>3</th><td><b>1 2 3</b></td><td><b>1 2 3</b></td></tr>
+    <tr><th>4</th><td><b>4 2 3</b></td><td><b>4 2 3</b></td></tr>
+    <tr><th>1</th><td><b>4 1 3</b></td><td><b>4 1 3</b></td></tr>
+    <tr><th>2</th><td><b>4 1 2</b></td><td><b>4 1 2</b></td></tr>
+    <tr><th>5</th><td><b>5 1 2</b></td><td><b>5 1 2</b></td></tr>
+    <tr><th>1</th><td>5 1 2</td><td>5 1 2</td></tr>
+    <tr><th>2</th><td>5 1 2</td><td>5 1 2</td></tr>
+    <tr><th>3</th><td><b>5 3 2</b></td><td><b>3 1 2</b></td></tr>
+    <tr><th>4</th><td><b>5 3 4</b></td><td><b>3 4 2</b></td></tr>
+    <tr><th>5</th><td>5 3 4</td><td><b>3 4 5</b></td></tr>
+    <tr><th>faults</th><td>9</td><td>10</td></tr>
+  </table></div>
+  <p data-pid="59e49e">Bold marks a fault. On this trace every page’s mark is set when the clock’s pointer reaches it, so the clock throws out the same pages as first-in and also makes 9 faults. Give first-in four frames instead of three and the same trace makes 10 faults: more memory, more faults. Least-recent never does that; with four frames it makes 8.</p>
+  <p data-pid="40caa3">Trace technique: <b>to compare rules for throwing out pages, run each on the same trace with the same number of frames and count the faults; a rule that sees only the past can lose to another such rule on some trace, and first-in can even make more faults with more frames.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·comp2.2.1</span><span class="ph understand">understand</span>What does a trace let you compare between rules for throwing out pages, and what odd thing can happen to the first-in rule when memory grows?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17comp23">
+  <h2 class="sthead"><span class="stno">17comp23</span>The Hindsight Rule, and How Far Behind It Falls</h2>
+  <p data-pid="322e93">Now suppose the computer could read the whole trace in advance. The best it can do is throw out the page whose next use is furthest ahead, or never comes. From here on, that is the <i>hindsight rule</i>. On the trace of footing 2 with three frames:</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>request</th><th>1</th><th>2</th><th>3</th><th>4</th><th>1</th><th>2</th><th>5</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+    <tr><th>memory</th><td>1</td><td>1 2</td><td>1 2 3</td><td>1 2 4</td><td>1 2 4</td><td>1 2 4</td><td>1 2 5</td><td>1 2 5</td><td>1 2 5</td><td>3 2 5</td><td>4 2 5</td><td>4 2 5</td></tr>
+    <tr><th>fault</th><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td></td><td></td><td>yes</td><td></td><td></td><td>yes</td><td>yes</td><td></td></tr>
+  </table></div>
+  <p data-pid="d5db1c">It makes 7 faults. No rule makes fewer: if a rule throws out a page needed sooner than the hindsight page, swapping that one choice for the hindsight choice never adds a fault, and swapping one choice at a time turns any rule into the hindsight rule. The hindsight rule cannot be run, since it needs the future; its job is to be the yardstick.</p>
+  <p data-pid="57aff4">Measure least-recent against it with k frames. Cut the trace into stretches, each as long as it can be while asking for at most k different pages. Least-recent faults at most once per page in a stretch, so at most k times per stretch. Across each boundary, from the second request of one stretch to the first request of the next, the trace asks for k pages besides the one it began with, so the hindsight rule must fault at least once there.</p>
+  <pre class="lines" data-k="ember" data-label="this page: least-recent against hindsight, k frames">
+\text{least-recent} \le k \times \text{stretches} @@ k faults a stretch at most
+\text{hindsight} \ge \text{stretches} - 1 @@ one fault a boundary
+\htmlClass{new}{\text{least-recent} \le k(\text{hindsight} + 1)} @@ a ratio of k
+  </pre>
+  <p data-pid="d22901">Hindsight technique: <b>throwing out the page whose next use is furthest ahead makes the fewest faults possible; least-recent makes at most about k times as many with k frames, and no rule that sees only the past does better, since a trace that always asks for the page just thrown out, among k + 1 pages, makes it fault every time while the hindsight rule faults at most once in k requests.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·comp2.3.1</span><span class="ph understand">understand</span>What does the hindsight rule throw out, why can it not be run, and how does cutting the trace into stretches bound the least-recent rule against it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17comp24">
+  <h2 class="sthead"><span class="stno">17comp24</span>Halving the Weight of Every Adviser Who Errs</h2>
+  <p data-pid="32a846">Each morning Jean reads 8 forecasters, each of whom says rain or dry, and decides whether to carry an umbrella. She does not know which forecaster is good. One of them, she will find out at the end of the season, made only 5 wrong calls; she wants to come close to that without knowing who it was.</p>
+  <p data-pid="ba8eff">From here on, an adviser’s <i>weight</i> is a number Jean keeps for it, starting at 1. Each morning she adds up the weights of the advisers saying rain and of those saying dry and follows the bigger side. Each evening she halves the weight of every adviser who was wrong.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one morning">
+\text{rain: } 3,\quad \text{dry: } 2.5 @@ the weights on each side
+\text{she says rain; it stays dry} @@ a mistake
+1.5 + 2.5 = 4 \le \tfrac34 \times 5.5 @@ the rain side halved
+  </pre>
+  <p data-pid="430124">That last line is the whole proof. When Jean is wrong, at least half the total weight was wrong with her, and that half is halved, so the total falls to at most ¾ of what it was. After M mistakes of Jean’s it is at most 8(¾)ᴹ. The best adviser, wrong m times, still holds (½)ᵐ, which is part of the total. Take logs (17c):</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s mistakes, n advisers">
+(\tfrac12)^m \le n\,(\tfrac34)^M @@ best weight inside the total
+-m \ln 2 \le \ln n - M \ln \tfrac43 @@ log of each side (17c)
+M \le \dfrac{m \ln 2 + \ln n}{\ln \frac43} @@ solve for M (5g)
+\htmlClass{new}{M \le \dfrac{8 \ln 2}{\ln \frac43} \approx 19.3} @@ n = 8, m = 5
+  </pre>
+  <p data-pid="8fcf06">Halving technique: <b>follow the side with more weight, and halve the weight of every adviser who is wrong; then your mistakes are at most about 2.4 times the best adviser’s mistakes plus 3.5 times the log of the number of advisers, whoever the best adviser turns out to be.</b> Doubling the advisers adds only ln 2 ÷ ln (4/3), under 2.5, to the bound.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·comp2.4.1</span><span class="ph understand">understand</span>Why does each of the learner’s mistakes shrink the total weight by a fixed share, and how do logs turn that into a bound against the best adviser?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17comp25">
+  <h2 class="sthead"><span class="stno">17comp25</span>Gentler Factors, and Weights on Clues</h2>
+  <p data-pid="fb5716">Halving punishes hard. Suppose Jean instead multiplies a wrong adviser’s weight by a factor β between 0 and 1. A mistake now leaves at most (1 + β)/2 of the total, and the same steps as footing 4 give her bound.</p>
+  <pre class="lines" data-k="ember" data-label="this page: factor β">
+\beta^m \le n \left(\tfrac{1+\beta}{2}\right)^M @@ as in footing 4
+M \le \dfrac{\ln n + m \ln \frac1\beta}{\ln \frac{2}{1+\beta}} @@ logs, then solve
+\dfrac{\ln (1/\beta)}{\ln (2/(1+\beta))} \to 2 \text{ as } \beta \to 1 @@ slope ratio (14i)
+  </pre>
+  <p data-pid="8a86ff">Top and bottom of that last ratio both head to 0 at β = 1, and their slopes are −1/β and −1/(1 + β) (17b), whose ratio heads to 2. So a gentle factor brings the multiplier on the best adviser’s mistakes down toward 2, at the price of a bigger multiplier on ln n: with β = 0.9 it is about 19.5. Over a short season halving wins; over a long one the gentle factor does.</p>
+  <p data-pid="64b457">The same weights can learn which clues matter. Say rain comes exactly when at least one of a few trusted forecasters says so, and Jean does not know which. She says rain when the weights of the forecasters saying rain add to at least the number of forecasters. When she wrongly says dry she doubles the weights of those who said rain; when she wrongly says rain she halves them. Weight technique: <b>keep a weight for each adviser or clue, act on the weighted vote, and multiply the weights of those who were wrong by a fixed factor; the mistakes stay within a fixed multiple of the best adviser’s plus a multiple of the log of the number of advisers.</b> With clues, the mistakes grow with the number of trusted clues times the log of all of them.</p>
+  <p data-pid="bbfc96">Two more versions wait for later rungs. Following one adviser picked by lot, in proportion to weight, brings the multiplier near 1, but needs rung 30’s chance. Adding and taking away a clue’s value from its weight instead of multiplying gives the learning machine that rung 28 names, and its mistake bound needs rung 27’s vectors.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·comp2.5.1</span><span class="ph understand">understand</span>What does a gentler factor gain and lose against halving, and how do the same weights learn which few clues matter?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17comp26">
+  <h2 class="sthead"><span class="stno">17comp26</span>Moves to Watch Out For</h2>
+  <p data-pid="70b99b">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{walk right until you find it}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; with no end in sight the walk right may never return; doubling turning points bound the walk (17comp21)
+\text{tripling turns back less, so it is better}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; factor three gives a ratio heading to 1 + 18/2 = 10, worse than 9 (17comp21)
+\text{more frames never mean more faults}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; first-in made 9 faults with three frames and 10 with four on one trace (17comp22)
+\text{least-recent makes the fewest faults}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the hindsight rule made 7 where least-recent made 10 (17comp23)
+\text{follow the adviser right most often so far}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the leader can be wrong every day while another adviser is wrong half the time; weighing all keeps a log bound (17comp24)
+M \le m + \log_2 n\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; halving gives about 2.4m plus 3.5 ln n; the factor on m never falls below 2 for a fixed vote (17comp25)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·comp2.6.1</span><span class="ph understand">understand</span>Which move above trusts that more memory always means fewer faults, and what does a trace show instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·comp2.7.1</span><span class="tagq">do</span>Write a short trace of your own, run the hindsight rule and the least-recent rule on it with a small memory, and count each rule’s faults.</div>
+  <div class="chq"><span class="chid">17·comp2.7.2</span><span class="tagq">make</span>Make a trace on which the first-in rule makes fewer faults than the least-recent rule, and another on which it makes more.</div>
+  <div class="chq"><span class="chid">17·comp2.7.3</span><span class="tagq">converse</span>The doubling plan reaches the best ratio to hindsight. Decide whether every plan that reaches the best ratio must use turning points that double, and give a reason or a plan that shows otherwise.</div>
+  <div class="chq"><span class="chid">17·comp2.7.4</span><span class="tagq">edge</span>Say what happens to the doubling plan’s ratio if the target may be as close to the start as you like, and what a searcher must know to keep any bound at all.</div>
+  <div class="chq"><span class="chid">17·comp2.7.5</span><span class="tagq">open</span>Replace the line by several rays leaving one start, or by an open field. Say how you would look for the best ratio to hindsight there, and what you would try first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17chem12.html">← 17·chem12 · how do pressure and heat move a boiling point?</a><a href="r17comp3.html">17·comp3 · how does a search engine rank pages for words? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="66189e">Footing 1 is the <b>linear search problem</b>, also called the <b>cow path problem</b> or the <b>lost cow problem</b>, and doubling is the <b>doubling strategy</b>. A plan that acts before it sees the future is an <b>online algorithm</b>; the ratio to hindsight is the <b>competitive ratio</b>, and the study is <b>competitive analysis</b>. Throwing out pages is <b>page replacement</b> or <b>cache replacement</b>; a fault is a <b>page fault</b>; first-in is <b>FIFO</b>, least-recent is <b>LRU</b>, the clock rule is the <b>clock</b> or <b>second-chance</b> algorithm, and the hindsight rule is <b>Belady’s optimal algorithm</b> (also <b>MIN</b> or <b>OPT</b>). More faults with more frames is <b>Belady’s anomaly</b>, and rules like LRU that never show it are <b>stack algorithms</b>. Halving is the <b>weighted majority algorithm</b>; the general version is the <b>multiplicative weights update method</b>, learning from <b>expert advice</b>, and counting mistakes against the best adviser is the <b>mistake bound</b> model, or <b>regret</b>. Weights on clues is <b>Winnow</b>; adding and subtracting is the <b>perceptron</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="49f47f">Richard Bellman posed the search on a line in 1963, and Anatole Beck took it up in 1964; Beck and Donald Newman showed in 1970 that nine is the best ratio. Ricardo Baeza-Yates, Joseph Culberson and Gregory Rawlins gave the cow its name in 1993. László Bélády described the hindsight rule in 1966, and with Robert Nelson and Gerald Shedler the anomaly in 1969. Fernando Corbató described the clock rule in 1968. Daniel Sleator and Robert Tarjan proved the ratio k for LRU in 1985. Nick Littlestone introduced Winnow in 1988, and Littlestone and Manfred Warmuth the weighted majority algorithm in 1989. Frank Rosenblatt built the perceptron in 1958, and its mistake bound was proved by Albert Novikoff in 1962.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

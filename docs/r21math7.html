@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>21·math7 · What Shapes Do Named Curves and Turning Machines Make?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r21math6.html">← 21·math6 what do circles know about a triangle?</a><a href="r21math8.html">next: 21·math8 which extra line cracks a geometry puzzle? →</a></p>
+  <div class="tags"><span class="tag math">21·math7 · mathematics</span></div>
+  <h1>What Shapes Do Named Curves and Turning Machines Make?</h1>
+  <p data-pid="891f9f">What shapes do named curves and turning machines make? A table top that is neither square nor round, a hill drawn from a circle, a spiral wound on a drum, a ladder slipping down a wall and a lid cut with waves on a lathe all trace curves with names. This page plots and measures them with the tools of the rung: equations across and up, turn and reach (21r), slopes (21r3) and swept areas (21r4). It adds four new ideas: the pitch of a spiral, the foot curve of a curve, the turning centre of a moving figure, and the path cut by two turnings added together.</p>
+  <p class="gesture" data-pid="2a9e60">A named curve is a curve that has been plotted and measured often enough to earn a name. Whether it comes from an equation, a rolling rule or a machine, the questions are the same: where is it, which way is it heading, and how much does it hold? Two facts carry most of the page: a step along a curve splits into a part along the reach and a part across it, and a moving rigid figure is, at each moment, turning about one point.</p>
+</header>
+
+<section class="class step" data-step="21math71">
+  <h2 class="sthead"><span class="stno">21math71</span>Rounded Squares</h2>
+  <p data-pid="182d40">Claire wants a table top that is neither square nor round: a square whose corners blend smoothly into its sides. She draws the edge as |x|⁴ + |y|⁴ = 1. Along the axes it reaches 1, like the circle x² + y² = 1. Along the diagonal it reaches further, toward the corner of the square.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s table along the diagonal">
+x = y:\ \ 2x^4 = 1,\ \ x = 2^{-1/4} \approx 0.84 @@ the rounded square
+x = y:\ \ 2x^2 = 1,\ \ x = 2^{-1/2} \approx 0.71 @@ the circle
+\htmlClass{new}{x = y = 1} @@ the corner of the square
+  </pre>
+  <p data-pid="3fc729">From here on, a <i>rounded square</i> of power n is the curve |x/a|ⁿ + |y/b|ⁿ = 1, with a, b and n above 0. Rounding technique: <b>the power sets the corners: n = 1 gives the diamond through the four ends, n = 2 the oval of 18e2, a large n closes in on the rectangle 2a by 2b, and n below 1 pinches the sides in toward the axes; flipping x or y changes nothing (20i3), so the area is four times the quarter, 4b∫₀ᵃ (1 − (x/a)ⁿ)<sup>1/n</sup> dx.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: areas for a few powers">
+n = 1:\ \ 4 \cdot \tfrac12 ab = 2ab @@ four right triangles
+n = 2:\ \ \tfrac{b}{a} \cdot \pi a^2 = \pi ab @@ the disc (21n3), pulled upright (20i4)
+n = 4,\ a = b = 1:\ \ \approx 3.708 @@ strip sums (16j)
+\htmlClass{new}{n \to \infty:\ \ 4ab} @@ the rectangle
+  </pre>
+  <p data-pid="5615e8">For most powers the quarter has no antiderivative in this rung’s table, so strips give the area to any accuracy asked; rung 26 (26n) writes it exactly with the factorial carried past the counting numbers. A designer who wants more than four corners turns to the reach r(θ) = (|cos(mθ/4)/a|<sup>n₂</sup> + |sin(mθ/4)/b|<sup>n₃</sup>)<sup>−1/n₁</sup>, plotted by 21r2. From here on it is the <i>shape-maker</i>: m sets how many times the shape repeats round a turn, and the three powers set how round, pinched or starry it is.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the shape-maker gives the rounded square back">
+m = 4,\ n_1 = n_2 = n_3 = n,\ a = b = 1 @@ 
+r^{-n} = |\cos\theta|^n + |\sin\theta|^n @@ raise both sides to the power −n
+\htmlClass{new}{|r\cos\theta|^n + |r\sin\theta|^n = 1} @@ x = r cos θ, y = r sin θ (21r1)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·math7.1.1</span><span class="ph understand">understand</span>How does the power of a rounded square set the shape of its corners, and how is its area found from one quarter?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21math72">
+  <h2 class="sthead"><span class="stno">21math72</span>Named Curves Across and Up</h2>
+  <p data-pid="89de30">Jean wants the outline of a smooth hill for a model railway. She rests a circle of diameter 2a on the floor line at the origin and rules a level line across its top. Each line from the origin meets the circle again at A and the top line at N. The point with N’s across and A’s up is on her hill.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s hill">
+x^2 + y^2 = 2ay @@ the circle on the floor (18d1)
+y = mx:\ \ A_y = \tfrac{2am^2}{1 + m^2},\ \ N_x = \tfrac{2a}{m} @@ meet each line
+\htmlClass{new}{y = \tfrac{8a^3}{x^2 + 4a^2}} @@ put m = 2a/x into A’s height
+  </pre>
+  <p data-pid="88c8ba">Plot-and-measure technique: <b>to plot and measure a curve given by an equation, find its symmetries, where it meets the axes, its asymptotes by letting a coordinate or the reach run off, its slopes (13, 21r3), and its area by the integral that suits it (16g, 21r4).</b> A named curve is a curve that has been through this list many times. Jean’s hill is even in x, tops out at (0, 2a), and has the floor line as its asymptote. Its area is a surprise.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the area under the hill">
+\int \tfrac{8a^3\,dx}{x^2 + 4a^2} = 4a^2 \arctan\tfrac{x}{2a} + C @@ tan trade (21n4)
+\int_{-\infty}^{\infty} = 4a^2\big(\tfrac{\pi}{2} + \tfrac{\pi}{2}\big) @@ out to forever (16i)
+\htmlClass{new}{4\pi a^2 = 4 \times \text{the circle}} @@ four times the disc (21n3)
+  </pre>
+  <p data-pid="dbf881">Rings give a second family. A ring with a tube of radius r round a centre circle of radius R is every point r from that circle: (√(x² + y²) − R)² + z² = r² (18a7). Slice it by the plane y = c, parallel to its axis, and square away the root (rung 3’s algebra): ovals, peanut shapes and pairs of loops appear as c moves. When R = 2r and the plane touches the ring’s inner rim, c = r, the slice is a figure of eight.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the figure of eight from a ring">
+(x^2 + z^2 + c^2 + R^2 - r^2)^2 = 4R^2(x^2 + c^2) @@ root alone on one side, then square
+R = 2r,\ c = r:\ \ (x^2 + z^2 + 4r^2)^2 @@ = 16r²(x² + r²)
+\htmlClass{new}{(x^2 + z^2)^2 = 8r^2(x^2 - z^2)} @@ the r⁴ terms cancel
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·math7.2.1</span><span class="ph understand">understand</span>What is on the list for plotting and measuring a curve given by an equation, and how does it find an asymptote and an area?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21math73">
+  <h2 class="sthead"><span class="stno">21math73</span>Named Curves by Turn and Reach</h2>
+  <p data-pid="d604cf">Sarah cuts stencils for a garden path from curves drawn on a turn-and-reach grid (21r). One family, rⁿ = cos nθ, with one curve for each power n other than 0, holds a surprising number of curves she already knows. Each is found by the polar-graph technique of 21r2.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>power n</th><th>the curve</th><th>across and up</th></tr>
+    <tr><th>1</th><td>circle through the origin</td><td>(x − ½)² + y² = ¼</td></tr>
+    <tr><th>−1</th><td>line</td><td>x = 1</td></tr>
+    <tr><th>2</th><td>figure of eight</td><td>(x² + y²)² = x² − y²</td></tr>
+    <tr><th>−2</th><td>hyperbola (18e3)</td><td>x² − y² = 1</td></tr>
+    <tr><th>½</th><td>heart</td><td>r = (1 + cos θ)/2, by half arcs (21k2)</td></tr>
+    <tr><th>−½</th><td>parabola, focus at the origin (18e4)</td><td>r = 2/(1 + cos θ)</td></tr>
+  </table></div>
+  <p data-pid="63a25f">Sine-spiral technique: <b>the curve rⁿ = cos nθ is a mirror image of itself across the floor line, since cos is even (21e1); its area, slopes and asymptotes come from 21r4, 21r3 and the reach running off where cos nθ heads to 0, for negative n.</b> The figure of eight has two loops, each swept as θ runs over a stretch where cos 2θ ≥ 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the area of the figure of eight">
+r^2 = \cos 2\theta,\ \ -\tfrac{\pi}{4} \le \theta \le \tfrac{\pi}{4} @@ one loop
+\tfrac12\int_{-\pi/4}^{\pi/4} \cos 2\theta\,d\theta = \tfrac12 @@ swept area (21r4); straight inside (16d)
+\htmlClass{new}{\text{both loops: } 1} @@ the second loop is the first turned by π
+  </pre>
+  <p data-pid="39e896">Other named curves go through the same list. The trumpet curve r²θ = 1 has height sin θ/√θ, which heads to 0 as θ does: the floor line is its asymptote, and for large θ it winds in toward the origin. The snail curve r = sin θ/θ heads to reach 1 as θ heads to 0, by 21f3, and passes through the origin at every θ = kπ, k ≠ 0. The spoke curve r cos nθ = 1 has branches running off where cos nθ = 0; with n = 1 it is the line x = 1. The butterfly r = e<sup>sin θ</sup> − 2 cos 4θ + sin⁵((2θ − π)/24) closes only after twelve whole turns, because its last term repeats only when θ gains 24π.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·math7.3.1</span><span class="ph understand">understand</span>How are the asymptotes and areas of a curve given by turn and reach found, and why does one family of such curves hold a line, a circle and a hyperbola?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21math74">
+  <h2 class="sthead"><span class="stno">21math74</span>Spirals and Their Pitch</h2>
+  <p data-pid="170eb4">Terry winds a garden hose onto a drum. Each turn lays the hose one hose width further out, so the reach grows in step with the turn: r = cθ, the spiral of 21r2. Near the middle the hose climbs steeply away from the circles about the centre. Far out it runs almost round them.</p>
+  <p data-pid="ab1b30">From here on, the <i>pitch</i> of a spiral at a point is the angle between its path and the circle through that point about the origin. The step along the curve, by 21r3, splits into a part along the reach and a part across it, at right angles.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a step splits into along and across">
+\tfrac{dx}{d\theta} = r'\cos\theta - r\sin\theta @@ the product technique (13i)
+\tfrac{dy}{d\theta} = r'\sin\theta + r\cos\theta @@ 
+= r'(\cos\theta, \sin\theta) + r(-\sin\theta, \cos\theta) @@ two directions of length 1, at right angles
+\htmlClass{new}{\tan(\text{pitch}) = \tfrac{r'}{r}} @@ along over across
+  </pre>
+  <p data-pid="e52b55">Pitch technique: <b>the pitch of r = f(θ) at a point has tangent f′(θ)/f(θ); a spiral keeps one pitch exactly when f′/f is constant, that is when r = ce<sup>kθ</sup> (17f2), the even-pitch spiral.</b> Each turn multiplies its reach by e<sup>2πk</sup>, so a stretch about the origin lands it on itself, turned.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three spirals">
+r = c\theta:\ \ \tan(\text{pitch}) = \tfrac{1}{\theta} @@ flattens as it winds out
+r = \tfrac{c}{\theta}:\ \ \tan(\text{pitch}) = -\tfrac{1}{\theta} @@ the reciprocal spiral
+\htmlClass{new}{r = ce^{k\theta}:\ \ \tan(\text{pitch}) = k} @@ one pitch everywhere
+  </pre>
+  <p data-pid="8eea42">The reciprocal spiral r = c/θ has height c sin θ/θ, which heads to c as θ heads to 0 (21f3): the level line y = c is its asymptote, and it winds in toward the origin without reaching it. Any spiral can also be lifted onto a cone, its height falling in step with its reach; seen from above it is the plane spiral again, and its pitch is read from that plan the same way.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·math7.4.1</span><span class="ph understand">understand</span>What is the pitch of a spiral at a point, how is it read from the reach and its slope, and which spirals keep it fixed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21math75">
+  <h2 class="sthead"><span class="stno">21math75</span>Feet of Perpendiculars</h2>
+  <p data-pid="2eea7c">Evita slides a ruler round a round tray, keeping it touching the rim. From a nail O on the board, off the tray’s centre, she drops a set square onto the ruler each time and marks the foot. The marks make a heart-like loop.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s marks">
+\text{centre } (c, 0),\ \text{radius } a,\ O \text{ at the origin} @@ 
+u = (\cos\theta, \sin\theta):\ \ u \cdot X = a + c\cos\theta @@ the touching line with outward direction u (18cb13.2)
+\text{foot} = (a + c\cos\theta)\,u @@ nearest point (18c4)
+\htmlClass{new}{r = a + c\cos\theta} @@ the limaçon of 21r2; a heart when c = a
+  </pre>
+  <p data-pid="c49fe7">From here on, the <i>foot curve</i> of a curve, seen from a point O, is the path of the foot of the perpendicular from O to its touching line. Foot-curve technique: <b>if the touching line whose outward direction is θ lies at distance p(θ) from O, the foot curve is r = p(θ) in turn and reach.</b></p>
+  <p data-pid="73f120">A curve can also be described by two lengths at each point: its distance r from O, and the distance p from O to its touching line there. The angle between the reach and the touching line is the complement of the pitch (21math74), so p is r times the cosine of the pitch.</p>
+  <pre class="lines" data-k="ember" data-label="this page: reach and touching distance">
+p = r\cos(\text{pitch}) = \tfrac{r^2}{\sqrt{r^2 + r'^2}} @@ pitch technique (21math74)
+\tfrac{1}{p^2} = \tfrac{1}{r^2} + \tfrac{r'^2}{r^4} @@ square and turn over
+r = ce^{k\theta}:\ \ p = \tfrac{r}{\sqrt{1 + k^2}} @@ p in step with r
+\htmlClass{new}{r = 2a\cos\theta:\ \ p = \tfrac{r^2}{2a}} @@ r² + r′² = 4a² (21c1)
+  </pre>
+  <p data-pid="d049c3">Run backwards: given a foot curve, the first curve is the one touched by the line through each foot P at right angles to OP. And the touching line u · X = p is matched, one for one, by the point u/p; those points make the curve dual to the first, which is the foot curve turned inside out by the circle map of rung 25 (25f).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·math7.5.1</span><span class="ph understand">understand</span>How is the foot curve of a curve found from the distances of its touching lines, and what does a description by reach and touching distance record?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21math76">
+  <h2 class="sthead"><span class="stno">21math76</span>A Line Sliding in a Corner</h2>
+  <p data-pid="329b1a">Terry’s ladder, length L, slips down a wall: its top stays on the wall and its foot on the floor. 18eng5’s pegs in crossed slots showed that each point of it traces part of an oval. The new question is where the ladder is turning about at each moment.</p>
+  <p data-pid="7d55d7">Turning-centre technique: <b>at each moment a moving rigid figure turns about one point, its turning centre, where the lines at right angles to the paths of any two of its points meet; every point moves at right angles to its line from the centre.</b> The motion is a turn and a slide (20f3, 20e4), and a point turning about a centre moves at right angles to its reach, since the slope of (cos θ, sin θ) is (−sin θ, cos θ) (21g).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s ladder">
+\text{foot } (L\cos t, 0),\ \ \text{top } (0, L\sin t) @@ 
+\text{foot slides level: upright line } x = L\cos t @@ at right angles to its path
+\text{top slides upright: level line } y = L\sin t @@ 
+\htmlClass{new}{\text{centre } (L\cos t,\ L\sin t)} @@ the far corner of the ladder’s rectangle
+  </pre>
+  <p data-pid="dc5294">The centre stays L from the corner, so it runs round a circle of radius L. Seen from the ladder, it stays on the circle with the ladder as diameter, since it sees the ladder at a right angle (21q2). So the slide is a roll: a circle of radius L/2 rolling inside a circle of radius L, and the two ends of the ladder, points of the small circle, run on straight lines. From here on, a <i>slide path</i> is the path of a point carried by a figure that slides while touching fixed curves.</p>
+  <p data-pid="dc271a">The ladder’s own line sweeps out a curve that it touches at each moment, at the foot of the perpendicular from the turning centre, since that point of the line moves along the line, not across it. That point is (L cos³ t, L sin³ t), and the curve is a rounded square of power ⅔ (21math71): a star with four points.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the curve the ladder touches">
+\tfrac{x}{L\cos t} + \tfrac{y}{L\sin t} = 1 @@ the ladder’s line (18c)
+(L\cos^3 t,\ L\sin^3 t) \text{ is on it} @@ cos² t + sin² t = 1
+\text{centre} - \text{point} = L\sin t\cos t\,(\sin t, \cos t) @@ at right angles to the ladder
+\htmlClass{new}{x^{2/3} + y^{2/3} = L^{2/3}} @@ cube roots, then 21c1
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·math7.6.1</span><span class="ph understand">understand</span>Where is the turning centre of a figure that slides with two of its points on fixed lines, and how does it give the direction of every point’s path?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21math77">
+  <h2 class="sthead"><span class="stno">21math77</span>A Curve Rolling on a Line</h2>
+  <p data-pid="299ae1">Mike rolls an oval board along a straight edge without slipping, with a nail at one focus. The nail bobs up and down. A wheel’s axle, by contrast, stays level. Where the board touches the edge, it is not sliding, so that point is still for an instant.</p>
+  <p data-pid="80a6b3">Rolling technique: <b>when a curve rolls on a line without slipping, the touching point is the turning centre; so a carried point moves at right angles to its line to the touching point, its height above the line is its distance p to the curve’s touching line there (21math75), and the distance moved along the line is the arc rolled (18i4).</b> From here on, a <i>rolling path</i> is the path of such a carried point.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three rolling curves">
+\text{circle, centre: } p = a @@ the axle stays level
+\text{oval, focus: } \alpha(1 - e) \le p \le \alpha(1 + e) @@ orbit ends (18h5)
+\text{even-pitch spiral, centre: } p = r\cos\beta @@ β its pitch (21math75)
+  </pre>
+  <p data-pid="ad34b8">The nail is lowest when the board touches at the near end of its long axis, and highest at the far end. The even-pitch spiral, rolled, holds a surprise: its centre does not bob at all.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the spiral’s centre runs straight">
+\text{height} = p = r\cos\beta @@ r: centre to touching point
+\text{line to touching point: } \beta \text{ off upright} @@ its cosine is height over r
+\text{path at right angles to that line} @@ rolling technique
+\htmlClass{new}{\text{path: a straight line at angle } \beta} @@ its direction never changes
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·math7.7.1</span><span class="ph understand">understand</span>Why is the touching point the turning centre of a curve rolling on a line, and what three facts about a carried point’s path follow from it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21math78">
+  <h2 class="sthead"><span class="stno">21math78</span>A Wobble on a Steady Turn</h2>
+  <p data-pid="d8f727">Sarah decorates a brass lid on a rose engine. The lid turns slowly, and a cam with bumps round its edge rocks it toward and away from a fixed cutter, so the cutter’s reach on the lid is r = R + ε cos mθ, a circle with a small wobble. With m = 12 she gets twelve gentle waves round the lid.</p>
+  <p data-pid="d966cb">From here on, a <i>rosette path</i> is r = R + ε cos mθ with 0 < ε < R. Wobble technique: <b>when m = p/q in lowest terms, the rosette path closes after q whole turns, showing p lobes; and its pitch stays small, with tangent at most εm/(R − ε).</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: when the path closes">
+\theta \to \theta + 2\pi q:\ \ m\theta \to m\theta + 2\pi p @@ both coordinates repeat (21b3)
+s \text{ turns}:\ \ ms = \tfrac{ps}{q} \text{ whole only if } q \mid s @@ p and q share no factor (rung 4)
+\tan(\text{pitch}) = \tfrac{-\varepsilon m\sin m\theta}{R + \varepsilon\cos m\theta} @@ pitch technique (21math74)
+\htmlClass{new}{|\tan(\text{pitch})| \le \tfrac{\varepsilon m}{R - \varepsilon}} @@ top at most εm, bottom at least R − ε
+  </pre>
+  <p data-pid="29d1eb">For a fine pattern Sarah turns the lid on a little, by δ, and cuts again, and again: the paths r = R + ε cos m(θ − jδ) cross one another in a mesh of fine lines that catches the light. The same lobes come from two turnings added: a point carried round a large circle by one turn and round a small circle the other way, k times as fast.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two turnings added">
+P = R(\cos\theta, \sin\theta) + \varepsilon(\cos k\theta, -\sin k\theta) @@ 
+|P|^2 = R^2 + \varepsilon^2 + 2R\varepsilon\,c @@ dot product (18a4)
+c = \cos\theta\cos k\theta - \sin\theta\sin k\theta @@ the cross term
+\htmlClass{new}{|P|^2 = R^2 + \varepsilon^2 + 2R\varepsilon\cos(k + 1)\theta} @@ sum formula (21d3): k + 1 lobes
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·math7.8.1</span><span class="ph understand">understand</span>How does the ratio of the wobble’s rate to the turn’s rate decide when a rosette path closes and how many lobes it shows?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21math79">
+  <h2 class="sthead"><span class="stno">21math79</span>Flats From Two Turns</h2>
+  <p data-pid="f5a36a">Randy needs a square end on a round bar. On his lathe the bar turns, and beside it a cutter wheel turns the same way at twice the rate, with two teeth. Each tooth sweeps through the edge of the bar along a path so nearly straight that the bar comes off with four flats.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one tooth, seen from the bar">
+\text{tooth: } (d, 0) + b(\cos 2t, \sin 2t) @@ cutter centre d from the bar’s axis
+\text{turn back by } t @@ the bar has turned by t (20j3)
+= d(\cos t, -\sin t) + b(\cos t, \sin t) @@ difference formulas (21e2)
+\htmlClass{new}{= \big((d + b)\cos t,\ (b - d)\sin t\big)} @@ an oval (21r3)
+  </pre>
+  <p data-pid="3755fd">Two-turns technique: <b>a tooth turning at twice the work’s rate, the same way, traces in the work’s frame an oval centred on the work’s axis, with half-axes d + b and |d − b|; where its long sides pass through the work they cut two opposite flats about |d − b| from the axis, so k teeth spaced evenly round the cutter cut 2k flats.</b> Two teeth give a square, three a hexagon.</p>
+  <p data-pid="4300a7">The flats are not quite flat. Near the end of its short axis the oval sags below its touching line by about |d − b| x²/(2(d + b)²) at a distance x along the flat, by the nearby line of √ (13k). With d = 60 mm and b = 50 mm, the flat sits 10 mm from the axis, and on a bar of radius 15 mm it sags by about a twentieth of a millimetre at its ends.</p>
+  <pre class="lines" data-k="ember" data-label="this page: how flat the flat is">
+y = B\sqrt{1 - x^2/A^2} \approx B\big(1 - \tfrac{x^2}{2A^2}\big) @@ A = d + b, B = |d − b|
+x^2 = 15^2 - 10^2 = 125 @@ the flat’s half width, squared
+\htmlClass{new}{\text{sag} \approx \tfrac{10 \cdot 125}{2 \cdot 110^2} \approx 0.05\ \text{mm}} @@ 
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·math7.9.1</span><span class="ph understand">understand</span>Why does a cutter turning at twice the work’s rate cut flats, and how does the number of teeth set the number of flats?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21math710">
+  <h2 class="sthead"><span class="stno">21math710</span>Moves to Watch Out For</h2>
+  <p data-pid="ce84fb">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{area of a rounded square} = \pi ab \text{ for every power}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; πab is the power 2 only; the area grows with the power, toward 4ab (21math71)
+\tan(\text{pitch}) = \tfrac{r}{r'}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; along the reach over across it is r′ over r (21math74)
+\text{the foot curve of a circle is a circle}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only from its centre; from elsewhere it is r = a + c cos θ (21math75)
+\text{a rolling curve’s point moves parallel to the line}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it moves at right angles to its line to the touching point (21math77)
+m = \tfrac{p}{q}:\ \text{the rosette closes after one turn}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; it closes after q turns (21math78)
+\text{two teeth cut two flats}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; each tooth’s oval has two long sides, so two flats each (21math79)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·math7.10.1</span><span class="ph understand">understand</span>Which move above forgets that a rosette with a fractional rate needs several turns to close, and how is the number of turns found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">21·math7.11.1</span><span class="tagq">do</span>Find the foot curve of an oval seen from one focus, and show that it is the circle on the long axis.</div>
+  <div class="chq"><span class="chid">21·math7.11.2</span><span class="tagq">make</span>Make a shape of your own with the shape-maker: choose how many times it repeats round a turn and its three powers, plot it, and find its area by strips.</div>
+  <div class="chq"><span class="chid">21·math7.11.3</span><span class="tagq">converse</span>The centre of an even-pitch spiral rolled on a line runs on a straight line. Turn it round: if a curve rolls on a line and the point it carries runs on a straight line, must the curve be an even-pitch spiral or a circle about that point?</div>
+  <div class="chq"><span class="chid">21·math7.11.4</span><span class="tagq">edge</span>Find what the rounded square becomes as its power falls toward zero and as it grows without bound, and the power at which its sides stop bulging out and start pinching in.</div>
+  <div class="chq"><span class="chid">21·math7.11.5</span><span class="tagq">open</span>Designers still disagree on which rounded corner looks best on a tile or a screen: a rounded square, or a square with quarter circles at its corners. Say what measure of smoothness you would use to decide, and what each shape does better by it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r21math6.html">← 21·math6 · what do circles know about a triangle?</a><a href="r21math8.html">21·math8 · which extra line cracks a geometry puzzle? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="2386d7">A rounded square is a <b>superellipse</b> or <b>Lamé curve</b>; with power 4 it is often called a <b>squircle</b>. The shape-maker is the <b>superformula</b>. Jean’s hill is the <b>witch of Agnesi</b>. The ring is a <b>torus</b>, its slices parallel to the axis are <b>spiric sections</b>, and the figure of eight is the <b>lemniscate of Bernoulli</b>, also one of the <b>Cassini ovals</b>. The curves rⁿ = cos nθ are the <b>sinusoidal spirals</b>; the heart is the <b>cardioid</b>. The trumpet curve is the <b>lituus</b>, the snail curve the <b>cochleoid</b>, the spoke curve the <b>epispiral</b>, and the butterfly the <b>butterfly curve</b>. The pitch is the <b>pitch angle</b>; r = cθ is the <b>Archimedean spiral</b>, r = c/θ the <b>hyperbolic</b> or <b>reciprocal spiral</b>, the even-pitch spiral the <b>logarithmic</b> or <b>equiangular spiral</b>, and a spiral on a cone a <b>conical spiral</b>. The foot curve is the <b>pedal curve</b>, O the <b>pedal point</b>, the description by r and p the <b>pedal equation</b>, the curve found by running backwards the <b>negative pedal</b>, and the curve of the points u/p the <b>dual curve</b> or <b>polar reciprocal</b>. The turning centre is the <b>instantaneous centre of rotation</b>; a slide path is a <b>glissette</b>, a rolling path a <b>roulette</b>, the star the <b>astroid</b>, and the small circle rolling in one twice its size the <b>Tusi couple</b> or <b>Cardano circles</b>. A rosette path cut on a <b>rose engine</b> lathe makes <b>guilloché</b>, and cutting flats with a cutter at twice the work’s rate is <b>polygonal turning</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="14a197">Gabriel Lamé wrote of the rounded squares in 1818, and Piet Hein made them famous in Stockholm’s Sergels torg in 1959; Johan Gielis published the superformula in 2003. Pierre de Fermat and Guido Grandi studied Jean’s hill before Maria Gaetana Agnesi wrote it up in 1748; the name “witch” came from a mistranslation of Grandi’s word versiera. Perseus studied the spiric sections about 150 BC. Giovanni Cassini described his ovals in 1680, and Jacob Bernoulli the lemniscate in 1694. Colin Maclaurin studied the sinusoidal spirals and pedal curves in 1718, Roger Cotes named the lituus in 1722, and Temple Fay published the butterfly curve in 1989. René Descartes described the even-pitch spiral in 1638, and Jacob Bernoulli called it the spira mirabilis, the marvellous spiral. Pierre Varignon studied the reciprocal spiral in 1704. Nasir al-Din al-Tusi described his couple in 1247. Rose engines were in use by the 1500s, and guilloché decorated watch dials and jewelled eggs in the 1800s and after.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

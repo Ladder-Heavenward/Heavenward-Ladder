@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·elec3 · How Much Panel and Battery Does a Load Need?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17mech6.html">← 17·mech6 how much water can the air hold?</a><a href="r17cvl.html">next: 17·cvl how big must a reservoir be, and how long will it last? →</a></p>
+  <div class="tags"><span class="tag elec">17·elec3 · electrical engineering</span></div>
+  <h1>How Much Panel and Battery Does a Load Need?</h1>
+  <p data-pid="c6813b">How much panel and battery does a load need? A cabin, an office server, a town’s evening peak and a satellite all draw power, and each has a supply that comes and goes: the sun sets, the grid drops out, the orbit passes into shadow. Every one is sized the same way. Divide the energy the load needs in a day by the energy one unit of supply gives in a day, take off a share for losses, and add a store that carries the load through the gaps. This page uses 15h4’s energy as power times time, 7phys6’s power as current times voltage, 13mech3’s energy of height and 13mech43’s energy of motion, and 17j’s steady factors for fading. It sizes a panel array and its batteries, follows a battery as it ages, finds how long a back-up store lasts, sizes a lake pumped uphill, finds the share of hot water the sun supplies, and sizes a satellite’s panels for the end of its life.</p>
+  <p class="gesture" data-pid="2ea44e">Supply needed is the day’s load over the day’s yield per unit, over the share left after losses. A store holds the load times the hours or days of the gap, over the share of it you may use. Time a store lasts is its energy over the load. Anything that fades by a steady factor a year is sized for its last year, not its first.</p>
+</header>
+
+<section class="class step" data-step="17elec31">
+  <h2 class="sthead"><span class="stno">17elec31</span>Panels From a Day’s Load</h2>
+  <p data-pid="4ff41b">Randy’s cabin in the hills has no grid. His lights, fridge and water pump use 3 kWh on a December day, energy counted as 15h4 counted it: power times hours. A panel’s label gives its watts in full noon sun, and a table for his region says December gives the same energy as 3 hours of that full sun.</p>
+  <p data-pid="f408b9">From here on, the <i>sun hours</i> of a place and month are the hours of full noon sun that would give the same energy as the whole day does. A panel never delivers its label figure all day: heat, dust, wiring and the box that turns its current into mains current each take a share. From here on, the <i>kept share</i> is what is left after those losses, about three quarters for a small home system.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s array, December">
+\text{yield per watt} = 3 \text{ h} \times 0.75 @@ sun hours times kept share
+= 2.25 \text{ Wh per W of label} @@ each label watt, a day
+\text{array} = \tfrac{3000 \text{ Wh}}{2.25 \text{ Wh/W}} \approx 1333 \text{ W} @@ load over yield
+\htmlClass{new}{4 \times 350 \text{ W} = 1400 \text{ W}} @@ round up to whole panels
+  </pre>
+  <p data-pid="2df786">Array technique: <b>the array’s label watts are the day’s load over the sun hours times the kept share, worked for the month with the least sun the load must get through.</b> The yield per watt of a region is often printed as one figure, the energy a day from each label watt. Panels tilted to face the noon sun at an angle near the place’s latitude catch the most over a year; tilted steeper they favour winter, flatter they favour summer. How much a tilt gains is a matter of the sun’s angle, which rung 21 carries.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·elec3.1.1</span><span class="ph understand">understand</span>How are an array’s label watts found from a day’s load, and why is the month with the least sun the one to work?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17elec32">
+  <h2 class="sthead"><span class="stno">17elec32</span>Batteries for the Days Without Sun</h2>
+  <p data-pid="1cb18a">Randy wants the cabin to run for three cloudy days with no help from the panels. His batteries are joined to give 24 volts, and they last longest if they are never drawn below half full.</p>
+  <p data-pid="24c95e">From here on, the <i>days of cover</i> are the days the store must carry the load alone, and the <i>usable share</i> is the part of the store’s energy that may be drawn before it is harmed. A battery’s size is printed in amp hours: current times hours. Times its voltage that is watt hours, by 7phys6’s power as current times voltage.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s battery bank">
+3000 \text{ Wh} \times 3 \text{ days} = 9000 \text{ Wh} @@ energy the gap takes
+\tfrac{9000}{0.5} = 18\,000 \text{ Wh} @@ only half may be used
+\htmlClass{new}{\tfrac{18\,000 \text{ Wh}}{24 \text{ V}} = 750 \text{ Ah}} @@ watt hours over volts
+  </pre>
+  <p data-pid="cd2e69">Store technique: <b>a store must hold the day’s load times the days of cover, over the usable share; its amp hours are that energy over its voltage.</b> A store that can be drawn deeper, with a usable share of four fifths, needs only 11,250 watt hours for the same cover. The panels must also refill the store after the gap, so a system with long cover often gets a larger array than footing 1 alone asks for.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·elec3.2.1</span><span class="ph understand">understand</span>How is a store’s size found from the load, the days of cover and the usable share, and how are its amp hours read from that?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17elec33">
+  <h2 class="sthead"><span class="stno">17elec33</span>A Battery That Holds Less Each Year</h2>
+  <p data-pid="45e2f9">Claire’s electric bike battery held 500 Wh when new. After 300 charges it holds 470 Wh. Every battery holds less as it is used and as it sits, and a pack is usually retired when it falls to 80 percent of new.</p>
+  <p data-pid="d05bca">From here on, a battery’s <i>health</i> is its capacity now over its capacity new. Claire’s is 470 over 500, 94 percent. Charging wears it in steps; if each charge takes the same amount, health falls in a straight line against charges, and two readings fix the line as 17h4 found two readings fix a line.</p>
+  <pre class="lines" data-k="ember" data-label="this page: wear by charges">
+\tfrac{470}{500} = 0.94 @@ health after 300 charges
+\tfrac{0.06}{300} = 0.0002 \text{ a charge} @@ a straight line from new
+\htmlClass{new}{\tfrac{0.20}{0.0002} = 1000 \text{ charges}} @@ down to 80 percent
+  </pre>
+  <p data-pid="54153d">A battery left on a shelf also fades, fast at first and then slower: the loss often grows as the square root of the time. A pack that loses 4 percent in its first year loses 4√t percent in t years, so it reaches 20 percent when √t = 5, at 25 years. On a log-log plot that loss is a straight line of slope one half (17then1), and that is how such a fit is tested.</p>
+<div class="eqline c6" data-tex="4\sqrt{t} = 20 \Rightarrow t = 25"></div>
+  <p data-pid="8880bb">Health technique: <b>health is capacity now over capacity new; fit its fall against charges with a line and against time with a square root, test the fit with a third reading, and read off when it reaches the retiring line.</b> A station that swaps empty packs for full ones checks each pack’s health as it comes in and takes the worn ones out of the pool.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·elec3.3.1</span><span class="ph understand">understand</span>What is a battery’s health, and how do a straight-line fit and a square-root fit each predict when it will be retired?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17elec34">
+  <h2 class="sthead"><span class="stno">17elec34</span>Minutes on a Battery, Seconds on a Wheel</h2>
+  <p data-pid="8c1414">Jean’s office keeps its server running through a cut with a box of batteries: two 12 volt batteries of 9 amp hours in a row, feeding a 600 W load. Only about four fifths of their energy can be drawn, and the box that turns battery current into mains current keeps about nine tenths.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s run time">
+24 \text{ V} \times 9 \text{ Ah} = 216 \text{ Wh} @@ two in a row: volts add
+216 \times 0.8 \times 0.9 \approx 155 \text{ Wh} @@ usable, after the box
+\htmlClass{new}{\tfrac{155 \text{ Wh}}{600 \text{ W}} \approx 0.26 \text{ h} \approx 15 \text{ min}} @@ energy over load
+  </pre>
+  <p data-pid="3b0e45">A store drawn fast gives less than its label, so the maker’s chart of minutes against load is the better guide at high loads. Run-time technique: <b>the time a store carries a load is its usable energy, after every loss on the way, over the load’s power.</b> Software joined to the box reads how much is left and shuts the server down tidily before it runs out.</p>
+  <p data-pid="f6f469">A large building may instead keep a heavy steel wheel spinning, joined to a machine that is a motor while the mains is on and a generator when it fails, until a diesel engine starts. Take the wheel’s mass as sitting in its rim, 600 kg at radius 0.5 m, turning 50 times a second. Every bit of the rim moves at the rim’s speed, so the rim’s energy of motion is 13mech43’s half the mass times the speed squared.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a spinning rim">
+v = 2\pi \times 0.5 \times 50 \approx 157 \text{ m/s} @@ one circumference a turn
+\tfrac12 \times 600 \times 157^2 \approx 7.4 \text{ MJ} @@ energy of motion
+\text{down to half speed: } \tfrac34 \times 7.4 \approx 5.5 \text{ MJ} @@ speed squared: a quarter stays
+\htmlClass{new}{\tfrac{5.5 \text{ MJ}}{500 \text{ kW}} = 11 \text{ s}} @@ enough for the diesel to start
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·elec3.4.1</span><span class="ph understand">understand</span>How is the time a store carries a load found, and why does a spinning wheel slowed to half speed give up three quarters of its energy?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17elec35">
+  <h2 class="sthead"><span class="stno">17elec35</span>A Lake Pumped Uphill</h2>
+  <p data-pid="572245">A pair of lakes in the mountains is joined by a tunnel through a power house, the upper lake 300 m above the lower. At night, when power is cheap, machines pump water up; in the evening peak the water runs back down through the same machines as turbines. The owners want 250 MW for 6 hours.</p>
+  <p data-pid="295309">Lifting a mass by a height takes its mass times g times the height (13mech3), and a cubic metre of water is 1,000 kg. The turbines give back about nine tenths of that as electricity, and pumping and generating together give back about four fifths of what the pumps used.</p>
+  <pre class="lines" data-k="ember" data-label="this page: sizing the upper lake">
+250 \text{ MW} \times 6 \text{ h} = 1500 \text{ MWh} @@ the energy wanted
+= 5.4 \times 10^{12} \text{ J} @@ a MWh is 3.6 × 10⁹ J
+V = \tfrac{5.4 \times 10^{12}}{1000 \times 9.8 \times 300 \times 0.9} @@ energy of height, kept share
+\htmlClass{new}{V \approx 2.0 \times 10^{6} \text{ m}^3} @@ two million cubic metres
+\text{bought at night: } \tfrac{1500}{0.8} \approx 1900 \text{ MWh} @@ the round trip
+  </pre>
+  <p data-pid="f71fa3">Lifted-store technique: <b>a lake stores its water’s mass times g times the height of the drop; its volume is the energy wanted over the water’s mass per cubic metre, g, the height and the turbines’ kept share, and the energy bought to fill it is the energy sold over the round-trip share.</b> A higher drop needs a smaller lake for the same energy, which is why sites are chosen for height first.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·elec3.5.1</span><span class="ph understand">understand</span>How is the upper lake’s volume found from the power and hours wanted, and what does the round-trip share add?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17elec36">
+  <h2 class="sthead"><span class="stno">17elec36</span>The Sun’s Share of the Hot Water</h2>
+  <p data-pid="0d1b26">Mike’s household uses 150 litres of hot water a day, heated from 15 °C to 50 °C. By 11chem3’s heat in proportion to mass and to the rise, that takes 150 × 4.19 × 35 kJ, about 22 MJ or 6.1 kWh a day. He has 4 m² of collector on his roof.</p>
+  <p data-pid="d7917e">A collector loses heat to the air, more as its water runs hotter than the air and less as the sun shines stronger. Its maker tests it and prints a straight line: its efficiency falls from a top value as the temperature difference over the sunshine grows. From here on, that line is the collector’s <i>loss line</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s collector, two days">
+\eta = 0.75 - 4\,\tfrac{T_{\text{in}} - T_{\text{air}}}{G} @@ the loss line; G in W/m²
+\text{summer: } 0.75 - 4 \times \tfrac{20}{800} = 0.65 @@ warm air, strong sun
+\htmlClass{new}{\text{winter: } 0.75 - 4 \times \tfrac{35}{400} = 0.40} @@ cold air, weak sun
+  </pre>
+  <p data-pid="b27da0">Through the year, add up each season’s heat from the sun, never counting more than the need, and divide by the year’s need.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>season</th><th>sun on 1 m², a day</th><th>efficiency</th><th>heat a day</th><th>counted</th></tr>
+    <tr><th>winter</th><td>2.5 kWh</td><td>0.40</td><td>4.0 kWh</td><td>4.0</td></tr>
+    <tr><th>spring</th><td>5 kWh</td><td>0.55</td><td>11 kWh</td><td>6.1</td></tr>
+    <tr><th>summer</th><td>7 kWh</td><td>0.65</td><td>18.2 kWh</td><td>6.1</td></tr>
+    <tr><th>autumn</th><td>4 kWh</td><td>0.50</td><td>8.0 kWh</td><td>6.1</td></tr>
+  </table></div>
+  <p data-pid="354ced">The sun gives 22.3 of the 24.4 kWh of an average day across the four seasons: a share of about 0.91. Sun-share technique: <b>read the collector’s efficiency off its loss line for each season’s temperatures and sunshine, take the heat it gives up to the need, and divide the year’s total by the year’s need.</b> Doubling the collector raises only the winter row, so the share grows far less than the cost.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·elec3.6.1</span><span class="ph understand">understand</span>How does a collector’s loss line give its efficiency, and how is the sun’s share of a year’s hot water found from it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17elec37">
+  <h2 class="sthead"><span class="stno">17elec37</span>Panels for a Satellite’s Last Year</h2>
+  <p data-pid="b408fe">Evita sizes the panels for a satellite in low orbit that needs 1,500 W at all times. It spends 35 percent of each orbit in the Earth’s shadow, and its batteries give back four fifths of what they take. So in sunlight the panels must run the load and refill the batteries for the shadow.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s satellite">
+P = 1500\big(1 + \tfrac{0.35/0.65}{0.8}\big) \approx 2510 \text{ W} @@ load, plus refill for the shadow
+1361 \times 0.30 \approx 408 \text{ W/m}^2 @@ sunlight near Earth, cell share
+0.975^{10} \approx 0.78 @@ fading 2.5 percent a year, 10 years (17j)
+\htmlClass{new}{A = \tfrac{2510}{408 \times 0.9 \times 0.78} \approx 8.8 \text{ m}^2} @@ worst sun angle keeps 0.9
+  </pre>
+  <p data-pid="a7c79b">Sunlight spreads over a sphere’s area, 4πr² (8phys4), so at a distance from the Sun r times the Earth’s it is 1/r² as strong. Mars is about 1.52 times as far: 1/1.52² ≈ 0.43, and the same satellite there needs 8.8 / 0.43, about 20 m². The share kept at the panel’s worst angle to the Sun comes from a table here; rung 21’s angles give its rule.</p>
+  <p data-pid="303a17">Last-year technique: <b>a spacecraft’s panel area is its sunlit power, the load plus the refill for the shadow over the batteries’ round trip, over the sunlight at its distance times the cells’ share, the worst sun-angle share and the fading factor of its last year.</b> Sized for its first year, the satellite would fall short of power in its last.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·elec3.7.1</span><span class="ph understand">understand</span>What goes into a spacecraft’s sunlit power, and why are its panels sized for the last year and for its distance from the Sun?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17elec38">
+  <h2 class="sthead"><span class="stno">17elec38</span>Moves to Watch Out For</h2>
+  <p data-pid="e5c8ab">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{array} = \text{load} / \text{sun hours}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the kept share is left out, so the array comes up short every day (17elec31)
+\text{size on the year’s average sun}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works in summer and runs short in the month with least sun (17elec31)
+\text{Ah} = \text{a day’s Wh} / \text{volts}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the days of cover and the usable share are left out (17elec32)
+\text{half speed keeps half the energy}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; energy goes as speed squared, so half speed keeps a quarter (17elec34)
+\text{twice as far, half the sunlight}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; sunlight falls as one over the distance squared: a quarter (17elec37)
+\text{ten years at 2.5\% is 25\% lost}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; fading multiplies by a factor each year, it does not subtract (17elec37)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·elec3.8.1</span><span class="ph understand">understand</span>Which move above forgets that a store may not be drawn empty, and which footing puts it right?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·elec3.9.1</span><span class="tagq">do</span>Size an array and a battery bank for a load and a place of your choosing, working the month with the least sun, and say how much larger the array must be to refill the store after its days of cover.</div>
+  <div class="chq"><span class="chid">17·elec3.9.2</span><span class="tagq">make</span>Make up a battery’s readings of capacity over time that a square-root fit matches and a straight-line fit does not, and show how a log-log plot tells them apart.</div>
+  <div class="chq"><span class="chid">17·elec3.9.3</span><span class="tagq">converse</span>A store sized for days of cover always lasts that long. Decide whether a store that lasts that long must have been sized that way, and say what else could make it last.</div>
+  <div class="chq"><span class="chid">17·elec3.9.4</span><span class="tagq">edge</span>Say what the loss line of a collector predicts when its water is so hot that the efficiency reaches zero, and what the collector’s temperature then does.</div>
+  <div class="chq"><span class="chid">17·elec3.9.5</span><span class="tagq">open</span>Lakes pumped uphill, batteries and spinning wheels all store energy for later. Say what you would compare to decide which suits a gap of seconds, of hours and of weeks, and which comparison you cannot yet make.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17mech6.html">← 17·mech6 · how much water can the air hold?</a><a href="r17cvl.html">17·cvl · how big must a reservoir be, and how long will it last? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="3a52a2">The sun hours are <b>peak sun hours</b>, the kept share is the <b>derating factor</b> or <b>performance ratio</b>, and the yield per watt is the <b>panel generation factor</b>; label watts are <b>watts peak</b> (Wp, kWp). Panels on frames make up a <b>photovoltaic mounting system</b>, and the whole set is a <b>photovoltaic system</b> or, on a house, <b>rooftop solar power</b>. Days of cover are <b>days of autonomy</b> and the usable share is the <b>depth of discharge</b>. Health is <b>state of health</b> (SoH); fading in use is <b>cycle ageing</b> and on the shelf <b>calendar ageing</b>; swapping packs at a station is <b>battery swapping</b>. The box of batteries is an <b>uninterruptible power supply</b> (UPS); the loss when drawn fast is <b>Peukert’s law</b>; programs that watch a UPS include <b>apcupsd</b> and <b>Network UPS Tools</b>. The spinning wheel with a diesel is a <b>diesel rotary uninterruptible power supply</b> and the wheel a <b>flywheel</b>. The lakes are <b>pumped-storage hydroelectricity</b>, and their kept share over the cycle is the <b>round-trip efficiency</b>; a channel that carries water to a power house is a <b>power canal</b>. The loss line is the collector’s <b>efficiency curve</b>, its zero is the <b>stagnation temperature</b>, the sun’s share is the <b>solar fraction</b> or <b>solar savings fraction</b>, and a system that also heats the house is a <b>solar combisystem</b>. A satellite’s panels are <b>solar panels on spacecraft</b>, sized at <b>end of life</b>; sunlight near the Earth is the <b>solar constant</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="7e8d09">Daryl Chapin, Calvin Fuller and Gerald Pearson made the first practical silicon solar cell at Bell Labs in 1954, and Vanguard 1, launched in 1958, was the first satellite to run on sunlight. The first pumped-storage plants were built in Italy and Switzerland in the 1890s. Clarence Kemp patented a sold solar water heater, the Climax, in 1891. Hoyt Hottel and Austin Whillier gave the collector’s loss line in the 1950s, and Richard Bliss extended it in 1959. Wilhelm Peukert described the loss of a battery drawn fast in 1897.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

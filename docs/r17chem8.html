@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·chem8 · How Much Is Left After Each Stage of Loss?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17chem7.html">← 17·chem7 how much faster does a hotter reaction go?</a><a href="r17chem9.html">next: 17·chem9 which plot turns a curve into a straight line? →</a></p>
+  <div class="tags"><span class="tag chem">17·chem8 · chemistry</span></div>
+  <h1>How Much Is Left After Each Stage of Loss?</h1>
+  <p data-pid="264982">How much is left after each stage of loss? Water poured through a sand bed, then a clay pot, loses most of its germs at each stage. A pollutant carried through a wall of iron filings in the ground loses half in each fixed stretch. In every case each stage removes a fixed share of what reaches it, so what is left is the start times a factor for each stage, and many stages make a power: 17j1’s equal steps, equal factors. Logs turn those factors into steps that add (17c). This page rates filters by the logs of what they remove, sizes a wall in the ground by counting half-lives, sizes a wetland by a log of how much must go, and works out how much of a fertiliser’s nitrogen escapes as gas from the acid scale of 17·chem.</p>
+  <p class="gesture" data-pid="b1d8d7">Ask what share each stage leaves. Write what is left as the start times that share once per stage, and take a log: the stages now add. To meet a limit, take the log of start over limit and divide by the log one stage removes; that is how many stages, or half-lives, or how much area, the job needs.</p>
+</header>
+
+<section class="class step" data-step="17chem81">
+  <h2 class="sthead"><span class="stno">17chem81</span>Logs of Removal Add Up Stage by Stage</h2>
+  <p data-pid="f04a07">Evita’s village takes its water from a river. A count of one kind of gut bacteria finds 50,000 in each 100 mL. The water runs through a coarse gravel bed, then a slow sand bed, then into each house’s clay pot filter. Tests on each stage alone show what share of bacteria it lets through.</p>
+  <p data-pid="fb18cf">From here on, a stage’s <i>log removal</i> is the base-ten log of the count going in over the count coming out. A stage that lets one in a hundred through scores 2; one that lets through one in ten scores 1. Stages in a row multiply the share let through, so by the log-of-a-product technique for log₁₀ (17c, 17g) their log removals add.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s three stages">
+\text{gravel } 0.5,\ \text{sand } 2,\ \text{pot } 2 @@ each stage tested alone
+0.5 + 2 + 2 = 4.5 @@ the logs add
+\tfrac{50\,000}{10^{4.5}} \approx 1.6 \text{ per } 100\ \text{mL} @@ what comes out
+\htmlClass{new}{4.5 \ge 4} @@ the target for bacteria is met
+  </pre>
+  <p data-pid="b8f474">Log-removal technique: <b>rate each stage of a filter train by the base-ten log of the count in over the count out, add the stages’ logs to rate the train, and compare the sum with the total the water needs; when the stage scores are not each sure, the shortfall is made up by another stage, not by hoping.</b> The same sums rate a pocket filter bottle or a cloth bag. A stage that scores 0.3 removes half, not a third: 10^0.3 ≈ 2.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·chem8.1.1</span><span class="ph understand">understand</span>How is a single filter stage rated by a log, and why do the ratings of stages in a row add?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17chem82">
+  <h2 class="sthead"><span class="stno">17chem82</span>How Thick a Wall in the Ground</h2>
+  <p data-pid="6fa62f">Randy’s firm cleans groundwater under an old dry cleaner’s yard. A solvent, trichloroethene, drifts with the groundwater at about 0.3 m a day, at 1000 micrograms a litre, and the limit is 5. The plan is a trench across its path, filled with iron filings: as the water seeps through, the iron breaks the solvent down, first order, with a half-life of about four hours.</p>
+  <p data-pid="f24ee1">The water spends time in the wall equal to its thickness over its speed. Each half-life it spends there halves the solvent (17chem5). So the job comes down to counting halvings. From here on, the <i>halvings needed</i> are the base-two log of the start over the limit (17g’s log to any base).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the wall under Randy’s yard">
+\log_2 \tfrac{1000}{5} = \tfrac{\ln 200}{\ln 2} \approx 7.64 @@ halvings needed (17h1)
+7.64 \times 4\ \text{h} \approx 30.6\ \text{h} \approx 1.27\ \text{days} @@ time the water must stay
+0.3\ \tfrac{\text{m}}{\text{day}} \times 1.27\ \text{days} \approx 0.38\ \text{m} @@ thickness = speed × time
+\htmlClass{new}{\times 2 \Rightarrow \text{about } 0.8\ \text{m}} @@ doubled, for safety
+  </pre>
+  <p data-pid="61af59">Wall technique: <b>the thickness of a wall that breaks a pollutant down at first order is the speed of the groundwater times the half-life times the number of halvings needed, the base-two log of the incoming level over the limit.</b> The speed matters as much as the chemistry: double the speed and the wall must be twice as thick. Water drawn from a well beside a river passes through the riverbank’s sand on the way, and the same count of halvings says how far the well must sit from the bank.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·chem8.2.1</span><span class="ph understand">understand</span>How is the thickness of a wall that breaks a pollutant down found from the groundwater speed and the half-life?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17chem83">
+  <h2 class="sthead"><span class="stno">17chem83</span>How Big a Wetland</h2>
+  <p data-pid="6bafb3">Joy’s small town sends its sewage, after settling, through a shallow bed of gravel planted with reeds. The water moves slowly across it. Bacteria on the roots eat the dissolved waste, and the more waste there is, the faster they eat. The water comes in at 150 milligrams of waste per litre, at 200 m³ a day, and must leave at 20. But even clean water leaving such a bed carries about 6, shed by the plants themselves.</p>
+  <p data-pid="a394d5">From here on, the <i>floor</i> is the level the bed never gets below, and the <i>excess</i> is the level less the floor. Measured beds show that, as the water passes each further square metre, the excess falls in proportion to itself. So the excess against the area crossed is 17f’s proportional-slope, with minus k/Q for the rate, where Q is the flow and k is the bed’s rate constant in metres a day.</p>
+  <pre class="lines" data-k="ember" data-label="this page: sizing Joy’s wetland">
+\tfrac{du}{dA} = -\tfrac{k}{Q}\,u \Rightarrow u = u_{\text{in}}\, e^{-kA/Q} @@ proportional-slope (17f)
+A = \tfrac{Q}{k}\ln\tfrac{C_{\text{in}} - C^*}{C_{\text{out}} - C^*} @@ take ln and solve (17h2)
+\tfrac{200}{0.1}\,\ln\tfrac{150 - 6}{20 - 6} = 2000 \ln 10.3 @@ k = 0.1 m a day
+\htmlClass{new}{A \approx 4700\ \text{m}^2} @@ about two thirds of a football pitch
+  </pre>
+  <p data-pid="5784fa">Wetland technique: <b>the area a bed needs is the flow over its rate constant times the natural log of the incoming excess over the outgoing excess, each excess measured above the level the bed never gets below.</b> The floor matters most when the target is close to it: a target of 8 here needs ln(144/2), about 4.3, nearly twice the area. A pond with no plants, or a tank stirred with air, is sized the same way by time instead of area: the time the water stays is its volume over its flow.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·chem8.3.1</span><span class="ph understand">understand</span>How is the area of a treatment wetland worked out, and why does the level it never gets below matter?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17chem84">
+  <h2 class="sthead"><span class="stno">17chem84</span>Nitrogen That Escapes as Gas</h2>
+  <p data-pid="bb0d45">Claire spreads urea on her wheat in spring. Urea is the cheapest way to buy nitrogen, but in the soil a common enzyme splits it into ammonium and carbonate. Around each granule the soil turns alkaline, often near pH 9 for a few days. There ammonium gives up a hydrogen ion and becomes ammonia gas, which escapes into the air and is lost to the crop.</p>
+  <p data-pid="756ec9">Ammonium is a weak acid, and ammonia its conjugate base, with pKₐ about 9.25 at 25 °C. The buffer equation of 17chem2 gives the ratio of the two forms at any pH. From here on, the <i>gas share</i> is the share of the total that is ammonia.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the gas share around a granule">
+\log_{10}\tfrac{[\text{NH}_3]}{[\text{NH}_4^+]} = \text{pH} - \text{p}K_a @@ buffer-equation (17chem2)
+\text{share} = \tfrac{1}{1 + 10^{\,\text{p}K_a - \text{pH}}} @@ divide through by [NH₃]
+\text{pH } 7:\ \tfrac{1}{1 + 10^{2.25}} \approx 0.006 @@ ordinary soil
+\text{pH } 8:\ \approx 0.05 @@ 
+\htmlClass{new}{\text{pH } 9:\ \tfrac{1}{1 + 10^{0.25}} \approx 0.36} @@ beside the granule
+  </pre>
+  <p data-pid="fb45f6">Gas-share technique: <b>the share of a weak base present as its escaping form is one over one plus ten to the power pKₐ less pH; well below the pKₐ it grows tenfold for each unit of pH, and it reaches a half at the pKₐ.</b> So the loss is set by the few days the soil around the granule stays alkaline. Claire cuts it by working the urea into the soil, or spreading it just before rain, so the ammonium is held by the soil before it can turn to gas.</p>
+  <p data-pid="82f701">The same release is used to measure the soil’s own store. A soil test heats a moist sample with a strong base in a sealed jar; the ammonium given off as gas is caught in a dish of dilute acid, and the acid left is titrated (17chem3). The more nitrogen the soil releases this way, the less fertiliser the field needs.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·chem8.4.1</span><span class="ph understand">understand</span>How does the pH beside a fertiliser granule set the share of nitrogen that escapes as gas, and how does that share change with each unit of pH?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17chem85">
+  <h2 class="sthead"><span class="stno">17chem85</span>Moves to Watch Out For</h2>
+  <p data-pid="2bb4a5">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+99\% \text{ then } 99\% = 1.98\ \text{logs}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; two stages of 2 logs each make 4 logs: the logs add, not the shares (17chem81)
+\text{log removal } 1 \Rightarrow \text{a tenth removed}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a log removal of 1 lets a tenth through and removes nine tenths (17chem81)
+\text{wall thickness} \propto \text{start over limit}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; thickness grows with the log of start over limit, by counting halvings (17chem82)
+A = \tfrac{Q}{k}\ln\tfrac{C_{\text{in}}}{C_{\text{out}}}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; leaving out the level the bed never gets below makes the bed far too small near the target (17chem83)
+\text{gas share at pH } 9 \approx \text{twice that at } 8\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; well below the pKₐ the share grows about tenfold per unit of pH, and still about sevenfold just under it (17chem84)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·chem8.5.1</span><span class="ph understand">understand</span>Which move above adds the shares removed instead of the logs, and what does the log-removal footing say a train scores?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·chem8.6.1</span><span class="tagq">do</span>Choose a filter train of your own from three stages with log removals you are given, and find the count left from a starting count of your own, and the extra log removal needed to meet a stricter target.</div>
+  <div class="chq"><span class="chid">17·chem8.6.2</span><span class="tagq">make</span>Make a wetland problem of your own in which leaving out the floor gives an area that is too small by more than half, and say what about your numbers makes it so.</div>
+  <div class="chq"><span class="chid">17·chem8.6.3</span><span class="tagq">converse</span>Stages in a row add their log removals. Decide whether a train with a given total log removal must be made of stages that each remove a fixed share, and give a stage whose removal depends on what reaches it.</div>
+  <div class="chq"><span class="chid">17·chem8.6.4</span><span class="tagq">edge</span>Say what the wall technique gives when the limit is above the incoming level, and when the limit is zero, and what each answer means for the wall.</div>
+  <div class="chq"><span class="chid">17·chem8.6.5</span><span class="tagq">open</span>A filter stage tested in a lab scores one log removal, and in a village, used by tired people over months, often scores less. Say what a fair test of a stage in use would measure, and how its score could be built into the sum for a train.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17chem7.html">← 17·chem7 · how much faster does a hotter reaction go?</a><a href="r17chem9.html">17·chem9 · which plot turns a curve into a straight line? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="1643b8">The log removal is the <b>log reduction value</b> (LRV). Filters rated this way include the <b>ceramic water filter</b>, the <b>slow sand filter</b>, the <b>roughing filter</b>, pocket filters such as the <b>LifeSaver bottle</b> and those made by <b>Katadyn</b>, the cloth <b>Millbank bag</b>, and the <b>lava filter</b>. A wall in the ground is a <b>permeable reactive barrier</b>, usually of <b>zero-valent iron</b>; drawing a well’s water through a riverbank is <b>bank filtration</b>, and the <b>Sono arsenic filter</b> uses iron in a household pot. A planted bed is a <b>constructed wetland</b>; the floor is the <b>background concentration</b> C*, and the sizing rule is the <b>k-C* model</b>. Related systems are the <b>facultative lagoon</b>, <b>floating reedbeds</b>, the <b>Living Machine</b> and <b>extended aeration</b>. Ammonia lost from urea is <b>ammonia volatilization from urea</b>, the enzyme is <b>urease</b>, and the soil test is the <b>Illinois Soil Nitrogen Test</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="d51b92">Slow sand filtration was set up for a whole city by James Simpson in London in 1829. Ceramic pot filters were spread widely by Fernando Mazariegos in Guatemala from 1981 and by the group Potters for Peace. Robert Gillham and colleagues at the University of Waterloo developed iron reactive barriers around 1990. Robert Kadlec and Robert Knight set out the k-C* model in their 1996 book on treatment wetlands. Abul Hussam developed the Sono filter in the early 2000s. Richard Mulvaney, Saeed Khan and colleagues published the Illinois Soil Nitrogen Test in 2001.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

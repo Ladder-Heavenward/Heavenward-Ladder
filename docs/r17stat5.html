@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·stat5 · How Long Is the Long Tail?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17stat4.html">← 17·stat4 does it fall off by the same share each step?</a><a href="r17stat6.html">next: 17·stat6 how many are there when you can only see some? →</a></p>
+  <div class="tags"><span class="tag stat">17·stat5 · statistics</span></div>
+  <h1>How Long Is the Long Tail?</h1>
+  <p data-pid="20da9d">How long is the long tail? Count the trees of each kind in a wood, the craters of each size on the Moon, the households in each band of income, or the people in each town of a region: a few are big and many are small, and the small ones trail off in a long tail. This page ranks kinds by count on 17h5’s log ruler and reads how many kinds and how evenly they share, counts craters at least each size on log paper (17then1), finds a median inside a band of incomes by assuming a power inside the band, and estimates the power of a tail by 14stat’s most likely guess instead of a straight line drawn by eye.</p>
+  <p class="gesture" data-pid="f14ce7">A power law is straight on log paper, with the power for its slope. Use that to read shapes and to fill in between band edges. But to measure the power of a tail, write the chance of the readings as a function of the power, take logs, and set the slope to 0; then check the answer from several starting points and against a rival shape.</p>
+</header>
+
+<section class="class step" data-step="17stat51">
+  <h2 class="sthead"><span class="stno">17stat51</span>Kinds Ranked by Count</h2>
+  <p data-pid="e3abdb">Claire counts the trees in two woods. Wood A has 8 kinds, numbering 300, 60, 20, 10, 5, 3, 1 and 1. Wood B has 6 kinds, numbering 70, 60, 50, 45, 40 and 35. Which wood is richer, and which more even?</p>
+  <p data-pid="b61f23">From here on, a <i>rank plot</i> lays the kinds out from commonest to rarest and plots the log of each count above its rank, on 17h5’s log ruler. Its length is the number of kinds; its fall from first to last, per rank, is how steeply the commonest kinds dominate.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the two woods, log base 10">
+\text{A: } 2.48,\ 1.78,\ 1.30,\ 1.00,\ 0.70,\ 0.48,\ 0,\ 0 @@ 8 kinds
+\text{B: } 1.85,\ 1.78,\ 1.70,\ 1.65,\ 1.60,\ 1.54 @@ 6 kinds
+\text{A falls } \tfrac{2.48}{7} \approx 0.35 \text{ per rank} @@ 
+\htmlClass{new}{\text{B falls } \tfrac{0.30}{5} \approx 0.06 \text{ per rank}} @@ B is far more even
+  </pre>
+  <p data-pid="015f12">Rank-plot technique: <b>sort the kinds by count and plot the log of each count against its rank; the length of the curve is the number of kinds, and the steeper its fall, the more a few kinds dominate and the less even the sharing.</b> Wood A is richer and less even; wood B poorer and more even. 17then6 boils both readings into one number; the rank plot keeps them apart.</p>
+  <p data-pid="785f43">The tail of the plot grows with the count: every extra tree may bring a kind seen once. So compare woods only from counts of the same size, or from equal areas searched.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·stat5.1.1</span><span class="ph understand">understand</span>What do the length and the steepness of a rank plot each say about how kinds share a place, and why must the counts compared be of the same size?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17stat52">
+  <h2 class="sthead"><span class="stno">17stat52</span>Counting Craters by Size</h2>
+  <p data-pid="fda2c7">Jean studies a photograph of a patch of the Moon 100 km² in area. She counts the craters at least 1 km across, at least 2 km, at least 4 km and at least 8 km: 400, 100, 25 and 6. Running totals from the large end (9stat3) smooth out the few large craters, which a bin of their own would leave to luck.</p>
+  <pre class="lines" data-k="ember" data-label="this page: craters at least D km across, per km²">
+N(\ge 1) = 4,\ N(\ge 2) = 1,\ N(\ge 4) = 0.25 @@ 
+\tfrac{\ln 0.25 - \ln 1}{\ln 4 - \ln 2} = -2 @@ slope on log paper (17then1)
+\htmlClass{new}{N(\ge D) \approx 4\,D^{-2} \text{ per km}^2} @@ and N(≥ 8) = 0.06 fits
+  </pre>
+  <p data-pid="2e906c">A second patch gives 1, 0.25 and 0.06 per km² at 1, 2 and 4 km: the same slope, a quarter of the height. The sizes are shared the same way, and there are a quarter as many of each. If craters land at a steady rate, the second surface has been open to them about a quarter as long: it is younger.</p>
+  <p data-pid="2ff183">Size-count technique: <b>count the objects at least each size per unit area and plot the counts on log paper; the slope reads how sizes are shared, which tells of the process that made them, and the height reads how many per area, which for craters tells how long the surface has been exposed.</b> A slope that flattens at small sizes says small objects were worn away or buried. Turning height into years needs surfaces dated another way.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·stat5.2.1</span><span class="ph understand">understand</span>On a log plot of counts at least each size, what do the slope and the height each read, and why are running totals used instead of bins?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17stat53">
+  <h2 class="sthead"><span class="stno">17stat53</span>A Median Inside a Band</h2>
+  <p data-pid="677bca">A town reports the incomes of its 1,000 households only in bands. 600 earn at least 40 thousand a year and 300 earn at least 60 thousand. The median household, with 500 above it, lies in the band from 40 to 60. Where in the band?</p>
+  <p data-pid="db447a">Spreading the households evenly through the band puts the median a third of the way from 40 to 60, since 100 of the band’s 300 households lie below it. But counts of income fall with size, so more of the band’s households sit near its bottom. Assume instead that the number at least x falls as a power of x inside the band, fitted through the two edges as a straight line on log paper (17h4, 17then1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the median in the band">
+\text{flat: } 40 + 20 \times \tfrac{100}{300} \approx 46.7 @@ households spread evenly
+N(\ge x) = 600\,(x/40)^{-\theta} @@ a power inside the band
+\theta = \tfrac{\ln 2}{\ln 1.5} \approx 1.71 @@ through both edges (17c2)
+600\,(x/40)^{-1.71} = 500 @@ the median
+\htmlClass{new}{x = 40 \times 1.2^{1/1.71} \approx 44.5} @@ thousand a year
+  </pre>
+  <p data-pid="379124">Band-power technique: <b>inside a band of a long-tailed count, assume the number at least x falls as a power of x, fit the power through the counts at the band’s two edges in logs, and solve for the value with the wanted number above it; this places a median or other percentile lower in the band than a flat spread does.</b> The same power gives a value to an open top band with no upper edge. If at least x falls as x to the minus θ from its lower edge m, the band’s mean is θm over θ − 1 when θ is above 1, by 16i2.</p>
+<div class="eqline c6" data-tex="\text{mean of top band} = \tfrac{\theta}{\theta - 1}\,m"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·stat5.3.1</span><span class="ph understand">understand</span>How is a median found inside a band by assuming a power, and why does it sit lower in the band than a flat spread puts it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17stat54">
+  <h2 class="sthead"><span class="stno">17stat54</span>The Most Likely Steepness of a Tail</h2>
+  <p data-pid="f57816">Terry lists the towns of a region with at least 10 thousand people. In thousands they hold 10, 11, 12, 14, 15, 18, 22, 30, 45 and 80. How steep is the tail?</p>
+  <p data-pid="dc5df9">From here on, the <i>tail start</i> x_m is the size from which the tail is modelled, here 10. Model: among towns at least x_m, the share at least x is (x/x_m) to the minus a. That share is 1 less the area so far (15stat4), so the density is its slope with the sign changed: a/x_m times (x/x_m) to the power minus (a + 1). Its area out to forever is 1 when a is above 0, by 16i2.</p>
+  <pre class="lines" data-k="ember" data-label="the most likely power (14stat2)">
+\ln L(a) = n \ln a - n \ln x_m @@ log of a product (17c1)
+\qquad - (a + 1) \textstyle\sum_i \ln \tfrac{x_i}{x_m} @@ 
+\tfrac{n}{a} - \textstyle\sum_i \ln \tfrac{x_i}{x_m} = 0 @@ slope 0 (17b1)
+\htmlClass{new}{\hat a = n \Big/ \textstyle\sum_i \ln \tfrac{x_i}{x_m}} @@ bend − n/a², a top
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s towns">
+\textstyle\sum_i \ln \tfrac{x_i}{10} \approx 7.08 @@ ten towns
+\hat a \approx \tfrac{10}{7.08} \approx 1.41 @@ the share above x falls as x to the −1.41
+1 + \hat a \approx 2.41 @@ the density’s power
+\htmlClass{new}{\tfrac{\hat a}{\sqrt{n}} \approx 0.45} @@ how far to trust it (14stat9)
+  </pre>
+  <p data-pid="3dc55d">Tail-power technique: <b>for readings at least a tail start, model the share at least x as x over the start to the minus a; the most likely a is the number of readings over the sum of the logs of each reading over the start, the density’s power is one more than that, and the estimate is good to about a over the square root of the number of readings.</b> The bend of ln L is − n/a², so 14stat9’s sharpness gives that spread.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·stat5.4.1</span><span class="ph understand">understand</span>How is the most likely power of a tail found from the readings, and how far can it be trusted?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17stat55">
+  <h2 class="sthead"><span class="stno">17stat55</span>Why the Straight Line on Log Paper Misleads</h2>
+  <p data-pid="a5b14e">Plot Terry’s towns as the share at least each size against size, both in logs, and fit 13stat2’s best line. Its slope says something quite different from footing 4.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the same towns, two answers">
+\text{best line on log paper: slope } -1.09 @@ 13stat2
+\text{most likely power: } \hat a \approx 1.41 @@ footing 4
+\htmlClass{new}{\text{only the second uses each town once}} @@ 
+  </pre>
+  <p data-pid="622e9c">The best line assumes separate misses (13stat5). But each point of a running share holds every town above it, so one big town moves many points together. Binned counts are worse: the top bins hold 0 or 1 towns, ln 0 has no value, and a bin of 1, mostly luck, pulls as hard as a full one.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the most likely power from three starts">
+x_m = 10:\ \hat a \approx 1.41 \pm 0.45 @@ ten towns
+x_m = 14:\ \hat a \approx 1.58 \pm 0.60 @@ seven
+\htmlClass{new}{x_m = 22:\ \hat a \approx 1.73 \pm 0.86} @@ four: no clear drift
+  </pre>
+  <p data-pid="b0800a">Below where a tail truly starts, the estimate drifts as the start is raised; above it, it holds steady within its spread. And a rival shape, a reading whose log follows 15stat’s bell, lies nearly straight on log paper over a long range. Fit it by likelihood too and compare the two highest likelihoods (14stat4); how large a gap chance alone can make is rung 30’s question.</p>
+  <p data-pid="a6c3de">Tail-check technique: <b>do not read a tail’s power from a best line on log paper; estimate it by likelihood, recompute it from several tail starts and keep a start above which it holds steady, and compare the power law’s highest likelihood with a rival shape’s before calling the tail a power law.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·stat5.5.1</span><span class="ph understand">understand</span>Why does a best line on log paper mislead about the power of a tail, and what checks should replace it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17stat56">
+  <h2 class="sthead"><span class="stno">17stat56</span>Moves to Watch Out For</h2>
+  <p data-pid="81912b">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{power} = \text{best-line slope on log paper}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the points of a running share are not separate misses; use the most likely power (17stat55)
+\text{median by a flat spread in its band}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; where counts fall with size it sits too high; fit a power through the band edges (17stat53)
+\text{most kinds, so the most even}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the number of kinds is the rank plot’s length; evenness is its steepness (17stat51)
+\text{lower curve, so smaller craters}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the same slope lower down is the same mix of sizes, fewer of each: a younger surface (17stat52)
+\hat a = n \big/ \textstyle\sum \ln x_i\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; each reading is divided by the tail start before its log is taken (17stat54)
+\text{straight on log paper, so a power law}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a bell in the logs can look straight too; compare highest likelihoods (17stat55)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·stat5.6.1</span><span class="ph understand">understand</span>Which move above trusts a straight line on log paper for the power of a tail, and what checks replace it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·stat5.7.1</span><span class="tagq">do</span>Gather the sizes of something with a long tail, such as the lengths of rivers or the sizes of towns, estimate the tail’s power by likelihood from two tail starts, and compare it with the slope of a best line on log paper.</div>
+  <div class="chq"><span class="chid">17·stat5.7.2</span><span class="tagq">make</span>Make up two communities with the same number of kinds and rank plots of different steepness, and two with the same steepness and different lengths.</div>
+  <div class="chq"><span class="chid">17·stat5.7.3</span><span class="tagq">converse</span>A power-law tail is straight on log paper. Decide whether readings that lie close to a straight line on log paper over their whole range must have come from a power law, and give a reason.</div>
+  <div class="chq"><span class="chid">17·stat5.7.4</span><span class="tagq">edge</span>Say what the most likely power becomes when every reading equals the tail start, and what goes wrong with the band power when no household lies above the band’s top edge.</div>
+  <div class="chq"><span class="chid">17·stat5.7.5</span><span class="tagq">open</span>Many tails in nature are claimed to follow power laws. Say what you would need to see before accepting such a claim, and how many readings you would want.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17stat4.html">← 17·stat4 · does it fall off by the same share each step?</a><a href="r17stat6.html">17·stat6 · how many are there when you can only see some? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="fffc83">The rank plot is the <b>rank abundance curve</b>, or <b>Whittaker plot</b>; its length reads <b>species richness</b> and its steepness <b>species evenness</b>. Counts at least each size on log paper make a <b>cumulative size-frequency distribution</b>, and dating a surface by its craters is <b>crater counting</b>. Fitting a power inside an income band is <b>Pareto interpolation</b>, after the <b>Pareto distribution</b>. The power of a tail is its <b>tail index</b> or <b>scaling exponent</b>, the tail start is x<sub>min</sub>, the most likely power is the <b>maximum likelihood estimator</b> of the tail, which, taken over only the largest readings, is the <b>Hill estimator</b>, and the rival shape is the <b>lognormal distribution</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="2ff8d4">Vilfredo Pareto found in 1896 that the number of people with income at least x falls roughly as a power of x. Robert Whittaker set out rank abundance plots for plant communities in 1965. Planetary scientists began dating surfaces by crater counts in the early 1960s, and rocks brought back from the Moon from 1969 tied crater density to years. Bruce Hill gave his estimator of the tail in 1975. Aaron Clauset, Cosma Shalizi and Mark Newman showed in 2009 how often best lines on log paper had misread tails, and set out the checks of footing 5.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

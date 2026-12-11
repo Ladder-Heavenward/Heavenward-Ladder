@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·stat9 · How Fast Does Something Spread Through a Network?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17bio13.html">← 17·bio13 how do you read growth on log paper?</a><a href="r17bio15.html">next: 17·bio15 why do nerves and memory run on logarithms? →</a></p>
+  <div class="tags"><span class="tag stat">17·stat9 · statistics</span></div>
+  <h1>How Fast Does Something Spread Through a Network?</h1>
+  <p data-pid="3c4742">How fast does something spread through a network? A chain message asks each reader to send it on, and within a week it is on thousands of phones. A bad settings file copied overnight knocks out half an office by lunch. A change that phones in a fleet pass to one another reaches the older phones more often than the new ones. Each is a spread from member to member, and each can be read with 17j’s equal steps and equal factors. This page turns early growth and the gap between rounds into the number each member passes it on to, counts back from a curve of failures to its source, finds the shared part that carried it with 11stat1’s ratios, follows every branch of a spread in a small group, reads a steady reach rate off a survey by age with 17then1’s log line, and works out a spread that must ride on a go-between.</p>
+  <p class="gesture" data-pid="48c677">Count the new members reached in each step of time. A steady factor per step means exponential growth (17j); the log of the count is a straight line (17then1), and its slope with the gap between rounds gives the number each one passes on to. Where the spread is finished, count back from the curve, or compare shares in a table; where it never finishes, read the share never reached.</p>
+</header>
+
+<section class="class step" data-step="17stat91">
+  <h2 class="sthead"><span class="stno">17stat91</span>Growth per Day Gives the Number Each One Passes On</h2>
+  <p data-pid="f0640c">Jean starts a chain message that asks each reader to forward it. Early on, the phones newly reached each day run 200, 260, 338, 439. Each day is 1.3 times the one before: equal steps, equal factors, so the count grows as e to the kt (17j), with k = ln 1.3. It doubles every ln 2 / k days.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the chain message">
+k = \ln 1.3 \approx 0.262 \text{ per day} @@ equal factors (17j)
+\htmlClass{new}{\tfrac{\ln 2}{k} \approx 2.6 \text{ days}} @@ the doubling time (17j)
+  </pre>
+  <p data-pid="bb731e">From here on, the <i>pass-on number</i> R is the average number of new phones each reached phone passes the message to, early, while nearly every phone is still unreached. The <i>gap</i> T is the time from a phone getting it to passing it on; here it is about 2 days. If every gap were exactly T, each round would last T and multiply the count by R, so R is the growth over one gap.</p>
+  <p data-pid="c8b974">Gaps are rarely all equal. Today’s new phones come from phones reached s days ago, for every s, each passing on a share g(s) of its R on day s. Put in the steady growth and the count cancels. If a phone passes on at a steady chance per day, g falls as an exponential, and the improper integral (16i) gives a smaller R.</p>
+  <pre class="lines" data-k="ember" data-label="this page: gaps spread at a steady chance">
+n(t) = R\int_0^\infty n(t-s)\,g(s)\,ds @@ every new phone has a source
+1 = R\int_0^\infty g(s)\,e^{-ks}\,ds @@ put in steady growth, divide by n(t)
+g(s) = \tfrac1T e^{-s/T}:\ \int = \tfrac{1}{1 + kT} @@ 16i
+\text{same gaps: } R = e^{kT} \approx 1.69 @@ T = 2 days
+\htmlClass{new}{\text{spread gaps: } R = 1 + kT \approx 1.52} @@ the same growth
+  </pre>
+  <p data-pid="9e090f">Pass-on technique: <b>a spread that grows by a steady factor early on has a growth constant k and doubles every ln 2 over k; with a mean gap T between being reached and passing on, the pass-on number is e to the kT when every gap is the same and 1 + kT when gaps are spread at a steady chance, and a gap spread between those lies between.</b> Fast growth can come from a large R or from a short gap, and the count alone cannot tell which: the gap must be measured too.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·stat9.1.1</span><span class="ph understand">understand</span>How do the growth constant and the gap between rounds give the pass-on number, and why does the shape of the gap matter?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17stat92">
+  <h2 class="sthead"><span class="stno">17stat92</span>Counting Back From the Peak</h2>
+  <p data-pid="fd744b">Mike runs a network of 120 office machines. One morning they start failing. A machine that receives a bad settings file fails between 3 and 9 hours later, most often near 6. From here on, that wait is the <i>delay</i>. He counts the failures in each hour.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>hour</th><th>11:00</th><th>12:00</th><th>13:00</th><th>14:00</th><th>15:00</th></tr>
+    <tr><th>failures</th><td>3</td><td>10</td><td>19</td><td>12</td><td>6</td></tr>
+  </table></div>
+  <p data-pid="4ec6cb">The curve is one hump, about as wide as the spread of the delay. That is the mark of one source reaching many machines at nearly one time. A file passed from machine to machine would give humps one gap apart, each bigger than the last, as in footing 1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: when did the file arrive?">
+15{:}00 - 9 \text{ h} = 6{:}00 @@ no earlier: the last failure, less the longest delay
+11{:}00 - 3 \text{ h} = 8{:}00 @@ no later: the first failure, less the shortest
+\htmlClass{new}{13{:}00 - 6 \text{ h} = 7{:}00} @@ the peak, less the middle delay
+  </pre>
+  <p data-pid="a1e6e9">The nightly sync ran at 7:00. Count-back technique: <b>when one source reaches many at once, new failures per hour form a single hump about as wide as the spread of the delay; the source lies between the last failure less the longest delay and the first failure less the shortest, and is best placed at the peak less the middle delay.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·stat9.2.1</span><span class="ph understand">understand</span>How does a single hump of failures fix the window in which its source acted, and how does a chain from member to member look different?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17stat93">
+  <h2 class="sthead"><span class="stno">17stat93</span>A Table That Finds the Shared Part</h2>
+  <p data-pid="49b3b4">The sync ran at 7:00, but so did two other jobs. Of Mike’s 120 machines, 50 failed. For each job he splits the machines into those that ran it and those that did not, and counts failures in each. From here on, a group’s <i>hit share</i> is its failures over its machines.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>job</th><th>ran it: failed</th><th>hit share</th><th>did not: failed</th><th>hit share</th><th>ratio</th></tr>
+    <tr><th>sync tool</th><td>45 of 60</td><td>0.75</td><td>5 of 60</td><td>0.08</td><td>9</td></tr>
+    <tr><th>mail add-on</th><td>36 of 80</td><td>0.45</td><td>14 of 40</td><td>0.35</td><td>1.3</td></tr>
+    <tr><th>print driver</th><td>22 of 50</td><td>0.44</td><td>28 of 70</td><td>0.40</td><td>1.1</td></tr>
+  </table></div>
+  <p data-pid="79c126">Each ratio is 11stat1’s risk ratio. The mail add-on ran on more failed machines than the sync did not, yet its ratio is near 1: it ran on most machines, failed or not. The sync tool’s ratio is 9, and it covers 45 of the 50 failures. The other 5 need their own explanation, and footing 4 gives one.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the share lost for good">
+\tfrac{4}{50} = 0.08 @@ 4 failed machines could not be restored
+\htmlClass{new}{\text{not } \tfrac{4}{120}} @@ counted over the hits, not over all
+  </pre>
+  <p data-pid="68cefe">Shared-part technique: <b>for each shared part, compare the hit share among the members that used it with the hit share among those that did not; the part with the largest ratio, which also covers most of the hits, is the likely carrier, and the share of hits that end in a total loss is counted over the hits alone.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·stat9.3.1</span><span class="ph understand">understand</span>How does a table of hit shares pick out the shared part that carried a spread, and why is the most used part not always it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17stat94">
+  <h2 class="sthead"><span class="stno">17stat94</span>Escape Round by Round in a Small Group</h2>
+  <p data-pid="95afe3">Mike’s offices hold three machines each on one shared drive. One machine gets the file first. In each round, every machine that has just got it tries to copy it to every clear machine in the office, and then stops passing it. Each try works with chance p = 0.4 and misses with q = 0.6, and tries do not affect each other.</p>
+  <p data-pid="1ddfab">A clear machine stays clear in a round only if every try at it misses: q times itself once for each machine passing that round (5stat4). So it is caught with chance 1 less q to that power. Follow every branch and multiply the chances along it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one office, from one machine">
+q^2 = 0.36 @@ both escape: it stops at one
+2pq \cdot q = 0.288 @@ one caught, the last escapes it
+2pq \cdot p + p^2 = 0.352 @@ all three reached
+\htmlClass{new}{0.36 + 0.288 + 0.352 = 1} @@ every branch counted once
+  </pre>
+  <p data-pid="e71edf">Over many offices, the share of office-mates caught straight from the first machine estimates p. This is how a machine that never ran the sync can still fail: an office-mate copies the file to it over the drive, which accounts for the sync table’s other 5. In bigger groups the number caught in a round is counted with 4k’s table of choices, and rung 30 carries that count in full.</p>
+  <p data-pid="9d54f7">Chain technique: <b>in a small closed group, a clear member escapes a round with chance q to the power of the members passing it that round; follow every branch round by round, multiplying chances along each branch and adding the branches that end at the same final size.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·stat9.4.1</span><span class="ph understand">understand</span>Why does a clear member escape a round with chance q raised to the number of members passing, and how are the chances of each final size found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17stat95">
+  <h2 class="sthead"><span class="stno">17stat95</span>A Survey by Age Reads the Steady Reach Rate</h2>
+  <p data-pid="52336b">Sarah looks after a large fleet of company phones. A settings change spreads among them through a shared app: once a phone has it, it keeps it. She surveys the phones by age and finds the share that have never had it: 0.74 at one year, 0.55 at two, 0.41 at three, 0.30 at four.</p>
+  <p data-pid="71551b">From here on, the <i>reach rate</i> λ is the steady chance per year that a phone not yet reached is reached. The share s never reached then falls at a rate in proportion to itself, s′ = −λs, so s = e to the −λa (17f), and ln s is a straight line in age with slope −λ (17then1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: log of the share never reached">
+\ln 0.74,\ \ln 0.55,\ \ln 0.41,\ \ln 0.30 @@ 
+\approx -0.30,\ -0.60,\ -0.89,\ -1.20 @@ steps of about 0.30
+\htmlClass{new}{\lambda \approx 0.30 \text{ per year}} @@ minus the slope
+  </pre>
+  <p data-pid="51aab0">The average age at which a phone is first reached is the mean of a wait whose chance falls as λe to the −λa; parts (16e) and 16i give one over the rate.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the average age when first reached">
+A = \int_0^\infty a\,\lambda e^{-\lambda a}\,da = \tfrac{1}{\lambda} @@ parts (16e), 16i
+\htmlClass{new}{A \approx 3.3 \text{ years}} @@ 
+  </pre>
+  <p data-pid="b91d03">Reach-rate technique: <b>if every unreached member is reached at a steady rate, the share never reached by age a is e to the minus the rate times a; the rate is minus the slope of the log of that share against age, and the average age at first reach is one over the rate.</b> A line that bends says the rate was not steady.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·stat9.5.1</span><span class="ph understand">understand</span>How does a survey by age give the reach rate, and why is the average age at first reach one over that rate?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17stat96">
+  <h2 class="sthead"><span class="stno">17stat96</span>Why a Spread Never Leaves a Renewed Fleet</h2>
+  <p data-pid="aeea01">Sarah’s fleet replaces each phone after about L = 10 years, and every new phone arrives unreached. So the settings change never finishes: new phones keep it going. Only an unreached phone can take it, so a reached phone passes it on to R times the share s still unreached. A spread that neither grows nor dies passes on to exactly one each.</p>
+<div class="eqline c6" data-tex="R\,s = 1 \;\Rightarrow\; s = \tfrac{1}{R}"></div>
+  <p data-pid="b8b3c2">With ages spread evenly from 0 to L, the share unreached across the fleet is the average of footing 5’s curve over the ages, an area over a width (16g).</p>
+  <pre class="lines" data-k="ember" data-label="this page: ages spread evenly">
+s = \tfrac1L\int_0^L e^{-a/A}\,da @@ an average (16g)
+= \tfrac{A}{L}\big(1 - e^{-L/A}\big) \approx \tfrac{A}{L} @@ when A is much less than L
+\tfrac{3.3}{10}\,(1 - e^{-3}) \approx 0.32 @@ 
+\htmlClass{new}{R \approx \tfrac{L}{A} \approx 3.2} @@ 
+  </pre>
+  <p data-pid="170b7b">Steady-share technique: <b>a spread that keeps going in a group renewed by unreached members settles where each one passes it on to exactly one more, so the share unreached is one over the pass-on number; with members kept for a life L and an average age at first reach A much less than L, the pass-on number is about L over A.</b> A spread with a large R is met young.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·stat9.6.1</span><span class="ph understand">understand</span>Why does a spread that keeps going in a renewed group leave one over the pass-on number unreached, and how do the life and the average age at first reach give that number?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17stat97">
+  <h2 class="sthead"><span class="stno">17stat97</span>Two Steps Through a Go-Between</h2>
+  <p data-pid="5e6d0f">Randy’s firm has two buildings whose machines are not linked. Files cross only on memory sticks, and a stick picked up in one building takes τ = 5 days to reach the other. A stick plugged into a machine holding a file picks it up with chance b; plugged into a clear machine, it passes it on with chance c. Each stick is plugged in a times a day. Sticks are lost at a steady chance μ per day, and a machine holds a file for 1 / r days before it is cleaned.</p>
+  <p data-pid="bfa393">From here on, a <i>go-between</i> is anything that must carry the spread from one member to the next. A stick lasts on average 1 / μ days (17f and 16i), and one that has lasted the trip still has 1 / μ to go: the same factor over every equal step (17j). With m sticks for each machine, follow one file all the way round.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one file, machine to machine">
+m\,a \cdot \tfrac{1}{r} @@ plug-ins while it holds the file
+\times\, b \cdot e^{-\mu\tau} @@ picked up, and lasting the trip
+\times\, \tfrac{a}{\mu} \cdot c @@ plug-ins left, each passing on
+\htmlClass{new}{R = \tfrac{m\,a^2\,b\,c\,e^{-\mu\tau}}{r\,\mu}} @@ a counts twice
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: m = 2, a = 0.5, b = c = 0.5, μ = 0.1, r = 0.2">
+R = \tfrac{2 \times 0.25 \times 0.25 \times e^{-0.5}}{0.02} \approx 3.8 @@ 
+\text{half the sticks: } R \approx 1.9 @@ halves
+\text{half the plug-ins: } R \approx 0.95 @@ quarters
+\htmlClass{new}{\text{loss rate doubled: } R \approx 1.15} @@ about 0.3 times
+  </pre>
+  <p data-pid="14d011">Go-between technique: <b>when a spread must ride on a go-between, the pass-on number is the go-betweens per member times the visit rate twice, once to pick up and once to pass on, times both pass chances and the chance of lasting the delay, times the go-between’s remaining life, over the cleaning rate; the visit rate counts squared, and the loss rate counts twice, in the exponential and in the remaining life.</b> So shortening each go-between’s life does more than having fewer of them.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·stat9.7.1</span><span class="ph understand">understand</span>Why does the visit rate of a go-between count squared in the pass-on number, and why does shortening its life cut that number more than having fewer go-betweens?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17stat98">
+  <h2 class="sthead"><span class="stno">17stat98</span>Moves to Watch Out For</h2>
+  <p data-pid="ed3af7">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+R = 1 + kT \text{ for every gap}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; equal gaps give e to the kT; the shape of the gap matters (17stat91)
+\text{faster growth, so a bigger } R\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a shorter gap gives faster growth with the same R (17stat91)
+\text{the source acted at the peak}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; count back the middle delay from the peak (17stat92)
+\text{the most used part is the carrier}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; compare hit shares used and not used; the largest ratio marks it (17stat93)
+\text{escape from two passers: } 2q\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; escape needs every try to miss: q times q (17stat94)
+\text{fewer sticks or fewer plug-ins: the same}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the visit rate counts twice, so it cuts R as its square (17stat97)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·stat9.8.1</span><span class="ph understand">understand</span>Which move above adds the chances of missing when several members try at once, and what should be done with them instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·stat9.9.1</span><span class="tagq">do</span>Given counts of new members reached on successive days and a measured gap, find the growth constant, the doubling time and the pass-on number both ways.</div>
+  <div class="chq"><span class="chid">17·stat9.9.2</span><span class="tagq">make</span>Make up a curve of failures per hour from a spread passed member to member, and say how a reader would tell it from a single-source hump.</div>
+  <div class="chq"><span class="chid">17·stat9.9.3</span><span class="tagq">converse</span>A survey by age gives a straight line on log paper. Decide whether that proves the reach rate was steady at every age, and describe a case that would bend the line.</div>
+  <div class="chq"><span class="chid">17·stat9.9.4</span><span class="tagq">edge</span>Say what becomes of the chances of each final size in a small group when the pass chance is close to zero, and when it is close to certain.</div>
+  <div class="chq"><span class="chid">17·stat9.9.5</span><span class="tagq">open</span>Real gaps between being reached and passing on vary from member to member. Say what you would measure to decide which pass-on formula fits a real spread better, and how far apart the two can be.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17bio13.html">← 17·bio13 · how do you read growth on log paper?</a><a href="r17bio15.html">17·bio15 · why do nerves and memory run on logarithms? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="adfe04">The pass-on number is the <b>basic reproduction number</b>, R<sub>0</sub>, and the gap is the <b>generation interval</b>; the growth constant is the <b>exponential growth rate</b>. Footing 1’s count of sources is the <b>renewal equation</b>, and its integral of the gap against e to the −ks is a <b>Laplace transform</b>. The ratio of hit shares is the <b>relative risk</b>, or <b>risk ratio</b>. Following every branch with chance q to a power is a <b>chain binomial model</b>. A steady reach rate is a <b>constant hazard rate</b>, its share never reached is the <b>exponential survival function</b> of reliability work, and one over the rate is the <b>mean time to event</b>. A spread that never finishes in a renewed group is at a <b>steady state</b>, and R ≈ L/A is its <b>steady-state relation</b>. A spread in which each member makes a random number of new ones is a <b>branching process</b>, also called a <b>Galton and Watson process</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="d9d742">Irénée-Jules Bienaymé worked out in 1845 when a branching chain dies out for certain: exactly when the average number each member leads to is 1 or less. Francis Galton posed the same question in the <i>Educational Times</i> in 1873, and Henry William Watson answered it with Galton in 1874, missing the case above 1. The rule that money at a steady rate doubles in about 72 over the percentage rate, footing 1’s ln 2 over k by another name, appears in Luca Pacioli’s <i>Summa de arithmetica</i> of 1494.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

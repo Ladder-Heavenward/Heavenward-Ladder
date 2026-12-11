@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>18·nav5 · How Is a Map Drawn and Scaled?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r18nav4.html">← 18·nav4 how do you read the land’s shape off a map?</a><a href="r18nav6.html">next: 18·nav6 how do differences in arrival time fix a place? →</a></p>
+  <div class="tags"><span class="tag nav">18·nav5 · navigation</span></div>
+  <h1>How Is a Map Drawn and Scaled?</h1>
+  <p data-pid="655ce4">How is a map drawn and scaled? 18nav2 showed that a map is a scaled copy of the ground, every triangle of places similar to its picture. The same ratio runs through the rest of a map-maker’s work. A camera flown over a field makes a scaled copy too, and how much ground one pixel sees follows from 18f’s similar triangles. A town plan drawn in black and white, with a grid laid over it, gives the share of ground that is built on by counting squares. And when the copy is drawn, each list of facts must be given marks that carry what the list holds, and the subject must be made to stand in front.</p>
+  <p class="gesture" data-pid="f6e090">A pixel and the patch of ground it sees are similar triangles with the lens at the shared corner, so the patch is the flying height times the pixel width over the focal length. Fill every building black and leave the rest white, lay a grid, and count: the black share is the built share. Give lists of kinds hue or shape, lists of ranks lightness or size, lists of amounts size by area; give the subject the strongest contrast and the background the faintest.</p>
+</header>
+
+<section class="class step" data-step="18nav51">
+  <h2 class="sthead"><span class="stno">18nav51</span>How Much Ground One Pixel Sees</h2>
+  <p data-pid="7d86f2">Claire flies a small camera drone straight over a field to map it. The camera’s sensor is a grid of pixels, each 0.0024 mm wide, and its lens has a focal length of 8.8 mm: the sensor sits 8.8 mm behind the lens. The drone flies 100 m up, with the camera looking straight down.</p>
+  <p data-pid="88b2a4">Light from a strip of ground passes through the lens and lands on one pixel. The pixel and the strip make two triangles with the lens at the shared corner: one with base the pixel and height the focal length, one with base the strip and height the flying height. Their angles match, so they are similar (18f7). From here on, a pixel’s <i>ground patch</i> is the width of ground that one pixel sees.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s camera at 100 m">
+\tfrac{\text{patch}}{H} = \tfrac{\text{pixel}}{f} @@ similar triangles (18f7)
+\text{patch} = \tfrac{H \times \text{pixel}}{f} @@ times H
+\htmlClass{new}{\tfrac{100 \text{ m} \times 0.0024}{8.8} \approx 0.027 \text{ m}} @@ about 2.7 cm
+  </pre>
+  <p data-pid="9406a2">Claire wants 2 cm patches, fine enough to count seedlings. Run the ratio backwards to choose the height, then find how wide a strip one photo covers, with 5472 pixels across.</p>
+  <pre class="lines" data-k="ember" data-label="this page: choosing the height">
+H = \tfrac{\text{patch} \times f}{\text{pixel}} = \tfrac{0.02 \times 8.8}{0.0024} @@ the same ratio, solved for H
+H \approx 73 \text{ m} @@ fly lower for finer patches
+\htmlClass{new}{5472 \times 0.02 \approx 109 \text{ m}} @@ the width of one photo
+  </pre>
+  <p data-pid="fa9f1b">The photo is a map at scale f : H, here 8.8 mm to 100 m, or about 1 : 11 400 (18nav2). Halving the height halves the patch, but each photo then covers a quarter of the ground, so four times as many photos are needed. Ground-patch technique: <b>a pixel’s ground patch is the flying height times the pixel width over the focal length, because pixel and patch are similar triangles with the lens at the shared corner; for a wanted patch, fly at that patch times the focal length over the pixel width.</b> This holds for level ground straight below; a slope or a slanted view changes the height in the ratio from place to place.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·nav5.1.1</span><span class="ph understand">understand</span>How is the width of ground one pixel sees found from the camera and the height, and how do you choose a height for a wanted detail?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18nav52">
+  <h2 class="sthead"><span class="stno">18nav52</span>Black Buildings, White Ground</h2>
+  <p data-pid="30d629">Jean wants to compare the old quarter of her town with a newer suburb. From a map of each at 1 : 2 000 she traces a square of ground 200 m on a side, fills every building solid black, and leaves streets, yards, gardens and squares white.</p>
+  <p data-pid="e15529">From here on, a <i>built-and-open plan</i> is a drawing like Jean’s. She lays a grid of 5 mm squares over each tracing. At 1 : 2 000, 5 mm stands for 10 m (18nav2), so each square is 100 m² of ground and the tracing holds 400 squares. She counts the squares more than half black, and the separate black pieces.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th></th><th>old quarter</th><th>suburb</th></tr>
+    <tr><th>black squares</th><td>248</td><td>96</td></tr>
+    <tr><th>separate buildings</th><td>62</td><td>40</td></tr>
+    <tr><th>street width on paper</th><td>4 mm</td><td>10 mm</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s two plans">
+\tfrac{248}{400} = 62\%,\ \ \tfrac{96}{400} = 24\% @@ the built share
+\tfrac{24\,800}{62} = 400 \text{ m}^2,\ \ \tfrac{9600}{40} = 240 \text{ m}^2 @@ black area per building
+\htmlClass{new}{4 \text{ mm} \to 8 \text{ m},\ \ 10 \text{ mm} \to 20 \text{ m}} @@ the street widths
+  </pre>
+  <p data-pid="9410ba">The old quarter is built over more than twice as densely, with bigger pieces, on narrower streets. Each count errs by at most part of a square along every edge, so a finer grid gives a closer share. Built-and-open technique: <b>draw every building solid black and all open ground white, lay a grid of squares, and count: the black share is the built share, the black area over the number of separate black pieces is the grain, and white gaps measured at the scale are the street widths.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·nav5.2.1</span><span class="ph understand">understand</span>How are the built share, the grain and the street widths of a district read off a black and white plan?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18nav53">
+  <h2 class="sthead"><span class="stno">18nav53</span>Which Mark for Which Facts</h2>
+  <p data-pid="5911ed">Sarah draws a county map for a walking club. It must show three lists: the towns with their head counts, the paths graded easy, moderate or hard, and the land as wood, farm, moor or water.</p>
+  <p data-pid="56db4b">These are 4·stat’s three kinds of list: a list of amounts, a list of ranks and a list of kinds. From here on, a <i>mark property</i> is one of the ways a mark on a map can differ: its place, its size, its lightness, its hue, its shape or its direction. Each carries some of what a list holds and not the rest.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>mark property</th><th>kinds</th><th>ranks</th><th>amounts</th></tr>
+    <tr><th>size</th><td>no</td><td>yes</td><td>yes</td></tr>
+    <tr><th>lightness</th><td>no</td><td>yes</td><td>roughly</td></tr>
+    <tr><th>hue</th><td>yes</td><td>no</td><td>no</td></tr>
+    <tr><th>shape</th><td>yes</td><td>no</td><td>no</td></tr>
+  </table></div>
+  <p data-pid="77b7e8">So Sarah gives the land four hues, the paths three steps of lightness from pale to dark, and the towns circles sized by head count. A rainbow of hues for the path grades would fail: readers do not agree on an order of hues. And the circles must be scaled by area, not width, since the eye judges a circle by its area (18nav2: area goes as the square).</p>
+  <pre class="lines" data-k="ember" data-label="this page: two towns as circles">
+40\,000 \text{ against } 10\,000 @@ four times the people
+\text{area} \times 4 \Rightarrow \text{width} \times 2 @@ width goes as the square root
+\htmlClass{new}{\text{width} \times 4 \Rightarrow \text{area} \times 16} @@ four times too big to the eye
+  </pre>
+  <p data-pid="2a1b7b">Mark-property technique: <b>give each list a mark property that carries what the list holds: hue or shape for a list of kinds, which has no order; lightness or size for a list of ranks; size for a list of amounts, with area, not width, in proportion.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·nav5.3.1</span><span class="ph understand">understand</span>How do you choose a mark property for a list of kinds, a list of ranks and a list of amounts, and why are sized circles scaled by area?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18nav54">
+  <h2 class="sthead"><span class="stno">18nav54</span>What Stands in Front</h2>
+  <p data-pid="0512c5">Sarah’s first draft prints roads, rivers, contours, field edges and the club’s paths all in strong black. The paths, the reason for the map, are lost among the rest.</p>
+  <p data-pid="46a28d">From here on, a map’s <i>layer ranking</i> is its layers listed from most to least important: the subject first, then what helps find it, then the background. The ranking sets the contrast: the subject darkest, boldest and strongest in hue, the background in pale grey. The eye also takes some areas as the thing in front and the rest as behind: a closed shape, standing out from its surround, reads as in front. So land is tinted a little darker than the sea, and the county that matters is framed and the neighbours left pale.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>layer</th><th>Sarah’s second draft</th></tr>
+    <tr><th>subject: club paths</th><td>thick, dark red</td></tr>
+    <tr><th>helpers: towns, roads</th><td>medium grey, thinner</td></tr>
+    <tr><th>background: contours, field edges</th><td>pale grey, fine</td></tr>
+    <tr><th>water</th><td>pale blue, behind the land</td></tr>
+  </table></div>
+  <p data-pid="33c8cb">Names follow the same rules. Water is named in blue italic and land features upright, so the style says what kind of thing is named; bigger places get bigger type, so the size says the rank. A point’s name sits just above and to its right where there is room, a line’s name follows the line, and an area’s name is spaced out across the area.</p>
+  <p data-pid="e606be">Layer technique: <b>rank the map’s layers by importance and give the highest the strongest contrast and the lowest the faintest; make the area that matters a closed shape that stands out from its surround, so it reads as in front; and set names so their style says what kind of thing they name and their size says its rank.</b> This sense of “in front” is not footing 2’s black and white plan, though the two share one old name in the cellar.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·nav5.4.1</span><span class="ph understand">understand</span>How does a map-maker make the subject of a map stand in front, and what should the style and the size of a name tell the reader?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18nav55">
+  <h2 class="sthead"><span class="stno">18nav55</span>Moves to Watch Out For</h2>
+  <p data-pid="5adb34">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{patch} = \tfrac{H \times f}{\text{pixel}}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the pixel and the focal length are the small triangle’s base and height: patch = H × pixel / f (18nav51)
+\text{fly twice as high, twice the photos}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; each photo then covers four times the ground, so a quarter as many are needed (18nav51)
+\text{a high built share means big buildings}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the share and the grain are separate counts (18nav52)
+\text{a rainbow of hues for ranks}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; readers agree on no order of hues; use lightness or size (18nav53)
+\text{circle width in proportion to the amount}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the eye reads the area, which then grows as the square (18nav53)
+\text{everything bold, so nothing is missed}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; with no layer ranking the subject is lost among the rest (18nav54)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·nav5.5.1</span><span class="ph understand">understand</span>Which move above sizes circles by their width, and how far does it mislead a reader comparing two amounts?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">18·nav5.6.1</span><span class="tagq">do</span>For a camera whose pixel width and focal length you look up, find the flying height for a wanted ground patch and how many photos cover a field, allowing each photo to overlap the next by a share you choose.</div>
+  <div class="chq"><span class="chid">18·nav5.6.2</span><span class="tagq">make</span>Make a built-and-open plan of a block you know from a map, and find its built share, its grain and its widest street.</div>
+  <div class="chq"><span class="chid">18·nav5.6.3</span><span class="tagq">converse</span>A mark property that carries order can still show a list of kinds. Decide whether a property that carries only kinds can show a list of ranks, and why.</div>
+  <div class="chq"><span class="chid">18·nav5.6.4</span><span class="tagq">edge</span>Say what happens to a pixel’s ground patch across one photo when the ground below is a steep hillside, or when the camera looks out at a slant.</div>
+  <div class="chq"><span class="chid">18·nav5.6.5</span><span class="tagq">open</span>Say how you would test with readers whether one map design lets them find its subject faster than another, and what would make the test fair.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r18nav4.html">← 18·nav4 · how do you read the land’s shape off a map?</a><a href="r18nav6.html">18·nav6 · how do differences in arrival time fix a place? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="60778f">A pixel’s ground patch is its <b>ground sample distance</b>, or GSD. A built-and-open plan is a <b>figure-ground diagram</b>, and the old map of Rome that made it famous is the <b>Nolli map</b>; the built share is the <b>building coverage</b> or <b>ground coverage ratio</b>, and the size of the pieces the <b>urban grain</b>. Mark properties are <b>visual variables</b>: position, size, shape, value (lightness), hue, orientation and texture. Circles sized by amount make a <b>proportional symbol map</b>, and a run of hues for ranks is a <b>rainbow colour map</b>. A layer ranking is a <b>visual hierarchy</b>, the eye’s sorting of what is in front is <b>figure-ground organization</b>, and placing names is <b>cartographic labelling</b> or map typography.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="f73fb3">Giambattista Nolli’s plan of Rome, published in 1748, drew buildings dark and open public space light. Edgar Rubin, a Danish psychologist, described figure and ground in 1915, with his vase that is also two faces. Jacques Bertin set out the visual variables in <i>Sémiologie graphique</i> in 1967. Eduard Imhof, a Swiss cartographer, gave rules for placing names on maps in 1962 and 1975.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

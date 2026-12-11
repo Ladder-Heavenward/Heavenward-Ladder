@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·bio11 · How Do You Track a Tracer That Is Decaying?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17bio10.html">← 17·bio10 how hard do molecules hold on and let go?</a><a href="r17bio13.html">next: 17·bio13 how do you read growth on log paper? →</a></p>
+  <div class="tags"><span class="tag bio">17·bio11 · biology</span></div>
+  <h1>How Do You Track a Tracer That Is Decaying?</h1>
+  <p data-pid="4dd691">How do you track a tracer that is decaying? Feed a leaf air whose carbon is a short-lived kind that falls apart, and a counter can follow the sugar the leaf makes as it travels to the roots and the fruit. But the counts fall for two reasons at once: the sugar leaves the spot, and the atoms decay. Light, X-rays and sound sent into living things fade the same way, by a fixed factor for each centimetre crossed. This page undoes the fading with 17j’s exponentials: it corrects counts for decay, reads a half-time and shares off the corrected curves, places each decay on a line between two detectors, finds two hidden thicknesses from two X-ray beams, measures an eye’s length from echo times, and turns up the gain of an echo with depth before following tissue as it stretches.</p>
+  <p class="gesture" data-pid="7b4b8c">Every fading here is a start times an exponential. Divide a reading by the fraction that survived, e to the minus rate times time or distance, and the true amount comes back. Take logs and each fading becomes a sum of rate times length, one term for each thing crossed, so two readings solve for two unknowns.</p>
+</header>
+
+<section class="class step" data-step="17bio111">
+  <h2 class="sthead"><span class="stno">17bio111</span>Undoing the Decay</h2>
+  <p data-pid="90d830">Sarah grows a tomato plant in a sealed box and lets one leaf take in air whose carbon dioxide carries carbon-11. That kind of carbon decays with a half-life of 20.4 minutes (17j), and each decay is caught by a counter over the leaf. Half an hour after feeding, the counter reads 2,146 counts a second. How many would it read if no atom had decayed?</p>
+  <p data-pid="e16ac5">From here on, the <i>surviving fraction</i> at time t is the share of the tracer atoms not yet decayed, e to the minus the decay rate times t. The decay rate is ln 2 over the half-life (17j).</p>
+  <pre class="lines" data-k="ember" data-label="this page: carbon-11, half an hour">
+k = \tfrac{\ln 2}{20.4} \approx 0.0340 \text{ per min} @@ the doubling-time technique (17j)
+e^{-0.0340 \times 30} \approx 0.361 @@ surviving fraction at 30 min
+\htmlClass{new}{\tfrac{2146}{0.361} \approx 5950 \text{ per s}} @@ the corrected count
+  </pre>
+  <p data-pid="db56e0">Decay-correction technique: <b>to state a count as if no tracer had decayed, divide it by the surviving fraction at the time it was counted, e to the minus the decay rate times the time since the start; equally, multiply it by e to the plus that.</b> Every count on the rest of this page is corrected to the same starting clock before it is compared with any other.</p>
+<div class="eqline c6" data-tex="N_{\text{true}} = \dfrac{N_{\text{counted}}}{e^{-kt}} = N_{\text{counted}}\,e^{kt}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·bio11.1.1</span><span class="ph understand">understand</span>What does the decay-correction technique do to a count, and why must two counts be corrected to the same clock before they are compared?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17bio112">
+  <h2 class="sthead"><span class="stno">17bio112</span>Reading a Counted Curve</h2>
+  <p data-pid="565064">The counter takes a frame every few minutes. Over the fed leaf the raw count falls from 10,000 to 1,284 a second in 40 minutes: on 17then1’s semi-log paper a straight line with a half-time of 13.5 minutes. That is not how fast the sugar leaves. Corrected, the 1,284 becomes 1,284 over 0.257, about 5,000: the leaf keeps half its tracer for 40 minutes.</p>
+  <p data-pid="d274d6">Both losses are exponential, and their rates add: the log of the raw count falls by the leaving rate plus the decay rate in each minute, because the log of a product is a sum (17c).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the fed leaf, 40 minutes">
+k_{\text{seen}} = \tfrac{\ln 2}{13.5} \approx 0.0513 @@ slope of the raw counts
+k_{\text{leaf}} = 0.0513 - 0.0340 = 0.0173 @@ take off the decay
+\htmlClass{new}{T_{\text{leaf}} = \tfrac{\ln 2}{0.0173} \approx 40 \text{ min}} @@ the leaf’s own half-time
+  </pre>
+  <p data-pid="449cda">Where does the sugar go? Draw a region round the roots and one round the growing tip, correct each frame, and add up the area under each early curve by strips (15h), frames five minutes apart. Each region’s share of what arrived is its area over the total.</p>
+  <pre class="lines" data-k="ember" data-label="this page: corrected counts, 0 to 20 minutes">
+\text{roots: } 0,\ 40,\ 90,\ 120,\ 140 @@ area by strips: 1600
+\text{tip: } 0,\ 60,\ 130,\ 170,\ 190 @@ area by strips: 2275
+\htmlClass{new}{\tfrac{1600}{3875} \approx 41\%,\ \ \tfrac{2275}{3875} \approx 59\%} @@ each region’s share
+  </pre>
+  <p data-pid="202d70">Counted-curve technique: <b>count a region frame by frame and correct each frame for decay; the slope of the log of the corrected curve gives the region’s own half-time, its raw slope being that rate plus the decay rate, and the areas under the early corrected curves of several regions, over their sum, give each region’s share of what arrived.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·bio11.2.1</span><span class="ph understand">understand</span>How is a region’s own half-time read from a counted curve, and how do areas under early curves share out what arrived?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17bio113">
+  <h2 class="sthead"><span class="stno">17bio113</span>Two Flashes at Once</h2>
+  <p data-pid="b88eb9">Carbon-11 decays by throwing out a positron, the electron’s opposite twin. Within a millimetre or so it meets an electron and both vanish into two flashes of gamma light that fly apart in opposite directions. A ring of detectors round the plant waits for two detectors to fire within a few billionths of a second of each other. The decay happened somewhere on the straight line between them.</p>
+  <p data-pid="9c0b88">Thousands of such lines cross at the places where tracer gathers, and a computer builds a picture from where they cross. Faster detectors also time the two flashes: if one arrives Δt sooner, the decay sat c Δt over 2 nearer that detector than the line’s middle.</p>
+<div class="eqline c6" data-tex="\text{offset} = \tfrac{c\,\Delta t}{2} = \tfrac{3 \times 10^8 \times 4 \times 10^{-10}}{2} = 6 \text{ cm}"></div>
+  <p data-pid="fdb99d">From here on, a spot’s <i>uptake ratio</i> is its tracer per gram over the tracer fed per gram of the whole plant, both corrected to the same clock. A ratio of 1 means the spot took its fair share. The scanner blurs a spot smaller than a few times its blur, so a small spot reads low. Scan a vial of known strength the same size, and the fraction it reads is the <i>recovery factor</i>; divide by it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a young fruit; plant 200 g, 40 MBq fed">
+\tfrac{40}{200} = 0.2 \text{ MBq per g} @@ fed per gram; 1 Bq is one decay a second
+\tfrac{0.5}{0.2} = 2.5 @@ the fruit as it reads
+\htmlClass{new}{\tfrac{2.5}{0.625} = 4} @@ after the recovery factor
+  </pre>
+  <p data-pid="60c47b">Positron-scan technique: <b>place each decay on the line between two detectors that fire together, and along it by their difference in timing; then state a spot’s tracer per gram over the tracer fed per gram of the whole, corrected to one clock, and divide a small spot’s figure by the recovery factor measured on a known object of its size.</b> A bright neighbour also spills counts into a spot, so a spot next to one reads high.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·bio11.3.1</span><span class="ph understand">understand</span>How does a positron scan place a decay, and how is a spot’s uptake stated fairly when the spot is small?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17bio114">
+  <h2 class="sthead"><span class="stno">17bio114</span>Two Beams, Two Unknowns</h2>
+  <p data-pid="4abe55">Mike wants to know how much bone and how much meat lie along a line through a chicken drumstick without cutting it. An X-ray beam fades by a fixed factor for each centimetre crossed, and bone fades it faster than meat. From here on, a material’s <i>fading rate</i> μ is the number with the beam left after thickness x being e to the minus μx. Across two materials the logs add.</p>
+<div class="eqline c6" data-tex="\ln \tfrac{I_0}{I} = \mu_b\, b + \mu_s\, s"></div>
+  <p data-pid="fe8f62">One beam gives one equation in two unknowns, the bone thickness b and the meat thickness s. A second beam at a higher energy fades by different rates, and bone’s rate drops more than meat’s. Two beams give two equations. The rates below are about those of bone and lean tissue.</p>
+  <pre class="lines" data-k="ember" data-label="this page: low beam 14.2% through, high beam 34.3%">
+1.2\,b + 0.25\,s = \ln \tfrac{1}{0.142} \approx 1.95 @@ low energy
+0.5\,b + 0.19\,s = \ln \tfrac{1}{0.343} \approx 1.07 @@ high energy
+0.103\,b = 0.3705 - 0.2675 @@ times 0.19 and 0.25, subtract (5g)
+\htmlClass{new}{b = 1 \text{ cm},\ \ s = 3 \text{ cm}} @@ put b back in the first
+  </pre>
+  <p data-pid="a0c460">Two-beam technique: <b>measure how much of a beam gets through at two energies; the log of each fading is a sum of fading rate times thickness over the two materials, so the two logs give two straight-line equations, solved for the two thicknesses.</b> Three materials would need a third beam. Turning a bone figure into a score against a crowd of others waits for rung 30’s spreads.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·bio11.4.1</span><span class="ph understand">understand</span>Why does measuring one material hidden inside another take beams at two energies, and how are the two readings turned into thicknesses?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17bio115">
+  <h2 class="sthead"><span class="stno">17bio115</span>Depth From an Echo</h2>
+  <p data-pid="bbaf9a">An eye’s length can be measured by sound. A probe on the front sends a click and listens: echoes come back from the front of the eye, the front and back of the lens, and the back wall. Each echo’s time is there and back, so a part’s thickness is speed times time over 2. Sound runs faster in the lens, about 1,641 metres a second, than in the watery parts, about 1,532.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s eye, times there and back">
+1532 \times 4.57\,\mu\text{s} \div 2 \approx 3.50 \text{ mm} @@ front of the eye to the lens
+1641 \times 4.88\,\mu\text{s} \div 2 \approx 4.00 \text{ mm} @@ through the lens
+1532 \times 20.89\,\mu\text{s} \div 2 \approx 16.00 \text{ mm} @@ lens to the back wall
+\htmlClass{new}{3.50 + 4.00 + 16.00 = 23.50 \text{ mm}} @@ the eye’s length
+  </pre>
+  <p data-pid="d869ab">One average speed of 1,550 for the whole eye gives 23.51 mm for this eye, because 1,550 was picked to suit an eye of ordinary build. For a longer eye, with more watery part, it reads about 0.06 mm long.</p>
+  <p data-pid="4bb22c">Echo-length technique: <b>a layered object’s length is the sum, over its layers, of each layer’s speed of sound times its echo time over 2; one average speed is right only for the mix of layers it was chosen for.</b></p>
+<div class="eqline c6" data-tex="L = \sum_i \tfrac{v_i\, t_i}{2}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·bio11.5.1</span><span class="ph understand">understand</span>How is a layered object’s length found from echo times, and when does one average speed of sound go wrong?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17bio116">
+  <h2 class="sthead"><span class="stno">17bio116</span>Gain That Grows With Depth</h2>
+  <p data-pid="620916">Evita has her calf muscle scanned by ultrasound at a sports lab. Sound fades as it goes into tissue, about 0.5 decibel for each centimetre and each megahertz of the probe, one way. An echo from deep down crosses the tissue twice, so it comes back much fainter than the same echo near the skin.</p>
+  <p data-pid="d3aac2">Fading by a fixed factor per centimetre is an exponential, and decibels are a log of it (17then3), so in decibels the loss is a straight line in depth.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a 5 MHz probe, an echo 4 cm deep">
+0.5 \times 5 \times (2 \times 4) = 20 \text{ dB} @@ round trip
+20 \text{ dB} = 10^{2} = 100 @@ times fainter (17then3)
+\htmlClass{new}{\text{gain: } 5 \text{ dB per cm of depth}} @@ raised in step with the time of arrival
+  </pre>
+  <p data-pid="14d19e">From here on, the <i>depth gain</i> is the boost the scanner gives an echo according to how late it arrives. A later echo came from deeper, so the boost climbs in a straight line with arrival time. A probe of twice the frequency sees finer detail but loses twice the decibels, and so cannot see as deep.</p>
+  <p data-pid="cef0eb">Depth-gain technique: <b>sound fades in tissue by a fixed number of decibels per centimetre per megahertz, so an echo from depth d has lost twice d times that rate times the frequency; raising the gain by that amount, in a straight line with arrival time, shows equal echoes equally bright at every depth.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·bio11.6.1</span><span class="ph understand">understand</span>Why must an echo scanner raise its gain with depth, and why does that boost climb in a straight line with arrival time?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17bio117">
+  <h2 class="sthead"><span class="stno">17bio117</span>Stretch From Moving Speckles</h2>
+  <p data-pid="0915b6">The muscle in Evita’s scan looks grainy, and the grains, or speckles, move with the tissue from one frame to the next. Follow two of them. At rest they are 20.0 mm apart; a quarter of a second into her push, 17.0 mm.</p>
+  <p data-pid="816558">From here on, the <i>stretch</i> of tissue is its change in length over its length at rest, and the <i>stretch rate</i> is the slope of the stretch against time (13a).</p>
+  <pre class="lines" data-k="ember" data-label="this page: two speckles, a quarter of a second">
+\tfrac{17.0 - 20.0}{20.0} = -0.15 @@ stretch: shortened by 15%
+\tfrac{-0.15}{0.25} = -0.6 \text{ per s} @@ stretch rate, if steady
+\htmlClass{new}{\tfrac{0 - 12 \text{ mm/s}}{20 \text{ mm}} = -0.6 \text{ per s}} @@ from the speckles’ speeds
+  </pre>
+  <p data-pid="5422a4">The last line reads the same thing another way: one speckle closes on the other at 12 mm a second, and their difference in speed over their distance is the stretch rate at that moment. A scanner that measures each spot’s speed along its beam gives stretch rate directly.</p>
+  <p data-pid="f2737f">Speckle technique: <b>follow marks that ride with the tissue from frame to frame; the stretch is the change in their distance over their distance at rest, and the stretch rate is its slope against time, equal at each moment to the difference of their speeds over their distance.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·bio11.7.1</span><span class="ph understand">understand</span>How do moving speckles give a tissue’s stretch, and why is the stretch rate the same as a difference in speed over a distance?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17bio118">
+  <h2 class="sthead"><span class="stno">17bio118</span>Moves to Watch Out For</h2>
+  <p data-pid="d7d1c3">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+N_{\text{true}} = N_{\text{counted}} \times e^{-kt}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; that decays it twice; correction divides by the surviving fraction (17bio111)
+\text{raw counts halve in } 13.5 \text{ min, so the leaf does}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the raw slope is the leaf’s rate plus the decay rate (17bio112)
+\text{a small fruit reads its true strength}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the blur spreads a small spot’s counts; divide by the recovery factor (17bio113)
+\text{one X-ray beam gives the bone}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; one equation cannot fix two thicknesses (17bio114)
+\text{one speed of sound for every eye}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; right for the mix it suits, a little off for a longer or shorter eye (17bio115)
+\text{the same gain at every depth}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; deep echoes lose decibels in proportion to depth and come back dim (17bio116)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·bio11.8.1</span><span class="ph understand">understand</span>Which move above reads a decaying tracer’s raw curve as if it showed only the living process, and what has to be taken off its slope?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·bio11.9.1</span><span class="tagq">do</span>A tracer has a half-life of an hour and a reading taken two hours after the start. Correct the reading, and say what the reading would be if the tracer’s half-life were a day.</div>
+  <div class="chq"><span class="chid">17·bio11.9.2</span><span class="tagq">make</span>Make up two materials with fading rates of your own at two beam energies, choose thicknesses, work out how much of each beam gets through, and then solve back for the thicknesses.</div>
+  <div class="chq"><span class="chid">17·bio11.9.3</span><span class="tagq">converse</span>A region’s own half-time and the decay rate fix the slope of its raw counted curve. Decide whether a raw slope alone fixes the region’s own half-time, and say what else must be known.</div>
+  <div class="chq"><span class="chid">17·bio11.9.4</span><span class="tagq">edge</span>Say what the two-beam working gives when both materials fade both beams by rates in the same proportion, and why the two equations then fail to settle the thicknesses.</div>
+  <div class="chq"><span class="chid">17·bio11.9.5</span><span class="tagq">open</span>A short-lived tracer gives a sharp, fresh picture but its counts soon run out. Say what you would measure to choose the best half-life for following a process that lasts a given time.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17bio10.html">← 17·bio10 · how hard do molecules hold on and let go?</a><a href="r17bio13.html">17·bio13 · how do you read growth on log paper? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="b11c0e">Decay correction uses the <b>physical half-life</b>; the region’s own half-time is the <b>biological half-life</b>, and the half-time seen in raw counts the <b>effective half-life</b>, with 1/T_eff = 1/T_phys + 1/T_bio. A counted curve over a drawn region is a <b>time-activity curve</b> over a <b>region of interest</b>. The two flashes are <b>annihilation photons</b> of 511 keV; firing together is <b>coincidence detection</b>, the line a <b>line of response</b>, and the timing <b>time of flight</b>; the whole method is <b>positron emission tomography</b>, PET. The uptake ratio is the <b>standardized uptake value</b>, SUV; the shrinking of small spots is the <b>partial volume effect</b>, its correction a <b>recovery coefficient</b>, and the leak from a bright neighbour <b>spillover</b>. A fading rate is a <b>linear attenuation coefficient</b> and the exponential fading the <b>Beer-Lambert law</b>; two beams to split two materials is <b>dual-energy X-ray absorptiometry</b>, DXA, and an earlier one-beam method <b>single photon absorptiometry</b>. Echo-timing an eye is <b>A-scan ultrasound biometry</b>, and its length the <b>axial length</b>. Depth gain is <b>time gain compensation</b>, TGC. Following speckles is <b>speckle tracking</b>; stretch is <b>strain</b> and stretch rate <b>strain rate</b>, and measuring each spot’s speed along the beam is <b>tissue Doppler</b> imaging.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="6e5471">George de Hevesy first followed a radioactive tracer through a living thing in 1923, lead taken up by bean plants. Benedict Cassen built the rectilinear scanner, which counted a body point by point, around 1950. Gordon Brownell and William Sweet imaged positron emitters with paired detectors in the early 1950s, and Michael Phelps, Edward Hoffman and Michel Ter-Pogossian built the first ring scanner of the modern kind in 1973 to 1975. John Cameron and James Sorenson measured bone by one-beam absorptiometry in 1963; two-beam machines followed in the 1980s. Gilbert Mundt and William Hughes first measured an eye’s length by echo in 1956.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·cvl · How Big Must a Reservoir Be, and How Long Will It Last?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17elec3.html">← 17·elec3 how much panel and battery does a load need?</a><a href="r17cvl2.html">next: 17·cvl2 how does water move through the ground? →</a></p>
+  <div class="tags"><span class="tag cvl">17·cvl · civil engineering</span></div>
+  <h1>How Big Must a Reservoir Be, and How Long Will It Last?</h1>
+  <p data-pid="a8e0ea">How big must a reservoir be, and how long will it last? A river runs high in spring and low in late summer, but a town drinks the same every month. 9cvl9 sized a roof tank by a month-by-month tally. A reservoir asks the same question of a whole river, and then two more: how fast the soil washed off the land around it fills it with silt, and how long a pollutant poured into a lake stays there. This page sizes a reservoir from the running totals of inflow and draw, finds the same answer with one pass of a shortfall tally, reads it backwards to find the most a reservoir can promise, multiplies five factors to estimate the soil a field loses and takes logs to see which factor a farmer can change, works out how many years until half a reservoir is silt, and follows a pollutant out of a lake with rung 17’s exponential.</p>
+  <p class="gesture" data-pid="76d89d">Keep two running totals, water in and water drawn, and watch the gap between them: the storage needed is its deepest fall. For silt, multiply what the land loses by the share that reaches the reservoir and the share that settles there, and divide the storage by it. For a lake, divide its volume by its outflow to get a stay time, and let the pollutant fall by the factor e in every stay time.</p>
+</header>
+
+<section class="class step" data-step="17cvl1">
+  <h2 class="sthead"><span class="stno">17cvl1</span>Storage Covers the Deepest Fall of the Running Surplus</h2>
+  <p data-pid="263ae8">Jean’s town takes its water from a river, and she wants to draw a steady 20 million cubic metres a month. The river brings 300 million in a typical year, 25 a month on average, but most of it in spring. In late summer it brings as little as 5.</p>
+  <p data-pid="fe9745">From here on, the <i>running surplus</i> at the end of a month is all the inflow so far less all the draw so far. Each month it rises by that month’s inflow less 20, a running sum (4k7). While the river runs above 20 it climbs; while it runs below, it falls, and the reservoir must hold enough to cover the fall.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>month</th><th>inflow</th><th>running surplus</th></tr>
+    <tr><th>Jan</th><td>30</td><td>10</td></tr>
+    <tr><th>Feb</th><td>40</td><td>30</td></tr>
+    <tr><th>Mar</th><td>60</td><td>70</td></tr>
+    <tr><th>Apr</th><td>50</td><td>110</td></tr>
+    <tr><th>May</th><td>30</td><td>130</td></tr>
+    <tr><th>Jun</th><td>15</td><td>125</td></tr>
+    <tr><th>Jul</th><td>8</td><td>113</td></tr>
+    <tr><th>Aug</th><td>5</td><td>98</td></tr>
+    <tr><th>Sep</th><td>6</td><td>84</td></tr>
+    <tr><th>Oct</th><td>12</td><td>76</td></tr>
+    <tr><th>Nov</th><td>20</td><td>76</td></tr>
+    <tr><th>Dec</th><td>24</td><td>80</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s river, millions of cubic metres">
+\text{highest so far: } 130 \text{ at the end of May} @@ 
+\text{lowest after it: } 76 \text{ at the end of Oct} @@ 
+130 - 76 = 54 @@ the deepest fall
+\htmlClass{new}{\text{storage needed} = 54} @@ full in May, empty at Oct’s end
+  </pre>
+  <p data-pid="5ac68d">On smooth curves the same reading is an area. With inflow rate q(t) and steady draw D, the fall of the running surplus between two times is the integral of D − q, which over a dry run is the area between the draw line and the inflow curve (16g1). Engineers draw the running total of inflow and lay lines of slope D against its peaks; the widest gap below such a line is the storage. Running-surplus technique: <b>a reservoir that must supply a steady draw from a varying inflow needs storage equal to the deepest fall of the running surplus, inflow so far less draw so far, below any earlier high; on smooth curves, the largest net area by which the draw exceeds the inflow between two times.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: the same, with areas">
+S = \max_{t_1 < t_2} \int_{t_1}^{t_2} (D - q(t))\,dt @@ deepest fall of the surplus
+= \text{largest area where } q < D @@ area between (16g1)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·cvl.1.1</span><span class="ph understand">understand</span>What is the running surplus, and how does its deepest fall give the storage a steady draw needs?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17cvl2">
+  <h2 class="sthead"><span class="stno">17cvl2</span>A Shortfall Tally, and the Most a Reservoir Can Promise</h2>
+  <p data-pid="4f542f">Reading highs and lows off a long record by eye is slow. Jean keeps instead one number from month to month: the <i>shortfall</i>, from here on how far the reservoir is below full, if it started full. A month with more inflow than draw cuts the shortfall, but never below zero, because a full reservoir spills.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the shortfall tally, draw 20">
+K_t = \max(0,\ K_{t-1} + D - Q_t) @@ the tally’s one rule
+\text{Jan to May: } 0 @@ more in than drawn
+\text{Jun to Oct: } 5,\ 17,\ 32,\ 46,\ 54 @@ 
+\text{Nov, Dec: } 54,\ 50;\ \text{Jan, Feb: } 40,\ 20 @@ the second pass
+\htmlClass{new}{\max K = 54} @@ the same as footing 1
+  </pre>
+  <p data-pid="6bbcb1">The tally runs through the record twice, because a dry run that starts near the end of the record and goes on past it would be cut in two by a single pass. It is 9cvl9’s tank tally counted from the top down.</p>
+  <p data-pid="36f847">Now turn the question round. A reservoir of only 40 has been built. What steady draw D can it promise? For draws between 15 and 20 the dry run is the same five months, and the shortfall at its end is five draws less those months’ inflow. It rises steadily with D, so it meets 40 at exactly one draw (12a5).</p>
+  <pre class="lines" data-k="ember" data-label="this page: reading the curve backwards">
+15 + 8 + 5 + 6 + 12 = 46 @@ Jun to Oct inflow
+S(D) = 5D - 46,\ \ 15 \le D \le 20 @@ storage needed for draw D
+5D - 46 = 40 @@ 
+\htmlClass{new}{D = 17.2 \text{ a month}} @@ the most 40 can promise
+  </pre>
+  <p data-pid="d3c764">Shortfall-tally technique: <b>carry the shortfall from step to step, taking the larger of zero and the last shortfall plus the draw less the inflow, through the record twice; the largest shortfall is the storage the draw needs, and since that storage rises with the draw, the most a given reservoir can promise is the draw whose storage just equals it.</b> The promise holds only over the record: a drier year than any on it breaks it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·cvl.2.1</span><span class="ph understand">understand</span>How does a shortfall tally find the storage a draw needs, why must it run through the record twice, and how is the largest steady draw for a given reservoir found from it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17cvl3">
+  <h2 class="sthead"><span class="stno">17cvl3</span>Five Factors for the Soil a Field Loses</h2>
+  <p data-pid="67cc1c">Joy farms a field of maize, ploughed each spring, on an 8 per cent slope 50 metres long. Rain knocks soil loose and runoff carries it downhill, and some of it ends in the river that feeds a reservoir. Soil scientists estimate the loss as a product of five factors, each read from maps and tables built from years of measured plots.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>factor</th><th>what it measures</th><th>Joy’s field</th></tr>
+    <tr><th>R</th><td>how hard the rain falls, from maps</td><td>2,500</td></tr>
+    <tr><th>K</th><td>how easily the soil comes loose</td><td>0.04</td></tr>
+    <tr><th>LS</th><td>slope length and steepness</td><td>1.27</td></tr>
+    <tr><th>C</th><td>crop and cover</td><td>0.25</td></tr>
+    <tr><th>P</th><td>how the land is worked</td><td>1</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s field">
+A = R \cdot K \cdot LS \cdot C \cdot P @@ tonnes a hectare a year
+2500 \cdot 0.04 \cdot 1.27 \cdot 0.25 \cdot 1 \approx 32 @@ 
+\text{plough across the slope: } P = 0.5 \to 16 @@ 
+\htmlClass{new}{\text{and cover the soil: } C = 0.05 \to 3.2} @@ below the 11 soil can rebuild
+  </pre>
+  <p data-pid="2256a0">Taking logs turns the product into a sum (17c), so every factor’s share of the loss counts alike: halving any factor takes ln 2 off ln A. Joy cannot change R, K or the steepness. She can change C and P, and she can shorten the slope. The length part of LS is a power of the length: the length in metres over 22.13, raised to a power m that is 0.5 on slopes like hers, so a grass strip across the middle cuts it by only a factor √2.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what each change is worth">
+\ln A = \ln R + \ln K + \ln LS + \ln C + \ln P @@ log-of-a-product (17c)
+\text{halve the length: } (1/2)^{0.5} \approx 0.71 @@ real powers (17g)
+\htmlClass{new}{32 \to 23} @@ less than cover or ploughing gives
+  </pre>
+  <p data-pid="96f2dc">Soil-loss technique: <b>estimate a field’s yearly soil loss as the product of five factors for rain, soil, slope, cover and practice; since the logs add, a change that halves any factor halves the loss, and the factors a farmer controls are cover, practice and slope length, which enters as a power.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·cvl.3.1</span><span class="ph understand">understand</span>What five factors does the soil-loss product multiply, why does halving any one halve the loss, and why does shortening a slope do less than its length suggests?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17cvl4">
+  <h2 class="sthead"><span class="stno">17cvl4</span>How Many Years Until Half the Storage Is Silt</h2>
+  <p data-pid="a896bd">Mike runs a reservoir that holds 100 million cubic metres on a river bringing 500 million a year from a catchment of 2,000 square kilometres. Measured at a gauge, the river carries about 500 tonnes of silt a year from each square kilometre: what footing 3’s fields lose, less what settles on the way. Not all of it stays. Silt that reaches still water settles; fine silt in a reservoir that the river flushes through quickly does not have time. From here on, the <i>catch</i> is the share of incoming silt that settles, read from a curve drawn through many measured reservoirs against storage over yearly inflow.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>storage over yearly inflow</th><th>catch, about</th></tr>
+    <tr><th>0.01</th><td>45 per cent</td></tr>
+    <tr><th>0.1</th><td>87 per cent</td></tr>
+    <tr><th>0.2</th><td>90 per cent</td></tr>
+    <tr><th>1</th><td>98 per cent</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s reservoir">
+500 \cdot 2000 = 10^6 \text{ t a year} @@ silt arriving
+100/500 = 0.2 \to 90\%:\ 9 \times 10^5 \text{ t} @@ the catch
+\div 1.3 \text{ t/m}^3 \approx 6.9 \times 10^5 \text{ m}^3 @@ settled silt’s density
+5 \times 10^7 / 6.9 \times 10^5 \approx 72 \text{ years} @@ to lose half, at that rate
+  </pre>
+  <p data-pid="c3e3ca">As silt fills it, the reservoir’s storage over inflow falls, and so does its catch: at half full it is 0.1, and the catch is 87 per cent. The years to lose a little storage dV are dV over the yearly loss, so the time to lose half is an area, which one slanted-top strip estimates (16j1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: letting the catch fall">
+T = \int_{V/2}^{V} \frac{1.3}{10^6\, c(v)}\,dv @@ c the catch at storage v
+\tfrac{1.3}{900\,000} = 1.44 \times 10^{-6} @@ years per m³ when full
+\tfrac{1.3}{870\,000} = 1.49 \times 10^{-6} @@ at half full
+5 \times 10^7 \cdot 1.47 \times 10^{-6} @@ one slanted-top strip (16j1)
+\htmlClass{new}{\approx 73 \text{ years}} @@ 
+  </pre>
+  <p data-pid="d9abad">Silting technique: <b>a reservoir loses storage each year equal to the silt arriving times the catch, divided by the density of settled silt; the years to lose a given part are that storage over the yearly loss, and as the catch falls with the storage, an area of one over the loss.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·cvl.4.1</span><span class="ph understand">understand</span>How is the yearly loss of storage to silt worked out, and why does the falling catch make the years to lose half the storage an area?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17cvl5">
+  <h2 class="sthead"><span class="stno">17cvl5</span>How Long Water Stays in a Lake</h2>
+  <p data-pid="4b195c">Lake Geneva holds about 89 cubic kilometres of water, and the Rhône carries about 250 cubic metres a second out of it at Geneva. From here on, a lake’s <i>stay time</i> is its volume over its outflow: how long the outflow would take to empty it, and the average time a drop of water spends inside.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Lake Geneva">
+\tau = V / Q @@ the stay time
+8.9 \times 10^{10} / 250 \approx 3.6 \times 10^8 \text{ s} @@ 
+\htmlClass{new}{\approx 11 \text{ years}} @@ a year is about 3.16 × 10⁷ s
+  </pre>
+  <p data-pid="330d77">Suppose a pollutant stops entering, and the lake is well mixed, so the outflow carries the lake’s own concentration C. The lake holds CV of it and loses QC each second, so the concentration falls at a rate proportional to itself, and 17f3 gives the rest.</p>
+  <pre class="lines" data-k="ember" data-label="this page: washing out">
+V\,C' = -Q\,C @@ what leaves is outflow times C
+C' = -C/\tau @@ divide by V
+C = C_0\, e^{-t/\tau} @@ proportional-slope (17f3)
+\text{half gone: } \tau \ln 2 \approx 7.8 \text{ years} @@ halving time (17j)
+\htmlClass{new}{\text{a tenth left: } \tau \ln 10 \approx 26 \text{ years}} @@ 
+  </pre>
+  <p data-pid="5acdb5">Stay-time technique: <b>a lake’s stay time is its volume over its outflow; if it is well mixed and a pollutant stops entering, the concentration falls by the factor e in every stay time, halving every stay time times ln 2.</b> Real lakes are layered and their mud gives some pollutant back, so they recover more slowly than this; the stay time is the fastest they can.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·cvl.5.1</span><span class="ph understand">understand</span>What is a lake’s stay time, and how fast does a pollutant wash out of a well-mixed lake once it stops entering?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17cvl6">
+  <h2 class="sthead"><span class="stno">17cvl6</span>Moves to Watch Out For</h2>
+  <p data-pid="478736">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{storage} = \text{the driest month’s shortfall}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the shortfalls of a whole dry run add up (17cvl1)
+\text{one pass through the record is enough}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; a dry run that crosses the record’s end is cut in two; run it twice (17cvl2)
+\text{the firm draw can never fail}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it holds over the record only; a drier year breaks it (17cvl2)
+\text{halve the slope, halve the loss}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; length enters as a power: halving it cuts the loss by about 0.71 (17cvl3)
+\text{years} = \text{storage} / \text{silt arriving}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only the caught share stays, and tonnes must become cubic metres (17cvl4)
+\text{clean after one stay time}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; after one stay time e to the minus one, about 37 per cent, is left (17cvl5)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·cvl.6.1</span><span class="ph understand">understand</span>Which move above takes the storage from the single worst month, and what should be added up instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·cvl.7.1</span><span class="tagq">do</span>Take a year of monthly inflows you make up and a steady draw below their mean, and find the storage needed both by the running surplus and by the shortfall tally.</div>
+  <div class="chq"><span class="chid">17·cvl.7.2</span><span class="tagq">make</span>Make up a record in which a single pass of the shortfall tally gives too small a storage, and show what the second pass adds.</div>
+  <div class="chq"><span class="chid">17·cvl.7.3</span><span class="tagq">converse</span>The storage needed rises with the draw. Decide whether it can ever stay level while the draw rises, and give a record that shows it or a reason none can.</div>
+  <div class="chq"><span class="chid">17·cvl.7.4</span><span class="tagq">edge</span>Say what storage a draw equal to the mean inflow needs, and what happens to the storage needed as the draw climbs past the mean.</div>
+  <div class="chq"><span class="chid">17·cvl.7.5</span><span class="tagq">open</span>A reservoir silts up, and a dam cannot simply be raised for ever. Say what you would weigh in deciding between flushing silt through, dredging it, and building elsewhere.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17elec3.html">← 17·elec3 · how much panel and battery does a load need?</a><a href="r17cvl2.html">17·cvl2 · how does water move through the ground? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="0ecf8d">The running totals are the <b>mass curve</b>, drawn as a <b>Rippl diagram</b>; the shortfall tally is the <b>sequent peak algorithm</b>, and the largest draw a reservoir can promise over the record is its <b>firm yield</b> or <b>safe yield</b>, read from the <b>storage-yield curve</b>. The soil-loss product is the <b>Universal Soil Loss Equation</b> (USLE), with factors for <b>rainfall erosivity</b> R, <b>soil erodibility</b> K, the <b>topographic factor</b> LS, <b>cover management</b> C and <b>support practice</b> P; ploughing across the slope is <b>contour farming</b>, and the loss soil can rebuild is the <b>soil loss tolerance</b> T. Silt per square kilometre at a gauge is the <b>sediment yield</b>, and the share of field loss that reaches it the <b>sediment delivery ratio</b>. The catch is <b>trap efficiency</b>, read from the <b>Brune curve</b>; filling with silt is <b>siltation</b> or <b>reservoir sedimentation</b>. The stay time is the <b>lake retention time</b>, also <b>residence time</b> or <b>flushing time</b>, and the well-mixed lake is a <b>continuously stirred tank</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="79cab9">Wenzel Rippl gave the mass curve to the Institution of Civil Engineers in London in 1883. Harold Thomas and colleagues of the Harvard Water Program set out the sequent peak tally in the early 1960s. Walter Wischmeier and Dwight Smith published the Universal Soil Loss Equation in 1965, from thousands of plot-years of measurements, and revised it in 1978. Gunnar Brune drew his trap efficiency curve from 44 reservoirs in 1953. Richard Vollenweider built lake pollution models on the retention time from the late 1960s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

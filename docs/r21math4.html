@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>21·math4 · How Do Polygons and Solids Nest?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r21math3.html">← 21·math3 how can a triangle be solved without tables?</a><a href="r21math5.html">next: 21·math5 how do slices give a volume? →</a></p>
+  <div class="tags"><span class="tag math">21·math4 · mathematics</span></div>
+  <h1>How Do Polygons and Solids Nest?</h1>
+  <p data-pid="de9177">How do polygons and solids nest? A regular polygon sits between two circles, one through its corners and one touching its sides, and a regular solid sits between two spheres in the same way. Rung 21’s cos and sin set the gap between them. This page finds both circles of every regular polygon, asks which polygon holds the most area when no two of its points may be more than a set distance apart, finds both spheres of the five regular solids, tests an old model that stacked those solids between the planets, and passes a cube through a hole in an equal cube.</p>
+  <p class="gesture" data-pid="afc7ad">Cut a regular shape into equal pieces from its centre, and one right triangle carries everything: its long side is the outer radius, its side next to the centre’s angle is the inner radius, and the angle is a share of a turn. So the inner over the outer is a cosine, the same for every size, and a question about fitting one shape in another becomes a question about that one triangle.</p>
+</header>
+
+<section class="class step" data-step="21math41">
+  <h2 class="sthead"><span class="stno">21math41</span>A Regular Polygon’s Two Circles</h2>
+  <p data-pid="68be6e">Evita cuts a regular six-sided table top from a round slab of radius 60 cm, with all six corners on the slab’s rim. She wants the widest round cloth that lies flat on the top without hanging over. Its centre is the slab’s centre, and it touches each side at the side’s middle.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s table top">
+\text{centre angle per side} = \tfrac{2\pi}{6} = \tfrac{\pi}{3} @@ six equal turns (21j)
+\text{side} = 2 \cdot 60 \sin\tfrac{\pi}{6} = 60 @@ half the side faces π/6 (21b5)
+\htmlClass{new}{\text{cloth radius} = 60 \cos\tfrac{\pi}{6} \approx 52} @@ the side next to π/6 (21b5)
+  </pre>
+  <p data-pid="2e0bb4">From here on, a regular polygon’s <i>outer radius</i> is the radius of the circle through its corners (18j4), and its <i>inner radius</i> is the radius of the circle about the same centre that touches every side. Joins from the centre to the corners cut the polygon into n equal triangles, each with angle 2π/n at the centre; the line from the centre to a side’s middle halves one of them into two right triangles with angle π/n at the centre.</p>
+  <p data-pid="b404ca">Two-circles technique: <b>a regular polygon with n corners and outer radius R has inner radius R cos(π/n), side 2R sin(π/n) and area ½nR² sin(2π/n); the inner radius over the outer is cos(π/n), whatever the size.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: the n equal triangles">
+r = R\cos\tfrac{\pi}{n},\ \ \tfrac{s}{2} = R\sin\tfrac{\pi}{n} @@ next-and-facing (21b5)
+\text{area} = n \cdot \tfrac12 R^2 \sin\tfrac{2\pi}{n} @@ sine-area (21h1), n times
+= \pi R^2 \cdot \tfrac{\sin h}{h},\ \ h = \tfrac{2\pi}{n} @@ rewrite
+\htmlClass{new}{\to \pi R^2 \text{ as } n \text{ grows}} @@ sine-over-arc (21f3)
+  </pre>
+  <p data-pid="42711a">As the corners grow in number, cos(π/n) heads to 1: the two circles close in on each other, and the polygon’s area closes in on the disc’s (21n3).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·math4.1.1</span><span class="ph understand">understand</span>What are the inner radius, the side and the area of a regular polygon in terms of its outer radius, and why does the inner over the outer not depend on the size?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21math42">
+  <h2 class="sthead"><span class="stno">21math42</span>The Most Area Within a Reach</h2>
+  <p data-pid="eab267">Claire cuts flat panels for a van whose door lets nothing through that is more than 1 m long in any direction. From here on, the <i>reach</i> of a shape is the greatest distance between two of its points. Which panel of reach 1 with a given number of corners has the most area? With three corners, call the smallest angle A. The angles add to π (18f), so A is at most π/3, and the two sides that make it are at most 1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three and four corners">
+\text{area} = \tfrac12 bc \sin A \le \tfrac12 \sin\tfrac{\pi}{3} = \tfrac{\sqrt3}{4} @@ sine-area (21h1); sin rises on [0, π/2]
+\text{equal only for } b = c = 1,\ A = \tfrac{\pi}{3} @@ the equal-sided triangle
+\text{four: area} = \tfrac12 d_1 d_2 \sin\theta \le \tfrac12 @@ two triangles on one diagonal (21h1)
+\htmlClass{new}{\text{any diagonals } 1,\ \text{square to each other}} @@ the square, and many others
+  </pre>
+  <p data-pid="547dcf">Most-area technique: <b>bound a polygon’s area by sine-area pieces whose sides are at most the reach and whose angles are at most what the angle sum allows; for an odd number of corners the regular polygon has the most area, but for an even number it need not.</b> With five corners the reach of the regular polygon is a diagonal, and cos(π/5) comes from the sum formulas, since three fifths of π is π less two fifths.</p>
+  <pre class="lines" data-k="ember" data-label="this page: five corners against six">
+4c^3 - 3c = -(2c^2 - 1),\ \ c = \cos\tfrac{\pi}{5} @@ cos 3θ = −cos 2θ (21d4, 21e4)
+(c + 1)(4c^2 - 2c - 1) = 0 @@ factor (5i)
+c = \tfrac{1 + \sqrt5}{4},\ \ \sin\tfrac{2\pi}{5} \approx 0.951 @@ c > 0; double (21d4)
+\text{five: } R = \tfrac{1}{2\sin(2\pi/5)},\ \text{area} \approx 0.657 @@ the diagonal faces 2π/5
+\htmlClass{new}{\text{regular six: } R = \tfrac12,\ \text{area} \approx 0.650} @@ two-circles (21math41)
+  </pre>
+  <p data-pid="79e693">So the regular five-cornered panel beats the regular six-cornered one. Push a sixth corner out from the middle of one side of the regular five, until it is 1 from the far corner: about 0.049 out, adding a thin triangle of about 0.015, for about 0.672 in all. The best six-cornered panel of reach 1, found by a longer search, has about 0.675, near 4% more than the regular one; that odd counts give the regular polygon is reported here.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·math4.2.1</span><span class="ph understand">understand</span>What is the reach of a shape, how does sine-area bound the area of a polygon of given reach, and why can the regular polygon lose when the corners are even in number?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21math43">
+  <h2 class="sthead"><span class="stno">21math43</span>Spheres In and Around a Solid</h2>
+  <p data-pid="ceba78">Jean packs a glass ball in a cube-shaped box so that it touches all six faces, and then packs the box in a round tin so that all eight corners touch the tin. Put the box’s corners at (±1, ±1, ±1) (18a7). The ball touches each face at its centre, 1 from the middle, and each corner is √3 from the middle. The tin’s radius is √3 times the ball’s, whatever the box’s size.</p>
+  <p data-pid="e53a7b">From here on, a <i>regular solid</i> is a solid whose faces are equal regular polygons, p corners each, with q of them at every corner. The face angles at a corner, each π less 2π/p (18f), must add to less than a whole turn, or the corner lies flat. Only five pairs pass.</p>
+  <pre class="lines" data-k="ember" data-label="this page: which solids exist">
+q\,\big(\pi - \tfrac{2\pi}{p}\big) < 2\pi @@ the corner does not lie flat
+\iff (p - 2)(q - 2) < 4 @@ multiply out and collect
+\htmlClass{new}{(3, 3),\ (4, 3),\ (3, 4),\ (5, 3),\ (3, 5)} @@ four, six, eight, twelve, twenty faces
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: two spheres each">
+\text{eight faces: corners } (\pm1, 0, 0), \ldots @@ R = 1
+\text{face centre } \tfrac13(1, 1, 1),\ r = \tfrac{1}{\sqrt3} @@ the average of a face’s corners
+\text{four faces: } (1, 1, 1),\ (1, -1, -1), \ldots @@ every other corner of the box
+R = \sqrt3,\ \ r = \tfrac{1}{\sqrt3}:\ \tfrac{R}{r} = 3 @@ a face centre: −⅓(1, 1, 1)
+\htmlClass{new}{\tfrac{R}{r} = \tan\tfrac{\pi}{p}\,\tan\tfrac{\pi}{q}} @@ all five; 1.258 for twelve and twenty
+  </pre>
+  <p data-pid="206364">Nested-spheres technique: <b>a regular solid’s outer sphere passes through all its corners and its inner sphere touches every face at the face’s centre, both about one centre; the outer radius over the inner depends only on the kind of solid: 3 for four faces, √3 for six and for eight, and tan(π/5) tan(π/3), about 1.258, for twelve and for twenty.</b> A face centre is nearest the middle because the displacement to it is square to the face’s edges: (1, 1, 1) · (1, −1, 0) = 0. The tangent rule fits the three solids worked here; for the other two it is reported here, by following one face’s centre, one edge’s middle and one corner.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·math4.3.1</span><span class="ph understand">understand</span>What is a regular solid, why are there only five, and what decides the outer radius over the inner radius of each?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21math44">
+  <h2 class="sthead"><span class="stno">21math44</span>A Neat Model, Tested</h2>
+  <p data-pid="0a3362">Six planets were known when an astronomer noticed that there are five regular solids, and five gaps between six orbits. His model put a sphere for each orbit and a solid in each gap: each solid’s inner sphere is the next orbit’s sphere, and its outer sphere the orbit outside. Then neighbouring orbits must have the size ratios of 21math43. Measured mean distances from the sun, with the Earth’s as 1, test it.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>gap</th><th>solid</th><th>model ratio</th><th>measured ratio</th></tr>
+    <tr><th>Saturn, Jupiter</th><td>six faces</td><td>1.73</td><td>1.83</td></tr>
+    <tr><th>Jupiter, Mars</th><td>four faces</td><td>3.00</td><td>3.41</td></tr>
+    <tr><th>Mars, Earth</th><td>twelve faces</td><td>1.26</td><td>1.52</td></tr>
+    <tr><th>Earth, Venus</th><td>twenty faces</td><td>1.26</td><td>1.38</td></tr>
+    <tr><th>Venus, Mercury</th><td>eight faces</td><td>1.73</td><td>1.87</td></tr>
+  </table></div>
+  <p data-pid="f8ca51">Model-test technique: <b>fix every choice of a model before the data are read, work out what it predicts, and set each prediction against the measurement; keep the model only if every gap is within what the measurements and the model’s own slack allow.</b> Here every ratio falls short, by about 6% to 21%, all in one direction. The order of the solids was chosen to fit, and a model with that much choice can fit loosely almost anything.</p>
+  <pre class="lines" data-k="ember" data-label="this page: how far off">
+\tfrac{1.83 - 1.73}{1.73} \approx 6\% @@ the best gap
+\tfrac{1.52 - 1.26}{1.26} \approx 21\% @@ the worst gap
+\htmlClass{new}{\text{all five short: one-sided misses}} @@ not scatter
+  </pre>
+  <p data-pid="1e45da">Two later facts ended it. The orbits are not circles but ellipses (18e), so an orbit needs a thick shell, not a sphere, and the thicknesses swallow the fit. And a seventh planet was found far outside Saturn, with no sixth regular solid to put in the new gap (21math43).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·math4.4.1</span><span class="ph understand">understand</span>How is a model tested against measurements, and why does a model whose choices were made to fit earn little trust from a loose fit?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21math45">
+  <h2 class="sthead"><span class="stno">21math45</span>A Cube Through a Cube</h2>
+  <p data-pid="9188e2">Terry has two equal wooden cubes, edge 1, and says the second can pass through a hole cut right through the first, leaving the first in one piece. Looked at face-on, the first cube’s shadow is a unit square, no bigger than the second cube’s. Looked at along a long diagonal, from one corner to the far one, its shadow is bigger: a regular hexagon.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the shadow along the diagonal">
+u = \tfrac{1}{\sqrt3}(1, 1, 1) @@ the diagonal’s direction
+(1, 0, 0):\ \sqrt{1 - (u \cdot (1, 0, 0))^2} = \sqrt{\tfrac23} @@ distance from the diagonal (18c4)
+\text{six corners, a third turn apart} @@ turning the axes round keeps the cube
+\htmlClass{new}{\text{a regular hexagon, outer radius } \sqrt{2/3}} @@ about 0.816
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: a square inside the hexagon">
+\text{corners } (\pm1, 0),\ (\pm\tfrac12, \pm\tfrac{\sqrt3}{2}) @@ outer radius 1
+\text{side line: } \sqrt3\,x + y = \sqrt3 @@ through (1, 0) and (½, √3/2)
+\text{square corner } (\tfrac t2, \tfrac t2):\ t \le 3 - \sqrt3 @@ on or inside the side line
+\htmlClass{new}{(3 - \sqrt3)\sqrt{\tfrac23} \approx 1.035 > 1} @@ scale to the cube’s hexagon
+  </pre>
+  <p data-pid="c6b0ae">Passing technique: <b>a solid passes through a hole in a copy of itself when, seen along some direction, the copy’s shadow holds the solid’s shadow strictly inside it; a tunnel along that direction with the inner shadow as its cross section then leaves the copy in one piece.</b> A square tunnel of side a little over 1, along the long diagonal, does it for the cube, with a thin rim left all round. Tilting the tunnel a little does better still: a cube about 1.06 times the first can pass, the most possible, reported here.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·math4.5.1</span><span class="ph understand">understand</span>When can a solid pass through a hole in an equal copy of itself, and why must the inner shadow lie strictly inside the outer one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21math46">
+  <h2 class="sthead"><span class="stno">21math46</span>Moves to Watch Out For</h2>
+  <p data-pid="ecc5dd">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+r = R\sin\tfrac{\pi}{n}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the inner radius is the side next to the angle π/n: R cos(π/n) (21math41)
+\text{the regular polygon has the most area for its reach}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only for an odd number of corners; with six, a pushed-out pentagon beats it (21math42)
+\text{a bigger solid has a bigger } R/r\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the ratio is fixed by the kind of solid alone (21math43)
+\text{read the distances, then order the solids}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; fix the model first, then read the data, or the fit proves nothing (21math44)
+\text{the hole must exceed a face, the largest shadow}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the shadow along the long diagonal is a hexagon that holds a bigger square (21math45)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·math4.6.1</span><span class="ph understand">understand</span>Which move above reads the data before fixing the model, and why does that order leave a fit worth little?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">21·math4.7.1</span><span class="tagq">do</span>Find the inner and outer radii and the area of a regular polygon with a given number of corners and a given side, and say how the two radii compare as the number of corners grows.</div>
+  <div class="chq"><span class="chid">21·math4.7.2</span><span class="tagq">make</span>Make a polygon with an even number of corners that beats the regular one of the same reach, by adding a corner to the regular polygon with one corner fewer, and find how far out the new corner may stand.</div>
+  <div class="chq"><span class="chid">21·math4.7.3</span><span class="tagq">converse</span>A polygon’s corners all lie on one circle, and its sides all touch a second circle with the same centre. Must the polygon be regular? Give the reason or a polygon that is not.</div>
+  <div class="chq"><span class="chid">21·math4.7.4</span><span class="tagq">edge</span>Find what the inner radius over the outer heads to as a regular polygon’s corners grow in number, and say why no regular solid can follow the polygons that far.</div>
+  <div class="chq"><span class="chid">21·math4.7.5</span><span class="tagq">open</span>For most even numbers of corners nobody has proved which polygon of a given reach holds the most area. Choose one such number, build the best polygon you can, and say what you would have to show to be sure none does better.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r21math3.html">← 21·math3 · how can a triangle be solved without tables?</a><a href="r21math5.html">21·math5 · how do slices give a volume? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="335d43">The outer radius is the <b>circumradius</b> and the inner radius the <b>inradius</b>; for a regular polygon the inner radius is also the <b>apothem</b>. The reach is the <b>diameter</b> of a shape, and the most-area question is the <b>biggest little polygon</b> problem; the best six-cornered one is <b>Graham’s biggest little hexagon</b>. The five regular solids are the <b>Platonic solids</b>: tetrahedron, cube (hexahedron), octahedron, dodecahedron and icosahedron, and the pair (p, q) is the <b>Schläfli symbol</b> {p, q}. The two spheres are the <b>circumscribed</b> and <b>inscribed spheres</b>. The model of 21math44 is the nested solids of the <b>Mysterium Cosmographicum</b>. A cube through a cube is <b>Prince Rupert’s cube</b>; a solid that can pass through a hole in its copy has the <b>Rupert property</b>, and the largest cube that can pass, 3√2/4 times the first, is <b>Nieuwland’s constant</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="a3e448">Euclid’s Elements, Book XIII (about 300 BCE), builds the five regular solids and shows there are no others. Karl Reinhardt proved in 1922 that for odd counts the regular polygon has the most area for its diameter; Ronald Graham found the best hexagon in 1975, and later searches by computer settled a few more even counts. Johannes Kepler published the nested solids in 1596, and later found from Tycho Brahe’s measurements that orbits are ellipses; William Herschel found Uranus in 1781. Prince Rupert of the Rhine asked about the cube; John Wallis answered along the diagonal in 1693, and Pieter Nieuwland found the largest cube, published in 1816 after his death. In 2025 Jakob Steininger and Sergey Yurkevich described a solid with flat faces that cannot pass through any hole in a copy of itself.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·mech3 · How Much Push Does a Pipe or a Network Need?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17eng2.html">← 17·eng2 how big can a fire get, and how is it fought?</a><a href="r17mech4.html">next: 17·mech4 how fast does heat cross a gap? →</a></p>
+  <div class="tags"><span class="tag mech">17·mech3 · mechanical engineering</span></div>
+  <h1>How Much Push Does a Pipe or a Network Need?</h1>
+  <p data-pid="139cb6">How much push does a pipe or a network need? A town’s mains, a building’s sprinklers, a spray nozzle, an air-lift pipe and the roads of a mine all carry a fluid that rubs on its walls and loses push on the way. Each must be sized so that enough arrives at the far end: enough pressure at the last sprinkler, enough air at the last working face. This page books that loss as a height, finds it from 17mech’s Re and the wall’s roughness, solves a rule that hides its answer inside a log by feeding the answer back in, adds up openings working back from the farthest, and shares flow round a loop with 13m’s tangent walk until every loop balances.</p>
+  <p class="gesture" data-pid="265328">Write every bit of energy as a height of the fluid: where it stands, what its pressure would hold up, what its speed would throw it to. Along a pipe that total falls by the friction loss, a unit-free friction figure times length over width times the speed’s height. In a network, guess the flows, add the losses round each loop, and correct each loop’s flow until the losses round it add to nothing.</p>
+</header>
+
+<section class="class step" data-step="17mech31">
+  <h2 class="sthead"><span class="stno">17mech31</span>Energy Booked as Heights</h2>
+  <p data-pid="3271d7">Terry’s town fills a water tower whose surface stands 40 m above a hydrant in the street. With the main flowing at 1.5 m/s, a gauge on the hydrant reads 3.2 bar. Still water would have shown the full 40 m; some of the tower’s height has gone somewhere.</p>
+  <p data-pid="a3149f">From here on, the <i>total head</i> at a point is the sum of three heights: how high the point stands, the height of still water its pressure would hold up (8cvl2’s head), and the height its speed would throw water to, v²/(2g), the jet of 15meas1 run backwards. Each is energy per weight of water.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s hydrant, g = 9.81">
+\tfrac{p}{\rho g} = \tfrac{320\,000}{1000 \times 9.81} \approx 32.6 @@ m, the pressure’s height
+\tfrac{v^2}{2g} = \tfrac{1.5^2}{19.6} \approx 0.11 @@ m, the speed’s height
+\text{total} \approx 32.7 \text{ m}, \ \text{tower } 40 \text{ m} @@ heights from the street
+\htmlClass{new}{\text{lost on the way} \approx 7.3 \text{ m}} @@ to rubbing in the main
+  </pre>
+  <p data-pid="b12fa2">Head technique: <b>book a fluid’s energy as heights, where it stands plus its pressure over ρg plus its speed squared over 2g; along a pipe the total head falls by exactly the losses on the way, and a pump adds its own head.</b> A loss written as a height adds straight onto a height, so a whole system is checked by adding heights along it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·mech3.1.1</span><span class="ph understand">understand</span>What three heights make up a fluid’s total head, and what does the fall in total head along a pipe measure?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17mech32">
+  <h2 class="sthead"><span class="stno">17mech32</span>Friction in a Full Pipe</h2>
+  <p data-pid="c59a73">Jean runs 100 m of steel pipe 50 mm across to a cattle trough, to carry 3 L/s. She must know how much head it eats, to choose a pump. The water moves at the flow over the bore’s area, 0.003/0.00196, about 1.53 m/s.</p>
+  <p data-pid="67f105">The loss can depend on the length L, the width D, the speed v, the water’s density and stickiness, and the height ε of the bumps on the wall. By 17mech’s units technique, the loss as a height over the speed’s height and over L/D can depend only on Re and on ε/D. From here on, that unit-free number is the <i>friction figure</i> f.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s pipe, ν = 10⁻⁶ m²/s, ε = 0.045 mm">
+h = f\,\tfrac{L}{D}\,\tfrac{v^2}{2g} @@ the pipe-friction law
+Re = \tfrac{vD}{\nu} = \tfrac{1.53 \times 0.05}{10^{-6}} \approx 76\,400 @@ 17mech4, with ν = μ/ρ
+\tfrac{\varepsilon}{D} = 0.0009,\ \ f \approx 0.0225 @@ from the chart, or footing 3
+\htmlClass{new}{h \approx 0.0225 \times 2000 \times 0.119 \approx 5.3} @@ m of head lost
+  </pre>
+  <p data-pid="60cbd2">Engineers read f from a <i>friction chart</i>: f against Re on two log rulers like 17h5’s, one curve for each ε/D. Below an Re of about 2300 the flow is smooth and f = 64/Re, which rung 28 works out; above about 4000 it churns, and f falls slowly with Re until roughness alone sets it.</p>
+  <p data-pid="af1777">Bends, valves and the pipe’s two ends each cost a set number of speed heights, K v²/(2g): about 0.5 for the entry, 0.9 for a sharp bend, 1 for the exit, 10 for an open globe valve. Jean’s four bends and two ends cost 5.1 speed heights, 0.6 m. Pipe-friction technique: <b>the head lost in a full pipe is f times its length over its width times the speed’s height, with f read from Re and the wall’s roughness over the width; each fitting adds its own count of speed heights.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·mech3.2.1</span><span class="ph understand">understand</span>On what two unit-free numbers does a pipe’s friction figure depend, and how are fittings added to the loss?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17mech33">
+  <h2 class="sthead"><span class="stno">17mech33</span>Feeding the Answer Back In</h2>
+  <p data-pid="fd9492">Jean has no chart, but she has the rule the chart was drawn from. It gives the friction figure only inside a log of something that contains it, so it cannot be rearranged for f by 5g’s same change to both sides.</p>
+  <p data-pid="f54a7b">Write x for 1/√f. The roughness rule says x equals −2 log₁₀ of ε/(3.7D) plus 2.51x/Re. Guess x, put it into the right side, and take what comes out as the next guess. From here on, that is <i>feeding the answer back in</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s pipe, start at x = 7">
+x = -2\log_{10}\!\big(\tfrac{\varepsilon}{3.7D} + \tfrac{2.51\,x}{Re}\big) @@ the roughness rule
+x_1 \approx 6.650,\ \ x_2 \approx 6.671 @@ feed each answer back
+x_3 \approx 6.670 @@ settled to three places
+\htmlClass{new}{f = \tfrac{1}{x^2} \approx 0.0225} @@ the chart’s value
+  </pre>
+  <p data-pid="608bb5">Why it settles: by 14c’s mean value technique, each pass multiplies the error by the slope of the right side somewhere between the guess and the answer. Here x sits inside a log, and the slope is only about −0.06, so each pass makes the error about sixteen times smaller and flips its sign.</p>
+  <p data-pid="6faa3a">Feed-back technique: <b>to solve x = g(x), put a guess into g and take the result as the next guess; where the slope of g stays smaller than 1 in size, each pass shrinks the error by about that slope, and the guesses close in on the answer.</b> Where the slope is near 1 it closes in slowly; above 1 it runs away, and 13m’s tangent walk is used instead.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·mech3.3.1</span><span class="ph understand">understand</span>When does feeding a guess back into a rule close in on the answer, and what sets how fast?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17mech34">
+  <h2 class="sthead"><span class="stno">17mech34</span>Ducts, Part-Full Pipes, and Where Flow Settles</h2>
+  <p data-pid="bc2e7f">Mike’s workshop has a dust duct 400 mm by 200 mm, not round. The friction law of footing 2 was measured in round pipes. What sets the rubbing is how much wall the flow touches for its area.</p>
+  <p data-pid="650b59">From here on, a duct’s <i>matching width</i> is four times its area over the length of wall round it. For a round pipe running full that is its own width; for Mike’s duct it is 4 × 0.08/1.2, about 0.27 m. Use it for D in Re and in footing 2’s law, and the round-pipe chart serves.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a round pipe of width D, half full">
+A = \tfrac12 \cdot \tfrac{\pi D^2}{4},\ \ \text{wall} = \tfrac12 \pi D @@ only the wetted wall counts
+\tfrac{4A}{\text{wall}} = D @@ the same matching width as full
+\htmlClass{new}{\text{same slope, same speed, half the flow}} @@ a half-full drain
+  </pre>
+  <p data-pid="558592">A drain runs fastest a little below full, since the last sliver of area brings much wall and little room; reading that off needs the areas of parts of a circle, which wait for rung 21. Where a pipe starts, the flow also takes a while to settle into its full-length pattern: for churning flow about 4.4 Re to the power one sixth widths, and for smooth flow about 0.05 Re widths. Jean’s pipe settles in about 29 widths, 1.4 m, and a flow meter like 15meas3’s needs a straight run of that order ahead of it.</p>
+  <p data-pid="931c33">Matching-width technique: <b>treat any full duct or part-full channel as a round pipe whose width is four times its flow area over its wetted wall; and allow a settling length after any entrance before trusting the full-length friction or a meter reading.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·mech3.4.1</span><span class="ph understand">understand</span>How is a duct that is not round brought under the round-pipe friction law, and why does a half-full round pipe flow at the same speed as a full one on the same slope?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17mech35">
+  <h2 class="sthead"><span class="stno">17mech35</span>A Fitted Rule for Water Mains, Tested at a Hydrant</h2>
+  <p data-pid="85cf2d">A town’s water engineers do not iterate footing 3 for every main. Claire’s office uses a rule fitted to old measurements on water pipes: the head lost grows as the flow to the power 1.852, and falls as the width to the power 4.87. A roughness grade C, 150 for smooth plastic and 100 or less for old iron, stands in for ε.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 500 m of 150 mm main carrying 20 L/s, SI units">
+h = \tfrac{10.67\,L\,Q^{1.852}}{C^{1.852} D^{4.87}} @@ the mains rule
+C = 120: \ h \approx 5.5 \text{ m} @@ a fair pipe
+C = 100: \ h \approx 7.8 \text{ m} @@ the same pipe, older
+\htmlClass{new}{\text{twice the flow: } 2^{1.852} \approx 3.6 \text{ times the loss}} @@ 17g’s real powers
+  </pre>
+  <p data-pid="7d7c8f">To see what a main can really give, Claire’s crew reads a hydrant’s pressure shut, 5.0 bar, then opens a second hydrant nearby to 30 L/s and reads the first again: 3.8 bar. The drop, 1.2 bar, is friction, which grows as the flow to the 1.852 power. So the flow grows as the drop to the power 1/1.852, about 0.54.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the flow at a 1.4 bar floor">
+Q = 30 \times \big(\tfrac{5.0 - 1.4}{5.0 - 3.8}\big)^{0.54} @@ drop allowed over drop seen
+\htmlClass{new}{Q \approx 30 \times 3^{0.54} \approx 54 \text{ L/s}} @@ what the main can spare
+  </pre>
+  <p data-pid="d57608">Mains technique: <b>size water mains by a fitted rule, loss in step with length and flow to the 1.852 power over the width to the 4.87; and test a main by one flow and two pressures, scaling the flow by the 0.54 power of the pressure drop allowed over the drop seen.</b> The rule is fitted, as 9eng2 warns: it holds for cold water in ordinary mains, not for other liquids.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·mech3.5.1</span><span class="ph understand">understand</span>Why does a hydrant flow test scale the flow by a fractional power of the pressure drop, and where does that power come from?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17mech36">
+  <h2 class="sthead"><span class="stno">17mech36</span>One Number Rates an Opening</h2>
+  <p data-pid="ab58ca">Randy must pick a valve to pass 6 m³ of water an hour with no more than 0.4 bar lost across it. Every valve maker states one number for each valve: the flow, in m³ an hour, that it passes with 1 bar lost across it, fully open.</p>
+  <p data-pid="a23e97">Through any opening the flow grows as the root of the pressure drop, as 15meas1’s jet speed √(2p/ρ). From here on, an opening’s <i>flow rating</i> K is its flow over the root of the pressure drop. For a liquid other than water, divide the drop by the liquid’s density over water’s.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s valve">
+Q = K\sqrt{\Delta p / s} @@ s the density over water’s
+K = \tfrac{6}{\sqrt{0.4}} \approx 9.5 @@ m³ an hour at 1 bar
+\htmlClass{new}{\text{pick } K = 10} @@ the next size up
+  </pre>
+  <p data-pid="b33a9f">The same rating names a sprinkler head: a common head passes 80 litres a minute at 1 bar, so 80 × √0.5, about 57, at half a bar. Why an opening passes less than its area times √(2Δp/ρ): past a sharp-edged hole the jet keeps narrowing, to about 0.62 of the hole’s area a little downstream, as the stream lines cannot turn a sharp corner. That narrowing is most of 15meas3’s coefficient of 0.6 for a thin plate.</p>
+  <p data-pid="c39702">Opening technique: <b>rate a valve, nozzle or sprinkler head by one number, its flow over the root of the pressure drop, and pick the opening whose rating passes the flow at the drop allowed; the narrowing jet past a sharp edge is why that rating falls short of the hole’s area.</b> Makers in some countries rate in gallons a minute at one pound per square inch; that rating is 1.156 times the metric one.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·mech3.6.1</span><span class="ph understand">understand</span>Why does a single number rate an opening for every pressure drop, and why does the jet past a sharp-edged hole carry less than the hole’s area suggests?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17mech37">
+  <h2 class="sthead"><span class="stno">17mech37</span>Working Back From the Farthest Sprinkler</h2>
+  <p data-pid="10c1d6">Evita checks the sprinklers in a shop: three heads 3 m apart along a 25 mm pipe, each rated 80 by footing 6. The rule for her building says that the farthest head must have at least 0.5 bar. Every head nearer the supply sees more pressure, and so passes more water.</p>
+  <p data-pid="b12d3b">Start at the far end, where the pressure is known. Find that head’s flow, then the friction in the pipe back to the next head, carrying that flow, by footing 5’s rule written per metre in bar. Add it, find the next head’s flow at the new pressure, add the flows, and go on.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three heads, C = 120">
+\text{far head: } 0.50 \text{ bar},\ 80\sqrt{0.50} \approx 57 @@ litres a minute
+\text{next: } 0.50 + 0.07 = 0.57,\ \ 80\sqrt{0.57} \approx 60 @@ 117 in the pipe
+\text{nearest: } 0.57 + 0.27 = 0.84,\ \ 80\sqrt{0.84} \approx 73 @@ 190 in the pipe
+\htmlClass{new}{\text{at the riser: } 0.84 + 0.66 \approx 1.5 \text{ bar}} @@ 190 litres a minute
+  </pre>
+  <p data-pid="017f1e">Sprinkler technique: <b>work back from the farthest head at its least pressure, adding the pipe’s friction to each nearer head and that head’s flow, its rating times the root of its pressure, to the pipe’s flow; the sum at the supply is the demand, flow and pressure together.</b> The demand is then laid against what footing 5’s hydrant test says the main can give at that pressure. Working the other way, from the supply out, would need a guessed supply flow and footing 3’s feeding back.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·mech3.7.1</span><span class="ph understand">understand</span>Why are sprinkler flows worked from the farthest head toward the supply, and what pair of numbers does the working end with?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17mech38">
+  <h2 class="sthead"><span class="stno">17mech38</span>What Size Is a Spray’s Drop?</h2>
+  <p data-pid="ce1cc1">Sarah tests a fine spray nozzle for cooling a hot press. A laser counter catches a sample of drops: 100 drops 100 μm across, 20 of 200 μm and 2 of 400 μm. The plain average width is 121 μm. But the spray cools by its surface and carries water by its volume, and neither follows the plain average.</p>
+  <p data-pid="9c7ce3">From here on, the <i>surface-matching width</i> is the width of drops, all alike, that would have the same total volume over total surface as the sample: the sum of the widths cubed over the sum of the widths squared. The <i>volume-weighted width</i> is the sum of the fourth powers over the sum of the cubes, the mean width with each drop weighted by its volume.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s sample, widths in μm">
+\tfrac{\sum n d^3}{\sum n d^2} = \tfrac{100\cdot100^3 + 20\cdot200^3 + 2\cdot400^3}{100\cdot100^2 + 20\cdot200^2 + 2\cdot400^2} @@ n drops of width d
+\htmlClass{new}{\approx 183} @@ the surface-matching width
+\tfrac{\sum n d^4}{\sum n d^3} \approx 240 @@ the volume-weighted width
+\text{surface per volume} = \tfrac{6}{183\ \mu\text{m}} @@ the cooling surface each litre brings
+  </pre>
+  <p data-pid="85a4e1">A ball of width d has surface πd² and volume πd³/6, so a spray of total volume V has total surface 6V over its surface-matching width. Spray technique: <b>sum a spray up by the width with the same volume over surface as the whole sample, Σnd³ over Σnd², for anything that works through surface, and by the volume-weighted width for where the water goes; the few big drops pull both far above the plain average.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·mech3.8.1</span><span class="ph understand">understand</span>Why is a spray summed up by a width built from cubes over squares rather than by the plain average, and what do the few big drops do to it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17mech39">
+  <h2 class="sthead"><span class="stno">17mech39</span>Gas and Liquid in One Pipe</h2>
+  <p data-pid="c7c537">Joy’s air-lift pump, 12phys310’s bubble lift, sends 2 L/s of air and 1 L/s of water up a pipe 50 mm across. Gas and liquid share the pipe, and the gas, being lighter, runs ahead. Quick-closing valves at both ends trap a length of pipe at once, and the water left in it shows that 55 parts in 100 of the pipe held air.</p>
+  <p data-pid="a4490c">From here on, a phase’s <i>bore speed</i> is its flow over the whole bore’s area, the speed it would have alone in the pipe, and the <i>gas share</i> α is the share of the pipe’s area the gas fills. Each phase’s true speed is its bore speed over the share of area it actually has.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s pipe, bore 0.00196 m²">
+j_{\text{g}} \approx 1.02,\ \ j_{\text{l}} \approx 0.51 @@ m/s, the bore speeds
+u_{\text{g}} = \tfrac{1.02}{0.55} \approx 1.85,\ \ u_{\text{l}} = \tfrac{0.51}{0.45} \approx 1.13 @@ m/s, the true speeds
+\htmlClass{new}{\text{slip} = \tfrac{u_{\text{g}}}{u_{\text{l}}} \approx 1.6} @@ the gas runs ahead
+\text{no slip: } \alpha = \tfrac{j_{\text{g}}}{j_{\text{g}} + j_{\text{l}}} \approx 0.67 @@ an even mix would hold more gas
+  </pre>
+  <p data-pid="9e28b8">The bore speeds also fix how the two phases arrange themselves. On a map with the two bore speeds on log rulers, an upright pipe goes from small bubbles, to long round-nosed bubbles filling the bore with plugs of liquid between, to a churning froth, to a ring of liquid on the wall round a core of gas. Joy’s pipe sits in the long-bubble band, where an air lift works best.</p>
+  <p data-pid="17c345">Two-phase technique: <b>turn each phase’s flow into a bore speed, divide by its share of the area for its true speed, take their ratio as the slip, and place the pair of bore speeds on a measured map to read how the phases are arranged.</b> Assuming no slip overstates the gas share, and with it how light the column is.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·mech3.9.1</span><span class="ph understand">understand</span>How are a gas and a liquid flowing together turned into true speeds, and why does assuming they move together overstate the gas share in an upright pipe?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17mech310">
+  <h2 class="sthead"><span class="stno">17mech310</span>Sharing Flow Round a Loop</h2>
+  <p data-pid="2dead5">Terry’s town feeds a new estate by two mains between the same two junctions, a short one A and a long one B. 100 L/s enters; how much takes each? Both start and end at the same two points, so both must lose the same head.</p>
+  <p data-pid="992531">From here on, a <i>loop</i> is a ring of pipes, each loss counted with a plus going round one way and a minus going the other; the losses round any loop must add to nothing. Write each loss as h = rQ|Q|, as footing 2 gives for churning flow with f nearly fixed. Guess the flows, then shift every flow round the loop by the same ΔQ. By 13k’s nearby line, each loss moves by its slope, 2h/Q, times ΔQ, so setting the new sum to nothing is one step of 13m’s tangent walk.</p>
+  <pre class="lines" data-k="ember" data-label="this page: r_A = 0.002, r_B = 0.008, flows in L/s, losses in m">
+\Delta Q = -\tfrac{\sum h}{\sum 2h/Q} @@ the loop correction
+50, 50: \ h = 5, 20;\ \ \Delta Q = -\tfrac{5 - 20}{0.2 + 0.8} = 15 @@ A gains, B loses
+65, 35: \ h = 8.45, 9.8;\ \ \Delta Q \approx 1.65 @@ again
+\htmlClass{new}{66.6,\ 33.4: \ h \approx 8.88 \text{ both}} @@ the loop balances
+  </pre>
+  <p data-pid="3627d6">Here the answer is known: equal losses need Q_A/Q_B = √(r_B/r_A) = 2, so 66.7 and 33.3. A real town has hundreds of loops sharing pipes, and no such shortcut. Loop technique: <b>guess flows that meet every junction’s balance, then correct each loop in turn by minus the sum of its losses over the sum of their slopes, a pipe shared by two loops taking both corrections, and repeat until every loop’s losses add to nothing.</b> Each correction keeps the junctions balanced, since it adds and takes the same flow round a ring.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·mech3.10.1</span><span class="ph understand">understand</span>Why must the losses round every loop of a network add to nothing, and how does the loop correction come from the tangent walk?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17mech311">
+  <h2 class="sthead"><span class="stno">17mech311</span>Air Through a Mine’s Roads</h2>
+  <p data-pid="d3899b">Mike’s mine draws fresh air down one shaft, through two working districts side by side, and back up another, to carry away dust and gas. In each airway the pressure drop is the airway’s resistance R times the air’s flow squared, footing 10’s square law for air.</p>
+  <p data-pid="87363c">Airways end to end carry the same flow, so their resistances add. Airways side by side see the same pressure drop, so their flows add; since each flow is √(p/R), it is the ones over root R that add.</p>
+  <pre class="lines" data-k="ember" data-label="this page: intake 0.2, districts 1.0 and 0.25 side by side, return 0.1">
+\tfrac{1}{\sqrt{R}} = \tfrac{1}{\sqrt{1.0}} + \tfrac{1}{\sqrt{0.25}} = 3 @@ side by side
+R = \tfrac19 \approx 0.11,\ \ \text{mine: } 0.2 + 0.11 + 0.1 \approx 0.41 @@ end to end
+\text{fan: } p = 2000 - 0.6\,Q^2 @@ Pa, its makers’ curve
+\htmlClass{new}{0.41\,Q^2 = 2000 - 0.6\,Q^2: \ Q \approx 44.5} @@ m³/s, at about 810 Pa
+  </pre>
+  <p data-pid="d4e19c">The districts share by their ones over root R, one third and two thirds, about 15 and 30 m³/s. To send more to the first, the second is fitted with a door with a hole, which adds resistance; cloth screens steer the air along a working face. Air-road technique: <b>a mine airway loses its resistance times the flow squared; resistances end to end add, and side by side the ones over their roots add; the fan runs where its curve meets the mine’s curve, R times Q squared.</b> The air power is the pressure times the flow, here about 36 kW.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·mech3.11.1</span><span class="ph understand">understand</span>How do airway resistances combine end to end and side by side under a square law, and where on its curve does a fan run?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17mech312">
+  <h2 class="sthead"><span class="stno">17mech312</span>Moves to Watch Out For</h2>
+  <p data-pid="f61e51">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{double the flow, double the friction}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; in churning flow the loss grows nearly as the flow squared, as v² in the pipe-friction law (17mech32)
+f = \tfrac{64}{Re} \text{ in a churning pipe}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; that holds only for smooth flow, below an Re of about 2300 (17mech32)
+\text{half full, so half the speed}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the matching width is unchanged, so the speed is the same and the flow is half (17mech34)
+\text{scale the hydrant flow in step with the drop}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; friction grows as the 1.852 power of flow, so flow grows as the 0.54 power of the drop (17mech35)
+\text{work sprinklers out from the supply}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; only the far head’s pressure is known; work back from it (17mech37)
+\text{side by side: } R = R_a + R_b\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; that is end to end; side by side the ones over root R add (17mech311)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·mech3.12.1</span><span class="ph understand">understand</span>Which move above adds resistances of airways side by side as if they ran end to end, and what adds instead under a square law?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·mech3.13.1</span><span class="tagq">do</span>Choose a pipe width for a given flow and length so that the friction loss stays under a given head, using the friction figure from the roughness rule fed back to three places.</div>
+  <div class="chq"><span class="chid">17·mech3.13.2</span><span class="tagq">make</span>Make a small network of two loops sharing one pipe, with given resistances and an inflow and outflow, and balance it by the loop correction until every loop closes to within a tenth of a metre.</div>
+  <div class="chq"><span class="chid">17·mech3.13.3</span><span class="tagq">converse</span>Feeding the answer back in closes in when the slope of the right side is small. Decide whether every rule that closes in under feeding back must have a small slope everywhere, and give a reason or a rule that shows otherwise.</div>
+  <div class="chq"><span class="chid">17·mech3.13.4</span><span class="tagq">edge</span>Say what the loop correction does if a guessed flow has the wrong direction in one pipe, and why the loss is written with the flow times its size and not the flow squared.</div>
+  <div class="chq"><span class="chid">17·mech3.13.5</span><span class="tagq">open</span>The friction chart joins smooth flow to churning flow through a band where neither law holds and readings jump about. Say what you would measure to decide how a pipe in that band should be sized.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17eng2.html">← 17·eng2 · how big can a fire get, and how is it fought?</a><a href="r17mech4.html">17·mech4 · how fast does heat cross a gap? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="5ff525">Total head is the <b>hydraulic head</b> of the <b>Bernoulli equation</b> with losses; the speed’s height is the <b>velocity head</b>. The pipe-friction law is the <b>Darcy and Weisbach equation</b>, f the <b>Darcy friction factor</b>, ε the <b>absolute roughness</b> and ε/D the <b>relative roughness</b>; the friction chart is the <b>Moody chart</b>, f = 64/Re the laminar friction factor from <b>Hagen and Poiseuille flow</b>, and K a <b>minor loss</b> coefficient. The roughness rule is the <b>Colebrook and White equation</b>, and feeding the answer back in is <b>fixed-point iteration</b>. The matching width is the <b>hydraulic diameter</b>, and the settling length the <b>entrance length</b>; part-full pipes are <b>partially full conduits</b>. The mains rule is the <b>Hazen and Williams equation</b> with its <b>C factor</b>, and the two-hydrant test a <b>hydrant flow test</b> giving the available flow at a residual pressure. The flow rating is the <b>flow coefficient</b>, Kv metric and Cv in US units, a sprinkler’s rating its <b>K-factor</b>, and the narrowing jet the <b>vena contracta</b>. Working back from the far head is a <b>hydraulic calculation</b> of a <b>fire sprinkler system</b>. The surface-matching width is the <b>Sauter mean diameter</b>, D32, and the volume-weighted width the <b>De Brouckere mean diameter</b>, D43. Bore speed is <b>superficial velocity</b>, gas share the <b>void fraction</b>, slip the <b>slip ratio</b>, and the map a <b>flow pattern map</b> with bubbly, slug, churn and annular flow. The loop correction is the <b>Hardy Cross method</b>. Mine airways follow <b>Atkinson’s square law</b> of <b>underground mine ventilation</b>; the door with a hole is a <b>regulator</b>, the cloth screen a <b>brattice</b>, and early large mine fans included the <b>Waddle fan</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="9153a6">Julius Weisbach gave the pipe-friction law in 1845 and Henry Darcy measured it in pipes in 1857. Johann Nikuradse glued sand inside pipes to measure roughness in 1933, Cyril Colebrook published his rule in 1939, and Lewis Moody drew the chart in 1944. Allen Hazen and Gardner Williams published their tables in 1905. Hardy Cross gave the loop correction in 1936. John Atkinson set out the square law for mine air in 1854, and John Waddle built his fans from the 1860s. Josef Sauter defined his mean diameter in the 1920s. Isaac Newton described the narrowing jet in the <i>Principia</i>. Henry Parmelee patented an automatic sprinkler in 1874 and Frederick Grinnell improved it in 1881.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

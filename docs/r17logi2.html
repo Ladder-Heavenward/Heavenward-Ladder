@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·logi2 · How Far Can Supplies Reach?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17mech8.html">← 17·mech8 how do gases store and lose pressure?</a><a href="r17logi3.html">next: 17·logi3 how do you forecast sales that rise and fall with the seasons? →</a></p>
+  <div class="tags"><span class="tag logi">17·logi2 · logistics</span></div>
+  <h1>How Far Can Supplies Reach?</h1>
+  <p data-pid="dfaf1a">How far can supplies reach? A pack animal crossing dry country eats from the load it carries, so every day it walks, less of the load is left to deliver. If it eats the same each day, the load falls along a straight line and there is a hard limit to its reach. Carry food ahead in stages and the limit moves out, but only as fast as rung 17’s log. If it eats a share of what is left each day, the load falls by a ratio and never quite runs out. This page finds those reaches, shows why a bigger herd needs fewer riders for each head, and scores a place by how much can be reached from it, weighting what is far away down with travel time.</p>
+  <p class="gesture" data-pid="4ff621">Count the load left after each day: minus a fixed amount, or times a fixed ratio. With depots, each stretch is walked several times, and the stretches add up as odd fractions, whose sum grows as half a log. For a group, count what it holds by its area and what guards it by its edge. For a place, add up what can be reached, each piece weighted down by a factor that falls with travel time.</p>
+</header>
+
+<section class="class step" data-step="17logi21">
+  <h2 class="sthead"><span class="stno">17logi21</span>A Carrier That Eats Its Load</h2>
+  <p data-pid="ea1049">Joy leads a pack mule across dry country with no grazing. It carries 90 kg, its own fodder included, and eats 9 kg a day. Each day the load falls by the same amount, so after d days 90 − 9d is left: a straight falling line, as on rung 8’s graphs.</p>
+  <p data-pid="aeb7b7">From here on, a load’s <i>span</i> is the number of days one full load feeds its carrier: the load over what it eats in a day. Joy’s mule has a span of 10 days.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s mule, 9 kg a day">
+\text{one way: } 90 - 9d @@ left after d days
+90 - 9d = 0 \;\Rightarrow\; d = 10 @@ the span
+\text{there and back: } 90 - 2 \cdot 9d @@ food for the walk home too
+\htmlClass{new}{\text{reach } 5 \text{ days; } 36\text{ kg left at day } 3} @@ 
+  </pre>
+  <p data-pid="b7a759">If the mule must come home on what it carries, every day out costs two days of fodder, and the reach is halved. To leave some amount m at the far end, the mule can go only as far as the load less m covers.</p>
+  <p data-pid="922f39">Fixed-ration technique: <b>a carrier that eats a fixed amount a day from its load delivers its load less that amount times the days walked; its one-way reach is its span, the load over the daily amount, and if it must return on the same load its reach is half that.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·logi2.1.1</span><span class="ph understand">understand</span>How does a fixed daily ration set the reach of a carrier, and why does needing to return halve it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17logi22">
+  <h2 class="sthead"><span class="stno">17logi22</span>Food Carried Ahead in Stages</h2>
+  <p data-pid="6b5656">Now Joy has several loads at the start but only one mule, and she wants to reach as far as she can, one way. She can carry a load forward, leave part of it in a store, go back for the next, and so move the whole pile forward a stretch at a time.</p>
+  <p data-pid="c5dc86">With two loads the mule walks each stretch three times, forward, back, forward, so fodder goes at three times the walking rate. After a third of a span one load is eaten, and one full load is left for a full span. With three loads it walks each stretch five times until one is gone, then three, then one.</p>
+  <pre class="lines" data-k="ember" data-label="this page: reach in spans, with n loads">
+n = 2:\ \ \tfrac13 + 1 = \tfrac43 @@ 
+n = 3:\ \ \tfrac15 + \tfrac13 + 1 \approx 1.53 @@ 
+R_n = 1 + \tfrac13 + \tfrac15 + \cdots + \tfrac{1}{2n - 1} @@ each stretch walked an odd number of times
+n = 100:\ \ R \approx 3.28 @@ a hundred loads, barely three spans
+  </pre>
+  <p data-pid="661e75">The sum is an upper sum of 1/t, as 17d1 read the harmonic sums. On [2k − 1, 2k + 1], 1/t is at most 1/(2k − 1), so half its area there is at most that term; the reverse holds on the stretch before. Adding up gives a log on each side.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the log on each side">
+\tfrac{1}{2k-1} \ge \tfrac12 \int_{2k-1}^{2k+1} \tfrac{dt}{t} @@ smaller function, smaller area
+\tfrac12 \ln(2n + 1) \le R_n \le 1 + \tfrac12 \ln(2n - 1) @@ sum the strips (16a)
+\htmlClass{new}{\text{one more span: about } e^2 \approx 7.4 \text{ times the loads}} @@ turn the log round (17e)
+  </pre>
+  <p data-pid="36863d">Store-ahead technique: <b>a carrier with n loads that moves them forward in stages reaches 1 + 1/3 + 1/5 + … + 1/(2n − 1) spans, because each stretch is walked once more for every load still to move; the reach grows without bound but only as half a log of the loads, so each extra span multiplies the loads needed by about e².</b> Coming back as well halves each term, to 1/2 + 1/4 + … + 1/(2n), half a harmonic sum.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·logi2.2.1</span><span class="ph understand">understand</span>Why does moving loads forward in stages make every stretch cost more than one walk, and why does the reach grow only as a log of the number of loads?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17logi23">
+  <h2 class="sthead"><span class="stno">17logi23</span>A Load That Falls by a Share Each Day</h2>
+  <p data-pid="83adba">Joy’s second route has market towns along it. She sets out with 9,000 kg of goods and fodder on 100 mules, each eating a tenth of its 90 kg load a day, and sells a mule in each town as the loads lighten, so the string always eats a tenth of what is left. Each day the load is multiplied by 0.9.</p>
+  <p data-pid="989296">From here on, a <i>daily ratio</i> is the fixed factor a load is multiplied by each day. Unlike footing 1’s fixed ration, it never brings the load to zero: it falls by the same factor every day, as 17j1’s equal steps, equal factors.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s string, ratio 0.9">
+L_d = 9000 \times 0.9^{d} @@ after d days
+9000 \times 0.9^{d} \ge 1000 \iff d \le \tfrac{\ln 9}{\ln (1/0.9)} @@ free the exponent (17h2)
+\tfrac{2.197}{0.105} \approx 20.9 \text{ days} @@ to arrive with at least 1000 kg
+\htmlClass{new}{\text{halves every } \tfrac{\ln 2}{\ln(1/0.9)} \approx 6.6 \text{ days}} @@ the half-life (17j2)
+  </pre>
+  <p data-pid="48c621">The question changes. With a fixed ration the reach is a distance past which nothing arrives. With a daily ratio something always arrives, and the reach for a given delivery is a log of how much smaller the delivery is than the start.</p>
+  <p data-pid="b88ed8">Daily-ratio technique: <b>a load multiplied by the same ratio each day never runs out but halves every ln 2 over the log of one over the ratio days; the farthest it can go and still deliver an amount is the log of the start over that amount, divided by the log of one over the ratio.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·logi2.3.1</span><span class="ph understand">understand</span>How does a load that falls by a fixed share each day differ in reach from one that falls by a fixed amount, and how is the distance for a wanted delivery found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17logi24">
+  <h2 class="sthead"><span class="stno">17logi24</span>Area Inside, Edge Outside</h2>
+  <p data-pid="aea3bd">Randy drives cattle to market. The herd spreads at a steady crowding, so the ground it covers grows in proportion to the head of cattle. Riders keep it together from its edge, each watching a fixed stretch of edge. A herd of 400 needs 4 riders. He is asked to take 1,600.</p>
+  <p data-pid="8c67a2">From here on, a group’s <i>edge cost</i> is whatever must be spent along its edge: here, riders. For a round herd, the area is π r² and the edge 2πr, so the edge grows only as the square root of the area.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s herd, n head">
+\text{area} \propto n \;\Rightarrow\; r \propto \sqrt{n} @@ π r² in proportion to n
+\text{edge} = 2\pi r \propto \sqrt{n} @@ 
+1600 = 4 \times 400:\ \ \text{riders} \times \sqrt{4} = 8 @@ not 16
+\htmlClass{new}{\text{riders per head} \propto \tfrac{1}{\sqrt{n}}} @@ 100 head a rider becomes 200
+  </pre>
+  <p data-pid="905641">Trail herds of about 2,500 head went with about ten riders, close to what the square root gives from Randy’s 400 and 4. A long thin herd strung out along a trail has much more edge for its area than a round one, so the rule is at its best when the group bunches up.</p>
+  <p data-pid="533399">Edge-cost technique: <b>what a group holds grows with its area and what guards or encloses it grows with its edge, which for a compact shape goes as the square root of the area; so the edge cost for each member falls as one over the square root of the group’s size, and four times the group needs twice the edge cost.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·logi2.4.1</span><span class="ph understand">understand</span>Why does a larger group need less guarding for each member, and what shape of group makes the saving largest?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17logi25">
+  <h2 class="sthead"><span class="stno">17logi25</span>A Reach Score That Fades With Travel Time</h2>
+  <p data-pid="89ed72">Claire is choosing between two homes, and cares how many jobs she could reach. Three job centres have 20,000, 50,000 and 5,000 jobs. From home A they are 10, 40 and 5 minutes away; from home B, 25, 20 and 30. A job ten minutes away counts for more than one forty minutes away, but not for nothing.</p>
+  <p data-pid="ba14f1">From here on, a place’s <i>reach score</i> is the sum, over every destination, of what is there times a weight that falls with travel time. Surveys of how people really travel fit the weight e^(−βt) well, a decay as in 17j; here β = 0.05 a minute, so a job’s weight halves every ln 2 / 0.05 ≈ 14 minutes.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s two homes, β = 0.05">
+A:\ 20\,000 e^{-0.5} + 50\,000 e^{-2} + 5000 e^{-0.25} @@ 
+\approx 12\,130 + 6770 + 3890 \approx 22\,800 @@ 
+B:\ 20\,000 e^{-1.25} + 50\,000 e^{-1} + 5000 e^{-1.5} @@ 
+\approx 5730 + 18\,390 + 1120 \approx 25\,200 @@ 
+\htmlClass{new}{B \text{ scores higher}} @@ though A is nearer a centre
+  </pre>
+  <p data-pid="028fe5">Home A sits five minutes from the smallest centre and ten from the middle one, but the biggest centre is far. Home B is near nothing in particular and moderately near the biggest. The score says B; with a much larger β, which counts only what is very near, it could say A, so the decay must be measured, not chosen to suit.</p>
+  <p data-pid="9bfbf4">Reach-score technique: <b>score a place by summing what can be reached from it, each destination weighted by a factor that falls with travel time, usually e^(−βt) with β fitted to how people actually travel; the score rewards being moderately near much as well as very near a little, and changes with β.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·logi2.5.1</span><span class="ph understand">understand</span>How does a reach score weight what is far away, and why must the rate at which the weight falls be measured rather than chosen?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17logi26">
+  <h2 class="sthead"><span class="stno">17logi26</span>A Score From Walk and Wait</h2>
+  <p data-pid="268ea9">Mike’s flat is 320 m from a bus stop served by two routes, one every 6 minutes and one every 12, and 800 m from a station with 4 trains an hour. A city planner scores how well the flat is served, counting what a rider actually spends: the walk, and the wait.</p>
+  <p data-pid="faaccf">Walking is taken at 80 m a minute, and stops count only within 640 m for buses and 960 m for trains. The wait is half the gap between services, plus 2 minutes for buses and 0.75 for trains to allow for lateness. From here on, a route’s <i>doorstep weight</i> is 30 divided by the walk plus the wait, in minutes.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s flat">
+\text{bus every 6: } 4 + 3 + 2 = 9;\ \ \tfrac{30}{9} \approx 3.33 @@ walk, wait, lateness
+\text{bus every 12: } 4 + 6 + 2 = 12;\ \ \tfrac{30}{12} = 2.5 @@ 
+\text{train every 15: } 10 + 7.5 + 0.75 = 18.25;\ \ 1.64 @@ 
+\text{buses: } 3.33 + \tfrac12(2.5) \approx 4.58 @@ best in full, the rest at half
+\htmlClass{new}{4.58 + 1.64 \approx 6.2} @@ bands: 5 to 10 is the second
+  </pre>
+  <p data-pid="cf8123">Within each kind of service the best route counts in full and the others at half, because a second route that goes to the same places adds choice, not a whole new service. The kinds are then added, and the total is put in one of nine bands, from none at all to the best served.</p>
+  <p data-pid="bb43f0">Walk-and-wait technique: <b>for each route within walking reach, add the walk to half the gap between services and a lateness margin, take 30 over that total as its weight, count the best route of each kind in full and the others at half, add the kinds, and band the total.</b> It scores how easy it is to board, not where the services go; footing 5’s reach score asks the second question.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·logi2.6.1</span><span class="ph understand">understand</span>What goes into a walk-and-wait score, and why are the second and later routes of the same kind counted at half?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17logi27">
+  <h2 class="sthead"><span class="stno">17logi27</span>Moves to Watch Out For</h2>
+  <p data-pid="3b9d2a">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{there and back, same reach}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the walk home eats fodder too, so the reach halves (17logi21)
+n \text{ loads reach } n \text{ spans}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; each stretch is walked an odd number of times; n loads reach only about half a log of n more (17logi22)
+\text{a share a day runs out like a ration}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a fixed ratio never reaches zero; it halves in equal times (17logi23)
+\text{four times the herd, four times the riders}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the edge grows as the square root of the area: twice the riders (17logi24)
+\text{count every job in full}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it is a score, but far jobs count as much as near ones; weight them down with travel time (17logi25)
+\text{every route of a kind in full}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; only the best route of a kind counts in full; the rest count at half (17logi26)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·logi2.7.1</span><span class="ph understand">understand</span>Which move above expects a group’s guarding to grow in proportion to the group, and what grows instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·logi2.8.1</span><span class="tagq">do</span>A carrier eats a fixed ration and must return. Find how far it can go and still leave a given share of its load at the far end, in terms of its span.</div>
+  <div class="chq"><span class="chid">17·logi2.8.2</span><span class="tagq">make</span>Make up a route on which a load falling by a daily ratio arrives with more than one falling by a fixed ration, though both start equal and both lose the same amount on the first day.</div>
+  <div class="chq"><span class="chid">17·logi2.8.3</span><span class="tagq">converse</span>Carrying food ahead lets the reach grow without bound. Decide whether any number of loads lets a carrier that must return reach any distance, and give a reason.</div>
+  <div class="chq"><span class="chid">17·logi2.8.4</span><span class="tagq">edge</span>Say what happens to the edge cost for each member when a group is strung out in a single line rather than bunched, and how it then grows with the group’s size.</div>
+  <div class="chq"><span class="chid">17·logi2.8.5</span><span class="tagq">open</span>A reach score depends on the decay rate fitted to how people travel today. Say what you would measure to decide whether a new fast line changes the decay rate itself, and not only the travel times.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17mech8.html">← 17·mech8 · how do gases store and lose pressure?</a><a href="r17logi3.html">17·logi3 · how do you forecast sales that rise and fall with the seasons? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="28cbe2">Carrying food ahead in stages is the <b>jeep problem</b>, in a <b>crossing</b> version (one way) and an <b>exploration</b> version (there and back), and as a puzzle the <b>camel and bananas</b> problem; the sum 1 + 1/2 + 1/3 + … is the <b>harmonic series</b>. A load falling by a daily ratio is <b>exponential decay</b>. That a circle has the shortest edge for its area is the <b>isoperimetric inequality</b>, and the area-against-edge argument is a standard example in <b>operations research</b>. The reach score is <b>Hansen accessibility</b>, a <b>gravity-based accessibility measure</b>, and the fall of its weight is <b>distance decay</b>. The walk-and-wait score is the <b>public transport accessibility level</b> (PTAL); the doorstep weight is the <b>equivalent doorstep frequency</b>, the walk plus the wait the <b>total access time</b>, and the sum the <b>access index</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="5df144">Alcuin of York, around 800, set a puzzle of a camel carrying grain across a distance while eating it, in his Problems to Sharpen the Young. Nathan Fine solved the jeep problem in 1947. Walter Hansen published his measure in 1959, in “How accessibility shapes land use”. The PTAL method was drawn up in London in 1992 and later adopted by Transport for London. Texas cattle drives to the railheads ran from about 1866 to the late 1880s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

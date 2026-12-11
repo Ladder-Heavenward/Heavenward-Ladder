@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>21·elec · Where Does the Lost Power Go in a Circuit?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r21eng.html">← 21·eng can a simple rule steer a vehicle?</a><a href="r21eng2.html">next: 21·eng2 how do angles place light and sound on a stage? →</a></p>
+  <div class="tags"><span class="tag elec">21·elec · electrical engineering</span></div>
+  <h1>Where Does the Lost Power Go in a Circuit?</h1>
+  <p data-pid="6d9034">Where does the lost power go in a circuit? Every part that passes current with a voltage across it turns current times voltage into heat (7phys6), unless that power goes on to the load. A charger, a regulator or an amplifier wastes exactly the difference between the power it takes in and the power it hands on, and that difference sets how hot it runs and how long a battery lasts. This page finds the heating value of a swinging voltage from 21n2’s mean of sin², corrects a meter that assumes a sine, shapes waves with diodes, stacks diodes and capacitors to raise a voltage, budgets the heat of a regulator, finds the best efficiency of amplifiers from the share of each cycle their transistors conduct, checks a transistor’s limits on 17then1’s log-log paper, and makes a transistor switch itself to light a lamp from one weak cell.</p>
+  <p class="gesture" data-pid="85c1ed">For each part, write power in, power out, and the difference. Find the difference as an average over one cycle: an area under a curve divided by the cycle’s width (16g5). Then ask what the part does with the voltage it holds back: a part that is fully on or fully off holds back almost nothing, and a part that is half on wastes the most.</p>
+</header>
+
+<section class="class step" data-step="21elec1">
+  <h2 class="sthead"><span class="stno">21elec1</span>The Heating Value of a Swinging Voltage</h2>
+  <p data-pid="821fdc">Evita’s kettle runs on the mains, whose voltage swings like a sine fifty times a second, with a peak of about 325 V. At each instant the element turns V²/R into heat (7phys3, 7phys6). The heat she gets is the average of that over a cycle.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the kettle, over one cycle">
+P = \dfrac{V_p^2 \sin^2 \theta}{R} @@ at each instant
+\tfrac{1}{2\pi} \textstyle\int_0^{2\pi} \sin^2 \theta \, d\theta = \tfrac12 @@ powers of sine (21n2)
+P_{\text{avg}} = \dfrac{V_p^2}{2R} = \dfrac{(V_p/\sqrt2)^2}{R} @@ 
+\htmlClass{new}{325 / \sqrt2 \approx 230 \ \text{V}} @@ the mains’ stated voltage
+  </pre>
+  <p data-pid="58b650">So the kettle heats as it would on a steady 230 V. From here on, the <i>heating value</i> of a swinging voltage is the steady voltage that would heat a resistor at the same average rate: the square root of the mean of the square over one cycle. The mains is always named by its heating value, not its peak.</p>
+  <p data-pid="be9f2f">Heating-value technique: <b>to find the heating value of a voltage that repeats, average its square over one cycle and take the square root; for a sine it is the peak over √2, for a wave that jumps between plus and minus the peak it is the peak itself.</b> Powers worked from heating values follow 7phys6’s rules exactly as for steady voltages.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·elec.1.1</span><span class="ph understand">understand</span>What is the heating value of a repeating voltage, and why is it found from the mean of the square and not the mean of the voltage?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21elec2">
+  <h2 class="sthead"><span class="stno">21elec2</span>What an Averaging Meter Reads</h2>
+  <p data-pid="f5c60a">Claire’s cheap meter cannot square a voltage. It turns the lower half of the wave upward, takes the average of that, and multiplies by 1.11, a factor chosen so a sine reads its heating value. She uses it on a square wave from a small inverter, and the reading is too high.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the meter’s factor, for a sine">
+\tfrac{1}{\pi} \textstyle\int_0^{\pi} \sin \theta \, d\theta = \tfrac{2}{\pi} \approx 0.637 @@ slopes read backwards (21n1)
+\dfrac{1/\sqrt2}{2/\pi} = \dfrac{\pi}{2\sqrt2} @@ heating value over upturned mean
+\htmlClass{new}{\approx 1.11} @@ the meter’s factor
+  </pre>
+  <p data-pid="0ac12e">From here on, the <i>upturned mean</i> of a wave is the average of its size with the lower half turned up, and its <i>shape factor</i> is its heating value over its upturned mean. A square wave has both equal to its peak, so its shape factor is 1, and the meter reads 1.11 times too much. A wave of straight ramps up and down has upturned mean half its peak and heating value its peak over √3 (15h3), so its shape factor is about 1.155, and the meter reads about 4% low.</p>
+  <pre class="lines" data-k="ember" data-label="this page: correcting the reading">
+\text{square: } \tfrac{1}{1.11} \approx 0.90 @@ multiply the reading by this
+\htmlClass{new}{\text{ramps: } \tfrac{1.155}{1.11} \approx 1.04} @@ 
+  </pre>
+  <p data-pid="8b6e07">Shape-factor technique: <b>a meter that averages the upturned wave and scales by the sine’s shape factor is right only for sines; for another shape, multiply its reading by that shape’s factor over the sine’s.</b> A meter that squares and averages, sold as reading the true heating value, needs no correction.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·elec.2.1</span><span class="ph understand">understand</span>Why does a meter that averages the upturned wave read wrongly on shapes other than a sine, and how is its reading corrected?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21elec3">
+  <h2 class="sthead"><span class="stno">21elec3</span>Diodes That Clip, Shift and Rectify</h2>
+  <p data-pid="988cfb">Sarah builds a pedal that roughens a guitar’s sound. The signal passes a resistor, then meets two diodes to ground, facing opposite ways. A diode passes current one way only (7phys). A silicon diode passes it only once about 0.6 V stands across it, and then its voltage stays near 0.6 V. Below that the diodes take nothing and the signal passes; above, they hold it flat.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the pedal’s output">
+v_{\text{out}} = v \quad \text{when } |v| < 0.6 @@ diodes off
+v_{\text{out}} = 0.6 \quad \text{when } v \ge 0.6 @@ one diode on
+v_{\text{out}} = -0.6 \quad \text{when } v \le -0.6 @@ the other on
+\htmlClass{new}{\text{a sine with its tops cut flat}} @@ a function with joints (13f)
+  </pre>
+  <p data-pid="ec310b">Put a capacitor in the signal’s path and one diode to ground, and the diode conducts only on the lowest swings, charging the capacitor until the lowest point sits at −0.6 V. The whole wave is then shifted up by that charge, its shape unchanged. A diode with a steady voltage in series cuts at that voltage plus 0.6, and a part that answers only whether the input is above a level is 8elec6’s level detector.</p>
+  <p data-pid="4b1e54">To show the guitar’s loudness, Sarah needs the signal with its lower half removed, but the signal is often below 0.6 V, and a plain diode passes nothing. From here on, a <i>balancing amplifier</i> is a part that, with its output led back to its minus input, moves its output until its two inputs agree. With the diode inside that loop, the amplifier raises its output to v + 0.6 so the far side of the diode sits at exactly v; when v is below zero the diode blocks, and the output rests at zero through a resistor.</p>
+<div class="eqline c6" data-tex="v_{\text{out}} = \max(v, 0) \quad \text{even for } |v| &lt; 0.6"></div>
+  <p data-pid="92b272">Wave-shaping technique: <b>a diode is a switch with a joint at its forward voltage: across the output it cuts a wave flat at that voltage plus any steady voltage in series; behind a capacitor it shifts the whole wave until one extreme sits at the joint; and inside a balancing amplifier’s loop its forward voltage is made up by the amplifier, so small signals are cut at zero exactly.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·elec.3.1</span><span class="ph understand">understand</span>How does a diode cut a wave, how does it shift one, and why does putting it inside an amplifier’s loop remove its forward voltage from the result?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21elec4">
+  <h2 class="sthead"><span class="stno">21elec4</span>Stacking Diodes and Capacitors</h2>
+  <p data-pid="c1c804">Mike needs about 24 V for a small display, and has a transformer winding that swings with a peak of 12 V, fifty times a second. He builds the shifting circuit of 21elec3: its output swings from about 0 up to twice the peak. A second diode and capacitor keep the top of that swing. With no load, the second capacitor holds twice the peak, less two diode drops.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the doubler">
+\text{shifted: } 0 \text{ to } 2V_p @@ the first capacitor and diode
+2 \times 12 - 2 \times 0.6 = 22.8 \ \text{V} @@ kept by the second
+\Delta V = \dfrac{I}{fC} @@ charge lost per cycle over C (7phys22)
+\htmlClass{new}{\dfrac{0.001}{50 \times 0.0001} = 0.2 \ \text{V}} @@ 1 mA, 100 µF
+  </pre>
+  <p data-pid="111149">Under load the output capacitor feeds the display between peaks. In one cycle, 1/f seconds, it gives up charge I/f (7phys1), and its voltage falls by that over C. Each further stage, two more diodes and two more capacitors, adds twice the peak again, so n stages give 2n times the peak with no load. Under load each stage must also pass on charge for all the stages above it, and the fall grows much faster than n.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a ladder of n stages">
+V_{\text{no load}} = 2 n V_p @@ less the diode drops
+\Delta V = \dfrac{I}{fC} \left( \tfrac23 n^3 + \tfrac12 n^2 - \tfrac16 n \right) @@ the accepted estimate
+n = 1:\ \tfrac23 + \tfrac12 - \tfrac16 = 1 @@ agrees with the doubler
+\htmlClass{new}{n = 3:\ 22 \times 0.2 = 4.4 \ \text{V}} @@ from 68.4 V with no load
+  </pre>
+  <p data-pid="9d3fc0">Stacking technique: <b>a ladder of n stages of diodes and capacitors, fed by a swinging voltage, charges to 2n times the peak less the diode drops; under a load I it falls by about I/(fC) times a sum that grows as the cube of n, so ladders suit small currents, large capacitors or fast swings.</b> Raising the frequency cuts the fall in proportion, as 15elec4’s faster switching cut its ripple. The power lost goes as heat in the diodes and as the fall itself.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·elec.4.1</span><span class="ph understand">understand</span>How does a ladder of diodes and capacitors multiply a peak voltage, and why does its output fall so much faster under load as stages are added?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21elec5">
+  <h2 class="sthead"><span class="stno">21elec5</span>The Regulator That Burns the Difference</h2>
+  <p data-pid="ed7972">Jean’s board takes 12 V from an adapter and needs a steady 5 V at 0.5 A. A three-legged regulator does it: a transistor in series with the load that opens or closes, like a resistance that sets itself, to hold the output at 5 V. The same current flows in and out, so the 7 V it holds back, times the current, is heat.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s budget">
+P_{\text{in}} = 12 \times 0.5 = 6 \ \text{W} @@ 
+P_{\text{out}} = 5 \times 0.5 = 2.5 \ \text{W} @@ 
+\text{heat} = (12 - 5) \times 0.5 = 3.5 \ \text{W} @@ the volts held back
+\htmlClass{new}{\text{efficiency} = \tfrac{5}{12} \approx 42\%} @@ out over in
+  </pre>
+  <p data-pid="ab0aea">The regulator also needs some room: it holds its output only while the input stays above the output by its <i>least drop</i>, from here on the smallest difference at which it still regulates, from about 2 V for old types to a few tenths for newer ones. Its heat must leave through its case. With 13mech21’s heat-leak figure in degrees per watt, the rise is the heat times that figure. Say the bare case leaks 60 °C per watt: 3.5 W makes a rise of 210 °C, far too hot. On a fin with a total figure of 10, the rise is 35 °C.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the heat to shed">
+3.5 \times 60 = 210\ ^\circ\text{C} @@ bare case: too hot
+3.5 \times 10 = 35\ ^\circ\text{C} @@ on a fin
+\htmlClass{new}{\text{switching, } 90\%:\ \ \tfrac{2.5}{0.9} - 2.5 \approx 0.28 \ \text{W}} @@ 15elec2
+  </pre>
+  <p data-pid="862cb4">Regulator technique: <b>a series regulator passes the load current at the input voltage, so its efficiency is at most the output voltage over the input voltage, and it turns the difference of voltages times the current into heat that its case and fin must shed; when that heat or the lost share is too large, use a switching converter (15elec), and when the difference is small or a quiet output matters, the series regulator is simpler.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·elec.5.1</span><span class="ph understand">understand</span>Why can a series regulator never be more efficient than its output voltage over its input voltage, and when is a switching converter the better choice?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21elec6">
+  <h2 class="sthead"><span class="stno">21elec6</span>Class A: Always On</h2>
+  <p data-pid="bb5c55">Randy’s first amplifier drives a speaker, taken here as a resistor R = 8 Ω, from a 20 V supply through one transistor in series. So that the signal can swing both ways, the transistor rests half open: a steady current of 20/16 = 1.25 A, with 10 V across the speaker and 10 V across the transistor. The signal swings the current about that rest, by a share m of it, at most all of it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: always on, a 20 V supply">
+P_{\text{supply}} = 20 \times 1.25 = 25 \ \text{W} @@ the sine averages to 0
+P_{\text{signal}} = \dfrac{(10\,m)^2}{2 \times 8} = 6.25\,m^2 @@ heating value (21elec1)
+\htmlClass{new}{\text{efficiency} = \dfrac{6.25\,m^2}{25} \le 25\%} @@ m at most 1
+  </pre>
+  <p data-pid="ee36f2">The supply gives 25 W whether the music is loud or silent. Of that, 12.5 W is the steady current heating the speaker, which makes no sound. At full swing the transistor takes 6.25 W; in silence it takes 12.5 W. It runs hottest when the room is quiet. Fed through a transformer, which passes the swing and not the steady current, the speaker takes no resting heat and the swing can reach the full supply each way: the best becomes 50%.</p>
+  <pre class="lines" data-k="ember" data-label="this page: where the 25 W goes">
+\text{silence: } 12.5 + 12.5 + 0 @@ speaker rest, transistor, sound
+\htmlClass{new}{\text{full: } 12.5 + 6.25 + 6.25} @@ 
+  </pre>
+  <p data-pid="33904f">From here on, the <i>conduction share</i> of a transistor is the share of each cycle in which it carries current. Always-on technique: <b>a transistor that conducts the whole cycle draws its full resting power from the supply all the time, so its efficiency is the signal’s power over that resting power: at best 25% with a resistor load and 50% through a transformer, and nothing in silence.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·elec.6.1</span><span class="ph understand">understand</span>Why does an amplifier whose transistor conducts the whole cycle waste the most power when it is silent, and what limits its best efficiency?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21elec7">
+  <h2 class="sthead"><span class="stno">21elec7</span>Two Halves, and the Kink Between</h2>
+  <p data-pid="3092e7">Randy’s second amplifier uses two transistors, one from a +20 V supply for the upper half of each wave and one from a −20 V supply for the lower half. At rest neither conducts, so silence costs nothing. Each conducts for half the cycle. The output is V_p sin θ across the speaker.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two halves, peak V_p">
+\tfrac{1}{2\pi} \textstyle\int_0^{\pi} \tfrac{V_p}{R} \sin \theta \, d\theta = \dfrac{V_p}{\pi R} @@ one supply’s mean current (21n1)
+P_{\text{supply}} = 2 V_s \dfrac{V_p}{\pi R} @@ both supplies
+P_{\text{out}} = \dfrac{V_p^2}{2R} @@ heating value (21elec1)
+\htmlClass{new}{\text{efficiency} = \dfrac{\pi V_p}{4 V_s} \le \dfrac{\pi}{4} \approx 78.5\%} @@ V_p at most V_s
+  </pre>
+  <p data-pid="7aa6ac">A transistor needs about 0.6 V at its control before it conducts. So while the input is within 0.6 V of zero, neither conducts, and the output sticks at zero: a flat step in the middle of every wave, a joint (13f) the ear hears as a harsh buzz, worst when quiet. The cure is to rest each transistor just at its 0.6 V, so both conduct a little near zero and hand over smoothly; a little more than half a cycle each.</p>
+  <p data-pid="2eaba0">Shorter shares save more. A transistor that conducts only a small part of each cycle near the peak, its pulses smoothed back into a sine by a tuned coil and capacitor, serves radio senders of a single tone. A pair that switches fully on and off, faster than the ear hears, with the duty following the signal and a coil smoothing it as 15elec2 did, wastes very little.</p>
+  <p data-pid="f07ee8">Conduction-share technique: <b>the shorter the share of the cycle in which a transistor carries current with voltage across it, the less it wastes: the whole cycle gives at best 25% or 50%, half the cycle π/4, and switching fully on and off comes near 100%; a half-cycle pair must be rested just on, or the wave kinks where one hands over to the other.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·elec.7.1</span><span class="ph understand">understand</span>How does the share of the cycle in which each transistor conducts set an amplifier’s best efficiency, and why must a pair that splits the wave be rested just on?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21elec8">
+  <h2 class="sthead"><span class="stno">21elec8</span>Inside the Safe Limits</h2>
+  <p data-pid="b9a37b">Randy checks the transistor’s data sheet. Say it may carry at most 4 A, stand at most 60 V, and turn at most 40 W into heat with its case at 25 °C; above about 20 V a fourth limit, steeper than the power limit, cuts in, because current crowds into hot spots. On paper ruled in logs both ways, every limit is a straight line (17then1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the limits, on log-log paper">
+I = 4 @@ level line
+IV = 40:\ \ \ln I = \ln 40 - \ln V @@ slope −1 (17then1)
+\text{hot spots: slope steeper than } -1 @@ from the data sheet
+\htmlClass{new}{V = 60} @@ upright line
+  </pre>
+  <p data-pid="b69854">From the 20 V supply through the 8 Ω speaker, the transistor’s current and voltage move along a load line, I = (20 − V)/8. Its heat, V(20 − V)/8, is greatest where its slope is zero (14a): at V = 10, 12.5 W. Every point stays below 4 A, 60 V and 40 W. But the 40 W holds only at 25 °C. The allowed heat falls in a straight line to nothing at a case temperature of 150 °C, so with the case at 100 °C only 16 W is allowed, and at 125 °C only 8 W: then the load line leaves the safe area.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the load line, and heat">
+P(V) = \dfrac{V(20 - V)}{8} @@ on the load line
+P^\prime(V) = 0 \iff V = 10;\ P = 12.5 @@ the top (14a)
+100\ ^\circ\text{C}:\ 40 \times \tfrac{50}{125} = 16 \ge 12.5 @@ still safe
+\htmlClass{new}{125\ ^\circ\text{C}:\ 40 \times \tfrac{25}{125} = 8 < 12.5} @@ outside
+  </pre>
+  <p data-pid="7c6c7e">Safe-area technique: <b>draw a transistor’s limits of current, power, hot spots and voltage on log-log paper, where each is a straight line, shrink the power limits for the case temperature, and check that every point the load line reaches stays inside; a resistor’s load line puts the greatest heat at half the supply voltage.</b> A real speaker is not a pure resistor, and its load line opens into a loop that reaches higher voltage at the same current, so the loop is what must stay inside.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·elec.8.1</span><span class="ph understand">understand</span>How is a transistor’s safe region drawn and checked against its load line, and why does the check change with temperature?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21elec9">
+  <h2 class="sthead"><span class="stno">21elec9</span>A Transistor That Switches Itself</h2>
+  <p data-pid="cebbbf">Terry lights a white lamp diode, which needs about 3 V, from one old cell of 1.5 V. He winds two coils on a small ring core: the main coil in series with a transistor, and a second coil that feeds the transistor’s control, wound so that a rising current in the main coil holds the transistor on. There is no clock; the circuit switches itself.</p>
+  <p data-pid="baa6ea">While the transistor is on, the cell’s 1.5 V stands across the main coil, and its current rises in a straight ramp at 1.5/L (15elec3). The ramp stops when the current reaches the most the transistor can carry for its control current. With the rise gone, the second coil’s voltage collapses, the control falls, and the transistor shuts sharply. The coil’s current must go somewhere, so it raises its voltage until the lamp conducts, and pours its current through the lamp at 3 V.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one cycle, L = 100 µH, peak 0.1 A">
+t_{\text{on}} = \dfrac{L\, I_p}{V_{\text{in}}} = \dfrac{10^{-4} \times 0.1}{1.5} \approx 6.7 \ \mu\text{s} @@ the ramp up
+t_{\text{off}} = \dfrac{L\, I_p}{3 - 1.5} \approx 6.7 \ \mu\text{s} @@ falls at (V_out − V_in)/L
+\textstyle\int_0^{t_{\text{on}}} V i \, dt = \int_0^{I_p} L\, i \, di @@ V = L di/dt; substitution (16d1)
+\htmlClass{new}{= \tfrac12 L I_p^2 = 0.5 \ \mu\text{J}} @@ stored, then handed on
+  </pre>
+  <p data-pid="0163ca">About 75,000 cycles a second. The lost power goes into the transistor’s small voltage while on, the coil’s wire, and the control current. From here on, a <i>self-switching converter</i> is a coil and transistor whose second winding switches the transistor. Self-switching technique: <b>wind a second coil on the core that holds the transistor on while the main current ramps; the transistor lets go when the ramp reaches its limit, after an on-time of L times the peak current over the input voltage, and the coil then drives its current into the load at whatever voltage the load needs, falling at the difference of voltages over L.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·elec.9.1</span><span class="ph understand">understand</span>How does a transistor with a second winding on its coil switch itself on and off, and what sets how long it stays on?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21elec10">
+  <h2 class="sthead"><span class="stno">21elec10</span>Moves to Watch Out For</h2>
+  <p data-pid="5bd1ff">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{meter scaled for a sine reads any wave}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it reads true only for a sine; correct by the shape factors (21elec2)
+\text{twice the stages, twice the fall}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the fall grows as the cube of the stages (21elec4)
+\text{a regulator drops volts, not watts}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the volts held back times the current is heat (21elec5)
+\text{always on runs hottest when loud}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the transistor takes most in silence (21elec6)
+\text{two halves, so best efficiency } 100\%\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the mean of a half sine gives π/4 (21elec7)
+\text{inside the limits cold, so safe hot}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; shrink the power limit for temperature first (21elec8)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·elec.10.1</span><span class="ph understand">understand</span>Which move above forgets that a series regulator turns the voltage it holds back into heat, and how would you work out that heat?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">21·elec.11.1</span><span class="tagq">do</span>Find the heating value, the upturned mean and the shape factor of a wave that is at its peak for half of each cycle and at zero for the other half.</div>
+  <div class="chq"><span class="chid">21·elec.11.2</span><span class="tagq">make</span>Make a power budget for a regulator of your choosing and say whether it can be cooled without a fin, given a heat-leak figure you choose, and what a switching converter would save.</div>
+  <div class="chq"><span class="chid">21·elec.11.3</span><span class="tagq">converse</span>A pair that switches fully on and off wastes little. Decide whether a transistor that wastes little must be switching fully on and off, and give a reason.</div>
+  <div class="chq"><span class="chid">21·elec.11.4</span><span class="tagq">edge</span>Say what happens to a self-switching converter’s cycle when its load is taken away altogether, and what the coil’s voltage then does.</div>
+  <div class="chq"><span class="chid">21·elec.11.5</span><span class="tagq">open</span>Engineers keep finding new ways to make amplifiers waste less while staying faithful to the signal. Choose one demand, such as quiet at low volume or a wide range of loudness, and say what you would measure to compare two designs fairly.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r21eng.html">← 21·eng · can a simple rule steer a vehicle?</a><a href="r21eng2.html">21·eng2 · how do angles place light and sound on a stage? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="626404">The heating value is the <b>root mean square</b> value, <b>RMS</b>, or the effective value. The upturned mean is the <b>average rectified value</b>, the shape factor is the <b>form factor</b>, and a meter that scales by it is <b>average-responding</b>; one that squares is a <b>true RMS</b> meter. The pedal’s circuit is a <b>clipper</b> or <b>limiter</b>, the shifting circuit a <b>clamper</b> or <b>DC restorer</b>, the level detector a <b>comparator</b> or <b>threshold detector</b>; the balancing amplifier is an <b>operational amplifier</b> with <b>negative feedback</b>, and with a diode in its loop it is a <b>precision rectifier</b> or <b>superdiode</b>. The doubler is a <b>voltage doubler</b> (Villard and Greinacher forms), the ladder a <b>voltage multiplier</b> or <b>Cockcroft-Walton generator</b>, and on a chip a <b>charge pump</b>. The series regulator is a <b>linear regulator</b>, its least drop the <b>dropout voltage</b>, and one with a small drop an <b>LDO</b>; the heat-leak figure is the <b>thermal resistance</b>. The always-on amplifier is <b>Class A</b>; the two-halves pair is <b>Class B</b> or <b>push-pull</b>, its kink <b>crossover distortion</b>, and rested just on it is <b>Class AB</b>; less than half a cycle is <b>Class C</b>, switching is <b>Class D</b>, and a tuned switching form for radio is <b>Class E</b>. Other ways to waste less include the <b>Doherty amplifier</b>, <b>envelope tracking</b> and <b>bridged</b> outputs; for radio, <b>power-added efficiency</b> counts the drive power too. The safe region is the <b>safe operating area</b>, the hot-spot limit <b>second breakdown</b>, and shrinking for temperature <b>derating</b>. The self-switching converter is a <b>blocking oscillator</b>; the hobby circuit is the <b>Joule thief</b>, a two-transistor form whose core runs full is the <b>Royer oscillator</b>, and a tuned form that makes a sine is the <b>Armstrong oscillator</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="76b308">Heinrich Greinacher described a voltage doubler in 1914 and a multiplier ladder in 1919; John Cockcroft and Ernest Walton used such a ladder in 1932 to power an early particle accelerator. Edwin Armstrong patented his feedback oscillator in 1914. George H. Royer described his converter in 1955. The classes of amplifier were named for valve amplifiers in the early 1900s, with Class D proposed by Alec Reeves in the 1950s. William Doherty described his amplifier in 1936. The Joule thief name came from a hobby magazine article by Clive Mitchell in 1999. Operational amplifiers were named in 1947 by John R. Ragazzini and colleagues.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

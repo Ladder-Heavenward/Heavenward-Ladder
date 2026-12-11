@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>18·math5 · Why Do Three Lines Meet at One Point?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r18math4.html">← 18·math4 which lengths can be built from a square?</a><a href="r18nav2.html">next: 18·nav2 how do you steer by lines drawn on a chart? →</a></p>
+  <div class="tags"><span class="tag math">18·math5 · mathematics</span></div>
+  <h1>Why Do Three Lines Meet at One Point?</h1>
+  <p data-pid="be8f57">Why do three lines meet at one point? 18g3 showed that a triangle’s three medians meet and that its three heights do, and 18d5 that its three angle bisectors do, each by its own algebra. This page finds one rule behind all of them: ratios along the sides, or weights hung at the corners. It starts with two ladders that cross, finds the ratio in which a bisector cuts a side, turns weights at the corners into a test for three lines meeting and three points lining up, names every point by its corner weights, and uses all of it on the lines that halve a triangle’s perimeter and on a crowd of lesser centres.</p>
+  <p class="gesture" data-pid="5afd10">Mark a point on each side of a triangle and write the three ratios in which the points cut the sides, going round the triangle in one direction. Multiply them. Or hang a weight at each corner and find where the triangle balances. Then use 18f7’s similar triangles, 18g4’s areas and 18h2’s touching segments to find the ratios a construction makes.</p>
+</header>
+
+<section class="class step" data-step="18math51">
+  <h2 class="sthead"><span class="stno">18math51</span>Two Ladders Across a Lane</h2>
+  <p data-pid="f8835a">Randy and Jean paint the two facing walls of a lane. Randy’s ladder stands at the foot of the left wall and leans on the right wall, touching it 3 m up; Jean’s stands at the foot of the right wall and touches the left wall 6 m up. The ladders cross. How high above the ground?</p>
+  <p data-pid="e6f42b">Let the lane be w wide, with the crossing at height h and at distance u from the left wall. Under Randy’s ladder, the crossing is a share u/w of the way from his foot, so its height is that share of 3 m (18a5); under Jean’s, it is a share (w − u)/w of the way from her foot.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the crossing height">
+\tfrac{h}{a} = \tfrac{u}{w} @@ along the ladder from the left foot (18f7)
+\tfrac{h}{b} = \tfrac{w - u}{w} @@ along the ladder from the right foot
+\tfrac{h}{a} + \tfrac{h}{b} = 1 @@ add: the width drops out
+\htmlClass{new}{\tfrac1h = \tfrac1a + \tfrac1b} @@ 
+\tfrac13 + \tfrac16 = \tfrac12:\ h = 2 \text{ m} @@ Randy and Jean’s ladders
+  </pre>
+  <p data-pid="7643e8">Crossed-ladders technique: <b>when two straight lines run from the feet of two upright walls to the opposite walls, reaching heights a and b, they cross at height h with 1/h = 1/a + 1/b, however far apart the walls are.</b> The crossing is lower than half the lower wall height, and whole numbers that fit, like a, b and h of 3, 6 and 2, are found by choosing a and b whose sum divides their product.</p>
+  <p data-pid="6d98b8">Jean asks the other question: knowing the ladders’ lengths and the crossing height, how wide is the lane? Then a = √(L₁² − w²) and b = √(L₂² − w²), and clearing the roots from 1/h = 1/a + 1/b leaves an equation of the fourth degree in w. Rung 25 finds every root of such an equation; until then, 12e’s halving trap finds the one wanted to any number of places.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·math5.1.1</span><span class="ph understand">understand</span>Why does the gap between the walls drop out of the crossing height, and what kind of equation appears when the ladders’ lengths are given instead of their heights?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18math52">
+  <h2 class="sthead"><span class="stno">18math52</span>The Bisector’s Ratio, and a Circle of Ratios</h2>
+  <p data-pid="a707b3">Sarah’s park is a triangle ABC with fences AB = 6 m, AC = 3 m and BC = 6 m. From corner A she walks along the line that halves the angle at A, until she meets the far fence BC at D. Where is D?</p>
+  <p data-pid="2396ae">Every point of the bisector is equally far, say t, from the lines AB and AC (18d5). The triangles ABD and ACD have the same height from A to BC, so their areas are as BD to DC; with AB and AC as their bases instead, the areas are ½ · AB · t and ½ · AC · t (18g4).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the bisector’s foot">
+\tfrac{BD}{DC} = \tfrac{\text{area } ABD}{\text{area } ACD} @@ one height from A (18g4)
+= \tfrac{\frac12\,AB\,t}{\frac12\,AC\,t} = \tfrac{AB}{AC} @@ one distance t from D to both fences (18d5)
+\htmlClass{new}{\tfrac{BD}{DC} = \tfrac63 = 2:\ BD = 4 \text{ m}} @@ two thirds of the way from B
+  </pre>
+  <p data-pid="95c912">Bisector-ratio technique: <b>the bisector of a triangle’s angle cuts the opposite side in the ratio of the two sides that make the angle; the bisector of the outer angle there meets the line of that side outside it, in the same ratio.</b> The outer one follows from the same areas. Now ask for every place in the park twice as far from B as from C. Put B at (0, 0) and C at (6, 0).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the places twice as far from B as from C">
+x^2 + y^2 = 4\big((x - 6)^2 + y^2\big) @@ distance (18a2), squared
+x^2 + y^2 - 16x + 48 = 0 @@ collect, and divide by 3
+(x - 8)^2 + y^2 = 16 @@ centre (8, 0), radius 4 (18d1)
+\htmlClass{new}{\text{meets } BC\text{’s line at } 4 \text{ and } 12} @@ the feet of the two bisectors at A
+  </pre>
+  <p data-pid="d33147">Circle-of-ratio technique: <b>the points whose distances from two fixed points are in a fixed ratio other than 1 make a circle; its diameter runs between the two points that cut the segment, inside and outside, in that ratio, so for a triangle’s corner it is the circle on the feet of that corner’s two bisectors, and it passes through the corner.</b> Each corner of a triangle has such a circle, and the three share two points; showing it needs rung 25’s inside-out map of the plane.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·math5.2.1</span><span class="ph understand">understand</span>Why does a bisector cut the opposite side in the ratio of the two sides, and what set of points keeps a fixed ratio of distances from two points?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18math53">
+  <h2 class="sthead"><span class="stno">18math53</span>Weights at the Corners</h2>
+  <p data-pid="e72d72">Terry rests a light triangular shelf top on a single post and puts weights on its corners. Where must the post stand for the top to balance? From here on, the <i>balance point</i> of weights α, β, γ at corners A, B, C is the point (αA + βB + γC)/(α + β + γ).</p>
+  <p data-pid="a1ae43">Two weights alone, β at B and γ at C, balance at D = (βB + γC)/(β + γ), and by 18a5 that point has BD/DC = γ/β: the heavier end pulls the point toward it. The whole balance point is then the balance of α at A and β + γ at D, so it is on the line AD; in the same way it is on BE and CF.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the balance point is on all three lines">
+P = \tfrac{\alpha A + \beta B + \gamma C}{\alpha + \beta + \gamma} @@ the balance point
+= \tfrac{\alpha A + (\beta + \gamma) D}{\alpha + \beta + \gamma} @@ D = (βB + γC)/(β + γ): so P is on AD
+\tfrac{BD}{DC}\cdot\tfrac{CE}{EA}\cdot\tfrac{AF}{FB} = \tfrac{\gamma}{\beta}\cdot\tfrac{\alpha}{\gamma}\cdot\tfrac{\beta}{\alpha} @@ each ratio is far weight over near
+\htmlClass{new}{= 1} @@ 
+  </pre>
+  <p data-pid="6ec09f">Product technique: <b>lines from the corners of a triangle to points D, E, F of the opposite sides meet in one point exactly when (BD/DC)(CE/EA)(AF/FB) = 1.</b> When the product is 1, choose β and γ to give D, then α to give E; the third ratio is forced, and it is the one the weights give F, so the balance point is on all three lines. When the lines meet at P, take the weights that give D and E; their balance point is on AD and BE, so it is P, and CP meets AB only at the weights’ F (18c3). With equal weights the points are midpoints, and this is 18g3’s centroid. For points on the side lines, let a ratio be negative when its point lies outside its side, and let f be the function of a straight path across the triangle, as in 18g2.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three points on one straight path">
+\tfrac{BD}{DC} = -\tfrac{f(B)}{f(C)} @@ f(D) = 0 with D on BC’s line (18a5, 18g2)
+\Big(-\tfrac{f(B)}{f(C)}\Big)\Big(-\tfrac{f(C)}{f(A)}\Big)\Big(-\tfrac{f(A)}{f(B)}\Big) @@ the three ratios
+\htmlClass{new}{= -1} @@ every f cancels
+  </pre>
+  <p data-pid="c257a1">Line-crossing technique: <b>points D, E, F of the lines BC, CA, AB lie on one straight line exactly when the product of the three ratios, signed, is −1.</b> The way back is as for the product technique: the line through D and E meets AB at one point, and the product fixes it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·math5.3.1</span><span class="ph understand">understand</span>What does the product of the three side ratios decide, and why do weights at the corners make it come to one when the lines meet?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18math54">
+  <h2 class="sthead"><span class="stno">18math54</span>Naming a Point by Its Corners</h2>
+  <p data-pid="604729">A soil lab reports each sample as shares of sand, silt and clay that add to 1, and plots it in a triangle with one corner for each: pure sand sits at the sand corner, an even three-way mix at the middle. Claire’s garden soil is ½ sand, ¼ silt and ¼ clay, the balance point of weights 2, 1 and 1 at the three corners.</p>
+  <p data-pid="5af4f8">From here on, the <i>corner weights</i> of a point P of triangle ABC are numbers (α : β : γ) whose balance point is P; scaling all three names the same point. Every point of the plane has them, and by 18g4’s area formula they can be taken as the areas of the triangles PBC, PCA and PAB, each signed by which side of its line P is on.</p>
+  <pre class="lines" data-k="ember" data-label="this page: lines and centres in corner weights">
+\alpha = 0 @@ the line BC
+G = (1 : 1 : 1) @@ the centroid (18g3)
+I = (a : b : c) @@ the bisector foot from A is (bB + cC)/(b + c) (18math52)
+\htmlClass{new}{(0 : \beta : \gamma):\ BD : DC = \gamma : \beta} @@ footing 3’s balance
+  </pre>
+  <p data-pid="ffb596">A point can also be named by its distances to the three side lines. From here on, its <i>side distances</i> are those, (x : y : z), scaled in the same way; the incentre is (1 : 1 : 1). Triangle PBC has area ½ · a · x, so the two namings turn into each other by multiplying by the sides.</p>
+<div class="eqline c6" data-tex="(\alpha : \beta : \gamma) = (a\,x : b\,y : c\,z)"></div>
+  <p data-pid="afa770">Corner-weight technique: <b>name a point by the weights at the corners whose balance point it is, or by its distances to the three side lines; the weights are the areas of the three triangles the point makes with the sides, a weight is 0 exactly on the opposite side’s line, and side distances become weights when each is multiplied by its side.</b> A centre then has a short name, and checking that it lies on a line is one line of algebra.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·math5.4.1</span><span class="ph understand">understand</span>What are the corner weights of a point in a triangle, and how do they turn into the point’s distances to the side lines?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18math55">
+  <h2 class="sthead"><span class="stno">18math55</span>Lines That Halve the Fence</h2>
+  <p data-pid="0b5889">Mike and Jean paint the fence round a triangular yard with AB = 3 m, BC = 5 m and CA = 4 m. Both start at corner A, Mike going toward B and Jean toward C, painting equal lengths. Half the fence is 6 m, so they meet on BC, 3 m from B and 2 m from C.</p>
+  <p data-pid="302e29">From here on, s is half the perimeter, and a <i>splitter</i> is the segment from a corner to the point of the opposite side where the two ways round from the corner are equal; from A, its foot D has BD = s − c and DC = s − b, since c + (s − c) = s.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the three splitters meet">
+\tfrac{BD}{DC} = \tfrac{s - c}{s - b},\ \tfrac{CE}{EA} = \tfrac{s - a}{s - c} @@ from A and from B
+\tfrac{AF}{FB} = \tfrac{s - b}{s - a} @@ from C
+\text{product} = 1 @@ the product technique (18math53)
+\htmlClass{new}{N = (s - a : s - b : s - c)} @@ the weights that give those feet
+  </pre>
+  <p data-pid="baad7c">Start at the middle M of BC instead and halve the fence from there. From here on, a <i>cleaver</i> is the segment from a side’s middle to the point where the two ways round are equal. With c above b it ends on AB at P, and it runs parallel to the bisector at A, whose foot D′ has BD′ = ac/(b + c).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the cleaver from M">
+BP = BA \cdot \tfrac{BM}{BD^\prime} @@ parallel-cut (18f7), P on the parallel to AD′
+= c \cdot \tfrac{a/2}{ac/(b + c)} = \tfrac{b + c}{2} @@ the bisector’s foot (18math52)
+\htmlClass{new}{MB + BP = \tfrac{a}{2} + \tfrac{b + c}{2} = s} @@ half the fence each way
+  </pre>
+  <p data-pid="52e037">Perimeter-halving technique: <b>the three splitters meet in one point N, with corner weights (s − a : s − b : s − c); the three cleavers run parallel to the bisectors, so they are the bisectors of the triangle of side midpoints and meet at its incentre, the middle of I and N; and N, the centroid G and the incentre I lie on one line, with N − G = 2(G − I).</b> For the last: I = (aA + bB + cC)/(2s), and N = (s(A + B + C) − (aA + bB + cC))/s = 3G − 2I.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·math5.5.1</span><span class="ph understand">understand</span>Where does a line from a corner that halves the perimeter meet the opposite side, and why do three such lines meet in one point?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18math56">
+  <h2 class="sthead"><span class="stno">18math56</span>Centres From Circles That Touch</h2>
+  <p data-pid="b41ae1">Joy’s triangular garden has a round pond that touches all three fences, 18d5’s circle inside. She lays a path from each corner to the point where the pond touches the opposite fence, and the three paths cross at one spot, where she puts a bench.</p>
+  <p data-pid="6f8bf4">From a corner outside a circle the two touching segments are equal (18h2). Call them x from A, y from B, z from C; each side is two of them.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the touching segments, and the paths meet">
+x + y = c,\ y + z = a,\ z + x = b @@ each side, two touching segments
+x = s - a,\ y = s - b,\ z = s - c @@ add all three, take away each
+\tfrac{s - b}{s - c}\cdot\tfrac{s - c}{s - a}\cdot\tfrac{s - a}{s - b} = 1 @@ the product technique (18math53)
+\htmlClass{new}{\big(\tfrac{1}{s - a} : \tfrac{1}{s - b} : \tfrac{1}{s - c}\big)} @@ the touch-point centre’s corner weights
+  </pre>
+  <p data-pid="3d4e69">From here on, the <i>touch-point centre</i> is where the paths meet. The touching segments give more. Circles about A, B and C with radii s − a, s − b and s − c touch one another at the pond’s three touch points. A circle of radius ρ about P touching all three from outside has PA = s − a + ρ and so on; a circle of radius R about Q that holds all three inside and touches them has QA = R − (s − a) and so on.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two points from the three corner circles">
+PB + PC - a = 2s - a - b - c + 2\rho @@ the small touching circle
+= 2\rho @@ the same for every side: 2s = a + b + c
+\htmlClass{new}{QB + QC + a = 2R} @@ the big one: three equal perimeters
+  </pre>
+  <p data-pid="d8b22b">Touching-centre technique: <b>the touching segments from the corners to the circle inside are s − a, s − b and s − c, so the lines from the corners to the touch points meet; and circles touching the three corner circles with those radii give a point from which going round by any two corners costs the same detour, and a point that cuts the triangle into three of equal perimeter.</b> Four more centres come from touching circles and are reported here: the circles outside the triangle that touch one side and the other two side lines give the centre where lines from their centres through the side midpoints meet, and the centre of the circle through their centres; the circle through the side midpoints touches the pond at one point; and the circle that touches all three outside circles, holding them inside, has touch points that lines from the corners meet at. Their proofs wait for rung 20’s moves and more algebra.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·math5.6.1</span><span class="ph understand">understand</span>Why are the two touching segments from each corner to the inside circle equal to half the perimeter less the opposite side, and how does that make the lines to the touch points meet?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18math57">
+  <h2 class="sthead"><span class="stno">18math57</span>Centres From Shapes Built on the Sides</h2>
+  <p data-pid="602d03">Evita sews a quilt block: a triangle of cloth with a square of another cloth sewn outward on each side. A thread from each corner of the triangle to the centre of the square on the opposite side, pulled tight, passes through one shared point. Equal-sided triangles sewn on instead of squares do the same, and their three centres make an equal-sided triangle.</p>
+  <p data-pid="c74d85">Those two need the turns of rung 20 to prove. A centre found by reflecting one known centre through another needs only this rung. Put the centre O of the circle through the corners at (0, 0), so that A, B and C are all R from it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the heights’ point, with O at the origin">
+(B + C)\cdot(B - C) = |B|^2 - |C|^2 = 0 @@ so A + B + C − A is perpendicular to BC
+H = A + B + C @@ on the height from each corner (18g3)
+G = \tfrac13 H,\ \ L = -H @@ the centroid, and H reflected through O
+\htmlClass{new}{O,\ G,\ H,\ L \text{ on one line}} @@ all are multiples of H
+  </pre>
+  <p data-pid="88fc54">Two more centres are reported here. The circles through O and two corners have three centres, and the line from each to the third corner meets the other two at one point. And the triangles IBC, ICA and IAB each have their own line through their O, G and H; those three lines and the triangle’s own meet at one point.</p>
+  <p data-pid="0c8881">Built-on-sides technique: <b>build a figure of one shape outward on each side of a triangle, and lines from the corners to the matching points of the opposite figures meet in one point; with the circle centre at the origin, the heights’ point is the sum of the corners, so the centroid, the heights’ point and its reflection through the circle centre lie on one line with the circle centre.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·math5.7.1</span><span class="ph understand">understand</span>With the centre of the circle through the corners at the origin, why is the sum of the corners on every height, and which centres does that put on one line?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18math58">
+  <h2 class="sthead"><span class="stno">18math58</span>Moves to Watch Out For</h2>
+  <p data-pid="4f623d">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+h = \tfrac{a + b}{2}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the crossing adds reciprocals, 1/h = 1/a + 1/b, and lies below half the lower height (18math51)
+\tfrac{BD}{DC} = \tfrac{AC}{AB}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the bisector’s foot is nearer the shorter side: BD/DC = AB/AC (18math52)
+\text{product } 1\text{, so the points line up}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a product of 1 is the test for lines meeting; points on one line need the signed product −1 (18math53)
+I = (1 : 1 : 1) \text{ in corner weights}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; that is its side distances; its corner weights are (a : b : c) (18math54)
+\text{a splitter ends at the side’s middle}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; its foot is s − c from B; the line from the middle is a cleaver (18math55)
+\text{each touching segment is half its side}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; from A both are s − a, which halves no side unless two sides are equal (18math56)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·math5.8.1</span><span class="ph understand">understand</span>Which move above takes a product of side ratios equal to one as the test for three points on a line, and what does the signed product have to be instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">18·math5.9.1</span><span class="tagq">do</span>Draw a triangle with three different sides, construct its three splitters and its three cleavers, and check that each set meets in one point and that the two points lie on a line with the incentre.</div>
+  <div class="chq"><span class="chid">18·math5.9.2</span><span class="tagq">make</span>Make a triangle with whole-number sides whose touch-point centre and splitter point both have whole-number corner weights, and give both.</div>
+  <div class="chq"><span class="chid">18·math5.9.3</span><span class="tagq">converse</span>The product technique says when three lines from the corners meet. Decide whether three lines from the corners that meet outside the triangle also pass the test, with the ratios signed, and give an example or a reason.</div>
+  <div class="chq"><span class="chid">18·math5.9.4</span><span class="tagq">edge</span>Say what the crossed-ladders rule gives when one wall height grows without bound, and when the two heights are equal.</div>
+  <div class="chq"><span class="chid">18·math5.9.5</span><span class="tagq">open</span>Tens of thousands of triangle centres have been listed, each with its own construction. Say what you would require of a construction before calling its point a centre, and how you would test whether a new centre lies on a line with known ones.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r18math4.html">← 18·math4 · which lengths can be built from a square?</a><a href="r18nav2.html">18·nav2 · how do you steer by lines drawn on a chart? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="a2b809">The crossing height is the <b>crossed ladders problem</b>, and whole numbers with 1/a + 1/b = 1/h solve the <b>optic equation</b>. The bisector ratio is the <b>angle bisector</b> result of Euclid VI.3, and the circle of ratio the <b>circle of Apollonius</b>; the two points the three such circles share are the <b>isodynamic points</b>. Weights at corners are <b>mass point geometry</b>; the product technique is <b>Ceva’s</b> result and the line-crossing technique <b>Menelaus’s</b>, and a line from a corner to the opposite side is a <b>cevian</b>. Corner weights are <b>barycentric coordinates</b>, and side distances <b>trilinear coordinates</b>; the soil triangle is a <b>ternary plot</b>. s is the <b>semiperimeter</b>. The splitter and cleaver keep their names, <b>splitter</b> and <b>cleaver</b>; the splitters meet at the <b>Nagel point</b> and the cleavers at the <b>Spieker centre</b>, on the <b>Nagel line</b>, and the triangle of side midpoints is the <b>medial triangle</b>. The touch-point centre is the <b>Gergonne point</b>, the corner circles are the <b>Soddy circles</b>, and the two points from them the <b>equal detour point</b> and the <b>isoperimetric point</b>. The outside circles are the <b>excircles</b>, and the centres from them the <b>Mittenpunkt</b> and the <b>Bevan point</b>; the circle through the midpoints is the <b>nine-point circle</b>, its touch with the incircle the <b>Feuerbach point</b>, and the circle round the three excircles gives the <b>Apollonius point</b>. The squares give the <b>Vecten points</b>, the equal-sided triangles the <b>Napoleon points</b> and <b>Napoleon’s</b> result; O is the <b>circumcentre</b>, the line through O, G and H the <b>Euler line</b>, L the <b>de Longchamps point</b>, and the two last centres the <b>Kosnita point</b> and the <b>Schiffler point</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="ac2f9d">Euclid’s <i>Elements</i> (about 300 BCE) proves the bisector ratio, and Apollonius of Perga (about 200 BCE) the circle of ratio. Menelaus of Alexandria used his line-crossing rule around 100 CE, and Giovanni Ceva published the product rule in 1678. August Möbius introduced barycentric coordinates in 1827. Joseph Diaz Gergonne’s name is on the touch-point centre; Christian Heinrich von Nagel described the splitter point and the Mittenpunkt in 1836, and Theodor Spieker the cleaver point in the 1860s. Benjamin Bevan set his problem in 1804, Karl Wilhelm Feuerbach published the touching circles in 1822, and Gaston de Longchamps wrote on his point in 1886. The result on equal-sided triangles was printed in 1825 and later tied to Napoleon Bonaparte’s name; Kurt Schiffler proposed his point in 1985, and G. R. Veldkamp described the equal detour and isoperimetric points in 1985. Clark Kimberling’s <i>Encyclopedia of Triangle Centers</i> lists the centres by number.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

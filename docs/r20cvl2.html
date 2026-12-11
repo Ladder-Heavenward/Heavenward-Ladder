@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>20·cvl2 · How Big Must a Channel Be, and What Will It Wash Away?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r20crypt3.html">← 20·crypt3 do more rounds and keys always make a cipher stronger?</a><a href="r20eng2.html">next: 20·eng2 which patterns can be cut from wood by mirroring and turning? →</a></p>
+  <div class="tags"><span class="tag cvl">20·cvl2 · civil engineering</span></div>
+  <h1>How Big Must a Channel Be, and What Will It Wash Away?</h1>
+  <p data-pid="a468c8">How big must a channel be, and what will it wash away? Water running down a long even channel stops speeding up: the pull of its weight along the slope is used up by the drag of the walls and floor. That one balance sizes a channel, says where the water stands above a weir, and tells which stones the flow will roll away. This page sets slope against friction for the steady speed, finds the cheapest cross-section with 14h, steps the water surface upstream, sees a moving surge as 20cvl4’s jump from a sliding frame, finds the flow under a gate and through a culvert, sizes stone that stays put, sets a bank to wash out on purpose, and reads the peak of a flood nobody measured.</p>
+  <p class="gesture" data-pid="bf72a7">Weight along the slope equals drag on the wetted edge: the drag on each square metre of bed is density times g times the flow’s area over its wetted edge times the slope. Measured channels turn that balance into a speed; the same drag, set against a stone’s weight in water, says which stones move.</p>
+</header>
+
+<section class="class step" data-step="20cvl21">
+  <h2 class="sthead"><span class="stno">20cvl21</span>Slope Against Friction: the Steady Channel</h2>
+  <p data-pid="79e95e">Claire is lining a farm channel with concrete, 2 m wide, to run 1 m deep down a fall of 1 m in every 1000 m. Down a long even channel the water stops speeding up. Take a length L of it: the weight of water along the slope pulls it on, and the drag of the walls and floor, on the wetted edge only, holds it back. Steady means the two are equal.</p>
+  <p data-pid="ee39fa">From here on, on this page, the <i>wetted edge</i> P of a cross-section is the length of wall and floor the water touches, and the <i>wet depth</i> R is the flow’s area A over P. For a wide shallow channel R is nearly the depth.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the balance, any channel">
+\rho g A L \cdot S = \tau \cdot P L @@ pull along the slope, drag on the edge
+\tau = \rho g R S @@ the drag per square metre of bed
+\tau \approx k \rho v^2 \Rightarrow v = C\sqrt{RS} @@ drag grows as speed squared
+\htmlClass{new}{v = \tfrac{1}{n} R^{2/3} S^{1/2}} @@ measured: C grows as R to the sixth
+  </pre>
+  <p data-pid="cfb1e6">Steady-channel technique: <b>in a long even channel the water runs at the speed where the pull of its weight along the slope balances the drag on its wetted edge; measured channels give that speed as R to the power two thirds times the root of the slope, over a roughness number n of the lining.</b> Smooth concrete has n about 0.013, a clean earth channel about 0.025. The flow is the speed times the area.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s channel, n = 0.013">
+A = 2,\ \ P = 1 + 2 + 1 = 4,\ \ R = 0.5 @@ in m² and m
+R^{2/3} \approx 0.630,\ \ S^{1/2} \approx 0.0316 @@ rational powers (8)
+v \approx 0.630 \times 0.0316 / 0.013 \approx 1.53 @@ m a second
+\htmlClass{new}{Q = vA \approx 3.06 \text{ m}^3 \text{ a second}} @@ the channel’s carry
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·cvl2.1.1</span><span class="ph understand">understand</span>What two things balance in a steady channel, and how do the wet depth, the slope and the lining set the speed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="20cvl22">
+  <h2 class="sthead"><span class="stno">20cvl22</span>The Cheapest Cross-Section</h2>
+  <p data-pid="43269b">Claire could dig the same area another way: 4 m wide and 0.5 m deep. The concrete costs the same per metre of edge, and the digging the same per square metre of area.</p>
+  <pre class="lines" data-k="ember" data-label="this page: same area, two shapes">
+4 \times 0.5:\ P = 5,\ R = 0.4 @@ 
+v \approx 0.543 \times 0.0316 / 0.013 \approx 1.32 @@ 
+Q \approx 2.64 @@ less than 3.06
+\htmlClass{new}{\text{more edge, more drag, less carry}} @@ 
+  </pre>
+  <p data-pid="b75c09">For a set area, the carry rises with R, and R rises as the wetted edge shrinks. So the best shape has the least edge for its area. For a rectangle of width b and depth y, write the edge in y alone and find its least value with 14h.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the best rectangle">
+P(y) = \tfrac{A}{y} + 2y @@ b = A/y
+P'(y) = -\tfrac{A}{y^2} + 2 = 0 @@ slope zero at the least (14h)
+y^2 = \tfrac{A}{2} \Rightarrow b = 2y @@ 
+\htmlClass{new}{R = \tfrac{2y^2}{4y} = \tfrac{y}{2}} @@ Claire’s first shape
+  </pre>
+  <p data-pid="d9db76">Best-section technique: <b>for a set flow area the channel that carries most has the least wetted edge; a rectangle is best when its width is twice its depth.</b> With sloping sides allowed, the best is half a regular hexagon, its sides at sixty degrees to the floor. Banks of loose earth often cannot stand that steep, and then the soil, not the formula, sets the slope.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·cvl2.2.1</span><span class="ph understand">understand</span>Why does the channel with the least wetted edge carry most for its area, and how is the best rectangle found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="20cvl23">
+  <h2 class="sthead"><span class="stno">20cvl23</span>Stepping the Water Surface Upstream</h2>
+  <p data-pid="9bf39f">Randy’s river is wide, carries 2 m² a second per metre of width, falls 1 m in 1000 m and has n = 0.03. Left alone it would run at its steady depth everywhere. A weir holds it 2.5 m deep at one place. Upstream of the weir the surface must bend down from 2.5 m toward the steady depth.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the river’s two depths">
+q = \tfrac1n y_0^{5/3} S^{1/2},\ R \approx y @@ steady depth, a wide river
+y_0 = (q n / S^{1/2})^{3/5} \approx 1.47 @@ m
+y_c = (q^2/g)^{1/3} \approx 0.74 @@ critical depth (20cvl3)
+S_f = n^2 q^2 / y^{10/3} @@ the slope friction would need
+  </pre>
+  <p data-pid="de22db">From here on, the <i>friction slope</i> S_f at a depth is the slope that would hold water at that depth steady, the steady-channel technique run backwards. Over a short reach the energy of 20cvl1 gains the bed’s fall and loses the friction slope’s, so the length of the reach is the change in energy over their difference.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three steps up from the weir">
+y:\ 2.5 \to 2.2:\ \Delta E \approx 0.290,\ \bar S_f \approx 0.00021 @@ 
+\Delta x \approx 0.290 / 0.00079 \approx 370 @@ m
+2.2 \to 1.9:\ \Delta x \approx 434;\ \ 1.9 \to 1.7:\ \approx 386 @@ 
+\htmlClass{new}{1.7 \text{ m at about } 1190 \text{ m upstream}} @@ still above 1.47
+  </pre>
+  <p data-pid="a74dc5">Backwater technique: <b>to find the water surface above a control, step the depth by small amounts; each step’s length is its change of energy over the bed slope less the mean friction slope.</b> The steps grow and then shrink but never quite reach the steady depth: the surface creeps toward it. The same surface written as a rate, the slope of the depth at each place, is a statement on rates that rung 24 solves; the steps here are sums.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·cvl2.3.1</span><span class="ph understand">understand</span>What is the friction slope, and how is the water surface above a weir found by steps?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="20cvl24">
+  <h2 class="sthead"><span class="stno">20cvl24</span>A Moving Surge, and the Sudden Release</h2>
+  <p data-pid="e69d1b">Terry shuts a gate across a channel running 1 m deep at 1 m a second. Against the gate the water stops, and a wall of water, a surge, runs back upstream. Seen from the bank it moves. Seen from a frame sliding upstream with it, it stands still: it is 20cvl4’s jump.</p>
+  <p data-pid="f99310">Sliding the frame adds one speed to every speed (20c1), and depths do not change. In the surge’s frame the water arrives at the old speed plus the surge’s speed w, and leaves at w, since it was at rest against the gate.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s surge, w found by trial">
+u_1 = 1 + w,\ \ u_2 = w @@ speeds in the sliding frame
+w \approx 2.93:\ F = 3.93/\sqrt{9.81} \approx 1.25 @@ 
+y_2 = \tfrac12(\sqrt{1 + 8F^2} - 1) \approx 1.34 @@ the jump (20cvl4)
+\htmlClass{new}{1 \times 3.93 \approx 1.34 \times 2.93} @@ water kept: w fits
+  </pre>
+  <p data-pid="f17c0b">Sliding-frame technique: <b>a surge moving at a steady speed is a standing jump seen from the bank; slide the frame with it, add its speed to every water speed, and the jump’s momentum and water balances give its height and speed.</b> A tidal bore running up a river is such a surge.</p>
+  <p data-pid="f92620">If a whole dam opens at once, the front runs out over a dry bed and the lake behind drains in a wave that changes along the channel and in time. That shape is a statement on rates in space and time, carried by rung 33. Its results are simple to use: with the lake h deep, the front runs at 2√(gh), and at the dam site the water stands four ninths of h deep.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·cvl2.4.1</span><span class="ph understand">understand</span>How does a frame sliding with a surge turn it into a standing jump, and what does that give?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="20cvl25">
+  <h2 class="sthead"><span class="stno">20cvl25</span>Under a Gate, Through a Culvert</h2>
+  <p data-pid="5068a5">Jean’s sluice gate holds water 2 m deep and is raised 0.5 m. The jet under it narrows to about 0.61 of the opening, then runs fast and shallow. No churning happens at the gate, so the energy of 20cvl1 is the same on both sides.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s gate">
+y_1 + \tfrac{q^2}{2g y_1^2} = y_2 + \tfrac{q^2}{2g y_2^2} @@ energy kept
+q^2 = \tfrac{2g\,y_1^2 y_2^2}{y_1 + y_2} @@ collect, divide by y₁ − y₂
+y_2 = 0.61 \times 0.5 = 0.305 @@ the narrowed jet
+\htmlClass{new}{q \approx 2 \times 0.305 \times 2.92 \approx 1.78} @@ m² a second per metre
+  </pre>
+  <p data-pid="2e4403">A culvert carries a stream under a road in a pipe. Either its mouth chokes the flow, like a hole in a tank (15meas1), or the pipe does, by the friction along it and the water standing at its far end. Jean’s culvert is 1 m across, 30 m long, falls 0.3 m, carries 1.5 m³ a second, and the water at its outlet stands 1.2 m deep.</p>
+  <pre class="lines" data-k="ember" data-label="this page: both ways, the higher wins">
+\text{mouth: } h = \tfrac{1}{2g}\big(\tfrac{Q}{0.6A}\big)^2 \approx 0.52 @@ a jet (15meas1)
+\text{headwater} \approx 0.5 + 0.52 \approx 1.02 @@ above the pipe’s floor
+\text{pipe: } (1.5 \tfrac{v^2}{2g} + h_f) \approx 0.40 @@ entry and exit, friction
+\htmlClass{new}{1.2 + 0.40 - 0.3 \approx 1.30} @@ the pipe governs
+  </pre>
+  <p data-pid="d90f15">Choke-point technique: <b>for a culvert, work the water level above it twice, once as if only the mouth held the flow back and once as if only the pipe and the water below it did; the higher of the two is what happens.</b> Planks dropped into slots, stoplogs, set a weir’s height by hand; a spillway shaped as a ring is a weir whose crest is a circle; and at a free drop the water passes its critical depth near the edge, so a drop measures its own flow (20cvl3).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·cvl2.5.1</span><span class="ph understand">understand</span>How is the flow under a gate found from energy, and how is the choke point of a culvert decided?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="20cvl26">
+  <h2 class="sthead"><span class="stno">20cvl26</span>Will the Bed Stay Put?</h2>
+  <p data-pid="338f48">Mike’s channel runs over gravel, about 1 m deep, wide, falling 2 m in 1000 m. The drag on each square metre of bed is the balance of the first footing. Each stone on the bed is held by its weight in water, which grows as the cube of its size, while the drag on it grows as the square.</p>
+  <p data-pid="34b8fc">From here on, a stone’s <i>stir number</i> is the bed drag over the stone’s weight in water per cubic metre times its size. Measured beds show that stones of one size start to roll when it reaches about 0.03 to 0.06; designers often take 0.047.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the largest gravel that moves">
+\tau = \rho g R S = 1000 \times 9.81 \times 1 \times 0.002 @@ 
+\tau \approx 19.6 \text{ N per m}^2 @@ 
+\theta = \tfrac{\tau}{(\rho_s - \rho) g d},\ \ \rho_s = 2.65\rho @@ the stir number
+\htmlClass{new}{d = \tfrac{RS}{0.047 \times 1.65} \approx 0.026 \text{ m}} @@ gravel smaller than this rolls
+  </pre>
+  <p data-pid="cc32d3">Stay-put technique: <b>set the bed drag ρgRS against the stone’s weight in water; a stone stays put while its stir number is below the measured starting value, so the smallest stone that stays is RS over that value times the stone’s density ratio less one.</b> The same stones set the roughness: a bed of grains of size d has n about the sixth root of d over 21.</p>
+  <p data-pid="53f65e">A grass-lined waterway holds where the drag is small; above that, the bank is armoured with stone big enough to stay put. Round a bridge pier the water speeds up and digs a hole at its foot, scour, so the pier’s footing is set below the deepest hole expected.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·cvl2.6.1</span><span class="ph understand">understand</span>What does the stir number compare, and how does it give the smallest stone that stays put?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="20cvl27">
+  <h2 class="sthead"><span class="stno">20cvl27</span>Stone in Fast Water, and Steps That Spend Energy</h2>
+  <p data-pid="d7e460">Below a spillway Evita needs stone that water running at 3 m a second will not move. There the depth is hard to know but the speed is not, so the test is written in speed: the drag on a stone grows as speed squared, its weight in water as its size times the density ratio less one.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s stone, speed 3">
+v = C\sqrt{2g(s - 1)d} @@ s = 2.65, measured C
+d = \tfrac{v^2}{2g(s - 1)C^2} @@ turned round
+C = 0.86:\ d \approx 9 / 23.9 \approx 0.38 \text{ m} @@ a stone sitting alone
+\htmlClass{new}{C = 1.20:\ d \approx 9 / 46.6 \approx 0.19 \text{ m}} @@ a stone locked among others
+  </pre>
+  <p data-pid="4a7ed5">Fast-water technique: <b>the stone a water speed will not move has size v² over 2g times the density ratio less one times C²; C is about 0.86 for a stone sitting on top of others and about 1.20 for one locked among them.</b> The locked stone may be half the size, so stone is placed, not dumped, where it can be.</p>
+  <p data-pid="d51655">Better still, take the speed away before it reaches the bed. Evita’s spillway drops 10 m in steps of 0.5 m and carries 1 m² a second per metre. Built smooth, all the drop turns to speed. Built as steps, in the ideal where the water falls off each step into a small jump on the tread below and runs to the next edge at critical depth, each step spends its own height.</p>
+  <pre class="lines" data-k="ember" data-label="this page: smooth against stepped">
+y_c \approx 0.47,\ \ 1.5 y_c \approx 0.70 @@ energy at each edge (20cvl3)
+\text{smooth: } E \approx 10.70 \Rightarrow v \approx 14.4 @@ m a second at the foot
+\text{stepped: } E \approx 0.5 + 0.70 \Rightarrow v \approx 4.4 @@ one step’s fall left
+\htmlClass{new}{\text{each step spends its height}} @@ in the ideal
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·cvl2.7.1</span><span class="ph understand">understand</span>How is the stone a water speed will not move found, and why does it matter whether the stone sits alone or locked among others?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="20cvl28">
+  <h2 class="sthead"><span class="stno">20cvl28</span>A Bank Built to Wash Out</h2>
+  <p data-pid="c989cd">Sarah’s reservoir has a concrete spillway 30 m long with its crest at 6 m, and the dam’s top at 10 m. A flood bigger than the spillway can pass must never top the dam. So beside the spillway she builds a stretch of earth bank, 40 m long, on a concrete sill at 6.5 m, with a shallow notch cut in its top at 8 m.</p>
+  <p data-pid="e0da35">When the lake reaches the notch, water runs through, cuts it deeper, and the whole stretch washes away down to its sill. From then on the gap is a weir. Water on a wide sill passes its critical depth, two thirds of the head above the sill (20cvl3), which gives the weir rule.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the gap after the washout">
+y_c = \tfrac23 H,\ \ q = \sqrt{g y_c^3} @@ least energy on the sill
+q = \sqrt g\,(\tfrac23 H)^{3/2} \approx 1.70 H^{3/2} @@ the weir rule (15meas4)
+\text{lake at } 8:\ H = 1.5,\ Q \approx 40 \times 3.13 \approx 125 @@ m³ a second, at once
+\htmlClass{new}{\text{lake at } 9:\ 266 + 270 = 536} @@ spillway and gap, 1 m to spare
+  </pre>
+  <p data-pid="36f916">Wash-out technique: <b>set a weak bank’s washout level below the dam’s top, and size its gap by the weir rule so that, with the spillway, it passes the largest flood while the lake stays below the top by a margin.</b> The bank is cheap to rebuild; the dam is not. Its gap is never opened by small floods, because the notch sits above the levels the spillway alone can hold.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·cvl2.8.1</span><span class="ph understand">understand</span>Why is a bank built to wash out at a set level, and how is the size of its gap checked?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="20cvl29">
+  <h2 class="sthead"><span class="stno">20cvl29</span>The Size of a Flood Nobody Measured</h2>
+  <p data-pid="adffae">A lake held behind ice or a heap of loose stone can empty in hours. Engineers who must plan for one, and geologists reading floods from long ago, need its peak flow without a gauge. Two ways help: a rule fitted to measured outbursts, and the channel the flood left behind.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a fitted rule on log paper">
+Q \approx 75\,V^{0.67} @@ V in millions of m³, Q in m³ a second
+\log Q \approx \log 75 + 0.67 \log V @@ log of a power (17)
+V = 10:\ Q \approx 75 \times 4.68 \approx 350 @@ 
+\htmlClass{new}{\text{a straight line of slope } 0.67} @@ on paper ruled in logs
+  </pre>
+  <p data-pid="6e8d83">Joy walks a gorge where a flood ran long ago. Its high-water marks, silt lines and scoured rock, give the flow’s cross-section: 3000 m² with a wetted edge of 400 m. The marks fall 2 m in 1000 m. A rough gorge has n about 0.04.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the gorge’s flood">
+R = 3000/400 = 7.5,\ \ R^{2/3} \approx 3.83 @@ 
+v \approx 3.83 \times 0.0447 / 0.04 \approx 4.3 @@ the steady-channel technique
+Q \approx 4.3 \times 3000 \approx 12\,900 @@ m³ a second
+\htmlClass{new}{v \ge 4.1 \text{ moves stones of } 0.7 \text{ m}} @@ the fast-water check
+  </pre>
+  <p data-pid="c5d6e0">Vanished-flood technique: <b>get a lost flood’s peak from its high-water marks, the channel’s shape and slope by the steady-channel technique, and check it two ways: against the largest stones it moved, by the fast-water technique, and against the volume of the lake it came from, by a rule fitted on log paper.</b> Giant ripples of gravel, many metres apart, grow with the flood’s depth; a relation measured in flumes turns their size into a third check. Each check has a spread, so the answer is a range.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·cvl2.9.1</span><span class="ph understand">understand</span>How is the peak of a flood with no gauge found from what it left, and what checks it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="20cvl210">
+  <h2 class="sthead"><span class="stno">20cvl210</span>Moves to Watch Out For</h2>
+  <p data-pid="fd2262">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{wider and shallower carries more}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the same area with more wetted edge carries less (20cvl22)
+R = \text{the depth, in a narrow channel}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; R is the area over the whole wetted edge, walls included (20cvl21)
+\text{the surface reaches the steady depth}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it creeps toward it and never quite arrives (20cvl23)
+\text{a moving surge: use the bank’s speeds}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; slide the frame with the surge first, then use the jump (20cvl24)
+\text{the culvert’s mouth always governs}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; work both ways; the higher water level is what happens (20cvl25)
+\text{dumped stone as good as placed}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; locked stone holds against faster water at half the size (20cvl27)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·cvl2.10.1</span><span class="ph understand">understand</span>Which move above trusts one choke point of a culvert without working the other, and what does the page do instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">20·cvl2.11.1</span><span class="tagq">do</span>Size a rectangular concrete channel of the best shape to carry a chosen flow down a chosen slope, and find its speed.</div>
+  <div class="chq"><span class="chid">20·cvl2.11.2</span><span class="tagq">make</span>Make up a stretch of river with a weir and step its water surface upstream, choosing your own depths, and say how far up the weir is felt.</div>
+  <div class="chq"><span class="chid">20·cvl2.11.3</span><span class="tagq">converse</span>The page sizes the stone that a given bed drag will not move. Run it backwards: from the largest stone a stretch of bed keeps, say what can be learned of the floods it has seen, and what cannot.</div>
+  <div class="chq"><span class="chid">20·cvl2.11.4</span><span class="tagq">edge</span>Say what the sliding-frame technique gives for a surge so weak that it barely raises the water, and how fast such a surge moves.</div>
+  <div class="chq"><span class="chid">20·cvl2.11.5</span><span class="tagq">open</span>Rules fitted to measured outbursts spread widely about their lines. Say what you would measure on a lake held by loose stone to narrow the estimate of its outburst peak.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r20crypt3.html">← 20·crypt3 · do more rounds and keys always make a cipher stronger?</a><a href="r20eng2.html">20·eng2 · which patterns can be cut from wood by mirroring and turning? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="9316c4">The steady channel is <b>uniform flow</b> at the <b>normal depth</b>; R is the <b>hydraulic radius</b>, P the <b>wetted perimeter</b>, and τ = ρgRS the <b>bed shear stress</b>. v = C√(RS) is the <b>Chézy formula</b> and the power rule is the <b>Manning formula</b> (also Gauckler-Strickler), n being <b>Manning’s roughness coefficient</b>; n from grain size is the <b>Strickler</b> relation. The cheapest shape is the <b>best hydraulic section</b>. The stepped surface is a <b>gradually varied flow</b> profile, a <b>backwater curve</b>, found by the <b>direct step method</b>; S_f is the <b>friction slope</b>. A moving jump is a <b>surge</b> or <b>bore</b>; the sudden release is a <b>dam break</b>, and its simple answer is the <b>Ritter solution</b>. The narrowing under a gate is the <b>vena contracta</b>, set by a <b>contraction coefficient</b>; the two choke points of a culvert are <b>inlet control</b> and <b>outlet control</b>; planks in slots are <b>stoplogs</b>, the ring spillway a <b>bell-mouth</b> or <b>morning glory spillway</b>, and a free drop a <b>hydraulic drop</b>. The stir number is the <b>Shields parameter</b>, and its starting value the <b>critical Shields stress</b>; the hole at a pier is <b>local scour</b>, a branch of <b>hydrodynamic scour</b>; armour stone is <b>riprap</b> or <b>armourstone</b>, and the grass lining a <b>grassed waterway</b>. The fast-water rule is the <b>Izbash formula</b>; the spillway of steps is a <b>stepped spillway</b>, in <b>nappe flow</b> when each step has its own fall. The bank built to wash out is a <b>fuse plug</b>, its notch a <b>pilot channel</b>. A lake emptying is a <b>glacial lake outburst flood</b>, or a <b>jökulhlaup</b> when the ice itself gives way; a lake behind loose stone is a <b>moraine-dammed lake</b>. Reading old floods is <b>paleoflood hydrology</b>, with <b>giant current ripples</b> and the <b>slope-area method</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="535407">Antoine de Chézy gave his rule while planning a canal to bring water to Paris, in the 1760s and 1770s. Philippe Gauckler proposed the power rule in 1867 and Robert Manning in 1889; Albert Strickler tied n to grain size in 1923. August Ritter worked out the sudden release in 1892. Albert Shields measured the start of motion of grains in Berlin in 1936; S. V. Izbash gave his stone rule in the 1930s. John Clague and William Mathews fitted the outburst rule in 1973. J Harlen Bretz argued from the 1920s that the scoured land of eastern Washington was cut by enormous floods, and Joseph Pardee identified the giant ripples left by them, from glacial Lake Missoula, in 1942. Other great floods read from their marks include the Bonneville flood, the Altai floods of Siberia, the Kankakee Torrent and the outflows of Lake Agassiz and Glacial River Warren.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

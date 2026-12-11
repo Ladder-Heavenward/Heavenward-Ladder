@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·bio7 · How Do You Compare Two Piles of Reads?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17stat8.html">← 17·stat8 how many copies before you find the one you want?</a><a href="r17cvl5.html">next: 17·cvl5 how does a pool keep its level of cleaner? →</a></p>
+  <div class="tags"><span class="tag bio">17·bio7 · biology</span></div>
+  <h1>How Do You Compare Two Piles of Reads?</h1>
+  <p data-pid="1ef1de">How do you compare two piles of reads? A sequencing machine reads short pieces of the messages a cell is copying from its genes, millions of them, and each piece is matched back to the gene it came from. Two samples give two piles of counts, one count per gene. The piles are different sizes, the genes are different lengths, and a gene that doubles must look as far from “no change” as a gene that halves. This page scales counts per length and per total, compares two samples as logs of ratios (17c), reads gained and lost copies of a chromosome off the same log, and finds the genes a cell needs by counting tags in a pool before and after it grows.</p>
+  <p class="gesture" data-pid="2cb9a5">Turn every count into a share of its own sample first, so that pile size drops out. Then compare two shares by the log, base 2, of their ratio (17g): doubling is +1, halving is −1, no change is 0. Look at the logs of the genes that should not change before trusting the ones that do.</p>
+</header>
+
+<section class="class step" data-step="17bio71">
+  <h2 class="sthead"><span class="stno">17bio71</span>Reads Per Length, Per Total</h2>
+  <p data-pid="561068">Evita grows yeast warm and cold and sequences the messages from each. A long message breaks into more pieces than a short one, so one copy of a long gene gives more reads. And her cold sample was read twice as deeply as her warm one, so every gene has more reads in it. Raw counts mix up three things: how busy the gene is, how long it is, and how big the pile is.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>gene</th><th>length</th><th>warm reads</th><th>cold reads</th></tr>
+    <tr><th>one</th><td>1 kb</td><td>200</td><td>400</td></tr>
+    <tr><th>two</th><td>2 kb</td><td>400</td><td>400</td></tr>
+    <tr><th>three</th><td>4 kb</td><td>400</td><td>1200</td></tr>
+    <tr><th>total</th><td></td><td>1000</td><td>2000</td></tr>
+  </table></div>
+  <p data-pid="71c0f9">Real piles run to millions of reads; this toy pile is in thousands. Divide each count by the gene’s length in kilobases, and then divide the column by its own sum. From here on, a gene’s <i>share</i> is what that gives: its part of all the copies in its sample, and the shares of a sample add to one.</p>
+  <pre class="lines" data-k="ember" data-label="this page: length first, then the column’s own sum">
+\text{warm per kb: } 200,\ 200,\ 100 @@ sum 500
+\text{warm shares: } 0.40,\ 0.40,\ 0.20 @@ divide by 500
+\text{cold per kb: } 400,\ 200,\ 300 @@ sum 900
+\htmlClass{new}{\text{cold shares: } 0.44,\ 0.22,\ 0.33} @@ divide by 900
+  </pre>
+  <p data-pid="f2df74">The older habit divides by the pile’s total first and by length second. Both columns then give gene one the same value, 200 per kb per thousand reads, yet its share is 0.40 warm and 0.44 cold: the columns add to 500 and 450, so the same value means different parts of the whole. Share technique: <b>to compare a gene across samples, divide each count by the gene’s length and then by the sum of its own sample’s per-length values, so every sample’s shares add to one; dividing by the raw total first leaves columns that add to different sums.</b> Methods that read only the tail end of each message give one read per copy, whatever the length, and skip the length step.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·bio7.1.1</span><span class="ph understand">understand</span>Why must counts be divided by the gene’s length as well as by the pile, and why does the order of the two divisions matter?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17bio72">
+  <h2 class="sthead"><span class="stno">17bio72</span>Doubling and Halving on One Ruler</h2>
+  <p data-pid="94d223">Before sequencing was cheap, Claire compared two samples on a glass slide spotted with thousands of genes. One sample was dyed red and one green, both were washed over the slide, and a scanner read each spot’s red and green brightness. A gene twice as busy in red has ratio 2; twice as busy in green, ratio ½. On the plain ratio, 2 sits one step above 1 and ½ only half a step below.</p>
+  <p data-pid="09fe8c">Take logs, base 2. From here on, a spot’s <i>tilt</i> is log₂ of red over green, and its <i>glow</i> is the average of log₂ red and log₂ green. Doubling and halving are now +1 and −1 (17c, a quotient’s log is a difference). Plotting tilt against glow is plotting log red against log green, turned so that the line of no change lies flat.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two spots">
+R = 512,\ G = 128:\ \text{tilt } 9 - 7 = 2 @@ four times as red
+\text{glow } \tfrac{9 + 7}{2} = 8 @@ log₂ 512 = 9, log₂ 128 = 7
+R = 128,\ G = 512:\ \text{tilt } {-2} @@ four times as green
+\htmlClass{new}{\text{glow } 8 \text{ again}} @@ mirror images about 0
+  </pre>
+  <p data-pid="2d200d">Claire’s plot of tilt against glow bends up at the dim end: genes that should not change sit near +0.5 there. The red dye reads brighter than the green when the light is faint. That is the dye, not the yeast. Most genes do not change, so the middle of the cloud should lie on 0; she draws a smooth curve through the middle of the tilts at each glow and subtracts it. Or she adds known amounts of foreign messages, equal in both samples, whose tilts must be 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a dim spot, corrected">
+\text{middle curve at glow } 5:\ 0.5 @@ the dye’s bend
+\text{spot at glow } 5:\ \text{tilt } 1.5 @@ as read
+\htmlClass{new}{1.5 - 0.5 = 1:\ \text{twice as busy}} @@ after the bend is taken off
+  </pre>
+  <p data-pid="358154">Tilt technique: <b>compare two samples gene by gene by log₂ of their ratio, so a rise and a fall by the same factor sit equally far from 0; plot it against the average log brightness, and remove any trend that the genes expected not to change, or standards added equally to both, show, before reading any gene’s tilt.</b> Single-dye chips, one sample per chip, are compared the same way, two chips at a time.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·bio7.2.1</span><span class="ph understand">understand</span>Why are two samples compared by the log of their ratio rather than the ratio, and how is a bend that comes from the dyes told apart from a real change?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17bio73">
+  <h2 class="sthead"><span class="stno">17bio73</span>Gained and Lost Copies, Read as a Log</h2>
+  <p data-pid="8aec7b">Mike’s lab yeast carries two copies of every chromosome. After many generations in the warm, some strains are found with a third copy of one chromosome. To find which, Mike cuts the DNA itself, not the messages, from his strain and from the parent, dyes them two colours, and washes them over a slide of probes laid in order along every chromosome.</p>
+  <p data-pid="eda410">Each probe’s tilt is log₂ of test over parent. Where the strain has two copies, the ratio is 2 over 2 and the tilt 0. One extra copy makes the ratio 3 over 2; one lost copy, 1 over 2. Change of base gives log₂ x as ln x over ln 2 (17h).</p>
+  <pre class="lines" data-k="ember" data-label="this page: tilts for whole cells">
+\log_2 \tfrac{3}{2} = \tfrac{\ln 1.5}{\ln 2} \approx 0.58 @@ one copy gained
+\log_2 \tfrac{4}{2} = 1 @@ two gained
+\htmlClass{new}{\log_2 \tfrac{1}{2} = -1} @@ one lost
+  </pre>
+  <p data-pid="f2ba38">Mike’s culture is a mix: only some of the cells carry the extra copy. If a part p of the cells has three copies and the rest two, the test averages 3p + 2(1 − p) = 2 + p copies a cell, and the tilt shrinks toward 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: half the cells changed">
+\text{gain: } \log_2 \tfrac{2 + p}{2},\ p = \tfrac12 @@ 
+= \log_2 1.25 \approx 0.32 @@ not 0.58
+\text{loss: } \log_2 \tfrac{2 - p}{2} = \log_2 0.75 @@ 
+\htmlClass{new}{\approx -0.42} @@ not −1
+  </pre>
+  <p data-pid="7a6142">Copy technique: <b>read gains and losses along a chromosome from log₂ of test over reference signal, averaged over runs of neighbouring probes: one extra copy in two gives log₂ ³⁄₂, one lost gives −1, and a sample in which only part of the cells changed shrinks both toward 0 in proportion to that part.</b> Read backwards, a run at 0.32 where a whole gain would read 0.58 says about half the cells carry it. Single probes jump about; a gain is a run of probes that agree.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·bio7.3.1</span><span class="ph understand">understand</span>What tilt does one gained copy give against two, what does one lost copy give, and why does a mixed sample give smaller tilts?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17bio74">
+  <h2 class="sthead"><span class="stno">17bio74</span>Finding the Genes a Cell Needs by Counting Tags</h2>
+  <p data-pid="7e33e5">Terry starts a pool of bacteria in which each cell has one gene broken, a different gene in different cells, and each broken gene carries a short tag of DNA letters that names it. Over the whole pool, every gene is broken in some cells. He reads the tags at the start, grows the pool for many generations, and reads them again.</p>
+  <p data-pid="02f88e">A cell missing a gene it needs grows slowly or not at all, so its tag’s share of the pool falls. The pile sizes differ between the two readings, so compare shares, as in footing 1, never raw counts.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one tag, ten doublings of the pool">
+\text{before: } \tfrac{120}{1\,200\,000} = \tfrac{1}{10\,000} @@ share at the start
+\text{after: } \tfrac{40}{1\,600\,000} = \tfrac{1}{40\,000} @@ raw count fell to a third, share to a quarter
+\log_2 \tfrac{1/40\,000}{1/10\,000} = \log_2 \tfrac14 = -2 @@ the tag’s tilt
+  </pre>
+  <p data-pid="c21e10">If the pool doubles D times while cells with this tag double rD times, the tag’s share changes by 2<sup>rD</sup> over 2<sup>D</sup>, so its tilt is (r − 1)D: a straight line in time (17j). A tilt of −2 over ten doublings gives r = 0.8: those cells grow at four fifths of the pool’s pace.</p>
+<div class="eqline c6" data-tex="\text{tilt} = (r - 1)D \;\Rightarrow\; r = 1 + \tfrac{-2}{10} = 0.8"></div>
+  <p data-pid="c311df">Pool technique: <b>put one change, with a tag, in each cell of a pool, grow it, and compare each tag’s share before and after by log₂ of their ratio; a tag whose share falls marks a gene the cell needs, and its tilt over the number of doublings gives how much slower those cells grow.</b> With thousands of tags at once, some fall by chance, so each gene gets several tags and they must agree; how strict to be with many tests at once is rung 33’s work (33stat).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·bio7.4.1</span><span class="ph understand">understand</span>How does a pooled screen find the genes a cell needs, and why are shares compared rather than counts?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17bio75">
+  <h2 class="sthead"><span class="stno">17bio75</span>Moves to Watch Out For</h2>
+  <p data-pid="2642bb">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{same value per length per total, so same share}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the columns add to different sums; divide by each sample’s own per-length sum (17bio71)
+\text{tail-end reads, divided by length}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; tail-end methods give one read per copy, so the length step does not belong (17bio71)
+\text{ratio } 2 \text{ up, } \tfrac12 \text{ down: unequal changes}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; on log₂ they are +1 and −1, equally far from 0 (17bio72)
+\text{the dim spots all tilt up: real biology}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a bend shared by genes that should not change is the dye; take it off first (17bio72)
+\text{one extra copy gives a tilt of } 1\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; three copies over two is log₂ ³⁄₂, about 0.58; 1 is two extra (17bio73)
+\text{the count fell, so the gene is needed}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; pile sizes differ; compare shares before and after, not counts (17bio74)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·bio7.5.1</span><span class="ph understand">understand</span>Which move above compares raw counts between two readings of different size, and what must be compared instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·bio7.6.1</span><span class="tagq">do</span>Take two samples of three genes with lengths and counts of your choosing, work out the shares both ways, and show a gene whose value per length per total agrees while its share does not.</div>
+  <div class="chq"><span class="chid">17·bio7.6.2</span><span class="tagq">make</span>Make a set of standards to add to two samples so that a dye bend can be measured across the whole range of brightness, and say how many you would use and how bright each should be.</div>
+  <div class="chq"><span class="chid">17·bio7.6.3</span><span class="tagq">converse</span>A tilt near the value for one gained copy is seen over a whole chromosome. Decide whether it must mean every cell gained one copy, and give another mix of cells that reads the same.</div>
+  <div class="chq"><span class="chid">17·bio7.6.4</span><span class="tagq">edge</span>Say what log₂ of test over reference does where the test has lost both copies, and what a real slide would show there instead.</div>
+  <div class="chq"><span class="chid">17·bio7.6.5</span><span class="tagq">open</span>A pooled screen counts tags, but a change can help a cell in one setting and hurt it in another. Say how you would design screens to find genes whose need depends on the setting, and what would stop you being sure.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17stat8.html">← 17·stat8 · how many copies before you find the one you want?</a><a href="r17cvl5.html">17·cvl5 · how does a pool keep its level of cleaner? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="f6cbaa">Reading a cell’s messages by sequencing is <b>RNA-Seq</b>, part of <b>transcriptomics</b>; the reads-per-total-then-length value is <b>RPKM</b> (reads per kilobase per million) or <b>FPKM</b> for read pairs, and the share, times a million, is <b>TPM</b> (transcripts per million). Reading only the tail end is <b>3′ mRNA-seq</b>. The two-dye slide is a <b>DNA microarray</b> or <b>gene chip</b>; tilt is <b>M</b> and glow is <b>A</b>, and their plot is the <b>MA plot</b> (or <b>RA plot</b>), a form of the <b>Bland-Altman plot</b>. The bend is <b>dye bias</b>, the smooth middle curve a <b>loess</b> fit, and the added standards <b>RNA spike-ins</b>. Reading copies off DNA on a slide is <b>comparative genomic hybridization</b> (array CGH), a gained or lost stretch is a <b>copy number variation</b>, and a whole extra chromosome is <b>aneuploidy</b>; the same picture from a single-sample chip is a <b>virtual karyotype</b>, and one early method was <b>representational oligonucleotide microarray analysis</b> (ROMA). The pool is a <b>pooled screen</b>: by guides that cut one gene each, a <b>genome-wide CRISPR-Cas9 knockout screen</b>; by jumping genes, <b>transposon sequencing</b> (Tn-seq); by every variant of one protein, <b>deep mutational scanning</b>. Crossing pairs of yeast deletions is a <b>synthetic genetic array</b>, and the set of single-gene deletions of <i>E. coli</i> is the <b>Keio collection</b>. The tilt is a <b>log fold change</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="405bab">Mark Schena, Ronald Davis, Patrick Brown and colleagues published two-colour microarrays in 1995. Sandrine Dudoit, Yee Hwa Yang, Terence Speed and colleagues set out the M and A plot and loess normalisation in 2002; Martin Bland and Douglas Altman had published the same kind of plot for comparing two clinical measurements in 1986. Anne Kallioniemi, Olli-Pekka Kallioniemi, Daniel Pinkel and colleagues described comparative genomic hybridization in 1992. Ali Mortazavi, Barbara Wold and colleagues introduced RPKM with RNA-Seq in 2008; Bo Li and Colin Dewey’s group used transcripts per million in 2010, and Günter Wagner, Koryu Kin and Vincent Lynch argued for it in 2012. Tomoya Baba, Hirotada Mori and colleagues published the Keio collection in 2006; Amy Tong, Charles Boone and colleagues the synthetic genetic array in 2001; Tim van Opijnen and Andrew Camilli Tn-seq in 2009; Douglas Fowler, Stanley Fields and colleagues deep mutational scanning in 2010; and the groups of Feng Zhang and of David Sabatini and Eric Lander the first genome-wide CRISPR knockout screens in human cells in 2014.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

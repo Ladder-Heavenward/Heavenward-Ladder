@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·phys5 · How Bright Is a Star, Really?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17phys4.html">← 17·phys4 why do photographers count in stops?</a><a href="r17phys6.html">next: 17·phys6 what does a star spectrum say? →</a></p>
+  <div class="tags"><span class="tag phys">17·phys5 · physics</span></div>
+  <h1>How Bright Is a Star, Really?</h1>
+  <p data-pid="46e18e">How bright is a star, really? A faint star may be a weak one nearby or a mighty one far off, and the eye alone cannot tell which. Astronomers rate brightness on a scale of logs, so that a ratio of light becomes a difference of numbers, and 8phys4’s spreading of light over 4πr² turns that difference into a distance. This page builds the scale with rung 17’s logs, finds a star’s distance from its seen and true brightness, works out the faintest star a telescope shows and how to hop to it, adds up the light of endless shells of stars and asks why the night is dark, counts stars and pairs of galaxies to test whether they are scattered evenly, and climbs a ladder of distances, carrying the error upward.</p>
+  <p class="gesture" data-pid="422610">Turn every ratio of light into a difference of magnitudes: minus 2.5 times the log to base 10 of the ratio. Compare what a star looks like with what it would look like from a fixed distance, and the difference is five times the log of the distance over that fixed distance. To test whether things are scattered evenly, predict the counts an even scatter would give, and look at the ratio of what is seen to that.</p>
+</header>
+
+<section class="class step" data-step="17phys51">
+  <h2 class="sthead"><span class="stno">17phys51</span>Magnitudes: Brightness Ratios as Logs</h2>
+  <p data-pid="199928">Mike stands in a dark field on a winter night. The brightest star in the sky, Sirius, blazes low in the south; the Pole Star is plainly fainter; and the faintest stars he can see at all are mere specks. Long ago, stars were sorted into six classes, the brightest first and the faintest sixth. Measured with instruments, five classes turned out to be close to a factor of 100 in light, and that was later fixed as the rule.</p>
+  <p data-pid="6c4434">From here on, a star’s <i>magnitude</i> m is its place on that scale: a larger magnitude is fainter, and five magnitudes are exactly a factor of 100 in the light F that arrives. So one magnitude is the fifth root of 100, and the difference of two magnitudes is a log of the ratio of their light (17g4).</p>
+<div class="eqline c6" data-tex="m_1 - m_2 = -2.5\,\log_{10} \tfrac{F_1}{F_2}"></div>
+  <pre class="lines" data-k="ember" data-label="this page: Sirius, the Pole Star and the Sun">
+100^{1/5} \approx 2.512 @@ one magnitude
+1.98 - (-1.46) = 3.44 @@ the Pole Star less Sirius
+10^{3.44/2.5} = 10^{1.376} \approx 24 @@ Sirius sends 24 times the light
+\htmlClass{new}{10^{25.28/2.5} \approx 1.3 \times 10^{10}} @@ the Sun, at −26.74, over Sirius
+  </pre>
+  <p data-pid="241cce">Magnitude technique: <b>a difference of magnitudes is minus 2.5 times the log to base 10 of the ratio of the light received; five magnitudes are a factor of 100, one is a factor of about 2.512, and magnitudes add where the light multiplies.</b> The minus sign is the old scale’s habit: fainter means larger.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys5.1.1</span><span class="ph understand">understand</span>How is a difference of magnitudes found from a ratio of light, and why does a larger magnitude mean a fainter star?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17phys52">
+  <h2 class="sthead"><span class="stno">17phys52</span>From Seen and True Brightness to Distance</h2>
+  <p data-pid="7b906b">Sirius looks bright, but is it near or strong? From here on, a star’s <i>true magnitude</i> M is the magnitude it would have seen from a fixed distance of 10 parsecs. A parsec is a length astronomers use, about 3.26 light years (8phys), or 3.09 × 10¹⁶ m; why that length was chosen is 23phys’s work.</p>
+  <p data-pid="eb1a2a">By 8phys4, a star’s light spreads over a sphere of area 4πd², so the light received goes as one over d². The ratio of the light at distance d to the light at 10 parsecs is (10/d)².</p>
+  <pre class="lines" data-k="ember" data-label="any star at distance d parsecs">
+m - M = -2.5 \log_{10} \tfrac{F_d}{F_{10}} @@ magnitude technique
+= -2.5 \log_{10} \big(\tfrac{10}{d}\big)^2 @@ light goes as 1/d² (8phys4)
+\htmlClass{new}{m - M = 5 \log_{10} \tfrac{d}{10}} @@ log of a power (17c)
+d = 10^{(m - M + 5)/5} \text{ pc} @@ run backwards
+  </pre>
+  <p data-pid="4ef29f">Check it on the Sun: m is −26.74 and M is 4.83, so m − M is −31.57, which gives 4.85 × 10⁻⁶ parsecs, or 1.50 × 10¹¹ m, the distance to the Sun of 8phys’s table. Sirius has m −1.46 and M 1.42, so m − M is −2.88 and d is 2.65 parsecs, 8.6 light years.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two checks">
+10^{(-31.57 + 5)/5} = 10^{-5.314} \approx 4.85 \times 10^{-6} @@ the Sun, in parsecs
+\htmlClass{new}{10^{(-2.88 + 5)/5} = 10^{0.424} \approx 2.65} @@ Sirius, in parsecs
+  </pre>
+  <p data-pid="963c78">Distance technique: <b>the seen magnitude less the true magnitude is five times the log to base 10 of the distance over 10 parsecs; know any two of seen magnitude, true magnitude and distance and the third follows.</b> Dust between the stars dims light further and adds to m − M; 17phys6 shows how a star’s colour measures that extra.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys5.2.1</span><span class="ph understand">understand</span>How does the difference between a star’s seen and true magnitudes give its distance, and where does the factor of five come from?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17phys53">
+  <h2 class="sthead"><span class="stno">17phys53</span>The Faintest Star You Can See</h2>
+  <p data-pid="7692d5">Claire’s eye, opened wide in the dark, has a pupil about 7 mm across. From a dark field she can just see stars of magnitude 6.5. Through a telescope whose main lens is 100 mm across, every star sends in as much light as the lens’s area catches, and the lens’s area over the pupil’s is the square of the ratio of their widths.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a 100 mm telescope">
+2.5 \log_{10} \big(\tfrac{100}{7}\big)^2 = 5 \log_{10} \tfrac{100}{7} @@ magnitudes gained
+5 \log_{10} 14.3 \approx 5.8 @@ 
+\htmlClass{new}{6.5 + 5.8 \approx 12.3} @@ the faintest star it shows
+  </pre>
+  <p data-pid="7c1baa">From the town, the sky itself glows with scattered lamplight, and a faint star must stand out against that glow. From here on, a sky’s <i>naked-eye limit</i> is the faintest magnitude the eye can see there. Observers grade skies on a nine-step scale, from the darkest, with a limit near 7.6, to an inner city, with a limit near 4. A telescope lifts the limit by the same amount wherever it is used, so it shows about two magnitudes less from town than from the field.</p>
+  <p data-pid="344dab">Limit technique: <b>the faintest magnitude seen through a telescope is the sky’s naked-eye limit plus five times the log to base 10 of the telescope’s width over the pupil’s; sky glow lowers the naked-eye limit, and every telescope used under it, by the same number of magnitudes.</b> Footing 6 shows that each magnitude of limit gained brings several times as many stars into view.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys5.3.1</span><span class="ph understand">understand</span>How much fainter can a telescope see than the eye, and how does sky glow change what both can see?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17phys54">
+  <h2 class="sthead"><span class="stno">17phys54</span>Hopping From Star to Star</h2>
+  <p data-pid="3de6f5">Mike wants the great spiral galaxy in Andromeda, a faint smudge he cannot see from his yard. His small finder telescope shows a circle of sky 5 degrees wide. On a chart, the galaxy lies about seven and a half degrees from Mirach, a bright star he can see, with two fainter stars on the way.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>stepping stone</th><th>magnitude</th><th>seen in his finder?</th></tr>
+    <tr><th>Mirach</th><td>2.1</td><td>yes, and by eye</td></tr>
+    <tr><th>the first fainter star</th><td>3.9</td><td>yes</td></tr>
+    <tr><th>the second fainter star</th><td>4.5</td><td>yes</td></tr>
+    <tr><th>the galaxy</th><td>faint and spread</td><td>yes, beside the second star</td></tr>
+  </table></div>
+  <p data-pid="e309c5">From here on, a <i>hop</i> is a step from a star in the finder to the next, short enough that both fit in one circle. Mike’s finder is 50 mm across, so under his limit-4 sky footing 3 gives it a limit near 4 + 5 log₁₀(50/7), about 8.3: every stepping stone is easily bright enough. Seven and a half degrees is a field and a half, so two or three hops reach the galaxy.</p>
+  <pre class="lines" data-k="ember" data-label="any hop">
+\text{hops} \ge \tfrac{\text{distance on the chart}}{\text{field width}} @@ each step inside one field
+\htmlClass{new}{\text{each stone brighter than the finder’s limit}} @@ footing 3
+  </pre>
+  <p data-pid="bd1ac0">Hop technique: <b>measure the chart in field widths of your finder, choose stepping stars no more than a field apart, each brighter than the finder’s limit under tonight’s sky, and count the hops off as you go.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys5.4.1</span><span class="ph understand">understand</span>How is a hop from a bright star to a faint target planned, and what decides whether a stepping star is usable?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17phys55">
+  <h2 class="sthead"><span class="stno">17phys55</span>Shells of Stars, and a Dark Night</h2>
+  <p data-pid="ba4c15">Why is the night sky dark? Suppose stars filled space evenly, n of them in each unit of volume, each giving out light L, forever and without end. Cut space round the Earth into thin shells, each of thickness Δr.</p>
+  <pre class="lines" data-k="ember" data-label="any even scatter of stars, one shell at radius r">
+\text{stars in it} \approx n\,4\pi r^2 \Delta r @@ skin times thickness (8phys4)
+\text{light from each} = \tfrac{L}{4\pi r^2} @@ spread over the sphere
+\htmlClass{new}{\text{shell’s light} = nL\,\Delta r} @@ r has cancelled
+  </pre>
+  <p data-pid="00994f">Every shell sends the same light. Endless shells are an endless sum of equal positive terms, which passes every bound (15i). Near stars hide those behind them, so in fact every line of sight would end on the face of some star, and the whole sky would shine as bright as the face of the Sun. How far must a line of sight run before it meets a star? A tube of length ℓ round it, as wide as a star of radius R, holds nπR²ℓ stars; set that to 1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the Sun’s radius, 7 × 10⁸ m, and about 10⁻⁵⁹ stars in each cubic metre of the universe">
+\ell = \tfrac{1}{n \pi R^2} \approx \tfrac{1}{10^{-59} \times 1.5 \times 10^{18}} @@ one star in the tube
+\approx 7 \times 10^{40} \text{ m} \approx 7 \times 10^{24} \text{ light years} @@ 
+\htmlClass{new}{\gg 1.4 \times 10^{10} \text{ light years}} @@ how far light has had time to come
+  </pre>
+  <p data-pid="01b608">Shell technique: <b>in an endless, ageless, even scatter of stars every shell sends the same light, so the sum has no bound and the sky would be as bright as a star’s face; a dark sky means the sum is cut short, and the cut is the finite time light has had to travel, and the finite lives of stars.</b> The stretching of light from far galaxies dims it further; that is rung 33’s.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys5.5.1</span><span class="ph understand">understand</span>Why would an endless, ageless, even scatter of stars make the night sky bright, and what cuts the sum short in our sky?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17phys56">
+  <h2 class="sthead"><span class="stno">17phys56</span>Counting Stars Brighter Than a Limit</h2>
+  <p data-pid="d6c878">Jean counts the stars brighter than each magnitude in one patch of sky. If the stars were scattered evenly, how fast should her count grow? Take first stars all of one true light L, n in each unit of volume. A star is seen brighter than S if it is near enough: inside the distance where L/(4πd²) equals S.</p>
+  <pre class="lines" data-k="ember" data-label="any even scatter of one kind of star">
+d_{\max} = \sqrt{\tfrac{L}{4\pi S}} @@ brighter than S inside here
+N(\gt S) = n\,\tfrac43 \pi d_{\max}^3 \propto S^{-3/2} @@ stars in that ball
+\log N = -\tfrac32 \log S + \text{const} @@ log-log technique (17then1)
+\htmlClass{new}{N(\lt m) \propto 10^{0.6\,m}} @@ S goes as 10 to the −0.4m
+  </pre>
+  <p data-pid="660851">Stars of every other true light give the same power of S, each with its own constant, so the sum does too. From here on, the <i>even-scatter slope</i> is −3/2 on log N against log S, or about 4 times as many stars for each magnitude fainter. Jean finds the count growing about 3 times a magnitude, and less for fainter stars: we sit inside the flat disc of the Milky Way, and its stars run out sooner in some directions than in others.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>this page’s patch</th><th>stars counted</th><th>times the row above</th></tr>
+    <tr><th>brighter than 6</th><td>40</td><td></td></tr>
+    <tr><th>brighter than 7</th><td>120</td><td>3.0</td></tr>
+    <tr><th>brighter than 8</th><td>340</td><td>2.8</td></tr>
+    <tr><th>even scatter, each row</th><td></td><td>3.98</td></tr>
+  </table></div>
+  <p data-pid="cbec28">Count technique: <b>an even scatter of sources in plain space gives counts brighter than S in proportion to S to the power −3/2, a straight line of slope −3/2 on log axes; a shallower count means the sources run out, and a steeper one means there are more faint, far sources than an even, unchanging scatter allows.</b> Counts of far radio sources came out steeper, and so showed that the universe was different long ago.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys5.6.1</span><span class="ph understand">understand</span>What slope do counts of evenly scattered sources follow on log axes, and what do counts that are shallower or steeper than that mean?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17phys57">
+  <h2 class="sthead"><span class="stno">17phys57</span>Pairs Closer Than Chance</h2>
+  <p data-pid="273bbe">Randy has the positions of thousands of galaxies in a patch of sky. Are they clumped? He counts the pairs of galaxies at each separation, then scatters the same number of points at random over the same patch and counts their pairs the same way. N points make N(N − 1)/2 pairs, since each pairs with N − 1 others and each pair is counted from both ends.</p>
+  <p data-pid="1c2bdf">From here on, the <i>pair excess</i> at a separation is the real pair count over the random pair count, less 1. It is 0 for a random sky, above 0 where galaxies sit closer together than chance, and below 0 where they avoid each other.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>separation, degrees</th><th>real pairs</th><th>random pairs</th><th>pair excess</th></tr>
+    <tr><th>0.01</th><td>4980</td><td>1000</td><td>3.98</td></tr>
+    <tr><th>0.1</th><td>1631</td><td>1000</td><td>0.631</td></tr>
+    <tr><th>1</th><td>1100</td><td>1000</td><td>0.100</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: the pair excess on log axes">
+w = \tfrac{\text{real pairs}}{\text{random pairs}} - 1 @@ the pair excess
+\log_{10} 0.631 - \log_{10} 3.98 \approx -0.200 - 0.600 @@ one step of ten in separation
+\htmlClass{new}{\text{slope} \approx -0.8} @@ a power law (17then1)
+  </pre>
+  <p data-pid="88fb8f">Pair technique: <b>to measure clumping, count pairs at each separation in the real positions and in random positions of the same number and patch, and take the ratio less 1; a straight line on log axes means the excess falls as a power of the separation, and its slope is that power.</b> Galaxies show a slope close to −0.8 over a wide range of separations.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys5.7.1</span><span class="ph understand">understand</span>How is clumping measured from counts of pairs, and what does it mean when the excess falls on a straight line on log axes?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17phys58">
+  <h2 class="sthead"><span class="stno">17phys58</span>A Ladder of Distances</h2>
+  <p data-pid="3cf0f1">Distances to nearby stars are measured directly, by a method 23phys builds. Beyond that, astronomers use stars whose true brightness can be read off from something the distance does not change. From here on, such a thing is a <i>beacon</i>. Some giant stars swell and shrink in a steady rhythm, and the slower the rhythm the brighter the star. Calibrated on nearby ones of known distance, the rule is, with P the rhythm’s period in days:</p>
+  <pre class="lines" data-k="ember" data-label="this page: a rhythm of 30 days, seen magnitude 24.0, in a far galaxy">
+M = -2.43\,(\log_{10} P - 1) - 4.05 @@ the calibrated rule
+M = -2.43 \times 0.477 - 4.05 \approx -5.21 @@ log₁₀ 30 ≈ 1.477
+m - M = 29.21 @@ footing 2
+\htmlClass{new}{d = 10^{34.21/5} \approx 7.0 \times 10^{6} \text{ pc}} @@ seven million parsecs
+  </pre>
+  <p data-pid="08fd23">The rule’s constants are known only to about ±0.05 magnitudes, and so is the star’s measurement. Carry the low and high ends, as 8phys4 did: the true distance lies between 6.6 and 7.3 million parsecs. Now a bright exploding star in the same galaxy peaks at m = 10.0, so its true peak lies between −19.31 and −19.11. Such explosions all peak at about the same true brightness, so one in a far galaxy, peaking at 19.0 ± 0.05, has m − M between 38.06 and 38.36.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the ends carried up the ladder">
+29.21 \pm 0.10 @@ rhythm star: two errors
+M_{\text{peak}} = 10.0 - (29.21 \pm 0.10) @@ the explosion, calibrated
+38.21 \pm 0.15 @@ the far galaxy: three errors
+\htmlClass{new}{4.1 \text{ to } 4.7 \times 10^{8} \text{ pc}} @@ its distance
+  </pre>
+  <p data-pid="dfeacb">Ladder technique: <b>calibrate each beacon’s true brightness on distances from the rung below it, and carry the low and high ends upward; in magnitudes the ranges add, so every rung above inherits every error below it.</b> A range of ±0.15 magnitudes is a distance range of about ±7 percent, since 10 to the power 0.03 is about 1.07.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys5.8.1</span><span class="ph understand">understand</span>How is each rung of a ladder of distances calibrated, and why does the error grow as the ladder climbs?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17phys59">
+  <h2 class="sthead"><span class="stno">17phys59</span>More Beacons, and Yardsticks</h2>
+  <p data-pid="9fa106">Old clusters of stars hold small pulsing stars that all have nearly the same true brightness, magnitude about +0.6, whatever their rhythm. Whole clusters can be matched, too: plot each star’s magnitude against its colour, and the stars burning steadily lie along one band, which rung 25 draws. Slide a far cluster’s band up or down until it sits on a near cluster’s, and the slide, in magnitudes, is the difference of their m − M.</p>
+  <p data-pid="36d2f5">Spiral galaxies spin, and the faster a galaxy’s outer parts move, the more light it gives out: the light goes roughly as the fourth power of the spin speed, a straight line of slope 4 on log axes (17then1). In magnitudes that is a slope of −10 against the log of the speed. Pairs of dense dead stars spiralling together shake space itself, and the shape of the shaking tells how strong it was at the source, so its weakness here gives the distance.</p>
+  <pre class="lines" data-k="ember" data-label="any galaxy whose light goes as its spin speed to the fourth">
+L \propto v^4 @@ calibrated on near galaxies
+\htmlClass{new}{M = -10 \log_{10} v + \text{const}} @@ −2.5 times 4
+  </pre>
+  <p data-pid="d67828">From here on, a <i>yardstick</i> is a thing of known true size: its seen size, which shrinks as one over the distance, gives the distance as a beacon’s seen brightness does. Measuring a seen size as an angle is rung 21’s work. Beacon technique: <b>anything whose true brightness, or true size, can be read off from a property that distance does not change, a rhythm, a colour band, a spin speed or the shape of a signal, gives a distance; each must be calibrated on a rung below, and it serves as a check on the others where they overlap.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys5.9.1</span><span class="ph understand">understand</span>What makes something usable as a beacon or a yardstick for distance, and why must each one be calibrated on a lower rung?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17phys510">
+  <h2 class="sthead"><span class="stno">17phys510</span>Moves to Watch Out For</h2>
+  <p data-pid="070ce0">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{magnitude } 2 \text{ is brighter than } 1\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the scale runs backwards: larger magnitudes are fainter (17phys51)
+\text{twice as far, two magnitudes fainter}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a quarter of the light is 5 log₁₀ 2, about 1.5 magnitudes (17phys52)
+\text{twice the lens width, one magnitude}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the light goes as the area: about 1.5 magnitudes (17phys53)
+\text{far stars are faint, so the sum is small}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; each shell holds more stars in the same ratio as each is fainter: every shell sends equal light (17phys55)
+w = \text{real pairs} - \text{random pairs}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the excess is the ratio less 1, so it does not grow with the size of the catalogue (17phys57)
+\text{the top rung is as sure as the bottom}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; each rung adds its range to the ranges below it (17phys58)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys5.10.1</span><span class="ph understand">understand</span>Which move above forgets that the light received falls as the square of the distance, and what does that square do to the magnitudes?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·phys5.11.1</span><span class="tagq">do</span>Choose a star of known true magnitude seen at some magnitude through a little dust of a known amount, and find its distance with and without the dust, and the percent the dust would have misled you.</div>
+  <div class="chq"><span class="chid">17·phys5.11.2</span><span class="tagq">make</span>Make up a scatter of points that is not random, compute its pair excess at three separations by counting pairs against a random scatter you make yourself, and say what shape of clumping your excess shows.</div>
+  <div class="chq"><span class="chid">17·phys5.11.3</span><span class="tagq">converse</span>An even scatter gives counts with slope minus three halves. Decide whether counts with slope minus three halves prove an even scatter, and give a reason or a made-up example of an uneven one that matches.</div>
+  <div class="chq"><span class="chid">17·phys5.11.4</span><span class="tagq">edge</span>Say what the distance technique gives for a star whose seen and true magnitudes are equal, and for one whose seen magnitude is the larger by five, and what the shell argument gives when space has a finite size.</div>
+  <div class="chq"><span class="chid">17·phys5.11.5</span><span class="tagq">open</span>Two rungs of a distance ladder that overlap can disagree by more than both their ranges allow. Say what you would check first, and how you would decide which rung, if either, is at fault.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17phys4.html">← 17·phys4 · why do photographers count in stops?</a><a href="r17phys6.html">17·phys6 · what does a star spectrum say? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="71e7bb">Magnitude is <b>apparent magnitude</b> and true magnitude is <b>absolute magnitude</b>; m − M is the <b>distance modulus</b>, and the dimming by dust is <b>extinction</b>. The faintest star seen is the <b>limiting magnitude</b>, the naked-eye limit the <b>naked-eye limiting magnitude</b>, and the nine-step sky scale the <b>Bortle scale</b>; hopping is <b>star hopping</b>. The dark sky puzzle is <b>Olbers’ paradox</b>; counts against brightness are <b>source counts</b>, the log N against log S relation, and the even-scatter slope the <b>Euclidean slope</b>. The pair excess is the <b>angular correlation function</b>, and this way of computing it the <b>natural estimator</b>. The ladder is the <b>cosmic distance ladder</b>, a beacon a <b>standard candle</b> and a yardstick a <b>standard ruler</b>. The rhythm stars are <b>Cepheid variables</b> with their <b>period-luminosity relation</b> (Leavitt’s law); the small pulsing stars are <b>RR Lyrae variables</b>; sliding bands is <b>main-sequence fitting</b>; the spin rule is the <b>Tully-Fisher relation</b>; the exploding stars are <b>type Ia supernovae</b>, and the shaking of space a <b>standard siren</b> of gravitational waves.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="9a775d">Hipparchus is said to have sorted stars into six classes in the second century BCE, and Ptolemy’s catalogue kept them. Norman Pogson proposed in 1856 that five magnitudes be exactly a factor of 100. John Bortle published his sky scale in 2001. Heinrich Olbers stated the dark sky puzzle in 1823, though Johannes Kepler and Edmond Halley had raised it before; Edgar Allan Poe guessed the finite-age answer in 1848, and Lord Kelvin worked it out in 1901. Jacobus Kapteyn built star counts into a model of the Milky Way around 1920; Martin Ryle’s radio counts of the 1950s and 1960s came out steeper than the even slope. Edward Groth and Jim Peebles found the −0.8 slope of galaxy clumping in 1977. Henrietta Swan Leavitt found the period-luminosity relation in 1912. Brent Tully and Richard Fisher published their relation in 1977. Bernard Schutz proposed standard sirens in 1986.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

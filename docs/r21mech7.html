@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>21·mech7 · How Do Engine Cycles Compare?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r21mech6.html">← 21·mech6 why does a shallow cable pull so hard?</a><a href="r21strc.html">next: 21·strc how is a curved vault laid out from flat drawings? →</a></p>
+  <div class="tags"><span class="tag mech">21·mech7 · mechanical engineering</span></div>
+  <h1>How Do Engine Cycles Compare?</h1>
+  <p data-pid="e04389">How do engine cycles compare? A tractor’s diesel, a hybrid car’s petrol engine, a candle-driven model and a museum steam engine all turn heat into work by a loop of pressure against volume, and 19mech showed that the loop’s area is the work per turn. They differ in how the heat goes in, how far the gas expands, and when the valves let it in and out. This page follows each loop leg by leg with 19mech2’s fast squeeze, marks valve events on a circle of crank angles with 21b’s sine, finds when a valve spring can no longer keep up with 21g’s slopes, and turns a test bed’s brake, fuel scale and exhaust meter into the numbers that compare one engine with another.</p>
+  <p class="gesture" data-pid="f3dcb4">Follow a loop one leg at a time: write each corner’s temperature from the one before, then take heat out over heat in. For valves, mark every opening and shutting on a circle of crank angles and read spells off the circle. On the test bed, divide by the engine’s size and by the fuel, so that engines of any size can be set side by side.</p>
+</header>
+
+<section class="class step" data-step="21mech71">
+  <h2 class="sthead"><span class="stno">21mech71</span>Burning While the Piston Moves Out</h2>
+  <p data-pid="ea0394">Randy’s tractor has a diesel engine. It squeezes air alone, 18 times, until the air is hot enough to light fuel sprayed into it (19mech2). The spray lasts a while, so the fuel burns as the piston starts down, and the pressure holds steady in place of jumping. From here on, the <i>burning stretch</i> ρ is how many times the volume grows while the fuel burns at steady pressure.</p>
+  <p data-pid="a111aa">A measured law: heat taken in at fixed pressure, for the same rise in temperature, is γ times the heat at fixed volume, since the gas also pushes the piston out as it warms. Follow the four legs from the starting temperature T₁, with the gas law (9chem3) and the fast squeeze (19mech2), as 19mech4 did for the four strokes.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the steady-burn loop">
+T_2 = T_1\,r^{0.4} @@ the fast squeeze (19mech2)
+T_3 = \rho\,T_2 @@ fixed pressure: T grows with V (9chem3)
+T_4 = T_3\,(\rho / r)^{0.4} = \rho^{1.4}\,T_1 @@ the fast expansion back to V₁
+\text{in} \propto 1.4\,(T_3 - T_2),\ \ \text{out} \propto T_4 - T_1 @@ fixed pressure in, fixed volume out
+\htmlClass{new}{\eta = 1 - \dfrac{\rho^{1.4} - 1}{1.4\,r^{0.4}\,(\rho - 1)}} @@ T₁ cancels
+  </pre>
+  <p data-pid="a4bda5">Steady-burn technique: <b>an engine that burns its fuel at steady pressure turns the share 1 − (ρ^γ − 1)/(γ r^(γ−1) (ρ − 1)) of the heat into work; the fraction after r^(γ−1) is more than 1, so at the same squeeze it does worse than 19mech4’s fixed-volume burn, and it wins only by squeezing harder.</b> A real engine burns partly each way: the pressure first jumps α times at fixed volume, then the volume grows ρ times at fixed pressure, and the same four steps give the share below, which is 19mech4’s when ρ = 1 and the steady burn’s when α = 1.</p>
+<div class="eqline c6" data-tex="\eta = 1 - \dfrac{\alpha\rho^{1.4} - 1}{r^{0.4}\,[(\alpha - 1) + 1.4\,\alpha(\rho - 1)]}"></div>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s engine against a petrol engine">
+r = 18,\ \rho = 2:\ \ 1 - \tfrac{1.64}{1.4 \cdot 3.18} \approx 0.63 @@ steady burn
+r = 18,\ \alpha = \rho = 1.5:\ \ \approx 0.67 @@ part each way
+r = 18,\ \text{fixed volume}:\ \ \approx 0.69 @@ not possible: the fuel lights early (19mech4)
+\htmlClass{new}{r = 10,\ \text{fixed volume}:\ \ \approx 0.60} @@ the petrol engine’s real squeeze
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·mech7.1.1</span><span class="ph understand">understand</span>Why does burning at steady pressure give a smaller share than burning at fixed volume for the same squeeze, and how does a diesel still come out ahead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21mech72">
+  <h2 class="sthead"><span class="stno">21mech72</span>Expanding Further Than It Squeezes</h2>
+  <p data-pid="5cde4a">Jean’s hybrid car has a petrol engine that holds its intake valve open for a while after the piston starts back up, pushing some air back out. The squeeze starts only when the valve shuts, so the air is squeezed 10 times; but the burnt gas expands through the whole stroke, 13 times.</p>
+  <p data-pid="8e3e27">From here on, the <i>expansion ratio</i> is how many times the volume grows on the working stroke, and the squeeze ratio r is counted from the moment the intake valve shuts. At the end of a stroke of 10 the gas still pushes above the outside pressure; its push over the extra stroke is work that 19mech4’s loop throws away. Take the air in at 300 K and burn it to 2500 K at fixed volume.</p>
+  <pre class="lines" data-k="ember" data-label="this page: squeeze 10, expand 10 or 13">
+T_2 = 300 \cdot 10^{0.4} \approx 754 \text{ K} @@ the fast squeeze (19mech2)
+\text{in} \propto 2500 - 754 = 1746 @@ fixed volume
+\text{expand } 10:\ \ \eta \approx 0.60 @@ 19mech4
+\text{expand } 13:\ \ T_4 = 2500 \cdot 13^{-0.4} \approx 896 @@ the longer stroke
+\text{outside pressure at } 13:\ \ 300 \cdot \tfrac{13}{10} = 390 @@ the gas law (9chem3)
+\text{out} \propto (896 - 390) + 1.4\,(390 - 300) \approx 632 @@ fixed volume, then fixed pressure
+\htmlClass{new}{\eta \approx 1 - \tfrac{632}{1746} \approx 0.64} @@ up from 0.60
+  </pre>
+  <p data-pid="283481">Long-stroke technique: <b>let the gas expand more times than it was squeezed, and the loop gains the area of the extra stroke for no more fuel, so the share rises; but the cylinder holds less air for its size, so its average working pressure (19mech7) falls, and a blower may be added to make it up.</b> Expanding all the way down to the outside pressure would need a stroke over twenty times the squeezed volume here, so real engines stop well short.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·mech7.2.1</span><span class="ph understand">understand</span>What does an engine gain by expanding its gas more times than it squeezed it, and what does it give up?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21mech73">
+  <h2 class="sthead"><span class="stno">21mech73</span>Heat Stored in a Mesh and Given Back</h2>
+  <p data-pid="bfb1bd">Evita’s model engine runs on a candle: no valves, and no fuel inside. A sealed charge of air is shuttled between a hot end at 900 K and a cold end at 300 K, through a plug of fine wire mesh. The air is squeezed r times while it is cold, warmed at fixed volume, expanded r times while it is hot, and cooled at fixed volume.</p>
+  <p data-pid="49b0af">At a fixed temperature the work is nRT ln r (19mech1). The mesh is the trick: on its way to the cold end the air leaves its heat in the wires, and on the way back it picks the same heat up. So the flame pays only for the hot expansion. For air, warming at fixed volume takes 2.5R for each mole and each kelvin, a measured value.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s engine, r = 2">
+W = nR\,(T_h - T_c) \ln r @@ hot expansion less cold squeeze (19mech1)
+\text{heat in} = nR\,T_h \ln r @@ the mesh pays the warming leg
+\htmlClass{new}{\eta = 1 - \tfrac{T_c}{T_h} = 1 - \tfrac{300}{900} \approx 0.67} @@ the cap of 14phys5
+\text{no mesh}:\ \ \tfrac{600 \ln 2}{900 \ln 2 + 2.5 \cdot 600} \approx 0.20 @@ the flame pays the warming too
+  </pre>
+  <p data-pid="9281e2">Stored-heat technique: <b>an engine that takes heat in only at its hot temperature and gives it out only at its cold one, while the heat of every warming and cooling leg is stored in a mesh and given back, reaches the cap 1 − T_c/T_h of 14phys5; without the store, the warming legs are paid from the flame and the share falls far below.</b> Shuttling the air at steady pressure in place of steady volume, with the same store, reaches the same cap.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·mech7.3.1</span><span class="ph understand">understand</span>What does the mesh do in an engine that shuttles a sealed charge of gas between a hot end and a cold end, and why does it raise the share so much?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21mech74">
+  <h2 class="sthead"><span class="stno">21mech74</span>A Stirling Engine’s Power in One Product</h2>
+  <p data-pid="704b4d">Terry wants to know what a small engine of Evita’s kind on his bench will give, before he builds a load for it. Its mean pressure is 1 MPa, its working piston sweeps 100 cm³, and it runs at 25 turns a second, with its hot end at 900 K and its cold end at 300 K.</p>
+  <p data-pid="d1e2d2">Measured on many engines of this kind, the power is close to a fixed share of mean pressure times swept volume times turns per second, the same product as 19mech7’s power. From here on, the <i>build figure</i> is that share, read from engines already built; engines with hot ends near Terry’s give about 0.15. A second figure, about 0.25, is used with a temperature factor, so that it fits engines run hotter or colder.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s first guess">
+P = 0.15 \times 10^6 \times 10^{-4} \times 25 @@ build figure times p V f
+\htmlClass{new}{P \approx 375 \text{ W}} @@ 
+P = 0.25 \cdot pVf \cdot \tfrac{T_h - T_c}{T_h + T_c} @@ the second figure
+= 0.25 \cdot 2500 \cdot \tfrac{600}{1200} \approx 312 \text{ W} @@ the same engine
+  </pre>
+  <p data-pid="b40ce6">Build-figure technique: <b>estimate a new engine’s power as a figure read from built engines times its mean pressure, its swept volume and its turns per second; when its temperatures differ from theirs, use a larger figure times (T_h − T_c)/(T_h + T_c).</b> It is a first guess for sizing, not a law: a figure holds only for engines like those it was read from.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·mech7.4.1</span><span class="ph understand">understand</span>How is a first guess at a new engine’s power made from engines already built, and when should the guess not be trusted?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21mech75">
+  <h2 class="sthead"><span class="stno">21mech75</span>Valve Events on the Crank Circle</h2>
+  <p data-pid="e762d7">Sarah’s motorbike has a four-stroke engine: one cycle takes two turns of the crank, 720°, and the camshaft turns once in that time. Her manual gives four valve events as crank angles, counted from the top where burnt gas leaves and fresh air comes in.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s valve events">
+\text{intake opens } 12^\circ \text{ before top} @@ 
+\text{intake shuts } 48^\circ \text{ after bottom} @@ open 12 + 180 + 48 = 240°
+\text{exhaust opens } 52^\circ \text{ before bottom} @@ 
+\text{exhaust shuts } 16^\circ \text{ after top} @@ open 52 + 180 + 16 = 248°
+\htmlClass{new}{\text{both open: } 12 + 16 = 28^\circ} @@ round the top
+  </pre>
+  <p data-pid="4ca7e2">Mark each event on a circle of crank angles, as 16auto1 marks ports. From here on, a valve’s <i>open spell</i> is the crank angle from its opening to its shutting, and the <i>shared spell</i> is the angle round the top when both valves are open, when the outgoing gas helps draw the fresh air in. At N turns a minute an angle θ lasts θ/6N seconds (16auto1): 240° at 6000 turns lasts under 7 thousandths of a second.</p>
+  <p data-pid="9765b1">While a valve is open, gas passes through the ring-shaped gap between its head and its seat: a band round the head’s rim, π D around and as tall as the lift L. That band grows with the lift until it matches the hole itself, π D²/4, at a lift of a quarter of D; past that, the hole sets the flow and not the lift.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s intake valve">
+\pi D L = \pi \cdot 34 \cdot 10 \approx 1068 \text{ mm}^2 @@ the band, D = 34 mm, L = 10 mm
+\tfrac{\pi}{4} D^2 = \tfrac{\pi}{4} \cdot 34^2 \approx 908 \text{ mm}^2 @@ the hole
+\htmlClass{new}{\pi D L = \tfrac{\pi}{4} D^2 \iff L = \tfrac{D}{4}} @@ lift past 8.5 mm gains little
+  </pre>
+  <p data-pid="742f6a">Valve-circle technique: <b>mark every opening and shutting on a circle of crank angles spanning two turns; read each valve’s open spell, and the shared spell round the top, from the marks; turn angles into time by θ/6N; and lift a valve about a quarter of its head’s width, where the band round its rim matches the hole.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·mech7.5.1</span><span class="ph understand">understand</span>How are a valve’s open spell and the shared spell of two valves read from a circle of crank angles, and why is there little gain in lifting a valve past a quarter of its width?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21mech76">
+  <h2 class="sthead"><span class="stno">21mech76</span>When the Spring Cannot Keep Up</h2>
+  <p data-pid="f57bd2">Sarah’s intake cam lifts the valve by s(u) = (h/2)(1 − cos 3u) as the cam turns through u from 0 to 2π/3, with a top lift h of 10 mm. On the way up the cam pushes the valve. Over the cam’s nose the valve must slow, and only the spring can pull it back onto the cam.</p>
+  <p data-pid="ea325a">With the cam turning at a steady ω, the valve’s acceleration is ω² times the second slope of its lift in u (15mech2, 21l1). Over the nose that is a pull back toward the cam, largest at the top. The spring must give it to the valve’s mass plus a third of the spring’s own (16mech3). If it cannot, the valve leaves the cam and floats, and may meet the piston.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s float speed">
+s''(u) = \tfrac{9h}{2} \cos 3u @@ slope of cos, twice (21l1)
+u = \tfrac{\pi}{3}:\ \ s'' = -\tfrac{9h}{2} = -0.045 \text{ m} @@ at the nose
+0.1 \cdot \omega^2 \cdot 0.045 = 450 @@ 0.1 kg moved; 450 N of spring at full lift
+\omega \approx 316 \text{ per second, at the cam} @@ 
+\htmlClass{new}{\text{crank} \approx 6040 \text{ turns a minute}} @@ twice the cam’s turns
+  </pre>
+  <p data-pid="7ff338">Float technique: <b>a valve floats when the mass it moves, with a third of its spring’s, times ω² times the largest pull-back of the second slope of its lift exceeds the spring’s force there; so the float speed grows as the square root of the spring’s force over that mass.</b> Stiffer springs, lighter valves, and two small valves in place of one big one raise it. A second cam that pulls the valve shut, or a valve worked with no cam at all, removes it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·mech7.6.1</span><span class="ph understand">understand</span>Why can a valve leave its cam at high speed, and how does the speed at which it happens depend on the spring and on the mass it moves?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21mech77">
+  <h2 class="sthead"><span class="stno">21mech77</span>Lap, Lead and Cut-Off</h2>
+  <p data-pid="ec12a7">Mike runs the museum steam engine of 15meas2. A slide valve, worked by an eccentric on the crank shaft, feeds steam to one end of the cylinder and lets it out. The eccentric is a small crank of throw 50 mm, set ahead of the main crank by a quarter turn and an angle δ more. So the valve’s place from its middle is x = 50 sin(θ + δ) mm, where θ is the crank angle from dead centre (21b).</p>
+  <p data-pid="f4ca3f">From here on, the <i>lap</i> is how far the valve’s edge overlaps the steam port when the valve is in its middle: steam enters only while x is past the lap. The <i>lead</i> is how far the port is already open at dead centre, so the piston starts with full steam behind it. Mike’s lap is 25 mm and his lead 5 mm. With a long rod, the piston’s share of its stroke is (1 − cos θ)/2, as with 21mech4’s slot, and a tenth of a stroke’s volume is left at the end.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s valve events">
+50 \sin\delta = 25 + 5 \Rightarrow \delta \approx 36.9^\circ @@ lap plus lead at dead centre
+\sin(\theta + \delta) = \tfrac12:\ \ \theta + \delta = 30^\circ,\ 150^\circ @@ every answer (21k4)
+\text{opens at } {-6.9^\circ},\ \text{cuts off at } 113.1^\circ @@ steam in
+\tfrac12 (1 - \cos 113.1^\circ) \approx 0.70 @@ share of the stroke at cut-off
+\theta + \delta = 180^\circ:\ \ 143.1^\circ,\ \ 0.90 @@ released: no lap on the exhaust side
+\htmlClass{new}{\tfrac{0.1 + 0.90}{0.1 + 0.70} \approx 1.26} @@ the expansion ratio
+  </pre>
+  <p data-pid="95ce93">Circle-diagram technique: <b>the valve’s place is the eccentric’s throw times sin(θ + δ); steam enters while it is past the lap, so admission and cut-off are the two answers of sin(θ + δ) = lap over throw; release and the shutting of the exhaust are where it passes the exhaust side’s lap; and the expansion ratio is the cylinder’s volume at release over its volume at cut-off.</b> Drawn on a circle, the throw turns with the crank and the lap is a line across the circle: the arc beyond the line is the steam’s spell.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a bigger lap, the same lead">
+50 \sin\delta = 35 + 5 \Rightarrow \delta \approx 53.1^\circ @@ 
+\text{cut-off } 82.4^\circ:\ \ 0.43 \text{ of the stroke} @@ steam shut off sooner
+\text{release } 126.9^\circ:\ \ 0.80 @@ but let out sooner too
+\htmlClass{new}{\tfrac{0.1 + 0.80}{0.1 + 0.43} \approx 1.68} @@ more expansion from the same steam
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·mech7.7.1</span><span class="ph understand">understand</span>How do the lap and the lead fix when steam is let in, cut off and released, and why does a bigger lap give more expansion?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21mech78">
+  <h2 class="sthead"><span class="stno">21mech78</span>From the Brake to the Fuel’s Share</h2>
+  <p data-pid="45c4bf">Claire runs a 2.0 L four-stroke car engine on a test bed. The brake on its shaft reads a turning effect of 180 N m at 3000 turns a minute, and a scale under the fuel tank shows 14.2 kg of petrol used each hour. Petrol gives about 43 MJ for each kilogram burnt.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s engine at the shaft">
+P = 180 \cdot 2\pi \cdot 50 \approx 56.5 \text{ kW} @@ turning effect, a turn, turns a second (15meas2)
+\tfrac{56\,500}{0.002 \times 25} \approx 1.13 \text{ MPa} @@ over swept volume and cycles a second (19mech7)
+\tfrac{14.2}{56.5} \approx 0.251 \text{ kg per kWh} @@ fuel for each unit of work
+\htmlClass{new}{\eta = \tfrac{3.6}{0.251 \times 43} \approx 0.33} @@ a kWh is 3.6 MJ
+  </pre>
+  <p data-pid="45f8e6">From here on, the <i>shaft pressure</i> is 19mech7’s average working pressure worked out from the brake in place of the loop, and the <i>fuel rate</i> is the fuel used for each kilowatt-hour of work at the shaft. The loop drawn inside the cylinder (15meas2) reads higher, here 1.35 MPa; the shaft pressure over it, about 0.84, is the share that friction and the pumping of gas leave.</p>
+  <p data-pid="c11a87">Test-bed technique: <b>from the brake’s turning effect and the turns, find the power; divide it by swept volume and cycles a second for the shaft pressure, which compares engines of any size; divide the fuel used by the work for the fuel rate; and the share of the fuel’s heat that reaches the shaft is 3.6 MJ over the fuel rate times the fuel’s heat for each kilogram.</b></p>
+<div class="eqline c6" data-tex="\eta = \dfrac{3.6 \text{ MJ}}{\text{fuel rate} \times \text{heat per kg}}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·mech7.8.1</span><span class="ph understand">understand</span>How does a test bed turn a brake reading and a fuel scale into numbers that compare engines of different sizes?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21mech79">
+  <h2 class="sthead"><span class="stno">21mech79</span>How Full the Cylinders Fill, and the Air Read From the Exhaust</h2>
+  <p data-pid="623225">Randy puts his tractor’s 4.0 L diesel on the test bed at 2000 turns a minute. An air meter reads 259 kg of air an hour and the fuel scale 9.6 kg. Swept volume times cycles a second times the outside air’s density, about 1.2 kg per m³, is the air it would take if every cylinder filled completely; diesel fuel needs about 14.5 kg of air for each kilogram.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s engine breathing">
+0.004 \times \tfrac{2000}{120} \times 1.2 \times 3600 = 288 @@ kg an hour, filled every time
+\tfrac{259}{288} \approx 0.90 @@ the filling share
+\tfrac{259}{9.6} \approx 27 \text{ kg of air per kg of fuel} @@ 
+\htmlClass{new}{\tfrac{27}{14.5} \approx 1.86} @@ the air share
+  </pre>
+  <p data-pid="df5e59">From here on, the <i>filling share</i> is the air a cylinder takes in over what its swept volume holds at the outside air’s density, and the <i>air share</i> is the air fed over the air the fuel needs. 9phys38’s table of how much less a cylinder fills is a table of filling shares, and the air a fuel needs comes from its balanced burning (5chem107).</p>
+  <p data-pid="395403">The exhaust tells the same story with no air meter. Cooled and dried, it reads 8% carbon dioxide, 10% oxygen and 82% nitrogen. Nitrogen passes through unchanged, so 5chem107’s flue technique gives the oxygen fed and the oxygen used.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the exhaust read back">
+\text{fed} = 82 \cdot \tfrac{21}{79} \approx 21.8 @@ nitrogen came with it
+\text{used} = 21.8 - 10 = 11.8 @@ the carbon’s 8, the hydrogen’s about 3.7
+\htmlClass{new}{\tfrac{21.8}{11.8} \approx 1.85} @@ the air share, from the exhaust
+  </pre>
+  <p data-pid="ffdb19">Breathing technique: <b>the filling share is the air taken in over what the swept volume holds at the outside density; the air share is the air fed over the air the fuel needs, read from an air meter and a fuel scale, or back from a dry exhaust analysis by the gas that passes through unchanged.</b> A diesel always runs with its air share above 1; a petrol engine runs near 1, a little below it at full power.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·mech7.9.1</span><span class="ph understand">understand</span>What do the filling share and the air share each measure, and how can the air share be read from the exhaust alone?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21mech710">
+  <h2 class="sthead"><span class="stno">21mech710</span>Moves to Watch Out For</h2>
+  <p data-pid="cc59ec">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{steady burn beats fixed volume at the same squeeze}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; at the same squeeze it does worse; the diesel wins by squeezing harder (21mech71)
+\text{expand further, so more power from each litre}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the share rises, but the cylinder holds less air and its working pressure falls (21mech72)
+\text{the cap, with no mesh}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; without the store the warming legs are paid from the flame (21mech73)
+\text{lift the valve as far as the cam allows}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; past a quarter of the head’s width the hole sets the flow, and the spring works harder (21mech75)
+\text{twice the spring force, twice the float speed}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the float speed grows as the square root of force over mass (21mech76)
+10\% \text{ oxygen in the exhaust, so } 10\% \text{ extra air}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the oxygen is a share of the exhaust; read the nitrogen back for the oxygen fed (21mech79)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·mech7.10.1</span><span class="ph understand">understand</span>Which move above treats a share of the exhaust as the extra air fed, and which gas must be read back to find the oxygen that came in?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">21·mech7.11.1</span><span class="tagq">do</span>Draw the crank circle of a four-stroke engine from a set of valve events of your own choosing, and read off each open spell and the shared spell, in degrees and in time at a chosen speed.</div>
+  <div class="chq"><span class="chid">21·mech7.11.2</span><span class="tagq">make</span>Make a cam lift of your own for a chosen rise and fall, find the largest pull-back of its second slope over the nose, and work out the spring force that keeps the valve on the cam up to a chosen speed.</div>
+  <div class="chq"><span class="chid">21·mech7.11.3</span><span class="tagq">converse</span>An engine with a perfect heat store reaches the cap. Decide whether every loop that reaches the cap must take in heat only at its hot temperature and give it out only at its cold one, and give a reason.</div>
+  <div class="chq"><span class="chid">21·mech7.11.4</span><span class="tagq">edge</span>Say what the steady-burn share becomes as the burning stretch shrinks toward one, and use the slope of a power at one to show why.</div>
+  <div class="chq"><span class="chid">21·mech7.11.5</span><span class="tagq">open</span>No engine built has reached the cap. Choose a kind of engine on this page, list the losses that stand between it and the cap, and say which you think could be made as small as wanted and which could not, and how you would find out.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r21mech6.html">← 21·mech6 · why does a shallow cable pull so hard?</a><a href="r21strc.html">21·strc · how is a curved vault laid out from flat drawings? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="68840a">Loops traced with air alone, with the fuel’s heat added from outside, are <b>air-standard cycles</b>. The steady-burn loop is the <b>Diesel cycle</b>, and the burning stretch its <b>cut-off ratio</b>; the loop that burns part each way is the <b>dual cycle</b>, also the <b>mixed</b>, <b>Sabathé</b> or <b>Seiliger cycle</b>. Expanding further than squeezing is the <b>Atkinson cycle</b>, and doing it by shutting the intake valve late, with or without a blower, the <b>Miller cycle</b>. The mesh is a <b>regenerator</b>; the shuttled loop at fixed volume is the <b>Stirling cycle</b>, at fixed pressure the <b>Ericsson cycle</b>, and the cap is the <b>Carnot efficiency</b>. The build figure is the <b>Beale number</b> and the second figure the <b>West number</b>. Valve events are <b>valve timing</b>, drawn as a <b>valve timing diagram</b>; the open spell is the valve’s <b>duration</b> and the shared spell <b>valve overlap</b>; the band round the rim is the <b>curtain area</b>. The mushroom-shaped valve is a <b>poppet valve</b>, worked by a <b>tappet</b>, and engines with more than two per cylinder are <b>multi-valve</b>. A valve leaving its cam is <b>valve float</b>; a second cam that closes it makes a <b>desmodromic valve</b>, and valves worked without cams make a <b>camless piston engine</b>. On a steam engine, the <b>slide valve</b> or the round <b>piston valve</b> has <b>steam lap</b>, <b>lead</b> and <b>cut-off</b>; δ is the <b>angle of advance</b>, and the circle is a <b>Zeuner valve diagram</b>. A second valve that cuts off earlier is an <b>expansion valve</b>; the <b>Corliss valve</b> gear with its <b>trip valve gear</b>, the <b>Caprotti valve gear</b> and the <b>double beat valve</b> are other ways of timing the same events. On the test bed, the shaft pressure is the <b>brake mean effective pressure</b>, the loop’s the <b>indicated mean effective pressure</b>, and their ratio the <b>mechanical efficiency</b>; the fuel rate is the <b>brake specific fuel consumption</b>, the share the <b>brake thermal efficiency</b>, the filling share the <b>volumetric efficiency</b>, and the air share the <b>air-fuel equivalence ratio λ</b>; reading the exhaust is <b>flue-gas analysis</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="06b03d">Robert Stirling patented his engine, with its heat store, in 1816. John Ericsson built hot-air engines from the 1830s. James Atkinson patented his engine in 1882. Rudolf Diesel patented his engine in 1892 and ran a working one in 1897. Ralph Miller patented his late-closing valve cycle in the 1950s. Gustav Zeuner published his valve diagram in 1858. George Corliss patented his valve gear in 1849. William Beale gave the build figure from the engines of the 1970s, and Colin West the temperature form in the 1980s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

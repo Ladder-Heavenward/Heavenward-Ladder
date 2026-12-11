@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>21·math5 · How Do Slices Give a Volume?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r21math4.html">← 21·math4 how do polygons and solids nest?</a><a href="r21math6.html">next: 21·math6 what do circles know about a triangle? →</a></p>
+  <div class="tags"><span class="tag math">21·math5 · mathematics</span></div>
+  <h1>How Do Slices Give a Volume?</h1>
+  <p data-pid="e4c9c1">How do slices give a volume? 16k found a solid’s volume as the integral of its slice areas, and 21o sliced spun solids into discs. This page slices the solids those steps left out: a cone or pyramid with its top cut off, a ball with a cap sawn off or a hole drilled through, two round beams crossed and a wedge cut from one. Then it wraps spun solids in skin, finds a solid’s volume from the path of a region’s balance point, and reads a shape’s perimeter off the area of a border laid round it.</p>
+  <p class="gesture" data-pid="438919">Choose the slicing direction that makes every slice a shape whose area you already know: a disc, a washer, a square, a triangle. Then the volume is one integral of that area, and a skin is the same idea one size down: a band of a cone for each little stretch of curve.</p>
+</header>
+
+<section class="class step" data-step="21math51">
+  <h2 class="sthead"><span class="stno">21math51</span>A Cone With Its Top Cut Off</h2>
+  <p data-pid="5f8cf6">Mike makes a metal bucket: a cone with its top cut off, bottom radius 10 cm, top radius 15 cm, height 12 cm. He wants how much it holds and how much sheet its side takes. Complete the cone: the full cone would have its point below the bottom, and every slice across is a disc shrunk from the top disc in proportion to the distance from the point (18f7).</p>
+  <p data-pid="fbb26c">Cut-cone technique: <b>a solid between two parallel ends, of areas A₁ and A₂ a height h apart, whose slices are one shape shrunk toward a point, has volume h(A₁ + √(A₁A₂) + A₂)/3; for a round one with end radii r₁ and r₂ and slant s, the side has area π(r₁ + r₂)s.</b> The volume is a pyramid less a pyramid (16k3): with the point at x = 0 and the ends at x = a and x = b, the slice is A(x) = Bx²/H².</p>
+  <pre class="lines" data-k="ember" data-label="this page: the volume">
+V = \tfrac{B}{3H^2}(b^3 - a^3) @@ pyramid (16k3), twice
+b^3 - a^3 = (b - a)(a^2 + ab + b^2) @@ factor (5i)
+A_1 = \tfrac{Ba^2}{H^2},\ \ A_2 = \tfrac{Bb^2}{H^2},\ \ \tfrac{Bab}{H^2} = \sqrt{A_1A_2} @@ h = b − a
+\htmlClass{new}{V = \tfrac h3\big(A_1 + \sqrt{A_1A_2} + A_2\big)} @@ 
+\tfrac{12}{3}\pi(100 + 150 + 225) = 1900\pi \approx 5970\ \text{cm}^3 @@ the bucket: about 6 litres
+  </pre>
+  <p data-pid="b10338">For the side, unroll a whole cone of slant ℓ and base radius r: it lies flat as a slice of a disc of radius ℓ whose arc is the base’s rim, 2πr, so its angle is 2πr/ℓ (21j3) and its area ½ℓ² times that angle (21r4).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the side">
+\text{whole cone: } \tfrac12 \ell^2 \cdot \tfrac{2\pi r}{\ell} = \pi r \ell @@ swept area (21r4)
+\pi(r_2\ell_2 - r_1\ell_1),\ \ \tfrac{\ell_1}{r_1} = \tfrac{\ell_2}{r_2} @@ big cone less small; same shape
+= \pi(r_1 + r_2)(\ell_2 - \ell_1) @@ difference of squares
+\htmlClass{new}{s = \sqrt{12^2 + 5^2} = 13:\ \pi \cdot 25 \cdot 13 \approx 1021\ \text{cm}^2} @@ right-triangle (18a4)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·math5.1.1</span><span class="ph understand">understand</span>What is the volume of a solid whose slices shrink toward a point, between two parallel ends, and what is the side area of a round one in terms of its end radii and slant?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21math52">
+  <h2 class="sthead"><span class="stno">21math52</span>Caps and a Drilled Ball</h2>
+  <p data-pid="fd49ff">Randy turns wooden beads. He saws a cap off a ball, and he drills a hole straight through a ball along a line through its centre, until the ring left is 6 cm tall. He finds that every ring 6 cm tall holds the same wood, whatever ball it came from. Slice across the drill line: a ball of radius R has slices of radius √(R² − x²) at distance x from its centre (21o3).</p>
+  <pre class="lines" data-k="ember" data-label="this page: a cap of height t">
+V = \textstyle\int_{R - t}^{R} \pi(R^2 - x^2)\,dx @@ disc stack (21o1)
+= \pi\Big[R^2x - \tfrac{x^3}{3}\Big]_{R - t}^{R} @@ 
+\htmlClass{new}{V_{\text{cap}} = \tfrac{\pi t^2(3R - t)}{3}} @@ multiply out; t = 2R gives the ball
+  </pre>
+  <p data-pid="3bc127">For the ring, the hole has radius √(R² − h²/4), where h is the ring’s height, because the hole’s edge is on the sphere at x = ±h/2. Every slice is a washer whose outer radius is the ball’s and whose inner radius is the hole’s.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the ring">
+\pi(R^2 - x^2) - \pi\big(R^2 - \tfrac{h^2}{4}\big) @@ washer (21o2)
+= \pi\big(\tfrac{h^2}{4} - x^2\big) @@ R has gone
+V = \textstyle\int_{-h/2}^{h/2} \pi\big(\tfrac{h^2}{4} - x^2\big)\,dx @@ 
+\htmlClass{new}{V_{\text{ring}} = \tfrac{\pi h^3}{6}} @@ h = 6: 36π ≈ 113 cm³
+  </pre>
+  <p data-pid="d461d4">Ball-cut technique: <b>cut a ball across and slice along the cut’s axis: a cap of height t from a ball of radius R has volume πt²(3R − t)/3, the part between two cuts is a difference of caps, and a ring left by a straight hole through the centre has volume πh³/6, which depends on the ring’s height alone.</b> A bigger ball has a wider hole, and the two effects cancel slice by slice.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·math5.2.1</span><span class="ph understand">understand</span>What is the volume of a cap cut from a ball, and why does the solid left by a straight round hole through a ball’s centre depend only on its height?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21math53">
+  <h2 class="sthead"><span class="stno">21math53</span>Crossed Beams and a Wedge</h2>
+  <p data-pid="bb97b5">Jean builds a roof where two round beams of radius r cross at right angles, their axes level and meeting. The wood common to both is not a ball. Slice it level at height z: each beam’s slice is a strip of half width √(r² − z²), and the two strips cross in a square.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the common wood">
+\text{slice} = \big(2\sqrt{r^2 - z^2}\big)^2 = 4(r^2 - z^2) @@ a square
+V = \textstyle\int_{-r}^{r} 4(r^2 - z^2)\,dz @@ cross-sections (16k2)
+\htmlClass{new}{V = \tfrac{16}{3}r^3} @@ with no π
+\text{ball inside: } \tfrac{\pi}{4} \cdot \tfrac{16}{3}r^3 = \tfrac43\pi r^3 @@ each disc slice is π/4 of its square
+  </pre>
+  <p data-pid="ad7559">Square-slice technique: <b>slice a solid in the direction that makes every slice a square or a triangle whose sides are half chords of circles, √(r² − x²), and the volume is the integral of a polynomial.</b> The ball fits inside the common wood touching it all round, and its disc slice is π/4 of each square, so the ball’s volume follows again: the matching-slices idea of 16k3, scaled.</p>
+  <p data-pid="79f14b">Jean also saws a wedge off the end of one beam: a slanted cut that runs through a diameter of the beam’s end and climbs the side to a height h at the far edge. Slice square to that diameter. At distance x from the end’s centre along it, the slice is a right triangle with one leg the half chord y = √(r² − x²) and the other leg y·h/r.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the wedge">
+\text{slice} = \tfrac12 \cdot y \cdot \tfrac{h}{r}y = \tfrac{h}{2r}(r^2 - x^2) @@ half base times height
+V = \tfrac{h}{2r}\textstyle\int_{-r}^{r}(r^2 - x^2)\,dx @@ 
+\htmlClass{new}{V_{\text{wedge}} = \tfrac23 r^2 h} @@ again with no π
+  </pre>
+  <p data-pid="351ed8">Three beams of radius r crossed square to each other share a solid of volume 8(2 − √2)r³; its slices are squares with corners cut off by a third circle, and the working is reported here.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·math5.3.1</span><span class="ph understand">understand</span>How is the volume common to two equal cylinders crossed at right angles found by slicing, and why does choosing the slicing direction matter?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21math54">
+  <h2 class="sthead"><span class="stno">21math54</span>The Skin of a Spun Curve</h2>
+  <p data-pid="ff95ee">Sarah covers a dome with fabric. The dome is a cap 2 m high cut from a ball of radius 5 m. Spin the curve y = f(x) about the floor and cut the surface into thin bands across the axis. Each band, from x to x + Δx, is close to the side of a cut cone (21math51) with end radii f(x) and f(x + Δx) and slant the chord between the two points of the curve.</p>
+  <p data-pid="25eec2">From here on, the <i>area of a spun surface</i> is the limit of its band sums as the bands grow thin. The band areas are π(f(x) + f(x + Δx)) times the chord, and the chords add to the curve’s length (18i4), so the sum is an integral like 18i5’s graph length.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the skin">
+\pi\big(f(x) + f(x + \Delta x)\big)\cdot\text{chord} @@ cut-cone side (21math51)
+S = \textstyle\int_a^b 2\pi f(x)\sqrt{1 + f^\prime(x)^2}\,dx @@ graph length (18i5)
+f = \sqrt{R^2 - x^2}:\ f\sqrt{1 + f^{\prime 2}} = R @@ the sphere
+\htmlClass{new}{S = \textstyle\int 2\pi R\,dx = 2\pi R \times \text{height}} @@ any zone of a sphere
+2\pi \cdot 5 \cdot 2 = 20\pi \approx 63\ \text{m}^2 @@ Sarah’s fabric
+  </pre>
+  <p data-pid="8ca3e2">Spun-skin technique: <b>spin the graph of f ≥ 0 from a to b about the floor, and the surface has area ∫2πf√(1 + f′²) dx: each bit of length travels round a circle of radius f.</b> For the whole sphere the height is 2R and the area 4πR², the same as 21o4’s slope of the volume. A zone of a sphere between two level cuts has the area of the cylinder round it between the same cuts, wherever the cuts are.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·math5.4.1</span><span class="ph understand">understand</span>How is the area of a spun surface built from bands, and why does every zone of a sphere of a given height have the same area?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21math55">
+  <h2 class="sthead"><span class="stno">21math55</span>The Path of the Balance Point</h2>
+  <p data-pid="599e6e">Mike blows up a swim ring: a round tube of radius r whose centre runs round a circle of radius R. Spin a disc of radius r about a line R from its centre. The ring’s volume and skin come straight from how far the disc’s centre, and the circle round its edge, travel.</p>
+  <p data-pid="910feb">Spin a flat region between y = g(x) and y = f(x), with f ≥ g ≥ 0, about the floor. 15phys3’s balance height Y of a plate times its area is ½∫(f² − g²) dx, and the washers give the volume. From here on, the <i>balance height of a curve</i> is ∫y ds over its length, where ds = √(1 + f′²) dx: the height at which a thin even wire bent to the curve would balance.</p>
+  <pre class="lines" data-k="ember" data-label="this page: volume and skin">
+V = \textstyle\int \pi(f^2 - g^2)\,dx @@ washer (21o2)
+Y \cdot A = \textstyle\int \tfrac12(f^2 - g^2)\,dx @@ balance up (15phys3), between two graphs
+\htmlClass{new}{V = 2\pi Y \cdot A} @@ the circle the balance point runs round
+S = \textstyle\int 2\pi y\,ds = 2\pi Y_{\text{curve}} \cdot L @@ spun skin (21math54)
+  </pre>
+  <p data-pid="e868b3">Balance-path technique: <b>spin a flat region about a line in its plane that does not cut it, and the volume is the region’s area times the length of the circle its balance point travels; spin a curve, and the surface’s area is the curve’s length times the circle its own balance point travels.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: the swim ring, and back again">
+V = \pi r^2 \cdot 2\pi R = 2\pi^2 R r^2 @@ the disc’s centre travels 2πR
+S = 2\pi r \cdot 2\pi R = 4\pi^2 R r @@ the circle’s balance point is its centre
+\htmlClass{new}{\tfrac43\pi r^3 = 2\pi Y \cdot \tfrac12\pi r^2 \Rightarrow Y = \tfrac{4r}{3\pi}} @@ a half disc’s balance height
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·math5.5.1</span><span class="ph understand">understand</span>What does the balance-path technique say about spinning a region and spinning a curve, and why must the line not cut the region?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21math56">
+  <h2 class="sthead"><span class="stno">21math56</span>A Border Laid Round a Shape</h2>
+  <p data-pid="3b6120">Claire lays a gravel border of width r round a rectangular lawn a by b, covering every point within r of the lawn. Along each side the border is a rectangle; at each corner it is a quarter disc, and the four quarters make one whole disc.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the lawn and its border">
+ab + 2(a + b)r + \pi r^2 @@ lawn, side strips, corners
+= A + Lr + \pi r^2 @@ area plus perimeter times width
+\htmlClass{new}{\tfrac{d}{dr}\big(A + Lr + \pi r^2\big)\Big|_{r = 0} = L} @@ the slope at 0 (13d)
+  </pre>
+  <p data-pid="869454">From here on, the <i>r-thickening</i> of a shape is the set of points within r of it. For a convex polygon the corner pieces are slices of a disc whose angles are the outer angles, the turns made walking round; they add to one whole turn, 2π, so the corners always make one disc. A disc of radius R checks it: π(R + r)² = πR² + 2πR·r + πr².</p>
+  <p data-pid="881340">Thickening technique: <b>the r-thickening of a convex shape of area A and perimeter L has area A + Lr + πr², so the perimeter is the slope of the thickened area at r = 0; in space, the thickening of a convex solid of volume V and surface area S has volume V + Sr + (a middle term)r² + (4/3)πr³, so the surface is the slope of the thickened volume.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: a box, thickened">
+abc + 2(ab + bc + ca)r @@ box, and slabs on the faces
++\ \pi(a + b + c)r^2 @@ quarter beams on the twelve edges
++\ \tfrac43\pi r^3 @@ eight corners, one ball
+\htmlClass{new}{\text{slope at } 0 = 2(ab + bc + ca)} @@ the box’s surface; a ball gives 21o4
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·math5.6.1</span><span class="ph understand">understand</span>What is the area of the region within a given distance of a convex shape, and how does it turn the perimeter into a slope?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21math57">
+  <h2 class="sthead"><span class="stno">21math57</span>Moves to Watch Out For</h2>
+  <p data-pid="b81e2d">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+V = h\cdot\tfrac{A_1 + A_2}{2}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the average of the ends is too much; the middle term is √(A₁A₂), and the sum is divided by 3 (21math51)
+\text{a ring from a bigger ball holds more}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; its hole is wider by just enough: πh³/6 for every ball (21math52)
+\text{the crossed beams’ slices are discs}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; sliced level, they are squares, which is why the volume has no π (21math53)
+S = \textstyle\int 2\pi f\,dx\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; each band is slanted: multiply by √(1 + f′²) (21math54)
+\text{spin about a line through the region}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the balance-path technique needs the line to miss the region, or parts cancel and overlap (21math55)
+\text{border} = Lr\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the corners add one whole disc, πr², whatever the shape (21math56)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·math5.7.1</span><span class="ph understand">understand</span>Which move above forgets that a band of a spun surface is slanted, and what factor puts the slant back?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">21·math5.8.1</span><span class="tagq">do</span>Find the volume of a cap cut from a ball of given radius at a given height, and the side area of a cut cone from its two end radii and its height.</div>
+  <div class="chq"><span class="chid">21·math5.8.2</span><span class="tagq">make</span>Make two solids by cutting straight round holes through the centres of balls of different sizes so that what is left has equal height, and show slice by slice that every level slice of one has the same area as the matching slice of the other.</div>
+  <div class="chq"><span class="chid">21·math5.8.3</span><span class="tagq">converse</span>Spinning a region gives its area times the path of its balance point. If two regions spun about one line give equal volumes, must their balance points travel equal paths? Give the reason or two regions that show otherwise.</div>
+  <div class="chq"><span class="chid">21·math5.8.4</span><span class="tagq">edge</span>Follow the solid left by a straight round hole through a ball’s centre, at a fixed height, as the ball’s radius shrinks down to half that height and as it grows without bound, and say what the solid becomes at each end.</div>
+  <div class="chq"><span class="chid">21·math5.8.5</span><span class="tagq">open</span>Choose a solid not on this page and find its volume by slicing it in a direction of your choice. Say which direction makes the slices simplest, and whether any one direction is always best.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r21math4.html">← 21·math4 · how do polygons and solids nest?</a><a href="r21math6.html">21·math6 · what do circles know about a triangle? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="999715">A cone or pyramid with its top cut off is a <b>frustum</b>, and its volume formula has been known since Egypt’s <b>Moscow papyrus</b>. A cap is a <b>spherical cap</b>, the part between two cuts a <b>spherical segment</b>, and its curved skin a <b>zone</b>; the drilled ring is the <b>napkin ring problem</b>. The wood common to two or three crossed beams is a <b>Steinmetz solid</b>, the two-beam one a <b>bicylinder</b>, and the wedge a <b>cylindrical wedge</b> or <b>ungula</b>. A spun surface is a <b>surface of revolution</b>, and the swim ring a <b>torus</b>. The balance-path technique is the pair of <b>Pappus’s centroid</b> results, also named for Guldin; a balance point is a <b>centroid</b>. The r-thickening is the <b>parallel body</b> or <b>Minkowski sum</b> with a disc, and the thickening technique is the <b>Steiner formula</b>, with the perimeter as a slope the <b>Minkowski-Steiner formula</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="11609a">The Moscow papyrus, about 1850 BCE, finds the volume of a cut square pyramid with height 6 and ends 4 and 2 as 56. Archimedes found the bicylinder and the wedge in his Method (third century BCE), and showed that a zone of a sphere has the area of the cylinder round it. In China, Liu Hui (third century) used the bicylinder to approach the ball’s volume, and Zu Chongzhi and his son Zu Geng finished the work about 500. Pappus of Alexandria stated the balance-path results about 320, and Paul Guldin restated them in the 1630s. Jakob Steiner gave the thickening formula in 1840, and Hermann Minkowski built on it about 1900.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

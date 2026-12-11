@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>21·phys6 · How Do You See Under the Ground?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r21phys5.html">← 21·phys5 how do you read a vanished glacier?</a><a href="r21phys7.html">next: 21·phys7 how do sine waves add, multiply and average? →</a></p>
+  <div class="tags"><span class="tag phys">21·phys6 · physics</span></div>
+  <h1>How Do You See Under the Ground?</h1>
+  <p data-pid="fb544e">How do you see under the ground? Nobody can dig a hole a few kilometres deep to look, yet maps of buried layers, ore bodies, old walls and sinking plates are drawn every day. Each is drawn from something read at the surface: when a sound arrives, how hard gravity pulls, how easily current flows, which way old rock is magnetised. This page fits those readings to layers and depths with rung 21’s geometry: a line through quake depths, stripes matched to a clock, a frozen dip turned into a latitude, gravity corrected for height, current spread wider to read deeper, radar and sound echoes timed, bent, flattened and swung back into place, and the depth of a well that does not go straight down.</p>
+  <p class="gesture" data-pid="5ca3ca">Every survey has the same shape. Write what the reading would be for a guessed layer, using only time is distance over speed, the right triangle and the bend technique (20phys3); then change the guess until the reading fits. The ground is never seen. It is the guess that fits every reading at once.</p>
+</header>
+
+<section class="class step" data-step="21phys61">
+  <h2 class="sthead"><span class="stno">21phys61</span>Quake Depths Draw a Sinking Plate</h2>
+  <p data-pid="a2f270">Sarah lists the quakes under an island arc for one year, each with its distance inland from the deep sea trench and its depth. Near the trench they are shallow; farther inland they are deeper. She plots depth against distance, and the points fall close to one line.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>distance from trench, km</th><th>depth, km</th></tr>
+    <tr><td>100</td><td>60</td></tr>
+    <tr><td>200</td><td>130</td></tr>
+    <tr><td>300</td><td>200</td></tr>
+    <tr><td>400</td><td>270</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: the slope of the quakes">
+\text{slope} = \tfrac{270 - 60}{400 - 100} = 0.7 @@ rise over run (13a1)
+\text{dip} = \arctan 0.7 @@ the angle whose tangent is the slope (21m2)
+\htmlClass{new}{\text{dip} \approx 35^\circ} @@ the plate goes down at this slant
+  </pre>
+  <p data-pid="38af8a">The quakes happen in the cold plate as it slides down under the arc, so the line they draw is the plate. From here on, the <i>quake slab</i> is the slanting band of quakes under an arc. Quake-slab technique: <b>plot each quake’s depth against its distance from the trench, draw the line through the middle of the points, and the plate sinks at the angle whose tangent is that line’s slope.</b> Some plates go down gently and some nearly straight down; the deepest quakes found are near 700 km.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·phys6.1.1</span><span class="ph understand">understand</span>How does a plot of quake depths against distance from a trench give the angle at which a plate sinks?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21phys62">
+  <h2 class="sthead"><span class="stno">21phys62</span>Stripes Matched to the Reversal Clock</h2>
+  <p data-pid="b74653">Mike’s ship tows a magnet sensor out from a ridge. 8phys22 showed that the floor keeps stripes of flipped and present field, mirrored across the ridge, and 8phys23 found a rate from one stripe edge of known age. Mike has six edges, and a list of the ages at which the field flipped, worked out on land from dated lava flows.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>edge</th><th>age, million years</th><th>distance, km</th></tr>
+    <tr><th>1</th><td>0.78</td><td>19</td></tr>
+    <tr><th>2</th><td>0.99</td><td>25</td></tr>
+    <tr><th>3</th><td>1.07</td><td>27</td></tr>
+    <tr><th>4</th><td>1.78</td><td>44</td></tr>
+    <tr><th>5</th><td>1.95</td><td>49</td></tr>
+    <tr><th>6</th><td>2.58</td><td>65</td></tr>
+  </table></div>
+  <p data-pid="87e710">He does not yet know which stripe edge is which. The widths tell him. The clock has a long present stretch, a short flipped stretch, a very short present stretch, a long flipped one, and so on. A pattern of widths on the floor that is the clock’s pattern stretched by one factor everywhere picks out each edge. The stretch is the rate.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the rate from all six edges">
+\tfrac{19}{0.78} \approx 24,\ \ \tfrac{44}{1.78} \approx 25 @@ single edges, as 8phys23
+\tfrac{65 - 19}{2.58 - 0.78} = \tfrac{46}{1.8} \approx 26 @@ slope of the line
+\htmlClass{new}{\approx 25 \text{ km per million years}} @@ 2.5 cm a year, each side
+  </pre>
+  <p data-pid="d00456">Stripe-clock technique: <b>match the pattern of stripe widths to the dated flips of the field by stretching the clock by one factor; then plot each edge’s distance against its age, and the slope of the line through them is the spreading rate on that side; a bend in the line is a change of rate.</b> Using every edge at once lets the errors of single edges average out.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·phys6.2.1</span><span class="ph understand">understand</span>How does the pattern of stripe widths identify each edge, and why is the rate read from the slope of a line through many edges better than from one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21phys63">
+  <h2 class="sthead"><span class="stno">21phys63</span>The Latitude Frozen in a Rock</h2>
+  <p data-pid="8a1b1c">Jean drills a small core from an old lava flow and measures the direction its rock was magnetised in as it cooled. The frozen field points down into the ground at 49° below level. A compass needle free to tilt does the same thing today: at the equator it lies level, at the poles it points straight down.</p>
+  <p data-pid="c84835">The earth’s field is close to that of a short bar magnet at its centre along the spin axis. For such a field, at latitude λ, the downward part is in proportion to 2 sin λ and the northward part to cos λ; why the field has these parts is rung 34’s work. From here on, a rock’s <i>frozen dip</i> is the angle I below level of the field it keeps.</p>
+  <pre class="lines" data-k="ember" data-label="this page: dip into latitude">
+\tan I = \dfrac{2 \sin \lambda}{\cos \lambda} = 2 \tan \lambda @@ down part over level part (21c3)
+\tan \lambda = \tfrac12 \tan 49^\circ \approx 0.575 @@ 
+\htmlClass{new}{\lambda \approx 30^\circ} @@ where the lava cooled
+  </pre>
+  <p data-pid="d34993">Frozen-dip technique: <b>a rock’s frozen dip I gives the latitude where it formed by tan λ = ½ tan I.</b> Jean’s flow now sits near 52°, so since it cooled its ground has moved about 22° away from the equator. Rocks of many ages from one continent each give a pole; joined in order of age they make a path the pole seems to wander along. Two continents give two different paths, which agree only when the continents are slid back together, so it is the land that moved. Placing each pole on the globe from a latitude and a bearing is the spherical triangle work of rung 29.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·phys6.3.1</span><span class="ph understand">understand</span>How does the frozen dip of a rock give the latitude where it formed, and why do paths of the pole from different continents show that the land moved?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21phys64">
+  <h2 class="sthead"><span class="stno">21phys64</span>Gravity Corrected for Height and Slab</h2>
+  <p data-pid="726dc1">Joy carries a gravity meter from a base station up onto a low hill 40 m higher. The pull there reads 70 less, in millionths of a metre per second squared. From here on, a <i>gravity step</i> is a millionth of a metre per second squared. Is anything heavy buried under the hill?</p>
+  <p data-pid="92b2b2">Two things changed besides what is buried. She is farther from the earth’s centre, and she has a slab of rock 40 m thick under her that the base did not have. The pull at distance r from the centre is GM/r² (14nav24); its slope in r follows by the power technique (13d). The slab’s pull comes from rings of it at every radius, added by an integral (16d, 16i).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the two corrections">
+\tfrac{d}{dr}\tfrac{GM}{r^2} = -\tfrac{2GM}{r^3} = -\tfrac{2g}{r} @@ the pull falls with height
+\tfrac{2 \times 9.81}{6\,371\,000} \approx 3.08 \text{ steps a metre} @@ the height correction
+\textstyle\int_0^\infty \tfrac{2\pi G \rho h\, z\, s}{(s^2 + z^2)^{3/2}}\, ds @@ rings of slab, upward part
+= 2\pi G \rho h @@ any height z above it
+2\pi G \times 2670 \approx 1.12 \text{ steps a metre} @@ for usual crust rock
+-70 + 3.08 \times 40 - 1.12 \times 40 @@ 
+\htmlClass{new}{\approx +8 \text{ gravity steps}} @@ left over: denser rock below
+  </pre>
+  <p data-pid="294956">Slab technique: <b>add the height correction, about 3.08 gravity steps for each metre above the base, take away the slab’s pull, 2πGρ times the height, and what is left measures dense or light rock buried below.</b> A plus left over means something denser than usual, such as an ore body; a minus means something lighter, such as a column of salt or a deep basin of loose fill. Under great mountains the minus is large: the light roots of 11phys3.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·phys6.4.1</span><span class="ph understand">understand</span>Why must a gravity reading be corrected both for height and for the slab of rock beneath, and what does the part left over measure?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21phys65">
+  <h2 class="sthead"><span class="stno">21phys65</span>Current Spread Wider Reads Deeper</h2>
+  <p data-pid="58d06c">Terry wants to know how deep the soft soil goes over gravel in a field. He uses the four probes of 21meas27 in a line, current through the outer two and voltage across the inner two, and works 2πa times the voltage over the current. Then he moves all four outward, doubling the spacing a each time.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>spacing a, m</th><th>1</th><th>2</th><th>4</th><th>8</th><th>16</th></tr>
+    <tr><th>reading, Ω m</th><td>105</td><td>110</td><td>160</td><td>330</td><td>560</td></tr>
+  </table></div>
+  <p data-pid="7594b6">On ground that is the same all the way down every spacing gives the same number. Terry’s do not. Current spreading from probes farther apart runs deeper, so a wide spacing mixes in the deeper layer. From here on, the <i>seeming resistance</i> is 2πa times the voltage over the current over ground that may be layered: a blend of the layers that the current passes through.</p>
+  <p data-pid="d47dc1">Widening technique: <b>repeat the four-probe reading at spacings that grow, and the seeming resistance moves from the top layer’s value toward the deeper layer’s; the spacing where it starts to turn tells roughly how deep the change lies.</b> Terry’s soil, about 100 Ω m, sits on something much more resistive from a few metres down. Turning a curve into exact layer depths means matching it with curves worked out for layered ground, which needs rung 34’s potentials. Walked along a line at one spacing instead, the same probes find buried walls and ditches.</p>
+  <p data-pid="b6df4b">Other readings look under the ground the same way. Switch the current off and in some ground the voltage dies away slowly, as if the ground had stored charge; clay and metal grains do this. Switch off the current in a big loop of wire on the surface, and the currents it stirred in the ground die away more slowly the better the ground conducts. A magnet sensor walked in a grid finds fired hearths and filled ditches by the small changes they make in the earth’s field.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·phys6.5.1</span><span class="ph understand">understand</span>Why does spreading the four probes wider read deeper into the ground, and what does a seeming resistance that changes with spacing tell you?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21phys66">
+  <h2 class="sthead"><span class="stno">21phys66</span>Radar Echoes in the Top Few Metres</h2>
+  <p data-pid="dac7f0">Evita pushes a radar cart over a lawn to find a buried pipe. It sends a short pulse of radio waves down and times the echo. Radio waves are light (17phys1); in a material they travel slower than in empty space by the square root of its gap factor (7phys38), a fact rung 34 explains. Dry sand has a gap factor near 4, wet sand near 25.</p>
+  <pre class="lines" data-k="ember" data-label="this page: depth from the echo">
+v = \tfrac{c}{\sqrt{\varepsilon}} = \tfrac{0.3}{\sqrt4} = 0.15 @@ metres a billionth of a second
+\text{echo after } 20:\ \ 0.15 \times \tfrac{20}{2} @@ there and back, halved
+\htmlClass{new}{\text{depth} = 1.5 \text{ m}} @@ 
+  </pre>
+  <p data-pid="8bfebc">The gap factor is not known in advance, but the pipe gives it. Straight over the pipe the echo is earliest; with the cart a distance x to the side, the path is the long side of a right triangle, as in 21meas22. The echo times trace a hyperbola (18e), and its shape fixes the speed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the speed from the curve">
+t = \tfrac{2}{v}\sqrt{d^2 + x^2} @@ right triangle (18a4)
+v^2 (t^2 - t_0^2) = 4x^2 @@ t₀ straight over it
+x = 1.5,\ t = 28.3,\ t_0 = 20:\ v = \tfrac{3}{\sqrt{400}} @@ 
+\htmlClass{new}{v = 0.15,\ \ \varepsilon = (\tfrac{0.3}{0.15})^2 = 4} @@ dry sand, as guessed
+  </pre>
+  <p data-pid="2dc3a9">Radar-echo technique: <b>depth is the speed c/√ε times half the echo time; when the gap factor ε is unknown, pass over a small buried thing, and its echo times, which trace a hyperbola, give the speed from t² − t₀² = 4x²/v².</b> Wet ground slows the pulse and also soaks it up, so radar sees metres in dry sand and very little in wet clay.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·phys6.6.1</span><span class="ph understand">understand</span>How does a radar echo give a depth, and how do the echo times from a small buried thing give the speed when the ground’s gap factor is unknown?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21phys67">
+  <h2 class="sthead"><span class="stno">21phys67</span>Arrival Times That Bend Into a Second Line</h2>
+  <p data-pid="29c433">Randy hits a steel plate with a sledgehammer and lays listeners in a line away from it. Near the plate the first sound to arrive came straight through the soft top layer. Farther out, the first arrival is a sound that went down, ran along the top of the faster rock beneath, and came back up. He plots first arrival time against distance and gets two straight lines.</p>
+  <p data-pid="ea768b">The bend technique (20phys3) says the run over the length divided by the speed is the same on both sides of the boundary, and the run over the length is the sine of the slant from straight down (21b5). A ray that runs along the boundary has slant 90° below, so it left the top layer at the slant whose sine is v₁/v₂, the slant at which light could just not leave the water in 20phys4. From here on, this is the <i>skimming slant</i> θ.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the skimming path’s time">
+\tfrac{2h}{v_1 \cos\theta} + \tfrac{x - 2h \tan\theta}{v_2} @@ down, along, up
+= \tfrac{x}{v_2} + \tfrac{2h}{v_1\cos\theta}\big(1 - \sin^2\theta\big) @@ sin θ = v₁/v₂
+= \tfrac{x}{v_2} + \tfrac{2h \cos\theta}{v_1} @@ sin² + cos² = 1 (21c1)
+\htmlClass{new}{h = \tfrac{v_1\, t_i}{2 \cos\theta}} @@ tᵢ where the line meets x = 0
+  </pre>
+  <p data-pid="5df3b0">Randy’s near line has slope 1/800 and his far line 1/2400, in seconds a metre, so the soft layer runs at 800 m/s and the rock at 2400 m/s. The far line meets x = 0 at 0.02 s.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s layer">
+\sin\theta = \tfrac{800}{2400} = \tfrac13,\ \ \cos\theta \approx 0.943 @@ 
+h = \tfrac{800 \times 0.02}{2 \times 0.943} @@ 
+\htmlClass{new}{h \approx 8.5 \text{ m}} @@ the lines cross at 24 m
+  </pre>
+  <p data-pid="5f9321">Bent-line technique: <b>plot first arrival time against distance; the slopes of the straight pieces are one over the layers’ speeds, and where the later line meets the time axis, tᵢ, gives the top layer’s thickness h = v₁tᵢ/(2 cos θ), with sin θ = v₁/v₂.</b> It works only when each layer is faster than the one above. On the scale of the whole earth, sound from a large quake bends at the slower liquid core and leaves a band, from about 104° to 140° round the globe from the quake, where its fast wave does not arrive directly; the band’s edges gave the core’s size.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·phys6.7.1</span><span class="ph understand">understand</span>How do the two straight lines on a plot of first arrivals give the speeds of two layers and the thickness of the top one, and why must the lower layer be faster?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21phys68">
+  <h2 class="sthead"><span class="stno">21phys68</span>Flattening the Echo Curve</h2>
+  <p data-pid="f6276f">Claire records echoes from a deep flat layer with a source and listener moved apart by the same amount on either side of one middle point. The farther apart they are, the later the echo, because the path is longer. Halfway, the sound meets the layer at depth d; each half of the path is the long side of a right triangle.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the echo’s time at spread x">
+v\,t = 2\sqrt{d^2 + (x/2)^2} @@ right triangle (18a4)
+\htmlClass{new}{t^2 = t_0^2 + \tfrac{x^2}{v^2}} @@ with t₀ = 2d/v; a hyperbola (18e)
+1.25^2 - 1^2 = \tfrac{1500^2}{v^2} @@ Claire: t₀ = 1 s, t = 1.25 s at 1500 m
+v = \tfrac{1500}{0.75} = 2000 \text{ m/s},\ \ d = 1000 \text{ m} @@ 
+  </pre>
+  <p data-pid="cfa80b">Plotted as t² against x², the echoes of one layer lie on a straight line whose slope is 1/v². With the right v, sliding each recording earlier by t − t₀ lines all the echoes up at t₀. From here on, <i>flattening</i> is that sliding, and <i>stacking</i> is adding the flattened recordings: the echoes add in step, while noise, out of step, partly cancels. Trying speeds until a layer flattens best gives its speed with no hole drilled.</p>
+  <p data-pid="cd703e">Flattening technique: <b>an echo from a flat layer arrives at t with t² = t₀² + x²/v², where x is the spread between source and listener; find v as the speed that flattens the curve, slide each recording by t − t₀, and add them.</b> The speed found for a deep layer is a blend of the layers above it. Lowering a listener down a borehole and timing the first arrival at each depth measures the speeds directly, and is used to check the blend.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·phys6.8.1</span><span class="ph understand">understand</span>Why do echoes from one flat layer lie on a hyperbola as the spread grows, and how does flattening that curve give the speed and allow the recordings to be added?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21phys69">
+  <h2 class="sthead"><span class="stno">21phys69</span>Swinging an Echo Back to Its Place</h2>
+  <p data-pid="89ec3c">Mike’s flattened recordings show a layer whose echo depth, plotted under each surface point, rises with slope 0.5. But an echo heard at a point came back from the nearest point of the layer, which is not straight below when the layer slants. All the section knows is the distance. The echo could have come from anywhere on the half circle of that radius round the point.</p>
+  <p data-pid="ce9daa">Take the layer through the origin at true slant α. From a surface point x its nearest distance is x sin α (21b5), and the section plots that distance straight below x. So the plotted slope is sin α, never the true tan α.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the true slant">
+\tan \beta = \sin \alpha @@ plotted slope, true slant
+\sin \alpha = 0.5 @@ Mike’s section
+\htmlClass{new}{\alpha = 30^\circ,\ \text{not } \arctan 0.5 \approx 27^\circ} @@ (21m2)
+  </pre>
+  <p data-pid="608a0a">Swing-back technique: <b>each echo came from somewhere on the circle about its surface point with radius half its time times the speed; swing every echo round its circle, and the true layer is the curve that touches all the circles; for a straight layer, sin of the true slant is the tangent of the plotted one.</b> With source and listener apart, the circle becomes an ellipse with the two as foci (18e). Swinging fixes slanted layers, and gathers the hyperbola that a buried corner scatters back into a point.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·phys6.9.1</span><span class="ph understand">understand</span>Why does a section that plots each echo straight below its surface point draw a slanting layer in the wrong place, and how does swinging each echo round its circle put it right?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21phys610">
+  <h2 class="sthead"><span class="stno">21phys610</span>Echo Times Into Depths</h2>
+  <p data-pid="218295">Sarah’s section is in time, and the well her company will drill needs depths. Under one point the echoes mark two layers. The top one takes 0.4 s there and back at 1800 m/s; the next takes another 0.3 s at 2600 m/s.</p>
+  <pre class="lines" data-k="ember" data-label="this page: depth, layer by layer">
+\tfrac{1800 \times 0.4}{2} = 360 \text{ m} @@ time is distance over speed (5j), halved
+\tfrac{2600 \times 0.3}{2} = 390 \text{ m} @@ 
+\htmlClass{new}{\text{second layer at } 750 \text{ m}} @@ the depths add
+  </pre>
+  <p data-pid="7b38c6">First the slow, weathered top of the ground must come out. Its thickness changes from place to place, and the slow sound in it adds a delay that makes flat layers look bumpy. From here on, a <i>top delay</i> is the extra time a thickness h of weathered ground adds over the same thickness of rock below it. Each recording is slid earlier by the top delay under its source and under its listener.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two top delays">
+h\big(\tfrac{1}{600} - \tfrac{1}{2000}\big) @@ top delay
+h = 6:\ 0.007\ \text{s};\ \ h = 12:\ 0.014\ \text{s} @@ 
+\htmlClass{new}{\text{a false bump of } 7 \text{ m}} @@ if not taken out
+  </pre>
+  <p data-pid="ec8721">Depth technique: <b>slide each recording by the top delays under its source and listener, h(1/v_w − 1/v_r) each, then turn each layer’s echo time into a thickness, its speed times half its time, and add the thicknesses downward.</b> The top thickness itself comes from the bent-line arrivals of 21phys67. With a source at each end of a line, the first arrival times at a listener from the two ends, added, less the time from end to end, give the delay under that listener; their difference, as the listener moves, gives the lower speed.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·phys6.10.1</span><span class="ph understand">understand</span>How is an echo time turned into a depth when the layers have different speeds, and why must the slow top layer be taken out first?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21phys611">
+  <h2 class="sthead"><span class="stno">21phys611</span>Depth Down a Slanted Well</h2>
+  <p data-pid="306c7a">Evita’s well does not go straight down; it is steered off at a slant to reach rock away from the rig. Every 30 m along the hole a tool reads the hole’s slant from straight down. The hole’s length is known exactly; its true depth must be worked out. Between two readings, 10° at 1000 m and 16° at 1030 m:</p>
+  <pre class="lines" data-k="ember" data-label="this page: three ways across one stretch">
+30 \cos 16^\circ \approx 28.84 @@ straight, at the lower slant
+30 \cos 13^\circ \approx 29.23 @@ straight, at the mean slant
+\tfrac{30}{2}(\cos 10^\circ + \cos 16^\circ) F \approx 29.22 @@ an arc, F below
+  </pre>
+  <p data-pid="8ca6b3">The hole bends smoothly, so take it as an arc of a circle whose slant turns evenly from I₁ to I₂ over its length L. The turn is β = I₂ − I₁ in radians, the radius L/β (21j3), and the depth is the area under the cosine of the slant along the arc (21n1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the arc’s depth">
+\textstyle\int \cos I \, ds = \tfrac{L}{\beta}(\sin I_2 - \sin I_1) @@ ds = (L/β) dI
+= \tfrac{L}{2}(\cos I_1 + \cos I_2) \cdot F @@ products to sums (21k3)
+F = \tfrac{2}{\beta} \tan\tfrac{\beta}{2} @@ never below 1 (21f2)
+\htmlClass{new}{\beta = 6^\circ:\ F \approx 1.0009} @@ 
+  </pre>
+  <p data-pid="0aa8ca">Arc-depth technique: <b>between two readings a length L apart, take the hole as an arc; its depth is L/2 times the sum of the cosines of the two slants times F = (2/β) tan(β/2), and its reach sideways is the same with sines.</b> When the hole also turns sideways, β is the angle between the two directions, found from their dot product (18a). Using only the lower slant’s cosine loses about 0.4 m in Evita’s 30, and the errors add up over thousands of metres.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·phys6.11.1</span><span class="ph understand">understand</span>Why is a slanted hole’s depth worked out stretch by stretch from the slant readings, and what does taking each stretch as an arc add to taking it as straight?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21phys612">
+  <h2 class="sthead"><span class="stno">21phys612</span>Moves to Watch Out For</h2>
+  <p data-pid="5ee94a">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{plotted slope of a slanting echo} = \tan(\text{slant})\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the section plots the nearest distance, so the slope is the sine of the true slant (21phys69)
+\text{latitude} = \text{frozen dip}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the tangent of the dip is twice the tangent of the latitude (21phys63)
+\text{gravity higher up, so denser rock below}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; take off the height and slab corrections first; the leftover measures what is buried (21phys64)
+\text{one four-probe reading gives the layers}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; one spacing gives a blend; widen the spacing to see it change with depth (21phys65)
+\text{depth} = \text{speed} \times \text{echo time}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the sound went there and back, so halve it, layer by layer (21phys610)
+\text{a slower lower layer shows on the arrival plot}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; sound skims only along a faster layer; a slower one gives no line of its own (21phys67)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·phys6.12.1</span><span class="ph understand">understand</span>Which move above reads the slope of a slanting echo as the tangent of its slant, and what does the section actually plot?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">21·phys6.13.1</span><span class="tagq">do</span>Take a two-layer ground of your own, with the lower layer faster, and work the first arrival times at several distances; then recover the speeds and thickness from them alone.</div>
+  <div class="chq"><span class="chid">21·phys6.13.2</span><span class="tagq">make</span>Make a table of slant readings for a well that bends from straight down to level, and compare its depth by the straight-stretch and arc methods.</div>
+  <div class="chq"><span class="chid">21·phys6.13.3</span><span class="tagq">converse</span>A fast layer under a slow one gives a bent line of first arrivals. Does every bent line of first arrivals come from such a layer, or could a ground whose speed grows smoothly with depth give the same plot?</div>
+  <div class="chq"><span class="chid">21·phys6.13.4</span><span class="tagq">edge</span>Find what the bent-line arrivals say when the boundary between the layers slants, by working the arrival times with the source at each end of the line.</div>
+  <div class="chq"><span class="chid">21·phys6.13.5</span><span class="tagq">open</span>Many different buried bodies give exactly the same gravity readings at the surface. Say what extra readings or assumptions you would need to pick one, and why no set of surface gravity readings alone can decide.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r21phys5.html">← 21·phys5 · how do you read a vanished glacier?</a><a href="r21phys7.html">21·phys7 · how do sine waves add, multiply and average? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="472195">The quake slab is the <b>Wadati-Benioff zone</b>. The stripe clock is the <b>geomagnetic polarity time scale</b>, and matching stripes to it is the <b>Vine-Matthews-Morley hypothesis</b>; the field flips are <b>geomagnetic reversals</b>. The frozen dip is the <b>magnetic inclination</b> of a rock’s <b>remanent magnetisation</b>, the bar magnet at the centre is the <b>geocentric axial dipole</b>, tan I = 2 tan λ is the <b>dipole equation</b>, and the wandering pole is <b>apparent polar wander</b>; the study is <b>palaeomagnetism</b>. A gravity step is a <b>gravity unit</b> (g.u.); ten make a <b>milligal</b>. The height correction is the <b>free-air correction</b>, the slab’s pull the <b>Bouguer correction</b>, and the leftover the <b>Bouguer anomaly</b>. The four probes are the <b>Wenner array</b>, the seeming resistance the <b>apparent resistivity</b>, widening the spacing a <b>vertical electrical sounding</b>, and walking at one spacing <b>resistivity profiling</b>; the slowly dying voltage is <b>induced polarization</b>, the switched loop <b>transient electromagnetics</b>, and the grid of magnet readings <b>magnetometry</b> or a <b>magnetic survey</b>. The radar cart is <b>ground-penetrating radar</b> (GPR), the gap factor the <b>relative permittivity</b>. The bent-line method is the <b>seismic refraction</b> survey, its plot a <b>travel-time curve</b>, the skimming slant the <b>critical angle</b>, the skimming sound the <b>head wave</b>, tᵢ the <b>intercept time</b>, the crossing the <b>crossover distance</b>, and the band with no direct arrivals the <b>shadow zone</b>. Flattening is <b>normal moveout</b> (NMO) correction, the speed that flattens is the <b>stacking velocity</b>, adding is <b>common midpoint stacking</b>, and the borehole listener is a <b>vertical seismic profile</b>; picking the first arrival on each recording is <b>first-break picking</b>, and a recording computed from a well’s measurements to compare with the real one is a <b>synthetic seismogram</b>, which needs rung 32’s convolution. Swinging back is <b>seismic migration</b>, and sin α = tan β the <b>migrator’s equation</b>. Turning times into depths is <b>depth conversion</b>, the top delay is the <b>static correction</b> or <b>statics</b>, and the two-ended method the <b>plus-minus method</b>. The hole’s length is its <b>measured depth</b>, its slant the <b>inclination</b>, its true depth the <b>true vertical depth</b>; the straight-stretch ways are the <b>tangential</b> and <b>average angle</b> methods, the arc the <b>minimum curvature method</b>, β the <b>dogleg</b>, and F the <b>ratio factor</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="80b224">Pierre Bouguer measured the pull of mountains in the Andes in the 1730s and published in 1749. Andrija Mohorovičić found the base of the crust from bent arrivals in 1909; Richard Oldham argued for the core from quake records in 1906, and Beno Gutenberg placed its edge from the shadow zone in 1914. Frank Wenner described the four probes in 1915, and Conrad and Marcel Schlumberger built electrical prospecting in the 1910s and 1920s. John Clarence Karcher recorded echoes from buried layers in Oklahoma in 1921, Harry Mayne developed common midpoint stacking in the 1950s, C. Hewitt Dix gave the way to turn blended speeds into layer speeds in 1955, and J. G. Hagedoorn gave the plus-minus method in 1959. Kiyoo Wadati found the slanting bands of deep quakes in the late 1920s, and Hugo Benioff mapped them in the 1940s and 1950s. Bernard Brunhes found rocks magnetised the wrong way in 1906 and Motonori Matuyama dated reversals in 1929; the wandering pole was traced by Keith Runcorn, Edward Irving and others in the 1950s. Fred Vine and Drummond Matthews published the stripe match in 1963, and Lawrence Morley reached it independently the same year.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

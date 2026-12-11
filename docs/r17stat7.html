@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·stat7 · How Do You Reward an Honest Forecast?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17stat6.html">← 17·stat6 how many are there when you can only see some?</a><a href="r17aero.html">next: 17·aero how do engines breathe thin air? →</a></p>
+  <div class="tags"><span class="tag stat">17·stat7 · statistics</span></div>
+  <h1>How Do You Reward an Honest Forecast?</h1>
+  <p data-pid="94e241">How do you reward an honest forecast? A score handed out after the fact shapes what people say before it. A water gauge is judged against a dipstick, a search box by where the right answer sat in its list, a weather forecaster by how her stated chances fared, a player by how his money grew, and a market by its prices. This page scores a gauge by its share miss and a list by its first right answer, then asks which scores make telling your true belief pay best. The squared miss does and the plain miss does not; the log score does too, and the same log turns up in how far to stake on an edge and in a market whose price is the crowd’s chance.</p>
+  <p class="gesture" data-pid="f35bcc">Write the score you expect to get, given what you believe, as a function of what you say. Find where it is best with 14h’s slope test. A score that rewards honesty is best exactly where what you say equals what you believe. Then compare against a plain rule that anyone could follow, and check that stated chances come true as often as stated.</p>
+</header>
+
+<section class="class step" data-step="17stat71">
+  <h2 class="sthead"><span class="stno">17stat71</span>A Gauge Scored by Its Share Miss</h2>
+  <p data-pid="add794">Claire’s tank has a cheap level gauge. She checks it four times against a dipstick: the dipstick reads 10, 40, 80 and 120 cm, the gauge 12, 42, 78 and 123 cm. From here on, a reading’s <i>share miss</i> is the gap between gauge and reference (5k) over the reference.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four checks, in cm">
+\tfrac{2}{10} = 0.2,\ \ \tfrac{2}{40} = 0.05 @@ 
+\tfrac{2}{80} = 0.025,\ \ \tfrac{3}{120} = 0.025 @@ 
+\htmlClass{new}{\text{mean share miss} = \tfrac{0.3}{4} = 7.5\%} @@ a mean (5stat1)
+  </pre>
+  <p data-pid="b4b5c5">The gauge misses by about 2 cm everywhere, yet the lowest check supplies two thirds of the score. A gauge tested mostly at low levels scores worse than the same gauge tested mostly at high ones.</p>
+  <p data-pid="f2ee62">11stat25’s plot of difference against mean shows the same four checks as a flat band near 2 cm: the miss is fixed in centimetres, not in share. The plot says what kind of miss it is; the one number does not.</p>
+  <p data-pid="bc8a6e">Share-miss technique: <b>a measuring device checked against a reference at many readings is scored by the mean, over the checks, of the gap between device and reference over the reference; a miss fixed in units weighs most at the low readings, so the score depends on the mix of readings tested, and should be reported by range alongside a plot of difference against mean.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·stat7.1.1</span><span class="ph understand">understand</span>How is a device scored by its mean share miss, and why can the same device score differently on two sets of checks?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17stat72">
+  <h2 class="sthead"><span class="stno">17stat72</span>A Ranked List Scored by Its First Right Answer</h2>
+  <p data-pid="19a229">Jean tests the search box of her library’s catalogue with three questions. The first right answer comes 1st in the list for one question, 3rd for the next and 2nd for the last. From here on, a list’s <i>first-hit score</i> is one over the place of its first right answer, and 0 if no right answer appears.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three questions">
+\tfrac{1}{1},\ \ \tfrac{1}{3},\ \ \tfrac{1}{2} @@ one over the place (5c)
+\htmlClass{new}{\tfrac{1}{3}\left(1 + \tfrac{1}{3} + \tfrac{1}{2}\right) = \tfrac{11}{18} \approx 0.61} @@ the mean (5stat1)
+  </pre>
+  <p data-pid="bcb424">Moving a right answer from 2nd to 1st gains a half; from 10th to 9th gains about a hundredth. The score cares most about the top of the list, where people look. It ignores every right answer after the first.</p>
+  <p data-pid="cc1f38">First-hit technique: <b>a system that returns a ranked list for each question is scored by the mean, over the questions, of one over the place of the first right answer, with 0 when none appears; the score lies between 0 and 1, rewards the top places most, and says nothing about the answers after the first.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·stat7.2.1</span><span class="ph understand">understand</span>How is a ranked list scored by its first right answer, and what does that score leave out?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17stat73">
+  <h2 class="sthead"><span class="stno">17stat73</span>Honesty Pays Under the Squared Miss</h2>
+  <p data-pid="9e37f8">Evita forecasts rain each evening for the next day. Her score is 8stat31’s squared miss: the stated chance q against 1 if it rains and 0 if not, squared. Suppose she believes the chance is p. What should she say?</p>
+  <pre class="lines" data-k="ember" data-label="this page: the squared miss she expects">
+S(q) = p\,(1 - q)^2 + (1 - p)\,q^2 @@ a price of a gamble (5stat3)
+S^{\prime}(q) = -2p(1 - q) + 2(1 - p)q @@ 
+\htmlClass{new}{S^{\prime}(q) = 2(q - p) = 0 \iff q = p} @@ least where she says what she believes (14h)
+  </pre>
+  <p data-pid="eba0b9">Score her by the plain miss instead, the gap without squaring. Then the miss she expects is p(1 − q) + (1 − p)q, a straight line in q. Unless p is exactly a half, the least value sits at an end: believing 0.7, she does best by saying 1.</p>
+<div class="eqline c6" data-tex="p(1 - q) + (1 - p)q = p + q(1 - 2p)"></div>
+  <p data-pid="927b06">From here on, a score is <i>honesty-paying</i> when the score a forecaster expects, by her own belief, is best exactly when she states that belief. Honesty-paying technique: <b>a forecast score rewards honesty when, for every belief p, the expected score as a function of the stated chance q is best at q = p and only there; the squared miss passes this test, and the plain miss fails it, pushing every forecast to 0 or 1.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·stat7.3.1</span><span class="ph understand">understand</span>What makes a forecast score reward honesty, and why does the squared miss pass the test while the plain miss fails it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17stat74">
+  <h2 class="sthead"><span class="stno">17stat74</span>Skill Against a Plain Rule, and a Chart of Kept Promises</h2>
+  <p data-pid="db42cf">Over many days Evita’s squared misses average 0.12. Is that good? Two plain rules need no skill. From here on, the <i>usual-share rule</i> says, every day, the share of days that had rain, and the <i>same-as-today rule</i> says 1 if it rained today and 0 if not. In Evita’s town it rains on 4 days in 10, and the weather changes from one day to the next on 6 days in 10.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the plain rules’ scores">
+0.4 \times 0.6^2 + 0.6 \times 0.4^2 = 0.24 @@ the usual-share rule
+0.6 \times 1^2 + 0.4 \times 0^2 = 0.6 @@ the same-as-today rule
+\htmlClass{new}{1 - \tfrac{0.12}{0.24} = 0.5} @@ Evita’s skill over the usual share
+  </pre>
+  <p data-pid="51c089">From here on, a forecaster’s <i>skill</i> over a rule is one less her score over the rule’s. A skill of 1 is a perfect forecast, 0 is no better than the rule, and below 0 is worse. The rule to beat is the harder of the two: here the usual share.</p>
+  <p data-pid="81efda">Group her days by the chance she said, and mark, for each group, the share that had rain against the chance said: 8stat32’s check, drawn. Points on the line from corner to corner are promises kept. Points below it at the high end mean she said too much.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>she said</th><th>days</th><th>rain</th><th>share</th></tr>
+    <tr><th>10%</th><td>20</td><td>3</td><td>15%</td></tr>
+    <tr><th>50%</th><td>10</td><td>5</td><td>50%</td></tr>
+    <tr><th>90%</th><td>10</td><td>7</td><td>70%</td></tr>
+  </table></div>
+  <p data-pid="59f8f0">Skill technique: <b>score a forecast against the score of a rule that needs no skill, such as always stating the usual share or stating that tomorrow will be like today, as one less the forecast’s score over the rule’s; and draw the share that came true against the chance stated, group by group, where points off the corner-to-corner line show chances stated too high or too low.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·stat7.4.1</span><span class="ph understand">understand</span>How is a forecaster’s skill over a plain rule measured, and what does a chart of the share that came true against the chance stated show?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17stat75">
+  <h2 class="sthead"><span class="stno">17stat75</span>The Log Score</h2>
+  <p data-pid="5a3e89">Sarah forecasts whether the morning ferry runs on time. She is scored by the log of the chance she gave to what happened: ln q if it runs on time, ln(1 − q) if not. From here on, that is the <i>log score</i>; higher is better, and 0 is the best possible.</p>
+  <pre class="lines" data-k="ember" data-label="this page: she says 0.8">
+\text{on time: } \ln 0.8 \approx -0.22 @@ 
+\text{late: } \ln 0.2 \approx -1.61 @@ 
+\text{say } 1 \text{ and it is late: } \ln 0 \text{ has no value} @@ no floor (17d1)
+  </pre>
+  <p data-pid="36a6aa">Believing p and saying q, she expects p ln q + (1 − p) ln(1 − q). Its slope uses 17b1. The slope falls as q grows, so where it is 0 is the top (17b3, 14h).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the best thing to say">
+L(q) = p \ln q + (1 - p)\ln(1 - q) @@ 
+L^{\prime}(q) = \tfrac{p}{q} - \tfrac{1 - p}{1 - q} @@ 17b1
+\htmlClass{new}{L^{\prime}(q) = 0 \iff q = p} @@ honesty pays
+  </pre>
+  <p data-pid="757d6d">Added over many days, the log scores are the log of the chance her forecasts gave to the whole record: 14stat2’s likelihood, in logs (17c1). At its best, the score she expects is minus 17then6’s spread of the chances, so a forecaster facing a near-certain event can expect a score near 0, and one facing a coin toss cannot.</p>
+  <p data-pid="911a69">Log-score technique: <b>score a stated chance by the log of the chance given to what happened; the expected score is best exactly when the chance stated is the chance believed, the scores over many forecasts add to the log of the chance given to the whole record, and a chance of 0 given to what happens costs without limit.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·stat7.5.1</span><span class="ph understand">understand</span>Why does the log score reward honesty, what does the sum of log scores over many forecasts measure, and what does it do to a forecaster who rules out what then happens?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17stat76">
+  <h2 class="sthead"><span class="stno">17stat76</span>How Much to Stake on an Edge</h2>
+  <p data-pid="8fed1e">Randy plays a token game at a fair, again and again. Each round he stakes a share f of his tokens; he wins as many as he staked with chance 0.6, and loses his stake otherwise. A win multiplies his tokens by 1 + f, a loss by 1 − f, so the log of his tokens grows by the mean of the logs (17c1). From here on, that mean is his <i>growth per round</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the growth per round">
+g(f) = 0.6\ln(1 + f) + 0.4\ln(1 - f) @@ 
+g^{\prime}(f) = \tfrac{0.6}{1 + f} - \tfrac{0.4}{1 - f} = 0 @@ 17b1
+\htmlClass{new}{f = 0.2:\ \ g \approx 0.020 \text{ per round}} @@ the best share
+  </pre>
+  <p data-pid="01e7d5">Staking more is not bolder and better. At f = 0.4 the growth is about −0.002: with the odds on his side, his tokens shrink. At f = 1 one loss leaves him nothing.</p>
+<div class="eqline c6" data-tex="g(0.4) = 0.6\ln 1.4 + 0.4\ln 0.6 \approx -0.002"></div>
+  <p data-pid="9d7391">If a win pays b times the stake, the same slope gives the best share as p less (1 − p)/b: the edge over the payout. This is the log score again. A player who splits his tokens across the outcomes in the shares he believes, at fair payouts, grows by his log score less the log score of the payouts’ own chances.</p>
+  <p data-pid="aa6843">Staking technique: <b>when a stake of a share f wins b times itself with chance p and is lost otherwise, the long-run growth of wealth is the expected log of one plus b f or one less f; it is greatest at f equal to p less one less p over b, and staking much more than that share makes wealth shrink even when the odds favour the player.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·stat7.6.1</span><span class="ph understand">understand</span>How is the best share of wealth to stake on a favourable bet found, and why does staking more than that share do harm?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17stat77">
+  <h2 class="sthead"><span class="stno">17stat77</span>A Market Whose Price Is the Crowd’s Chance</h2>
+  <p data-pid="69aaeb">Terry’s club runs a market in a ticket that pays 1 token if the new bridge opens by spring, and 0 if not. If the ticket sells at 0.30, a member who believes the chance is 0.4 expects to gain 0.4 − 0.3 = 0.1 per ticket bought (5stat3). Buying pushes the price up until it matches what buyers believe; the price is read as the crowd’s chance.</p>
+  <p data-pid="921605">Few members trade, so the club lets a fixed rule sell and buy. With y tickets for “opens” and n for “does not” sold so far, the rule has taken C(y, n) tokens in all, and a buyer pays the rise in C. The fixed number s sets how far each ticket moves the price.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the selling rule, s = 100">
+C(y, n) = s \ln\!\left(e^{y/s} + e^{n/s}\right) @@ 
+\text{price of “opens”} = \dfrac{e^{y/s}}{e^{y/s} + e^{n/s}} @@ the slope of C in y (17f1)
+C(0, 0) = 100 \ln 2 \approx 69.3 @@ the start: price 0.5
+  </pre>
+  <p data-pid="12ad10">Sarah buys 50 “opens” tickets. The rule takes 100 ln(e<sup>0.5</sup> + 1) less 69.3, about 28.1 tokens, and the price moves to about 0.62. The two prices always add to 1, and the most the rule can lose is s ln 2, however the event falls.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah buys 50">
+100\ln(e^{0.5} + 1) \approx 97.4 @@ 
+\htmlClass{new}{97.4 - 69.3 = 28.1 \text{ tokens}} @@ price now 0.62
+  </pre>
+  <p data-pid="02ae62">Crowd-price technique: <b>a ticket paying 1 if an event happens trades at the crowd’s chance of it, since anyone who believes otherwise expects to gain by trading; a selling rule that charges the rise in s times the log of the sum of e to each count over s keeps the prices positive and adding to 1, moves them less as s grows, and can lose at most s times the log of the number of outcomes.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·stat7.7.1</span><span class="ph understand">understand</span>Why is the price of a claim that pays one if an event happens read as the crowd’s chance, and what does a log selling rule guarantee about its prices and its loss?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17stat78">
+  <h2 class="sthead"><span class="stno">17stat78</span>Moves to Watch Out For</h2>
+  <p data-pid="07c2a9">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{score by the plain miss } |q - o|\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; its expected value is a straight line in q, best at 0 or 1, so it rewards overstating (17stat73)
+\text{same miss in cm, so same share miss}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the same gap over a low reference is a much larger share (17stat71)
+\text{skill} = \tfrac{\text{rule’s score}}{\text{forecast’s score}}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; skill is one less the forecast’s score over the rule’s, so 0 means no better than the rule (17stat74)
+\text{say } 0 \text{ for what seems unlikely}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; under the log score, if it happens the score has no floor (17stat75)
+\text{the edge is mine, so stake it all}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; one loss leaves nothing; past the best share the growth turns negative (17stat76)
+\text{price } 0.3 \text{, I believe } 0.2 \text{: buy}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; buy only when you believe more than the price; here selling is the gain (17stat77)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·stat7.8.1</span><span class="ph understand">understand</span>Which move above stakes everything on a favourable bet, and what does the growth per round say about it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·stat7.9.1</span><span class="tagq">do</span>Choose a belief and work out the expected squared miss and the expected log score for several stated chances, and check that both are best at the belief.</div>
+  <div class="chq"><span class="chid">17·stat7.9.2</span><span class="tagq">make</span>Make up a forecast score of your own, and decide by the slope test whether it rewards honesty; if it does not, say which way it pushes the forecaster.</div>
+  <div class="chq"><span class="chid">17·stat7.9.3</span><span class="tagq">converse</span>Every score that rewards honesty is best when the stated chance equals the belief. Decide whether a forecaster whose stated chances come true as often as stated must have the best possible score, and give a reason or a case where it fails.</div>
+  <div class="chq"><span class="chid">17·stat7.9.4</span><span class="tagq">edge</span>Say what the best share to stake becomes as the edge shrinks to nothing, and as the chance of winning grows towards certainty.</div>
+  <div class="chq"><span class="chid">17·stat7.9.5</span><span class="tagq">open</span>A market price is read as the crowd’s chance, but traders differ in money and in how much they dare. Say what you would record to find out how far market prices can be trusted as chances.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17stat6.html">← 17·stat6 · how many are there when you can only see some?</a><a href="r17aero.html">17·aero · how do engines breathe thin air? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="f95b29">The mean share miss is the <b>mean absolute relative difference</b> (MARD), and the plot of difference against mean is the <b>Bland-Altman plot</b>. The first-hit score is the <b>reciprocal rank</b>, and its mean over questions the <b>mean reciprocal rank</b> (MRR). The squared miss is the <b>Brier score</b> and the plain miss the <b>mean absolute error</b> of a probability forecast; a score that rewards honesty is a <b>proper scoring rule</b>, and one best only at the belief a <b>strictly proper</b> one. The usual-share rule is a <b>climatology</b> forecast, the same-as-today rule a <b>persistence</b> forecast, the skill the <b>Brier skill score</b>, and the chart of kept promises a <b>reliability diagram</b> or <b>calibration curve</b>; scoring forecasts after the fact is <b>forecast verification</b>. The log score is the <b>logarithmic scoring rule</b>. The best share to stake is the <b>Kelly criterion</b>. A market in such tickets is a <b>prediction market</b>, the ticket a <b>binary option</b> or <b>event contract</b>, and the selling rule the <b>logarithmic market scoring rule</b> (LMSR), with s its <b>liquidity parameter</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="c00d39">Glenn Brier proposed the squared-miss score for weather forecasts in 1950, and Allan Murphy split it into parts for reliability and resolution in 1973. I. J. Good proposed the log score in 1952. John Kelly Jr. published the staking rule in 1956, at Bell Labs, linking it to the rate of a noisy channel. Robin Hanson described market scoring rules, the log rule among them, in 2003. The mean reciprocal rank was used to score the question-answering track of the Text REtrieval Conference in 1999.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

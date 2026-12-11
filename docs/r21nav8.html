@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>21·nav8 · How Tight Can a Turn Be?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r21nav7.html">← 21·nav7 how far does a thrown thing fly?</a><a href="r21nav9.html">next: 21·nav9 where is the balance point, and what tips it? →</a></p>
+  <div class="tags"><span class="tag nav">21·nav8 · navigation</span></div>
+  <h1>How Tight Can a Turn Be?</h1>
+  <p data-pid="8a337b">How tight can a turn be? An aircraft turns by tilting its lift; a ship and a car turn by the push of water or road on a rudder or a wheel. In each case the pull toward the centre must be v²/r (21phys3), so the speed and the tilt or steer fix the radius, and the radius fixes everything else: how fast the heading swings, how much load the wing feels, where to start a turn so that it ends on the new line, and the shortest way between two places and headings. This page takes 21phys4’s tilted road into the air, reads the felt weight and the ball that shows it, times a hold and a circuit, marks a ship’s wheel-over point, and steers a cart along a path by arcs.</p>
+  <p class="gesture" data-pid="bff4c3">Tilt the lift by φ and its sideways part pulls the craft round: tan φ = v²/(gr). Solve for what you need: the radius, the rate, the load one over cos φ, or the bank for a given rate. Then treat every turn as an arc that touches the straight lines before and after it, and the rest is right triangles.</p>
+</header>
+
+<section class="class step" data-step="21nav81">
+  <h2 class="sthead"><span class="stno">21nav81</span>Radius and Rate of a Banked Turn</h2>
+  <p data-pid="585843">Joy flies at 60 m/s and rolls into a 30° bank. Her wings’ lift L now leans with them. Its up part must still hold the weight W, and its sideways part must give the pull toward the centre that going round needs (21phys3). This is 21phys4’s tilted road, with the lift in place of the road’s push.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s turn, v = 60 m/s, φ = 30°">
+L\cos\varphi = W @@ the up part holds the weight
+L\sin\varphi = \tfrac{W}{g}\cdot\tfrac{v^2}{r} @@ the inward part pulls (21phys3)
+\htmlClass{new}{r = \tfrac{v^2}{g\tan\varphi}} @@ divide, as in 21phys4
+r = \tfrac{3600}{9.81 \times 0.577} \approx 636 \text{ m} @@ 
+  </pre>
+  <p data-pid="152c83">Her heading swings at ω = v/r (21phys3). Air traffic control asks for a turn of 3° each second, so that a full circle takes two minutes. From here on, a <i>two-minute turn</i> is a turn at that rate. The bank it needs comes from the same tie, run for the tangent.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a two-minute turn at 60 m/s">
+\omega = \tfrac{v}{r} = \tfrac{g\tan\varphi}{v} @@ the rate of turn
+3^\circ \text{ a second} = \tfrac{\pi}{60} \approx 0.0524 @@ radians a second (21j)
+\tan\varphi = \tfrac{60 \times 0.0524}{9.81} \approx 0.320 @@ 
+\htmlClass{new}{\varphi \approx 17.8^\circ,\ \ r \approx 1146 \text{ m}} @@ by arctan (21m2)
+  </pre>
+  <p data-pid="3ee370">Turn-radius technique: <b>in a level turn with no slip, at speed v and bank φ, the radius is v²/(g tan φ) and the rate of turn is g tan φ/v; so a fixed rate needs a bank whose tangent grows with the speed, and a fixed bank turns a faster craft round a wider, slower circle.</b> The point on the ground that a wingtip seems to hold, found in 21mech105 at the height v²/g from these same two tangents, sits under the centre of this circle.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·nav8.1.1</span><span class="ph understand">understand</span>How do the speed and the bank fix the radius and the rate of a level turn, and why must a faster craft bank more for the same rate?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21nav82">
+  <h2 class="sthead"><span class="stno">21nav82</span>The Load in a Turn, and the Stall Speed</h2>
+  <p data-pid="47d271">Randy banks his aircraft to 60° and holds his height. The wing’s lift over the weight is the load the pilot feels (21mech104). In level flight his wing stops lifting below 30 m/s. From the first line of 21nav81, the lift must grow as the bank steepens.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s turns, level stall speed 30 m/s">
+\htmlClass{new}{n = \tfrac{L}{W} = \tfrac{1}{\cos\varphi}} @@ from L cos φ = W
+30^\circ:\ 1.15,\ \ 45^\circ:\ 1.41,\ \ 60^\circ:\ 2 @@ the load
+\text{slowest speed} \times \sqrt{n} @@ it grows as the root of the load (14nav31)
+60^\circ:\ 30 \times \sqrt{2} \approx 42.4 \text{ m/s} @@ Randy’s stall speed in the turn
+  </pre>
+  <p data-pid="f690d2">From here on, a <i>speed-load chart</i> draws load up and speed across, and shades where the aircraft may fly. Its left edge is the most load the wing can make at each speed, n = (v/v<sub>s</sub>)², since lift goes as the square of the speed (14nav31). Its top is the load the frame is built for, and its right edge the top speed. Where the left edge meets the top is the <i>corner speed</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a frame built for a load of 3.8">
+n_{\text{most}} = \left(\tfrac{v}{v_s}\right)^2 @@ the wing’s edge of the chart
+\htmlClass{new}{v_{\text{corner}} = v_s\sqrt{3.8} \approx 58.5 \text{ m/s}} @@ with v_s = 30 m/s
+  </pre>
+  <p data-pid="292f64">Turn-load technique: <b>in a level turn with no slip the load is one over the cosine of the bank, and the stall speed rises by the square root of that load; on the speed-load chart the most load the wing can make grows as the square of the speed, so below the corner speed the wing stalls before the frame can be overloaded, and above it a full pull can overload the frame.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·nav8.2.1</span><span class="ph understand">understand</span>Why does the load in a level turn grow as the bank steepens, and what does that do to the slowest speed at which the wing still lifts?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21nav83">
+  <h2 class="sthead"><span class="stno">21nav83</span>The Ball in the Middle</h2>
+  <p data-pid="3fa51b">Sarah’s panel has a black ball in a curved glass tube full of liquid, lowest at its middle. The ball rolls to wherever the felt weight points: gravity’s pull and the pull of turning added as arrows (21phys1), as in 21bio37’s felt tilt. She turns at 50 m/s at the two-minute rate.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s turn, v = 50 m/s, ω ≈ 0.0524">
+\tan\psi = \tfrac{v^2}{gr} = \tfrac{v\omega}{g} \approx 0.267 @@ the felt weight leans out by ψ
+\psi \approx 14.9^\circ @@ (21m2)
+\varphi = 25^\circ:\ \text{ball } 10^\circ \text{ toward the low wing} @@ too much bank
+\htmlClass{new}{\varphi = \psi \iff \text{ball in the middle}} @@ the turn the bank was made for
+  </pre>
+  <p data-pid="f2f521">From here on, a <i>slip</i> is a turn with too much bank for its rate, so the craft slides sideways toward the low wing and the ball falls that way, and a <i>skid</i> is a turn with too little bank, pushed round by the rudder, so the ball swings toward the high wing. A thread taped outside the canopy says the same thing by the air: it streams straight back only when the craft moves nose first.</p>
+  <p data-pid="ec140f">Ball technique: <b>the ball rests where the felt weight points, so it sits in the middle exactly when the tangent of the bank is v²/(gr) for the turn being flown; a ball toward the low wing shows a slip, too much bank, and a ball toward the high wing a skid, too little; press the rudder on the side the ball sits, or change the bank, to bring it back.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·nav8.3.1</span><span class="ph understand">understand</span>What does the ball show about a turn, and how does its side say whether the bank is too steep or too shallow for the rate?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21nav84">
+  <h2 class="sthead"><span class="stno">21nav84</span>A Turn That Cannot Be Felt</h2>
+  <p data-pid="38677f">Mike flies in cloud and, without noticing, lets a wing sink slowly. With the ball in the middle, his felt weight points straight down his seat, exactly as in level flight; only its size has grown, by one over the cosine of the bank (21nav82), and at 20° that is a mere 1.06. His turn sensors stop feeling a steady turn within seconds (21bio38). So he feels level, while the bank keeps growing.</p>
+  <p data-pid="7aac25">He sees his height falling and pulls back. But the extra lift leans with the wings. Only its cosine part lifts; its sine part pulls him round tighter, and the nose, now lower, lets the speed build. A faster aircraft, still banked, needs still more pull to hold its height.</p>
+  <pre class="lines" data-k="ember" data-label="this page: an extra pull ΔL in a bank of φ">
+\text{up: } \Delta L\cos\varphi,\ \ \text{inward: } \Delta L\sin\varphi @@ split along and across (21phys1)
+60^\circ:\ \text{up } 0.5\,\Delta L,\ \ \text{in } 0.87\,\Delta L @@ more turn than lift
+\htmlClass{new}{\varphi > 45^\circ:\ \text{a pull turns more than it lifts}} @@ tan φ > 1
+  </pre>
+  <p data-pid="76c883">From here on, a <i>tightening spiral</i> is a descending turn whose pilot cannot feel the bank. Unfelt-bank technique: <b>in a turn with the ball in the middle the felt weight points straight down the seat, so the bank cannot be felt, only a load of one over its cosine; pulling back adds lift of which only the cosine of the bank lifts and the sine tightens the turn, so in a steep bank pulling tightens the spiral and the speed grows. Level the wings by the instruments first, then pull.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·nav8.4.1</span><span class="ph understand">understand</span>Why can a steady banked turn feel like level flight, and why does pulling back in a steep bank tighten the turn instead of stopping the descent?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21nav85">
+  <h2 class="sthead"><span class="stno">21nav85</span>Holding: Timed Legs and the Way In</h2>
+  <p data-pid="e82c9a">Claire is told to wait her turn over a radio beacon. From here on, a <i>hold</i> is a racetrack flown round a fixed point: a straight leg toward it, the <i>inbound leg</i>, a half turn at the two-minute rate, a straight leg away, and a half turn back. Each half turn takes one minute, and the inbound leg must take one minute too.</p>
+  <p data-pid="021f5f">The wind blows at w straight against her inbound leg. Each half turn ends level with where it began, as seen in the air, but the wind carries her w times a minute down the track while she turns. Count positions along the track from the beacon, outward.</p>
+  <pre class="lines" data-k="ember" data-label="this page: v = 60 m/s, w = 10 m/s, times in seconds">
+60w + (v + w)t + 60w = 60(v - w) @@ out, and back in one minute
+\htmlClass{new}{t = 60\cdot\tfrac{v - 3w}{v + w}} @@ the outbound time
+t = 60 \times \tfrac{30}{70} \approx 26 \text{ s} @@ not 43 s, the answer that forgets the turns
+\text{width} = 2r \approx 2.3 \text{ km} @@ from 21nav81
+  </pre>
+  <p data-pid="70154e">The way in depends on where she arrives from. Two lines through the beacon, the inbound track and a line at 70° to it, cut the circle round it into three sectors. From the half circle she turns straight onto the outbound leg, a <i>direct entry</i>. From the sector of 110° on the side away from the hold she flies out beside the inbound track and turns back, a <i>parallel entry</i>. From the sector of 70° on the hold’s side she flies out 30° off the track and turns in, an <i>offset entry</i>.</p>
+  <p data-pid="10909b">Holding technique: <b>a hold is two half turns at the two-minute rate joined by straight legs; the inbound leg is held to its time by setting the outbound time, which, with a wind w against the inbound leg and both turns drifting, is the inbound time times (v − 3w)/(v + w); the way in is chosen by the sector, round the fix, that the aircraft arrives from.</b> A wind across the track also needs a heading set off it, and the full wind triangle for that waits for 28nav7.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·nav8.5.1</span><span class="ph understand">understand</span>How is the outbound time of a hold set so that the inbound leg keeps its time in a wind, and why must the drift in the turns be counted?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21nav86">
+  <h2 class="sthead"><span class="stno">21nav86</span>The Circuit, and Joining It</h2>
+  <p data-pid="5e2798">Evita flies circuits at a small field, with the wind blowing at w straight down the runway toward her as she takes off. From here on, the <i>circuit</i> is the rectangle flown round the runway: the <i>upwind</i> leg after take-off, a turn onto the <i>crosswind</i> leg, the <i>downwind</i> leg back along the runway, the <i>base</i> leg across, and <i>final</i>, lined up to land into the wind.</p>
+  <p data-pid="4f9ce3">On the two legs across the runway’s line, the wind pushes her sideways. She points the nose partly into it, by the angle whose sine is the wind over her airspeed, so that her across part of the wind cancels it (21b5). Downwind, the wind is behind her, so she covers the ground faster, and her time to the base turn is shorter.</p>
+  <pre class="lines" data-k="ember" data-label="this page: v = 40 m/s, w = 8 m/s, downwind 1 km out">
+\sin\delta = \tfrac{w}{v} = 0.2,\ \ \delta \approx 11.5^\circ @@ heading into the wind on base (21m2)
+\text{turn base 1 km past the runway end} @@ the end 45° behind: tan 45° = 1
+\htmlClass{new}{t = \tfrac{1000}{40 + 8} \approx 21 \text{ s}} @@ past the end, at the ground speed
+  </pre>
+  <p data-pid="a8c299">Joining from above, she can fly in along the runway at circuit height and, over its far end, roll into a level half turn onto the downwind leg, a <i>run and break</i>. The half turn lays the downwind leg one turn diameter out (21nav81): at 40 m/s in a 60° bank, 2 × 1600/(9.81 × 1.73), about 190 m.</p>
+  <p data-pid="5dc3b8">Circuit technique: <b>fly the rectangle of upwind, crosswind, downwind, base and final, heading into a wind that blows across a leg by the angle whose sine is the wind over the airspeed, and timing each leg at the ground speed; a level half turn from over the runway lays the downwind leg one turn diameter, 2v²/(g tan φ), out.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·nav8.6.1</span><span class="ph understand">understand</span>How are the headings and times of a circuit’s legs set for the wind, and what fixes how far out a half turn from over the runway lays the downwind leg?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21nav87">
+  <h2 class="sthead"><span class="stno">21nav87</span>A Ship’s Turning Circle and the Wheel-Over Point</h2>
+  <p data-pid="a42e45">Terry’s ship was tried with the helm hard over at full speed. From here on, her <i>advance</i> is how far she ran along her old course before facing 90° round, her <i>transfer</i> how far she moved across it by then, and her <i>tactical diameter</i> how far across she was when facing back the way she came. Her trial gave an advance of 600 m and a transfer of 300 m.</p>
+  <p data-pid="caebc2">Take a simple model: the ship runs straight for a while as the rudder bites, then swings round a steady arc of radius R. Then the transfer is R, and the advance is the run-on plus R. So R is about 300 m and the run-on about 300 m, and the tactical diameter in this model is 2R.</p>
+  <p data-pid="e17625">Now she must turn 60° onto a new track. The arc that ends on the new track touches both tracks. Its centre, the point where it starts and the crossing of the tracks make a right triangle with the angle θ/2 at the centre (21b5), so the arc starts R tan(θ/2) before the crossing.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s 60° turn">
+\text{start of arc} = R\tan\tfrac{\theta}{2} @@ before the crossing
+300 \times \tan 30^\circ \approx 173 \text{ m} @@ R = 300 m, θ = 60°
+\htmlClass{new}{\text{wheel over} = 173 + 300 \approx 473 \text{ m}} @@ add the run-on
+\theta = 90^\circ:\ R + \text{run-on} = \text{advance} @@ the trial figure itself
+  </pre>
+  <p data-pid="8de3e7">From here on, the <i>wheel-over point</i> is where the helm goes over. Wheel-over technique: <b>model the turn as a straight run-on of the advance less the transfer, then a steady arc of radius about the transfer; for a change of course θ, put the helm over the run-on plus R tan(θ/2) before the crossing of the old and new tracks, so the arc ends on the new track.</b> Real ships also slide outward as they turn, so where trial figures for the angle exist, they are read directly.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·nav8.7.1</span><span class="ph understand">understand</span>How is the point where the helm goes over found from a ship’s trial figures, and why does it lie before the crossing of the two tracks?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21nav88">
+  <h2 class="sthead"><span class="stno">21nav88</span>Steering Toward a Point Ahead</h2>
+  <p data-pid="880951">Jean’s mowing cart follows a painted path on a field. Its back wheels are fixed and its front wheels steer. 21mech92 set the two front wheels so that every wheel rolls about one centre on the back axle’s line. From here on, the <i>one-wheel picture</i> replaces the two front wheels by one in the middle, turned by δ. The wheelbase L faces δ in the right triangle to the centre, so the back axle’s middle runs round a circle of radius L/tan δ.</p>
+  <p data-pid="37374b">From here on, the <i>look-ahead point</i> is the point on the path a fixed distance ℓ ahead of the back axle’s middle, at angle α off the cart’s heading. The circle that touches the heading there and passes through it has its centre square to the heading. With the two radii and the chord ℓ it makes a triangle with equal sides, whose angle at the centre is 2α, so half the chord is R sin α.</p>
+  <pre class="lines" data-k="ember" data-label="this page: L = 0.5 m, ℓ = 2 m, α = 20°">
+\tfrac{\ell}{2} = R\sin\alpha \Rightarrow R = \tfrac{\ell}{2\sin\alpha} @@ the arc to the look-ahead point
+R = \tfrac{2}{2 \times 0.342} \approx 2.92 \text{ m} @@ 
+\htmlClass{new}{\tan\delta = \tfrac{L}{R} = \tfrac{2L\sin\alpha}{\ell} \approx 0.171} @@ δ ≈ 9.7° (21m2)
+  </pre>
+  <p data-pid="c50c67">The cart sets that steering for a moment, moves on, picks a new look-ahead point, and sets it again. A long look-ahead steers gently and cuts the corners of the path; a short one hugs the path but swings from side to side.</p>
+  <p data-pid="0a52be">Look-ahead technique: <b>pick the point on the path a fixed distance ℓ ahead, at angle α off the heading; the arc that touches the heading and reaches it has radius ℓ/(2 sin α), so steer by the wheel angle whose tangent is the wheelbase over that radius, and choose again at every moment.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·nav8.8.1</span><span class="ph understand">understand</span>How does a look-ahead point fix the steering angle of a vehicle following a path, and what does a longer look-ahead trade away?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21nav89">
+  <h2 class="sthead"><span class="stno">21nav89</span>The Shortest Way With a Least Turning Circle</h2>
+  <p data-pid="1ab0ed">Mike’s boat cannot turn tighter than a circle of radius ρ. He leaves a buoy heading north and must reach a second buoy 4ρ to the east, heading south. One wide half circle of radius 2ρ joins them. But it is not the shortest way.</p>
+  <p data-pid="e6c778">Turn right at the tightest radius about a centre ρ east of the start, until facing east; run straight; then turn right again about a centre ρ west of the finish, until facing south. The straight piece touches both circles, so it runs level with the line of their centres, and is as long as the gap between them.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s two routes">
+\text{half circle: } \pi \cdot 2\rho \approx 6.28\rho @@ one wide arc
+\text{arc, straight, arc: } \tfrac{\pi\rho}{2} + 2\rho + \tfrac{\pi\rho}{2} @@ two quarter turns at ρ
+\htmlClass{new}{= (\pi + 2)\rho \approx 5.14\rho} @@ shorter by more than a sixth
+  </pre>
+  <p data-pid="028ae2">From here on, a <i>least-turn path</i> is a shortest path that never turns tighter than ρ. Least-turn technique: <b>between two places, each with a heading, a least-turn path is at most three pieces, each an arc of radius ρ or a straight that touches them: arc, straight, arc, or, when the ends are close together, three arcs; work out each of the few kinds, turning right or left, and keep the shortest.</b> The proof that no other shape is ever shorter is longer and is not given here.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·nav8.9.1</span><span class="ph understand">understand</span>Of what pieces is the shortest path made when a vehicle cannot turn tighter than a given circle, and how is the best one chosen?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21nav810">
+  <h2 class="sthead"><span class="stno">21nav810</span>Moves to Watch Out For</h2>
+  <p data-pid="f9bf9a">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{steeper bank, slower turn}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the rate is g tan φ / v, so it grows with the bank (21nav81)
+n = \cos\varphi\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the load is one over the cosine, so it grows with the bank (21nav82)
+\text{ball toward the low wing: bank more}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; that ball shows a slip, too much bank already (21nav83)
+\text{steep bank, losing height: pull first}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; pulling tightens the turn; level the wings, then pull (21nav84)
+t_{\text{out}} = 60\cdot\tfrac{v - w}{v + w}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the wind carries both half turns down the track too (21nav85)
+\text{helm over at the crossing of the tracks}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the arc starts R tan(θ/2) before, and the run-on comes before that (21nav87)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·nav8.10.1</span><span class="ph understand">understand</span>Which move above reads a turn’s instrument or its load the wrong way round, and what does the footing it cites put in its place?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">21·nav8.11.1</span><span class="tagq">do</span>Ride a bicycle round a steady circle marked on the ground, time a lap, and check the lean you see in a photograph against the tangent that the speed and radius call for.</div>
+  <div class="chq"><span class="chid">21·nav8.11.2</span><span class="tagq">make</span>Design a hold for a slow aircraft in a strong wind: give the outbound time for winds along the track from either end, and say for which winds no outbound time works.</div>
+  <div class="chq"><span class="chid">21·nav8.11.3</span><span class="tagq">converse</span>A turn with no slip puts the ball in the middle. Decide whether a ball in the middle shows that the aircraft is turning without slip, or could mean something else, and give a reason.</div>
+  <div class="chq"><span class="chid">21·nav8.11.4</span><span class="tagq">edge</span>Say what happens to the radius, the rate and the load of a level turn as the bank approaches a right angle, and what stops an aircraft from getting there.</div>
+  <div class="chq"><span class="chid">21·nav8.11.5</span><span class="tagq">open</span>A least-turn path in the plane has at most three pieces. Try to say what the shortest path looks like when the vehicle may also run backwards, or when its tightest circle depends on its speed, and how you would be sure it is shortest.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r21nav7.html">← 21·nav7 · how far does a thrown thing fly?</a><a href="r21nav9.html">21·nav9 · where is the balance point, and what tips it? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="b40844">The two-minute turn is a <b>standard-rate turn</b> or <b>rate one turn</b>. The load is the <b>load factor</b>, the slowest speed the <b>stall speed</b>, the speed-load chart the <b>V-n diagram</b> or <b>flight envelope</b>, and the corner speed the <b>design manoeuvring speed</b>, V<sub>A</sub>. A turn with no slip is a <b>coordinated turn</b>; the ball is the <b>inclinometer</b> of the <b>turn and slip indicator</b> or <b>turn coordinator</b>, and the thread on the canopy a <b>yaw string</b>. The tightening spiral is the <b>graveyard spiral</b>, a case of <b>spatial disorientation</b>. The hold is a <b>holding pattern</b> round a <b>holding fix</b>, with <b>direct</b>, <b>parallel</b> and <b>offset</b> or <b>teardrop entries</b>; the heading into the wind is the <b>wind correction angle</b>, or <b>crab</b>. The circuit is the <b>airfield traffic pattern</b>, its joins the <b>overhead join</b> and the <b>overhead break</b>. A ship’s trial figures are its <b>turning circle</b>: <b>advance</b>, <b>transfer</b>, <b>tactical diameter</b> and <b>final diameter</b>; the wheel-over point keeps its name. The one-wheel picture is the <b>bicycle model</b>, the one-centre steering of 21mech92 <b>Ackermann steering geometry</b>, and look-ahead steering <b>pure pursuit</b>. A least-turn path is a <b>Dubins path</b>, its kinds written CSC and CCC; the pivot height of 21mech105 is the <b>pivotal altitude</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="ea2300">Georg Lankensperger designed one-centre steering for carriages in 1817, and Rudolph Ackermann patented it in England in 1818. Lester Dubins proved in 1957 that a least-turn path has at most three pieces; James Reeds and Lawrence Shepp found the paths for a vehicle that may also reverse in 1990. Look-ahead steering was used on robot vehicles at Carnegie Mellon University in the 1980s and written up by R. Craig Coulter in 1992. The standard rate, the hold and its entries are set out by the International Civil Aviation Organization in its procedures for flight operations.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

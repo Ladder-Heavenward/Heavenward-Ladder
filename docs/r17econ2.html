@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·econ2 · How Unequal Is It, in One Number?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17econ.html">← 17·econ what do growth rates say about towns and countries?</a><a href="r17econ3.html">next: 17·econ3 how much cash should you keep in hand? →</a></p>
+  <div class="tags"><span class="tag econ">17·econ2 · economics</span></div>
+  <h1>How Unequal Is It, in One Number?</h1>
+  <p data-pid="e34c4c">How unequal is it, in one number? A list of incomes has as many numbers as households, and a report wants one. Every way of squeezing the list into one number keeps something and throws something away. This page first puts households of different sizes on one footing, then recalls 15stat6’s sag score and finds two towns it cannot tell apart. It scores the same two towns by shares at the ends, by averages of logs (17c), and by how many fall below a line and how far, and ends by joining several scores into one with a geometric mean.</p>
+  <p class="gesture" data-pid="5d0219">Divide each household’s income by a weight for its size. Then sort, and ask what a measure looks at: the whole running-share curve, the two ends, the logs of incomes, which weigh the bottom most, or only those below a line. Where two towns’ running-share curves cross, expect the measures to disagree, and say which one you used and why.</p>
+</header>
+
+<section class="class step" data-step="17econ21">
+  <h2 class="sthead"><span class="stno">17econ21</span>Putting Households on One Footing</h2>
+  <p data-pid="06a352">Jean lives alone on 20 thousand dollars a year. Mike’s household, two adults and two children, has 42 thousand. Per person Mike’s household has 10.5 thousand, but four people sharing one kitchen, one heater and one car need less than four times what one person needs.</p>
+  <p data-pid="ef9a05">From here on, a household’s <i>size weight</i> counts the first adult as 1, each other person aged 14 or over as 0.5, and each child as 0.3. Its <i>adjusted income</i> is its income over its size weight, and every member is given that adjusted income.</p>
+  <pre class="lines" data-k="ember" data-label="three ways to put Mike’s household beside Jean">
+42 / 4 = 10.5 @@ per person
+42 / (1 + 0.5 + 0.3 + 0.3) = 42/2.1 = 20 @@ size weight
+\htmlClass{new}{42 / \sqrt{4} = 21} @@ square root of the size
+  </pre>
+  <p data-pid="4f305f">Per person Mike’s household is poorer than Jean; by the size weight they are level; by the square root it is richer. The weights are a choice, and they can reorder households. A common poverty line is six tenths of the middle adjusted income, so the choice also moves who counts as poor.</p>
+  <p data-pid="a73cfa">Size-weight technique: <b>to compare households of different sizes, divide each one’s income by a weight that counts the first adult as one and every other member as a fraction, and give the result to each member; state the weights used, since a different choice can reorder households.</b> Counting each person’s own income instead would give children and others without earnings nothing, though they share the household’s.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·econ2.1.1</span><span class="ph understand">understand</span>Why is a household’s income divided by a size weight rather than by its number of members, and why must the weights be stated?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17econ22">
+  <h2 class="sthead"><span class="stno">17econ22</span>Two Towns the Sag Score Cannot Tell Apart</h2>
+  <p data-pid="085dd6">Two towns each have four households, with adjusted incomes in ten thousands. Town P: 2, 6, 6, 6. Town Q: 4, 4, 4, 8. Both total 20. P has one poor household; Q has one rich one.</p>
+  <pre class="lines" data-k="ember" data-label="running shares and sag scores (15stat6)">
+P:\ 0.1,\ 0.4,\ 0.7,\ 1 @@ running share
+Q:\ 0.2,\ 0.4,\ 0.6,\ 1 @@ running share
+0.125\,(0.1 + 0.5 + 1.1 + 1.7) = 0.425 @@ P’s area, by strips (15stat62)
+0.125\,(0.2 + 0.6 + 1.0 + 1.6) = 0.425 @@ Q’s area
+\htmlClass{new}{2\,(0.5 - 0.425) = 0.15 \text{ each}} @@ the same sag score
+  </pre>
+  <p data-pid="166e7c">The two curves cross. P’s lies below Q’s at the first household, they meet at the second, and P’s lies above at the third. The sag score adds the area between each curve and the even line, and the two areas happen to be equal.</p>
+  <p data-pid="6b843c">Crossing technique: <b>when two running-share curves cross, no single number ranks the two shares-out without choosing how much a gap at the bottom counts against a gap at the top, and different measures choose differently; when one curve lies nowhere below the other, every measure that never rises when money moves from a richer to a poorer household, keeping their order, ranks them alike.</b></p>
+  <p data-pid="dc0360">The rest of this page scores P and Q in four more ways, and watches which way each one leans.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·econ2.2.1</span><span class="ph understand">understand</span>Why can no single number rank two shares-out whose running-share curves cross, and when do all fair measures agree?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17econ23">
+  <h2 class="sthead"><span class="stno">17econ23</span>Shares at the Ends, and the Share to Move</h2>
+  <p data-pid="9fd02d">A report on a country often gives the share held by the richest fifth over the share held by the poorest fifth, or the share of the richest tenth over the share of the poorest four tenths. With four households, take the nearest: the richest quarter over the poorest quarter, and the richest quarter over the poorest half.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>measure</th><th>P</th><th>Q</th><th>leans worse</th></tr>
+    <tr><th>richest over poorest quarter</th><td>6/2 = 3</td><td>8/4 = 2</td><td>P</td></tr>
+    <tr><th>share of the richest quarter</th><td>0.3</td><td>0.4</td><td>Q</td></tr>
+    <tr><th>richest quarter over poorest half</th><td>0.3/0.4 = 0.75</td><td>0.4/0.4 = 1</td><td>Q</td></tr>
+    <tr><th>share to move</th><td>0.15</td><td>0.15</td><td>neither</td></tr>
+  </table></div>
+  <p data-pid="fee88f">From here on, the <i>share to move</i> is the share of the total that would have to pass from those above the average to those below it to make everyone equal. It is half the sum of the gaps between each household’s share of the income and its share of the households, the form of 15stat63.</p>
+  <pre class="lines" data-k="ember" data-label="the share to move">
+P:\ \tfrac12\big(0.15 + 3 \times 0.05\big) = 0.15 @@ shares 0.1, 0.3, 0.3, 0.3 against 0.25
+Q:\ \tfrac12\big(3 \times 0.05 + 0.15\big) = 0.15 @@ shares 0.2, 0.2, 0.2, 0.4
+\htmlClass{new}{\text{the widest gap below the even line}} @@ the same number
+  </pre>
+  <p data-pid="6264ea">Ends technique: <b>a ratio of the shares held at the top and at the bottom looks only at the ends, and changes with which ends are taken; the share to move, half the sum of the gaps between income shares and household shares, is the widest gap between the running-share curve and the even line, and ignores any change on one side of the average.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·econ2.3.1</span><span class="ph understand">understand</span>What does a ratio of shares at the ends look at, what does the share to move measure, and what can each miss?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17econ24">
+  <h2 class="sthead"><span class="stno">17econ24</span>Averages of Logs</h2>
+  <p data-pid="2cf9b3">Take the log of each income against the mean, and average. A household far below the mean has a large log of the mean over its income; one far above contributes less, because ln flattens (17b3). From here on, the <i>log gap score</i> is the mean of ln(mean over income).</p>
+  <pre class="lines" data-k="ember" data-label="log gap scores, mean 5">
+P:\ \tfrac14\big(\ln 2.5 + 3\ln\tfrac56\big) \approx 0.092 @@ one household far below
+Q:\ \tfrac14\big(3\ln 1.25 + \ln\tfrac58\big) \approx 0.050 @@ one household far above
+\text{geometric mean} = \bar x\,e^{-\text{score}} @@ log of a product (17c1)
+\htmlClass{new}{P:\ 1 - \tfrac{4.56}{5} \approx 0.088,\ \ Q:\ 0.049} @@ one less geometric over mean
+  </pre>
+  <p data-pid="495a47">From here on, the <i>even-income shortfall</i> is one minus the geometric mean over the mean: the share of the total a town could give up, if shared evenly, and leave its households as well off on the log ruler. Both log scores call P about twice as unequal as Q, where the sag score called them level.</p>
+  <p data-pid="ae7ef7">A second log score weighs each household by its share of the income: the mean of (income over mean) times ln(income over mean). It gives P 0.072 and Q 0.054: still P worse, but closer, since it counts the top more than the log gap score does. Using 1 over the income in place of its log, one minus the harmonic mean over the mean, counts the bottom even more: P 0.2, Q 0.086.</p>
+  <p data-pid="d5bc15">Log-average technique: <b>the mean of ln(mean over income), and one minus the geometric mean over the mean, score inequality by averages of logs; they count a shortfall near the bottom far more than the same gap near the top, and need every income above zero.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·econ2.4.1</span><span class="ph understand">understand</span>Why do scores built from averages of logs weigh the bottom of a list more than the top, and what must be true of every income for them to work?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17econ25">
+  <h2 class="sthead"><span class="stno">17econ25</span>Counting the Poor, and How Poor</h2>
+  <p data-pid="015891">A village has eight households with adjusted incomes 4, 7, 9, 12, 15, 18, 20 and 35 thousand, and a poverty line of 10. From here on, a household’s <i>shortfall</i> is how far it falls below the line, as a share of the line, and zero for those at or above it.</p>
+  <pre class="lines" data-k="ember" data-label="three counts of poverty, line 10">
+\tfrac38 = 0.375 @@ share below the line
+\tfrac18\,(0.6 + 0.3 + 0.1) = 0.125 @@ mean shortfall
+\htmlClass{new}{\tfrac18\,(0.36 + 0.09 + 0.01) = 0.0575} @@ mean squared shortfall
+  </pre>
+  <p data-pid="a58999">Now move 1 thousand from the household at 9 to the one at 4. The share below the line and the mean shortfall do not change; the mean squared shortfall falls to 0.0475. Move it the other way instead, from 4 to 9: the household at 9 reaches the line and the share below falls to two eighths, though the poorest got poorer. The mean squared shortfall rises to 0.0725.</p>
+  <p data-pid="547005">Poverty technique: <b>the mean of the shortfalls, each raised to a power, counts poverty: power zero gives the share below the line, power one the mean depth, power two weighs the deepest shortfalls most; only the last rises whenever money moves from a poorer household below the line to a less poor one.</b> A share below the line alone can be lowered by helping those just under it and no one else.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·econ2.5.1</span><span class="ph understand">understand</span>What does each power of the shortfall count, and why can the share below the line fall while the poorest grow poorer?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17econ26">
+  <h2 class="sthead"><span class="stno">17econ26</span>Several Scores Joined by a Geometric Mean</h2>
+  <p data-pid="97c028">A district is scored on years of life, schooling and income, each set on a scale from 0 to 1 between a floor and a ceiling. Income is scaled on the log ruler, since each doubling counts alike: with a floor of 100 dollars and a ceiling of 75,000, an income of 5,000 scores ln 50 over ln 750.</p>
+  <pre class="lines" data-k="ember" data-label="income scaled on the log ruler">
+\tfrac{\ln 5000 - \ln 100}{\ln 75000 - \ln 100} @@ log of a quotient (17c2)
+= \tfrac{\ln 50}{\ln 750} \approx \tfrac{3.91}{6.62} \approx 0.59 @@ 
+  </pre>
+  <p data-pid="b3f354">The hill district scores 0.9, 0.9 and 0.3; the river district 0.7, 0.7 and 0.7. Their plain means are both 0.7. From here on, the <i>balanced score</i> is the geometric mean of the three.</p>
+  <pre class="lines" data-k="ember" data-label="two districts">
+\text{hill: } (0.9 \cdot 0.9 \cdot 0.3)^{1/3} \approx 0.62 @@ cube root (8f)
+\text{river: } (0.7^3)^{1/3} = 0.7 @@ 
+\htmlClass{new}{\ln G = \tfrac13\big(\ln a + \ln b + \ln c\big)} @@ each score’s factor counts alike
+  </pre>
+  <p data-pid="d2ee52">Composite technique: <b>scale each part from 0 to 1 between a floor and a ceiling, scale income by its log, and join the parts by their geometric mean; a shortfall in one part is not fully made up by plenty in another, and raising any one part by a given factor raises the whole by that factor’s root, its cube root when there are three parts.</b> Each part can first be cut by its own even-income shortfall from footing 4, so the joined score also counts how unevenly each part is shared.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·econ2.6.1</span><span class="ph understand">understand</span>Why is a joined score taken as a geometric mean rather than a plain mean, and why is income scaled by its log?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17econ27">
+  <h2 class="sthead"><span class="stno">17econ27</span>Moves to Watch Out For</h2>
+  <p data-pid="cb5d6a">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{divide household income by its members}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; sharing a home costs less per person; use a size weight and state it (17econ21)
+\text{same sag score, so equally unequal}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the running-share curves can cross, and other measures then disagree (17econ22)
+\text{ends ratio and top share always agree}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; one looks at the bottom end too, and they can rank two towns oppositely (17econ23)
+\text{log score of a list with a zero income}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; ln of a zero is not defined; log scores need every income above zero (17econ24)
+\text{fewer below the line, so poverty fell}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the share below ignores depth; the poorest may be poorer (17econ25)
+\text{join the three scores by a plain mean}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; plenty in one part then hides a shortfall in another (17econ26)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·econ2.7.1</span><span class="ph understand">understand</span>Which move above trusts one number to rank two shares-out whose running-share curves cross, and which footing shows why it cannot?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·econ2.8.1</span><span class="tagq">do</span>Take the incomes, or pocket money, of a few households or friends you can ask, adjust them by a size weight, and work out the sag score, an ends ratio and the log gap score.</div>
+  <div class="chq"><span class="chid">17·econ2.8.2</span><span class="tagq">make</span>Make up two towns with the same total and the same ends ratio but different log gap scores.</div>
+  <div class="chq"><span class="chid">17·econ2.8.3</span><span class="tagq">converse</span>When one running-share curve lies nowhere below another, every fair measure agrees. Decide whether all the measures on this page agreeing means one curve lies nowhere below the other, and give a reason or a case.</div>
+  <div class="chq"><span class="chid">17·econ2.8.4</span><span class="tagq">edge</span>Say what each measure on this page gives when every household has the same income, and what each does when one household has all of it.</div>
+  <div class="chq"><span class="chid">17·econ2.8.5</span><span class="tagq">open</span>Different size weights are in use, and none is agreed to be right. Say what you would measure about households’ spending to decide how much a second adult or a child adds to what a household needs.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17econ.html">← 17·econ · what do growth rates say about towns and countries?</a><a href="r17econ3.html">17·econ3 · how much cash should you keep in hand? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="b9e3ee">The size weight is an <b>equivalence scale</b>, and the weights 1, 0.5 and 0.3 the <b>modified OECD scale</b>; the square root of the size is the <b>square root scale</b>, and adjusted income <b>equivalised household income</b>. Each person’s own income is <b>total personal income</b>. The running-share curve is the <b>Lorenz curve</b> and the sag score the <b>Gini coefficient</b>; one curve nowhere below another is <b>Lorenz dominance</b>, and the money-moving rule the <b>Pigou-Dalton principle of transfers</b>. The fifths ratio is the <b>quintile share ratio</b> (S80/S20), the tenth over four tenths the <b>Palma ratio</b>, and the share to move the <b>Hoover index</b> (Robin Hood index). The log gap score is the <b>mean log deviation</b> (Theil L), the share-weighted score the <b>Theil index</b> (Theil T), and the even-income shortfall the <b>Atkinson index</b> with inequality aversion one; with the harmonic mean, aversion two. The powers of the shortfall are the <b>Foster-Greer-Thorbecke</b> measures: the <b>headcount ratio</b>, the <b>poverty gap index</b> and the <b>squared poverty gap</b>. The balanced score is a <b>composite index</b>, as in the <b>Human Development Index</b>, and the version cut by each part’s shortfall the <b>inequality-adjusted HDI</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="b937dd">Max Lorenz drew his curve in 1905 and Corrado Gini gave his coefficient in 1912. Edgar Hoover used his index in 1936. Henri Theil built his indices from information measures in 1967. Anthony Atkinson gave his index, and the link between Lorenz dominance and fair measures, in 1970. James Foster, Joel Greer and Erik Thorbecke published their family of poverty measures in 1984. José Gabriel Palma pointed out the steadiness of the middle shares in 2006, and Alex Cobham and Andy Sumner named the Palma ratio in 2013. The United Nations Development Programme began the Human Development Index in 1990 and moved to the geometric mean, with the income floor of 100 and ceiling of 75,000 dollars, in 2010.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

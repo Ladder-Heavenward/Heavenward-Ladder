@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>21·mech6 · Why Does a Shallow Cable Pull So Hard?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r21mech5.html">← 21·mech5 how can pivots make a point run straight?</a><a href="r21mech7.html">next: 21·mech7 how do engine cycles compare? →</a></p>
+  <div class="tags"><span class="tag mech">21·mech6 · mechanical engineering</span></div>
+  <h1>Why Does a Shallow Cable Pull So Hard?</h1>
+  <p data-pid="5d9dcf">Why does a shallow cable pull so hard? A rope that holds a load straight up carries the load. Lead the same rope off at a low angle and only a small part of its pull lifts; the rest pulls sideways, and the rope must pull far harder to lift as much. This page traces the pulls in a hauling rope with 12phys12’s strands, splits each slanted pull into a lifting part and a sideways part with 21phys1’s cos and sin, and follows that one split through a sling, a pair of lifting legs and a crane’s chart, a climbing cam that holds by its angle with 21phys2’s grip and 17f’s exponential, the stays of a bridge, and the guys of a mast.</p>
+  <p class="gesture" data-pid="c68fed">At every knot, pulley or joint, the pulls add to nothing (18strc4). Split each slanted pull into its part along the job and its part across. The part along is the pull times the sine of a shallow angle, so as the angle closes, the pull must grow as one over that sine. Find the angle first; it tells you how hard everything else must pull.</p>
+</header>
+
+<section class="class step" data-step="21mech61">
+  <h2 class="sthead"><span class="stno">21mech61</span>Tracing the Pulls in a Haul</h2>
+  <p data-pid="ff6112">Claire must drag a loaded cart up a short ramp with one rope, an anchor at the top, two pulleys and a grab knot that slides one way along the rope and locks the other. The rope runs from the cart up to a pulley at the anchor, back down to a pulley gripped onto the cart’s strand by the grab knot, and back up to her hands.</p>
+  <p data-pid="542ec3">A pulley that turns freely passes the same pull from one side of the rope to the other (12phys12). So write T on the strand in her hands and carry it along the rope: every strand of the one rope carries T. The pulley on the grab knot has two strands pulling it, 2T, and the cart’s strand carries T of its own.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one rope, pull T in the hands">
+\text{cart’s strand: } T + 2T = 3T @@ a single moving pulley
+\text{add a second anchor pulley and grab} @@ same rope, on round
+\htmlClass{new}{T + 2T + 2T = 5T} @@ two moving pulleys
+  </pre>
+  <p data-pid="26ca90">From here on, a <i>haul</i> is a rope system whose advantage is found by tracing pulls. Tracing technique: <b>write the hand’s pull on its strand; carry it unchanged round every free pulley; at each grab or moving pulley, add the pulls of all the strands that meet it; the advantage is the total on the load over the hand’s pull, and the hand moves that many times as far.</b> Friction at each pulley takes a share, and a loop tied in the rope used in place of a pulley takes far more.</p>
+  <p data-pid="c82ed3">Twisting a doubled rope with a stick is a haul with no pulleys. With the strands a distance ρ from the twist’s middle and n turns in a length ℓ of strand, the loop’s length is √(ℓ² − (2πρn)²) (18a4). The first turns barely shorten it, so by the price of distance (12phys8) the pull they give is huge; each later turn shortens it more, and gives less.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·mech6.1.1</span><span class="ph understand">understand</span>How is the advantage of a rope haul found by tracing pulls, and what does it cost in rope?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21mech62">
+  <h2 class="sthead"><span class="stno">21mech62</span>A Sling Flattened</h2>
+  <p data-pid="20a7cd">Terry lifts a stone trough weighing 4000 N on a crane hook with a sling of two legs, one to each end. With the legs steep, each carries about half the trough. With the hook low and the legs spread wide, each leg carries far more than the whole trough.</p>
+  <p data-pid="dfec29">At the hook the pulls add to nothing (18strc4). Each leg, at angle θ above level, pulls up by T sin θ and inward by T cos θ (21phys1). The two inward parts cancel; the two upward parts carry the trough.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two legs at θ above level, load W">
+2T\sin\theta = W @@ up parts carry the load
+\htmlClass{new}{T = \tfrac{W}{2\sin\theta}} @@ each leg
+60^\circ: 0.58W,\ \ 30^\circ: W,\ \ 15^\circ: 1.93W @@ W = 4000 N: 2309, 4000, 7727
+\text{squeeze on the load: } T\cos\theta \text{ each way} @@ the parts that cancel
+  </pre>
+  <p data-pid="bb57d2">From here on, a <i>leg’s angle</i> is its angle above level. Sling technique: <b>each leg of a two-leg sling carries the load over twice the sine of its angle, so it passes the whole load at 30° and grows without bound as the legs flatten; meanwhile its level part squeezes the load inward.</b> A leg’s rated limit must cover this pull, not half the load, so slings are rated by leg angle, and low angles are refused.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·mech6.2.1</span><span class="ph understand">understand</span>Why does each leg of a sling carry more as the legs spread, and what does the level part of its pull do?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21mech63">
+  <h2 class="sthead"><span class="stno">21mech63</span>Legs, Poles and a Crane’s Chart</h2>
+  <p data-pid="ea02dd">Jean raises a heavy beam with a pair of lifting legs: two poles lashed at the top, feet apart, leaning 15° forward from upright over the beam. A guy rope runs from the top back to an anchor, at 45° below level. The beam hangs from the top.</p>
+  <p data-pid="88a065">Three pushes meet at the top: the load W straight down, the legs’ push P along the legs, and the guy’s pull T toward the anchor. They add to nothing; split them across and up (21phys1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: legs at β = 15° from upright, guy at γ = 45°">
+P\sin\beta = T\cos\gamma @@ across
+P\cos\beta = W + T\sin\gamma @@ up
+P = \tfrac{W}{\cos\beta - \sin\beta\tan\gamma} \approx 1.41W @@ 
+\htmlClass{new}{T \approx 0.52W} @@ the guy pulls half the load
+  </pre>
+  <p data-pid="3b0674">A crane tips about the edge of its outrigger feet. Take its own weight G acting a level distance g behind that edge, and a load W at reach R from its turning centre, with the edge e from the centre. It holds while the load’s turning effect about the edge is less than its own (12phys3).</p>
+  <pre class="lines" data-k="ember" data-label="this page: G = 400 kN at g = 3 m, e = 3 m">
+W(R - e) < Gg @@ turning effects about the edge
+R = 10:\ W < 171,\ \ R = 20:\ W < 70.6 @@ in kN
+\htmlClass{new}{\text{chart} = \text{a share of the tipping load}} @@ smaller at every reach
+  </pre>
+  <p data-pid="7d3a14">From here on, a <i>force triangle</i> is the three pushes at a joint, set end to end. Lifting-frame technique: <b>at the top of a pole or pair of legs, the load, the legs’ push and the guy’s pull add to nothing, so split them across and up and solve; a crane’s load limit at each reach is a share of the load whose turning effect about its tipping edge matches its own, so the limit falls as the reach grows.</b> At short reach the chart is set by the strength of the jib, not by tipping.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·mech6.3.1</span><span class="ph understand">understand</span>How are the push in a pair of lifting legs and the pull in its guy found, and why does a crane’s limit fall as its reach grows?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21mech64">
+  <h2 class="sthead"><span class="stno">21mech64</span>A Cam That Holds by Its Angle</h2>
+  <p data-pid="ef5627">Sarah climbs a crack in a rock face. She pushes a spring-loaded cam into it: curved lobes on an axle, sprung to open until they press on both walls. If she falls, her rope pulls the axle down, and the lobes turn to press harder. They hold in a narrow crack and a wide one, and the harder the pull, the harder they press.</p>
+  <p data-pid="bab254">Each lobe is pushed only at the axle and at the wall, so the wall’s push on it runs along the line from the touching point to the axle (18strc3). If that line makes angle α with the wall’s square line, the push has a part along the wall, its sine, and a part into it, its cosine. The lobe holds when tan α ≤ μ, whatever the load (21phys2).</p>
+  <pre class="lines" data-k="ember" data-label="this page: cam angle α, grip μ">
+\text{holds} \iff \tan\alpha \le \mu @@ the load cancels
+\text{squeeze on each wall} = \tfrac{L}{2\tan\alpha} @@ half the load along each wall
+\htmlClass{new}{\alpha = 14^\circ:\ \tan\alpha \approx 0.25,\ \text{squeeze} \approx 2L} @@ twice the pull
+  </pre>
+  <p data-pid="cce6d6">To hold the same in every crack, α must be the same wherever the lobe touches. The wall is touching the lobe there, so the angle between the reach and the lobe’s square line must be the same at every turn. By 21r3 that says r′/r = tan α at every θ, and 17f2 says only one curve does it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the lobe’s curve">
+\tfrac{r'}{r} = \tan\alpha @@ same angle at every reach
+\htmlClass{new}{r = r_0\,e^{\theta\tan\alpha}} @@ the only one (17f2)
+\text{quarter turn: } e^{0.25 \cdot \pi/2} \approx 1.48 @@ widths it covers
+  </pre>
+  <p data-pid="5081cf">From here on, the <i>cam angle</i> is the angle between a lobe’s line to the axle and the wall’s square line where it touches. Cam technique: <b>a lobe pushed only at its axle and the wall holds whatever the load when the tangent of its cam angle is at most the grip; cut as an equal-angle spiral, r = r₀e^{θ tan α}, it keeps that angle at every crack width.</b> A tapered block wedged where a crack narrows holds by its shape, not its grip; a single curved cam whose sling runs over one edge turns itself into the rock the same way.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·mech6.4.1</span><span class="ph understand">understand</span>Why does a cam lobe hold whatever the load once its angle is small enough, and why must its curve be an equal-angle spiral?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21mech65">
+  <h2 class="sthead"><span class="stno">21mech65</span>Stays on a Bridge</h2>
+  <p data-pid="422e7d">Claire walks across a footbridge whose deck hangs from straight cables running down from one tower. Each cable lifts a stretch of deck, but it reaches the deck on a slant, so it also pushes the deck toward the tower. Near the tower the cables are steep; out at the far end they are shallow.</p>
+  <p data-pid="b8988e">Split each stay’s pull T at the deck: up by T sin θ, which must carry its stretch W, and along the deck toward the tower by T cos θ (21phys1). The deck is squeezed by each stay between that stay and the tower, so the squeezes add up toward the tower.</p>
+  <pre class="lines" data-k="ember" data-label="this page: tower 40 m, stays to 20, 40, 60, 80 m, W = 500 kN">
+T = \tfrac{W}{\sin\theta},\ \ \text{squeeze} = \tfrac{W}{\tan\theta} = \tfrac{Wx}{h} @@ tan θ = h/x
+T:\ 559,\ 707,\ 901,\ 1118 @@ shallow stays pull hardest
+\text{squeeze}:\ 250,\ 500,\ 750,\ 1000 @@ 
+\htmlClass{new}{\text{at the tower: } 2500 \text{ kN}} @@ the loads’ turning effect over h
+  </pre>
+  <p data-pid="e19eb7">From here on, a <i>stay</i> is a straight cable from a tower to a deck. Stay technique: <b>each stay carries its stretch of deck over the sine of its angle, and squeezes the deck by that load over the tangent, which adds up toward the tower; for stays all from the tower’s top, the squeeze at the tower is the deck loads’ turning effect about the tower’s foot over its height.</b></p>
+  <p data-pid="804bfa">Stays all from the top, a fan, are steep on average and need least cable. Parallel stays, a harp, all share one angle, so the squeeze grows evenly, but they pull at many heights and bend the tower. The stays’ level pull on the tower is balanced by stays on its far side, or by a tower leaning back whose own weight gives the same turning effect about its foot (12phys3). A low tower with shallow stays squeezes the deck hard, so the deck carries load as a girder squeezed in advance (16strc35).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·mech6.5.1</span><span class="ph understand">understand</span>Why does each bridge stay squeeze the deck toward the tower, and how do the squeezes add up?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21mech66">
+  <h2 class="sthead"><span class="stno">21mech66</span>Guys on a Mast</h2>
+  <p data-pid="f24980">Jean’s radio mast stands 60 m tall on a small base and is held by guy ropes at three levels, three guys at each level, spread evenly round. The wind pushes on the mast, and the guys on the windward side take the push. Each guy runs to the ground at 45°.</p>
+  <p data-pid="031d50">At one guy level, take the wind’s push there, P. A guy at θ above level pulls the mast toward its anchor: its level part T cos θ holds the push, and its upright part T sin θ pulls the mast down into its base (21phys1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: one guy in the wind’s plane, θ = 45°">
+T\cos\theta = P \Rightarrow T = \tfrac{P}{\cos\theta} @@ level parts
+\text{down the mast: } T\sin\theta = P\tan\theta @@ upright part
+P = 10 \text{ kN}:\ T \approx 14.1,\ \text{down } 10 @@ 
+\htmlClass{new}{\text{wind between two guys: } 2T_h\cos 60^\circ = P} @@ each guy’s level part is P
+  </pre>
+  <p data-pid="c12761">From here on, a <i>guy level</i> is a height where guys hold the mast. Guy technique: <b>at each guy level, the guys’ level parts hold the wind’s push there, so a guy at angle θ pulls P over cos θ and adds P tan θ to the squeeze down the mast; steeper guys pull the mast down harder, shallower ones need more rope and ground.</b> Guys are also tightened in advance, which adds squeeze even in still air.</p>
+  <p data-pid="7f8069">Between guy levels the mast is a squeezed strut. A slender strut bows out sideways long before its metal is crushed, and the squeeze it can bear falls as the square of the span between supports; the formula comes from a bow whose second slope follows its own shape, which rung 24 carries. That is why tall masts have many guy levels. Some towers stand alone at the bottom and are guyed only near the top; some masts are themselves the aerial, standing on an insulator, with insulators set into the guys.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·mech6.6.1</span><span class="ph understand">understand</span>How do a mast’s guys share the wind’s push, and what does each guy add to the squeeze down the mast?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21mech67">
+  <h2 class="sthead"><span class="stno">21mech67</span>Moves to Watch Out For</h2>
+  <p data-pid="befc29">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{count the pulleys for the advantage}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; add the pulls on the load by tracing strands (21mech61)
+\text{spread the sling: each leg carries less}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; each leg carries W/(2 sin θ), more as it flattens (21mech62)
+\text{a guy holds the push } P \text{ with a pull } P\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it pulls P/cos θ and squeezes the mast by P tan θ (21mech66)
+\text{heavier fall, the cam slips}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; tan α ≤ μ holds whatever the load (21mech64)
+\text{stay squeeze is greatest at the far end}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the squeezes add toward the tower (21mech65)
+\text{crane chart: limit at the tipping load}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the chart keeps only a share of it, and the jib’s strength rules at short reach (21mech63)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·mech6.7.1</span><span class="ph understand">understand</span>Which move above forgets that a slanted pull has a sideways part, and what does that part do in the footing it cites?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">21·mech6.8.1</span><span class="tagq">do</span>Rig a haul from one rope and two pulleys, trace its pulls, then measure the pull needed with a spring balance and find what share friction took.</div>
+  <div class="chq"><span class="chid">21·mech6.8.2</span><span class="tagq">make</span>Design a sling and hook height for a load whose lifting points are a given distance apart, so that no leg carries more than its rated limit.</div>
+  <div class="chq"><span class="chid">21·mech6.8.3</span><span class="tagq">converse</span>A lobe cut as an equal-angle spiral holds the same in every crack. Decide whether a lobe that holds the same in every crack must be cut as an equal-angle spiral, and give a reason.</div>
+  <div class="chq"><span class="chid">21·mech6.8.4</span><span class="tagq">edge</span>Say what happens to the pull in a cable holding a load at its middle as the cable is pulled straighter, and whether it can ever be pulled perfectly straight.</div>
+  <div class="chq"><span class="chid">21·mech6.8.5</span><span class="tagq">open</span>Stays, guys and slings all pull hardest when shallow, yet shallow layouts save height. Choose one of them and try to find the angle that makes the least total of material for the job, saying what you would count as material and how you would be sure the angle is best.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r21mech5.html">← 21·mech5 · how can pivots make a point run straight?</a><a href="r21mech7.html">21·mech7 · how do engine cycles compare? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="6ff4fa">A haul is a <b>mechanical advantage system</b>; the three-to-one with a grab knot is a <b>Z-drag</b>, the grab knot a <b>prusik</b> or other <b>friction hitch</b>, and a loop in the rope used as a pulley a <b>trucker’s hitch</b>. A twisted loop tightened with a stick is a <b>Spanish windlass</b>. A sling’s rated limit is its <b>working load limit</b>, and the leg-angle rule the <b>sling angle factor</b>. A single guyed pole for lifting is a <b>gin pole</b>, a pair of lashed legs <b>shear legs</b> (or sheers), and the crane’s limits by reach a <b>load chart</b>; the edge it tips about is the <b>tipping line</b>. The climbing cam is a <b>spring-loaded camming device</b>, its curve a <b>logarithmic spiral</b>, and the cam angle the <b>camming angle</b>; the tapered block is a <b>nut</b> or <b>chock</b>, the six-sided one a <b>hex</b>, and the single cam with a sling a <b>Tricam</b>. A bridge hung from stays is a <b>cable-stayed bridge</b>; its layouts are <b>fan</b> and <b>harp</b>, the leaning tower with no back stays a <b>cantilever spar</b> or <b>side-spar</b>, and the low-towered kind an <b>extradosed bridge</b>; a suspension bridge whose cable is tied into its deck is <b>self-anchored</b>. A mast held by guys is a <b>guyed mast</b>; a tower standing alone below and guyed above is a <b>partially guyed</b> or <b>additionally guyed tower</b>, and a mast that is itself the aerial a <b>mast radiator</b>. The strut’s sideways bowing is <b>buckling</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="2ef12e">The equal-angle spiral was studied by René Descartes in 1638 and named the marvellous spiral by Jacob Bernoulli. Ray Jardine designed the spring-loaded cam, sold from 1978, and Greg Lowe the Tricam in the early 1980s. Fausto Veranzio drew a bridge hung from straight stays in 1595; the first large modern cable-stayed bridge opened at Strömsund in Sweden in 1955. Christian Menn’s Ganter Bridge (1980) led to the extradosed form, named by Jacques Mathivat in 1988. Shear legs and gin poles were used to raise masts and stones long before any of these were written about.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

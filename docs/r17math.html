@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·math · How Many Games of Chess Could There Be?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17logi3.html">← 17·logi3 how do you forecast sales that rise and fall with the seasons?</a><a href="r17math2.html">next: 17·math2 what other ways can you add up a curve? →</a></p>
+  <div class="tags"><span class="tag math">17·math · mathematics</span></div>
+  <h1>How Many Games of Chess Could There Be?</h1>
+  <p data-pid="b23daf">How many games of chess could there be? A player has some thirty-odd legal moves at a typical turn, and a game runs to some eighty turns, so the count is a power far too big to write out. Rung 17’s logs turn such powers into products a person can work out. This page sizes games by powers, compares guessing a word whole with keeping the best letter by letter, bounds the chance of an event that has never been seen, finds the longest run to expect in a list of coin tosses, reads a power law as a straight line on a chart of logs, and reads a product off three scales with a ruler.</p>
+  <p class="gesture" data-pid="65c9b1">Where choices come in stages, multiply them (4k6), and the count is a power. Take its log, and the power becomes a product; take the log of a power law, and it becomes a straight line. Then compare the sizes that matter by their logs instead of by the numbers themselves.</p>
+</header>
+
+<section class="class step" data-step="17math1">
+  <h2 class="sthead"><span class="stno">17math1</span>Counting Games by Powers</h2>
+  <p data-pid="5d1179">Joy and Mike play chess. At a typical turn the player to move has about 35 legal moves, and a typical game lasts about 40 moves each, 80 turns in all. If every turn offered 35 choices, choices in stages would multiply (4k6), and the games would number 35 to the power 80.</p>
+  <p data-pid="17d24f">From here on, a game’s <i>choice count</i> is the typical number of legal moves at a turn, and its <i>length</i> is its number of turns. No one can write 35 to the power 80 out, but its log to base 10 (17g4) is a product.</p>
+  <pre class="lines" data-k="ember" data-label="this page: chess, sized by logs">
+35^{80} = 10^{80 \log_{10} 35} @@ log of a power (17g)
+\log_{10} 35 \approx 1.544 @@ 
+80 \times 1.544 \approx 123.5 @@ 
+\htmlClass{new}{35^{80} \approx 10^{123}} @@ games, roughly
+  </pre>
+  <p data-pid="44cfc3">Count positions instead of games. Each of the 64 squares is empty or holds one of 12 kinds of piece, so there are at most 13 to the power 64 boards, about 10 to the power 71, and careful counts of the positions that can really arise come far lower still. Many games pass through the same positions, so games far outnumber positions.</p>
+  <p data-pid="cdadfa">Game-size technique: <b>estimate the number of games as the choice count to the power of the length, compare it with a count of positions, and use logs to turn the powers into products you can work out; the game count grows so fast with the length that no machine could list the games.</b> Noughts and crosses shows the same gap on a small scale.</p>
+  <pre class="lines" data-k="ember" data-label="this page: noughts and crosses">
+\text{orders of play: at most } 9! = 362880 @@ arrangements (4k11)
+\htmlClass{new}{\text{boards: at most } 3^9 = 19683} @@ each square empty, nought or cross
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·math.1.1</span><span class="ph understand">understand</span>How is the number of games of a board game estimated, and why do the games far outnumber the positions?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17math2">
+  <h2 class="sthead"><span class="stno">17math2</span>Keeping the Best, Letter by Letter</h2>
+  <p data-pid="4bbda7">Evita labels the faces of a die with six letters, A, E, M, R, S and T, and sets a target word, MATES. Rolling five letters at a time and hoping, she needs every letter right at once: one roll of five in 6 to the power 5, which is 7,776.</p>
+  <p data-pid="827862">Then she plays it another way. Each round she makes three copies of her current word; in each copy she rolls once to pick a place and once for a new letter there. She keeps whichever of the old word and its copies has the most letters right.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one run, a letter gained now and then">
+\text{S E M T A} @@ none right
+\text{S A M T A} \to \text{S A M T S} @@ one, then two
+\text{M A M T S} \to \text{M A T T S} @@ three, then four
+\htmlClass{new}{\text{M A T E S}} @@ five: the target
+  </pre>
+  <p data-pid="20c1b8">Guessing whole words needs all five letters right at once. Keeping the best needs each letter right once, one at a time, and a right letter is never lost, because the old word stays in the running. So the work for each letter adds to the work for the next, where blind guessing multiplies them.</p>
+<div class="eqline c6" data-tex="6^5 = 7776 \quad \text{against about} \quad 5 \times \text{a short search}"></div>
+  <p data-pid="4b6734">Keep-the-best technique: <b>when a target can be reached a piece at a time, and a change that helps is kept while one that harms is thrown away, the work grows roughly in proportion to the number of pieces; guessing every piece at once costs the number of options to the power of the number of pieces.</b> For a phrase of 28 places, each one of 27 symbols, blind guessing costs 27 to the power 28, about 10 to the power 40 by logs. The game has its target fixed in advance, which living things do not; it shows only how much keeping gains is worth. Making “roughly” exact is rung 30’s.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·math.2.1</span><span class="ph understand">understand</span>Why does keeping the best of each litter reach a target word so much faster than guessing whole words, and how do the two costs compare as powers?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17math3">
+  <h2 class="sthead"><span class="stno">17math3</span>None Seen in Many Tries</h2>
+  <p data-pid="79c9c8">Randy’s workshop tests 300 kettles from a new line, and none leaks. Can he say the line never leaks? No. He can say how often it is likely to leak at most.</p>
+  <p data-pid="f41805">From here on, until rung 30 gives it its full meaning, an outcome’s <i>chance</i> is the share of equally likely ways that give it. Say each kettle leaks with chance p, each kettle on its own. Then shares multiply as choices in stages do (4k6), and the chance that none of n kettles leaks is 1 less p, to the power n. 17a3’s log bound caps it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a cap on none in n">
+(1 - p)^n = e^{\,n \ln(1 - p)} @@ real powers (17g)
+\ln(1 - p) \le -p @@ log-bounds (17a3)
+(1 - p)^n \le e^{-pn} @@ exp rises (17e)
+p \ge 3/n:\ \ (1 - p)^n \le e^{-3} \approx 0.05 @@ 
+\htmlClass{new}{n = 300:\ \ p \text{ above } 1/100 \text{ unlikely}} @@ none seen in at most 1 run in 20
+  </pre>
+  <p data-pid="fe3ef6">If the leak rate were 1 in 100 or more, 300 kettles would all come through dry at most about one time in twenty. Randy takes 3 over 300, 1 in 100, as the most the rate is likely to be. He has a ceiling, not an estimate: the true rate may be far lower.</p>
+  <p data-pid="2ba9b4">None-seen technique: <b>if an event has not happened in n independent tries, its chance per try is unlikely to be above about 3/n, because the chance of seeing none is at most e to the power minus pn, and e to the power minus 3 is about one in twenty.</b> What “unlikely” means exactly, and why one in twenty is the usual line, are rung 30’s.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·math.3.1</span><span class="ph understand">understand</span>What can be said about the chance of an event that has not happened in many independent tries, and which log bound gives the ceiling?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17math4">
+  <h2 class="sthead"><span class="stno">17math4</span>The Longest Run in a List of Tosses</h2>
+  <p data-pid="59a45c">Sarah asks Terry either to toss a coin 100 times and write down the results, or to make up a list of 100; she will say which he did. People who make lists up switch faces too often: they avoid runs of five or six heads, which look too orderly to be chance.</p>
+  <p data-pid="68ca4d">A run of k heads starting at a given place turns up in a share 1 over 2 to the power k of all lists, since the other places are free (4k6). There are about n places to start. When n over 2 to the power k is well above 1, runs that long are common; when it is well below 1, they are rare. The line between is where they are equal.</p>
+  <pre class="lines" data-k="ember" data-label="this page: where long runs stop">
+\tfrac{n}{2^k} = 1 \iff k = \log_2 n @@ log to base 2 (17g4)
+\log_2 100 = \tfrac{\ln 100}{\ln 2} \approx 6.6 @@ change of base (17h1)
+\htmlClass{new}{\text{a real list: a run of about } 6} @@ made-up lists usually stop shorter
+  </pre>
+  <p data-pid="f2fd20">Longest-run technique: <b>in n fair tosses the longest run of one face is about log₂ n, give or take a little; a list whose longest run falls well short of that was probably made up, and a streak of about that length is what chance alone produces.</b> Doubling the tosses lengthens the longest run to expect by only one.</p>
+  <p data-pid="0bd376">The same count tempers streaks. A player who scores on half her tries, and scores six in a row over a hundred tries, has done what chance alone does. Seeing a pattern in such a streak has an accepted name, given in the cellar; whether real streaks of skill exist is still argued, and this footing does not settle it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·math.4.1</span><span class="ph understand">understand</span>About how long is the longest run in a list of fair tosses, and how does that help tell a made-up list from a real one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17math5">
+  <h2 class="sthead"><span class="stno">17math5</span>A Straight Line on a Chart of Logs</h2>
+  <p data-pid="af5db3">Evita weighs museum skins of three related bird species, a female and a male of each, and rounds the weights for the working. In each, the male is heavier. Is the male’s edge the same share in every species, or does it grow with size?</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>species</th><th>female, g</th><th>male, g</th><th>male over female</th></tr>
+    <tr><th>small</th><td>100</td><td>110</td><td>1.1</td></tr>
+    <tr><th>middle</th><td>400</td><td>520</td><td>1.3</td></tr>
+    <tr><th>large</th><td>1,600</td><td>2,400</td><td>1.5</td></tr>
+  </table></div>
+  <p data-pid="418b9a">Suppose the male’s weight m goes as the female’s weight f to some power s, times a constant c. The log of a product and of a power (17c) turn that into a straight line in ln f and ln m, with slope s. Two species give the slope as rise over run (13a1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the smallest and largest species">
+m = c\,f^{\,s} \iff \ln m = \ln c + s \ln f @@ log of a product, of a power (17c)
+(\ln f, \ln m):\ (4.61,\ 4.70),\ (7.38,\ 7.78) @@ 
+\text{slope} = \tfrac{7.78 - 4.70}{7.38 - 4.61} \approx 1.11 @@ rise over run
+\htmlClass{new}{s \gt 1} @@ the male’s edge grows with size
+  </pre>
+  <p data-pid="ce24af">Slope 1 means male over female is the same in every species, since then ln m less ln f is the fixed number ln c. A slope above 1 means the ratio grows with size, and below 1 that it shrinks. Log-chart technique: <b>to see whether one size grows in proportion to another across a group, plot the log of one against the log of the other; a straight line of slope s means the first goes as the second to the power s, and the slope against 1 says whether their ratio grows, stays or shrinks with size.</b></p>
+  <p data-pid="36ad1a">A chart whose axes are marked 1, 10, 100, 1,000 at equal steps is the same chart with the logs done for you: each mark sits at its log, as on 17h5’s rulers. Fitting a line through many scattered points instead of two is rung 30’s.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·math.5.1</span><span class="ph understand">understand</span>Why does a power law become a straight line on a chart of logs, and what does a slope above one say about the ratio of the two sizes?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17math6">
+  <h2 class="sthead"><span class="stno">17math6</span>A Ruler Across Three Scales</h2>
+  <p data-pid="1d7da9">Jean plans walks, and distance is speed times time. She draws three upright scales side by side, equally spaced: speed on the left, time on the right, distance in the middle. She lays a ruler from her speed to her time, and reads the distance where it crosses the middle scale.</p>
+  <p data-pid="a6f80b">How the marks go. On the outer scales a number x sits at height log x, as on 17h5’s rulers. A straight line rises evenly, so its height midway is the average of its heights at the two ends.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why the middle reads the product">
+\text{left: } a \text{ at height } \log a @@ 
+\text{right: } b \text{ at height } \log b @@ 
+\text{middle: } \tfrac12(\log a + \log b) = \tfrac12 \log(ab) @@ log of a product (17c)
+\htmlClass{new}{\text{mark } c \text{ at height } \tfrac12 \log c} @@ then the ruler reads c = ab
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: 4 km an hour for 3 hours">
+\tfrac12(\log 4 + \log 3) \approx \tfrac12(0.602 + 0.477) @@ heights at the ends
+\htmlClass{new}{\approx 0.540 \approx \tfrac12 \log 12} @@ the ruler crosses 12 km
+  </pre>
+  <p data-pid="323cb4">Three-scale technique: <b>to read c = a × b with a ruler, mark a and b on two parallel scales at heights log a and log b, and c on a scale midway between them at height half of log c; a straight edge through a and b crosses the middle scale at c.</b> Any formula that logs turn into a sum works the same way; with other spacings and units the middle scale moves off centre.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·math.6.1</span><span class="ph understand">understand</span>How are the three scales of a ruler chart for a product marked, and why does a straight edge through two of them cross the third at the answer?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17math7">
+  <h2 class="sthead"><span class="stno">17math7</span>Moves to Watch Out For</h2>
+  <p data-pid="fdd177">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+35 \times 80 \text{ games}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; choices in stages multiply: the count is a power, not a product (17math1)
+\text{guess whole words until one fits}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but costs a power; keeping the best costs about a multiple (17math2)
+\text{none seen, so the chance is } 0\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; none in n tries only puts the chance below about 3/n (17math3)
+\text{six heads in a row, so the coin is biased}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; in about a hundred tosses chance alone gives a run near log₂ of the count (17math4)
+\text{slope of raw weights gives the power}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only on a chart of logs is the slope the power (17math5)
+\text{middle scale marked at } \log c\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the middle height is the average of the ends: mark c at half its log (17math6)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·math.7.1</span><span class="ph understand">understand</span>Which move above treats “none seen” as “never happens”, and what does the bound allow instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·math.8.1</span><span class="tagq">do</span>Estimate the number of games of a board game you know from its choice count and length, and compare it with a bound on its positions, both written as powers of ten.</div>
+  <div class="chq"><span class="chid">17·math.8.2</span><span class="tagq">make</span>Play the keep-the-best game by hand with a die on a short target word of your own, and compare the rounds it took with the number of tries blind guessing would need.</div>
+  <div class="chq"><span class="chid">17·math.8.3</span><span class="tagq">converse</span>A straight line on a chart of logs says one size goes as a power of another. Decide whether points that bend on a chart of logs can still come from a power law, and say what could cause the bend.</div>
+  <div class="chq"><span class="chid">17·math.8.4</span><span class="tagq">edge</span>Say what the none-seen bound gives when there have been only a handful of tries, and why the ceiling is then of little use.</div>
+  <div class="chq"><span class="chid">17·math.8.5</span><span class="tagq">open</span>Whether players in a sport have real runs of skill, beyond what chance gives, is still argued. Say what records you would want, and which count from this page you would compare them with.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17logi3.html">← 17·logi3 · how do you forecast sales that rise and fall with the seasons?</a><a href="r17math2.html">17·math2 · what other ways can you add up a curve? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="dd50a6">The choice count is the <b>branching factor</b>, the number of games is the <b>game-tree complexity</b> and the number of positions the <b>state-space complexity</b>; the chess estimate is the <b>Shannon number</b>, and the fast growth of such counts is <b>combinatorial explosion</b>. Keeping the best is <b>cumulative selection</b>, and the letter game is the <b>weasel program</b>. The none-seen bound is the <b>rule of three</b> in statistics, a 95% upper bound. The longest run near log₂ n is the <b>Erdős-Rényi law</b> of the longest run; seeing patterns in chance streaks is the <b>clustering illusion</b>, and belief in streaks of skill is the <b>hot hand</b>. A size that goes as a power of another is <b>allometry</b>, the chart is a <b>log-log plot</b>, and the bird pattern is <b>Rensch’s rule</b> about <b>sexual size dimorphism</b>. The ruler chart is a <b>nomogram</b> or <b>alignment chart</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="ee5a69">Claude Shannon estimated chess at about 10 to the power 120 games in 1950, in “Programming a Computer for Playing Chess”. Richard Dawkins gave the weasel program in <i>The Blind Watchmaker</i> in 1986. James Hanley and Abby Lippman-Hand set out the rule of three in 1983. Paul Erdős and Alfréd Rényi proved the law of the longest run in 1970, and Mark Schilling wrote it up for students in 1990. Thomas Gilovich, Robert Vallone and Amos Tversky argued in 1985 that streaks of skill in basketball were an illusion; Joshua Miller and Adam Sanjurjo found in 2018 a counting slip in that study, and the question is open again. Bernhard Rensch described the bird and mammal pattern in 1950. Léon Lalanne drew charts of this kind in the 1840s, and Maurice d’Ocagne named them nomograms in the 1890s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

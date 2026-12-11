@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>18·comp2 · How Does a Screen Turn Lines Into Dots?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r18comp.html">← 18·comp how do you number the cells of a map?</a><a href="r18econ2.html">next: 18·econ2 what do elasticities predict? →</a></p>
+  <div class="tags"><span class="tag comp">18·comp2 · computing</span></div>
+  <h1>How Does a Screen Turn Lines Into Dots?</h1>
+  <p data-pid="0848e4">How does a screen turn lines into dots? A screen is a grid of tiny dots, each lit or not, and a drawing program holds its pictures as lines, circles and many-cornered shapes. Something must choose which dots to light, fill the inside of each shape, cut away what lies outside the window, and enlarge a small picture without blurring it. This page steps along a line and round a circle with whole-number error counts, softens a line’s edge, fills a shape row by row with 18c’s crossing lines and spreads colour from a seed, cuts lines and shapes to a window with 18a5’s part of the way and 18g2’s sides of a line, cuts one shape by another, and enlarges small pictures by rules that look at each dot’s neighbours.</p>
+  <p class="gesture" data-pid="96e4ca">Step one dot at a time, and keep a whole-number count of how far the true curve has drifted from the dot; step sideways when the count passes half a dot. To fill, pair up the crossings on each row. To cut, test each end against each edge of the window, and where an edge is crossed, find the crossing part of the way along.</p>
+</header>
+
+<section class="class step" data-step="18comp21">
+  <h2 class="sthead"><span class="stno">18comp21</span>Stepping Along a Line, Carrying the Error</h2>
+  <p data-pid="a9e13c">Sarah’s drawing program must light the dots of a line from dot (0, 0) to dot (8, 3). The line climbs 3 rows over 8 columns. In each column it lights one dot, the one in the row nearest the true line.</p>
+  <p data-pid="5f1284">One way: add 3⁄8 to the height at each column and round. That needs fractions, and 8comp2 showed that a machine keeps most fractions only roughly; on a long line the small errors add up. Instead, from here on, the <i>error count</i> is the true height less the lit row, times 16, twice the columns. It is always a whole number: each column adds 6, twice the rows climbed, and stepping up a row takes 16 away.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>column</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr>
+    <tr><th>error count after adding 6</th><td>6</td><td>12</td><td>2</td><td>8</td><td>14</td><td>4</td><td>10</td><td>0</td></tr>
+    <tr><th>more than 8, so step up?</th><td>no</td><td>yes</td><td>no</td><td>no</td><td>yes</td><td>no</td><td>yes</td><td>no</td></tr>
+    <tr><th>lit row</th><td>0</td><td>1</td><td>1</td><td>1</td><td>2</td><td>2</td><td>3</td><td>3</td></tr>
+  </table></div>
+  <p data-pid="a6a3ee">A count more than 8 means the true line is more than half a row above the lit row, so the next row is nearer; step up and take 16 away. Step-and-carry technique: <b>to light the dots of a line that climbs at most one row per column, step one column at a time, add twice the rise to a whole-number error count, and when the count passes the run, step up a row and take twice the run away.</b> Steeper lines swap the roles of rows and columns, and lines in other directions are mirror images.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·comp2.1.1</span><span class="ph understand">understand</span>What does the error count measure while stepping along a line, and why does it stay a whole number?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18comp22">
+  <h2 class="sthead"><span class="stno">18comp22</span>A Circle From the Midpoint Test</h2>
+  <p data-pid="5673dd">Sarah’s program must also draw a circle of radius 5 round dot (0, 0). Start at the top, (0, 5), and step right one column at a time. In each column the next dot is either level with the last one or one row lower.</p>
+  <p data-pid="f511ed">Test the point halfway between the two choices. If it is inside the circle, the circle passes above it, so stay level; if outside, step down. Inside means x² + (y − ½)² < 25. Times 4, that is a whole-number test.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>column x</th><th>1</th><th>2</th><th>3</th></tr>
+    <tr><th>test: 4x² + (2y − 1)²</th><td>85</td><td>97</td><td>117</td></tr>
+    <tr><th>under 100, so stay level?</th><td>yes</td><td>yes</td><td>no</td></tr>
+    <tr><th>lit dot</th><td>(1, 5)</td><td>(2, 5)</td><td>(3, 4)</td></tr>
+  </table></div>
+  <p data-pid="56e449">From (3, 4) on, the circle falls faster than it moves across, so the work stops: the rest is mirror images. Swapping x and y, and changing their signs, copies these four dots into all eight like stretches round the circle.</p>
+  <p data-pid="d54547">Midpoint technique: <b>to light the dots of a circle, step across one column at a time over one eighth of it, test whether the point halfway between the two choices is inside, keep level if it is and step down if not, and copy the eighth into the other seven by swapping and changing signs.</b> From one column to the next the test changes by a few adds, since (x + 1)² − x² = 2x + 1, so no square need be worked out afresh.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·comp2.2.1</span><span class="ph understand">understand</span>What point does the circle-drawing test look at in each column, and why does an eighth of a circle give the whole?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18comp23">
+  <h2 class="sthead"><span class="stno">18comp23</span>Soft Edges From Two Shaded Dots</h2>
+  <p data-pid="2126ba">On a screen, Sarah’s line from footing 1 looks like a staircase, because each column lights one whole dot. In column 1 the true line is at height 0.375, but the lit dot is at 0.</p>
+  <p data-pid="2b5902">Instead, light both dots either side of the true line, each with a share of the ink: the nearer dot gets more. From here on, a <i>shared column</i> splits the ink between the two dots by closeness.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>column</th><th>true height</th><th>lower dot gets</th><th>upper dot gets</th></tr>
+    <tr><th>1</th><td>0.375</td><td>0.625 of the ink</td><td>0.375</td></tr>
+    <tr><th>4</th><td>1.5</td><td>0.5</td><td>0.5</td></tr>
+    <tr><th>7</th><td>2.625</td><td>0.375</td><td>0.625</td></tr>
+  </table></div>
+  <p data-pid="1464ef">Shared-ink technique: <b>to soften a line’s edge, in each column light the two dots above and below the true line, the lower with one less the line’s height above it, the upper with that height.</b> The error count of footing 1 already holds how far the line is from the lit dot, in sixteenths, so the shares come at almost no extra cost. The eye blends the two dots into one line lying between them.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·comp2.3.1</span><span class="ph understand">understand</span>How is the ink split between the two dots of a column, and why does the eye see a smoother line?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18comp24">
+  <h2 class="sthead"><span class="stno">18comp24</span>Filling a Shape Row by Row</h2>
+  <p data-pid="72f64b">Claire draws a shape with five corners, (0, 0), (8, 0), (8, 6), (4, 2) and (0, 6), a square with a notch cut in its top, and asks the program to fill it. The notch means some rows are inside the shape in two separate runs.</p>
+  <p data-pid="88cf34">For each row, find where it crosses the edges, using 18a5’s part of the way along each edge. Sort the crossings across the row. From here on, <i>pairing</i> means filling from the first crossing to the second, from the third to the fourth, and so on: each crossing takes the row in or out of the shape.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the row at height 4">
+(8,6)\text{ to }(4,2):\ t = \tfrac{4-6}{2-6} = \tfrac12,\ x = 6 @@ part of the way
+(4,2)\text{ to }(0,6):\ t = \tfrac12,\ x = 2 @@ the same
+\text{crossings: } 0,\ 2,\ 6,\ 8 @@ sorted
+\htmlClass{new}{\text{fill } 0 \text{ to } 2,\ \ 6 \text{ to } 8} @@ pairing
+  </pre>
+  <p data-pid="998e4a">A row through a corner must not count it twice by accident. The rule: an edge counts on a row when the row is at or above its lower end and below its upper end. At height 2 both edges at the notch corner count, giving crossings 0, 4, 4, 8, and the row fills right across. Pairing technique: <b>to fill a shape, cross each row with every edge, counting an edge from its lower end up to but not including its upper end, sort the crossings and fill between them in pairs.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·comp2.4.1</span><span class="ph understand">understand</span>Why are the crossings on a row filled in pairs, and what rule keeps a corner from being counted wrongly?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18comp25">
+  <h2 class="sthead"><span class="stno">18comp25</span>Spreading From a Seed</h2>
+  <p data-pid="4a6cf0">Jean scans a pencil drawing into her program and clicks inside one closed outline with the paint bucket. The program knows no edges, only dots: dark dots of outline and white dots of paper. It must colour every white dot that can be reached from the click without crossing the outline.</p>
+  <p data-pid="d5719c">From here on, <i>spreading</i> keeps a to-do list of dots. Start it with the clicked dot. Take a dot off the list; if it is white, colour it and put its neighbours on the list; stop when the list is empty. Neighbours can mean the four dots across an edge, or those and the four across a corner.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th></th><th></th><th></th><th></th></tr>
+    <tr><th></th><td>·</td><td>·</td><td>■</td></tr>
+    <tr><th></th><td>·</td><td>■</td><td>·</td></tr>
+    <tr><th></th><td>■</td><td>·</td><td>·</td></tr>
+  </table></div>
+  <p data-pid="cf58ed">An outline drawn as in footing 1 steps diagonally, as above. The white dots at the top left and the middle right touch only at a corner, between two dark dots. Spreading to four neighbours stays inside such an outline; spreading to eight leaks through the corner. To give every closed region its own colour, as when counting the shapes in a drawing, scan the dots in order and spread a new colour from each white dot not yet coloured.</p>
+  <p data-pid="0ad6e6">Spreading technique: <b>to fill the region around a seed, keep a list of dots to visit, colour each one of the old colour and add its neighbours, until the list is empty; with four neighbours a diagonal step of one dot is a wall, with eight it is not, and spreading afresh from each uncoloured dot labels every region.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·comp2.5.1</span><span class="ph understand">understand</span>How does spreading from a seed find a region with no list of edges, and why can spreading to eight neighbours leak through a one-dot outline?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18comp26">
+  <h2 class="sthead"><span class="stno">18comp26</span>Cutting a Line to the Window</h2>
+  <p data-pid="9096f1">Terry’s map program shows a window 10 wide and 6 high, with corners (0, 0) and (10, 6). A road runs from A = (−2, 1) to B = (6, 9), partly outside. The program must draw only the part inside.</p>
+  <p data-pid="609e6e">From here on, an end’s <i>outside code</i> is four yes-or-no answers: is it above the window, below, to the right, to the left? If both ends answer no to all four, keep the line whole. If both answer yes to the same question, both lie on the same outside side of one edge (18g2), so throw the line away. Otherwise, cut. A is to the left; B is above: no shared yes, so cut.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the road as A + t(B − A)">
+(-2 + 8t,\ 1 + 8t),\ 0 \le t \le 1 @@ part of the way (18a5)
+x \ge 0:\ t \ge \tfrac14 \qquad y \le 6:\ t \le \tfrac58 @@ the edges that bite
+x \le 10,\ y \ge 0:\ \text{hold for all such } t @@ the others
+\htmlClass{new}{t = \tfrac14 \text{ to } \tfrac58:\ (0,3) \text{ to } (3,6)} @@ the part to draw
+  </pre>
+  <p data-pid="89165e">Window-cut technique: <b>to cut a line to a window, give each end an outside code; keep it whole if both codes are all no, throw it away if they share a yes, and otherwise write the line as part of the way from one end to the other, turn each edge into a limit on how far along, and keep the stretch that meets every limit.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·comp2.6.1</span><span class="ph understand">understand</span>When can a line be kept or thrown away from its ends’ outside codes alone, and how does writing it as part of the way along give the piece to keep?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18comp27">
+  <h2 class="sthead"><span class="stno">18comp27</span>Cutting a Shape Edge by Edge</h2>
+  <p data-pid="b76c05">Terry’s map also holds a lake drawn as a triangle with corners (2, 0), (14, 0) and (2, 6). Part of it sticks out past the window’s right edge, x = 10. The program must replace it with the shape that is inside.</p>
+  <p data-pid="151c4c">Walk round the shape’s outline, one edge at a time, against one window edge, and write down a new list of corners. From here on, the <i>four cases</i> are the rules for an edge from a corner S to the next corner E.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>S</th><th>E</th><th>write down</th></tr>
+    <tr><th>in</th><td>in</td><td>E</td></tr>
+    <tr><th>in</th><td>out</td><td>the crossing</td></tr>
+    <tr><th>out</th><td>in</td><td>the crossing, then E</td></tr>
+    <tr><th>out</th><td>out</td><td>nothing</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: the triangle against x = 10">
+(2,6) \to (2,0):\ \text{in, in} @@ write (2, 0)
+(2,0) \to (14,0):\ \text{in, out} @@ write (10, 0)
+(14,0) \to (2,6):\ t = \tfrac13 @@ write (10, 2), (2, 6)
+\htmlClass{new}{(2,0),\ (10,0),\ (10,2),\ (2,6)} @@ the shape inside
+  </pre>
+  <p data-pid="4a1af0">Edge-by-edge technique: <b>to cut a shape to a window, walk its outline against one window edge at a time, writing down corners by the four cases, and feed the new outline to the next window edge.</b> After all four edges, what is left lies inside the window.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·comp2.7.1</span><span class="ph understand">understand</span>What are the four cases for an edge of a shape against one edge of a window, and why is the outline cut against one window edge at a time?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18comp28">
+  <h2 class="sthead"><span class="stno">18comp28</span>Cutting One Shape by Another</h2>
+  <p data-pid="4da7da">Evita draws an arch: two legs joined across the top, with corners (2, 2), (4, 2), (4, 6), (6, 6), (6, 2), (8, 2), (8, 8), (2, 8). Her frame is the rectangle with corners (0, 0) and (10, 4). Inside the frame the arch is two separate legs.</p>
+  <p data-pid="70ebc5">Footing 7’s cut gives one outline: (2, 4), (2, 2), (4, 2), (4, 4), (6, 4), (6, 2), (8, 2), (8, 4). Its last edge runs back along the top of the frame from (8, 4) to (2, 4), over the gap between the legs: a bridge with no width, which a fill would draw as a stray line.</p>
+  <p data-pid="b4f7b7">Instead, find every crossing of the two outlines and mark each as entering the frame or leaving it, walking the arch’s outline. From here on, <i>switching</i> means: start at an entering crossing, follow the arch’s outline to the next crossing, which must be a leaving one, then follow the frame’s outline, turning the same way round, to the next crossing, and switch back, until the start comes round again.</p>
+  <pre class="lines" data-k="ember" data-label="this page: crossings on the line y = 4">
+(2,4)\ \text{in},\ (4,4)\ \text{out} @@ the left leg
+(6,4)\ \text{in},\ (8,4)\ \text{out} @@ the right leg
+(2,4),(2,2),(4,2),(4,4) @@ first walk, closes
+\htmlClass{new}{(6,4),(6,2),(8,2),(8,4)} @@ second walk, closes
+  </pre>
+  <p data-pid="eb6517">Switching technique: <b>to cut one shape by another, mark where their outlines cross as entering or leaving, and from each unused entering crossing walk the first outline until it leaves, then the second until it re-enters, closing one piece each time; this works with dents, and gives as many pieces as there are.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·comp2.8.1</span><span class="ph understand">understand</span>Why can cutting a shape edge by edge join pieces that should be apart, and how does switching between the two outlines at crossings keep them apart?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18comp29">
+  <h2 class="sthead"><span class="stno">18comp29</span>Enlarging a Small Picture by Its Neighbours</h2>
+  <p data-pid="dd8e04">Randy plays an old game whose pictures are a few dozen dots across. On a large screen each dot must become four. Copy each dot into all four, and a diagonal edge becomes a coarse staircase.</p>
+  <p data-pid="22ae1b">Look at a white dot P with a black dot to its right and a black dot below it, and white dots above and to its left: it sits in the inside corner of a black diagonal. From here on, a <i>corner rule</i> says: a quarter of P takes the colour of the two neighbours that touch that quarter when those two agree, and each of them differs from the neighbour across from the other. Otherwise the quarter keeps P’s colour.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>quarter of P</th><th>its two neighbours</th><th>they agree, and the rest holds?</th><th>colour</th></tr>
+    <tr><th>top left</th><td>above, left: white, white</td><td>yes, but they match P</td><td>white</td></tr>
+    <tr><th>top right</th><td>above, right: white, black</td><td>no</td><td>white</td></tr>
+    <tr><th>bottom left</th><td>below, left: black, white</td><td>no</td><td>white</td></tr>
+    <tr><th>bottom right</th><td>below, right: black, black</td><td>yes</td><td>black</td></tr>
+  </table></div>
+  <p data-pid="b02702">Corner-rule technique: <b>to enlarge a picture of a few colours, split each dot into four and give a quarter its two touching neighbours’ colour when they agree and each differs from the neighbour across from the other; the staircase of a diagonal fills in, and single dots and straight edges stay sharp.</b> The test is built from equals and 1c’s ands, and needs no fractions.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·comp2.9.1</span><span class="ph understand">understand</span>When does a quarter of an enlarged dot take its neighbours’ colour, and why does the rule keep straight edges and single dots sharp?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18comp210">
+  <h2 class="sthead"><span class="stno">18comp210</span>Moves to Watch Out For</h2>
+  <p data-pid="314360">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{add the fraction, round each time}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but rounded fractions drift; carry a whole-number count (18comp21)
+\text{a corner on a row counts twice}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; count an edge from its lower end, not including its upper end (18comp24)
+\text{spread to eight inside a thin outline}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; diagonal steps leave corner gaps; spread to four (18comp25)
+\text{both ends outside, so throw it away}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a line can cross the window with both ends outside; throw away only on a shared yes (18comp26)
+\text{cut any two shapes edge by edge}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; with dents it leaves bridges of no width; switch at crossings (18comp28)
+\text{enlarge by copying each dot four times}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; diagonals become staircases; look at the neighbours (18comp29)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·comp2.10.1</span><span class="ph understand">understand</span>Which move above throws away a line from its ends alone, and what must the two ends share for that to be safe?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">18·comp2.11.1</span><span class="tagq">do</span>Choose a line between two dots that climbs less than one row per column, and light its dots by carrying a whole-number error count.</div>
+  <div class="chq"><span class="chid">18·comp2.11.2</span><span class="tagq">make</span>Make a stepping method with whole-number counts for a parabola near its lowest point, and say when it must stop and hand over to another.</div>
+  <div class="chq"><span class="chid">18·comp2.11.3</span><span class="tagq">converse</span>Given the dots a line-stepping method lit, decide whether the two end dots are always fixed by them, and whether two different lines can light the same dots.</div>
+  <div class="chq"><span class="chid">18·comp2.11.4</span><span class="tagq">edge</span>Find what the pairing fill does with a shape whose outline crosses itself, and compare it with filling every dot the outline winds round.</div>
+  <div class="chq"><span class="chid">18·comp2.11.5</span><span class="tagq">open</span>Rules for enlarging small pictures guess at what the artist meant. Say what would make one guess better than another, and whether a best rule could be stated.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r18comp.html">← 18·comp · how do you number the cells of a map?</a><a href="r18econ2.html">18·econ2 · what do elasticities predict? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="fa8cc7">Stepping with an error count is <b>Bresenham’s line algorithm</b>; adding the fraction and rounding is the <b>digital differential analyzer</b> (DDA). The circle method is the <b>midpoint circle algorithm</b>. Shared ink is <b>anti-aliasing</b>, here <b>Xiaolin Wu’s line algorithm</b>. Pairing is the <b>scanline polygon fill</b> with the <b>even-odd rule</b>; spreading is <b>flood fill</b>, with <b>4-connected</b> or <b>8-connected</b> neighbours, and colouring every region is <b>connected-component labelling</b>. Outside codes are the <b>Cohen-Sutherland</b> outcodes, and limits on how far along are the <b>Liang-Barsky</b> method. The four cases are the <b>Sutherland-Hodgman</b> algorithm; switching is the <b>Weiler-Atherton</b> algorithm, and the <b>Greiner-Hormann</b> and <b>Vatti</b> algorithms do the same job by other bookkeeping. The corner rule is <b>EPX</b>, also called <b>Scale2x</b> or <b>AdvMAME2x</b>; larger tables of cases are <b>hqx</b> and <b>xBR</b>, grouped as <b>pixel-art scaling algorithms</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="ee06f7">Jack Bresenham wrote the line method at IBM in 1962 and published it in 1965; Michael Pitteway gave the midpoint test in 1967, and Bresenham extended it to circles in 1977. Xiaolin Wu published shared ink in 1991. Azriel Rosenfeld and John Pfaltz described labelling in 1966. Danny Cohen and Ivan Sutherland made outside codes in 1967; You-Dong Liang and Brian Barsky published theirs in 1984. Ivan Sutherland and Gary Hodgman published the four cases in 1974, Kevin Weiler and Peter Atherton switching in 1977, Bala Vatti his method in 1992, and Günther Greiner and Kai Hormann theirs in 1998. Eric Johnston wrote EPX at LucasArts around 1992; Andrea Mazzoleni rediscovered it as Scale2x in 2001, and Maxim Stepin wrote hqx in 2003.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

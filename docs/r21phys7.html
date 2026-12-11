@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>21·phys7 · How Do Sine Waves Add, Multiply and Average?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r21phys6.html">← 21·phys6 how do you see under the ground?</a><a href="r21phys8.html">next: 21·phys8 how do pressure waves run and bounce in a tube or a bar? →</a></p>
+  <div class="tags"><span class="tag phys">21·phys7 · physics</span></div>
+  <h1>How Do Sine Waves Add, Multiply and Average?</h1>
+  <p data-pid="376d3f">How do sine waves add, multiply and average? A swinging voltage, a radio signal, an organ note and a bat’s call are each made of sine waves, and each is handled by doing one of three things to them. Averaging the square gives a wave’s heating value (21elec1); this page sets its peak beside it, and checks a voltage against a band. Setting one wave against another draws a figure that reads their ratio and their lag; adding sines builds an organ’s tone; multiplying two sines moves a sound to a new pitch and sizes a radio’s power; and many slow signals share one link, taken in turn or sent as sum and difference.</p>
+  <p class="gesture" data-pid="f080f4">Two identities of 21k do most of the work: sin² θ = (1 − cos 2θ)/2, whose average over a cycle is one half, and a product of two sines is half a difference of two cosines. Averages kill every sine that swings, so a mean keeps only what does not.</p>
+</header>
+
+<section class="class step" data-step="21phys71">
+  <h2 class="sthead"><span class="stno">21phys71</span>Peak Over Heating Value</h2>
+  <p data-pid="efa29a">Jean’s bench supply sends pulses: 10 V for a tenth of each cycle, nothing for the rest. 21elec1 gave the heating value of a voltage that repeats: the square root of the mean of its square over one cycle (16g5).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s pulses">
+\text{mean square} = 10^2 \times 0.1 = 10 @@ on a tenth of the time
+\text{heating value} = \sqrt{10} \approx 3.16 \text{ V} @@ 
+\htmlClass{new}{\tfrac{\text{peak}}{\text{heating value}} = \tfrac{10}{3.16} \approx 3.16} @@ 
+  </pre>
+  <p data-pid="b96e98">From here on, a wave’s <i>peak ratio</i> is its peak over its heating value. A square wave’s is 1, a sine’s √2, a wave of straight ramps √3 (21elec2). For pulses on a share D of the time, the mean square is D times the peak squared, so the peak ratio is 1/√D: the thinner the pulse, the larger the ratio.</p>
+  <p data-pid="94ff4b">Peak-ratio technique: <b>a wave’s peak ratio is its peak over its heating value; a meter that squares and averages reads truly only for waves whose peak ratio is within the limit its maker states, since taller peaks overload its input and read low.</b> An averaging meter, scaled for sines, fares far worse: Jean’s upturned mean is 1 V, which it shows as 1.11 V against a true 3.16 V.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·phys7.1.1</span><span class="ph understand">understand</span>What is a wave’s peak ratio, why does it grow as pulses get thinner, and why must a meter that squares and averages state a limit on it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21phys72">
+  <h2 class="sthead"><span class="stno">21phys72</span>A Voltage Inside a Band</h2>
+  <p data-pid="0253c9">Claire wants a green light on her battery charger that is lit only while the battery sits between 11.8 V and 14.4 V. One comparison with a threshold (8elec6) says only above or below. She needs two.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two comparisons and an and">
+A:\ v > 11.8 @@ first comparator
+B:\ v < 14.4 @@ second comparator
+\htmlClass{new}{\text{light} = A \wedge B} @@ both at once (1c’s ands)
+  </pre>
+  <p data-pid="31da6b">From here on, a <i>band check</i> is a pair of comparators, one against a low threshold and one against a high, whose outputs are joined by an and. Each comparator may be given its own pair of thresholds, as in 8elec6, so that a wobble near an edge does not flicker the light. Turned round, with an or of “below low” and “above high”, the same pair gives an alarm for leaving the band.</p>
+  <p data-pid="636c35">Band-check technique: <b>to flag a voltage inside a band, compare it with the low edge and with the high edge and take the and of the two answers; to flag it outside, take the or of the opposite answers.</b> For a swinging voltage, check its heating value, or its peak, against the band, according to which one the load cares about.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·phys7.2.1</span><span class="ph understand">understand</span>How do two comparisons and an and flag a voltage that lies inside a band, and what changes to flag one that leaves it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21phys73">
+  <h2 class="sthead"><span class="stno">21phys73</span>One Swing Against Another</h2>
+  <p data-pid="331493">Evita sets her screen to draw one signal across and another up, instead of either against time. Two sines of the same frequency draw an ellipse. Hers crosses the up axis at half its full height, and it leans up to the right.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the lag from the ellipse">
+x = A \sin t,\ \ y = B \sin(t + \varphi) @@ 
+x = 0 \text{ at } t = 0:\ \ y = B \sin \varphi @@ 
+\sin \varphi = \tfrac{y_0}{B} = \tfrac12 @@ crossing over full height
+\htmlClass{new}{\varphi = 30^\circ} @@ leans right; 150° would lean left
+  </pre>
+  <p data-pid="766b07">With different frequencies the figure is a knot. Say the across signal runs a turns and the up signal b turns in the time the figure takes to close. Then the figure touches its right edge a times and its top b times. Evita’s touches the top 3 times and the side 2 times, so the up signal runs at 3/2 the frequency of the across one.</p>
+  <p data-pid="cd821d">From here on, a <i>swing figure</i> is the path drawn by one signal against another. Swing-figure technique: <b>the up frequency over the across frequency is the number of times the figure touches its top over the number of times it touches its side; for equal frequencies the figure is an ellipse, and the sine of the lag is where it crosses the up axis over its full height.</b> A ratio that is nearly but not exactly whole makes the figure roll slowly through its shapes; one roll a second means one hertz off, like the beats of 6phys5.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·phys7.3.1</span><span class="ph understand">understand</span>How does a figure drawn by one signal against another give the ratio of their frequencies, and how does an ellipse give their lag?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21phys74">
+  <h2 class="sthead"><span class="stno">21phys74</span>Drawbars Add Sines</h2>
+  <p data-pid="cf67e9">Terry plays a tonewheel organ with nine drawbars, each marked in feet: 16′, 5⅓′, 8′, 4′, 2⅔′, 2′, 1⅗′, 1⅓′, 1′. Each adds one sine to the note, and pulling a drawbar further makes its sine louder, in steps from 0 to 8. The marks are the lengths of old organ pipes: an 8′ pipe sounds the note itself, and a pipe half as long sounds twice the frequency.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>drawbar</th><th>16′</th><th>5⅓′</th><th>8′</th><th>4′</th><th>2⅔′</th><th>2′</th><th>1⅗′</th><th>1⅓′</th><th>1′</th></tr>
+    <tr><th>times the 8′ frequency</th><td>½</td><td>3/2</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>8</td></tr>
+  </table></div>
+  <p data-pid="698907">So a drawbar’s frequency is 8 over its footage times the note’s, and a setting is a list of amounts for whole-number multiples. The sum a₁ sin θ + a₂ sin 2θ + ⋯ repeats every 2π (21i2), so it sounds one pitch, with a colour set by the amounts. Terry pulls only 8′, 2⅔′ and 1⅗′: the multiples 1, 3 and 5, odd ones only, which sounds hollow, like a clarinet. Taking any repeating wave apart into such a sum is rung 32’s work.</p>
+  <p data-pid="c978ec">A tonewheel turns at a speed set by gears, and each gear gives a note of the even-tempered scale, not an exact multiple. The 2⅔′ wheel is the tempered note 19 half steps up, and the 1⅗′ wheel 28 half steps up (6phys).</p>
+  <pre class="lines" data-k="ember" data-label="this page: tempered multiples, in cents">
+1200 \log_2 \tfrac{2^{19/12}}{3} \approx -2.0 @@ (17g4)
+1200 \log_2 \tfrac{2^{28/12}}{5} \approx +13.7 @@ 
+\htmlClass{new}{220 \cdot 2^{19/12} \approx 659.3,\ \text{not } 660} @@ a slow beat in the tone
+  </pre>
+  <p data-pid="94a898">Drawbar technique: <b>a drawbar of footage F adds a sine at 8/F times the note’s frequency, so a setting is a list of amounts of whole-number multiples, and the tone is their sum; a tonewheel’s multiples are tempered notes, off the whole numbers by a few cents.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·phys7.4.1</span><span class="ph understand">understand</span>How does a drawbar’s footage give the multiple of the note it adds, and why does a tonewheel’s third or fifth multiple differ slightly from the whole number?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21phys75">
+  <h2 class="sthead"><span class="stno">21phys75</span>Multiplying Two Sines</h2>
+  <p data-pid="0ba67a">Sarah stands at dusk with a bat detector. A bat calls at 46 thousand hertz, far above any pitch she can hear. The detector makes its own sine at 45 thousand hertz, which she tunes with a knob, and multiplies the two.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what the product holds">
+\sin a \sin b = \tfrac12\cos(a - b) - \tfrac12\cos(a + b) @@ products into sums (21k3)
+46 - 45 = 1 \text{ thousand hertz} @@ heard
+\htmlClass{new}{46 + 45 = 91 \text{ thousand hertz}} @@ filtered out, and unheard
+  </pre>
+  <p data-pid="990fb4">From here on, <i>mixing</i> is multiplying a signal by a sine of one’s own and keeping the difference. A call that sweeps from high to low passes through the band near the tuning only briefly, and is heard as a short click; Sarah learns which bats call where by where the clicks sound fullest. Two other detectors work otherwise. One counts the call’s crossings of zero and gives one swing for every ten: it keeps the whole sweep and the timing at a tenth of the pitch, but loses how loud each part was. Another records the call and plays it back ten times slower: it keeps everything, at a tenth of the pitch, but only after the call is over, and takes ten times as long.</p>
+  <p data-pid="ddc0f9">Mixing technique: <b>a product of two sines is half a cosine at the difference of their frequencies less half a cosine at the sum; mixing a high signal with a tuned sine and keeping the difference moves it down to a pitch near the tuning, live, but only for the part close to the tuning.</b> Dividing keeps all of it at a fixed fraction but drops loudness; slowing keeps all of it but is not live.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·phys7.5.1</span><span class="ph understand">understand</span>What does multiplying a signal by a sine of one’s own produce, and what does each way of bringing a very high call into hearing keep and lose?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21phys76">
+  <h2 class="sthead"><span class="stno">21phys76</span>Peak and Mean Power of a Swelling Wave</h2>
+  <p data-pid="21a372">Mike’s radio sends a sine of 50 V peak into a 50 Ω aerial. Its mean power is the peak squared over 2R (21elec1): 25 W. Then he lets his voice swell and shrink the sine’s size, from nothing up to twice its resting size. From here on, the <i>outline</i> is the curve the peaks follow, and the <i>outline peak power</i> is the mean power of a steady sine as big as the outline’s top.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a fully swelled sine">
+A(1 + \cos u)\cos\theta @@ u the voice, θ the radio
+= A\cos\theta + \tfrac{A}{2}\cos(\theta + u) + \tfrac{A}{2}\cos(\theta - u) @@ (21k3)
+\text{outline top} = 2A = 100 \text{ V} @@ 
+\text{outline peak power} = \tfrac{100^2}{2 \times 50} = 100 \text{ W} @@ four times 25
+\htmlClass{new}{\text{mean} = 25 + 2 \cdot \tfrac{25}{4} = 37.5 \text{ W}} @@ powers of the three sines add
+  </pre>
+  <p data-pid="3e2a20">The mean powers of the three sines add, because the mean of the product of two sines of different frequencies is 0: by 21k3 the product is two sines, and each averages to 0 over a long time (16g5). The side sines each have half the size, so a quarter of the power.</p>
+  <p data-pid="7e2e84">Outline-power technique: <b>a signal whose size swells is rated by its outline peak power, the top of its outline squared over 2R; a sine swelled fully by a voice has outline peak power four times its resting power and mean power one and a half times it.</b> Licences and power ratings say which of the two they mean; some transmitters are rated at the peak of a fixed part of the signal, so their figures cannot be compared with mean powers.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·phys7.6.1</span><span class="ph understand">understand</span>Why is a fully swelled sine’s outline peak power four times its resting power, while its mean power is only one and a half times?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21phys77">
+  <h2 class="sthead"><span class="stno">21phys77</span>Channels Taken in Turn</h2>
+  <p data-pid="82fd87">Joy’s weather balloon has one radio link and four readings to send: air temperature, pressure, damp and battery voltage. It sends them in turn, one reading each, then a marker that no reading can equal, then the four again. From here on, a <i>frame</i> is one marker and one reading from every channel.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s frames">
+\text{each reading swings at most } 1 \text{ a second} @@ 
+\text{frames} > 2 \text{ a second; choose } 5 @@ the sampling rule
+\htmlClass{new}{5 \times (4 + 1) = 25 \text{ slots a second}} @@ readings and markers
+  </pre>
+  <p data-pid="0c5b08">Each channel is read once a frame, so the frame rate is the rate at which every channel is sampled. A channel must be sampled more than twice as often as it swings fastest, or a fast swing shows up as a false slow one; why twice is enough is rung 32’s work. A slow channel can share its slot with others, one in each frame, in a smaller cycle of its own.</p>
+  <p data-pid="1d48df">Taking-turns technique: <b>to send many slow channels down one link, read each in turn into a slot of a frame that starts with a marker; the frame rate must be more than twice the fastest swing of any channel that has a slot in every frame, and the slots a second are the frame rate times the slots in a frame.</b> The receiver finds the marker and counts slots from it, so one lost marker loses only one frame.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·phys7.7.1</span><span class="ph understand">understand</span>How do readings taken in turn, with a marker at the start of each frame, share one link, and what sets how many frames a second are needed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21phys78">
+  <h2 class="sthead"><span class="stno">21phys78</span>Sending Sum and Difference</h2>
+  <p data-pid="72e6af">Randy’s radio station sends music in two channels, left L and right R. Old radios have one loudspeaker and must still sound right. So the station sends the sum L + R as the main signal, and the difference L − R mixed up to a frequency above hearing, where old radios ignore it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two channels back from sum and difference">
+(L + R) + (L - R) = 2L @@ 
+(L + R) - (L - R) = 2R @@ 
+\htmlClass{new}{\text{halve each}} @@ left and right again
+  </pre>
+  <p data-pid="59e28d">Sum-difference technique: <b>send two signals as their sum and their difference; a simple receiver uses the sum alone, and a full one recovers each signal by adding and subtracting.</b> The same trick can squeeze four channels into two, but two sums cannot hold four unknowns, so such a decoder can only guess, steering sound toward the louder channels; the separation it gives is never complete.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·phys7.8.1</span><span class="ph understand">understand</span>Why does sending a sum and a difference let a simple receiver and a full one share one signal, and why cannot four channels be recovered exactly from two?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21phys79">
+  <h2 class="sthead"><span class="stno">21phys79</span>Moves to Watch Out For</h2>
+  <p data-pid="4d0118">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{mean power} = \tfrac{(\text{outline top})^2}{2R}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; that is the outline peak power; the mean adds the three sines’ powers (21phys76)
+\sin a \sin b = \sin(a - b)\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the product is half a cosine at the difference less half at the sum (21phys75)
+\text{touches on the side} = \text{up frequency}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; touches on the top count the up signal, touches on the side the across one (21phys73)
+\text{one frame a second for a slow channel}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; each channel needs more than twice its fastest swing (21phys77)
+\text{a true meter reads any wave}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only up to its stated peak ratio; thin pulses overload it (21phys71)
+\text{a } 2\tfrac23\text{ drawbar is exactly three times}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a tonewheel gives the tempered note, about two cents flat (21phys74)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·phys7.9.1</span><span class="ph understand">understand</span>Which move above confuses a swelling wave’s outline peak power with its mean power, and how is the mean found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">21·phys7.10.1</span><span class="tagq">do</span>Work the peak ratio of a wave made of straight ramps that rise and then drop at once, and say whether a meter rated for a given peak ratio reads it truly.</div>
+  <div class="chq"><span class="chid">21·phys7.10.2</span><span class="tagq">make</span>Make a drawbar setting that holds only even multiples of the note, and say what pitch a listener would hear and why.</div>
+  <div class="chq"><span class="chid">21·phys7.10.3</span><span class="tagq">converse</span>Multiplying by a tuned sine moves a high signal down. Can multiplying by a sine also move a low signal up, and where would the copies land?</div>
+  <div class="chq"><span class="chid">21·phys7.10.4</span><span class="tagq">edge</span>Find what figure two signals draw against each other when their frequencies are equal and they are exactly in step, and when they are exactly a half turn apart.</div>
+  <div class="chq"><span class="chid">21·phys7.10.5</span><span class="tagq">open</span>A decoder that steers four channels out of two must guess where each sound came from. Propose a rule for guessing, and say what kind of music would fool it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r21phys6.html">← 21·phys6 · how do you see under the ground?</a><a href="r21phys8.html">21·phys8 · how do pressure waves run and bounce in a tube or a bar? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="e9682f">The peak ratio is the <b>crest factor</b>, and a meter that squares and averages reads <b>true RMS</b>, the root mean square. A band check is a <b>window comparator</b> or <b>window detector</b>. A swing figure is a <b>Lissajous figure</b> or <b>Bowditch curve</b>, drawn in a scope’s <b>XY mode</b>. The organ is the <b>Hammond organ</b>, its sound source a <b>tonewheel</b>, and an organ that copies it by computer a <b>clonewheel</b>; building a tone from sines is <b>additive synthesis</b>, the list of amounts is a set of <b>Fourier coefficients</b>, the multiples are <b>harmonics</b>, and the footages come from organ <b>stops</b>. The even-tempered scale is <b>equal temperament</b>, and a hundredth of its half step is a <b>cent</b>. Mixing is <b>heterodyning</b>, the difference the <b>beat frequency</b>, and the tuned sine the <b>local oscillator</b>; the three bat detectors are <b>heterodyne</b>, <b>frequency division</b> and <b>time expansion</b> detectors. The outline is the <b>envelope</b>, the outline peak power the <b>peak envelope power</b> (PEP), the resting sine the <b>carrier</b>, the side sines <b>sidebands</b>, and swelling it by a voice <b>amplitude modulation</b> at 100% <b>modulation depth</b>; a transmitter’s rated power is its <b>transmitter power output</b> or <b>nominal power</b>. Taking channels in turn is <b>commutation</b> or <b>time-division multiplexing</b>, the marker a <b>frame synchronisation word</b>, the shared slot <b>subcommutation</b>, and the false slow swing <b>aliasing</b>; the rule of twice is the <b>Nyquist rate</b>. Sum and difference make <b>FM stereo</b> or <b>sound multiplex</b> broadcasting, also called <b>mid-side</b>, and four into two is a <b>matrix decoder</b> for <b>quadraphonic</b> sound.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="21a837">Nathaniel Bowditch studied the figures in 1815 and Jules Antoine Lissajous showed them with mirrors on tuning forks in 1857. Thaddeus Cahill built an organ of spinning wheels, the Telharmonium, around 1900; Laurens Hammond made the tonewheel organ with drawbars in 1935. Reginald Fessenden described the heterodyne in 1901, and Edwin Armstrong built the superheterodyne radio in 1918. Donald Griffin showed in the late 1930s that bats find their way by ultrasonic calls, and named it echolocation in 1944. Émile Baudot sent several telegraph messages in turn down one wire in the 1870s. Harry Nyquist set out the rule of twice in 1928 and Claude Shannon proved it in 1949. Alan Blumlein patented stereo recording, sum and difference among it, in 1931, and the United States adopted FM stereo in 1961.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

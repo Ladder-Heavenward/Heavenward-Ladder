@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·strc · How Many Cycles Before It Breaks?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17cvl3.html">← 17·cvl3 how long must water or food be treated to be safe?</a><a href="r17strc2.html">next: 17·strc2 how can a straight line on log paper predict long life? →</a></p>
+  <div class="tags"><span class="tag strc">17·strc · structural engineering</span></div>
+  <h1>How Many Cycles Before It Breaks?</h1>
+  <p data-pid="be153d">How many cycles before it breaks? A steel rod that would hold a load for ever can crack after millions of smaller pulls, each far below the stress that yields it. Every cycle of load uses up a little of a part’s life. This page reads a part’s life at one stress swing off a straight line on log paper, adds up the shares of life used by a mixed history of loads, counts the cycles in an uneven record, and corrects for a steady pull. It then treats parts that yield every cycle, measures how tough a cracked plate is, and sets either a date to retire a part or a date to inspect it before a crack can grow to the length that breaks it.</p>
+  <p class="gesture" data-pid="7c6fbb">Test a part at a few stress swings and put the cycles it lasted on log paper: the points fall on a line (17then1). Each cycle at a swing uses one over the life at that swing; add the shares, and expect cracking near a total of 1. Where a crack is already there, grow it by a power of the swing at its tip, add up the cycles with an integral (16c), and inspect more often than the crack can grow from just visible to just critical.</p>
+</header>
+
+<section class="class step" data-step="17strc1">
+  <h2 class="sthead"><span class="stno">17strc1</span>Each Cycle Uses a Share of the Life</h2>
+  <p data-pid="ad0111">Joy’s footbridge hangs from steel rods welded to its deck. Every walker and every gust swings the stress in a rod. Welded rods of this kind, tested in a machine at a steady swing, last 2 million cycles at a swing of 100 MPa, and their lives at other swings fall on a straight line on log paper with slope −3. From here on, that line is the part’s <i>life line</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the life line, from the slope (17then1)">
+N = 2 \times 10^{6} \left(\tfrac{100}{S}\right)^{3} @@ S the swing in MPa
+S = 80:\ \ N \approx 3.9 \times 10^{6} @@ 
+S = 125:\ \ N \approx 1.02 \times 10^{6} @@ 
+  </pre>
+  <p data-pid="2c1847">In a year the rods see 200,000 swings of 80 MPa and 50,000 of 125 MPa. Each swing at S uses one over the life at S. From here on, a part’s <i>used share</i> is the sum, over the swings it has seen, of the count at each swing over the life at that swing.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one year’s used share">
+\tfrac{200\,000}{3.9 \times 10^{6}} + \tfrac{50\,000}{1.02 \times 10^{6}} @@ 
+\approx 0.051 + 0.049 = 0.100 @@ 
+\htmlClass{new}{\text{life} \approx 1 / 0.100 = 10 \text{ years}} @@ cracking expected near a share of 1
+  </pre>
+  <p data-pid="1a683e">The rule ignores order: big swings early can start a crack that small ones then grow. Tests of real parts under mixed loads crack at used shares from well below 1 to above it, so a designer sets a limit below 1 for parts whose failure matters.</p>
+  <p data-pid="3e97fd">Used-share technique: <b>read the life at each stress swing off the part’s life line, a straight line on log paper; add, over a history of loads, the count of cycles at each swing over the life at that swing; cracking is expected when the sum reaches about 1, and since the order of loads is ignored, a safe design keeps the sum well below it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·strc.1.1</span><span class="ph understand">understand</span>How do the cycles at several stress swings add up to a share of a part’s life, and why does a careful designer stop short of a share of one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17strc2">
+  <h2 class="sthead"><span class="stno">17strc2</span>Counting Cycles in an Uneven Record</h2>
+  <p data-pid="06493c">A gauge on one rod records the stress through a windy hour. The record repeats, and its turning points, started from the highest peak, are 100, 40, 80, −20, 60, 0, and back to 100 MPa. Which swings are the cycles? A small wobble inside a big swing is a loop of its own; take it out and the big swing is left whole.</p>
+  <p data-pid="aede38">From here on, the <i>loop rule</i> is: walk along the turning points; whenever a swing is no bigger than the swing after it, it is a closed loop, so count it as one cycle and take its two turning points out; then start again.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the loop rule, in MPa">
+100,\ \htmlClass{new}{40,\ 80},\ -20,\ 60,\ 0,\ 100 @@ 40 ≤ 100: one cycle of 40
+100,\ -20,\ \htmlClass{new}{60,\ 0},\ 100 @@ 60 ≤ 100: one cycle of 60
+100,\ -20,\ 100 @@ one cycle of 120
+  </pre>
+  <p data-pid="d82005">Taking each rise and each fall as half a cycle gives swings no bigger than 100 and misses the 120 swing from the top to the bottom. With life going as one over the swing cubed, that underrates the hour’s used share by a quarter.</p>
+  <pre class="lines" data-k="ember" data-label="this page: swings cubed, in thousands">
+120^3 + 60^3 + 40^3 \approx 2008 @@ the loop rule
+\tfrac{1}{2}(60^3 + 40^3 + 100^3 + 80^3 + 60^3 + 100^3) \approx 1504 @@ halves
+  </pre>
+  <p data-pid="04d5fd">Loop technique: <b>to count cycles in an uneven record of stress, list its turning points starting from the highest, and repeatedly take out any swing no bigger than the swing that follows it, counting it as one cycle; what is left pairs the largest peaks with the deepest troughs, so the biggest swings are counted whole.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·strc.2.1</span><span class="ph understand">understand</span>How does the loop rule count cycles in an uneven record, and why does counting each rise and fall separately underrate the damage?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17strc3">
+  <h2 class="sthead"><span class="stno">17strc3</span>A Steady Pull Shortens the Life</h2>
+  <p data-pid="708882">Mike’s shop sign hangs from a steel bar. Its weight pulls the bar steadily, at 200 MPa, and the wind swings the stress above and below that. From here on, the <i>steady part</i> is the middle of the swing and the <i>half-swing</i> is half its size. The steel, swung evenly about zero, lasts indefinitely at a half-swing of 250 MPa, and it breaks at once at 600 MPa.</p>
+  <p data-pid="91bb8d">A steady pull uses up some of the steel’s strength, so it can stand a smaller half-swing. A straight line from the half-swing for zero pull down to zero at the breaking stress is the usual rule; a curve between the same ends is a bolder one, and a line ending at the yield stress, 400 MPa here, a cautious one.</p>
+  <pre class="lines" data-k="ember" data-label="this page: allowed half-swing at a steady 200 MPa">
+250\left(1 - \tfrac{200}{600}\right) \approx 167 @@ straight line to breaking
+250\left(1 - \left(\tfrac{200}{600}\right)^{2}\right) \approx 222 @@ curve to breaking
+\htmlClass{new}{250\left(1 - \tfrac{200}{400}\right) = 125} @@ straight line to yield
+  </pre>
+  <p data-pid="769a0d">Tests on most steels fall between the straight line and the curve. A steady squeeze, by contrast, closes cracks and helps a little, and designers usually take no credit for it.</p>
+  <p data-pid="336bbe">Steady-pull technique: <b>a part carrying a steady pull as well as a swing can stand a smaller half-swing than one swung about zero; the allowed half-swing falls from its value at zero pull to nothing at the breaking stress, along a straight line for the usual rule, a curve for a bolder one, and a line ending at the yield stress for a cautious one.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·strc.3.1</span><span class="ph understand">understand</span>How does a steady pull change the swing a part can stand, and how do the three rules between zero pull and failure differ?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17strc4">
+  <h2 class="sthead"><span class="stno">17strc4</span>Few Cycles, Large Strains</h2>
+  <p data-pid="2d974d">Claire’s circuit board carries a chip held on by small joints of solder. Each time the board warms and cools, the chip and board grow by different amounts, and the joints are bent past yield both ways, as in 16strc44. They crack in thousands of cycles, not millions. From here on, the <i>yield swing</i> is the swing of stretch share (16mech3) beyond the springy part, in each cycle.</p>
+  <p data-pid="6b36ed">Two tests give the joints’ life: at a yield swing of 2% they lasted 500 cycles, at 0.5% they lasted 8,000. On log paper the life against the yield swing is a straight line; two points fix it (17h4, 17then1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the life line of a joint">
+\text{slope} = \dfrac{\ln(8000/500)}{\ln(0.5/2)} = \dfrac{\ln 16}{\ln 0.25} = -2 @@ 
+N = 8000\left(\tfrac{0.5}{\text{yield swing}}\right)^{2} @@ 
+\htmlClass{new}{0.25\%:\ \ N = 32\,000 \text{ cycles}} @@ four warm-ups a day: about 22 years
+  </pre>
+  <p data-pid="e91607">Halving the yield swing quadruples the life here, so the designer gains most by cutting the swing: a smaller gap in growth between chip and board, or taller joints that bend less. Solder near its melting point also flows slowly while it is held warm, so tests must copy the warm and cool times of use.</p>
+  <p data-pid="656c07">Yield-swing technique: <b>when a part yields both ways every cycle, its life in cycles against the swing of stretch share beyond the springy part is a straight line on log paper, fixed by two tests; the life at the swing in use is read off that line, and a steep line rewards any cut in the swing.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·strc.4.1</span><span class="ph understand">understand</span>How is the life of a part that yields every cycle found from two tests, and what does the slope of its line tell the designer?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17strc5">
+  <h2 class="sthead"><span class="stno">17strc5</span>How Tough Is a Cracked Plate?</h2>
+  <p data-pid="cce832">Jean’s laboratory tests aluminium plate for a ferry’s deck. A crack of length a in a plate pulled at a stress σ makes the stress near its tip grow as σ times the square root of πa. From here on, that product is the crack’s <i>tip load</i> K, and the tip load at which a crack runs is the metal’s <i>toughness</i>, K<sub>c</sub>.</p>
+<div class="eqline c6" data-tex="K = \sigma\sqrt{\pi a}, \qquad \text{runs when } K = K_c"></div>
+  <p data-pid="52f7d8">To measure it, Jean cuts a notch in a block, grows a sharp crack from the notch by cycling it, then pulls it apart until the crack runs. The load and the crack length give K<sub>c</sub>. The answer is the metal’s own only if the zone that yields at the tip is small beside the block: the thickness and the crack must each be at least 2.5 times the square of K<sub>c</sub> over the yield stress.</p>
+  <pre class="lines" data-k="ember" data-label="this page: is the block thick enough?">
+2.5\left(\tfrac{30}{450}\right)^{2} \approx 0.011 \text{ m} @@ aluminium: a block of 11 mm will do
+\htmlClass{new}{2.5\left(\tfrac{200}{350}\right)^{2} \approx 0.82 \text{ m}} @@ a tough steel: no such block
+  </pre>
+  <p data-pid="408f4a">For a tough steel the yielded zone is large, and the crack blunts before it runs. Jean then clips a gauge across the mouth of the crack, works out from it how far the tip has opened, and records the tip opening at which the crack runs; for a small yielded zone the two measures agree, with K squared about the yield stress times the stiffness times the opening. A crack that does run can be stopped by a strip of tougher metal or a drilled hole ahead of it.</p>
+  <p data-pid="d21f50">Toughness technique: <b>the tip load of a crack is the stress times the square root of π times the crack length, and the toughness is the tip load at which it runs; it is measured on a cracked block, and the result holds only if the block and crack are at least two and a half times the square of toughness over yield stress; when the yielded zone is larger, the opening of the crack’s tip at the moment it runs is measured in its place.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·strc.5.1</span><span class="ph understand">understand</span>What is measured in a toughness test on a cracked block, when is the result valid, and what is measured in its place when it is not?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17strc6">
+  <h2 class="sthead"><span class="stno">17strc6</span>Retire It by the Count, or Inspect It in Time</h2>
+  <p data-pid="482ddb">Randy’s firm keeps a fleet of small passenger aircraft, and each wing has a steel fitting that carries the wing’s lift. One way to keep it safe: test many fittings to cracking, take their usual life, and divide by a <i>scatter factor</i>, here 4, to allow for the weakest fittings and the worst use. From here on, that is a <i>retirement count</i>.</p>
+<div class="eqline c6" data-tex="\tfrac{400\,000}{4} = 100\,000 \text{ flights, then replace}"></div>
+  <p data-pid="826220">The other way assumes a crack is there from the start, just too small to see: 2 mm. Each flight grows it by C times the swing of its tip load cubed, with C = 10⁻¹¹ for this steel. The stress swings from 20 to 120 MPa, and the toughness is 60, so the crack runs at about 80 mm (footing 5).</p>
+  <pre class="lines" data-k="ember" data-label="this page: flights to grow 2 mm to 80 mm">
+a_c = \tfrac{1}{\pi}\left(\tfrac{60}{120}\right)^{2} \approx 0.080 \text{ m} @@ K = K_c at the top stress
+N = \displaystyle\int_{0.002}^{0.080} \frac{da}{C\,(100\sqrt{\pi a})^{3}} @@ flights per metre, added up (16c)
+= \tfrac{2}{C\,(100\sqrt{\pi})^{3}}\left(a_d^{-1/2} - a_c^{-1/2}\right) @@ the power a to the minus three halves
+\htmlClass{new}{\approx 35\,900 \times 18.8 \approx 676\,000} @@ flights
+  </pre>
+  <p data-pid="e669e5">Two thirds of those flights pass while the crack grows from 2 mm to 10 mm, when it is hardest to find. Inspecting every half of the growth count, about 338,000 flights, gives two chances to find the crack before it runs. Only part of each swing drives the growth, since the crack’s faces touch before the load is fully off. Where many neighbouring holes crack at once, each crack runs at a shorter length, and the count must be worked out again for the whole row.</p>
+  <p data-pid="5856f6">Retire-or-inspect technique: <b>a part may be retired at its usual tested life divided by a scatter factor; or, assuming a crack just too small to find, its growth per cycle, a constant times a power of the swing of tip load, may be added up from that length to the length at which the tip load reaches the toughness, and the part inspected at a fraction of that count, so that a growing crack is found before it runs.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·strc.6.1</span><span class="ph understand">understand</span>How is a part kept safe by a retirement count, how is it kept safe by inspection, and how is the time between inspections set?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17strc7">
+  <h2 class="sthead"><span class="stno">17strc7</span>Moves to Watch Out For</h2>
+  <p data-pid="229482">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\textstyle\sum n/N = 0.9 \text{, so safe for years}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; parts under mixed loads crack at shares well below 1 as well as above it (17strc1)
+\text{each rise and fall, half a cycle}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the biggest swing, peak to deepest trough, is never counted whole (17strc2)
+\text{only the swing matters, not the steady pull}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a steady pull cuts the half-swing a part can stand (17strc3)
+N = 500\left(\tfrac{0.25}{2}\right)^{2}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; a smaller yield swing must give a longer life: the ratio is the other way up (17strc4)
+\text{a thin block gives the toughness}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a block thinner than the size rule gives a value that is not the metal’s own (17strc5)
+\text{inspect once per growth count}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a crack missed once may run before the next look; inspect at a fraction of the count (17strc6)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·strc.7.1</span><span class="ph understand">understand</span>Which move above counts each rise and fall of an uneven record separately, and which swing does it miss?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·strc.8.1</span><span class="tagq">do</span>Choose a life line and a history of loads at three swings, and find the used share per year and the expected life.</div>
+  <div class="chq"><span class="chid">17·strc.8.2</span><span class="tagq">make</span>Make up an uneven record of turning points of your own, count its cycles by the loop rule, and compare its used share with that from counting each rise and fall as half a cycle.</div>
+  <div class="chq"><span class="chid">17·strc.8.3</span><span class="tagq">converse</span>Adding shares of life ignores the order of loads. Decide whether a part given its big swings first and its small ones later must have the same life as one given them in the other order, and give a reason or a case where it fails.</div>
+  <div class="chq"><span class="chid">17·strc.8.4</span><span class="tagq">edge</span>Say what the count of cycles for a crack to grow becomes as the crack thought to be there at the start shrinks towards nothing, and why inspection cannot rest on that limit.</div>
+  <div class="chq"><span class="chid">17·strc.8.5</span><span class="tagq">open</span>Some steels seem to last for ever below a certain swing, but very long tests sometimes find cracks starting inside the metal after billions of cycles. Say what you would test to decide whether a swing that is safe for ever exists for a given metal.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17cvl3.html">← 17·cvl3 · how long must water or food be treated to be safe?</a><a href="r17strc2.html">17·strc2 · how can a straight line on log paper predict long life? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="e3273d">Fatigue is the cracking of a part by repeated load. The life line is the <b>S-N curve</b> or <b>Wöhler curve</b>, and its straight form on log paper is <b>Basquin’s law</b>; a swing below which the life seems endless is the <b>endurance limit</b> or <b>fatigue limit</b>. Adding used shares is the <b>Palmgren-Miner rule</b> (Miner’s rule, <b>linear damage accumulation</b>), and the loop rule is <b>rainflow counting</b>. The steady part is the <b>mean stress</b> and the half-swing the <b>stress amplitude</b>; the straight line to breaking is the <b>Goodman line</b>, the curve the <b>Gerber parabola</b>, and the line to yield the <b>Soderberg line</b>, all drawn on a <b>Haigh diagram</b> or <b>mean-stress diagram</b>. Yielding every cycle is <b>low-cycle fatigue</b>, its life line the <b>Coffin-Manson relation</b>, and cracking of solder joints by warming and cooling <b>solder fatigue</b> under <b>thermal cycling</b>. The tip load is the <b>stress intensity factor</b>, the toughness the <b>fracture toughness</b> K<sub>Ic</sub>, the test block a <b>compact tension specimen</b>, and the size rule the <b>plane strain</b> validity condition; the tip opening is the <b>crack tip opening displacement</b> (CTOD), the mouth gauge a <b>clip gauge</b>, and a strip or hole that stops a running crack a <b>crack arrestor</b>. Retiring by count is <b>safe-life design</b>, inspecting a crack assumed present is <b>damage tolerance</b>, the growth rule is the <b>Paris law</b>, faces touching before the load is off is <b>crack closure</b>, and many neighbouring cracks at once is <b>widespread fatigue damage</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="3ce91a">August Wöhler tested railway axles under repeated load from the 1850s to the 1870s, and O. H. Basquin wrote the life line as a power law in 1910. Arvid Palmgren used the adding of shares for ball bearings in 1924, and Milton Miner set it out for aircraft parts in 1945. Heinrich Gerber proposed his curve in 1874, John Goodman his line in 1899, and C. Richard Soderberg his in 1930. Tatsuo Endo and M. Matsuishi described rainflow counting in 1968. L. F. Coffin and S. S. Manson found the low-cycle life line independently in 1953 and 1954. A. A. Griffith explained brittle cracking by energy in 1920, and George Irwin introduced the stress intensity factor in 1957. Alan Wells proposed the crack opening as a measure of toughness in 1961. Paul Paris, with Mario Gomez and William Anderson, published the growth law in 1961, and Wolf Elber found crack closure in 1970.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

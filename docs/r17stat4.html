@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·stat4 · Does It Fall Off by the Same Share Each Step?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17stat3.html">← 17·stat3 how does a points score stand in for a formula?</a><a href="r17stat5.html">next: 17·stat5 how long is the long tail? →</a></p>
+  <div class="tags"><span class="tag stat">17·stat4 · statistics</span></div>
+  <h1>Does It Fall Off by the Same Share Each Step?</h1>
+  <p data-pid="4359ac">Does it fall off by the same share each step? A town grows between two counts of its people, details drop out of a story each time it is retold, talk between desks thins with distance, and a wave of colds rises and dies away. When each step multiplies by the same factor, 17j1 says the log is a straight line (17then1). This page fills in a town’s numbers between two counts and spreads the miss when the next count arrives, fits 13stat’s best line through the logs of a retold story’s surviving details and of talk against distance, and reads the peak and the end of a wave from ratios of ratios.</p>
+  <p class="gesture" data-pid="31b150">Take logs. A fixed factor per step is a fixed fall per step in the log, so fit the best line through the logs and read the factor as e to the slope, and the halving as ln 2 over the slope’s size (17j2). When the factor itself shrinks by a fixed factor each step, the logs follow a parabola, and the counts a bell.</p>
+</header>
+
+<section class="class step" data-step="17stat41">
+  <h2 class="sthead"><span class="stno">17stat41</span>Between Two Counts: Straight or Same Share</h2>
+  <p data-pid="33855b">A town counted 20,000 people in one census and 26,000 ten years later. Its planners want a figure for year 4. They can draw a straight line between the two counts, or assume the town multiplied by the same factor every year.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the town in year 4">
+P(4) = 20000 + 0.4 \times 6000 = 22400 @@ a straight line
+\tfrac{26000}{20000} = 1.3 @@ the factor over ten years
+P(4) = 20000 \times 1.3^{0.4} \approx 22213 @@ the same factor each year (17g2)
+\htmlClass{new}{\ln P(4) = \ln 20000 + 0.4 \ln 1.3} @@ a straight line through the logs
+  </pre>
+  <p data-pid="2c908c">The two figures differ by under 1%. For a growing town the same-factor figure is always the lower one in between: e to the kt bends up, since its slope, k times e to the kt, rises with it (17f1), so the straight line between its ends lies above it. Halfway, the same-factor figure is the square root of the product of the two counts.</p>
+<div class="eqline c6" data-tex="P(5) = \sqrt{20000 \times 26000} \approx 22804"></div>
+  <p data-pid="dfa9ca">From here on, <i>same-share filling</i> is filling in between two counts by a fixed factor per year. Same-share technique: <b>between two counts P₀ and P₁ taken a span T apart, a count that multiplies by the same factor each year is P₀ times (P₁/P₀) to the power t/T at time t: a straight line between the logs of the two counts; for a growing count it lies below the straight line between the counts themselves, and halfway it is the square root of their product.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·stat4.1.1</span><span class="ph understand">understand</span>Between two counts, how is a figure found by assuming the same factor each year, and why does it lie below the straight-line figure for a growing count?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17stat42">
+  <h2 class="sthead"><span class="stno">17stat42</span>Spreading the Miss at the Next Count</h2>
+  <p data-pid="f6e8a7">Between censuses the town also keeps a register of births, deaths, and people moving in and out. Each year it adds them to the first count. After ten years the register says 25,000, but the new census says 26,000. Some moves were never written down.</p>
+  <p data-pid="6868d9">From here on, the <i>closing miss</i> is the full count less the register’s figure on the same date. Nobody knows when the missing people came, so the usual guess is that they came at an even pace: each year’s figure takes a share of the miss in proportion to the time gone by.</p>
+  <pre class="lines" data-k="ember" data-label="this page: closing the decade">
+26000 - 25000 = 1000 @@ the closing miss
+R(4) = 22100 @@ the register in year 4
+\htmlClass{new}{22100 + \tfrac{4}{10} \times 1000 = 22500} @@ its share of the miss
+  </pre>
+  <p data-pid="ef6912">If the miss is thought to grow with the town, spread it as a factor instead, by footing 1’s same-share filling applied to the miss.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the miss as a factor">
+\tfrac{26000}{25000} = 1.04 @@ the miss over ten years
+\htmlClass{new}{22100 \times 1.04^{0.4} \approx 22449} @@ year 4
+  </pre>
+  <p data-pid="e45a39">Closing technique: <b>when a running count built from its parts misses the next full count, spread the miss over the years between, in proportion to the share of the span gone by, or as the full factor raised to that share; the end figure then matches the new count and the start figure stays as counted.</b> Either way is a guess about when the uncounted changes happened; a register known to fall behind in some years calls for a different spread.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·stat4.2.1</span><span class="ph understand">understand</span>What is the closing miss, and how is it spread over the years between two full counts?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17stat43">
+  <h2 class="sthead"><span class="stno">17stat43</span>Details Lost in Each Retelling</h2>
+  <p data-pid="c902dc">Joy writes a short story holding 40 details and gives it to Evita, who retells it from memory to Sarah, who retells it to Claire, then Randy, then Jean. Joy scores each version by how many of her 40 details survive: 40, 29, 22, 16, 12 and 9.</p>
+  <p data-pid="ed5ddf">Each count is about three quarters of the one before. If every retelling keeps the same share, the counts are y₀ times e to the kn after n retellings (17j1), and ln y is straight against n (17then1). Two counts would fix the line (17h4); six scattered ones call for 13stat2’s best line through the logs.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the best line through the logs">
+\ln y:\ 3.69,\ 3.37,\ 3.09,\ 2.77,\ 2.49,\ 2.20 @@ one per version
+\bar n = 2.5,\ \ \overline{\ln y} \approx 2.934 @@ the means
+k = \tfrac{\sum (n - \bar n)(\ln y - \overline{\ln y})}{\sum (n - \bar n)^2} @@ best slope (13stat2)
+k \approx \tfrac{-5.21}{17.5} \approx -0.298 @@ 
+e^{-0.298} \approx 0.74 @@ about 74% kept each time
+\htmlClass{new}{\tfrac{\ln 2}{0.298} \approx 2.3 \text{ retellings}} @@ to lose half (17j2)
+  </pre>
+  <p data-pid="b4b5fe">Fixed-share-fit technique: <b>when a count may lose the same share at each step, take logs, fit the best line of log count against step, and read the share kept per step as e to the slope and the steps to halve as ln 2 over the slope’s size; misses from the line that curve one way (13stat9) say the share kept is changing.</b></p>
+  <p data-pid="7b52b3">Anyone can run this experiment. Pass two stories down two chains of the same length and compare the slopes: the kind of detail that lasts has the gentler slope. One caution: in logs a miss of 1 in 9 weighs as much as a miss of 4 in 36, so the small late counts, which are the least steady, pull on the line as hard as the large early ones.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·stat4.3.1</span><span class="ph understand">understand</span>How is a fixed share kept per step fitted from many counts, and what do the slope and the halving say?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17stat44">
+  <h2 class="sthead"><span class="stno">17stat44</span>Talk That Thins With Distance</h2>
+  <p data-pid="860218">In an engineering firm, Mike’s desk is 5 m from Terry’s, and they talk about work every day. A survey asks every pair of engineers whether they spoke about work in the past week, and groups the pairs by the distance between their desks.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>distance between desks (m)</th><th>5</th><th>10</th><th>20</th><th>30</th><th>40</th></tr>
+    <tr><th>share of pairs who talked</th><td>0.27</td><td>0.18</td><td>0.08</td><td>0.035</td><td>0.016</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: the best line through the logs">
+\ln p:\ -1.31,\ -1.72,\ -2.53,\ -3.35,\ -4.14 @@ 
+k \approx \tfrac{-66.4}{820} \approx -0.081 \text{ per m} @@ best slope (13stat2)
+p \approx 0.40\,e^{-0.081 d} @@ the fit
+\htmlClass{new}{\tfrac{\ln 2}{0.081} \approx 8.6 \text{ m}} @@ the share halves every 8.6 m
+  </pre>
+  <p data-pid="d00637">The fitted share never reaches 0, so a limit needs a floor. This firm takes as its floor 1 pair in 100, the share it finds among engineers in different buildings. Solve for the distance where the fit meets the floor (17h2).</p>
+  <pre class="lines" data-k="ember" data-label="this page: where the fit meets the floor">
+0.40\,e^{-0.081 d} = 0.01 @@ 
+-0.081\,d = \ln \tfrac{0.01}{0.40} = -\ln 40 @@ take ln of both sides
+\htmlClass{new}{d = \tfrac{\ln 40}{0.081} \approx 46 \text{ m}} @@ beyond it, as good as another building
+  </pre>
+  <p data-pid="b423c7">Fall-off-distance technique: <b>when a share falls by the same factor for each extra unit of distance, fit the best line of its log against distance; the share halves every ln 2 over the slope’s size, and it meets a chosen floor at ln(start over floor) over the slope’s size.</b> The limit depends on the floor as much as on the data, so say which floor was used.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·stat4.4.1</span><span class="ph understand">understand</span>How is a fall-off with distance fitted, and why does reading a limit from it need a chosen floor?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17stat45">
+  <h2 class="sthead"><span class="stno">17stat45</span>Ratios of Ratios</h2>
+  <p data-pid="ef4ada">A winter cold spreads through a town. The new cases counted in the first four weeks are 20, 50, 100 and 160. Will it go on growing, and if not, when will it peak and end?</p>
+  <p data-pid="65670b">From here on, the <i>week ratio</i> is this week’s count over last week’s, and the <i>ratio of ratios</i> is this week ratio over the last one.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the cold, week by week">
+\text{week ratios: } 2.5,\ 2.0,\ 1.6 @@ 
+\text{ratios of ratios: } 0.8,\ 0.8 @@ steady
+\text{next ratios: } 1.28,\ 1.02,\ 0.82,\ 0.66 @@ keep multiplying by 0.8
+\text{next counts: } 205,\ 210,\ 172,\ 113 @@ the peak in week 6
+\htmlClass{new}{\text{under 1 a week by week 13}} @@ the end
+  </pre>
+  <p data-pid="3c3b4c">Why a bell? A week ratio is a step in ln c (17c2), and a steady ratio of ratios means each step is smaller than the last by the same amount d. Adding steps that shrink evenly gives a parabola, by 4k8’s doubled sum, so ln c is a parabola opening down, and c is e to a parabola: a bell, falling as it rose, highest where the week ratio passes 1.</p>
+  <pre class="lines" data-k="ember" data-label="the log of the count, step by step">
+D = \ln 2.5,\ \ d = -\ln 0.8 \approx 0.223 @@ first step, and the shrink
+\htmlClass{new}{\ln c_t = \ln c_0 + tD - \tfrac{t(t - 1)}{2}\,d} @@ a parabola in t (4k8)
+  </pre>
+  <p data-pid="acf84f">Ratio-of-ratios technique: <b>take the ratios of successive counts, and the ratios of those ratios; if the second ratios hold steady, the log of the count is a parabola and the counts follow a bell, so the peak comes where the ratio falls through 1 and the fall mirrors the rise; carry the ratios forward to forecast the peak and the end.</b> A wave whose ratio of ratios drifts is not a bell, so check each new week against the forecast.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·stat4.5.1</span><span class="ph understand">understand</span>What does a steady ratio of ratios say about the shape of a run of counts, and how does it forecast the peak and the end?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17stat46">
+  <h2 class="sthead"><span class="stno">17stat46</span>Moves to Watch Out For</h2>
+  <p data-pid="06daba">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{halfway} = \tfrac{P_0 + P_1}{2} \text{ for steady growth}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; growth by a fixed factor fills in the logs; halfway is the square root of the product (17stat41)
+\text{put the whole miss in the last year}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the end matches, but every year before keeps the whole miss; spread it in proportion to time (17stat42)
+\text{fit the best line to the counts}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; a fixed share lost per step is straight only after taking logs (17stat43)
+\text{factor kept per step} = k\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the factor is e to the slope; the slope is its log (17stat43)
+\text{the share reaches 0 at the limit}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a fixed-factor fall never reaches 0; the limit is where it meets a chosen floor (17stat44)
+\text{ratios above 1, so it keeps growing}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; steady ratios of ratios say when the ratio will pass 1 (17stat45)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·stat4.6.1</span><span class="ph understand">understand</span>Which move above reads a fixed factor from a best line drawn through the counts themselves, and what should be fitted instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·stat4.7.1</span><span class="tagq">do</span>Run a retelling chain of your own with a short story and at least five retellers, score the details kept, and fit the share kept per retelling and the retellings needed to lose half.</div>
+  <div class="chq"><span class="chid">17·stat4.7.2</span><span class="tagq">make</span>Make up a run of counts whose ratios fall but whose ratios of ratios are not steady, and say what shape the wave takes and where a ratio-of-ratios forecast would go wrong.</div>
+  <div class="chq"><span class="chid">17·stat4.7.3</span><span class="tagq">converse</span>A count that keeps the same share each step is straight in its logs. Decide whether counts that lie straight in their logs at the readings must keep the same share between the readings too, and give a reason.</div>
+  <div class="chq"><span class="chid">17·stat4.7.4</span><span class="tagq">edge</span>Say what same-share filling between two counts gives when the later count is the smaller, and when the two counts are equal, and what it cannot do when one count is zero.</div>
+  <div class="chq"><span class="chid">17·stat4.7.5</span><span class="tagq">open</span>Talk between desks falls steeply with distance, but much talk now goes by message and call. Say what you would measure to decide whether the fall-off still holds, and what a flatter slope would mean.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17stat3.html">← 17·stat3 · how does a points score stand in for a formula?</a><a href="r17stat5.html">17·stat5 · how long is the long tail? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="bb08f2">Filling a count between two censuses is an <b>intercensal estimate</b>; the straight line is <b>linear interpolation</b> and same-share filling is <b>geometric</b> or <b>exponential interpolation</b>, whose halfway value is the <b>geometric mean</b>. The register’s running count is the <b>component method</b> (births, deaths and <b>net migration</b>), and the closing miss is the <b>error of closure</b>. A retelling chain is the <b>transmission chain method</b>, once called <b>serial reproduction</b>, and the share kept per step is a <b>decay rate</b>. The fall of talk with distance is the <b>Allen curve</b>. Steady ratios of ratios are <b>Farr’s law</b> of epidemics, and the bell is the shape of the <b>normal curve</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="ce35a7">Frederic Bartlett passed folk tales and drawings down chains of retellers in his book <i>Remembering</i> (1932). William Farr noted in 1840 that a wave of smallpox deaths rose and fell in a regular curve, and in 1866 used the ratios to forecast, against general alarm, that a cattle plague then spreading in England would soon peak and die away; it did. Thomas J. Allen measured how often engineers talked against the distance between their desks at MIT in the 1970s, and published the curve in <i>Managing the Flow of Technology</i> (1977). Census offices fill the years between censuses by these methods and close each decade against the new count.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

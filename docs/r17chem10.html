@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·chem10 · Why Must a New Crystal or Drop Grow Past a Size Before It Lasts?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17chem9.html">← 17·chem9 which plot turns a curve into a straight line?</a><a href="r17chem11.html">next: 17·chem11 how much can a membrane let through? →</a></p>
+  <div class="tags"><span class="tag chem">17·chem10 · chemistry</span></div>
+  <h1>Why Must a New Crystal or Drop Grow Past a Size Before It Lasts?</h1>
+  <p data-pid="412afd">Why must a new crystal or drop grow past a size before it lasts? A jar of hot sugar syrup, cooled, can stay clear for days although it holds far more sugar than cool water can. Hang a string dusted with sugar in it and crystals grow overnight. Air over the sea can be slightly more than saturated with water vapour and still hold no cloud, until drops form on grains of sea salt. A new grain pays for its surface and is paid for its bulk; when it is small the surface wins. This page reads a yield off a solubility curve, finds what an over-full solution gives up with 17a’s ln, climbs the hill of surface against bulk with 14a’s zero slope, and uses the top of that hill to explain why small drops evaporate, why cloud drops need a push, and why big grains eat small ones.</p>
+  <p class="gesture" data-pid="47bb87">Write the energy of a new grain as a surface cost, growing as its size squared, less a bulk gain, growing as its size cubed. Find the top by setting the slope to 0 (14a). Below the top a grain shrinks; above it a grain grows. A stronger solution lowers the top; a seed already past the top skips it.</p>
+</header>
+
+<section class="class step" data-step="17chem101">
+  <h2 class="sthead"><span class="stno">17chem101</span>A Solubility Curve, and the Yield of Cooling</h2>
+  <p data-pid="9448ca">Sarah makes rock candy. Water near boiling holds nearly 480 g of sugar per 100 g; water at room temperature holds about 200 g. She dissolves 450 g of sugar in 100 g of hot water and lets it cool. A table of how much dissolves at each temperature, drawn as a curve, is the sugar’s solubility curve.</p>
+  <p data-pid="719121">From here on, a solution’s <i>over-fullness</i> S is what it holds over what it would hold at saturation at its own temperature. S below 1: more can dissolve. S equal to 1: saturated. S above 1: more is dissolved than can stay, and crystals may come out.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 450 g of sugar in 100 g of water">
+\text{hot: } S = \tfrac{450}{480} \approx 0.94 @@ all dissolved
+\text{room: } S = \tfrac{450}{200} = 2.25 @@ over-full
+\text{most that can come out: } 450 - 200 = 250\ \text{g} @@ 200 g stays dissolved
+\htmlClass{new}{\text{yield} \le \tfrac{250}{450} \approx 56\%} @@ 
+  </pre>
+  <p data-pid="c64746">Chemists purify a solid the same way: dissolve it hot, cool, collect the crystals, and wash them (12chem31). What stays dissolved at the cold end is lost, so a solid that is still quite soluble when cold gives a poor yield, and boiling off some water first gives a better one.</p>
+  <p data-pid="938cd9">Yield technique: <b>the most a cooled solution can give is what it held less what the solubility curve says the same water holds at the cold end; over-fullness is what is dissolved over what saturation allows at that temperature.</b> The curve gives the most; footing 3 says why the solution may give none of it until something starts the crystals.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·chem10.1.1</span><span class="ph understand">understand</span>How does a solubility curve give the most a cooled solution can yield, and what does over-fullness measure?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17chem102">
+  <h2 class="sthead"><span class="stno">17chem102</span>What an Over-Full Solution Gives Up</h2>
+  <p data-pid="78e1f5">Dissolved particles push like a gas (15chem5): Π = cRT. So taking a mole out of a solution and into a crystal is like letting a mole of gas spread from a crowded volume into a roomier one. 15chem4 needed the work of a gas at a fixed temperature, the area under nRT/V, and could only squeeze it. Rung 17 finishes it: ln has slope 1/x (17b), so ln V is an antiderivative of 1/V, and the second fundamental technique (16c) gives the area.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the gas’s work at a fixed temperature">
+W = \int_{V_1}^{V_2} \tfrac{nRT}{V}\,dV @@ work is an area (15chem4)
+= nRT\,(\ln V_2 - \ln V_1) @@ ln′ = 1/x (17b), 16c
+\htmlClass{new}{= nRT \ln \tfrac{V_2}{V_1}} @@ a quotient’s log (17c)
+RT \ln 2 \approx 2494 \times 0.693 \approx 1729\ \text{J} @@ inside 15chem4’s squeeze, 1668 to 1793
+  </pre>
+  <p data-pid="88ebad">A mole of particles in a solution at over-fullness S, settling to saturation, spreads by the factor S in volume per particle. It gives up RT ln S. For a dilute solution this is close; for a thick syrup it is only a guide.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what a mole gives up, at 25 °C">
+S = 1.5:\ 2478 \times \ln 1.5 @@ RT = 8.314 × 298
+\approx 2478 \times 0.405 \approx 1000\ \text{J per mole} @@ 
+\htmlClass{new}{S = 1:\ \ln 1 = 0} @@ saturated: nothing to give
+  </pre>
+  <p data-pid="125eb8">From here on, the <i>bulk gain</i> g is that energy per cubic metre of crystal formed: RT ln S over the volume a mole of crystal fills. Over-fullness technique: <b>a mole leaving a solution of over-fullness S for the solid gives up RT ln S; per unit volume of solid that is RT ln S over the volume of a mole of solid, positive when S is above 1 and negative, so that the solid dissolves, when S is below 1.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·chem10.2.1</span><span class="ph understand">understand</span>What does a mole of dissolved substance give up in leaving an over-full solution for the solid, and why is that nothing at saturation?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17chem103">
+  <h2 class="sthead"><span class="stno">17chem103</span>The Hill: Surface Against Bulk</h2>
+  <p data-pid="050371">Sarah’s cooled syrup is over-full by more than two, yet it stays clear for days. On the dusted string it crystallises overnight. A new crystal must start as a few molecules, and a few molecules are nearly all surface: molecules on a face hold fewer neighbours than those inside, and that costs energy.</p>
+  <p data-pid="f0e6db">Take a seed shaped as a cube of side s. From here on, its <i>face cost</i> σ is the energy per square metre of face. The seed’s energy against s is the hill: surface cost 6σs² less bulk gain gs³.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the top of the hill">
+E(s) = 6\sigma s^2 - g s^3 @@ six faces; volume s³
+E^{\prime}(s) = 12\sigma s - 3g s^2 = 0 @@ zero slope at a top (14a)
+\htmlClass{new}{s^\ast = \tfrac{4\sigma}{g}} @@ E″ = 12σ − 6gs < 0 there (14f)
+E(s^\ast) = \tfrac{96\sigma^3}{g^2} - \tfrac{64\sigma^3}{g^2} = \tfrac{32\sigma^3}{g^2} @@ the height of the hill
+  </pre>
+  <p data-pid="6b7758">Below s*, adding a layer raises the energy, so a small seed tends to fall apart again. Above s*, every layer lowers it, and the crystal grows. Double the bulk gain, by making ln S twice as big, and s* halves and the hill drops to a quarter. The chance of a seed reaching the top by chance falls off steeply with the hill’s height, so a slightly over-full solution can wait a very long time; a strongly over-full one crystallises at once. Sarah’s dusted string holds grains already past the top.</p>
+  <p data-pid="f5340f">Hill technique: <b>a new grain’s energy is a surface cost growing as its size squared less a bulk gain growing as its size cubed; its top, where the slope is 0, is the smallest grain that grows, and that size and the hill’s height both fall as the solution grows more over-full; a seed past the top skips the hill.</b> Real seeds are rounder; the ball, built at rung 18, changes the 6 and the 1 into its own numbers but not the shape of the working.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·chem10.3.1</span><span class="ph understand">understand</span>Why does a new grain have an energy hill to climb, and how does a more over-full solution change the smallest grain that grows?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17chem104">
+  <h2 class="sthead"><span class="stno">17chem104</span>A Small Drop Evaporates Faster</h2>
+  <p data-pid="6244ed">A fog of tiny water drops over a pond thins out even when the air is exactly saturated over the flat pond. The smallest drops go first. Water’s surface acts like a stretched skin (8cvl3), and inside a drop of radius r the skin presses the water with an extra pressure 2γ/r, with γ about 0.072 N per metre.</p>
+  <p data-pid="a4ae0b">Pressing a mole of liquid with an extra pressure P stores P times the mole’s volume, a box under the curve of 15chem4. The vapour beside it must carry the same extra energy per mole, and a vapour’s energy per mole rises by RT ln of its pressure ratio, by footing 2. Set the two equal.</p>
+  <pre class="lines" data-k="ember" data-label="this page: water at 20 °C">
+RT \ln \tfrac{p_r}{p_{\text{flat}}} = \tfrac{2\gamma V_m}{r} @@ V_m: volume of a mole of water
+\tfrac{2\gamma V_m}{RT} = \tfrac{2 \times 0.072 \times 0.000018}{2437} @@ V_m = 18 cm³ = 0.000018 m³
+\approx 1.1 \times 10^{-9}\ \text{m} @@ about a nanometre
+r = 10\ \text{nm}:\ \ln \tfrac{p_r}{p_{\text{flat}}} \approx 0.11 @@ vapour about 11% higher
+\htmlClass{new}{r = 1\ \mu\text{m}:\ \text{about } 0.1\%\ \text{higher}} @@ a hundred times wider, a hundredth the rise
+  </pre>
+  <p data-pid="ca4629">Small-drop technique: <b>a drop or grain of radius r is in balance only with surroundings richer than for a flat surface, by RT ln of the ratio equal to 2γV_m over r; in surroundings that would just keep a flat surface, the small ones lose molecules and vanish.</b> Footing 3’s top says the same for crystals: a cube of side s balances a solution of over-fullness S where RT ln S = 4σV_m/s, a radius of s/2. Small crystals also melt a little below the usual melting point, for the same reason.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·chem10.4.1</span><span class="ph understand">understand</span>Why does a small drop need richer surroundings than a flat surface to stay the same size, and how does the needed richness change with its radius?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17chem105">
+  <h2 class="sthead"><span class="stno">17chem105</span>When a Cloud Drop Grows Freely</h2>
+  <p data-pid="f22fce">Waves throw up spray, and the spray dries to tiny grains of sea salt that float in the air. As moist air rises and cools, water gathers on the grains. Salt pulls the other way from footing 4: water with salt dissolved in it gives off less vapour, by the share of its molecules that are salt (5chem28’s mole fraction), taken here as a physical premise.</p>
+  <p data-pid="d90cc5">A drop’s water is a fixed number times r³ (rung 18 gives the number for a ball), so the salt’s share falls as B/r³, with B set by the grain. The curve lifts the vapour by a factor e<sup>A/r</sup> (footing 4). Both are small, so use the nearby line e<sup>x</sup> ≈ 1 + x (13k) and drop their product.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the drop’s curve and its peak">
+S(r) \approx 1 + \tfrac{A}{r} - \tfrac{B}{r^3} @@ curve up, salt down
+S^{\prime}(r) = -\tfrac{A}{r^2} + \tfrac{3B}{r^4} = 0 @@ zero slope (14a)
+\htmlClass{new}{r^\ast = \sqrt{3B/A}} @@ B = Ar*²/3 there
+S^\ast - 1 = \tfrac{A}{r^\ast} - \tfrac{A}{3r^\ast} = \tfrac{2A}{3r^\ast} @@ the peak
+  </pre>
+  <p data-pid="38b58f">In air at 20 °C, A is about 0.0011 µm. A grain whose peak sits at r* = 0.5 µm needs the air 0.15% over saturation; a smaller grain, with r* = 0.1 µm, needs about 0.7%. Below its peak a drop sits in balance as haze, growing only as the air grows wetter. Once the air passes the peak, the drop grows freely into a cloud drop. Bigger grains have lower peaks and turn into cloud drops first.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two grains">
+r^\ast = 0.5\ \mu\text{m}:\ \tfrac{2 \times 0.0011}{1.5} \approx 0.0015 @@ 0.15% over
+\htmlClass{new}{r^\ast = 0.1\ \mu\text{m}:\ \approx 0.0073} @@ about 0.7% over
+  </pre>
+  <p data-pid="a77d52">Cloud-drop technique: <b>a drop on a dissolved grain has a vapour curve that rises with the curvature term A/r and falls with the solute term B/r³; its peak, at r* equal to the root of 3B/A, is the size and the over-saturation the air must pass before the drop grows freely.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·chem10.5.1</span><span class="ph understand">understand</span>Why does a drop growing on a salt grain have a peak in its vapour curve, and what happens to the drop once the air passes that peak?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17chem106">
+  <h2 class="sthead"><span class="stno">17chem106</span>Big Grains Eat Small Ones: the Cube Law</h2>
+  <p data-pid="d2ad69">Claire makes a fruit drink concentrate clouded with tiny drops of orange oil. Over months the drops grow, and once they are big enough they rise and leave a ring of oil at the neck of the bottle. The drops do not merge. Oil from the smallest drops dissolves a little into the water, as footing 4 says small drops must, and settles onto the bigger ones.</p>
+  <p data-pid="ffe903">Measured on many such mixtures, the average radius cubed rises in a straight line with time. The full working, a crowd of drops each fed by molecules wandering through the water, needs more than this rung; the page takes the law as measured and checks it by the line.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s measurements, average radius">
+\text{day } 0:\ 0.30\ \mu\text{m},\ \ r^3 = 0.027 @@ 
+\text{day } 30:\ 0.40\ \mu\text{m},\ \ r^3 = 0.064 @@ slope 0.037/30 ≈ 0.00123 per day
+\text{day } 60:\ \text{predicted } r^3 \approx 0.101,\ r \approx 0.47 @@ measured 0.47: on the line
+\htmlClass{new}{r = 0.6:\ \tfrac{0.216 - 0.027}{0.00123} \approx 154\ \text{days}} @@ the ring appears in about five months
+  </pre>
+  <p data-pid="4a4978">Long after the start, r³ is nearly in proportion to t, so r goes as t<sup>1/3</sup>, and ln r against ln t is a line of slope ⅓ (17c). Adding a little of an oil that does not dissolve in water at all slows the ripening, because the small drops can no longer empty. Drops can also fail in other ways: by merging, by rising without growing, or, in a gel, by squeezing out their liquid.</p>
+  <p data-pid="bd233c">Ripening technique: <b>in a mixture of grains or drops of many sizes, the small ones dissolve and the big ones grow, with the average radius cubed rising in proportion to time; fit that line to two or three measurements, check it with a third, and read off when the average reaches a size that spoils the mixture.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·chem10.6.1</span><span class="ph understand">understand</span>Why do the big drops in a mixture grow while the small ones shrink, and how is a shelf life read from measurements of the average size?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17chem107">
+  <h2 class="sthead"><span class="stno">17chem107</span>Moves to Watch Out For</h2>
+  <p data-pid="edfc74">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{over-full, so any seed grows}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a seed below the top of the hill falls apart again (17chem103)
+\text{cooled past saturation: crystals at once}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the hill must be climbed first; a slightly over-full solution can wait (17chem103)
+\text{yield} = \text{all that was dissolved}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; what the cold water still holds stays in solution and is lost (17chem101)
+\text{a drop’s vapour equals flat water’s}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the skin presses a small drop, raising its vapour by RT ln of 2γV_m over r (17chem104)
+\text{the drop grows once the air is over-saturated}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; it must pass the peak of its curve first; below it sits haze (17chem105)
+r \propto t \text{ while ripening}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the radius cubed rises in proportion to time, not the radius (17chem106)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·chem10.7.1</span><span class="ph understand">understand</span>Which move above expects crystals the moment a solution is over-full, and what stands in the way?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·chem10.8.1</span><span class="tagq">do</span>Choose a solid and a solubility curve of your own, and work out the most a cooled solution of it can yield and the over-fullness at the cold end.</div>
+  <div class="chq"><span class="chid">17·chem10.8.2</span><span class="tagq">make</span>Make a plan to grow one large crystal rather than many small ones from a cooling solution, and say what you would do about the hill and about ripening.</div>
+  <div class="chq"><span class="chid">17·chem10.8.3</span><span class="tagq">converse</span>A drop that is growing must be past the top of its hill. Decide whether a drop past the top must be growing, and give a setting that shows it.</div>
+  <div class="chq"><span class="chid">17·chem10.8.4</span><span class="tagq">edge</span>Say what the hill becomes when the solution is exactly saturated, and when it is less than saturated.</div>
+  <div class="chq"><span class="chid">17·chem10.8.5</span><span class="tagq">open</span>The hill treats a seed of a few molecules as a small piece of the large solid with a face cost. Say what could go wrong with that picture for the smallest seeds, and how an experiment might show it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17chem9.html">← 17·chem9 · which plot turns a curve into a straight line?</a><a href="r17chem11.html">17·chem11 · how much can a membrane let through? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="2fbde5">Over-fullness is the <b>supersaturation ratio</b>, and a curve of what dissolves against temperature a <b>solubility curve</b>; dissolving hot and cooling is <b>recrystallization</b>. The hill is <b>classical nucleation theory</b>: the face cost is the <b>surface energy</b> (for a liquid, the <b>surface tension</b>), the top is the <b>critical nucleus</b>, its height the <b>nucleation barrier</b>, and a seed added on purpose a <b>seed crystal</b>. A solution over-full but not yet crystallising sits in the <b>metastable zone</b>. The work of a gas at fixed temperature, nRT ln of the volume ratio, is <b>isothermal work</b>. The small-drop rule is the <b>Kelvin equation</b>; for the solubility of small grains it is the <b>Ostwald-Freundlich equation</b>, and for their lower melting point the <b>Gibbs-Thomson equation</b>, a kind of <b>melting-point depression</b>. The salt’s lowering of vapour is <b>Raoult’s law</b>, the drop’s curve with its peak is <b>Köhler theory</b>, and passing the peak is <b>activation</b> of a <b>cloud condensation nucleus</b>. Big grains eating small ones is <b>Ostwald ripening</b>, and the cube law is the <b>LSW theory</b>; an insoluble oil added against it is a <b>ripening inhibitor</b> or weighting agent. Merging is <b>coalescence</b>, rising is <b>creaming</b>, and a gel squeezing out liquid is <b>syneresis</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="6082f3">Josiah Willard Gibbs set out the energy of a new phase with a surface in the 1870s; Max Volmer and August Weber (1926) and Richard Becker and Werner Döring (1935) turned it into a rate. William Thomson, later Lord Kelvin, gave the vapour over a curved surface in 1871. Wilhelm Ostwald described ripening around 1896 to 1900, and Herbert Freundlich the small-grain solubility rule by 1909. François-Marie Raoult published his law of vapour lowering in the 1880s. Hilding Köhler published the cloud-drop curve in 1936. Ilya Lifshitz and Vitaly Slyozov, and separately Carl Wagner, worked out the cube law in 1961.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

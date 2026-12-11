@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>18·mech · How Do You Choose Which Way to Make a Part?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r18strc3.html">← 18·strc3 how were arches, columns and walls laid out with compass and rule?</a><a href="r18eng2.html">next: 18·eng2 can layout be worked out by numbers? →</a></p>
+  <div class="tags"><span class="tag mech">18·mech · mechanical engineering</span></div>
+  <h1>How Do You Choose Which Way to Make a Part?</h1>
+  <p data-pid="d238bf">How do you choose which way to make a part? The same metal cover can be poured into a mould, pressed from sheet, cut from a solid block or printed layer by layer, and each way has its own floor on how close it holds a size, its own cost before the first part and its own cost for each part after. This page screens the ways of making by what the part needs, picks among the survivors by where their cost lines cross (18c3), times a printed part by the plastic its head can lay each second, writes a cutter’s path as points and lines on 18a’s grid, finds the spindle speeds where a cutter runs quiet, and works out how fast metal goes when it is dissolved by a current or melted by sparks and beams.</p>
+  <p class="gesture" data-pid="e4238b">Write each need of the part as a range and keep the ways of making whose ranges cover them all. Then draw each survivor’s cost as a line against the number made, and take the lowest line at your number. For the rate of a way, ask what it moves each second: a bead of plastic, a charge of electrons, or joules into the metal, and divide.</p>
+</header>
+
+<section class="class step" data-step="18mech1">
+  <h2 class="sthead"><span class="stno">18mech1</span>Five Families, Screened by What the Part Needs</h2>
+  <p data-pid="70114d">Jean needs a cover for a small aluminium gearbox: about 120 mm across, walls 3 mm thick, four bolt holes placed to within 0.05 mm, two thousand a year. She could pour it, press it, cut it from a block, print it, or weld it up from pieces.</p>
+  <p data-pid="8f4e83">From here on, a <i>family</i> of making is one of five ways a shape is reached: pouring liquid into a mould, pushing solid material into shape, cutting material away, joining pieces, or adding material layer by layer. Each family holds a size only so closely without a second step, works only some materials, and pays only above some batch. Engineers keep these as ranges.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>family, one example</th><th>holds a size to about</th><th>pays from a batch of</th><th>needs the material to</th></tr>
+    <tr><th>pour: sand mould</th><td>±0.5 to ±2 mm</td><td>one</td><td>melt and run</td></tr>
+    <tr><th>pour: steel die</th><td>±0.05 to ±0.2 mm</td><td>thousands</td><td>melt low, as aluminium and zinc do</td></tr>
+    <tr><th>push: pressed sheet</th><td>±0.1 to ±0.5 mm</td><td>thousands</td><td>stretch without tearing</td></tr>
+    <tr><th>cut: milling</th><td>±0.01 to ±0.05 mm</td><td>one</td><td>be softer than the cutter</td></tr>
+    <tr><th>add: printed plastic</th><td>±0.1 to ±0.5 mm</td><td>one</td><td>melt and stick to itself</td></tr>
+  </table></div>
+  <p data-pid="71deda">Jean’s walls rule out pressed sheet, which cannot make a 3 mm boxed shape with bosses. Her bolt holes rule out every family but cutting, and die casting only at its very best. So no single family does the whole cover, and the route is a chain: pour the shape, then cut the holes.</p>
+  <p data-pid="5d586f">Screening technique: <b>write each need of a part (its shape, its material, its closest size, its batch) as a range, keep each family whose range covers every need, and where none covers them all, chain a family that makes the bulk with one that finishes the few features that need closer sizes.</b> Joining by heat has its own rules, which 33eng4 carries.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·mech.1.1</span><span class="ph understand">understand</span>How is a family of making screened by what a part needs, and what do you do when no single family covers every need?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18mech2">
+  <h2 class="sthead"><span class="stno">18mech2</span>The Batch Where a Mould Starts to Pay</h2>
+  <p data-pid="325cd8">Jean’s screen leaves three routes for the cover. She can cut each one from a solid block, with no tooling, at 38 a part. She can pour it into a sand mould from a wooden pattern costing 1,500, then cut the holes, at 20 a part. Or she can have a steel die made for 15,000 and die-cast it, then cut the holes, at 6 a part.</p>
+  <p data-pid="f2a435">Each route’s cost for n parts is its tooling plus n times its cost for each part: a straight line against n, 13econ1’s fixed cost and cost of one more. Two lines meet where their costs are equal (18c3).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the three routes for n covers">
+\text{block: } 38n @@ no tooling
+\text{sand: } 1500 + 20n @@ pattern, then each part
+\text{die: } 15\,000 + 6n @@ die, then each part
+38n = 1500 + 20n \Rightarrow n \approx 83 @@ block meets sand
+\htmlClass{new}{1500 + 20n = 15\,000 + 6n \Rightarrow n \approx 964} @@ sand meets die
+  </pre>
+  <p data-pid="d1d945">Below about 83 covers the block is cheapest, from 84 to 964 the sand mould, and above that the die. Jean makes two thousand a year, so she pays for the die. A route whose line is lowest at no batch at all can be dropped from the list.</p>
+  <p data-pid="2263fc">Break-even technique: <b>write each surviving route’s cost as its tooling plus the batch times its cost for each part; two routes cost the same at the tooling difference over the difference in cost for each part, and at any batch the route to choose is the one whose line is lowest there.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·mech.2.1</span><span class="ph understand">understand</span>How do you find the batch at which a route with dear tooling becomes cheaper than one with none, and how do you choose among several routes?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18mech3">
+  <h2 class="sthead"><span class="stno">18mech3</span>A Printer’s Speed Is a Flow of Plastic</h2>
+  <p data-pid="47f7c1">Mike prints a bracket on a filament printer. Its head lays a bead of melted plastic 0.45 mm wide in layers 0.2 mm high, and he has set it to move at 80 mm/s. Its slicing program says the bracket holds 30 cm³ of plastic, 30,000 mm³.</p>
+  <p data-pid="0bc080">From here on, the <i>flow</i> of a printer is the volume of plastic it lays each second. Each second the head draws a bead as long as its speed, with a cross section of layer height by bead width, so the flow is the three multiplied.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s bracket">
+0.2 \times 0.45 \times 80 = 7.2 @@ mm³ each second
+30\,000 \div 7.2 \approx 4200 \text{ s} @@ about 70 minutes
+  </pre>
+  <p data-pid="8176e4">Raising the speed does not raise the flow without end. The hot end must melt the plastic as fast as it is laid, and a common one melts about 12 mm³ a second. That cap sets the fastest head speed for each bead, and thicker layers lower it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the melt cap of 12 mm³/s">
+v \le \tfrac{12}{0.2 \times 0.45} \approx 133 @@ mm/s, layers of 0.2 mm
+v \le \tfrac{12}{0.3 \times 0.45} \approx 89 @@ mm/s, layers of 0.3 mm
+\htmlClass{new}{30\,000 \div 12 = 2500 \text{ s}} @@ about 42 minutes at best
+  </pre>
+  <p data-pid="96168e">Flow technique: <b>a printer’s flow is layer height times bead width times head speed; it can be no more than the volume the hot end can melt each second, so the fastest head speed is that cap over height times width, and a part’s print time is at least its volume of plastic over the flow.</b> Real prints take longer, since the head also travels without printing and slows at corners; the flow sets the floor.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·mech.3.1</span><span class="ph understand">understand</span>What sets a printer’s flow, what caps it, and why is a part’s volume over the flow only a floor on its print time?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18mech4">
+  <h2 class="sthead"><span class="stno">18mech4</span>A Cutter’s Path Written as Points</h2>
+  <p data-pid="b8691d">Evita’s shop mills the outline of a flat plate whose corners are (0, 0), (80, 0) and (80, 60), in millimetres, with a cutter 10 mm across. Its milling machine is steered by lines of text, each a move to a point: G00 moves fast through the air, G01 cuts along a straight line, G03 cuts along an arc turning to the left, and F sets the cutting speed.</p>
+  <p data-pid="0ee1a4">The cutter’s centre cannot run along the plate’s edge, or it would cut 5 mm into the plate. It must run on the line parallel to each edge (18c3), 5 mm out. For the edges along the axes this is plain: y = −5 and x = 85. The slanted edge lies on 3x − 4y = 0, whose normal (3, −4) has length 5, so by 18c4 a point 5 mm out on the far side from the plate satisfies 3x − 4y = −25.</p>
+<div class="eqline c6" data-tex="3x - 4y = 0 \;\to\; 3x - 4y = -25"></div>
+  <p data-pid="b422e1">At each outside corner the centre swings round an arc of radius 5 about the corner, from one offset line to the next. Travelling round the plate to the left gives the program below; I and J in an arc line give the arc’s centre measured from where the arc starts.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the plate’s outline, cutter radius 5">
+\text{G00 X0 Y-5} @@ to the start, below the corner
+\text{G01 X80 Y-5 F300} @@ along the bottom edge
+\text{G03 X85 Y0 I0 J5} @@ round the corner at (80, 0)
+\text{G01 X85 Y60} @@ up the right edge
+\text{G03 X77 Y64 I-5 J0} @@ round the corner at (80, 60)
+\text{G01 X-3 Y4} @@ along the slant, on 3x − 4y = −25
+\htmlClass{new}{\text{G03 X0 Y-5 I3 J-4}} @@ round the corner at (0, 0)
+  </pre>
+  <p data-pid="bffd82">Tool-path technique: <b>write a cutter’s path as a list of moves to points, straight or arced; the centre of a cutter of radius r runs on the line parallel to each edge at distance r, Ax + By = C moved by r times the length of (A, B), swinging an arc of radius r round each outside corner, while at an inside corner it stops where the two offset lines meet, leaving a rounded corner of radius r.</b> Most controllers can do the offset themselves: G41 or G42 tells them to keep the cutter left or right of the drawn edge by its radius. Writing longer programs for machines is rung 40’s.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·mech.4.1</span><span class="ph understand">understand</span>Why must a cutter’s centre run off the edge it cuts, and what does its path do at outside and at inside corners?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18mech5">
+  <h2 class="sthead"><span class="stno">18mech5</span>Spindle Speeds Where a Cutter Runs Quiet</h2>
+  <p data-pid="0d3a65">Terry mills a deep slot with a four-toothed cutter at 9,000 turns a minute, and it screams, leaving a wavy, scalloped wall. He taps the cutter with a small hammer and a microphone hears it ring at 800 times a second.</p>
+  <p data-pid="cae061">The scream is the cutter ringing. Each tooth cuts the wavy wall the tooth before it left, and if the new wave is out of step with the old one, the chip thins and thickens, each tooth kicks the cutter, and the ringing grows. From here on, the <i>tooth rate</i> is how many teeth pass the work each second: turns a second times teeth. If the ringing rate is a whole number of times the tooth rate, every tooth meets the wave in step, the chip stays even, and the kicks do not grow.</p>
+  <pre class="lines" data-k="ember" data-label="this page: quiet speeds, four teeth, ringing at 800 /s">
+\text{tooth rate} = \tfrac{n}{60} \times 4 @@ n in turns a minute
+\tfrac{n}{60} \times 4 = \tfrac{800}{k} @@ k a whole number
+k = 1, 2, 3: \ n = 12\,000,\ 6000,\ 4000 @@ turns a minute
+\htmlClass{new}{9000 \text{ lies between two quiet speeds}} @@ move to one of them
+  </pre>
+  <p data-pid="de0d56">Terry can run at 12,000 if his spindle allows it, or drop to just over 6,000. The quiet pockets sit a little above these speeds, because a ringing cutter vibrates a little faster than its tapped rate. Their exact width, and how deep a cut each pocket allows, need the equations of a pushed and damped vibration, which rung 26 carries.</p>
+  <p data-pid="0cb4a1">Quiet-speed technique: <b>a cutter chatters when each tooth meets the wave left by the one before out of step; tap it to find its ringing rate, and run the spindle near a speed where the ringing rate is a whole number of times the tooth rate, turns a second times teeth, a little above that speed; between those speeds, cut shallower.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·mech.5.1</span><span class="ph understand">understand</span>Why does a cutter chatter, and how do you pick spindle speeds where it runs quiet?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18mech6">
+  <h2 class="sthead"><span class="stno">18mech6</span>Dissolving Metal by Charge Passed</h2>
+  <p data-pid="60c553">Claire’s shop shapes moulds of hardened steel too hard for an ordinary cutter. It holds a copper tool close to the steel, pumps salt water through the gap, and passes 1,000 A from the steel to the tool. The steel dissolves into the water where the tool comes near, taking the tool’s shape, and the tool itself never wears.</p>
+  <p data-pid="fc5cb4">Each iron atom leaves the steel as an ion short of two electrons, so the iron removed is counted by the charge passed, by 7chem5’s chain: current times time gives coulombs, over 96,500 gives moles of electrons, half that gives moles of iron.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one minute at 1,000 A">
+1000 \times 60 = 60\,000 \text{ C} @@ charge passed
+60\,000 \div 96\,500 \approx 0.622 @@ moles of electrons
+0.622 \div 2 \times 55.8 \approx 17.4 \text{ g} @@ iron, at 55.8 g a mole
+\htmlClass{new}{17.4 \div 7.87 \approx 2.2 \text{ cm}^3} @@ iron at 7.87 g per cm³
+  </pre>
+  <p data-pid="41489a">Not all the current dissolves metal; some splits the water. With 85 per cent of the charge doing useful work (7chem34’s share), the minute takes about 1.9 cm³. The tool must be fed forward at the rate the face dissolves, or the gap grows and the current falls.</p>
+  <p data-pid="18f159">Dissolving technique: <b>metal dissolved by a current is the charge passed over 96,500, over the electrons each atom gives, times the mass of a mole, times the share of the current that dissolves metal; divide by density for volume. How hard the metal is does not enter.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·mech.6.1</span><span class="ph understand">understand</span>How is the metal removed by a current counted, and why does it not matter how hard the metal is?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18mech7">
+  <h2 class="sthead"><span class="stno">18mech7</span>Removing Metal by Energy per Volume, and Choosing a Way</h2>
+  <p data-pid="8f9dd2">Sarah’s shop cuts a narrow slot in a hardened steel part with sparks: thousands each second jump from a wire to the steel under oil, each melting a tiny pit that the oil flushes away. Its power supply puts 3,000 W into the gap.</p>
+  <p data-pid="1b40df">To be flushed away, steel must at least be melted. Warming a gram of iron from 20 °C to its melting point at 1538 °C takes about 0.6 J a degree, and melting it about 250 J more. From here on, a process’s <i>energy per volume</i> is the energy it spends for each cubic millimetre it removes; melting sets a floor on it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the floor for melting steel">
+0.6 \times 1518 + 250 \approx 1160 @@ J for each gram
+1160 \times 7.87 \div 1000 \approx 9 @@ J for each mm³
+\htmlClass{new}{3000 \div 9 \approx 330 \text{ mm}^3\text{/s}} @@ the most 3,000 W could melt
+  </pre>
+  <p data-pid="06021f">Real spark machines remove a small part of that ceiling: most of the heat goes into the wire, the oil and the steel left behind. A cutting edge spends only a few joules for each mm³, which is why sparks and beams are kept for what an edge cannot do. Each has its own need of the material and its own best feature.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>way of removing</th><th>the work must</th><th>best for</th></tr>
+    <tr><th>sparks</th><td>carry a current</td><td>hard metal, deep narrow slots, sharp inside corners</td></tr>
+    <tr><th>dissolving by current</th><td>carry a current</td><td>hard metal, smooth faces, no worn tool</td></tr>
+    <tr><th>light beam</th><td>take in the light</td><td>thin sheet, small holes</td></tr>
+    <tr><th>grit shaken by sound</th><td>be brittle</td><td>glass, ceramic, stone</td></tr>
+    <tr><th>etching through a mask</th><td>be thin and dissolve</td><td>fine flat patterns with no rough edge</td></tr>
+    <tr><th>paste pushed through</th><td>have passages</td><td>smoothing inner passages</td></tr>
+  </table></div>
+  <p data-pid="fd31b9">Energy technique: <b>a process that removes material with heat or another form of energy removes at most its power over its energy per volume, which for a melting process is at least the heat to warm and melt each cubic millimetre; choose among such processes first by what the material must be, then by the feature, and only then by rate.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·mech.7.1</span><span class="ph understand">understand</span>What sets a ceiling on how fast a heating process can remove material, and in what order are such processes chosen?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18mech8">
+  <h2 class="sthead"><span class="stno">18mech8</span>Moves to Watch Out For</h2>
+  <p data-pid="2f8eb0">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the closest tolerance picks the family}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; screen on every need, and chain a finishing family for the few close features (18mech1)
+\text{cheapest per part is cheapest}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; tooling is paid first; below the break-even batch the dear tooling loses (18mech2)
+\text{double the speed, half the print time}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; flow is capped by what the hot end can melt; past the cap speed adds nothing (18mech3)
+\text{cutter centre on the drawn edge}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the centre runs on the parallel line a radius out, with arcs at outside corners (18mech4)
+\text{it chatters, so slow right down}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; quiet pockets sit near speeds where the ringing rate is a whole number of tooth rates, often faster (18mech5)
+\text{harder steel dissolves more slowly}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the charge passed sets the metal dissolved; hardness does not enter (18mech6)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·mech.8.1</span><span class="ph understand">understand</span>Which move above judges a route only by its cost for each part, and what does drawing every route’s cost line show instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">18·mech.9.1</span><span class="tagq">do</span>Choose a part you own, write its needs as ranges, screen the five families against them, and say which route, single or chained, survives.</div>
+  <div class="chq"><span class="chid">18·mech.9.2</span><span class="tagq">make</span>Make up three routes for a part, each with a tooling cost and a cost for each part, such that one route is never the cheapest at any batch.</div>
+  <div class="chq"><span class="chid">18·mech.9.3</span><span class="tagq">converse</span>A printer can never lay more plastic than its hot end melts. Decide whether a printer laying exactly its melt cap must be printing a part in the least possible time, and give a reason.</div>
+  <div class="chq"><span class="chid">18·mech.9.4</span><span class="tagq">edge</span>Say what happens to the quiet spindle speeds as the number of teeth on a cutter grows large, and what that means for choosing a speed.</div>
+  <div class="chq"><span class="chid">18·mech.9.5</span><span class="tagq">open</span>Printing metal parts layer by layer is still changing fast. Say what you would measure, on parts made by printing and by casting, to decide where on the batch line printing begins to pay.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r18strc3.html">← 18·strc3 · how were arches, columns and walls laid out with compass and rule?</a><a href="r18eng2.html">18·eng2 · can layout be worked out by numbers? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="0621b5">Choosing a route is <b>manufacturing process selection</b>; the five families are <b>casting</b>, <b>forming</b>, <b>machining</b>, <b>joining</b> and <b>additive manufacturing</b>, and the ranges are kept in <b>process selection charts</b>. The sand mould is <b>sand casting</b>, the steel die <b>die casting</b>, pressed sheet <b>stamping</b>. The batch where costs cross is the <b>break-even point</b> or <b>break-even quantity</b>. The filament printer is <b>fused filament fabrication</b> (FFF, or fused deposition modeling); its flow is the <b>volumetric flow rate</b>, capped by the <b>hot end</b>’s melting rate. The lines of text are <b>G-code</b>, in which G00 is a <b>rapid move</b>, G01 <b>linear interpolation</b>, G02 and G03 <b>circular interpolation</b>, and G41 and G42 <b>cutter radius compensation</b>; the path is the <b>tool path</b> and the whole is <b>CNC</b> (computer numerical control) machining. The scream is <b>chatter</b>, more exactly <b>regenerative chatter</b>; the quiet pockets are read from a <b>stability lobe diagram</b>, the tooth rate is the <b>tooth passing frequency</b> and the ringing rate the <b>natural frequency</b>, found by a <b>tap test</b>. Dissolving by current is <b>electrochemical machining</b> (ECM), the rule for its rate <b>Faraday’s laws of electrolysis</b>, and the useful share the <b>current efficiency</b>. Sparks are <b>electrical discharge machining</b> (EDM, with <b>wire EDM</b> for a wire); the energy per volume is the <b>specific energy</b>. The rest of the table are <b>laser beam machining</b>, <b>ultrasonic machining</b>, <b>photochemical machining</b> and <b>abrasive flow machining</b>; with <b>electron-beam machining</b> they make up <b>non-traditional machining</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="cbe144">Michael Faraday stated his laws of electrolysis in 1833 and 1834. Frederick W. Taylor wrote of chatter in <i>On the Art of Cutting Metals</i> (1907). Wladimir Gusseff patented a way of shaping metal by electrolysis in 1929. Boris and Natalia Lazarenko built spark machining in the Soviet Union in 1943. John T. Parsons and Frank Stulen worked out machining from punched numbers in the late 1940s, and the Servomechanisms Laboratory at MIT showed a numerically controlled milling machine in 1952; its instruction lines grew into the standard EIA RS-274 and ISO 6983. Stephen Tobias and Jiří Tlustý worked out the stability lobes in the late 1950s and early 1960s. Chuck Hull patented printing by layers of light-hardened resin in 1986, and Scott Crump filed for fused deposition modeling in 1989. Michael Ashby set out selection charts in <i>Materials Selection in Mechanical Design</i> (1992).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

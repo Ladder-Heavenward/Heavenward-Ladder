@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>18·nav3 · How Does a Computer Draw and Cut a Map?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r18nav2.html">← 18·nav2 how do you steer by lines drawn on a chart?</a><a href="r18nav4.html">next: 18·nav4 how do you read the land’s shape off a map? →</a></p>
+  <div class="tags"><span class="tag nav">18·nav3 · navigation</span></div>
+  <h1>How Does a Computer Draw and Cut a Map?</h1>
+  <p data-pid="fe96de">How does a computer draw and cut a map? A map program places a house from its street number, draws height lines from scattered survey heights, thins a coastline for a small screen, finds how much woodland lies inside a county, marks everything within 200 m of a road, scores every square of land for a new garden, and draws where one town’s shoppers give way to another’s. It stores every feature as points on 18a’s grid, joined by straight pieces, and every one of these jobs comes down to a few tests on coordinates: a point part of the way along a segment (18a5), a point’s distance from a line (18c4), which side of a line a point lies on (18g2), and where two lines meet (18c3).</p>
+  <p class="gesture" data-pid="d3d7e4">Store a feature as a list of points; a line is the points joined in order, a region the points joined round to the start. To place, cut or thin a feature, ask of each point or each piece: how far along, how far off, which side, where do they cross. Then add up areas with 18g5’s corners.</p>
+</header>
+
+<section class="class step" data-step="18nav31">
+  <h2 class="sthead"><span class="stno">18nav31</span>A House Placed Along Its Street</h2>
+  <p data-pid="66ee72">Randy types an address, number 150, into a map program. The program does not know where each house is. It knows the street as straight pieces, and for each piece the numbers at its two ends: this piece runs from (120, 40) to (320, 190) in metres on the grid, and its even side runs from 100 to 198.</p>
+  <p data-pid="c53ffc">From here on, an <i>address range</i> is the first and last house numbers on one side of a piece of street. The program assumes the houses are spread evenly along the piece, so number 150 lies the same share of the way along the piece as it lies along the range: part of the way (18a5).</p>
+  <pre class="lines" data-k="ember" data-label="this page: number 150 on the piece from 100 to 198">
+t = \tfrac{150 - 100}{198 - 100} \approx 0.51 @@ share of the range
+(120, 40) + 0.51\,(200, 150) @@ part of the way (18a5)
+\approx (222, \ 117) @@ on the street’s centre line
+  </pre>
+  <p data-pid="c797ed">The point lies on the middle of the road, so the program steps 10 m to the even side, along the direction (−0.6, 0.8): the piece’s direction (0.8, 0.6) turned a quarter to the left, length 1 (18a3). The house is placed at about (216, 125).</p>
+<div class="eqline c6" data-tex="(222, 117) + 10\,(-0.6, \ 0.8) = (216, \ 125)"></div>
+  <p data-pid="eac34d">Address technique: <b>to place a house number on a piece of street, find its share t of the way through the piece’s address range on its side, take the point t of the way along the piece, and step a set distance to that side, perpendicular to the piece.</b> Plots of unequal width, numbers skipped and corner houses put real houses off this point; a program that knows each house’s own place uses that instead.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·nav3.1.1</span><span class="ph understand">understand</span>How is a house number placed along a piece of street, and what can put a real house away from that point?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18nav32">
+  <h2 class="sthead"><span class="stno">18nav32</span>Height Lines From Scattered Heights</h2>
+  <p data-pid="d7efb5">A surveyor has measured heights at scattered points on a hillside, not on any grid. Terry’s program must draw the 120 m and 130 m height lines (18nav5) through them. It first joins the points into triangles, then works one triangle at a time.</p>
+  <p data-pid="c7acd9">Take a triangle with corners A (0, 0) at 112 m, B (100, 0) at 128 m and C (0, 100) at 135 m. The program assumes the ground rises evenly along each edge. On an edge whose ends lie either side of 120, the 120 m line crosses it the same share of the way as 120 lies between the two heights.</p>
+  <pre class="lines" data-k="ember" data-label="this page: crossings in the triangle ABC">
+AB: \ \tfrac{120 - 112}{128 - 112} = 0.5 \to (50, 0) @@ 120 m
+AC: \ \tfrac{120 - 112}{135 - 112} \approx 0.35 \to (0, 35) @@ 120 m
+BC: \ 128 \text{ and } 135, \text{ both above} @@ no 120 m crossing
+AC: \ \tfrac{130 - 112}{23} \approx 0.78 \to (0, 78) @@ 130 m
+\htmlClass{new}{BC: \ \tfrac{130 - 128}{7} \approx 0.29 \to (71, 29)} @@ 130 m
+  </pre>
+  <p data-pid="60ecae">In each triangle each height line crosses exactly two edges, or none, so the program joins its two crossings with a straight piece; the pieces from neighbouring triangles meet on their shared edges, and together they make the line. Which triangles to use matters: the usual choice is that no surveyed point lies inside the circle through any triangle’s three corners (18d2), which avoids long thin triangles. With heights given on a square grid, the same proportion places the crossings on each square’s edges, but a square with its two high corners across from each other can be joined two ways, and the program must choose.</p>
+  <p data-pid="61f4ef">Height-line technique: <b>join scattered heights into triangles; on each edge whose ends lie either side of a height, place that height’s crossing the share of the way given by the height’s place between the ends; then in each triangle join its two crossings, and the pieces link into the height line.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·nav3.2.1</span><span class="ph understand">understand</span>How are height lines drawn through heights measured at scattered points, and why does the choice of triangles matter?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18nav33">
+  <h2 class="sthead"><span class="stno">18nav33</span>Thinning a Coastline</h2>
+  <p data-pid="8e822b">A coastline stored for a walking map has thousands of points, far too many for a small map of a whole country, where a kilometre is smaller than a dot. Joy’s program must drop the points that make no visible difference. Take a short stretch of six points, in kilometres, and a tolerance of 1 km.</p>
+  <p data-pid="eae56a">Join the first and last points with a chord. Find the point farthest from it (18c4). If even that one is within the tolerance, every point between can go. If not, keep it, split the stretch there into two, and do the same to each half, until no half has a point beyond the tolerance.</p>
+  <pre class="lines" data-k="ember" data-label="this page: (0,0) (2,1) (4,0.5) (6,3) (8,1) (10,0)">
+\text{chord } y = 0: \ (6, 3) \text{ is } 3 \text{ off} @@ keep, split there
+\text{chord } x - 2y = 0: \ (4, 0.5) \text{ is } \tfrac{3}{\sqrt 5} \approx 1.34 @@ keep, split there
+\text{chord } x - 8y = 0: \ (2, 1) \text{ is } \tfrac{6}{\sqrt{65}} \approx 0.74 @@ drop
+\text{chord } 3x + 4y = 30: \ (8, 1) \text{ is } \tfrac{2}{5} = 0.4 @@ drop
+\htmlClass{new}{(0,0)\ (4,0.5)\ (6,3)\ (10,0)} @@ four points left of six
+  </pre>
+  <p data-pid="ad220d">Every point dropped lies within 1 km of the thinned line, so at a scale where 1 km is smaller than the pen, the two lines look the same. The splitting always ends, because each split leaves fewer points between the ends of each half.</p>
+  <p data-pid="4ab632">Thinning technique: <b>to thin a line to a tolerance, join its ends by a chord and find the point farthest from it; if that point lies within the tolerance drop every point between, and if not keep it and thin each of the two halves the same way; every dropped point then lies within the tolerance of the thinned line.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·nav3.3.1</span><span class="ph understand">understand</span>How is a line thinned to a tolerance by chords, and what can be said about every point it drops?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18nav34">
+  <h2 class="sthead"><span class="stno">18nav34</span>Cutting One Region by Another</h2>
+  <p data-pid="475442">A woodland is stored as the triangle (1, 1), (7, 1), (1, 6), in kilometres, and a county as the square 0 ≤ x ≤ 4, 0 ≤ y ≤ 4. Claire wants the woodland inside the county. Her program cuts the triangle by each side of the square in turn.</p>
+  <p data-pid="d2cf7b">For one side, say the line x = 4 with the county where x ≤ 4, walk round the region’s corners in order. For each edge, test its two ends for which side of the line they lie (18g2): keep an end inside; where an edge crosses the line, add the crossing (18c3). The result is a new list of corners, which is then cut by the next side.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the woodland cut to the county">
+\text{edge } 5x + 6y = 41 \text{ meets } x = 4 \text{ at } (4, 3.5) @@ 
+x \le 4: \ (1,1)\ (4,1)\ (4,3.5)\ (1,6) @@ after the first side
+\text{it meets } y = 4 \text{ at } (3.4, 4) @@ 
+y \le 4: \ (1,1)\ (4,1)\ (4,3.5)\ (3.4,4)\ (1,4) @@ after the second
+\htmlClass{new}{\text{area} = 8.85 \text{ of } 15 \text{ km}^2} @@ by corners (18g5)
+  </pre>
+  <p data-pid="d7d0f6">The other two sides cut nothing, since every corner has x and y above 0. To lay two whole maps over each other, cut every region of one by every region of the other, keep the pieces that are not empty, and give each piece both labels. This walk works when the cutting region bulges everywhere, with no dents; cutting by a region with dents needs a longer walk, and telling whether a point lies inside a region of any shape is held for rung 34.</p>
+  <p data-pid="433fc2">Cutting technique: <b>to cut a region by one that bulges everywhere, cut it by each side in turn: walk round its corners, keep each corner on the inner side of that side’s line, and add a corner wherever an edge crosses the line; the last list is the part inside, and its area comes from its corners.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·nav3.4.1</span><span class="ph understand">understand</span>How is one region cut by another that bulges everywhere, and what does each pass of the walk do?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18nav35">
+  <h2 class="sthead"><span class="stno">18nav35</span>A Band Around a Road</h2>
+  <p data-pid="0cb3dd">A planner wants every place within 200 m of a new 3 km road, to send letters to the households there. Mike’s program draws a band around the road: from here on, a <i>band</i> of width d around a feature is every point within distance d of some point of it.</p>
+  <p data-pid="3ff64f">For one straight piece of road, a point’s nearest point of the piece is the foot of its perpendicular (18c4) if that foot lands on the piece, and otherwise the nearer end. So the band is a strip between the two lines parallel to the piece at distance d, closed at each end by a half disc of radius d about the end.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a straight road 3 km long, d = 0.2 km">
+\text{strip: } 2 \times 0.2 \times 3 = 1.2 @@ km²
+\text{two half discs: } \pi \times 0.2^2 \approx 0.13 @@ km²
+\htmlClass{new}{\text{band} \approx 1.33 \text{ km}^2} @@ 
+  </pre>
+  <p data-pid="70e594">A road of several pieces gets the band of each piece, joined into one. On the outside of a bend the two strips leave a wedge, filled by a part of the disc about the bend’s corner; on the inside they overlap and are counted once. A house is inside the band when its distance from the nearest piece is at most d.</p>
+  <p data-pid="50df2e">Band technique: <b>the band of width d around a straight piece is the strip between its two parallels at distance d, closed by half discs of radius d at its ends; around a line of several pieces it is the union of their bands, rounded at the outside of each bend; a point is in the band when its distance to the nearest piece, by foot or end, is at most d.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·nav3.5.1</span><span class="ph understand">understand</span>What shape is the band around a straight piece of line, and how do you test whether a point lies in it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18nav36">
+  <h2 class="sthead"><span class="stno">18nav36</span>Scoring Every Square of Land</h2>
+  <p data-pid="26485c">Sarah’s town wants a site for a community garden. Its map program holds the town as a grid of squares, and three layers of facts about each: its slope, its distance from a road, its soil. Each layer is first turned into a score from 1 (poor) to 5 (good), so that the three can be added.</p>
+  <p data-pid="e4d8ab">From here on, a <i>site score</i> is the weighted sum of a square’s scores, with weights that add to 1. Squares where a garden is forbidden, here those on the flood plain, are given a mask of 0, which multiplies their score away.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>square</th><th>slope</th><th>road</th><th>soil</th><th>flood plain</th><th>score, weights 0.5, 0.3, 0.2</th></tr>
+    <tr><th>P</th><td>5</td><td>2</td><td>4</td><td>no</td><td>3.9</td></tr>
+    <tr><th>Q</th><td>3</td><td>5</td><td>3</td><td>no</td><td>3.6</td></tr>
+    <tr><th>R</th><td>4</td><td>4</td><td>5</td><td>yes</td><td>0</td></tr>
+    <tr><th>S</th><td>2</td><td>5</td><td>5</td><td>no</td><td>3.5</td></tr>
+    <tr><th>T</th><td>5</td><td>3</td><td>3</td><td>no</td><td>4.0</td></tr>
+  </table></div>
+  <p data-pid="a54ca2">T ranks first and P a close second. But the weights are a choice, not a measurement. With weights 0.3, 0.5, 0.2, putting the road first, the order turns round: S scores 4.1, Q 4.0, T 3.6 and P 3.3. A town should try several reasonable sets of weights and trust only the squares that stay near the top under all of them.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two squares under the two sets of weights">
+T: \ 0.5(5) + 0.3(3) + 0.2(3) = 4.0 @@ slope first
+S: \ 0.5(2) + 0.3(5) + 0.2(5) = 3.5 @@ slope first
+\htmlClass{new}{S: \ 0.3(2) + 0.5(5) + 0.2(5) = 4.1} @@ road first
+  </pre>
+  <p data-pid="7f4f32">Site-score technique: <b>turn each layer into a score on one common scale, give each square the weighted sum of its scores with weights adding to 1, multiply by a mask of 0 where the use is forbidden, and rank the squares; then change the weights within reason and keep the squares that stay near the top.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·nav3.6.1</span><span class="ph understand">understand</span>How is each square of land given a site score, and why should the weights be changed before a site is chosen?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18nav37">
+  <h2 class="sthead"><span class="stno">18nav37</span>Where One Town’s Shoppers Give Way to Another’s</h2>
+  <p data-pid="718c6e">Two towns on a map, A with 160,000 people at (0, 0) and B with 40,000 at (30, 0), in kilometres, pull shoppers from the country around them. 15econ66 found the place on the road between them where their pulls are equal, taking a town’s pull as its people over the square of the distance. Evita wants the whole boundary on the map, off the road too.</p>
+  <p data-pid="d01d18">At a place (x, y), the pulls are equal when the distance to A is twice the distance to B, since the square root of 160,000 over 40,000 is 2. Square both distances and expand; the boundary is a circle (18d1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: equal pull of A and B">
+x^2 + y^2 = 4\big((x - 30)^2 + y^2\big) @@ distance to A twice that to B
+3x^2 + 3y^2 - 240x + 3600 = 0 @@ expanded
+x^2 + y^2 - 80x + 1200 = 0 @@ divided by 3
+\htmlClass{new}{\text{centre } (40, 0), \ \text{radius } 20} @@ circle-equation (18d1)
+  </pre>
+  <p data-pid="2d5e36">The circle crosses the road at (20, 0), 10 km from B, as 15econ66’s road formula says, and passes behind B to (60, 0). So the smaller town’s shoppers fill a disc of radius 20 km whose centre lies 10 km beyond the town, away from its big neighbour. When the towns are equal the ratio is 1 and the boundary is the perpendicular bisector (18d2) instead.</p>
+  <p data-pid="75823e">Trade-area technique: <b>with pull taken as people over distance squared, the boundary of equal pull between two towns is the set of places whose distances to them are in the fixed ratio of the square roots of their people; it is a circle around the smaller town, its centre beyond that town on the line through both, or the perpendicular bisector when the towns are equal.</b> Shares of a shopper’s trade among several towns, square by square, are 15econ66’s sum of pulls, and trips between towns are 9eng23’s.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·nav3.7.1</span><span class="ph understand">understand</span>What shape is the boundary of equal pull between two towns of different sizes, and where does it lie?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18nav38">
+  <h2 class="sthead"><span class="stno">18nav38</span>Moves to Watch Out For</h2>
+  <p data-pid="94f02c">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the house sits on the road’s centre line}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; step to its side, perpendicular to the piece (18nav31)
+\text{a height line through every edge}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only edges whose ends lie either side of the height are crossed, two in each triangle or none (18nav32)
+\text{drop points near the neighbours’ line}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; measure from the chord of the whole stretch, keep the farthest, then split (18nav33)
+\text{keep the corners inside, and stop}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; add a corner wherever an edge crosses the cutting line (18nav34)
+\text{the band is a rectangle}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; its ends are half discs: past an end the nearest point is the end (18nav35)
+\text{the top score is the site}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the weights are a choice; keep only squares that stay high as they change (18nav36)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·nav3.8.1</span><span class="ph understand">understand</span>Which move above cuts a region by keeping only the corners that lie inside, and what does the walk round the edges add?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">18·nav3.9.1</span><span class="tagq">do</span>Take a street piece and an address range from a map you can read, place a house by its number along the piece, and compare with where the house really is.</div>
+  <div class="chq"><span class="chid">18·nav3.9.2</span><span class="tagq">make</span>Make up a stretch of points and a tolerance for which thinning keeps every point, and another for which it keeps only the two ends.</div>
+  <div class="chq"><span class="chid">18·nav3.9.3</span><span class="tagq">converse</span>Every point a thinned line drops lies within the tolerance of it. Decide whether every line whose dropped points lie within the tolerance is the one the chord method would give, and give a reason or a counterexample.</div>
+  <div class="chq"><span class="chid">18·nav3.9.4</span><span class="tagq">edge</span>Say what the boundary of equal pull does as one town’s people grow far larger than the other’s, and what happens to the smaller town’s disc.</div>
+  <div class="chq"><span class="chid">18·nav3.9.5</span><span class="tagq">open</span>Different choices of triangles through the same measured heights draw different height lines. Say what you would measure on the ground to decide which choice draws the truer lines.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r18nav2.html">← 18·nav2 · how do you steer by lines drawn on a chart?</a><a href="r18nav4.html">18·nav4 · how do you read the land’s shape off a map? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="3526a8">Placing a house by its number is <b>address geocoding</b> by <b>address interpolation</b>, on street pieces with <b>address ranges</b>. The triangles through scattered heights are a <b>triangulated irregular network</b> (TIN), usually the <b>Delaunay triangulation</b> (its empty-circle rule), and drawing height lines from it is <b>contouring</b> by <b>linear interpolation</b>; on a square grid it is <b>marching squares</b>, and the square with high corners across from each other is its <b>ambiguous case</b> (a saddle). Thinning by chords is the <b>Ramer-Douglas-Peucker algorithm</b>, a kind of <b>line simplification</b> or <b>line generalisation</b>. Cutting by each side in turn is the <b>Sutherland-Hodgman algorithm</b> of <b>polygon clipping</b>; a region that bulges everywhere is <b>convex</b>, and cutting by regions with dents uses the <b>Weiler-Atherton</b> or <b>Greiner-Hormann</b> algorithms. Laying two maps over each other is <b>map overlay</b> (an <b>intersection</b> overlay), and telling inside from outside is the <b>point-in-polygon</b> problem. The band is a <b>buffer</b>, its rounded shape around a segment a <b>stadium</b>. Scoring squares is <b>suitability analysis</b> by <b>weighted overlay</b> (<b>weighted linear combination</b>), turning a layer into scores is <b>reclassification</b>, the 0 layer a <b>mask</b>, and changing the weights <b>sensitivity analysis</b>. The circle of equal pull is a <b>circle of Apollonius</b>, applied here to <b>Reilly’s law of retail gravitation</b>; the shares are the <b>Huff model</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="f76a78">Apollonius of Perga described circles of points whose distances from two points are in a fixed ratio around 200 BC. William J. Reilly published his law of retail gravitation in 1931, and David Huff his shares model in 1963. Boris Delaunay set out his triangulation in 1934. Urs Ramer published the thinning method in 1972, and David Douglas and Thomas Peucker independently in 1973. Ivan Sutherland and Gary Hodgman published their clipping walk in 1974. Ian McHarg made suitability by stacked map layers famous in <i>Design with Nature</i> (1969). The United States Census Bureau built street files with address ranges for the 1970 census.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

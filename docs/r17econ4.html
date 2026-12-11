@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·econ4 · When Everyone Pays but Only One Wins?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17econ3.html">← 17·econ3 how much cash should you keep in hand?</a><a href="r17eng.html">next: 17·eng what can you read off a chart or a log plot? →</a></p>
+  <div class="tags"><span class="tag econ">17·econ4 · economics</span></div>
+  <h1>When Everyone Pays but Only One Wins?</h1>
+  <p data-pid="213b19">When everyone pays but only one wins? In many contests the effort is spent whether or not it wins: hours put into a bid for a contract, tickets bought in a raffle, months of running a shop at a loss waiting for a rival to close. Only one prize is handed out, but every player’s cost is gone. 4econ8 saw bids pass a dollar, and 16econ54 saw fees add up past a thing’s worth. This page finds where such contests settle. It spreads bids over a range when every player values the prize alike, finds the bid against worths spread evenly with 14a’s flat top, fits 17f’s decay curve to a waiting contest, finds the spending of rivals whose chance is their share of all the effort with 13i’s quotient technique, and sets the gap between two prizes paid by rank.</p>
+  <p class="gesture" data-pid="12be77">Each player weighs one more unit of effort against what it adds to the chance of winning, times the prize. Where nobody gains by changing alone, the pair is stuck in 7econ’s sense. Count what the players spend in all, on average, and set it beside the prize: often it is most of the prize, sometimes the whole of it, and in a single contest it can pass it.</p>
+</header>
+
+<section class="class step" data-step="17econ41">
+  <h2 class="sthead"><span class="stno">17econ41</span>Everyone Pays, One Wins</h2>
+  <p data-pid="9dd37c">Mike and Jean each want a voucher worth 100 dollars. Each seals some money in an envelope. The bigger envelope wins the voucher, and the organiser keeps both envelopes. A loser pays too.</p>
+  <p data-pid="33fb2b">No single bid can be stuck. If Jean always bid 60, Mike would bid a cent more and win 40; then Jean would raise, and so on up to 100, where the one who is behind does better to bid nothing. The bids go round in a circle, as rock, paper, scissors did (7econ28). So each mixes: picks a bid by chance.</p>
+  <p data-pid="de6c48">Try this mix: each bid is equally likely to lie anywhere from 0 to 100, so the chance it lies below b is b over 100, as 16econ23 took for worths. Against Jean’s mix, Mike’s bid b is a gamble, priced as in 5stat3.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s bid b against Jean’s even spread">
+\text{chance Mike wins} = b/100 @@ Jean bids below b
+100 \cdot \tfrac{b}{100} - b = 0 @@ the gamble’s price, less the bid
+\text{every bid from 0 to 100 gains } 0 @@ none is better
+\htmlClass{new}{\text{average bid} = 50 \text{ each}} @@ average value (15f)
+  </pre>
+  <p data-pid="27884d">Every bid gains Mike the same, nothing on average, so nothing beats spreading too: the pair of spreads is stuck. Each bids 50 on average, and the organiser takes 100 on average, the whole worth of the voucher. Losers-pay technique: <b>when every player values a prize at V, the highest bid wins and every bid is paid, two players have no stuck single bids; the stuck pair spreads each bid evenly from 0 to V, each player gains nothing on average, and the bids add up on average to the whole prize.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·econ4.1.1</span><span class="ph understand">understand</span>When a prize is worth the same to both players and losers pay their bids, why can no single bid be stuck, and what do the stuck players spend on average?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17econ42">
+  <h2 class="sthead"><span class="stno">17econ42</span>Worths Spread Evenly</h2>
+  <p data-pid="941d1c">Now the voucher is worth a different amount to each, in hundreds of dollars, and each knows only their own worth. As in 16econ23, Mike’s worth w is equally likely to lie anywhere from 0 to 1. Try a guess: Mike bids half the square of his worth. Terry, whose worth is v, bids b.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s best bid when losers pay">
+\text{Terry wins} \iff w^2/2 < b \iff w < \sqrt{2b} @@ Mike’s guessed bid
+\text{gain}(b) = v\sqrt{2b} - b @@ chance times worth, less the bid paid always
+\text{gain}^\prime(b) = \tfrac{v}{\sqrt{2b}} - 1 = 0 @@ chain (13e); flat top (14a)
+\htmlClass{new}{b = v^2/2} @@ half the square of the worth
+  </pre>
+  <p data-pid="2a73e1">The guess comes back, so the pair is stuck. A bidder with worth 0.4 bids 0.08, and one with worth 0.9 bids 0.405: low worths bid almost nothing, since they rarely win and pay anyway. Now average what the organiser takes over every worth, as 16econ24 did.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the organiser’s average take">
+\textstyle\int_0^1 \tfrac{v^2}{2}\,dv = \tfrac16 @@ one bidder’s average (16c)
+\htmlClass{new}{2 \cdot \tfrac16 = \tfrac13} @@ both bidders
+  </pre>
+  <p data-pid="d05a59">That is 1/3 again, the same average as 16econ24 found for the first-price and second-price rules. Spread-worth technique: <b>with two bidders whose worths are equally likely to lie anywhere from 0 to 1, when every bid is paid, each bids half the square of their worth; the organiser’s average take matches the rules where only the winner pays.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·econ4.2.1</span><span class="ph understand">understand</span>When worths are spread evenly and losers pay their bids, how does a bid depend on the worth, and how does the organiser’s average take compare with rules where only the winner pays?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17econ43">
+  <h2 class="sthead"><span class="stno">17econ43</span>Waiting It Out</h2>
+  <p data-pid="5eee4e">A small town can keep one hardware shop in profit, and it has two: Sarah’s and Randy’s. While both stay open, each loses 1 thousand dollars a month. Once one closes, the other’s future profits are worth 10 thousand. 14bio35 found no fixed waiting time stuck in a contest like this, and left the shape of the spread for rung 17.</p>
+  <p data-pid="2eb115">From here on, a rival’s <i>quitting rate</i> is the share of the rivals still open that close in a short time Δt, divided by Δt. Sarah, still open, weighs staying a short time Δt more. It costs her Δt thousand; it wins 10 thousand if Randy closes in that time. If she is to be content to quit at any moment, staying and quitting must gain the same.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the share of rivals still open">
+10 \cdot h\,\Delta t = 1 \cdot \Delta t @@ prize times the chance, against cost
+h = \tfrac{1}{10} \text{ a month} @@ the same at every moment
+S^\prime = -\tfrac{1}{10}S,\ S(0) = 1 @@ S: share still open
+\htmlClass{new}{S(t) = e^{-t/10}} @@ proportional slope (17f3)
+  </pre>
+  <p data-pid="7798a8">Quitting at once gains 0, so on average each shop gains 0. Each wins half the time, so each must spend on average half the prize: 5 thousand. Both together spend the whole 10, as in footing 1. Both are still open at t with chance e<sup>−t/10</sup> · e<sup>−t/10</sup>. At 10 months that is e<sup>−2</sup>, about 0.14: in about one contest in seven, each has already lost the whole prize, and the rule still says stay, because what is spent is gone and the next month weighs the same as the first. That is 4econ8’s dollar, bid past its worth.</p>
+<div class="eqline c6" data-tex="S(10)^2 = e^{-2} \approx 0.14"></div>
+  <p data-pid="1001e5">Waiting technique: <b>in a contest won by outlasting, with prize V and cost c per unit of time, the stuck spread quits at the steady rate c over V, so the share still in falls as e to the minus ct over V; each player gains nothing on average, the two spend the whole prize on average, and in any one contest the spending may pass it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·econ4.3.1</span><span class="ph understand">understand</span>In a contest won by outlasting the rival, why is the quitting rate steady, and how can a single contest cost each player more than the prize?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17econ44">
+  <h2 class="sthead"><span class="stno">17econ44</span>A Chance in Proportion to Effort</h2>
+  <p data-pid="7241c3">A school raffles a hamper worth 120 dollars, and only Joy and Evita buy tickets, at 1 dollar each. Joy’s chance is her share of the tickets, as in 16econ54’s raffle: with x tickets against Evita’s y, it is x over x + y. From here on, a <i>share-of-effort contest</i> is one where each player’s chance of the prize is their effort over everyone’s.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s best number of tickets">
+J(x) = 120\,\tfrac{x}{x + y} - x @@ chance times prize, less cost
+J^\prime(x) = 120\,\tfrac{y}{(x + y)^2} - 1 = 0 @@ quotient (13i3); flat top (14a)
+x = y:\ \ \tfrac{120}{4x} = 1 @@ the stuck pair alike
+\htmlClass{new}{x = y = 30} @@ together 60
+  </pre>
+  <p data-pid="a47871">J rises and then falls, so the flat top is the top (14f). Each buys 30, and the school takes 60: half the hamper’s worth is spent to decide who gets it. With n buyers alike, each facing the others’ total Y, the same flat top gives each one’s tickets.</p>
+  <pre class="lines" data-k="ember" data-label="this page: n buyers">
+120\,\tfrac{Y}{(x + Y)^2} = 1,\ \ Y = (n - 1)x @@ each against the rest
+x = 120\,\tfrac{n - 1}{n^2} @@ 
+\text{all: } 120\,\tfrac{n - 1}{n} @@ 60, then 80, then 90
+\htmlClass{new}{n = 10:\ \ 108} @@ nearly all of it
+  </pre>
+  <p data-pid="71eeea">Share-of-effort technique: <b>when each of n rivals wins a prize V with chance equal to their share of the total effort, and effort costs one for one, each spends V(n − 1)/n² and all together spend the share (n − 1)/n of the prize; more rivals burn up more of it.</b> The share left over is what the contest is worth to the winner and the rest is lost to everyone.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·econ4.4.1</span><span class="ph understand">understand</span>When the chance of a prize is one’s share of all the effort spent, how much of the prize do the rivals spend together, and how does that change as rivals are added?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17econ45">
+  <h2 class="sthead"><span class="stno">17econ45</span>Prizes Paid by Rank</h2>
+  <p data-pid="043f3e">Sarah and Claire sell for a firm. Each week the one who sells more gets the larger pay W, and the other the smaller pay L, in hundreds of dollars. 7econ8 had only two levels of effort; here effort e can be any amount, and costs the seller half its square, so each extra unit costs more (14g). Sales are effort plus luck, and the difference between the two sellers’ luck is equally likely to lie anywhere from −4 to 4.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s best effort">
+\text{chance Sarah wins} = \tfrac12 + \tfrac{e_S - e_C}{8} @@ a stretch of length 8
+L + (W - L)\big(\tfrac12 + \tfrac{e_S - e_C}{8}\big) - \tfrac{e_S^2}{2} @@ her pay as a gamble, less cost
+\tfrac{W - L}{8} - e_S = 0 @@ flat top (14a)
+\htmlClass{new}{e_S = \tfrac{W - L}{8}} @@ the same for Claire
+  </pre>
+  <p data-pid="b04f31">Only the gap counts, as 7econ8 found: raise both pays by the same amount and the effort is unchanged. Now the firm chooses the gap. Each unit of effort brings the firm sales worth 1, in hundreds. The two pays together must cover each seller’s cost of effort as well as what she could earn elsewhere, so the firm pays for the effort it draws.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the gap that serves the firm best">
+W + L = 2u + 2 \cdot \tfrac{e^2}{2} @@ u: pay elsewhere
+\text{profit} = 2e - 2u - e^2 @@ sales less pay
+2 - 2e = 0 \Rightarrow e = 1 @@ flat top (14a)
+\htmlClass{new}{W - L = 8} @@ the gap that draws it
+  </pre>
+  <p data-pid="ba2a3a">The best effort is where one more unit brings the firm as much as it costs the seller, and the gap is set to draw just that. More luck in the sales needs a larger gap, since effort then moves the chance less. Rank-pay technique: <b>when the better of two performers gets W and the other L, and the difference in their luck is spread evenly over a stretch of length 2a, each puts in effort whose extra cost equals (W − L) over 2a; only the gap counts, and the best gap draws the effort at which one more unit is worth to the employer what it costs the worker.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·econ4.5.1</span><span class="ph understand">understand</span>When pay is set by rank, how does effort depend on the gap between the prizes and on the role of luck, and what fixes the best gap?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17econ46">
+  <h2 class="sthead"><span class="stno">17econ46</span>Moves to Watch Out For</h2>
+  <p data-pid="75aece">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{losers pay, so bids stay well under the prize}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; with equal worths the bids average the whole prize (17econ41)
+\text{every bid is paid, so bid your worth}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; with worths spread evenly the stuck bid is half the square of the worth (17econ42)
+\text{spent more than the prize, so quit now}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; what is spent is gone; the next moment weighs the same as the first (17econ43)
+\text{more rivals, so each burns less and the total falls}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; each spends less but the total rises to the share (n − 1)/n of the prize (17econ44)
+x = V/2 \text{ each, for two rivals}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the flat top of Vx/(x + y) − x at x = y gives V/4 (17econ44)
+\text{raise both pays to draw more effort}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; only the gap moves effort; raising both pays costs the firm and draws nothing (17econ45)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·econ4.6.1</span><span class="ph understand">understand</span>Which move above forgets that money already spent is gone, and what does a contest won by outlasting do to a player who reasons that way?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·econ4.7.1</span><span class="tagq">do</span>Take a share-of-effort contest with three rivals of your own choosing and a prize, find each rival’s stuck effort, and say what share of the prize is spent.</div>
+  <div class="chq"><span class="chid">17·econ4.7.2</span><span class="tagq">make</span>Make up a contest in which losers pay, the prize is worth the same to two players, and one player may bid no more than half the prize. Say how you would look for the stuck pair.</div>
+  <div class="chq"><span class="chid">17·econ4.7.3</span><span class="tagq">converse</span>In a stuck pair where both spread their bids, every bid in the spread gains the same. Decide whether a pair of spreads in which every bid gains the same must be stuck, and give a reason.</div>
+  <div class="chq"><span class="chid">17·econ4.7.4</span><span class="tagq">edge</span>Say what a contest paid by rank draws when luck plays no part at all, and why a small difference in skill then changes everything.</div>
+  <div class="chq"><span class="chid">17·econ4.7.5</span><span class="tagq">open</span>Classroom versions of these contests often spend more than the stuck pair predicts. Say what you would measure to tell whether players misjudge their chances or enjoy winning for its own sake.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17econ3.html">← 17·econ3 · how much cash should you keep in hand?</a><a href="r17eng.html">17·eng · what can you read off a chart or a log plot? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="f25f72">A sale in which every bid is paid is an <b>all-pay auction</b>; a stuck pair is a <b>Nash equilibrium</b>, and one where players pick by chance is a <b>mixed-strategy equilibrium</b>. The equal averages of footing 2 and 16econ24 are an instance of <b>revenue equivalence</b>. The waiting contest is the <b>war of attrition</b>, the quitting rate a <b>hazard rate</b>, and the dollar bid past its worth the <b>dollar auction</b>; money gone whatever happens next is a <b>sunk cost</b>, and treating it as a reason to go on is the <b>sunk cost fallacy</b> or <b>escalation of commitment</b>. The share-of-effort contest is the <b>Tullock contest</b>, its chance rule a <b>contest success function</b>, spending to win a transfer rather than to make something <b>rent-seeking</b>, and the share spent <b>rent dissipation</b>. Prizes by rank are the subject of <b>tournament theory</b>, or <b>rank-order tournaments</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="057595">Gordon Tullock wrote on the waste of spending to win transfers in 1967, and set out his contest in 1980; Anne Krueger named rent-seeking in 1974. Martin Shubik described the dollar auction in 1971. John Maynard Smith set out the war of attrition in 1974, and Timothy Bishop and Chris Cannings worked out its spread of waiting times in 1978. Arye Hillman and John Riley studied the all-pay auction with a prize valued alike in 1989, and Michael Baye, Dan Kovenock and Casper de Vries described all its stuck spreads in 1996. Edward Lazear and Sherwin Rosen founded tournament theory in 1981. William Vickrey found revenue equivalence in 1961, and Roger Myerson and, separately, John Riley with William Samuelson stated it in general in 1981.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

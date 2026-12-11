@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·nav · How Much Fuel Does a Rocket Need?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17math2.html">← 17·math2 what other ways can you add up a curve?</a><a href="r17nav2.html">next: 17·nav2 how does air change as you climb? →</a></p>
+  <div class="tags"><span class="tag nav">17·nav · navigation</span></div>
+  <h1>How Much Fuel Does a Rocket Need?</h1>
+  <p data-pid="60acff">How much fuel does a rocket need? 17phys22 gave the answer for one burn: the mass ratio is e to the power of the speed asked for over the exhaust speed. So every choice that changes the exhaust speed, the speed asked for, or the mass that must be carried changes a number in a power of e, and plans are compared by adding logs (17c). This page ranks propellants by exhaust speed and by bulk, feeds them to the engine, settles them before lighting, prices a start from a carrying plane and a single stage all the way to orbit, runs a trip to the Moon leg by leg in two plans, counts the tanker flights that fill a stage in orbit, and finds where the log rule stops at the speed of light.</p>
+  <p class="gesture" data-pid="e4eb0b">Run a trip backwards, leg by leg: the mass at the start of a leg is the mass at its end times e to the leg’s speed over the exhaust speed. Mass left behind before a leg skips that leg’s factor and every later one. The exhaust speed goes as the square root of the flame’s temperature over the mass of its molecules. What is left after the propellant must hold the tanks, the engines and the payload, so a few parts in a hundred decide whether a plan flies.</p>
+</header>
+
+<section class="class step" data-step="17nav1">
+  <h2 class="sthead"><span class="stno">17nav1</span>Exhaust Speed From Heat and Lightness</h2>
+  <p data-pid="2b80e8">Claire is choosing the propellant for a new upper stage. Hot gas leaves a nozzle faster the hotter it is and the lighter its molecules are. Engineers use a measured rule: the exhaust speed goes as the square root of the flame’s temperature over the average mass of the exhaust’s molecules, counted against the mass of a hydrogen atom.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s ranking, against kerosene">
+u \propto \sqrt{T / M} @@ the measured rule
+\text{kerosene: } \sqrt{3600/23} \approx 12.5 @@ the yardstick
+\text{methane: } \sqrt{3500/20} \approx 13.2 @@ about 1.06 times
+\text{hydrogen: } \sqrt{3200/12} \approx 16.3 @@ about 1.3 times
+\htmlClass{new}{\text{hydrogen heated alone: } \sqrt{2500/2} \approx 35} @@ about 2.8 times
+  </pre>
+  <p data-pid="ccc2e1">Hydrogen burnt with oxygen has a cooler flame than kerosene but much lighter exhaust, and it wins. Hydrogen engines are even run with extra hydrogen: the flame is a little cooler, but the exhaust is lighter still, and the square root of the quotient comes out higher. Hydrogen heated by a hot core or by focused sunlight, with no burning at all, leaves as the lightest molecule there is.</p>
+  <p data-pid="256edb">Exhaust-speed technique: <b>the exhaust speed goes as the square root of the flame temperature over the mean mass of the exhaust molecules, so a light exhaust can beat a hotter but heavier one; rank propellants by that quotient, then put the exhaust speed in the power of the rocket equation.</b> The rule gives ratios between propellants, not speeds: the speeds themselves also depend on the nozzle, and on whether the engine fires in air or in empty space.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·nav.1.1</span><span class="ph understand">understand</span>What sets a rocket’s exhaust speed, and why can a cooler flame with lighter exhaust beat a hotter one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17nav2">
+  <h2 class="sthead"><span class="stno">17nav2</span>Bulk, Storage and Handling</h2>
+  <p data-pid="40e5cb">Claire’s faster propellant has a cost. Liquid hydrogen is so light that a tonne of it fills a large tank, and it boils unless kept near 20 degrees above absolute zero. Each mix is burnt with a set mass of oxygen per tonne of fuel, so the space a tonne of the mix takes is the oxygen’s volume plus the fuel’s.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>mix, one tonne</th><th>oxygen</th><th>fuel</th><th>tank space</th></tr>
+    <tr><th>kerosene</th><td>0.72 t, 0.63 m³</td><td>0.28 t, 0.34 m³</td><td>about 1.0 m³</td></tr>
+    <tr><th>methane</th><td>0.78 t, 0.69 m³</td><td>0.22 t, 0.51 m³</td><td>about 1.2 m³</td></tr>
+    <tr><th>hydrogen</th><td>0.86 t, 0.75 m³</td><td>0.14 t, 2.0 m³</td><td>about 2.8 m³</td></tr>
+  </table></div>
+  <p data-pid="7ad04a">Bigger tanks weigh more and add drag low down, which eats part of hydrogen’s gain on a first stage. A craft that must fire its engines years after launch has a different need: two liquids that light the moment they touch, kept at room temperature in small tanks, with no igniter to fail. They give a slower exhaust and are harmful to handle. Smaller still, a single liquid broken up over a hot metal bed gives gentle pushes from one tank.</p>
+  <p data-pid="dd9afb">Bulk technique: <b>a propellant is chosen on its exhaust speed against its bulk, its storage and its handling: the fastest exhaust for a stage that burns soon after launch and must be light, the densest mix where tank size and drag matter, and liquids that keep for years and light on touching for engines that fire long after launch.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·nav.2.1</span><span class="ph understand">understand</span>What does a propellant’s bulk and storage cost against its exhaust speed, and when do liquids that keep for years win?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17nav3">
+  <h2 class="sthead"><span class="stno">17nav3</span>Pushed by Gas or Pumped</h2>
+  <p data-pid="55e6ad">Mike designs the feed for a stage’s engine. The propellant must enter the burning chamber at a pressure higher than the chamber’s. One way is to push the tanks with gas at that pressure; the other is to keep the tanks at low pressure and use a pump.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a ball tank’s wall (16mech3)">
+\sigma = \tfrac{p\,r}{2t} \Rightarrow t = \tfrac{p\,r}{2\sigma} @@ wall for a pressure
+\text{mass} = 4\pi r^2\, t\, \rho = \tfrac{4\pi r^3 \rho\, p}{2\sigma} @@ area times thickness
+\htmlClass{new}{\text{mass} = \tfrac32 \cdot \tfrac{\rho}{\sigma} \cdot p\,V} @@ since 4πr³ = 3V
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s 10 m³, an alloy wall of 2800 kg/m³ worked at 200 MPa">
+2.5 \text{ MPa}:\ 1.5 \times \tfrac{2800}{2 \times 10^8} \times 2.5 \times 10^7 @@ pushed by gas; pV in joules
+\approx 525 \text{ kg}, \ \ 0.3 \text{ MPa}: \approx 63 \text{ kg} @@ low-pressure tank
+\text{pump: } 20 \text{ MPa} \times 0.3 \text{ m}^3/\text{s} @@ a large engine
+\htmlClass{new}{= 6 \times 10^6 \text{ W}} @@ pressure times flow
+  </pre>
+  <p data-pid="dc2a19">Tank mass grows as pressure times volume, so pushing by gas suits a small engine at a modest pressure: no moving parts. A large engine at a high chamber pressure would need tanks as heavy as a good share of its propellant, so it pumps instead, and pays for the pump with a small turbine that burns a little of the propellant.</p>
+  <p data-pid="90c4ad">Feed technique: <b>a tank pushed by gas has a wall mass that grows as the pressure times the volume, while a pump needs a power equal to the pressure it adds times the volume it moves each second; push by gas for small, simple engines, and pump for large ones at high pressure.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·nav.3.1</span><span class="ph understand">understand</span>How does the mass of a tank pushed by gas grow with its pressure and volume, and what power does a pump need instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17nav4">
+  <h2 class="sthead"><span class="stno">17nav4</span>Settling the Propellant Before Lighting</h2>
+  <p data-pid="e9044c">Sarah’s upper stage has coasted for an hour in orbit. With no push on it, its propellant floats in blobs about the tank, with gas between them. If the engine were lit now, its pump could swallow gas and the engine could fail.</p>
+  <p data-pid="0f8874">So small thrusters give the stage a gentle push first. The liquid falls to the back of the tank, over the outlet, as a dropped ball falls (9phys4).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s tank, 6 m long">
+d = \tfrac12 a t^2 \Rightarrow t = \sqrt{2d / a} @@ falling distance (9phys4)
+a = 0.02 \text{ m/s}^2:\ t = \sqrt{600} @@ a gentle push
+\htmlClass{new}{t \approx 25 \text{ s}} @@ then light the engine
+  </pre>
+  <p data-pid="848926">Settling technique: <b>before lighting an engine in free fall, give the craft a small push long enough for the liquid to fall the length of its tank onto the outlet, a time of the square root of twice the length over the push’s acceleration.</b> The push is not wasted: it adds speed the right way.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·nav.4.1</span><span class="ph understand">understand</span>Why must propellant be settled before an engine is lit in orbit, and how long must the settling push last?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17nav5">
+  <h2 class="sthead"><span class="stno">17nav5</span>Starting High and Fast</h2>
+  <p data-pid="8b9945">Evita’s small rocket is dropped from under a carrying plane, 12 km up and moving at 0.25 km/s. It starts above most of the air, so it loses less speed to drag and to climbing; say the plane saves it 0.7 km/s of the 9.4 km/s orbit costs (17phys23), on kerosene.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what the plane buys">
+e^{9.4/3.0} \approx 23 @@ from the ground
+e^{8.7/3.0} = e^{2.9} \approx 18 @@ from the plane
+\tfrac{1}{23} \approx 4.4\% \ \to\ \tfrac{1}{18} \approx 5.5\% @@ room for the rest
+\htmlClass{new}{\text{a quarter more room}} @@ not a new kind of rocket
+  </pre>
+  <p data-pid="7a5683">A saving of under a tenth of the speed shrinks the mass ratio by a factor of e to the 0.23, about 1.26, so the room for tanks, engines and payload grows by about a quarter. That helps, but the rocket must still be mostly propellant, and it must be small enough to hang under the plane.</p>
+  <p data-pid="0dcb7c">Carried-start technique: <b>a carrying plane’s height and speed come off the speed budget, and the mass ratio falls by e to that saving over the exhaust speed; the saving is a small share of orbit’s cost, so it eases a rocket but does not change its nature, and the plane caps its size.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·nav.5.1</span><span class="ph understand">understand</span>How much does starting from a carrying plane reduce a rocket’s mass ratio, and why does it not change the rocket’s nature?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17nav6">
+  <h2 class="sthead"><span class="stno">17nav6</span>One Stage All the Way</h2>
+  <p data-pid="c28f82">Jean studies a craft that reaches orbit with one set of tanks and nothing dropped, so the whole craft can land and fly again. On hydrogen, at 4.4 km/s (17phys25), the speed to orbit fixes its mass ratio.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one stage to orbit">
+e^{9.4/4.4} = e^{2.14} \approx 8.5 @@ one ratio for the whole trip
+\tfrac{1}{8.5} \approx 11.8\% \text{ left} @@ tanks, engines, payload
+\text{tanks and engines } 10\%:\ \text{payload } 1.8\% @@ 
+\htmlClass{new}{\text{tanks and engines } 11\%:\ \text{payload } 0.8\%} @@ one part more, half the payload
+  </pre>
+  <p data-pid="26aa2c">The payload is the difference of two nearly equal numbers, the share left and the share the tanks and engines need, so a small growth in the craft’s own mass wipes out most of what it carries. Wings and engines that take oxygen from the air early in the climb raise the exhaust speed there, but add their own mass to the share.</p>
+  <p data-pid="4af560">Single-stage technique: <b>a single stage must reach the whole mass ratio with one set of tanks, so its payload is the share left after the propellant less the share its own tanks and engines take; that difference is small, and a little extra structure wipes out much of the payload.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·nav.6.1</span><span class="ph understand">understand</span>Why is the payload of a single stage to orbit so sensitive to the mass of its own tanks and engines?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17nav7">
+  <h2 class="sthead"><span class="stno">17nav7</span>Which Ship Lands?</h2>
+  <p data-pid="b66472">Randy plans a crewed trip from orbit round the Earth to the Moon’s surface and back, on engines with an exhaust speed of 3.0 km/s. The capsule that brings the crew home through the air weighs 6 tonnes. Rough speed costs of the legs, in km/s:</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>out of Earth orbit</th><th>into Moon orbit</th><th>down</th><th>up</th><th>home</th></tr>
+    <tr><td>3.1</td><td>0.9</td><td>1.9</td><td>1.9</td><td>0.9</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: plan one, the whole ship lands">
+3.1 + 0.9 + 1.9 + 1.9 + 0.9 = 8.7 @@ every leg carries the capsule
+\htmlClass{new}{6 \times e^{8.7/3.0} \approx 6 \times 18.2 \approx 109 \text{ t}} @@ propellant only
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: plan two, the capsule waits in Moon orbit">
+3 \times e^{3.8/3.0} \approx 3 \times 3.55 \approx 10.6 \text{ t} @@ a 3 t lander: down and up
+6 \times e^{0.9/3.0} \approx 6 \times 1.35 \approx 8.1 \text{ t} @@ capsule and home fuel
+\htmlClass{new}{18.7 \times e^{4.0/3.0} \approx 18.7 \times 3.79 \approx 71 \text{ t}} @@ together, out and into orbit
+  </pre>
+  <p data-pid="3392ee">Plan two leaves the heavy capsule and its home fuel in orbit, so they skip the factors for going down and coming up, and only a light lander pays them. Plan technique: <b>run each plan backwards leg by leg, multiplying by e to each leg’s speed over the exhaust speed; mass left behind before a leg skips that leg’s factor and every factor after it, so the plan that carries the least mass through the costliest legs starts lightest.</b> The second plan needs the lander and capsule to meet again in orbit, a risk the lighter start pays for.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·nav.7.1</span><span class="ph understand">understand</span>How are two plans for the same trip compared leg by leg, and why does leaving mass in orbit lower the starting mass?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17nav8">
+  <h2 class="sthead"><span class="stno">17nav8</span>Filling Up in Orbit</h2>
+  <p data-pid="29d4a5">Terry’s large stage reaches low orbit with its tanks nearly empty. Tankers launch one every 5 days, each bringing 100 tonnes of propellant, to fill its 1,000 tonne tanks. Between flights the cold propellant boils away; say 1% of what is in the tank each day, the same share every day (17j1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the tank after k tanker flights">
+0.99^5 \approx 0.951 @@ kept over five days
+F_k = 100\,(1 + 0.951 + \dots + 0.951^{k-1}) @@ older loads have shrunk more
+= 100 \cdot \tfrac{1 - 0.951^k}{0.049} @@ a geometric sum (15i)
+F_k \ge 1000 \Rightarrow 0.951^k \le 0.51 @@ 
+\htmlClass{new}{k \ge \tfrac{\ln 0.51}{\ln 0.951} \approx 13.4} @@ 14 flights, not 10
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: what the full stage can do">
+\text{dry } 100 \text{ t} + \text{payload } 100 \text{ t} = 200 \text{ t} @@ empty mass
+\htmlClass{new}{3.5 \times \ln \tfrac{1200}{200} \approx 6.3 \text{ km/s}} @@ beyond low orbit
+  </pre>
+  <p data-pid="1421ca">Refill technique: <b>with a fixed share of the propellant boiling off each day, the fill after k tankers is a geometric sum that creeps toward a ceiling of one load over the share lost between flights; count the flights by logs, and price the full stage from orbit with its whole mass ratio.</b> A stage launched full from the ground arrives in orbit nearly empty; refilled there, it starts a new burn of 6 km/s and more. Flights closer together lose less.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·nav.8.1</span><span class="ph understand">understand</span>How is the number of tanker flights to fill a stage in orbit counted when propellant boils off between flights?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17nav9">
+  <h2 class="sthead"><span class="stno">17nav9</span>The Fastest Exhaust There Is</h2>
+  <p data-pid="948c91">Joy reads of a ship that would throw light out of its back: no exhaust can leave faster than light, so it is the best a rocket could do. Put the speed of light, c, for the exhaust speed in the rocket equation.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the log rule with light as exhaust">
+\tfrac{m_0}{m_1} = e^{\Delta v / c} @@ u = c
+\Delta v = 0.1\,c:\ \ e^{0.1} \approx 1.105 @@ a tenth of light speed
+\Delta v = c:\ \ e^{1} \approx 2.72\ ? @@ cannot be: nothing reaches c
+  </pre>
+  <p data-pid="2ac71f">At a tenth of light speed the log rule says only about a tenth of the ship must be turned into light. But it also says a ratio of e would reach light speed itself, which nothing can. So the rule must bend near c. The exact rule agrees with the log rule for small shares of light speed and asks for a larger ratio as the speed nears light: at nine tenths of it, about 4.4 where the log rule says 2.5. It needs a function met at rung 26.</p>
+  <p data-pid="c6a3af">Light-exhaust technique: <b>no exhaust is faster than light, so while the speed asked is a small share of light speed the least possible mass ratio is e to that speed over c; near light speed the ratio grows faster than the log rule says, and never allows light speed itself.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·nav.9.1</span><span class="ph understand">understand</span>What does the rocket equation give for a ship whose exhaust is light, and why must that rule fail as the speed nears light speed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17nav10">
+  <h2 class="sthead"><span class="stno">17nav10</span>Moves to Watch Out For</h2>
+  <p data-pid="521105">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the hottest flame gives the fastest exhaust}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the exhaust speed goes as temperature over molecular mass, under a root (17nav1)
+\text{use hydrogen on every stage}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; its bulk and boiling cost tank mass and drag (17nav2)
+\text{feed a large engine from gas-pushed tanks}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the tank’s mass grows as pressure times volume (17nav3)
+\text{light the engine at once after a coast}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; settle the liquid onto the outlet first (17nav4)
+\text{land the whole ship: simpler, so lighter}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; mass left in orbit skips the landing and climbing factors (17nav7)
+\text{ten loads fill a ten-load tank}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; boil-off between flights means more loads (17nav8)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·nav.10.1</span><span class="ph understand">understand</span>Which move above carries everything through every leg of a trip, and how does running the plan backwards show the cost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·nav.11.1</span><span class="tagq">do</span>Choose the legs of a trip and an exhaust speed, run two plans backwards leg by leg, and say which starts lighter and why.</div>
+  <div class="chq"><span class="chid">17·nav.11.2</span><span class="tagq">make</span>Make a plan for filling a stage in orbit, choosing the load per tanker, the gap between flights and the daily share lost, and find how many flights it needs.</div>
+  <div class="chq"><span class="chid">17·nav.11.3</span><span class="tagq">converse</span>Leaving mass behind before a leg lowers the starting mass. Decide whether leaving mass behind can ever raise it once the extra parts needed to do so are counted, and give a case.</div>
+  <div class="chq"><span class="chid">17·nav.11.4</span><span class="tagq">edge</span>Let the share boiled off each day be zero, and then let it be so large that one load is nearly gone before the next. Say how many flights each case needs.</div>
+  <div class="chq"><span class="chid">17·nav.11.5</span><span class="tagq">open</span>Whether a single stage to orbit can be built light enough to carry a useful payload and fly again and again is still argued. Say what figures about its tanks and engines would settle it for one design.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17math2.html">← 17·math2 · what other ways can you add up a curve?</a><a href="r17nav2.html">17·nav2 · how does air change as you climb? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="c73cec">The exhaust speed is the <b>effective exhaust velocity</b>, and the rule for it the square root of <b>chamber temperature</b> over <b>mean molecular mass</b>; the oxygen per tonne of fuel is the <b>mixture ratio</b>, and the four mixes are <b>kerolox</b>, <b>methalox</b> and <b>hydrolox</b> among the <b>liquid rocket propellants</b>. Hydrogen heated with no burning is a <b>thermal rocket</b>, as a <b>nuclear thermal</b> or <b>solar thermal rocket</b>. Liquids that light on touching are <b>hypergolic propellants</b>, one liquid over a hot bed is a <b>monopropellant</b>, and premixed <b>nitrous oxide fuel blends</b> are studied as a milder kind. Tanks pushed by gas make a <b>pressure-fed engine</b>, a pump a <b>pump-fed engine</b> with a <b>turbopump</b>; the settling push is an <b>ullage</b> burn from <b>ullage motors</b>. The carrying plane is <b>air launch to orbit</b>, one stage all the way <b>single-stage-to-orbit</b>, and a winged craft that breathes air a <b>spaceplane</b>. The two plans are <b>direct ascent</b> and <b>lunar orbit rendezvous</b> (for Mars, <b>Mars orbit rendezvous</b>), and filling in orbit is <b>distributed launch</b> or <b>orbital refuelling</b>, with the loss <b>boil-off</b>. A ship whose exhaust is light is a <b>photon rocket</b>, and its exact rule the <b>relativistic rocket</b> equation.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="d09e5e">Yuri Kondratyuk wrote of leaving the return ship in orbit round the Moon around 1916 to 1919, published in 1929. John Houbolt argued for it at NASA, which chose it in 1962, and Apollo 11 flew it in 1969. The first rocket launched to orbit from under a plane flew in 1990. Studies of single stages to orbit include HOTOL in Britain in the 1980s and the DC-X, which flew from 1993 to 1996. Jakob Ackeret worked out the relativistic rocket equation in 1946, and Eugen Sänger studied photon rockets in the 1950s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

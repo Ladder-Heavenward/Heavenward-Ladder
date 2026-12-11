@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·stat2 · Why Measure on a Log Scale?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17phys19.html">← 17·phys19 can a scale skip the octave?</a><a href="r17stat3.html">next: 17·stat3 how does a points score stand in for a formula? →</a></p>
+  <div class="tags"><span class="tag stat">17·stat2 · statistics</span></div>
+  <h1>Why Measure on a Log Scale?</h1>
+  <p data-pid="146cba">Why measure on a log scale? Many things grow or shrink by multiplying: a rock breaks into pieces that break again, a stream swells after rain by a factor, not by a fixed amount. For such things a mean plus or minus a spread says the wrong thing, and 17c’s logs, which turn products into sums, say the right thing. This page reports a spread as a factor to multiply or divide by, reads the gap between the low and high deciles, builds a chart of three scales on which a straightedge multiplies, and finds why shares that must add to one should be compared by the logs of their ratios.</p>
+  <p class="gesture" data-pid="fcdd23">Take logs, do the ordinary statistics there (a mean, a spread, a straight line), and turn the answer back with e. A spread of the logs comes back as a factor, a straight line across log scales adds logs and so multiplies, and a ratio of two shares does not care what the whole was.</p>
+</header>
+
+<section class="class step" data-step="17stat21">
+  <h2 class="sthead"><span class="stno">17stat21</span>A Spread That Multiplies</h2>
+  <p data-pid="c3557a">Terry runs a rock crusher. He sieves eight pieces from one load and finds their widths, in millimetres: 4, 6, 9, 12, 16, 24, 36, 54. Each piece came from breaking bigger ones, again and again, so sizes differ by factors. The mean is about 20 and the spread (8stat1) about 16, and “20 give or take 16” wrongly suggests pieces of nearly nothing are as common as pieces of 36.</p>
+  <p data-pid="acd8c6">Take logs first. The logs of the widths are evenly placed where the widths go up by factors, and their mean and spread are ordinary ones. Then turn both back with e (17e).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s pieces, in logs">
+\ln 4,\ \ln 6,\ \dots,\ \ln 54 @@ 1.39, 1.79, ..., 3.99
+\text{mean of logs} \approx 2.673 @@ 5stat1
+\text{spread of logs} \approx 0.831 @@ 8stat1
+e^{2.673} \approx 14.5,\ \ e^{0.831} \approx 2.29 @@ turned back
+\htmlClass{new}{14.5 \div 2.29 \approx 6.3,\ \ 14.5 \times 2.29 \approx 33} @@ one factor either way
+  </pre>
+  <p data-pid="928188">From here on, the <i>log middle</i> of a list of positive readings is e to the mean of their logs, and the <i>spread factor</i> is e to the spread of their logs. Terry now writes “14.5 millimetres, times or divided by 2.3”: one factor up and one factor down are equally likely steps.</p>
+  <p data-pid="7dd4cb">Spread-factor technique: <b>for readings that vary by factors, take the mean and spread of their logs and turn both back with e; report the log middle times or divided by the spread factor, and when the logs follow 15stat7’s bell, about 68% of readings lie between the middle divided by the factor and the middle times it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·stat2.1.1</span><span class="ph understand">understand</span>For readings that vary by factors, how are the log middle and the spread factor found, and why are they reported as times or divided by rather than plus or minus?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17stat22">
+  <h2 class="sthead"><span class="stno">17stat22</span>The Gap Between the Deciles</h2>
+  <p data-pid="9a80d5">Evita measures the flow of a stream every day for a year. On most days it trickles; after storms it runs many times faster. A few flood days pull the mean and the spread far up. She wants a spread that a handful of floods cannot move.</p>
+  <p data-pid="599042">From here on, the <i>low decile</i> is the flow that 10% of days fall below, and the <i>high decile</i> the flow that 90% fall below: the 10th and 90th percentiles of 15stat4. Ten percent of days at each end are left out, so the worst floods do not count. Because ln rises (17a), the days below a flow are the days whose log is below its log: the deciles of the logs are the logs of the deciles.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s stream">
+\text{low decile } 0.2,\ \ \text{high decile } 6.4 @@ cubic metres a second
+\text{gap: } 6.4 - 0.2 = 6.2 @@ set by the high one alone
+\text{ratio: } 6.4 \div 0.2 = 32 @@ a factor of 32
+\htmlClass{new}{\ln 32 \approx 3.47} @@ the gap on the log scale
+  </pre>
+  <p data-pid="203d3e">If the logs follow the bell, the deciles sit about 1.28 spreads either side of the mean (15stat7), so the decile ratio turns into a spread factor.</p>
+  <pre class="lines" data-k="ember" data-label="this page: from the decile ratio to the factor">
+\ln 32 \approx 2 \times 1.28 \times \sigma_{\ln} @@ bell table (15stat7)
+\sigma_{\ln} \approx 1.35 @@ 
+\htmlClass{new}{\text{spread factor} \approx e^{1.35} \approx 3.9} @@ 
+  </pre>
+  <p data-pid="cc4ee3">Decile technique: <b>when the ends of a list matter or are wild, report the low and high deciles and their gap; for readings that vary by factors, report their ratio, which is the gap between the deciles of the logs, turned back with e.</b> Percentiles survive any rising change of scale; a mean does not, since the mean of the logs is not the log of the mean.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·stat2.2.1</span><span class="ph understand">understand</span>Why are the deciles of the logs the logs of the deciles, and when is the ratio of the high decile to the low one a better report than a spread?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17stat23">
+  <h2 class="sthead"><span class="stno">17stat23</span>Three Scales and a Straightedge</h2>
+  <p data-pid="d2412a">Randy marks out rectangular fields and wants their areas without arithmetic in the rain. He draws three upright scales, equally spaced, on one card. On the left and right, a length x sits at height log x, one unit for each factor of ten, as on 17h5’s rulers. The middle scale gets half units: a value c sits at height ½ log c.</p>
+  <p data-pid="b79f7d">A straight line is a function with equal steps (17j1), so halfway across it its height is the mean of its two end heights. Lay a straightedge from a length on the left to a width on the right: it crosses the middle at the mean of their logs, which is half the log of their product. The middle scale, marked in half units, reads the product.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the straightedge adds logs">
+\text{middle height} = \tfrac12(\log L + \log W) @@ halfway along a line
+= \tfrac12 \log(LW) @@ log-of-a-product (17c)
+L = 20,\ W = 30:\ \tfrac12(1.301 + 1.477) = 1.389 @@ 
+\htmlClass{new}{\log A = 2.778,\ \ A = 600} @@ read off the middle scale
+  </pre>
+  <p data-pid="cc2940">From here on, an <i>alignment chart</i> is a card of three scales placed so that a straightedge across values on two of them reads the third. Randy marks the middle scale once, from 1 to 10,000 in the height the outer ones use for 1 to 100, and never computes an area again. Turn one outer scale upside down and the same card divides instead.</p>
+  <p data-pid="5f5163">Alignment technique: <b>for c = ab, set a and b at heights log a and log b on two equally spaced outer scales and mark c at height ½ log c on the middle one; any straightedge through a and b crosses the middle at ab, because a straight line’s height halfway is the mean of its end heights.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·stat2.3.1</span><span class="ph understand">understand</span>How do log scales on three equally spaced lines let a straightedge read a product, and why must the middle scale use half units?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17stat24">
+  <h2 class="sthead"><span class="stno">17stat24</span>Reciprocal Scales for Two Hoses at Once</h2>
+  <p data-pid="7df765">Sarah fills a water tank with one hose in 6 hours; Claire’s hose alone takes 3. Together, each hour fills a sixth and a third of the tank, so the time T together has 1/T equal to 1/6 plus 1/3, and T is 2 hours. The same frame of three scales handles this sum of reciprocals, with a different marking.</p>
+  <p data-pid="856817">Mark each outer scale so that a time t sits at height 1/t, so long times crowd near the bottom; call it a reciprocal scale. Mark the middle so that T sits at height 1/(2T). The straightedge again crosses the middle at the mean of its end heights.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the two hoses on the chart">
+\text{middle height} = \tfrac12\big(\tfrac{1}{a} + \tfrac{1}{b}\big) @@ halfway along a line
+= \tfrac{1}{2T},\ \ \tfrac1T = \tfrac1a + \tfrac1b @@ 
+\tfrac12\big(\tfrac16 + \tfrac13\big) = \tfrac14 @@ 
+\htmlClass{new}{\tfrac{1}{2T} = \tfrac14,\ \ T = 2} @@ hours, read off
+  </pre>
+  <p data-pid="62ee9c">Reciprocal-scale technique: <b>for 1/c = 1/a + 1/b, set a and b at heights 1/a and 1/b on two equally spaced outer scales and mark c at height 1/(2c) on the middle one; a straightedge through a and b reads c.</b> Any law that adds the same function of each value works this way: choose the marking that turns the law into a mean.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·stat2.4.1</span><span class="ph understand">understand</span>How must the scales of a three-line chart be marked so that a straightedge reads a sum of reciprocals, and what kind of law can any such chart read?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17stat25">
+  <h2 class="sthead"><span class="stno">17stat25</span>Shares That Must Add to One</h2>
+  <p data-pid="7b9a2b">Jean logs how she spends each day: sleep, work, chores and free time, in hours that always add to 24. She looks for patterns among the shares of the day, and finds every pair she checks leaning negative. Some of that lean is not about her days at all.</p>
+  <p data-pid="ee8263">Each day the four shares add to one, so their deviations from their means (8stat1) add to zero, every day. Multiply by the first share’s deviation and add over the days: the first share’s ties to the other three must add to minus its own spread, so at least one tie is negative, whatever Jean does.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a fixed total forces a lean">
+u_1 + u_2 + u_3 + u_4 = 0 @@ every day: deviations of shares
+\textstyle\sum u_1^2 + \sum u_1u_2 + \sum u_1u_3 + \sum u_1u_4 = 0 @@ times u₁, added over days
+\htmlClass{new}{\textstyle\sum u_1u_2 + \sum u_1u_3 + \sum u_1u_4 \lt 0} @@ unless u₁ never moves
+  </pre>
+  <p data-pid="454087">Worse, the lean changes with which parts are counted. Drop sleep and take shares of waking hours, and every share changes. A ratio of two parts does not change: chores over free time is the same whether shared over the day or over waking hours.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>day</th><th>chores, free (hours)</th><th>shares of the day</th><th>shares of waking hours</th><th>chores over free</th></tr>
+    <tr><th>first</th><td>2, 6</td><td>0.083, 0.25</td><td>0.125, 0.375</td><td>0.33</td></tr>
+    <tr><th>second</th><td>3, 5</td><td>0.125, 0.208</td><td>0.176, 0.294</td><td>0.6</td></tr>
+  </table></div>
+  <p data-pid="db95e1">From here on, a <i>log ratio</i> is the log of one part over another, or over the log middle of all the parts (footing 1). Share technique: <b>parts that must add to a fixed total are tied by the total alone, so before looking for ties among them, replace the shares by log ratios, which do not depend on the total or on which other parts are counted.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·stat2.5.1</span><span class="ph understand">understand</span>Why are shares that must add to one tied together whatever the data are, and why does comparing the logs of ratios remove that tie?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17stat26">
+  <h2 class="sthead"><span class="stno">17stat26</span>Moves to Watch Out For</h2>
+  <p data-pid="7385ec">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{mean} \pm \text{spread, for sizes that multiply}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; readings that vary by factors are reported as the log middle times or divided by the spread factor (17stat21)
+\text{log middle} = \text{mean of the readings}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the log middle is e to the mean of the logs; the mean of the logs is not the log of the mean (17stat21)
+\text{report the spread when floods dominate}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the deciles leave out the wildest tenth at each end (17stat22)
+\text{middle scale in whole units}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a straightedge crosses the middle at the mean of the end heights, so the middle needs half units (17stat23)
+\text{shares lean negative, so the parts compete}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a fixed total forces the lean on any data; compare log ratios first (17stat25)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·stat2.6.1</span><span class="ph understand">understand</span>Which move above reads a tie between shares as a fact about the data, and what should be compared instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·stat2.7.1</span><span class="tagq">do</span>Take a list of positive readings of your own that vary by factors, and report it three ways: mean and spread, log middle and spread factor, and the decile ratio. Say which report misleads and how.</div>
+  <div class="chq"><span class="chid">17·stat2.7.2</span><span class="tagq">make</span>Make an alignment chart for the area of a circle from its width, choosing where the middle scale goes and how it is marked, and check it at two widths.</div>
+  <div class="chq"><span class="chid">17·stat2.7.3</span><span class="tagq">converse</span>Log ratios do not change when other parts are dropped. Decide whether a measure of tie between two parts that does not change when other parts are dropped must be built from their ratio, and give a reason.</div>
+  <div class="chq"><span class="chid">17·stat2.7.4</span><span class="tagq">edge</span>Say what becomes of the log middle and the spread factor when one reading is zero, and what a careful analyst does about it.</div>
+  <div class="chq"><span class="chid">17·stat2.7.5</span><span class="tagq">open</span>Some lists, such as the sizes of towns, have high deciles that keep climbing as more data come in. Say what you would look for to decide whether a list’s spread on the log scale settles down at all.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17phys19.html">← 17·phys19 · can a scale skip the octave?</a><a href="r17stat3.html">17·stat3 · how does a points score stand in for a formula? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="49c6bc">The log middle is the <b>geometric mean</b>, and the spread factor the <b>geometric standard deviation</b>; readings whose logs follow the bell are <b>log-normal</b>. The gap between the 10th and 90th percentiles is the <b>interdecile range</b>, and the ratio the <b>90/10 ratio</b>. An alignment chart is a <b>nomogram</b>, or <b>nomograph</b>; one of three parallel scales is a <b>parallel-scale nomogram</b>, and the hose chart also reads resistors joined side by side, as a <b>parallel-resistance nomogram</b>. Parts of a whole are <b>compositional data</b>; the tie forced by the total is <b>spurious correlation</b> or the <b>closure problem</b>, a log ratio over the geometric mean of all parts is the <b>centred log-ratio</b>, and the ratio’s indifference to dropped parts is <b>subcompositional coherence</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="4e9722">Karl Pearson warned in 1897 of spurious correlation between ratios and shares. Maurice d’Ocagne named and built up the nomogram in the 1880s and 1890s, after earlier charts by Léon Lalanne and others. John Aitchison founded log-ratio analysis of shares in the early 1980s. Francis Galton and Donald McAlister described the log-normal and geometric mean as a law of error in 1879.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

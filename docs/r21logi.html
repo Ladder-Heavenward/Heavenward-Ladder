@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>21·logi · Where Should the Depots Go, and Whom Should They Serve?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r21mech11.html">← 21·mech11 how much power can the sea give or take?</a><a href="r21math.html">next: 21·math can dropped needles measure pi? →</a></p>
+  <div class="tags"><span class="tag logi">21·logi · logistics</span></div>
+  <h1>Where Should the Depots Go, and Whom Should They Serve?</h1>
+  <p data-pid="9c572f">Where should the depots go, and whom should they serve? A van must reach every shop quickly, so the depot should sit where its farthest shop is as near as it can be. Two depots of different sizes must share the customers between them, and the bigger one should take more. A pipe or a road joining several towns should be as short as it can be, and a junction in the open can beat joining town to town. This page finds the site that makes the farthest trip least, as the crow flies and along a grid of streets; draws the regions of depots that carry weights, with straight borders; joins three towns through one junction where the links meet at 120°; and shortens a cheapest network by adding junctions.</p>
+  <p class="gesture" data-pid="fd310c">Each answer is fixed by a few of the points: the two or three customers on the rim of a circle, the pairs of depots whose borders meet, the three links at a junction. Find which few, and the rest of the map changes nothing. Turning the map (20c4) often turns a hard distance into an easy one.</p>
+</header>
+
+<section class="class step" data-step="21logi1">
+  <h2 class="sthead"><span class="stno">21logi1</span>The Depot Nearest Its Farthest Shop</h2>
+  <p data-pid="5876ee">Evita runs four bakery shops at (0, 0), (8, 2), (3, 7) and (6, 6), in kilometres, and wants one depot from which the van reaches every shop as soon as it can. Total distance does not matter here: the promise to the farthest shop does.</p>
+  <p data-pid="b59e54">Distance as the crow flies first. A circle about the depot through the farthest shop holds all the shops, so the best depot is the centre of the smallest circle round them, found by 21comp23’s shuffling. Its rim carries two shops at the ends of a diameter or three, with the centre where perpendicular bisectors cross (18d2).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the rim shops (0, 0), (8, 2), (3, 7)">
+4x + y = 17 @@ bisector of (0, 0) and (8, 2)
+3x + 7y = 29 @@ bisector of (0, 0) and (3, 7)
+(3.6,\ 2.6),\ \ r = \sqrt{19.72} \approx 4.44 @@ the centre
+\htmlClass{new}{(6, 6):\ \sqrt{17.32} \approx 4.16 \lt 4.44} @@ inside: it changes nothing
+  </pre>
+  <p data-pid="168147">Centre technique: <b>the site that makes the farthest trip as the crow flies as short as possible is the centre of the smallest circle round all the customers; it is fixed by the two or three on the rim, and moving or adding a customer inside the circle changes nothing.</b></p>
+  <p data-pid="13f4dd">But Evita’s van drives a grid of streets, so a trip is the distance across plus the distance up. Measure the map along its diagonals instead, a turn by an eighth with a stretch (20j4) and a flip (20c3): with u = x + y and v = x − y, the street trip is the larger of the gaps in u and in v, because |a| + |b| is |a + b| when a and b have the same sign and |a − b| when they do not. A larger of two gaps is least at the middle of each range.</p>
+  <pre class="lines" data-k="ember" data-label="this page: on the streets">
+|a| + |b| = \max(|a + b|,\ |a - b|) @@ same signs or not
+u:\ 0, 10, 10, 12 \to 6;\ \ v:\ 0, 6, -4, 0 \to 1 @@ middles of the ranges
+x = \tfrac{u + v}{2} = 3.5,\ \ y = \tfrac{u - v}{2} = 2.5 @@ turn back
+\htmlClass{new}{\text{farthest trip} = \tfrac{12}{2} = 6 \text{ km}} @@ half the larger range
+  </pre>
+  <p data-pid="96273d">Street-centre technique: <b>where a trip is the distance across plus the distance up, set u = x + y and v = x − y; the best site has u at the middle of the customers’ u range and v at the middle of their v range, and its farthest trip is half the larger of the two ranges.</b> The middles of the plain across and up ranges, (4, 3.5), give a farthest trip of 7.5 km, to (0, 0).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·logi.1.1</span><span class="ph understand">understand</span>Why does the site that makes the farthest trip least depend only on a few customers, and why must the map be turned before taking middles when trips run along a grid of streets?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21logi2">
+  <h2 class="sthead"><span class="stno">21logi2</span>Regions for Depots of Different Sizes</h2>
+  <p data-pid="62a612">Randy has two depots on a coast road, A at (0, 0) and B at (10, 0), in kilometres, with customers spread evenly round them. If each customer goes to the nearer depot, the border is the perpendicular bisector, x = 5, and each depot gets its own patch (21comp24, 9cvl3). But A is large and B small, and Randy wants A to serve the customers up to x = 6.6.</p>
+  <p data-pid="9405b8">From here on, a depot’s <i>head start</i> is a number w, in square kilometres, and a customer’s <i>score</i> at a depot is the square of the distance less the head start. Each customer goes to the depot where its score is least. On the border the scores are equal, and the squares of x and y cancel, so the border is a straight line.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the border of A and B">
+x^2 + y^2 - w_A = (x - 10)^2 + y^2 - w_B @@ equal scores
+20x = 100 + w_A - w_B @@ the squares cancel
+x = 5 + \tfrac{w_A - w_B}{20} @@ square to AB
+\htmlClass{new}{w_A = 36,\ w_B = 4:\ x = 6.6} @@ circles of radius 6 and 2
+  </pre>
+  <p data-pid="b38511">Draw a circle of radius √w round each depot. For a customer outside it, the score is the square of the touching length to that circle (18h2), so the border is where the touching segments to the two circles are equal. Weighted-region technique: <b>give each depot a head start w and send each customer to the depot where the squared distance less w is least; the border between two depots is a straight line square to the line joining them, moved from the halfway point toward the depot with the smaller head start by the difference of the head starts over twice the distance between them.</b></p>
+<div class="eqline c6" data-tex="\text{shift} = \tfrac{w_A - w_B}{2\,|AB|}"></div>
+  <p data-pid="27cdd0">To match each region to what its depot can serve, raise the head start of a depot whose region holds too few, lower that of one holding too many, and redraw; every border slides without turning. With three depots, the three borders meet at one point, since a point with equal scores at A and B and at A and C has equal scores at B and C. A third depot C at (4, 8) with no head start meets A and B at (6.6, 3.95). Plain distance less a head start, unsquared, gives curved borders instead, pieces of 18h3’s curves.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·logi.2.1</span><span class="ph understand">understand</span>Why is the border between two depots with head starts a straight line, and which way does it move as one depot’s head start grows?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21logi3">
+  <h2 class="sthead"><span class="stno">21logi3</span>One Junction for Three Towns</h2>
+  <p data-pid="c15b64">Sarah’s three farms stand at the corners of a triangle with sides of 10 km, and must be joined by water pipe. Pipe from one farm to each of the others needs 20 km. A junction J in the open, with a pipe from it to each farm, may need less.</p>
+  <p data-pid="154969">Turn the whole picture about farm A by 60°, away from B (20c4). J goes to J′ and C to C′. A turn keeps lengths (21d1), so J′C′ = JC; and AJ = AJ′ with a 60° angle between them makes AJJ′ equilateral, so JJ′ = AJ. The three pipes are laid end to end as one path from B to C′.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the three pipes as one path">
+AJ + BJ + CJ = BJ + JJ\prime + J\prime C\prime @@ turn by 60° about A
+\ge BC\prime @@ a straight line is shortest
+\text{equal when } B, J, J\prime, C\prime \text{ lie in line} @@ 
+\htmlClass{new}{\angle AJB = \angle AJC = 120^\circ} @@ 180° less the 60° at J and at J′
+  </pre>
+  <p data-pid="3f34ce">For Sarah’s farms, C′ is the far corner of an equilateral triangle on AC, and BC′ is twice the triangle’s height. The junction is the triangle’s middle, with three pipes of 10/√3 km each.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s farms">
+BC\prime = 2 \times 5\sqrt3 = 10\sqrt3 \approx 17.32 \text{ km} @@ twice the height (18a4)
+\htmlClass{new}{20 - 17.32 = 2.68 \text{ km saved}} @@ about 13.4 percent
+  </pre>
+  <p data-pid="a2b73b">Junction technique: <b>three towns are joined most cheaply through one junction where the three links meet at 120°, on the line from each town to the far corner of the equilateral triangle built outward on the other two, and the total length is that line’s length; if the triangle has an angle of 120° or more, the best junction is that corner’s town, and no junction in the open helps.</b> The same point makes the total trip from one depot to three towns least, and 28logi3 reaches it again by balancing pulls.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·logi.3.1</span><span class="ph understand">understand</span>Why do the links at the best junction for three towns meet at equal angles, and when does a junction in the open not help at all?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21logi4">
+  <h2 class="sthead"><span class="stno">21logi4</span>Junctions in a Larger Network</h2>
+  <p data-pid="52b990">Mike must join four villages at the corners of a square 10 km on a side by road. First, the cheapest network that uses no junctions: list the possible links shortest first, and take each one unless it closes a loop. Three sides of 10 km are taken; every other link closes a loop.</p>
+  <p data-pid="360485">From here on, a <i>cheapest tree</i> is a network joining every town, with no loops, of least total length among those that use no junctions. Taking links shortest first never goes wrong: if a cheapest tree left out the shortest link that closes no loop, adding it would close a loop through the tree, and taking out a longer link of that loop would give a tree no longer.</p>
+  <p data-pid="68e6cd">Cheapest-tree technique: <b>list the links shortest first and take each one that joins two parts not yet joined; when every town is joined, the links taken are a cheapest tree.</b> Then try junctions. Every junction worth adding meets exactly three links, at 120° (21logi3), and n towns need at most n − 2 junctions.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s square">
+10 + 10 + 10 = 30 \text{ km} @@ the cheapest tree
+J_1 = (\tfrac{5}{\sqrt3},\ 5),\ \ J_2 = (10 - \tfrac{5}{\sqrt3},\ 5) @@ two junctions, links at 120°
+4 \times \tfrac{10}{\sqrt3} + \big(10 - \tfrac{10}{\sqrt3}\big) @@ four arms and the middle
+\htmlClass{new}{= 10(1 + \sqrt3) \approx 27.32 \text{ km}} @@ about 8.9 percent shorter
+  </pre>
+  <p data-pid="1fe950">Junction-network technique: <b>start from the cheapest tree, then add junctions where three links can meet at 120°, at most two fewer than the towns, keeping each change that shortens the network.</b> For many towns the ways of placing junctions grow so fast that no quick method is known to find the best; for a few, trying each way works. No layout is known where junctions save more than the equilateral triangle’s 13.4 percent, and whether one exists is not settled.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·logi.4.1</span><span class="ph understand">understand</span>Why does taking the shortest links first, skipping any that close a loop, give a cheapest tree, and what must be true of every junction worth adding to it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21logi5">
+  <h2 class="sthead"><span class="stno">21logi5</span>Moves to Watch Out For</h2>
+  <p data-pid="b36bb3">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the best depot is the mean of the shops}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the farthest trip is fixed by the two or three shops on the rim of the smallest circle (21logi1)
+\text{on streets, take the middles of across and up}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; turn the map first: the middles of x + y and x − y (21logi1)
+\text{border halfway between unequal depots}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it moves by the difference of the head starts over twice the distance (21logi2)
+\text{a bigger head start moves the border toward it}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the border moves away from it, toward the smaller head start (21logi2)
+\text{a junction always shortens three links}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; with an angle of 120° or more, the best junction is that town (21logi3)
+\text{a junction where four links meet}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; every junction worth adding meets exactly three, at 120° (21logi4)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·logi.5.1</span><span class="ph understand">understand</span>Which move above takes a middle or a halfway point where the technique asks for something else, and what does it ask for instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">21·logi.6.1</span><span class="tagq">do</span>Choose several customers on a grid of streets and find the site that makes the farthest trip by street least, and compare it with the site found as the crow flies.</div>
+  <div class="chq"><span class="chid">21·logi.6.2</span><span class="tagq">make</span>Make a set of towns for which no junction in the open shortens the cheapest tree, and say how you know.</div>
+  <div class="chq"><span class="chid">21·logi.6.3</span><span class="tagq">converse</span>Every border between two depots with head starts is a straight line square to the line joining them. Say whether every such straight line is the border for some choice of head starts, and how the head starts fix where it falls.</div>
+  <div class="chq"><span class="chid">21·logi.6.4</span><span class="tagq">edge</span>Find what happens to the regions when one depot’s head start is very small beside its neighbours’, and whether a depot can lie outside its own region.</div>
+  <div class="chq"><span class="chid">21·logi.6.5</span><span class="tagq">open</span>Nobody knows whether some layout of towns lets junctions save more than they save for the equilateral triangle. Choose a layout, find its cheapest tree and its best network with junctions, and say what you would need to show to settle the question.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r21mech11.html">← 21·mech11 · how much power can the sea give or take?</a><a href="r21math.html">21·math · can dropped needles measure pi? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="7dce47">Making the farthest trip least is the <b>minimax location problem</b>, the <b>1-centre problem</b> or simply the <b>centre problem</b>; its answer as the crow flies is the centre of the <b>smallest enclosing circle</b>. A trip across plus up is the <b>rectilinear</b>, <b>Manhattan</b> or <b>taxicab distance</b>, and after the eighth turn it becomes the larger of two gaps, the <b>Chebyshev distance</b>. The score is the <b>power distance</b>, the <b>power of a point</b> with respect to a circle; the straight border is the <b>radical axis</b> and the point where three meet the <b>radical centre</b>; the regions form a <b>power diagram</b> or <b>Laguerre-Voronoi diagram</b>, and matched to what each depot can serve, a <b>capacity-constrained power diagram</b>. Unsquared distance less a head start gives an <b>additively weighted Voronoi diagram</b>. The best junction for three towns is the <b>Fermat point</b> or <b>Torricelli point</b>, a junction in general a <b>Steiner point</b>, and the shortest network with junctions a <b>Steiner minimal tree</b>; finding it is the <b>Euclidean Steiner tree problem</b>. The cheapest tree is a <b>minimum spanning tree</b>, and taking links shortest first is <b>Kruskal’s algorithm</b>. The largest share junctions can save is the <b>Steiner ratio</b>, and the guess that the triangle’s 13.4 percent is the most is the <b>Gilbert-Pollak</b> question.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="e8ca62">James Joseph Sylvester posed the smallest enclosing circle in 1857. Pierre de Fermat posed the three-town problem, and Evangelista Torricelli solved it in the 1640s; Bonaventura Cavalieri showed the 120° angles in 1647. Vojtěch Jarník and Miloš Kössler studied shortest networks with junctions in 1934, and Richard Courant and Herbert Robbins made them known under Jakob Steiner’s name in 1941. Otakar Borůvka found a cheapest-tree method in 1926 and Joseph Kruskal published the shortest-first one in 1956. Edgar Gilbert and Henry Pollak asked about the largest saving in 1968; a proof claimed by Ding-Zhu Du and Frank Hwang in 1990 was later found to have a gap. Franz Aurenhammer set out power diagrams in 1987, and with Friedrich Hoffmann and Boris Aronov showed in 1998 how head starts match regions to fixed shares. S. Louis Hakimi posed centre problems on road networks in 1964.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

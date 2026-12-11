@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·phys15 · How Do Cosmic Rays Get So Fast, and What Do They Do Here?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17phys14.html">← 17·phys14 where does the weight sit, and what does it do?</a><a href="r17phys16.html">next: 17·phys16 how do you put a number on an earthquake? →</a></p>
+  <div class="tags"><span class="tag phys">17·phys15 · physics</span></div>
+  <h1>How Do Cosmic Rays Get So Fast, and What Do They Do Here?</h1>
+  <p data-pid="a5fb3a">How do cosmic rays get so fast, and what do they do here? Bare nuclei arrive at the Earth from every direction, a few of them carrying more energy than any machine on the ground can give a particle. Their numbers fall off as a power of their energy: a straight line on 17then1’s log-log plot. This page finds where that line comes from, in many small gains each with a chance of escape. It finds why the line should stop at a ceiling, follows one fast particle as it splits into a shower of millions in the air, reads two small changes in the count at the ground, and times the slowing of a spinning dead star, one of the places the fastest particles may come from.</p>
+  <p class="gesture" data-pid="62a9ba">Many rounds of a fixed gain, with a fixed chance of leaving each round: take logs, and the number of rounds drops out, leaving a power law. Many rounds of splitting in two: take logs, and the number of rounds is the log of the energy. Read every count on a log scale, and a straight line tells you which rule made it.</p>
+</header>
+
+<section class="class step" data-step="17phys151">
+  <h2 class="sthead"><span class="stno">17phys151</span>A Ball Between Closing Walls</h2>
+  <p data-pid="3ce6d3">Randy stands in a hallway with a rubber ball and a heavy board. He throws the ball at the far wall and walks the board slowly toward the wall, so the ball bounces between wall and board. Each time it comes back off the board it is moving faster.</p>
+  <p data-pid="03e487">By 14phys5, a light ball bouncing off a much heavier body leaves with its speed relative to that body turned round. If the board moves at u and the ball meets it at v, the ball comes in at v + u relative to the board and leaves at v + u relative to it, so at v + 2u relative to the floor. The wall, standing still, only turns the ball round.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s ball, board at 0.5 m/s">
+v \to v + 2u \ \text{ at each bounce off the board} @@ speed relative to the board turned round (14phys5)
+5 \to 6 \to 7 \to 8\ \text{m/s} @@ a fixed step in speed
+\tfrac{(v + 2u)^2}{v^2} \approx 1 + \tfrac{4u}{v} @@ kinetic energy (14phys4), nearby line (13k)
+\htmlClass{new}{\text{share gained per bounce falls as } v \text{ grows}} @@ for the ball
+  </pre>
+  <p data-pid="e16cc7">A particle already near light speed cannot go much faster, but its energy can still grow. Rung 29’s annex shows that each bounce off a wall closing at u then raises its energy by the same share, about 2u/c, whatever energy it has. A fixed share each round is 17j’s equal steps, equal factors.</p>
+  <p data-pid="edfe20">Closing-walls technique: <b>a body bouncing between walls that close on each other gains energy at every bounce off the moving wall; a body near light speed gains a fixed share of its energy each time, so its energy is multiplied by a fixed factor each round.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys15.1.1</span><span class="ph understand">understand</span>What happens to a body bouncing between two walls that close on each other, and how does the gain differ for a body already near light speed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17phys152">
+  <h2 class="sthead"><span class="stno">17phys152</span>Gains and Escapes Make a Power Law</h2>
+  <p data-pid="beda5c">When a star blows apart, its outer layers race outward and pile the thin gas ahead of them into a wall moving thousands of kilometres a second. Charged particles near that wall are turned back and forth across it by the gas’s magnetism, and each crossing and return works like footing 1’s closing walls. Each round also carries a chance that the particle is swept away downstream and never returns.</p>
+  <p data-pid="15cd9d">From here on, the <i>gain factor</i> g is what one round multiplies a particle’s energy by, and the <i>escape share</i> P is the chance it leaves in that round. Start N₀ particles at energy E₀ and run n rounds.</p>
+  <pre class="lines" data-k="ember" data-label="this page: gains and escapes">
+E = E_0\, g^n,\qquad N = N_0 (1 - P)^n @@ n rounds
+n = \tfrac{\ln(E/E_0)}{\ln g} @@ take ln of the first (17c)
+(1 - P)^n = e^{\,n \ln(1 - P)} @@ real exponent (17g)
+\htmlClass{new}{N = N_0 \big(\tfrac{E}{E_0}\big)^{\ln(1 - P)/\ln g}} @@ n has dropped out
+  </pre>
+  <p data-pid="0f80fa">N counts the particles that lasted n rounds, so all those that reached energy E or more. It falls as a power of E: a straight line on 17then1’s log-log plot. With g = 1.02 and P = 0.02 the slope is −1.02. By 13k’s nearby line the slope is close to −P/(g − 1), so the line depends only on how the gain compares with the escape, not on their sizes.</p>
+<div class="eqline c6" data-tex="-\tfrac{\ln 0.98}{\ln 1.02} \approx 1.02"></div>
+  <p data-pid="6ba710">Gain-and-escape technique: <b>if each round multiplies a particle’s energy by g and keeps it with chance 1 − P, the number reaching energy E or more is a power of E with exponent ln(1 − P)/ln g, a straight line on a log-log plot.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys15.2.1</span><span class="ph understand">understand</span>Why do many rounds of a fixed energy gain, each with a fixed chance of escape, give a count that is a power of the energy?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17phys153">
+  <h2 class="sthead"><span class="stno">17phys153</span>A Ceiling on the Fastest Protons</h2>
+  <p data-pid="8a0fd6">Space is filled with a faint glow, like the glow of 17phys5 from a body at about 2.7 kelvin. Rung 33’s annex says where it comes from. By 17phys5’s peak law its light peaks near a millimetre, and by 17phys3 each photon there carries about a thousandth of an electronvolt.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the glow’s photons">
+\lambda_{\max} \approx \tfrac{2.898 \times 10^{-3}}{2.725} \approx 1.06\ \text{mm} @@ peak law (17phys5)
+E_\gamma = \tfrac{hc}{\lambda} \approx 1.2 \times 10^{-3}\ \text{eV} @@ one photon (17phys3, 17phys6)
+  </pre>
+  <p data-pid="cc5b17">A very fast proton that meets one of these photons head on can make a new particle, a pion, but only if the meeting has enough energy. As in 14phys4, where momentum was kept and only part of the energy was set free, a meeting cannot spend all its energy on the new particle. Rung 29’s annex shows that a head on meeting makes a pion only when four times the product of the two energies reaches a fixed amount C, set by the proton’s and pion’s masses.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the least proton energy">
+4\,E_p\,E_\gamma \ge C,\quad C \approx 2.7 \times 10^{17}\ \text{eV}^2 @@ the condition, from rung 29
+E_p \ge \tfrac{2.7 \times 10^{17}}{4 \times 1.2 \times 10^{-3}} @@ 
+\htmlClass{new}{E_p \gtrsim 6 \times 10^{19}\ \text{eV}} @@ the ceiling
+  </pre>
+  <p data-pid="a522ae">Above it, each such meeting takes about a fifth of the proton’s energy, and the photons are so many that a proton crossing a hundred or so million light years meets several. Protons from farther away should arrive below the ceiling. Threshold technique: <b>when making something in a meeting needs the product of the two energies to reach a fixed amount, the least energy for one partner is that amount over the other’s energy; a partner with less energy demands proportionally more from the other.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys15.3.1</span><span class="ph understand">understand</span>When a meeting can make something only if the product of the two energies reaches a fixed amount, how does the least energy of one partner depend on the other?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17phys154">
+  <h2 class="sthead"><span class="stno">17phys154</span>A Shower Doubles</h2>
+  <p data-pid="1e2e1b">A fast particle reaching the top of the air does not get to the ground. It hits a nucleus of air, and what comes out hits again, until millions of particles rain down over a patch of ground hundreds of metres across. Measure how far down by the air already passed through: from here on, <i>depth</i> is the mass of air above each square centimetre, about 1030 grams at sea level.</p>
+  <p data-pid="d2c4c4">Take the simplest picture. Every particle splits into two after a fixed depth d, the <i>splitting depth</i>, sharing its energy equally. Splitting stops when each particle holds less than the <i>stopping energy</i> E<sub>c</sub>, below which particles lose their energy to the air instead. For air, d is about 25 grams per square centimetre and E<sub>c</sub> about 85 million electronvolts.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the doubling count">
+\text{after } n \text{ splittings: } 2^n \text{ particles of } E_0/2^n @@ 
+E_0/2^n = E_c \Rightarrow n = \tfrac{\ln(E_0/E_c)}{\ln 2} @@ take ln (17c)
+N_{\max} = 2^n = E_0/E_c @@ size at the peak
+\htmlClass{new}{X_{\max} = n\,d = \tfrac{d}{\ln 2}\,\ln\tfrac{E_0}{E_c}} @@ depth of the peak
+  </pre>
+  <p data-pid="92e120">For a particle of 10¹⁵ eV, E₀/E<sub>c</sub> is about 12 million, so the peak holds about 12 million particles at a depth near 600 grams per square centimetre, well above the ground. Real showers hold fewer particles than the doubling count, but keep its shape: each tenfold in energy pushes the peak down by the same depth.</p>
+<div class="eqline c6" data-tex="\tfrac{25}{\ln 2}\,\ln(1.2 \times 10^{7}) \approx 600"></div>
+  <p data-pid="4df30b">Doubling-shower technique: <b>if every particle splits in two at each fixed depth until each holds less than a set energy, the number at the peak is in proportion to the starting energy, and the depth of the peak grows as the log of the starting energy.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys15.4.1</span><span class="ph understand">understand</span>In the doubling picture of a shower, how do the size of the peak and its depth depend on the starting energy?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17phys155">
+  <h2 class="sthead"><span class="stno">17phys155</span>Heavy Nuclei, and the Shape of a Shower</h2>
+  <p data-pid="debbf0">Cameras on clear moonless nights watch showers glow faintly as they cross the air, and count particles at each depth. The count rises, peaks and falls. A good fit to the measured counts is a power of depth times a falling exponential, with the first hit at depth X₁ and a falling length λ of about 70 grams per square centimetre.</p>
+  <pre class="lines" data-k="ember" data-label="this page: rise and fall">
+N = A\,(X - X_1)^a\, e^{-X/\lambda} @@ the fitted shape
+(\ln N)' = \tfrac{a}{X - X_1} - \tfrac{1}{\lambda} @@ log-slope (17i)
+\htmlClass{new}{(\ln N)' = 0 \iff X - X_1 = a\lambda} @@ the peak
+  </pre>
+  <p data-pid="a5730c">Before a shower starts, the particle must reach its first hit. The share of protons that get to depth X without a hit falls as e<sup>−X/L</sup>, with L about 90 grams per square centimetre, so by 17j a sixth of the depth more always halves the share again. A heavier nucleus hits sooner, and splits at once into its parts, each carrying its share of the energy.</p>
+  <p data-pid="c3bf1d">An iron nucleus has 56 parts, so it showers like 56 protons each with a fifty-sixth of the energy. By footing 4 its peak is shallower by d/ln 2 times ln 56: about 150 grams per square centimetre in the doubling count. Measured showers show about two thirds of that gap, and that is how the peak depth tells light nuclei from heavy ones.</p>
+  <p data-pid="5d6c44">Rise-and-fall technique: <b>a count shaped as a power of depth times a falling exponential, A(X − X₁)ᵃe<sup>−X/λ</sup>, peaks where its log-slope a/(X − X₁) − 1/λ is zero, at X − X₁ = aλ.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys15.5.1</span><span class="ph understand">understand</span>Where does a count shaped as a power of depth times a falling exponential reach its peak, and why does a heavy nucleus peak higher than a proton of the same energy?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17phys156">
+  <h2 class="sthead"><span class="stno">17phys156</span>More From Ahead</h2>
+  <p data-pid="6fbe85">The Earth goes round the Sun at about 30 kilometres a second, a ten-thousandth of light speed. Cosmic rays come from every direction, so the Earth runs into those ahead of it a little harder than into those behind.</p>
+  <p data-pid="4a9e2e">The count per unit energy falls as E<sup>−γ</sup>, with γ about 2.7. A particle met head on seems to carry more energy than it does, by a share v/c. So a detector counting at energy E is seeing particles that really have less, and there are more of those. By 17i’s log-slope, the log of the count changes by −γ times the change in the log of the energy.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the share from the energy shift">
+\tfrac{d\ln I}{d\ln E} = -\gamma @@ a power law’s log-slope (17then1)
+\ln E \text{ falls by } \tfrac vc \Rightarrow \ln I \text{ rises by } \gamma\tfrac vc @@ nearby line (13k)
+\text{full share: } (2 + \gamma)\tfrac{v}{c} @@ the 2 from rung 29
+\htmlClass{new}{4.7 \times 10^{-4} \approx 0.05\%} @@ more from ahead
+  </pre>
+  <p data-pid="96d9c3">Moving-count technique: <b>moving at speed v through particles whose count per energy falls as E<sup>−γ</sup>, you count more from ahead by the share (2 + γ)v/c; the γ part is the energy shift read through the power law’s log-slope, and rung 29 supplies the 2.</b></p>
+  <p data-pid="2c4d37">To test it, counts are sorted by hour. Motion round the Sun puts the excess at the same solar hour every day, while a motion fixed among the stars drifts four minutes earlier each day, a whole day in a year. Fitting the once a day swing needs the sine, which comes at rung 21.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys15.6.1</span><span class="ph understand">understand</span>Why does motion through a power-law spectrum give an excess from ahead, and which part of that excess comes from the power law’s slope?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17phys157">
+  <h2 class="sthead"><span class="stno">17phys157</span>A Dip That Heals</h2>
+  <p data-pid="02bcb4">A cosmic ray’s shower knocks neutrons loose from nuclei in the air, and some reach the ground. From here on, a <i>neutron counter</i> is a box of material that catches those neutrons and counts them, hour after hour, for decades. Its count follows how many cosmic rays reach the top of the air.</p>
+  <p data-pid="269286">Sometimes the Sun throws off a vast cloud of its outer gas, carrying magnetism with it. When the cloud sweeps past the Earth it turns many cosmic rays aside, and the counters all round the world drop by a few percent within a day. Then the count creeps back over several days.</p>
+  <p data-pid="fcdb2d">Jean reads such a dip at her counter: 6% below normal on the first day, 3% three days later. If the shortfall shrinks by equal factors in equal times, it is 17j’s decay, and its log falls on a straight line.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s dip">
+D = D_0\, e^{-kt},\quad \tfrac{3}{6} = e^{-3k} @@ equal steps, equal factors (17j)
+k = \tfrac{\ln 2}{3} \approx 0.23 \text{ per day} @@ 
+\htmlClass{new}{\text{after a week: } 6\% \times e^{-0.23 \times 7} \approx 1.2\%} @@ the forecast
+  </pre>
+  <p data-pid="fad6ea">Healing-dip technique: <b>if a shortfall in a count shrinks by equal factors in equal times, its log falls on a straight line against time; two readings fix the rate k, and the shortfall halves every ln 2/k.</b> A third reading tests whether the shortfall really heals that way.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys15.7.1</span><span class="ph understand">understand</span>How do two readings of a healing shortfall in a count give the rate it heals at, and what does a third reading do?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17phys158">
+  <h2 class="sthead"><span class="stno">17phys158</span>How Fast a Spinning Star Slows</h2>
+  <p data-pid="0574be">When a large star dies, its core can fall in to a ball of neutrons about 20 kilometres across, spinning many times a second. A beam of radio waves sweeps round with it, and a telescope sees a pulse each turn. The pulses are steady to better than a millionth of a second, but the time between them, the period P, grows very slowly. Its growth per second is Ṗ.</p>
+  <p data-pid="c720f4">The star’s magnetism drags on it, and that drag makes PṖ stay nearly fixed. Then the slope of P² is 2PṖ, a constant, by 13e’s chain technique. So P² grows by the same amount each second, and if the star began much faster than now, its age is P/(2Ṗ).</p>
+  <pre class="lines" data-k="ember" data-label="this page: a star that turns thirty times a second">
+(P^2)' = 2P\dot P = \text{constant} @@ chain technique (13e)
+P^2 = P_0^2 + 2P\dot P\,t \approx 2P\dot P\,t @@ P₀ much less than P
+P = 0.0337\ \text{s},\ \dot P = 4.21 \times 10^{-13} @@ measured
+\htmlClass{new}{t = \tfrac{P}{2\dot P} \approx 4.0 \times 10^{10}\ \text{s} \approx 1300 \text{ years}} @@ its age
+  </pre>
+  <p data-pid="a6f445">The turning energy the star loses lights the cloud around it. That energy is 2π²I/P², where I is the star’s <i>turning mass</i>, set by its mass and size; rung 27’s annex shows why. Its rate of loss is the slope, 4π²IṖ/P³. The strength of the magnetism grows as the square root of PṖ.</p>
+  <p data-pid="765718">Spin-down technique: <b>if a spinning star’s period P grows at the rate Ṗ with PṖ fixed, its age is about P/(2Ṗ); on log paper of Ṗ against P, stars of one age lie on a line of slope 1 and stars of one magnetic strength on a line of slope −1.</b> Now and then a star suddenly spins a little faster, by about a millionth, and then goes on slowing as before.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys15.8.1</span><span class="ph understand">understand</span>How do a spinning star’s period and its rate of growth give its age, and what do lines of slope one and minus one mean on log paper of the two?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17phys159">
+  <h2 class="sthead"><span class="stno">17phys159</span>Moves to Watch Out For</h2>
+  <p data-pid="a7aadd">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{bigger gains, bigger escapes: a new slope}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the slope is set by how the escape compares with the gain, near −P/(g − 1) (17phys152)
+\text{a photon of any energy can make a pion}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the product of the two energies must reach a fixed amount (17phys153)
+\text{ten times the energy, ten times as deep}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the peak goes deeper by a fixed step for each tenfold, as the log (17phys154)
+\text{the excess from ahead is just } v/c\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the power law’s log-slope multiplies the shift; the share is (2 + γ)v/c (17phys156)
+\text{two readings prove the dip heals by decay}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; two readings fix the rate; a third tests the shape (17phys157)
+\text{age } P/\dot P\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; P² grows steadily, so the age is P/(2Ṗ) (17phys158)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys15.9.1</span><span class="ph understand">understand</span>Which move above takes the depth of a shower’s peak to grow in proportion to the energy, and what does the doubling count give instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·phys15.10.1</span><span class="tagq">do</span>Take a gain factor and an escape share of your own choosing, run the gain-and-escape count for several rounds by hand, and check that the survivors and their energies lie on a straight line on a log-log plot.</div>
+  <div class="chq"><span class="chid">17·phys15.10.2</span><span class="tagq">make</span>Make a doubling picture in which each particle splits into three instead of two, and find how the size and depth of the peak then depend on the starting energy.</div>
+  <div class="chq"><span class="chid">17·phys15.10.3</span><span class="tagq">converse</span>The gain-and-escape count gives a power law. Decide whether every power law in a count must come from gains and escapes, and give another mechanism that makes one or a reason none can.</div>
+  <div class="chq"><span class="chid">17·phys15.10.4</span><span class="tagq">edge</span>Say what happens to the gain-and-escape slope when the escape share is zero, and when it is one, and what each would look like on a log-log plot.</div>
+  <div class="chq"><span class="chid">17·phys15.10.5</span><span class="tagq">open</span>A few cosmic rays have been recorded above the ceiling that the threshold sets for protons from far away. Say what kinds of explanation are possible, and what measurement would tell them apart.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17phys14.html">← 17·phys14 · where does the weight sit, and what does it do?</a><a href="r17phys16.html">17·phys16 · how do you put a number on an earthquake? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="eac279">Footings 1 and 2 are <b>Fermi acceleration</b>: bounces off moving clouds give <b>second-order Fermi acceleration</b>, and crossings of a shock front give <b>first-order Fermi acceleration</b>, or <b>diffusive shock acceleration</b>. The count falling as a power of energy is the <b>power-law spectrum</b> of cosmic rays, and the wall of gas ahead of the blown-apart star is a <b>shock front</b> of a <b>supernova remnant</b>. The glow is the <b>cosmic microwave background</b>, the meeting that makes a pion is <b>photopion production</b>, and the ceiling is the <b>Greisen-Zatsepin-Kuzmin limit</b>, or <b>GZK cutoff</b>. A shower is an <b>air shower</b> or <b>particle shower</b>, the doubling picture is the <b>Heitler model</b>, the splitting depth is the <b>radiation length</b> times ln 2, the stopping energy is the <b>critical energy</b>, the peak depth is <b>X<sub>max</sub></b>, and its growth per tenfold of energy is the <b>elongation rate</b>. The rise-and-fall shape is the <b>Gaisser-Hillas function</b>, the depth before a first hit is the <b>nuclear interaction length</b>, and treating a nucleus as its parts is the <b>superposition model</b>. The excess from ahead is the <b>Compton-Getting effect</b>, the neutron counter is a <b>neutron monitor</b>, the dip is a <b>Forbush decrease</b>, and the Sun’s cloud is a <b>coronal mass ejection</b>. The spinning star is a <b>pulsar</b>, a <b>rotation-powered pulsar</b>; P/(2Ṗ) is its <b>characteristic age</b>, the energy loss is its <b>spin-down luminosity</b>, the turning mass is its <b>moment of inertia</b>, the log paper is the <b>P-Ṗ diagram</b>, and the sudden spin-up is a <b>glitch</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="b2a0ea">Enrico Fermi proposed acceleration by moving magnetic clouds in 1949; the shock form was worked out in 1977 and 1978 by several groups, among them W. Ian Axford, Anthony Bell, and Roger Blandford with Jeremiah Ostriker. Kenneth Greisen, and Georgiy Zatsepin with Vadim Kuzmin, predicted the ceiling in 1966, the year after the background glow was found. Walter Heitler gave the doubling picture in his book on radiation in 1944; Thomas Gaisser and A. Michael Hillas gave the rise-and-fall shape in 1977. Arthur Compton and Ivan Getting predicted the excess from ahead in 1935. Scott Forbush reported the dip in 1937. John Simpson built the first neutron monitors around 1948 to 1950. Jocelyn Bell Burnell and Antony Hewish found the first pulsar in 1967, and the pulsar in the Crab Nebula, the star of footing 8, is left from a star seen to blow apart in 1054.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

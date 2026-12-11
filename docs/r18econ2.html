@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>18·econ2 · What Do Elasticities Predict?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r18comp2.html">← 18·comp2 how does a screen turn lines into dots?</a><a href="r18econ3.html">next: 18·econ3 can a majority be steered anywhere? →</a></p>
+  <div class="tags"><span class="tag econ">18·econ2 · economics</span></div>
+  <h1>What Do Elasticities Predict?</h1>
+  <p data-pid="60cf03">What do elasticities predict? 18·econ measured how hard buyers flinch at their own good’s price: the percent change in the amount bought per percent change in the price. The same ratio can be taken against any cause: another good’s price, buyers’ income, money spent on advertising, a worker’s wage, a machine’s efficiency, a shipping charge, a tariff, an exchange rate. This page reads each one and says what it predicts: which goods go together, how much to spend on advertising, how many hours a wage rise costs, when saving fuel burns more of it, why the best grade travels furthest, how much a tariff really protects, when a tariff pays its own country, and when a falling currency helps trade.</p>
+  <p class="gesture" data-pid="2a188c">Take the log of the cause and the log of the effect; the slope of one against the other is the elasticity (18econ1). A percent change in the cause times the elasticity is the percent change in the effect, so chain them, and let the signs and sizes of a few elasticities decide which way a total moves.</p>
+</header>
+
+<section class="class step" data-step="18econ21">
+  <h2 class="sthead"><span class="stno">18econ21</span>Other Prices, and Income</h2>
+  <p data-pid="1686f8">Jean runs a café. In a month when she raised the price of coffee by 10%, she sold 4% more tea and 3% fewer biscuits. In a year when the town’s incomes rose 5%, her lunches sold 8% more and her plain breakfast toast 2% less.</p>
+  <p data-pid="cafa41">From here on, the <i>cross elasticity</i> of one good against another is the percent change in the amount of the first bought per percent change in the price of the second, in the limit, with everything else held. The <i>income elasticity</i> of a good is the percent change in the amount bought per percent change in buyers’ income. Each is a slope of one log against another, as in 18econ1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s café">
+\tfrac{+4\%}{+10\%} = +0.4 @@ tea against coffee: they stand in (18econ7)
+\tfrac{-3\%}{+10\%} = -0.3 @@ biscuits against coffee: used together
+\tfrac{+8\%}{+5\%} = +1.6 @@ lunches against income
+\htmlClass{new}{\tfrac{-2\%}{+5\%} = -0.4} @@ toast against income
+  </pre>
+  <p data-pid="77a511">Sign technique: <b>a positive cross elasticity marks goods that stand in for each other and a negative one goods used together; an income elasticity above one marks a good bought more than in step with income, one between zero and one a good bought less than in step, and a negative one a good bought less as incomes rise.</b> Beside them, 18econ3’s revenue-sign reads the own elasticity: a price rise brings in more where it is above minus one, less where it is below.</p>
+  <p data-pid="2e8185">The income elasticities cannot all be large. Shares technique: <b>if buyers spend all their income, the shares of income spent on each good, weighted by the goods’ income elasticities, add to one; so if some goods are bought more than in step with income, others must be bought less.</b> The proof takes the slope of the budget in income I, prices held.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the budget’s slope">
+p_1Q_1 + p_2Q_2 + \dots = I @@ all of income spent
+p_1Q_1^{\prime} + p_2Q_2^{\prime} + \dots = 1 @@ slope in I, prices held (13c)
+\htmlClass{new}{\textstyle\sum_i \tfrac{p_iQ_i}{I}\cdot\tfrac{I\,Q_i^{\prime}}{Q_i} = 1} @@ each share times its income elasticity
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·econ2.1.1</span><span class="ph understand">understand</span>What do the signs of a cross elasticity and of an income elasticity say about goods, and why can the income elasticities of everything a buyer buys not all be above one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18econ22">
+  <h2 class="sthead"><span class="stno">18econ22</span>How Much to Spend on Advertising</h2>
+  <p data-pid="c9a591">Randy bakes and sells bread. Other bakers are near, so his buyers flinch hard at his price: his own elasticity is about −4. Each 1% more he spends on advertising sells about 0.1% more bread. How much of his takings should go on advertising?</p>
+  <p data-pid="9194cb">From here on, the <i>advertising elasticity</i> η<sub>A</sub> is the percent change in the amount sold per percent change in money spent on advertising, the price held. Let each loaf cost c to make and sell at p, and let Q(p, A) loaves sell when A is spent on advertising; write Q<sub>p</sub> for the slope of Q in p with A held, and Q<sub>A</sub> for its slope in A with p held. Profit is (p − c)Q − A. At the best price its slope in p is 0, and at the best spend its slope in A is 0 (14econ1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the best spend">
+Q + (p - c)\,Q_p = 0 @@ slope in p is 0 (13c)
+\tfrac{p - c}{p} = -\tfrac{Q}{p\,Q_p} = \tfrac{1}{|\varepsilon|} @@ the margin, as a share of the price
+(p - c)\,Q_A = 1 @@ slope in A is 0
+\tfrac{p - c}{p}\cdot\tfrac{A\,Q_A}{Q} = \tfrac{A}{pQ} @@ multiply by A/(pQ)
+\htmlClass{new}{\tfrac{A}{pQ} = \tfrac{\eta_A}{|\varepsilon|}} @@ the share of takings spent on advertising
+  </pre>
+  <p data-pid="4f870e">Advertising-share technique: <b>at the best price and the best spend, the share of takings spent on advertising equals the advertising elasticity over the size of the own price elasticity.</b> For Randy that is 0.1 over 4: two and a half cents of each dollar taken. A seller whose buyers flinch hard at price has a thin margin to spend from; a seller whose buyers answer to advertising spends more.</p>
+<div class="eqline c6" data-tex="\tfrac{0.1}{4} = 0.025"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·econ2.2.1</span><span class="ph understand">understand</span>What share of takings should a seller spend on advertising at the best price and spend, and why does a hard flinch at price shrink it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18econ23">
+  <h2 class="sthead"><span class="stno">18econ23</span>The Demand for Workers Follows the Product</h2>
+  <p data-pid="e79bf2">Terry runs a crew of house painters. Of the price of a painting job, 60% pays for the painters’ hours and the rest for paint, ladders and the van. Painting firms compete, so a job’s price follows its cost (14econ2). The town’s demand for painting jobs has elasticity −1.5, and for now nothing can stand in for a painter’s hour: every job takes the same hours.</p>
+  <p data-pid="660526">A 10% rise in the wage raises the cost of a job by 60% of 10%, so its price by 6%. Jobs bought fall by 1.5 times 6%, which is 9%, and since each job takes the same hours, the hours hired fall 9% too.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the wage, passed through the job">
+\ln p = \ln(w\,l + r\,k) @@ price is cost per job: l hours at w, k of the rest at r
+\tfrac{d \ln p}{d \ln w} = \tfrac{w\,l}{w\,l + r\,k} = s @@ labour’s share of cost (13e, 17b)
+\tfrac{d \ln L}{d \ln w} = \tfrac{d \ln Q}{d \ln p}\cdot s = \varepsilon\,s @@ hours L = lQ, with l fixed
+\htmlClass{new}{0.6 \times (-1.5) = -0.9} @@ Terry’s crew
+  </pre>
+  <p data-pid="b3cf4d">From here on, the <i>hiring elasticity</i> is the percent change in hours hired per percent change in the wage, and the <i>ease of standing in</i>, σ, is the percent change in the mix of other inputs to hours per percent change in their relative price. Derived-demand technique: <b>with nothing to stand in for labour, the hiring elasticity is labour’s share of cost times the product’s own price elasticity; where other inputs can stand in, its size grows by the other inputs’ share times the ease of standing in.</b> So hiring flinches harder when buyers of the product flinch harder, when labour is a large share of cost, and when other inputs easily replace hours.</p>
+<div class="eqline c6" data-tex="|\text{hiring elasticity}| = s\,|\varepsilon| + (1 - s)\,\sigma"></div>
+  <p data-pid="adc565">This page proves the first part. The second part, and the full rule when other inputs grow dearer as more are bought, need slopes in several variables at once, which rung 28 carries.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·econ2.3.1</span><span class="ph understand">understand</span>How does a wage rise pass through a product’s price into the hours hired, and what three things make hiring flinch harder?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18econ24">
+  <h2 class="sthead"><span class="stno">18econ24</span>When Saving Fuel Burns More</h2>
+  <p data-pid="8f9c5e">Mike lights his workshop. He cares about light, not about the power his lamps draw. New lamps give twice the light for each unit of power, so an hour of light costs him half what it did. Model his demand for light as constant-elasticity (18econ1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: twice the light per unit of power">
+\varepsilon = -1.5:\ \text{light} \times 2^{1.5} \approx 2.83 @@ the price of light halves
+\text{power} \times 2.83/2 \approx 1.41 @@ more power, not less
+\varepsilon = -0.5:\ \text{light} \times 2^{0.5} \approx 1.41 @@ a weaker flinch
+\htmlClass{new}{\text{power} \times 1.41/2 \approx 0.71} @@ power falls, but not by half
+  </pre>
+  <p data-pid="4b6efc">From here on, the <i>efficiency</i> e of a machine is the service it gives per unit of fuel. With fuel at price f, the service costs f/e, and the fuel burned F is the service bought over e.</p>
+  <pre class="lines" data-k="ember" data-label="this page: fuel against efficiency">
+Q = A\,(f/e)^{\varepsilon} @@ the service bought, constant elasticity
+F = Q/e = A\,f^{\varepsilon}\,e^{-\varepsilon - 1} @@ the fuel burned
+\htmlClass{new}{\tfrac{d \ln F}{d \ln e} = -(1 + \varepsilon)} @@ positive exactly when ε < −1 (17g)
+  </pre>
+  <p data-pid="b3e422">Rebound technique: <b>a gain in efficiency lowers the price of the service; the fuel burned rises with efficiency exactly when demand for the service is elastic, below minus one, and where it is inelastic fuel falls, but by less than the efficiency gained.</b> From here on, the <i>rebound</i> is the share of the expected saving eaten by the extra use. It is 18econ3’s revenue-sign seen from the fuel’s side: spending on the service is (f/e)Q, which is f times F, and it rises as the price falls exactly where demand is elastic.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·econ2.4.1</span><span class="ph understand">understand</span>When does a more efficient machine lead to more fuel burned, and how is that the revenue-sign technique seen from the fuel’s side?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18econ25">
+  <h2 class="sthead"><span class="stno">18econ25</span>The Best Grade Travels Furthest</h2>
+  <p data-pid="e50c3e">Sarah grows apples. At the farm gate her best apples sell for 2 a kilo and her plain ones for 1. Shipping to a far city costs 1 a kilo whatever the grade, so in the city they sell for 3 and 2.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a best apple, priced in plain apples">
+\tfrac{2}{1} = 2 @@ at the farm gate
+\tfrac{2 + 1}{1 + 1} = 1.5 @@ in the city
+\htmlClass{new}{1.5 \lt 2} @@ the best grade is relatively cheaper far away
+  </pre>
+  <p data-pid="c7c4e8">Same-charge technique: <b>adding the same charge per unit to a dear grade and a cheap one lowers the price of the dear grade measured in the cheap one, and the larger the charge, the nearer that price comes to one.</b> For prices a > b > 0 and a charge t > 0:</p>
+  <pre class="lines" data-k="ember" data-label="this page: the proof">
+\tfrac{a + t}{b + t} \lt \tfrac{a}{b} \iff b(a + t) \lt a(b + t) @@ both bottoms positive
+\iff bt \lt at \iff b \lt a @@ cancel ab, then divide by t > 0
+\htmlClass{new}{\tfrac{a + t}{b + t} \to 1 \text{ as } t \to \infty} @@ top and bottom over t
+  </pre>
+  <p data-pid="28c0dd">Buyers choose between grades by their relative price, as footing 1’s cross elasticities measure. So far-off buyers take a larger share of best apples than buyers near the farm, and the best fruit is the fruit that is shipped. The same charge can be a fixed fee per item, or a buyer’s own travel to the shop.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·econ2.5.1</span><span class="ph understand">understand</span>What does adding the same charge per unit to two grades do to the price of the better grade measured in the cheaper one, and what does that predict about who buys the better grade?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18econ26">
+  <h2 class="sthead"><span class="stno">18econ26</span>Protection on the Value Added</h2>
+  <p data-pid="17c4cf">Evita assembles bicycles. On the world market a bicycle sells for 100 and its parts for 60, so assembly adds 40. Her country puts a tariff of 10% on imported bicycles and none on parts, so bicycles at home sell for 110, and she can charge that.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s value added">
+110 - 60 = 50 @@ value added at home prices
+100 - 60 = 40 @@ at world prices
+\tfrac{50 - 40}{40} = 25\% @@ from a tariff of 10%
+\htmlClass{new}{110 - 72 = 38:\ \tfrac{38 - 40}{40} = -5\%} @@ with a 20% tariff on parts as well
+  </pre>
+  <p data-pid="f80e18">From here on, the <i>value-added protection</i> of a trade is the percent by which tariffs raise its value added above its value added at world prices. Let a be the parts’ share of the world price, t<sub>f</sub> the tariff on the finished good and t<sub>i</sub> the tariff on the parts.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the general rate">
+\tfrac{(1 + t_f) - a(1 + t_i) - (1 - a)}{1 - a} @@ per unit of world price
+\htmlClass{new}{= \tfrac{t_f - a\,t_i}{1 - a}} @@ 
+\tfrac{0.1 - 0.6 \times 0}{0.4} = 0.25 @@ Evita, as above
+  </pre>
+  <p data-pid="ce0188">Value-added technique: <b>the protection a tariff gives a trade is the tariff on its product less the parts’ share times the tariff on its parts, all over the share of value added; where value added is a small share, a tariff on the finished good protects many times its own rate, and a tariff on parts can protect less than nothing.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·econ2.6.1</span><span class="ph understand">understand</span>Why does a tariff protect an assembler by more than its own rate when parts come in free, and how can a tariff on parts make protection negative?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18econ27">
+  <h2 class="sthead"><span class="stno">18econ27</span>The Tariff a Large Buyer Gains Most From</h2>
+  <p data-pid="977b79">A country buys so much of the world’s wool that its buying moves the world price: buying more raises what every seller asks. Model the foreign supply with elasticity e, so 1% more bought raises the world price p* by 1/e percent. Its buyers buy until the home price equals what one more bale is worth to them (16econ1).</p>
+  <p data-pid="593323">For the country as a whole, one more bale costs more than its price, since it raises the price paid on every bale already bought. The country gains most where the worth of one more bale, the home price, equals that extra cost (13econ).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the best tariff">
+C(M) = p^*(M)\,M @@ paid abroad for M bales
+C^{\prime}(M) = p^* + M\,p^{*\prime} = p^*\big(1 + \tfrac{1}{e}\big) @@ product for slopes (13c); M p*′/p* = 1/e
+p^*(1 + t) = p^*\big(1 + \tfrac{1}{e}\big) @@ home price, with tariff t, set equal to it
+\htmlClass{new}{t = \tfrac{1}{e}} @@ e = 4 gives 25%
+  </pre>
+  <p data-pid="2da474">Best-tariff technique: <b>a buyer large enough to move the world price gains most from a tariff equal to one over the elasticity of foreign supply; a buyer too small to move it faces endless elasticity and gains most from none.</b> The gain comes out of the sellers abroad, and it lasts only if they do not answer with tariffs of their own: then both can end worse off, as in 7econ’s trap.</p>
+  <p data-pid="e26a6b">The whole two-country picture, each country’s offer of one good for the other at every price, is drawn from level curves, and waits for rung 28.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·econ2.7.1</span><span class="ph understand">understand</span>What tariff makes a large buyer best off, why does a small one gain from none, and what does the gain depend on the sellers abroad not doing?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18econ28">
+  <h2 class="sthead"><span class="stno">18econ28</span>Trade Created, and Trade Diverted</h2>
+  <p data-pid="eaa35a">Claire’s country makes shoes at a cost of 12 a pair and charges a tariff of 3 on every imported pair. A partner country makes them at 9, an outside country at 8. With the tariff, the outsider’s pair costs 11 at home and the partner’s 12, so shoes come from outside at 11, and the 3 goes to the treasury.</p>
+  <p data-pid="9c01ca">Now Claire’s country and the partner drop the tariff between them and keep it on outsiders. The partner’s pair costs 9, below the outsider’s 11, so every pair now comes from the partner.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one pair moved to the partner">
+11 - 9 = 2 @@ buyers save
+-3 @@ the treasury loses the tariff
+\htmlClass{new}{2 - 3 = -1 = 8 - 9} @@ the country pays 1 more abroad per pair
+  </pre>
+  <p data-pid="835644">From here on, trade <i>created</i> by a union is buying from a partner what was made more dearly at home, and trade <i>diverted</i> is buying from a partner what came more cheaply from outside. Union technique: <b>a union gains on the trade it creates and loses on the trade it diverts; each diverted unit costs the country the gap between the partner’s cost and the outsider’s, and the union pays only if the created trade, with the extra buying that lower prices bring, outweighs that.</b> In shoes everything was diverted: the country pays 1 more abroad on each pair, and gains only 16econ2’s small triangle from the extra pairs bought at 9.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·econ2.8.1</span><span class="ph understand">understand</span>When does a union between countries gain from the trade it creates, and what does each diverted unit cost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18econ29">
+  <h2 class="sthead"><span class="stno">18econ29</span>When a Falling Currency Helps</h2>
+  <p data-pid="4e1679">Joy’s country prices its exports in its own money and buys its imports priced in foreign money. Its money falls 10%: each foreign unit now costs 10% more at home. Exports are cheaper abroad, so more are sold; imports are dearer at home, so fewer are bought, but each costs more. Whether the trade balance improves depends on how hard buyers on both sides flinch.</p>
+  <p data-pid="bb0ac6">From here on, r is the home money paid for one foreign unit, η<sub>x</sub> the size of the elasticity of foreign buyers of the exports, and η<sub>m</sub> that of home buyers of the imports. Hold each country’s own prices fixed, use constant elasticities (18econ1), and start from balanced trade.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the trade balance">
+V_x \propto r^{\eta_x} @@ export takings: the price abroad falls as 1/r
+V_m = r\,P^*M \propto r^{1 - \eta_m} @@ import bill: the price at home rises as r
+\tfrac{d(V_x - V_m)}{dr} = \tfrac{V}{r}\,(\eta_x - 1 + \eta_m) @@ slopes of powers (17g); at balance V_x = V_m = V
+\htmlClass{new}{\text{improves} \iff \eta_x + \eta_m \gt 1} @@ 
+  </pre>
+  <p data-pid="5fc6f8">Two-flinch technique: <b>starting from balanced trade, a fall in the currency improves the trade balance exactly when the elasticities of foreign buyers of the exports and of home buyers of the imports add to more than one.</b> Buyers take time to find new suppliers, so in the first months the two often add to less than one and the balance worsens; later they add to more and it improves. Plotted over time, the balance dips, then climbs past where it began.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>after the fall</th><th>the two elasticities add to</th><th>the balance</th></tr>
+    <tr><th>the first months</th><td>less than one</td><td>worsens</td></tr>
+    <tr><th>a year or two on</th><td>more than one</td><td>improves</td></tr>
+  </table></div>
+  <p data-pid="4f3328">A currency can also jump past the value where it will settle and then drift back; following that needs the saddle of rung 27.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·econ2.9.1</span><span class="ph understand">understand</span>When does a fall in a currency improve balanced trade, and why may the balance first get worse?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18econ210">
+  <h2 class="sthead"><span class="stno">18econ210</span>Why Productive Countries Look Dear</h2>
+  <p data-pid="5bfadf">Cloth is traded and sells at one world price, 1 a metre; haircuts are not traded. In one country a worker weaves 10 metres an hour, in another 2. A haircut takes half an hour in both. Workers can move between weaving and cutting hair, so within each country one wage holds for both.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one wage in each country">
+w_1 = 10,\ \ w_2 = 2 @@ an hour’s wage is the cloth an hour makes
+\text{haircut}_1 = 10/2 = 5,\ \ \text{haircut}_2 = 2/2 = 1 @@ the wage over haircuts an hour
+\htmlClass{new}{5/1 = 5} @@ cloth costs the same; haircuts five times as much
+  </pre>
+  <p data-pid="a27667">Productivity technique: <b>where traded goods are made with more output per hour, wages are higher, and so are the prices of services that are not traded; at market exchange rates the untraded prices differ by the ratio of traded output per hour, over the same ratio for the untraded services.</b> So the same basket costs more in the more productive country (10econ4), though cloth costs the same everywhere.</p>
+<div class="eqline c6" data-tex="\tfrac{p_{N,1}}{p_{N,2}} = \tfrac{a_{T,1}/a_{N,1}}{a_{T,2}/a_{N,2}}"></div>
+  <p data-pid="4b4c7b">Here a<sub>T</sub> is output per hour in traded goods and a<sub>N</sub> in untraded services, in each country.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·econ2.10.1</span><span class="ph understand">understand</span>Why do untraded services cost more in a country that makes traded goods with more output per hour?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18econ211">
+  <h2 class="sthead"><span class="stno">18econ211</span>Moves to Watch Out For</h2>
+  <p data-pid="e3bea8">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{tea sells more when coffee rises: used together}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; a positive cross elasticity marks goods that stand in; goods used together have a negative one (18econ21)
+\tfrac{A}{pQ} = \tfrac{|\varepsilon|}{\eta_A}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the share is the advertising elasticity over the price elasticity, not the other way up (18econ22)
+\text{wage up } 10\%\text{, so price up } 10\%\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the price rises by labour’s share of the wage rise (18econ23)
+\text{better lamps always save power}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; where demand for the service is elastic, fuel burned rises with efficiency (18econ24)
+\text{a } 10\% \text{ tariff protects by } 10\%\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; protection is measured on value added; with parts free it is the tariff over the value-added share (18econ26)
+\text{a falling currency always helps trade}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only when the two elasticities add to more than one, which often fails in the first months (18econ29)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·econ2.11.1</span><span class="ph understand">understand</span>Which move above trusts that a gain in efficiency must cut the fuel burned, and what decides whether it does?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">18·econ2.12.1</span><span class="tagq">do</span>Choose a shop and three goods it sells, estimate their own, cross and income elasticities, and say what each predicts for a rise in one of the prices and for a rise in buyers’ incomes.</div>
+  <div class="chq"><span class="chid">18·econ2.12.2</span><span class="tagq">make</span>Make up a product with two kinds of parts, and tariffs on the finished good and on each kind of part, all positive, so that the product’s value-added protection is negative.</div>
+  <div class="chq"><span class="chid">18·econ2.12.3</span><span class="tagq">converse</span>The rebound technique says that fuel burned rises with efficiency when demand for the service is elastic. Decide whether fuel burned rising with efficiency means that demand for the service must be elastic, and give a reason.</div>
+  <div class="chq"><span class="chid">18·econ2.12.4</span><span class="tagq">edge</span>A good’s income elasticity is exactly zero over a range of incomes. Say what its share of a buyer’s income does as income rises, and what the shares technique then asks of the other goods.</div>
+  <div class="chq"><span class="chid">18·econ2.12.5</span><span class="tagq">open</span>Elasticities change as buyers have time to adjust. Say what you would record, and for how long, to decide whether a currency fall has passed the dip in the trade balance.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r18comp2.html">← 18·comp2 · how does a screen turn lines into dots?</a><a href="r18econ3.html">18·econ3 · can a majority be steered anywhere? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="6c8c0b">The cross elasticity is the <b>cross-price elasticity of demand</b>; goods that stand in are <b>substitutes</b> and goods used together <b>complements</b>. The income elasticity is the <b>income elasticity of demand</b>: a good with a positive one is a <b>normal good</b>, above one a <b>luxury good</b>, between zero and one a <b>necessity</b>, and below zero an <b>inferior good</b>. Revenue-sign used to sort price changes is the <b>total revenue test</b>, and the shares technique is <b>Engel aggregation</b>. The advertising-share technique is the <b>Dorfman-Steiner condition</b>, and the margin as a share of the price is the <b>Lerner index</b>. The hiring elasticity is the <b>own-wage elasticity of labour demand</b>, the ease of standing in is the <b>elasticity of substitution</b>, and the derived-demand technique gathers the <b>Hicks-Marshall laws of derived demand</b>; a small labour share giving a weak flinch is called <b>the importance of being unimportant</b>. Fuel use rising with efficiency is the <b>Jevons paradox</b>, the rebound is the <b>rebound effect</b>, and its strong form the <b>Khazzoom-Brookes postulate</b>. The same-charge technique is the <b>Alchian-Allen effect</b>, or <b>shipping the good apples out</b>. Value-added protection is the <b>effective rate of protection</b>, and tariffs that rise from parts to finished goods are <b>tariff escalation</b>. The best tariff is the <b>optimal tariff</b>, the price of exports in imports is the <b>terms of trade</b>, and each country’s offer at every price is its <b>offer curve</b>. Trade created and diverted are <b>trade creation</b> and <b>trade diversion</b>, in a <b>customs union</b> or <b>free trade area</b>. The two-flinch technique is the <b>Marshall-Lerner condition</b>, the dip and climb is the <b>J-curve</b>, and the jump past the settling value is <b>exchange-rate overshooting</b>. The productivity technique is the <b>Balassa-Samuelson effect</b>, and one basket at one price everywhere is <b>purchasing power parity</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="c01511">Alfred Marshall named the elasticity of demand in his <i>Principles of Economics</i> of 1890, where he also set out the rules of derived demand; John Hicks completed them, with the elasticity of substitution, in <i>The Theory of Wages</i> of 1932. Ernst Engel reported in 1857 that the share of income spent on food falls as income rises. Robert Dorfman and Peter Steiner published the advertising rule in 1954. William Stanley Jevons argued in <i>The Coal Question</i> of 1865 that more efficient engines would raise the use of coal. Armen Alchian and William Allen gave the shipped-apples example in their textbook <i>University Economics</i> of the 1960s. Clarence Barber in 1955 and Max Corden in 1966 developed the effective rate of protection. Charles Bickerdike argued for the optimal tariff in 1906. Jacob Viner set trade creation against trade diversion in <i>The Customs Union Issue</i> of 1950. The currency condition is named for Marshall, who stated it in 1923, and Abba Lerner, who restated it in 1944. Bela Balassa and Paul Samuelson published the productivity effect separately in 1964, and Rudiger Dornbusch modelled overshooting in 1976.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>20·eng3 · How Does a Flat Drawing Fix a Solid?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r20eng2.html">← 20·eng2 which patterns can be cut from wood by mirroring and turning?</a><a href="r20math.html">next: 20·math what does one extra line or move reveal? →</a></p>
+  <div class="tags"><span class="tag eng">20·eng3 · engineering</span></div>
+  <h1>How Does a Flat Drawing Fix a Solid?</h1>
+  <p data-pid="2501cc">How does a flat drawing fix a solid? A maker in one workshop must build exactly the piece a designer drew in another, from paper alone. The paper is flat and the piece is not, so every drawing is a map from space to the plane, and the maker must be able to run it backwards. This page drops one coordinate at a time to get views (18a7), cuts a leg from two outlines, cuts a solid open and looks square to a slanted face, reads a floor plan to scale, gives every size once, reads the sign for a weld, draws a solid on three axes with one scale, casts shadows at a fixed slant, stretches a picture so it looks right from one eye point, and takes a full-size copy by rubbing.</p>
+  <p class="gesture" data-pid="d133ec">A view is a projection: every point slides along one direction until it meets the paper. Lengths along the paper are kept and lengths along the direction are lost, so one view never fixes a solid, and the drawing’s rules decide which views, cuts and sizes make up for the loss.</p>
+</header>
+
+<section class="class step" data-step="20eng31">
+  <h2 class="sthead"><span class="stno">20eng31</span>Three Views Fix a Solid</h2>
+  <p data-pid="3f9230">Terry draws a step block: an oblong block with a smaller block on one end of its top. Put it in space with x across, y going back and z up (18a7). Looking at it from the front, every point slides straight back onto the paper; from above, straight down; from the side, straight across.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three views as maps">
+\text{front: } (x, y, z) \mapsto (x, z) @@ y is lost
+\text{top: } (x, y, z) \mapsto (x, y) @@ z is lost
+\text{side: } (x, y, z) \mapsto (y, z) @@ x is lost
+\htmlClass{new}{\text{two views give all three coordinates}} @@ 
+  </pre>
+  <p data-pid="9b9861">Three-view technique: <b>each view drops one coordinate, so an edge parallel to the paper shows its true length and an edge pointing at the viewer shrinks to a point; any two views fix every point, but a solid may need a third view to tell which outlines are faces, which are slopes and which are holes.</b> A square seen from the front and a square seen from above fit a cube, but also a block with a wedge cut away: the side view decides.</p>
+  <p data-pid="dd03cf">Two layouts are in use. In one, the view from above is drawn below the front view and the view from the left on the right; in the other, the view from above is drawn above it and the view from the right on the right. A small symbol on the sheet says which. Read one as the other, and the side views land on the wrong sides: the piece made can come out as the mirror image of the one designed, a flip (20g3).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·eng3.1.1</span><span class="ph understand">understand</span>Why does each view keep only some lengths, and why can two views fail to fix a solid even though they fix every point?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="20eng32">
+  <h2 class="sthead"><span class="stno">20eng32</span>Two Outlines, One Leg</h2>
+  <p data-pid="7bb237">Joy makes a curved table leg from a square block. She traces one curved template on the front face and the same template on the side face. She saws the front outline right through the block, tapes the offcuts back on so the block is square again, turns it a quarter turn and saws the side outline.</p>
+  <p data-pid="656496">A point of the block survives the first saw cut when its front view lies inside the front outline, and the second when its side view lies inside the side outline. So the leg is the set of points inside both.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the leg as a meeting of two cuts">
+\text{cut 1 keeps } \{(x, y, z) : (x, z) \in F\} @@ front outline F
+\text{cut 2 keeps } \{(x, y, z) : (y, z) \in S\} @@ side outline S
+\htmlClass{new}{\text{leg} = \text{both kept}} @@ curved both ways
+  </pre>
+  <p data-pid="9c7feb">Two-outline technique: <b>a solid sawn from a block by one outline through the front and another through the side is the set of points whose front view lies in the first and whose side view lies in the second; it is the largest solid with those two views.</b> The taped offcuts matter: without them the block rocks on its curved face and the second cut wanders. The corners are then rounded by hand, and the foot carved.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·eng3.2.1</span><span class="ph understand">understand</span>Which points of the block survive two outline cuts, and why is the result the largest solid with those two views?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="20eng33">
+  <h2 class="sthead"><span class="stno">20eng33</span>Cutting to Show the Inside, and the Slanted Face</h2>
+  <p data-pid="70a53c">Claire draws a pulley with a hole through it and a groove round it. In the front view the hole and the groove are hidden lines, easy to misread. So she draws it cut in half along a plane through its centre, the near half taken away, and the cut faces hatched with thin slanted lines.</p>
+  <p data-pid="0a45d4">Her bracket has a face sloping up 3 units over 4 units of depth. In the side view the face shows as a slanted edge; in the front view as a strip only 3 high, and in the top view as one only 4 deep, though the slope is 5 long (18a4). No main view shows it true. So she draws one more view, looking square to the face.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the sloping face">
+\text{slope: } \sqrt{3^2 + 4^2} = 5 @@ the right triangle (18a4)
+\text{front: } 3 \text{ high, top: } 4 \text{ deep} @@ both shortened
+\text{look along } n,\ n \cdot (0, 4, 3) = 0 @@ square to the face (18a3)
+\htmlClass{new}{\text{extra view: } 5 \text{ deep}} @@ the face true
+  </pre>
+  <p data-pid="b52596">Cut-and-square technique: <b>to show the inside, cut along a plane, take the near part away and hatch the cut faces; to show a slanted face true, look along a direction square to it, so every edge of the face lies parallel to the paper.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·eng3.3.1</span><span class="ph understand">understand</span>What does a cut view show that a plain view hides, and along which direction must a slanted face be seen to show its true shape?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="20eng34">
+  <h2 class="sthead"><span class="stno">20eng34</span>A Floor Plan Is a Cut at Window Height</h2>
+  <p data-pid="4188b7">Jean draws her flat for a builder. A floor plan is a cut: a level plane passed through the building about 1.2 m above the floor, above most window sills, the top taken away, and the rest seen from above. Walls cut through are drawn thick; things below the cut thin; things above it, like a shelf, dashed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s plan at 1 to 50">
+4.2 \text{ m wall} \to 420/50 = 8.4 \text{ cm} @@ a length divided by the scale
+0.9 \text{ m door} \to 1.8 \text{ cm} @@ 
+\htmlClass{new}{5.6 \text{ cm on paper} \to 2.8 \text{ m}} @@ times the scale, read back
+  </pre>
+  <p data-pid="6edaaa">Symbols stand for what a drawing at this scale cannot show: a door as a gap with a quarter circle for its swing, a window as thin lines across the wall, stairs with an arrow pointing up. A site plan draws the whole plot at a smaller scale; a section cuts the building upright, to show heights.</p>
+  <p data-pid="1bd18c">Plan technique: <b>a floor plan is a level section a little above the window sills, seen from above and drawn to one scale; every length on the paper times the scale is the length in the building, and standard symbols carry what the scale cannot.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·eng3.4.1</span><span class="ph understand">understand</span>Why is a floor plan a section, and how is a length read from it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="20eng35">
+  <h2 class="sthead"><span class="stno">20eng35</span>Every Size Once</h2>
+  <p data-pid="e36a7a">Randy sends a drawing of a steel plate with three holes in a row to a workshop. Each hole may land within 0.1 mm of where it is drawn. He can size the holes one from the next, in a chain, or each from the plate’s left edge.</p>
+  <pre class="lines" data-k="ember" data-label="this page: chain against one edge">
+\text{chain: } \pm 0.1 \pm 0.1 \pm 0.1 @@ errors add along the chain
+\text{third hole: within } 0.3 @@ of the left edge
+\text{one edge: each within } 0.1 @@ no adding
+\htmlClass{new}{\text{and never both}} @@ a size given twice can disagree
+  </pre>
+  <p data-pid="ad01bd">Sizes are drawn outside the views, on the view where the feature shows its true shape, never to a hidden line. A size the maker could work out from others is left off: if it were given too, it and the sum of the others could each be within limits and still disagree, and the maker could not obey both.</p>
+  <p data-pid="ac09be">Size-once technique: <b>give every size the piece needs exactly once, where it shows true, and measure sizes whose positions matter from one chosen edge or face, so that no size can be added up two ways and no error grows along a chain.</b> It is 4cvl7’s copy from one mark, on paper.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·eng3.5.1</span><span class="ph understand">understand</span>Why is each size given only once, and why are positions measured from one edge and not in a chain?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="20eng36">
+  <h2 class="sthead"><span class="stno">20eng36</span>Reading the Sign for a Weld</h2>
+  <p data-pid="4c8784">Mike’s drawing of a steel frame says where and how each joint is welded with one sign. An arrow points at the joint and is joined to a level line, the reference line. A small mark on that line names the weld: a right triangle, upright edge always on the left, for a weld in the corner between two plates.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>part of the sign</th><th>what it says</th></tr>
+    <tr><th>mark below the line</th><td>weld on the side the arrow touches</td></tr>
+    <tr><th>mark above the line</th><td>weld on the far side of the joint</td></tr>
+    <tr><th>number left of the mark</th><td>the weld’s size</td></tr>
+    <tr><th>number right of the mark</th><td>its length, then spacing if broken</td></tr>
+    <tr><th>flag at the bend</th><td>weld on site, not in the shop</td></tr>
+    <tr><th>circle at the bend</th><td>weld all the way round</td></tr>
+    <tr><th>fork at the far end</th><td>notes: process and checks</td></tr>
+  </table></div>
+  <p data-pid="76b5d0">That is the American layout. The international one adds a dashed line beside the solid one: a mark on the solid line means the arrow side, on the dashed line the other side. A reader must know which standard the sheet uses, as with the two layouts of views.</p>
+  <p data-pid="39df84">Weld-sign technique: <b>a weld is fixed by an arrow to the joint, a reference line, and a mark whose side of the line says which side of the joint; sizes sit left of the mark, lengths right, and small marks at the bend say where and how far round.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·eng3.6.1</span><span class="ph understand">understand</span>How does a weld sign say which side of the joint to weld, and where on the sign are its size and length?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="20eng37">
+  <h2 class="sthead"><span class="stno">20eng37</span>One Drawing, Three Axes</h2>
+  <p data-pid="c93574">Evita wants one picture of the step block that shows three faces at once, for a catalogue. She looks along the long diagonal of a cube, the direction (1, 1, 1), and lets every point slide that way onto the paper. The three edges of the cube shrink alike, and meet at equal angles.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the three axes, looking along u">
+u = \tfrac{1}{\sqrt3}(1, 1, 1) @@ a unit direction
+e_1 - (e_1 \cdot u)u,\ \ \text{length}^2 = 1 - \tfrac13 @@ drop the part along u
+\text{each axis shrinks to } \sqrt{2/3} \approx 0.82 @@ all three alike
+\htmlClass{new}{\text{opening} = \tfrac{-1/3}{2/3} = -\tfrac12:\ 120^\circ} @@ equal angles (18f5)
+  </pre>
+  <p data-pid="3eb2d0">Three-axis technique: <b>looking along a cube’s diagonal, the three axes shrink alike and meet at equal angles of 120°, so a solid can be drawn on three such axes with one scale; draftsmen usually skip the shrink and draw full lengths, which enlarges the picture but keeps it true in shape.</b> Lines that are not along an axis are not to scale and must be found by their ends.</p>
+  <p data-pid="5df472">Looked at from a less even direction, two axes share a scale and the third differs. Or the front face is kept true and the depth drawn back at a slant of 45°, at full length or half length; half looks more natural.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·eng3.7.1</span><span class="ph understand">understand</span>Why do the three axes shrink alike when a solid is seen along a cube’s diagonal, and what does that let a draftsman do?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="20eng38">
+  <h2 class="sthead"><span class="stno">20eng38</span>Shadows at a Fixed Slant</h2>
+  <p data-pid="dd041b">Sarah draws the front of a house with a shelf over the door, standing out d from the wall. To show how far things stand out in a flat elevation, draftsmen cast shadows with light coming along the long diagonal of a cube, from upper left in front. In plan and in elevation every ray then shows at 45°.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a corner of the shelf’s shadow">
+P = (x, d, z),\ \text{wall at } y = 0 @@ y measured out from the wall
+P + t(1, -1, -1) @@ the ray: right, back, down
+y = 0 \text{ at } t = d @@ 
+\htmlClass{new}{\text{shadow at } (x + d,\ 0,\ z - d)} @@ over and down by d
+  </pre>
+  <p data-pid="5b6371">Shadow technique: <b>with light along a cube’s diagonal, a ray goes down and sideways as far as it goes back; so in an elevation every shadow is offset from its edge by exactly how far the edge stands out from the face it falls on, and the flat drawing shows depth.</b> Where a shadow falls on a slanted or curved face, find where each ray meets the face, point by point, as 18c3 finds where two lines meet.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·eng3.8.1</span><span class="ph understand">understand</span>Why does the fixed slant of the light make every shadow’s offset equal to how far its edge stands out?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="20eng39">
+  <h2 class="sthead"><span class="stno">20eng39</span>Drawing for One Eye</h2>
+  <p data-pid="7238d1">Joy chalks a picture on a pavement that should look upright to someone standing at one marked spot. Imagine an upright pane of glass touching the ground 2 m in front of that spot, with the picture drawn on it, and the eye 1.5 m up. Each point of the picture is carried along the ray from the eye until it meets the ground.</p>
+  <pre class="lines" data-k="ember" data-label="this page: rows of the pane, sent to the ground">
+x = \tfrac{2 \times 1.5}{1.5 - z} @@ similar triangles (18f7)
+z = 0,\ 0.3,\ 0.6,\ 0.9 @@ equal rows on the pane
+x = 2,\ 2.5,\ 3.33,\ 5 @@ m from the spot
+\htmlClass{new}{\text{rows farther and farther apart}} @@ the grid stretches
+  </pre>
+  <p data-pid="c395d8">One-eye technique: <b>to make a picture look right from one eye point, draw it on an imagined pane, and carry each point along the ray from the eye until it meets the surface it is to be drawn on; a grid ruled on the pane, carried that way, tells where every square of the picture goes.</b> From anywhere else the picture looks stretched.</p>
+  <p data-pid="c5e904">A shiny upright cylinder does the same with a mirror: each ray reflects as if flipped across the line touching the cylinder (20c3), so a picture drawn as a fan round its foot looks right in it. A camera keeps upright edges parallel by keeping its film upright and sliding the lens, instead of tilting it. The full map from one plane to another through a point is rung 29’s.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·eng3.9.1</span><span class="ph understand">understand</span>How is a picture placed on a floor so that it looks right from one eye point, and why does the grid stretch?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="20eng310">
+  <h2 class="sthead"><span class="stno">20eng310</span>A Copy at Full Size by Rubbing</h2>
+  <p data-pid="9ce5dd">Claire wants a copy of the lettering on an old milestone. She lays thin paper over it, holds it still, and rubs a block of wax across the top. The raised parts take the wax and the cut lettering stays pale. Every length on the paper is the length on the stone.</p>
+  <p data-pid="428e41">The marks are on the top of the paper, the side away from the stone, and she reads them from the same side she would read the stone: the copy reads true. A print taken by inking a surface and pressing paper onto it marks the side that touched; to read it the paper must be turned over, a flip, and the print is the mirror image (20g3).</p>
+  <pre class="lines" data-k="ember" data-label="this page: two ways to copy a surface">
+\text{rub: marks on the far side} @@ reads true
+\text{press: marks on the near side} @@ turned over to read
+\htmlClass{new}{\text{press} = \text{rub followed by a flip}} @@ a mirror image
+  </pre>
+  <p data-pid="0f9b70">Rubbing technique: <b>paper laid on a relief and rubbed takes a full-size copy, marked on the side away from the surface, which reads true and can be measured as the surface itself; a print pressed from an inked surface is its mirror image.</b> Over a curved surface the paper bends with it, so lengths along the surface are kept, but the flat copy is not a view.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·eng3.10.1</span><span class="ph understand">understand</span>Why does a rubbing read true while a pressed print reads as a mirror image, and what can be measured from a rubbing?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="20eng311">
+  <h2 class="sthead"><span class="stno">20eng311</span>Moves to Watch Out For</h2>
+  <p data-pid="14856e">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{two views always fix a solid}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; they fix every point, but may not tell faces from slopes and holes (20eng31)
+\text{read the views in the other layout}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the side views land on the wrong sides and the piece is a mirror image (20eng31)
+\text{a slanted face shows true from above}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only a view square to the face shows it true (20eng33)
+\text{give the overall length as well}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a size given twice can disagree with the sum of the others (20eng35)
+\text{measure along a slant in an isometric}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only lengths along the three axes are to scale (20eng37)
+\text{a pressed print reads true}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it marks the side that touched, so it reads as a mirror image (20eng310)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·eng3.11.1</span><span class="ph understand">understand</span>Which move above trusts a size given twice, and what can go wrong when the maker follows the drawing?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">20·eng3.12.1</span><span class="tagq">do</span>Draw the three views of a solid of your own choosing, in either layout, and mark which layout you used.</div>
+  <div class="chq"><span class="chid">20·eng3.12.2</span><span class="tagq">make</span>Make two different solids that have the same front view and the same top view, and draw the side view that tells them apart.</div>
+  <div class="chq"><span class="chid">20·eng3.12.3</span><span class="tagq">converse</span>Two outline cuts give the largest solid with two chosen views. Decide whether every pair of outlines, one front and one side, is the pair of views of some solid, and give a reason or an example.</div>
+  <div class="chq"><span class="chid">20·eng3.12.4</span><span class="tagq">edge</span>Say what the one-eye technique gives for a point of the pane level with the eye, and what that means for a pavement picture.</div>
+  <div class="chq"><span class="chid">20·eng3.12.5</span><span class="tagq">open</span>A rubbing over a curved surface keeps lengths along the surface. Say which surfaces can be rubbed onto flat paper without the paper creasing or tearing, and how you would test one.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r20eng2.html">← 20·eng2 · which patterns can be cut from wood by mirroring and turning?</a><a href="r20math.html">20·math · what does one extra line or move reveal? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="f6fbed">Views by sliding straight onto the paper are <b>multiview orthographic projection</b>; the two layouts are <b>first-angle</b> and <b>third-angle projection</b>, told apart by a symbol of a cut-off cone. Hidden edges are <b>hidden lines</b>; a cut view is a <b>section</b>, its lines <b>hatching</b>; a view square to a slanted face is an <b>auxiliary view</b>. Sizes on a drawing are <b>dimensions</b>; a chain is <b>chain dimensioning</b>, sizes from one edge <b>baseline</b> or <b>datum dimensioning</b>, and the limits are <b>tolerances</b>. The whole subject is <b>descriptive geometry</b>. The floor plan, <b>site plan</b> and <b>section</b> are <b>architectural drawings</b>; reading them is <b>print reading</b>. The weld sign follows <b>AWS A2.4</b> in America and <b>ISO 2553</b> elsewhere; the corner weld is a <b>fillet weld</b>, the flag a <b>field weld</b> symbol, the circle <b>weld all around</b>, the fork the <b>tail</b>. The curved leg is a <b>cabriole leg</b>, with a <b>club foot</b> or <b>paw foot</b>. Drawing on three axes is <b>axonometric projection</b>: <b>isometric</b> with all three scales equal, <b>dimetric</b> with two, and <b>oblique</b> with the front true, <b>cavalier</b> at full depth and <b>cabinet</b> at half. Shadows in drawings are <b>sciography</b>. A picture that looks right from one point is an <b>anamorphosis</b>; the eye point is the <b>station point</b>, the pane the <b>picture plane</b>; the camera’s sliding lens is <b>perspective control</b>, and lines that spread as they go back are <b>reverse perspective</b>. Copies by rubbing are <b>brass rubbing</b>, <b>stone rubbing</b> and, in art, <b>frottage</b>; prints pressed from an inked fish are <b>gyotaku</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="fbf4c3">Gaspard Monge taught descriptive geometry in Paris from 1795 and published it in 1799. William Farish set out isometric drawing in 1822. Filippo Brunelleschi showed a perspective picture of a building around 1415, and Leon Battista Alberti wrote the method down in 1435; Leonardo da Vinci left a stretched sketch of an eye around 1485, among the earliest anamorphoses. Max Ernst made frottage an art in 1925. Cabriole legs spread in English furniture in the early 1700s. The American welding sign is set out by the American Welding Society, the international one by ISO.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

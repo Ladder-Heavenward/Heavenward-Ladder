@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>18·meas · How Does a Machine Know Where It Is?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r18eng.html">← 18·eng how does a drafter draw curves with fixed tools?</a><a href="r18strc2.html">next: 18·strc2 how do you find the force in any bar of a truss? →</a></p>
+  <div class="tags"><span class="tag meas">18·meas · measuring instruments</span></div>
+  <h1>How Does a Machine Know Where It Is?</h1>
+  <p data-pid="b6dee7">How does a machine know where it is? A printer head, a gas line, a robot’s range finder, a road check, a phone looking for its key tag, a depth camera and a car’s wheels each need a position, a distance or a speed, and none of them can look. They count pulses, let a push move something, look along similar triangles, time a signal there and back, and read how late a flicker returns. This page builds each reading with rung 18’s distances and similar triangles, 5j’s ratios and 13m8’s rule for how errors spread through a quotient.</p>
+  <p class="gesture" data-pid="f9aaca">For each instrument, write what it actually senses: a count, a height, a place on a row of cells, a time, a share of a cycle. Then write the length or speed wanted as a formula in that reading, and take its slope or its relative error to see how a small slip in the reading moves the answer.</p>
+</header>
+
+<section class="class step" data-step="18meas1">
+  <h2 class="sthead"><span class="stno">18meas1</span>Two Tracks a Quarter Apart</h2>
+  <p data-pid="f281ac">Randy’s printer moves its head along a clear strip printed with fine dark bars, all the same width, with gaps of the same width between them. A light shines through the strip onto two detectors under the head. Each reads 1 when light passes and 0 when a bar blocks it, and the two are set a quarter of a bar-and-gap apart.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>head moving</th><th>states of the two detectors, in turn</th></tr>
+    <tr><th>right</th><td>00, 10, 11, 01, 00, …</td></tr>
+    <tr><th>left</th><td>00, 01, 11, 10, 00, …</td></tr>
+  </table></div>
+  <p data-pid="83f96a">From here on, a <i>quarter-offset pair</i> is two tracks of one repeating pattern read a quarter of a cycle apart. One track alone cannot tell direction: a step right and a step left make the same change from 0 to 1. With two, the next state tells: from 10, moving right gives 11 and moving left gives 00. A counter adds 1 for each step along the first list and takes away 1 for each step along the second, so it gains four counts for each bar and gap.</p>
+  <p data-pid="e66a40">Quarter-offset technique: <b>two tracks of a repeating pattern read a quarter cycle apart pass through four states in an order that reverses with direction, so counting each change up or down by which state comes next tracks position and direction at four counts a cycle; both tracks changing at once means a state was missed.</b> A shaft does the same with a disc of bars. A count only says how far from where counting started, so a third track marks one place per turn, or a disc gives each position its own code, best one in which neighbours differ in one track (9comp4). A turning coil can instead give two readings that go as the cosine and sine of the shaft’s angle; reading those waits for rung 21.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·meas.1.1</span><span class="ph understand">understand</span>How do two tracks read a quarter cycle apart give both position and direction, and what does it mean when both change at once?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18meas2">
+  <h2 class="sthead"><span class="stno">18meas2</span>Turning a Push Into a Distance</h2>
+  <p data-pid="8d1d8f">Evita checks the gas pressure at her cooker’s inlet with a glass U-tube part filled with water: one arm open to the room, the other joined to the gas line. The water stands 204 mm higher in the open arm. The extra column has weight ρ × (its volume) × g, and over its cross-section that is a pressure ρgh.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the U-tube">
+\Delta p = \rho\,g\,h @@ weight of the extra column over its area
+1000 \times 9.81 \times 0.204 @@ kg/m³, m/s², m
+\htmlClass{new}{\approx 2000 \text{ Pa} = 2.0 \text{ kPa}} @@ above the room’s pressure
+  </pre>
+  <p data-pid="0707c8">Her dial gauge has no liquid. Inside, a flattened tube bent into an arc, closed at its tip, tries to straighten as the pressure in it rises; the tip moves a little, in step with the pressure over the gauge’s range, and a small gear turns that into a needle’s sweep. She reads the dial at two pressures she also reads on the U-tube, and the line through those two points (18c2) turns any dial reading into kPa. From here on, a <i>push-to-movement sensor</i> turns a pressure or force into a small movement that a second reading measures.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>sensor</th><th>what moves</th><th>what is read</th></tr>
+    <tr><th>U-tube</th><td>a liquid column</td><td>the height difference h</td></tr>
+    <tr><th>curved-tube gauge</th><td>the tube’s tip</td><td>a needle on a dial</td></tr>
+    <tr><th>strain block</th><td>a metal block stretches by millionths</td><td>the resistance of fine wire glued to it</td></tr>
+    <tr><th>sliding-core coil</th><td>an iron core between two coils</td><td>the difference of the two coils’ outputs, signed by side</td></tr>
+  </table></div>
+  <p data-pid="c9425e">Push-to-movement technique: <b>a pressure or force is read by letting it move something whose movement is in step with it, a liquid column by Δp = ρgh, a tube’s tip, a stretched block or a sliding core, and reading the movement; the step is set by checking against readings known another way, and only the stretch where the movement stays in step is used.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·meas.2.1</span><span class="ph understand">understand</span>How does a liquid column turn a pressure into a length, and why must a dial gauge be checked against readings known another way?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18meas3">
+  <h2 class="sthead"><span class="stno">18meas3</span>Range From Where a Spot Lands</h2>
+  <p data-pid="8ebaff">Mike’s robot mower measures the distance to a fence with a laser beam and a small camera beside it. The beam runs straight ahead from a point b = 50 mm to the side of the camera’s lens, parallel to the lens’s axis; behind the lens, at f = 20 mm, sits a row of light cells. The spot on the fence, z ahead, lands on the row at x from the axis.</p>
+  <pre class="lines" data-k="ember" data-label="this page: range from the spot’s place">
+\tfrac{x}{f} = \tfrac{b}{z} @@ two triangles with the same angles at the lens (18f7)
+z = \tfrac{f\,b}{x} @@ 
+\htmlClass{new}{x = 2 \text{ mm}:\ z = \tfrac{20 \times 50}{2} = 500 \text{ mm}} @@ 
+  </pre>
+  <p data-pid="303510">The cells are 0.01 mm apart, so x is known to about that. How far does z move for one cell?</p>
+  <pre class="lines" data-k="ember" data-label="this page: the step in range for one cell">
+\tfrac{dz}{dx} = -\tfrac{f b}{x^2} = -\tfrac{z^2}{f b} @@ the slope of 1/x (13a6)
+\Delta z \approx \tfrac{z^2}{f b}\,\Delta x @@ the nearby line (13k4)
+z = 500:\ \tfrac{250\,000}{1000} \times 0.01 = 2.5 \text{ mm} @@ 
+\htmlClass{new}{z = 1000:\ \Delta z \approx 10 \text{ mm}} @@ twice as far, four times as coarse
+  </pre>
+  <p data-pid="1d4872">Spot-place technique: <b>a beam and a lens set a baseline b apart see a spot at range z land at fb/z from the axis, by similar triangles; one step in that place is a range step of about z²/(fb), so the reading coarsens as the square of the range, and a longer baseline or lens distance buys precision back.</b> The price of a long baseline is a wider sensor and a near region where the spot falls off the row.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·meas.3.1</span><span class="ph understand">understand</span>Why does a range sensor that reads where a spot lands lose precision as the square of the range, and what two lengths in its build buy precision back?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18meas4">
+  <h2 class="sthead"><span class="stno">18meas4</span>Speed Between Two Marks</h2>
+  <p data-pid="140dcd">Terry checks speeds on a country road by hand: he starts a stopwatch as a car passes one painted mark and stops it at a second mark 100 m on. Jean’s road authority checks the same road with plate-reading cameras at two bridges 2 km apart. A car at 100 km/h takes 3.6 s between Terry’s marks and 72 s between Jean’s bridges.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one speed, two baselines">
+v = \tfrac{d}{t} @@ 
+\tfrac{100 \text{ m}}{3.6 \text{ s}} = \tfrac{2000 \text{ m}}{72 \text{ s}} \approx 27.8 \text{ m/s} @@ both: 100 km/h (13n3)
+  </pre>
+  <p data-pid="a0dbf0">A hand on a stopwatch slips by about 0.2 s, and a measured distance by about 0.5 m in 100 m. Give both checks the same timing slip to see what the baseline alone does.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the error in each">
+\tfrac{\Delta v}{v} \approx \tfrac{\Delta d}{d} + \tfrac{\Delta t}{t} @@ relative errors through a quotient (13m8)
+\tfrac{0.5}{100} + \tfrac{0.2}{3.6} \approx 0.005 + 0.056 @@ 100 m
+\approx 6\%:\ \pm 6 \text{ km/h} @@ 
+\tfrac{1}{2000} + \tfrac{0.2}{72} \approx 0.0005 + 0.0028 @@ 2 km, the same slip in time
+\htmlClass{new}{\approx 0.3\%:\ \pm 0.3 \text{ km/h}} @@ 
+  </pre>
+  <p data-pid="cab340">Timed-baseline technique: <b>speed over a baseline is distance over time, and its relative error is about the distance’s relative error plus the time’s; a fixed timing slip is a smaller share of a longer time, so a longer baseline narrows the error, and a reading counts only when the speed less its error still passes the limit.</b> The speed found is an average, and by 14c3 a car whose average over the stretch is v went at exactly v at some moment in it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·meas.4.1</span><span class="ph understand">understand</span>How do the errors in distance and time carry into a speed measured over a baseline, and why does a longer baseline narrow the error?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18meas5">
+  <h2 class="sthead"><span class="stno">18meas5</span>Two Clocks That Never Agree</h2>
+  <p data-pid="e1def4">Claire’s phone finds her key tag by radio. Radio covers about 0.3 m in a nanosecond, so a range good to 0.1 m needs times good to a third of a nanosecond. The phone’s clock and the tag’s are not set together, and each runs a little fast or slow, by up to some parts in a hundred thousand.</p>
+  <p data-pid="de0d11">The plainest exchange: the phone sends, the tag waits a reply time and answers, and the phone halves its round time less the reply. Each interval is read on one clock, so the clocks’ settings drop out. Their rates do not. Let the phone’s clock read k_A times true time and the tag’s k_B, with F the flight time and p the true reply time.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one round">
+R = k_A(2F + p),\ \ P = k_B\,p @@ phone’s round, tag’s reply
+\tfrac{R - P}{2} = k_A F + \tfrac{(k_A - k_B)\,p}{2} @@ 
+p = 1 \text{ ms},\ k_A - k_B = 2 \times 10^{-5} @@ 
+\htmlClass{new}{\text{error} \approx 10 \text{ ns}:\ 3 \text{ m}} @@ the reply time ruins it
+  </pre>
+  <p data-pid="64d54c">Add a third message: after the tag answers, the phone answers back, and the tag times that second round. Four readings come out, two on each clock.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three messages">
+R_1 = k_A(2F + p_1),\ \ P_1 = k_B\,p_1 @@ first round, by phone and tag
+R_2 = k_B(2F + p_2),\ \ P_2 = k_A\,p_2 @@ second round, by tag and phone
+R_1R_2 - P_1P_2 = k_Ak_B\,2F(2F + p_1 + p_2) @@ multiply out; the p₁p₂ terms cancel
+R_1 + R_2 + P_1 + P_2 = (k_A + k_B)(2F + p_1 + p_2) @@ 
+\htmlClass{new}{\tfrac{R_1R_2 - P_1P_2}{R_1 + R_2 + P_1 + P_2} = F \cdot \tfrac{2k_Ak_B}{k_A + k_B}} @@ divide
+  </pre>
+  <p data-pid="1456bb">Three-message technique: <b>a range read from timed exchanges needs no shared clock setting, since each interval is read on one clock; one round leaves an error of about the reply time times the clocks’ rate gap, over two, while three messages combined as (R₁R₂ − P₁P₂)/(R₁ + R₂ + P₁ + P₂) give the flight time scaled only by 2k_Ak_B/(k_A + k_B), which differs from 1 by parts in a hundred thousand.</b> The range is the flight time times the speed of light.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·meas.5.1</span><span class="ph understand">understand</span>Why does a clock’s setting drop out of a range read by timed exchanges, and why do three messages leave less error from clock rates than one round?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18meas6">
+  <h2 class="sthead"><span class="stno">18meas6</span>Depth From a Flicker’s Lag</h2>
+  <p data-pid="b51e56">Joy’s phone unlocks by reading the depth of her face. A lamp beside its camera flickers invisible light on and off f = 20 million times a second, and each pixel reads how late the flicker comes back. Light out to a point d away and back takes 2d/c, with c = 3 × 10⁸ m/s.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the lag as a share of a cycle">
+\text{share} = \tfrac{2d}{c} \times f @@ the lag over one cycle’s time 1/f
+d = 0.3 \text{ m}:\ \tfrac{0.6 \times 2 \times 10^7}{3 \times 10^8} = 0.04 @@ 
+d = \tfrac{c}{2f} \times \text{share} @@ run backwards
+\htmlClass{new}{\tfrac{c}{2f} = 7.5 \text{ m}} @@ a share of 1 is a whole cycle: the wrap
+  </pre>
+  <p data-pid="cf65d2">Each pixel reads the share with two buckets. While the lamp is on for half a cycle, T/2, the first bucket collects light; while it is off, the second does. A return late by τ, less than T/2, puts its first T/2 − τ in the first bucket and its last τ in the second. A third reading with the lamp dark is taken away from both, to remove daylight.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two buckets">
+Q_1 \propto \tfrac{T}{2} - \tau,\ \ Q_2 \propto \tau @@ 
+\tau = \tfrac{T}{2}\cdot\tfrac{Q_2}{Q_1 + Q_2} @@ the late share falls in the second bucket
+\htmlClass{new}{d = \tfrac{c\,\tau}{2}} @@ 
+  </pre>
+  <p data-pid="0fd50b">Flicker-lag technique: <b>light a scene with a flicker of frequency f and read each pixel’s depth from the lag of the returning flicker as a share of a cycle, d = (c/2f) × share; depths that differ by c/2f give the same reading, so the range wraps round there, and buckets that split each returning pulse by time measure the share.</b> With a smooth flicker the share is read from four buckets as an angle, which waits for rung 21’s sine and cosine; two frequencies with different wraps, used together, push the wrap far out.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·meas.6.1</span><span class="ph understand">understand</span>How is a pixel’s depth read from the lag of a returning flicker, and why does the reading wrap round at a certain range?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18meas7">
+  <h2 class="sthead"><span class="stno">18meas7</span>A Soft Tyre Turns Faster</h2>
+  <p data-pid="5b23a0">Claire’s car warns her of a soft tyre with no gauge in the wheel. A tyre low on air squats, its rolling radius shrinks, and it covers less road per turn; at one road speed it turns faster than the other three. The car already counts each wheel’s turns for its brakes, with a toothed ring and a sensor, as in footing 1.</p>
+  <p data-pid="26e409">Road per turn is in step with rolling radius: a circle scaled by a factor has every chord sum, and so its length, scaled by that factor (18i4). Over the same stretch of road, turns times road per turn is the same for every wheel.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one wheel a little soft">
+\tfrac{n_{\text{soft}}}{n_{\text{firm}}} = \tfrac{r_{\text{firm}}}{r_{\text{soft}}} @@ inverse proportion (5j3)
+r_{\text{soft}} = 0.99\,r_{\text{firm}} @@ a radius 1% smaller
+\htmlClass{new}{\tfrac{1}{0.99} \approx 1.0101} @@ the soft wheel turns about 1% more
+  </pre>
+  <p data-pid="c0d1a2">On a bend the outer wheels cover more road, which would look like soft inner tyres. So the car compares diagonal sums: front left plus rear right against front right plus rear left. Each sum holds one inner and one outer wheel, so a bend adds about equally to both, while one soft tyre raises one sum alone. The car averages over minutes of steady driving before it warns.</p>
+  <p data-pid="9406db">Turn-count technique: <b>a wheel’s turns over a stretch of road go inversely as its rolling radius, so a soft tyre shows as a wheel turning faster than the rest; comparing the two diagonal sums of turns cancels bends, but four tyres going soft together raise both sums alike and show nothing.</b> That is why many cars instead carry a sensor inside each wheel that reads its pressure and sends it by radio.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·meas.7.1</span><span class="ph understand">understand</span>Why does a soft tyre make its wheel turn faster, and why does comparing diagonal sums of wheel turns cancel bends but miss tyres that go soft together?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18meas8">
+  <h2 class="sthead"><span class="stno">18meas8</span>Moves to Watch Out For</h2>
+  <p data-pid="27fb4c">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{one track counts direction}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a step forward and a step back make the same change on one track; two a quarter apart tell them apart (18meas1)
+\Delta p = \rho g \times \text{tube length}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only the height between the two water surfaces counts (18meas2)
+\text{double the range, double the step}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the step grows as the square of the range: four times (18meas3)
+\text{shorter baseline, smaller error}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a fixed timing slip is a larger share of a shorter time (18meas4)
+\text{flight} = \tfrac{R - P}{2} \text{ is exact}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it carries the reply time times the clocks’ rate gap, over two (18meas5)
+\text{a reading of } d \text{ means the point is at } d\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it may be d plus any whole number of wrap distances (18meas6)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·meas.8.1</span><span class="ph understand">understand</span>Which move above expects a shorter baseline to give a smaller error, and what does the relative error of a quotient say instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">18·meas.9.1</span><span class="tagq">do</span>Choose a baseline and a lens distance for a spot-place range sensor that must read out to a far limit of your choice with a range step of your choice, and check the step at that far limit.</div>
+  <div class="chq"><span class="chid">18·meas.9.2</span><span class="tagq">make</span>Make a table of the four quarter-offset states and a rule a small counter could follow to add or take away one at each change, and say what it should do when both tracks change at once.</div>
+  <div class="chq"><span class="chid">18·meas.9.3</span><span class="tagq">converse</span>Timed exchanges cancel the clocks’ settings. Decide whether a range can be read from signals that only go one way, between clocks that are not set together, and say what else would be needed.</div>
+  <div class="chq"><span class="chid">18·meas.9.4</span><span class="tagq">edge</span>Say what a flicker-lag camera reports for a surface exactly one wrap distance away, and how two flicker frequencies tell it from a surface close by.</div>
+  <div class="chq"><span class="chid">18·meas.9.5</span><span class="tagq">open</span>Comparing wheel turns misses tyres that go soft together. Say what other reading the wheels give while driving that might reveal it, and what would have to be shown before a car relied on it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r18eng.html">← 18·eng · how does a drafter draw curves with fixed tools?</a><a href="r18strc2.html">18·strc2 · how do you find the force in any bar of a truss? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="35c061">The quarter-offset pair is <b>quadrature</b> output, the strip or disc an <b>incremental encoder</b> (linear or <b>rotary encoder</b>), the once-a-turn track the <b>index</b>, and a disc with its own code at each place an <b>absolute encoder</b> using <b>Gray code</b>. The turning coil is a <b>resolver</b>. The U-tube is a <b>manometer</b>, ρgh the <b>hydrostatic pressure</b>, the curved-tube gauge a <b>Bourdon tube</b> gauge, the strain block a <b>load cell</b> with <b>strain gauges</b>, and the sliding-core coil a <b>linear variable differential transformer</b> (LVDT). The spot-place sensor is a <b>triangulation sensor</b> (laser triangulation). The timed baseline is <b>average speed enforcement</b>, and the hand-timed version <b>VASCAR</b>. The three messages are <b>symmetrical double-sided two-way ranging</b>, the one round <b>single-sided two-way ranging</b>, done over <b>ultra-wideband</b> radio; the clocks’ rate gap is <b>clock drift</b>. The flicker-lag camera is a <b>time-of-flight camera</b>, the two-bucket kind a <b>pulsed</b> one and the smooth-flicker kind a <b>continuous-wave</b> one reading <b>phase</b>; the wrap is its <b>ambiguity distance</b>. Reading a soft tyre from wheel speeds is <b>indirect TPMS</b>, and a sensor in each wheel <b>direct TPMS</b>, both kinds of <b>tire-pressure monitoring system</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="d7b13c">Eugène Bourdon patented his tube gauge in 1849. Edward Simmons and Arthur Ruge made the bonded wire strain gauge in 1938. Frank Gray patented his code in 1953, filed in 1947. Arthur Marshall devised VASCAR in the 1960s, and average speed cameras came into use on British roads in the late 1990s. Rainer Hach proposed symmetrical double-sided ranging in 2005, and Dries Neirynck, Eric Luk and Michael McLaughlin gave the three-message formula for unequal replies in 2016. Time-of-flight depth cameras for general use appeared in the early 2000s. Tyre-pressure warning came on cars in the 1980s, and United States law required it on new light vehicles from 2007.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>21·math6 · What Do Circles Know About a Triangle?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r21math5.html">← 21·math5 how do slices give a volume?</a><a href="r21math7.html">next: 21·math7 what shapes do named curves and turning machines make? →</a></p>
+  <div class="tags"><span class="tag math">21·math6 · mathematics</span></div>
+  <h1>What Do Circles Know About a Triangle?</h1>
+  <p data-pid="66cbf7">What do circles know about a triangle? 21q proved that angles standing on one arc are equal, and 18h2 that the two touching lengths from a point to a circle are equal. This page turns those two facts into tools. It says which four-sided figures hold a circle touching every side, finds one point on the circle through a triangle’s corners that is equally far from four others, relates the sides and diagonals of four points on a circle, finds the length of any line from a corner, mirrors lines in the bisectors, builds new triangles from old, bounds one triangle size by another, and ends with short proofs to practise.</p>
+  <p class="gesture" data-pid="5ca2e5">Two moves carry the page. Equal touching lengths turn sums of sides into sums of short pieces that cancel. Equal angles on one arc turn a figure into similar triangles, whose ratios give lengths. When a length is wanted, look for the triangle whose angle you know and use the sine-ratio or cosine-side of 21h on it.</p>
+</header>
+
+<section class="class step" data-step="21math61">
+  <h2 class="sthead"><span class="stno">21math61</span>Four Sides Round a Circle</h2>
+  <p data-pid="8d8494">Terry builds a four-sided wooden frame to hold a round mirror that touches all four sides. His sides, in order round the frame, are 30, 50, 60 and 40 cm. From each corner the two touching lengths to the mirror are equal (18h2), as 18math56 used for a triangle.</p>
+  <pre class="lines" data-k="ember" data-label="this page: touching lengths">
+AB = w + x,\ BC = x + y @@ two touching lengths each
+CD = y + z,\ DA = z + w @@ 
+\htmlClass{new}{AB + CD = w + x + y + z = BC + DA} @@ 
+30 + 60 = 90 = 50 + 40 @@ Terry’s frame passes
+  </pre>
+  <p data-pid="17cd90">Four-sides technique: <b>a convex four-sided figure holds a circle touching all four sides exactly when the two pairs of opposite sides have equal sums.</b> The forward way is the lines above. For the way back, suppose AB + CD = BC + DA. The bisectors at A and B meet at a point equally far from the lines DA, AB and BC (18d5), so a circle touches those three sides.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the way back">
+CD^\prime \text{ touching},\ D^\prime \text{ on line } AD @@ the other touching line from C (18h2)
+AB + CD^\prime = BC + AD^\prime @@ the forward way, for ABCD′
+CD - CD^\prime = AD - AD^\prime = \pm DD^\prime @@ subtract from what was supposed
+\htmlClass{new}{D^\prime = D} @@ else triangle CDD′ is flat (18b3)
+  </pre>
+  <p data-pid="d478af">A side that is one length the difference of the other two lies along them, so D′ is on line CD as well as line AD, and that is the point D. So CD touches the circle too.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·math6.1.1</span><span class="ph understand">understand</span>When does a four-sided figure hold a circle touching all its sides, and how do equal touching lengths prove it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21math62">
+  <h2 class="sthead"><span class="stno">21math62</span>The Middle of the Far Arc</h2>
+  <p data-pid="0f1888">Sarah’s garden is a triangle ABC with a round fence through its three corners and a round pond touching its three sides, centre I. The path from A that halves the angle at A runs through I and meets the round fence again at M, the middle of the arc BC away from A. She finds M is as far from I as from B and from C.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why M is equally far">
+\angle MBC = \angle MAC = \tfrac{A}{2} @@ same-arc (21q2)
+\angle IBM = \tfrac{B}{2} + \tfrac{A}{2} @@ BI halves the angle at B
+\angle BIM = \angle IAB + \angle IBA = \tfrac{A}{2} + \tfrac{B}{2} @@ the outer angle of ABI (18f)
+\htmlClass{new}{MI = MB = MC} @@ equal-sides-equal-angles (18f); equal rim angles, equal chords (21h3)
+  </pre>
+  <p data-pid="04c452">From here on, the <i>outside centre</i> beyond BC is the point I′ where the bisector at A meets the lines halving the outer angles at B and C; it is equally far from all three side lines, the centre of the circle outside the triangle that touches BC and the other two side lines (18math56). Far-arc technique: <b>the line halving a triangle’s angle at one corner meets the circle through the corners at the middle of the far arc, and that point is equally far from the other two corners, from the centre of the circle inside, and from the outside centre beyond that arc.</b> The inner and outer bisectors at B are square to each other, so B and C both see II′ at a right angle (18f), and the circle on II′ has its centre on line AI and on BC’s bisector: at M.</p>
+  <pre class="lines" data-k="ember" data-label="this page: centre to centre">
+IA \cdot IM = R^2 - OI^2 @@ same-product (18h2), I inside
+IA = \tfrac{r}{\sin(A/2)},\ \ IM = MB = 2R\sin\tfrac{A}{2} @@ next-and-facing (21b5); sine-ratio (21h3)
+\htmlClass{new}{OI^2 = R^2 - 2Rr} @@ 
+3, 4, 5:\ R = 2.5,\ r = 1,\ OI^2 = 1.25 @@ O = (1.5, 2), I = (1, 1)
+  </pre>
+  <p data-pid="0c1f57">A second use: carry each side on past each corner by the length of the side across from that corner. The touching length from A is s − a, with s half the perimeter (18math55), so each of the six new points is s along a side line from a touch point, and √(r² + s²) from I: all six lie on one circle about I. Four more results come from circles of this kind and are reported here: lines from the corners to the centres of the circles through O and two corners meet; for a point D on BC, the two circles touching AD, BC and the round fence have centres in line with I; for a line touching the circle inside, the side lengths times the corners’ distances to it, signed, add to twice the area; and the circles through each corner, its mirror image in the opposite side, and O, share a point.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·math6.2.1</span><span class="ph understand">understand</span>Which points are equally far from the middle of the far arc, and how does that give the distance between the centres of the circle inside and the circle through the corners?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21math63">
+  <h2 class="sthead"><span class="stno">21math63</span>Four Points on a Circle</h2>
+  <p data-pid="39b82c">Joy sets four lamp posts on a round path at the corners of a rectangle 3 m by 4 m. Each diagonal is a diameter, 5 m. The product of the diagonals, 25, is the sum of the products of opposite sides, 9 + 16. That is no accident of rectangles.</p>
+  <p data-pid="f482c4">Four-point technique: <b>for four points A, B, C, D in that order round a circle, AC · BD = AB · CD + AD · BC: the product of the diagonals is the sum of the products of the opposite sides.</b> The proof picks one extra point K on AC so that two pairs of similar triangles appear.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the proof">
+K \text{ on } AC:\ \angle ABK = \angle DBC @@ choose K
+\angle BAK = \angle BAC = \angle BDC @@ same-arc (21q2), on BC
+AK = \tfrac{AB \cdot CD}{BD} @@ ABK and DBC similar (18f7)
+\angle KBC = \angle ABD,\ \ \angle BCK = \angle BDA @@ add ∠KBD; same-arc on AB
+KC = \tfrac{AD \cdot BC}{BD} @@ KBC and ABD similar (18f7)
+\htmlClass{new}{AC \cdot BD = AB \cdot CD + AD \cdot BC} @@ AC = AK + KC
+  </pre>
+  <p data-pid="2b0344">For a rectangle it is the right-triangle rule (18a4). With AC a diameter of length 1, the four sides are sines and cosines of two angles and BD is the sine of their sum, so it gives the sum formula of 21d3; and with A, B, C an equal-sided triangle it is 20math5’s pond.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·math6.3.1</span><span class="ph understand">understand</span>What does the four-point technique say about four points in order on a circle, and which pairs of similar triangles prove it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21math64">
+  <h2 class="sthead"><span class="stno">21math64</span>A Line From a Corner</h2>
+  <p data-pid="722d05">Mike’s triangular plot has BC = 8 m, CA = 7 m and AB = 5 m. He lays a pipe from corner A to the point D on BC with BD = 3 m and DC = 5 m. How long is the pipe? Write a = BC, b = CA, c = AB, m = BD, n = DC, d = AD, and θ for the angle at D in triangle ABD.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the pipe">
+c^2 = m^2 + d^2 - 2md\cos\theta @@ cosine-side (21h2)
+b^2 = n^2 + d^2 + 2nd\cos\theta @@ the angle π − θ (21e4)
+nc^2 + mb^2 = (m + n)(mn + d^2) @@ times n and times m, add
+\htmlClass{new}{b^2 m + c^2 n = a(d^2 + mn)} @@ 
+49 \cdot 3 + 25 \cdot 5 = 8(d^2 + 15):\ d = \sqrt{19} @@ about 4.36 m
+  </pre>
+  <p data-pid="f93352">Corner-line technique: <b>a line from corner A to a point D of BC, with BD = m and DC = n, has length d with b²m + c²n = a(d² + mn).</b> The cos θ cancels because the two angles at D make a half turn.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two lines worth knowing">
+m = n = \tfrac a2:\ \ d^2 = \tfrac{2b^2 + 2c^2 - a^2}{4} @@ to the middle of BC
+m = \tfrac{ac}{b + c},\ n = \tfrac{ab}{b + c} @@ bisector ratio (18math52)
+\htmlClass{new}{d^2 = bc\Big(1 - \tfrac{a^2}{(b + c)^2}\Big)} @@ the angle bisector
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·math6.4.1</span><span class="ph understand">understand</span>What does the corner-line technique say, and why does the angle at the foot of the line drop out?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21math65">
+  <h2 class="sthead"><span class="stno">21math65</span>Lines Mirrored in the Bisectors</h2>
+  <p data-pid="3ec66f">Evita hangs a lamp P inside a triangular room ABC. From each corner she draws the line to the lamp, and then its mirror image in the line halving that corner’s angle. The three mirrored lines meet at one point. At corner A, let the line to P make angle x₁ with AB and y₁ with AC, and likewise x₂, y₂ at B and x₃, y₃ at C, going round.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the sine form">
+\tfrac{BD}{DC} = \tfrac{\text{area } ABD}{\text{area } ADC} = \tfrac{c\sin x_1}{b\sin y_1} @@ one height; sine-area (21h1)
+\textstyle\prod \tfrac{BD}{DC} = \tfrac{\sin x_1 \sin x_2 \sin x_3}{\sin y_1 \sin y_2 \sin y_3} @@ the sides cancel
+\text{meet} \iff \text{that quotient} = 1 @@ product technique (18math53)
+\htmlClass{new}{\text{mirror: } x \leftrightarrow y,\ \text{quotient } \tfrac11 = 1} @@ so the mirrored lines meet
+  </pre>
+  <p data-pid="fe0fd6">Mirror technique: <b>mirror each line from a corner through a point in the line halving that corner’s angle; if the first three lines meet, the mirrored three meet too, because the sine form of the product technique turns into its reciprocal.</b> The mirror of the line to the middle of a side cuts that side in the ratio c² : b², so the mirrored lines of the three medians meet at the point with corner weights (a² : b² : c²) (18math54).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the point nearest all three sides">
+ax + by + cz = 2 \cdot \text{area} @@ three triangles from P (20math3)
+(ax + by + cz)^2 \le (a^2 + b^2 + c^2)(x^2 + y^2 + z^2) @@ dot-bound (18b1), in space (18a7)
+\text{least } x^2 + y^2 + z^2 \iff (x : y : z) = (a : b : c) @@ 
+\htmlClass{new}{\text{weights } (a^2 : b^2 : c^2)} @@ side distances times sides (18math54)
+  </pre>
+  <p data-pid="2e55cd">So the point whose squared distances to the sides add to least is the meeting point of the mirrored medians. A last pair is reported here: there is one point Ω inside with ∠ΩAB = ∠ΩBC = ∠ΩCA, and its mirror point has the equal angles the other way round; that shared angle ω obeys cot ω = cot A + cot B + cot C, and it is never more than π/6.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·math6.5.1</span><span class="ph understand">understand</span>Why do the mirror images of three lines that meet also meet, and which point has the least total of squared distances to the sides?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21math66">
+  <h2 class="sthead"><span class="stno">21math66</span>Triangles Built From a Triangle</h2>
+  <p data-pid="d56b6f">Randy stands at a point P in a triangular courtyard ABC and walks straight to each wall, marking the feet: D on BC, E on CA, F on AB. The three marks make a new triangle. Its side EF is AP times sin A, however P is placed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one side of the foot triangle">
+\angle AEP = \angle AFP = \tfrac{\pi}{2} @@ the walks are square to the walls
+E, F \text{ on the circle with diameter } AP @@ angle-in-a-semicircle (18f)
+EF \text{ faces the rim angle } A @@ in that circle
+\htmlClass{new}{EF = AP \sin A} @@ sine-ratio (21h3): chord = diameter × sine
+  </pre>
+  <p data-pid="6c71a9">From here on, the <i>foot triangle</i> of P is DEF. Foot-triangle technique: <b>drop square lines from a point to the three sides; the feet make a triangle whose side joining the feet on the two sides at a corner is the point’s distance to that corner times the sine of that corner’s angle.</b> Reported here: its area is |R² − OP²|/(4R²) times the triangle’s area. So the feet of a point on the circle through the corners lie on one line, and as P runs along a line through O, the circles through the feet all pass through one fixed point.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the medians as a triangle">
+\vec m_A = \tfrac12(B + C) - A,\ \ldots @@ each median as a displacement
+\vec m_A + \vec m_B + \vec m_C = 0 @@ they close up
+A = 0:\ [\vec m_A, \vec m_B] = [\tfrac12(u + v), \tfrac12 v - u] @@ [u, v] = u₁v₂ − u₂v₁ (18g4)
+\htmlClass{new}{= \tfrac34 [u, v]:\ \text{area} \times \tfrac34} @@ the median triangle
+  </pre>
+  <p data-pid="bcfa68">Other triangles are built the same way, by one rule used alike at each corner: the lines touching the circle through the corners at the corners make the touching triangle; the mirror images of the far-arc middles (21math62) in the sides make a third; and the meeting points of the mirrored lines of 21math65 give a fourth. A triangle built by one rule from each corner in turn is a central triangle, and its sides and area follow from sine-ratio and sine-area.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·math6.6.1</span><span class="ph understand">understand</span>What triangle do the feet of the square lines from a point make, and how long is each of its sides?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21math67">
+  <h2 class="sthead"><span class="stno">21math67</span>Bounds Between Triangle Sizes</h2>
+  <p data-pid="eca0bf">Jean’s plot is a right triangle with sides 3, 4 and 5 m. The squares of its sides add to 50, and four times √3 times its area is about 41.6. For an equal-sided plot the two are equal; for every other triangle the first is bigger.</p>
+  <pre class="lines" data-k="ember" data-label="this page: squares of sides against area">
+a^2 = b^2 + c^2 - 2bc\cos A @@ cosine-side (21h2)
+4\sqrt3 \cdot \text{area} = 2\sqrt3\,bc\sin A @@ sine-area (21h1)
+\Sigma a^2 - 4\sqrt3\,\text{area} = 2b^2 + 2c^2 - 4bc\cos\big(A - \tfrac{\pi}{3}\big) @@ difference (21e2)
+\htmlClass{new}{\ge 2(b - c)^2 \ge 0} @@ cos ≤ 1; equal: b = c, A = π/3
+  </pre>
+  <p data-pid="3e1237">Bound technique: <b>to bound one triangle size by another, write both through the same pieces, sides and sines or areas or distances, and finish with a square that is never below zero, a cosine at most 1, the triangle inequality or a number plus its reciprocal at least 2; the bound is reached exactly when the last step is an equality.</b> 21math62 gives one at once: OI² = R² − 2Rr ≥ 0, so R ≥ 2r, equal only when the two centres coincide, in the equal-sided triangle. For a point P inside, let p_a, p_b, p_c be its distances to BC, CA, AB, and P′ its mirror image in the bisector at A.</p>
+  <pre class="lines" data-k="ember" data-label="this page: corners against sides">
+\tfrac12 c\,p_b + \tfrac12 b\,p_c = \text{area } ABP^\prime C @@ P′ is p_b from AB, p_c from AC
+\le \tfrac12 \cdot AP \cdot a @@ B, C on two sides of line AP′
+PA \ge \tfrac ca p_b + \tfrac ba p_c,\ \text{and round} @@ the same at B and C
+\htmlClass{new}{PA + PB + PC \ge 2(p_a + p_b + p_c)} @@ c/b + b/c ≥ 2 (14h)
+  </pre>
+  <p data-pid="2bb788">The four-point technique has a bound for any four points: AC · BD ≤ AB · CD + AD · BC. Build K with ABK shaped like DBC wherever it falls; KBC is then shaped like ABD, by two sides in one ratio and the angle between equal; and AC ≤ AK + KC (18b2). Equality holds only when K is on AC, which is when the four points lie in order on one circle.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·math6.7.1</span><span class="ph understand">understand</span>How is one triangle size bounded by another, and how do you tell when the bound is reached?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21math68">
+  <h2 class="sthead"><span class="stno">21math68</span>Short Proofs to Practise</h2>
+  <p data-pid="56ea87">Mike checks a four-sided frame by measuring all four sides, both diagonals and the gap g between the middles of the two diagonals. The squares of the sides always add to the squares of the diagonals plus four times g². For a parallelogram the middles coincide (18g), and the sides’ squares add to the diagonals’.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the frame">
+\textstyle\sum_{\text{sides}} |X - Y|^2 - |A - C|^2 - |B - D|^2 @@ multiply out (18a4)
+= |A + C - B - D|^2 @@ the same terms
+= 4\,\big|\tfrac12(A + C) - \tfrac12(B + D)\big|^2 @@ the two middles (18g3)
+\htmlClass{new}{a^2 + b^2 + c^2 + d^2 = e^2 + f^2 + 4g^2} @@ 
+  </pre>
+  <p data-pid="412ae1">Practice technique: <b>a short statement about a figure is cracked by the one tool that sees all its parts at once: lengths of lines from corners by the corner-line technique, sums of squares by displacements, angles by arcs, order of sizes by the cosine-side and the falling cosine, and a figure with turned copies by turns.</b> The table pairs each statement with its tool.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>statement</th><th>tool</th></tr>
+    <tr><th>two sides equal, the larger angle between them faces the longer third side</th><td>cosine-side (21h2); cos falls on [0, π]</td></tr>
+    <tr><th>two equal angle bisectors make two sides equal</th><td>bisector length (21math64), and a clash if the sides differ</td></tr>
+    <tr><th>lines from the corners of a four-faced solid to the balance points of the opposite faces meet three quarters of the way along</th><td>(A + B + C + D)/4 (18a7)</td></tr>
+    <tr><th>from any point, the distances to the corners of an equal-sided triangle can be a triangle’s sides, flat only on the circle through the corners</th><td>the four-point bound (21math67)</td></tr>
+    <tr><th>the touching lines from each of two circles’ centres to the other circle cut chords of equal length on the circle round that centre</th><td>similar right triangles (18f7): each chord is 2r₁r₂/d</td></tr>
+    <tr><th>two squares sharing a corner: their centres and the middles of the joins of matching corners make a square</th><td>quarter turn (20math4)</td></tr>
+    <tr><th>rays from a point to a line: if neighbouring triangles have equal circles inside, so do triangles across every second ray</th><td>reported here</td></tr>
+  </table></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·math6.8.1</span><span class="ph understand">understand</span>How do you choose the tool for a short statement about a figure, and which tool proves the rule for a four-sided figure’s sides, diagonals and the gap between the diagonals’ middles?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21math69">
+  <h2 class="sthead"><span class="stno">21math69</span>Moves to Watch Out For</h2>
+  <p data-pid="2993bb">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{every four-sided figure holds a touching circle}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only when opposite sides have equal sums (21math61)
+MA = MB = MC = MI\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; M is equally far from B, C, I and the outside centre, not from A (21math62)
+AC \cdot BD = AB \cdot CD + AD \cdot BC \text{ always}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only for four points in order on a circle; otherwise the left side is less (21math67)
+\text{prove the four-point rule in coordinates}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but two pairs of similar triangles do it in six lines (21math63)
+\text{median} = \tfrac{b + c}{2}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; its square is (2b² + 2c² − a²)/4, from the corner-line technique (21math64)
+\text{the mirrored medians meet at the centroid}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; they meet at the point with weights (a² : b² : c²) (21math65)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·math6.9.1</span><span class="ph understand">understand</span>Which move above uses a rule for four points on a circle on any four points, and what does the rule become when the points are not on a circle?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">21·math6.10.1</span><span class="tagq">do</span>Find, from the three sides of a triangle, the length of the line from a corner to the middle of the opposite side and the length of the line halving that corner’s angle.</div>
+  <div class="chq"><span class="chid">21·math6.10.2</span><span class="tagq">make</span>Make a four-sided figure that holds a circle touching all four sides but whose corners do not lie on one circle, and then one that does both.</div>
+  <div class="chq"><span class="chid">21·math6.10.3</span><span class="tagq">converse</span>Four points have the product of the diagonals equal to the sum of the products of opposite sides. Must they lie in order on one circle? Give the reason.</div>
+  <div class="chq"><span class="chid">21·math6.10.4</span><span class="tagq">edge</span>Follow the foot triangle of a point as the point moves out onto the circle through the corners, and say what is left of the triangle there and why.</div>
+  <div class="chq"><span class="chid">21·math6.10.5</span><span class="tagq">open</span>Nobody knows whether a triangle exists whose sides, whose three lines from the corners to the middles of the opposite sides, and whose area are all whole numbers. Use the corner-line technique to search small cases, and say what a search can settle and what it cannot.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r21math5.html">← 21·math5 · how do slices give a volume?</a><a href="r21math7.html">21·math7 · what shapes do named curves and turning machines make? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="b98a96">A four-sided figure holding a touching circle is a <b>tangential quadrilateral</b>, and the four-sides technique is <b>Pitot’s</b> result. The far-arc technique is the <b>incenter and excenter</b> result, also the <b>trillium</b> result; the outside centre is an <b>excenter</b> and its circle an <b>excircle</b>. OI² = R² − 2Rr is <b>Euler’s</b> formula, and the six points lie on the <b>Conway circle</b>. The four reported results are <b>Kosnita’s</b>, <b>Thébault’s</b> third problem (also <b>Sawayama’s</b>), <b>Harcourt’s</b> and <b>Musselman’s</b>. The four-point technique is <b>Ptolemy’s</b> relation and its bound <b>Ptolemy’s inequality</b>; the corner-line technique is <b>Stewart’s</b>, a line from a corner a <b>cevian</b>, and the median length <b>Apollonius’s</b>. Mirrored lines are <b>isogonal</b> lines and their meeting point the <b>isogonal conjugate</b>; the mirrored median is a <b>symmedian</b>, meeting at the <b>symmedian</b> or <b>Lemoine point</b>; Ω and its mirror are the <b>Brocard points</b> and ω the <b>Brocard angle</b>. The foot triangle is the <b>pedal triangle</b>, its flat case the <b>Simson line</b>, and the fixed point <b>Griffiths’</b> result; the median triangle keeps its name, and the others are the <b>tangential</b>, <b>Fuhrmann</b> and <b>Brocard triangles</b>, all <b>central triangles</b>. The bounds are <b>Weitzenböck’s</b>, <b>Euler’s</b> R ≥ 2r and the <b>Erdős-Mordell</b> inequality. The practice statements are the <b>hinge</b> result, <b>Steiner-Lehmus</b>, <b>Commandino’s</b>, <b>Pompeiu’s</b>, the <b>eyeball</b> result, <b>Finsler-Hadwiger</b> and the <b>equal incircles</b> result, and Mike’s frame is <b>Euler’s quadrilateral</b> relation. A triangle with whole sides, medians and area is a <b>perfect triangle</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="03e22f">Ptolemy used the four-point relation in the Almagest, about 150, to build his table of chords. The hinge result is Euclid’s Elements I.24. Federico Commandino gave the solid’s balance point in 1565. Henri Pitot proved the forward way of the four-sides technique in 1725, and Jakob Steiner the way back in 1846. Matthew Stewart published the corner-line relation in 1746. Leonhard Euler found OI² in 1765, after William Chapple in 1746. C. L. Lehmus asked about equal bisectors in 1840 and Steiner answered. Émile Lemoine studied the symmedian point in 1873 and Henri Brocard his points in 1875, after August Crelle in 1816. Roland Weitzenböck gave his bound in 1919. Paul Erdős posed the corners against sides bound in 1935, and Louis Mordell and David Barrow proved it in 1937. Dimitrie Pompeiu gave his result in 1936. John Conway named the six-point circle. The equal incircles result was hung as a temple tablet puzzle in Japan in the 1800s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

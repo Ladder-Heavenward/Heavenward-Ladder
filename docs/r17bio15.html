@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·bio15 · Why Do Nerves and Memory Run on Logarithms?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17stat9.html">← 17·stat9 how fast does something spread through a network?</a><a href="r17bio16.html">next: 17·bio16 how do you read age from a slow change? →</a></p>
+  <div class="tags"><span class="tag bio">17·bio15 · biology</span></div>
+  <h1>Why Do Nerves and Memory Run on Logarithms?</h1>
+  <p data-pid="a8b1d3">Why do nerves and memory run on logarithms? The eye adds up light over a short time and a small patch, then stops adding. Flicker fuses at a rate that climbs by equal steps for equal factors of brightness. The chance of mistaking one thing for another falls as an exponential of how far apart they seem, and memories fade along curves that only the right log paper straightens. This page reads each of these with 17then1’s two straightenings and 17h’s logs: sums of light at threshold, flicker, sameness and sorting, forgetting and practice, forgetting over a filled pause, chunks in a span, and the time to point at a target. Again and again, equal ratios behave as equal steps.</p>
+  <p class="gesture" data-pid="35735f">Plot the log of the response against the log of the stimulus, or against the stimulus itself, and see which paper makes a straight line: that says whether the law is a power or an exponential, and its slope gives the power or the rate. Where a law runs on a log, multiplying the stimulus by a fixed factor adds a fixed step to the response.</p>
+</header>
+
+<section class="class step" data-step="17bio151">
+  <h2 class="sthead"><span class="stno">17bio151</span>Light Too Brief to Add Up</h2>
+  <p data-pid="0583dc">Terry sits in a dark room and reports whether he saw a faint flash. A flash of 10 thousandths of a second needs a brightness of 50 units to be seen half the time; one of 20 needs 25; one of 100 needs 5. Past about a tenth of a second, a longer flash needs no less: 5 units still.</p>
+  <p data-pid="8fac0e">Up to that time, the eye adds the light up: what counts is brightness times time. On log-log paper, brightness times time fixed is a line of slope −1 (17then1); past the knee the line goes flat.</p>
+  <pre class="lines" data-k="ember" data-label="this page: threshold against flash length">
+50 \times 10 = 25 \times 20 = 5 \times 100 @@ brightness times time is fixed
+\ln I = \ln 500 - \ln t @@ slope −1 on log-log paper
+\htmlClass{new}{t \gt 100:\ \ I = 5} @@ past the knee, flat
+  </pre>
+  <p data-pid="ce6c22">The same holds for size. Up to a small patch, brightness times area is fixed, a slope of −1 against area; for somewhat bigger patches, brightness times the square root of area, a slope of −1/2; for big ones, flat. From here on, the <i>adding time</i> and the <i>adding area</i> are the knees where adding stops.</p>
+  <p data-pid="170471">Adding technique: <b>below its adding time and adding area, a sense organ responds to the product of strength and time, or of strength and area, so the threshold on log-log paper is a line of slope −1; past the knee the line bends to a shallower slope or goes flat, and the knee is read where the two lines meet.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·bio15.1.1</span><span class="ph understand">understand</span>What does the eye add up at threshold, how does it show on log-log paper, and how is the knee read?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17bio152">
+  <h2 class="sthead"><span class="stno">17bio152</span>Flicker That Fuses</h2>
+  <p data-pid="8d317b">Evita watches a lamp flash on and off, faster and faster, until it looks steady. When it fuses, it looks exactly as bright as a steady lamp with the same light averaged over time: on half the time at 100 units looks like 50.</p>
+  <p data-pid="8c7327">From here on, the <i>fusion rate</i> is the number of flashes a second at which flicker just vanishes. It is higher for a brighter lamp, and it climbs by an equal step for each tenfold of brightness: a straight line against the log of brightness.</p>
+  <pre class="lines" data-k="ember" data-label="this page: fusion rate against brightness">
+1 \to 30,\ \ 10 \to 42,\ \ 100 \to 54 \text{ per s} @@ brightness in units
+\text{each } \times 10 \text{ adds } 12 @@ equal factors, equal steps
+\htmlClass{new}{f = 30 + 12 \log_{10} I} @@ a line in the log (17h)
+  </pre>
+  <p data-pid="19696d">Flicker technique: <b>a flicker faster than the fusion rate looks like steady light of the same time-average; the fusion rate rises in a straight line with the log of the brightness, so each multiplying of brightness by a fixed factor adds a fixed number of flashes a second.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·bio15.2.1</span><span class="ph understand">understand</span>What does a flicker faster than the fusion rate look like, and how does the fusion rate change with brightness?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17bio153">
+  <h2 class="sthead"><span class="stno">17bio153</span>Sameness Falls Off With Distance</h2>
+  <p data-pid="d13620">Sarah trains her dog Gomez to come to a whistle of one pitch. He also comes, less often, to whistles of nearby pitches, and the further the pitch, the less he comes. Across many senses and animals, the falling-off has one shape.</p>
+  <p data-pid="a3d25b">From here on, the <i>mind-distance</i> between two things is a distance such that the chance of treating one as the other is e to the minus that distance. A table of how often things are confused then gives each distance as minus the log of the chance.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three whistles, how often confused">
+A\text{-}B:\ 0.37,\ \ B\text{-}C:\ 0.37,\ \ A\text{-}C:\ 0.135 @@ measured
+-\ln 0.37 \approx 1,\ \ -\ln 0.135 \approx 2 @@ mind-distances
+\htmlClass{new}{1 + 1 = 2} @@ the whistles lie on a line
+  </pre>
+  <p data-pid="6b661e">Had A and C been confused a quarter of the time, their distance would be about 1.4, less than 1 + 1, and the three would need a flat map, not a line. Building a whole map from a big table is rung 31’s work. Sameness technique: <b>the chance of treating one thing as another falls as e to the minus their mind-distance, so minus the log of each confusion rate gives a distance, and distances that add along a line place the things on a line; a kind is the region of things nearer its best example than any other kind’s.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·bio15.3.1</span><span class="ph understand">understand</span>How does the chance of confusing two things depend on their distance in the mind, and how are distances read from a table of confusions?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17bio154">
+  <h2 class="sthead"><span class="stno">17bio154</span>Sorting by Stored Examples</h2>
+  <p data-pid="702e89">Jean sorts small birds into two kinds by wing length. She has seen kind A with wings of 12, 13 and 19 cm, and kind B with 16 and 17 cm. A new bird has a wing of 15.5 cm. Which kind?</p>
+  <p data-pid="490806">From here on, an item’s <i>likeness</i> to a stored example is e to the minus their distance, as in footing 3. Add the likenesses to every stored example of each kind, and choose each kind in proportion to its sum.</p>
+  <pre class="lines" data-k="ember" data-label="this page: wing 15.5 cm, distance in cm">
+A:\ e^{-3.5} + e^{-2.5} + e^{-3.5} \approx 0.142 @@ likeness to kind A
+B:\ e^{-0.5} + e^{-1.5} \approx 0.830 @@ likeness to kind B
+\htmlClass{new}{\tfrac{0.830}{0.142 + 0.830} \approx 85\% \text{ B}} @@ chosen in proportion
+  </pre>
+  <p data-pid="8edee3">Judge by distance to each kind’s average member instead, and the answer flips: A’s average is 14.7 cm, 0.8 away, and B’s is 16.5, 1.0 away. A’s odd 19 cm bird pulls its average into an empty gap where no A has been seen. Stored-example technique: <b>score a new item’s likeness to every stored example as e to the minus a rate times the distance, add the scores for each kind, and choose each kind in proportion to its sum; this can disagree with judging by the nearest average when a kind’s examples are scattered.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·bio15.4.1</span><span class="ph understand">understand</span>How does sorting by stored examples score a new item, and when does it disagree with sorting by the nearest average member?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17bio155">
+  <h2 class="sthead"><span class="stno">17bio155</span>Which Paper Straightens Forgetting</h2>
+  <p data-pid="bdb348">Randy learns a list of words and is tested after 1, 2, 4 and 8 days: he keeps 0.60, 0.45, 0.34 and 0.25 of it. The curve falls fast, then slowly. That alone does not say exponential: a power falls fast then slowly too.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the change in ln kept">
+\text{per day: } -0.29,\ -0.14,\ -0.08 @@ semi-log: slope shrinks, not straight
+\text{per doubling of time: } -0.29,\ -0.28,\ -0.31 @@ log-log: nearly straight
+\htmlClass{new}{R \approx 0.6\,t^{-0.4}} @@ a power law (17then1)
+  </pre>
+  <p data-pid="fe8438">Practice runs the other way and the same test applies. The time Randy takes to solve a kind of puzzle falls with each try: 60, 48, 38 and 31 seconds at tries 1, 2, 4 and 8, the same factor for each doubling of tries, a straight line on log-log paper. Spreading reviews out over days, in place of crowding them into one sitting, makes the forgetting curve fall more slowly afterwards.</p>
+  <p data-pid="50b632">Straightening technique: <b>to tell whether a falling curve of memory or of time per try is exponential or a power, plot its log against time and against the log of time: a straight line on semi-log paper means an exponential, on log-log paper a power, and the slope gives the rate or the power.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·bio15.5.1</span><span class="ph understand">understand</span>How do you tell whether a forgetting curve is an exponential or a power, and what does the same test show about practice?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17bio156">
+  <h2 class="sthead"><span class="stno">17bio156</span>Forgetting Over a Filled Pause</h2>
+  <p data-pid="80efa5">Claire is shown three letters, then must count backwards by threes aloud so she cannot rehearse them, then recall them. The longer she counts, the less she recalls: about 80 in 100 after 3 seconds, about 8 in 100 after 18.</p>
+  <pre class="lines" data-k="ember" data-label="this page: recall after counting">
+\ln \tfrac{0.80}{0.08} = \ln 10 \approx 2.30 @@ over 15 seconds
+k \approx 0.15 \text{ per s} @@ a fitted rate
+\htmlClass{new}{\tfrac{\ln 2}{0.15} \approx 4.5 \text{ s}} @@ a half-time of recall (17j)
+  </pre>
+  <p data-pid="133bdb">It looks like decay with a half-time. But look at the first trial only, before any other letters have been learned: recall is high even after 18 seconds. The fall builds up over trials, as old letters get in the way of new ones. From here on, that is <i>crowding</i>: forgetting caused by what was learned before, not by time passing.</p>
+  <p data-pid="d3081a">Filled-pause technique: <b>to measure forgetting over a pause, fill the pause so the items cannot be rehearsed and fit the falling recall against its length; then compare the first trials alone, because a fall that is absent on the first trial comes from crowding by earlier items, not from decay with time.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·bio15.6.1</span><span class="ph understand">understand</span>How is forgetting over a filled pause measured, and what comparison tells crowding by earlier items from decay with time?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17bio157">
+  <h2 class="sthead"><span class="stno">17bio157</span>Chunks and the Two Ends of a List</h2>
+  <p data-pid="bb2f52">Mike can repeat back about seven random digits, or seven random letters, but also about seven short familiar words, which hold far more letters. The span counts pieces, not letters. From here on, a <i>chunk</i> is a piece the memory holds as one, such as a familiar word.</p>
+  <p data-pid="de16aa">How much does a chunk carry? Picking one of n equally likely things takes log₂ n yes-or-no answers (17h). From here on, that count is the <i>bits</i> the choice carries.</p>
+  <pre class="lines" data-k="ember" data-label="this page: seven chunks of each kind">
+\log_2 10 \approx 3.3,\ \ \log_2 26 \approx 4.7 @@ a digit, a letter
+\log_2 1000 \approx 10 @@ a word from a thousand common ones
+\htmlClass{new}{7 \times 3.3 \approx 23,\ \ 7 \times 10 \approx 70 \text{ bits}} @@ same span, three times the bits
+  </pre>
+  <p data-pid="680051">Read a list of twenty words and recall them in any order: the first few and the last few come back best. The last few are still held; count backwards for half a minute before recalling and that end sinks, while the first end stays. Chunk technique: <b>a memory span holds a roughly fixed number of chunks, each carrying the log to base 2 of the number of things it could have been, so recoding items into bigger familiar chunks carries more bits; recall by list position is high at both ends, and only the last end is wiped out by a filled pause.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·bio15.7.1</span><span class="ph understand">understand</span>What does a memory span count, how many bits does a chunk carry, and what happens to the two ends of a list after a filled pause?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17bio158">
+  <h2 class="sthead"><span class="stno">17bio158</span>Pointing Time Grows With the Log</h2>
+  <p data-pid="6c6775">Joy taps a target on a screen as fast as she can. Farther targets and smaller targets take longer. Doubling the distance adds the same time as halving the width: both double the ratio of distance to width.</p>
+  <p data-pid="1b258f">From here on, a tap’s <i>difficulty</i> is log₂ of twice the distance over the width, counted in bits. Time is a fixed start plus a fixed cost per bit, a straight line in the difficulty.</p>
+  <pre class="lines" data-k="ember" data-label="this page: width 2 cm">
+\log_2 \tfrac{2 \times 8}{2} = 3,\ \ \log_2 \tfrac{2 \times 16}{2} = 4 @@ difficulty in bits
+0.4 \text{ s},\ \ 0.5 \text{ s} @@ measured times
+\htmlClass{new}{T = 0.1 + 0.1 \times \text{bits}} @@ start and cost per bit
+  </pre>
+  <p data-pid="5fd850">Pointing technique: <b>the time to reach a target is a fixed start plus a fixed cost per bit of difficulty, the log to base 2 of twice the distance over the width; two measured taps fix the start and the cost, and any change that multiplies distance over width by the same factor adds the same time.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·bio15.8.1</span><span class="ph understand">understand</span>How does the time to reach a target depend on its distance and width, and how are the start and the cost per bit found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17bio159">
+  <h2 class="sthead"><span class="stno">17bio159</span>Moves to Watch Out For</h2>
+  <p data-pid="399068">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{twice as long a flash, half the light, always}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; only up to the adding time; past the knee the threshold is flat (17bio151)
+\text{judge by the average member}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a scattered kind’s average can sit where none of its examples are (17bio154)
+\text{fast then slow, so exponential}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a power falls fast then slow too; test which paper straightens it (17bio155)
+\text{recall fell with the pause, so memory decays}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; on the first trial there is little fall; earlier items crowd (17bio156)
+\text{the span is seven letters}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it is about seven chunks, and a word is one chunk (17bio157)
+\text{twice as far, twice as long}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; doubling the distance adds one bit, a fixed step (17bio158)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·bio15.9.1</span><span class="ph understand">understand</span>Which move above reads a falling curve’s shape as proof of an exponential, and what test settles it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·bio15.10.1</span><span class="tagq">do</span>From a table of threshold strength against flash length, plot both logs, draw the two lines, and read off the adding time.</div>
+  <div class="chq"><span class="chid">17·bio15.10.2</span><span class="tagq">make</span>Make up two kinds with stored examples on one scale and a new item that sorting by stored examples puts in one kind and sorting by the nearest average puts in the other.</div>
+  <div class="chq"><span class="chid">17·bio15.10.3</span><span class="tagq">converse</span>A power law is straight on log-log paper. Decide whether a few points lying near a straight line on log-log paper prove a power law, and say what a wider range of times would add.</div>
+  <div class="chq"><span class="chid">17·bio15.10.4</span><span class="tagq">edge</span>Say what the pointing law predicts when the target is wider than twice its distance, and why the measured times cannot follow it there.</div>
+  <div class="chq"><span class="chid">17·bio15.10.5</span><span class="tagq">open</span>Forgetting is often fitted by a power law, yet each single memory might fade exponentially at its own rate. Say what you would measure to tell a true power law from a mix of exponentials.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17stat9.html">← 17·stat9 · how fast does something spread through a network?</a><a href="r17bio16.html">17·bio16 · how do you read age from a slow change? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="b0dd48">Brightness times time fixed is <b>Bloch’s law</b>, brightness times area <b>Riccò’s law</b>, brightness times the root of area <b>Piper’s law</b>; the adding time is the <b>critical duration</b> and the adding area the <b>area of complete spatial summation</b>. Fused flicker matching the time-average is the <b>Talbot-Plateau law</b>, the fusion rate the <b>critical flicker fusion frequency</b>, and its line in the log of brightness the <b>Ferry-Porter law</b>. The exponential falling-off of sameness is the <b>universal law of generalization</b>, mind-distances make a <b>psychological space</b> or <b>conceptual space</b>, recovered by <b>multidimensional scaling</b>, and a kind built round its best example is a <b>prototype</b>, with <b>basic categories</b> at the middle level. Sorting by stored examples is <b>exemplar theory</b>, its best-known form the <b>generalized context model</b>, and choosing in proportion the <b>Luce choice rule</b>. The forgetting curve and the <b>power law of practice</b>; spreading reviews out is the <b>spacing effect</b>. The filled pause is the <b>Brown-Peterson task</b>, and crowding <b>proactive interference</b>. The span is <b>digit span</b> or <b>memory span</b>, a chunk is made by <b>chunking</b>, a bit is the unit of <b>information</b>, and recall by position is the <b>serial-position effect</b>, its two ends <b>primacy</b> and <b>recency</b>. The pointing law is <b>Fitts’s law</b>, and the difficulty its <b>index of difficulty</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="00f44a">Adolphe-Marie Bloch gave the time rule in 1885 and Annibale Riccò the area rule in 1877. Joseph Plateau and Henry Fox Talbot set out the time-average rule in the 1830s; Edwin Ferry in 1892 and Thomas Porter in 1902 found the line in the log. Roger Shepard published the universal law of generalization in 1987. Douglas Medin and Marguerite Schaffer proposed sorting by stored examples in 1978, and Robert Nosofsky developed it in 1986. Eleanor Rosch studied prototypes and basic categories in the 1970s. Hermann Ebbinghaus measured his own forgetting in 1885. John Brown in 1958 and Lloyd and Margaret Peterson in 1959 used the filled pause; Geoffrey Keppel and Benton Underwood showed in 1962 that the first trial shows little forgetting. George Miller wrote on the magical number seven in 1956, and Murray Glanzer and Anita Cunitz wiped out the recency end in 1966. Paul Fitts published the pointing law in 1954. Allen Newell and Paul Rosenbloom named the power law of practice in 1981.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

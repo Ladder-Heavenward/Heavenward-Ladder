@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>21·phys12 · How Hard Can a Vehicle Turn, Brake or Climb?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r21phys11.html">← 21·phys11 how fast does a small thing settle?</a><a href="r21phys13.html">next: 21·phys13 where will a thrown thing land? →</a></p>
+  <div class="tags"><span class="tag phys">21·phys12 · physics</span></div>
+  <h1>How Hard Can a Vehicle Turn, Brake or Climb?</h1>
+  <p data-pid="74f21f">How hard can a vehicle turn, brake or climb? Each answer is a balance: of forces along the road, of turning effects about a tyre, or of a push against a grip. This page turns a rider’s height gained per hour into watts per kilogram, fits a train’s drag in three parts and finds its steady speed on a grade, reads how an oil coupling and a converter pass the engine’s turning to the wheels, finds when a two-wheeler lifts a wheel on the level and on a slope, finds the speed at which a tyre rides up on standing water, and the least speed that holds a rider on an upright wall.</p>
+  <p class="gesture" data-pid="8f4f48">Split the weight along the road and square to it (r21phys’s second footing), price each force by its speed (13mech2), and take turning effects about the tyre that stays down (12phys3). A limit is where one side of a balance just matches the other: the pull meets the drag, the tipping effect meets the holding one, the water’s push meets the tyre’s.</p>
+</header>
+
+<section class="class step" data-step="21phys121">
+  <h2 class="sthead"><span class="stno">21phys121</span>Metres Climbed per Hour</h2>
+  <p data-pid="85c1f8">Sarah rides her bicycle up a mountain pass. Her computer reads the height: she gains 900 m in 36 minutes, on a road that rises 8 m for every 100 m along it. That is 1500 m of height in each hour. How much power is that, per kilogram of rider and bike?</p>
+  <p data-pid="30ebfd">Lifting a mass at a height rate y′ takes m g y′ (13mech3). Per kilogram, the power is g times the height gained each second, whatever the road.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s height">
+\tfrac{1500}{3600} \approx 0.417 \text{ m/s} @@ height each second
+9.8 \times 0.417 \approx 4.08 \text{ W/kg} @@ climbing power (13mech3)
+\htmlClass{new}{\text{each } 1000 \text{ m/h} \approx 2.7 \text{ W/kg}} @@ 9.8 × 1000 / 3600
+  </pre>
+  <p data-pid="bb082c">The road costs as well. The rolling law and the air law (13mech4) pull back along the road, so they are priced at the speed along the road. The height is the up part of that speed (r21phys’s second footing), so the speed along the road is the height rate over the sine of the slope, here 0.08. Sarah and her bike weigh 72 kg; her rolling share is 0.005, and her air law’s constant 0.19 kg/m.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the road’s share">
+v = \tfrac{0.417}{0.08} \approx 5.2 \text{ m/s} @@ along the road
+0.005 \times 9.8 \times 5.2 \approx 0.26 \text{ W/kg} @@ rolling
+\tfrac{0.19 \times 5.2^3}{72} \approx 0.37 \text{ W/kg} @@ air
+\htmlClass{new}{4.08 + 0.26 + 0.37 \approx 4.7 \text{ W/kg}} @@ height takes most
+  </pre>
+  <p data-pid="d516a3">From here on, the <i>climbing rate</i> is the height gained in an hour. Climbing-rate technique: <b>power per kilogram spent on height is g times the climbing rate over 3600, about 2.7 W/kg for each 1000 m an hour; add the rolling and air drags, each priced at the speed along the road, which is the height rate over the sine of the slope.</b> On a steeper road the same climbing rate needs a slower road speed, so the road’s share shrinks and the climbing rate alone prices the effort better; on a gentle road the air’s share, growing as the cube of the road speed, takes over. For a walker on a steep path the road’s share is small, and the height alone nearly prices the climb.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·phys12.1.1</span><span class="ph understand">understand</span>How is a climbing rate turned into power per kilogram, and why does it price the effort better on a steep road than on a gentle one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21phys122">
+  <h2 class="sthead"><span class="stno">21phys122</span>A Train’s Drag in Three Parts</h2>
+  <p data-pid="09931c">Mike runs freight trains of 2000 t. To learn their drag he lets one coast on level track with the power off and reads how fast it slows at three speeds. Its mass times its slowing is the drag (13phys5).</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>speed, m/s</th><th>drag, kN</th></tr>
+    <tr><th>10</th><td>41</td></tr>
+    <tr><th>20</th><td>62</td></tr>
+    <tr><th>30</th><td>93</td></tr>
+  </table></div>
+  <p data-pid="abb3a1">A car needed two laws (13mech4): a steady part and a part that grows as the speed squared. A train needs a third part, in proportion to the speed, from flanges rubbing the rails, wheels swaying and air dragged along its long sides. From here on, a train’s <i>three-part drag</i> is A + Bv + Cv². Three readings give three equations in A, B and C; taking differences removes A, and two equations in two unknowns remain (5g8).</p>
+  <pre class="lines" data-k="ember" data-label="this page: fitting the three parts">
+62 - 41 = 10B + 300C @@ 20 m/s less 10 m/s
+93 - 62 = 10B + 500C @@ 30 m/s less 20 m/s
+200C = 10 \Rightarrow C = 0.05 @@ subtract
+B = 0.6,\ \ A = 41 - 6 - 5 = 30 @@ 
+\htmlClass{new}{\text{drag} = 30 + 0.6v + 0.05v^2 \text{ kN}} @@ 
+  </pre>
+  <p data-pid="fff41f">Now a grade that rises 1 in 200. The weight’s part along it is W sin θ (r21phys’s second footing), about 2 000 000 × 9.8 × 0.005 = 98 kN. Mike’s engines pull 150 kN at these speeds. The train settles where the pull meets the drag and the climb together, and that is a quadratic in v (8i4).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the steady speed on the grade">
+0.05v^2 + 0.6v + 30 + 98 = 150 @@ pull meets the total
+v^2 + 12v - 440 = 0 @@ times 20, collect
+v = \tfrac{-12 + \sqrt{144 + 1760}}{2} \approx 15.8 @@ the root above 0 (8i4)
+\htmlClass{new}{150 \times 15.8 \approx 2.4 \text{ MW}} @@ power at the wheels
+  </pre>
+  <p data-pid="c46746">Three-part technique: <b>a train’s drag is A + Bv + Cv², a steady part, a part in proportion to the speed and a part as its square; fit the three from the drag at three speeds, add the weight’s part along any grade, and the steady speed under a fixed pull is the root above 0 of the quadratic where the pull meets the total.</b> If the engines give a fixed power instead of a fixed pull, the balance is a cubic, found by 13m’s tangent steps as in 13mech5. A long train’s C grows slowly with its length, so a train twice as long has much less than twice the air drag per tonne.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·phys12.2.1</span><span class="ph understand">understand</span>How are the three parts of a train’s drag found from coasting, and how is its steady speed on a grade found from them?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21phys123">
+  <h2 class="sthead"><span class="stno">21phys123</span>Oil Between Two Wheels of Vanes</h2>
+  <p data-pid="17a06b">Terry’s bus has no clutch pedal. Its engine turns a wheel of vanes, the pump, inside a case full of oil; the pump flings the oil round into a second wheel of vanes, the turbine, which turns the gearbox. Nothing solid joins them, so the bus can stand at a red light with the engine running.</p>
+  <p data-pid="a1f7a7">From here on, this pair is an <i>oil coupling</i>, and its <i>slip</i> is one less the turbine’s turning rate over the pump’s. The oil has nothing else to push on, so all the turning effect the pump gives it, it gives the turbine: turning effect in equals turning effect out (12phys3). Power is the turning effect times the turning rate, since a rim moves at its radius times the rate (r21phys’s third footing) and power is force times speed (13mech2).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s coupling">
+P = T\omega @@ force times rim speed
+\tfrac{P_{\text{out}}}{P_{\text{in}}} = \tfrac{T\omega_t}{T\omega_p} = \tfrac{\omega_t}{\omega_p} @@ the T cancels
+2000 \to 1950 \text{ turns a minute: } 97.5\% @@ cruising
+\htmlClass{new}{\text{at the red light: } 0\%} @@ all of it warms the oil
+  </pre>
+  <p data-pid="163664">The pump is a fan working in oil. By 12mech’s scaling of a pump with its size (12mech4), at a fixed slip its power goes as n³D⁵, so its turning effect, the power over the turning rate, goes as n²D⁵.</p>
+  <pre class="lines" data-k="ember" data-label="this page: sizing it">
+T \propto n^2 D^5 @@ power over turning rate
+1.15^5 \approx 2.0 @@ a pump 15% wider
+\htmlClass{new}{\text{twice the turning effect at the same speed}} @@ 
+  </pre>
+  <p data-pid="f05fdf">A converter adds a third wheel of vanes, the <i>reactor</i>, held still by the case through a one-way clutch. It turns the oil leaving the turbine back the way the pump sends it. Because the case holds the reactor, the turbine can take more turning effect than the pump gives. Each converter has a chart, measured on a test bed; Terry’s reads:</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>speed ratio</th><th>turning effect out over in</th><th>share of power out</th></tr>
+    <tr><th>0</th><td>2.2</td><td>0</td></tr>
+    <tr><th>0.2</th><td>1.9</td><td>0.38</td></tr>
+    <tr><th>0.4</th><td>1.6</td><td>0.64</td></tr>
+    <tr><th>0.6</th><td>1.3</td><td>0.78</td></tr>
+    <tr><th>0.8</th><td>1.05</td><td>0.84</td></tr>
+    <tr><th>0.9</th><td>1.0</td><td>0.90</td></tr>
+  </table></div>
+  <p data-pid="60952b">Oil-drive technique: <b>in an oil coupling the turning effect out equals the turning effect in, so the share of power passed is the speed ratio; a held reactor lets the turning effect out exceed the turning effect in, and the share passed is the product of the two ratios; read both off the chart, and scale the turning effect as the speed squared times the diameter to the fifth.</b> Where the ratio of turning effects falls to 1 the reactor freewheels, and the converter runs on as a coupling. So a converter gives its bus a strong start and a coupling’s easy cruise.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·phys12.3.1</span><span class="ph understand">understand</span>Why does an oil coupling pass a share of power equal to its speed ratio, and how does a held third wheel let a converter multiply the turning effect?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21phys124">
+  <h2 class="sthead"><span class="stno">21phys124</span>When a Wheel Lifts</h2>
+  <p data-pid="8bcdc1">Randy rides a motorbike. With him on it, its mass centre is 0.7 m above the road, 0.65 m ahead of the back tyre’s contact and 0.75 m behind the front tyre’s. 13mech41 found that hard braking lifts a bicycle’s back wheel, taking turning effects about the front contact. Hard speeding up lifts the front the same way, about the back contact.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy on the level">
+\text{front lifts: } a = 9.8 \times \tfrac{0.65}{0.7} \approx 9.1 @@ m/s², speeding up
+\htmlClass{new}{\text{back lifts: } a = 9.8 \times \tfrac{0.75}{0.7} \approx 10.5} @@ m/s², braking (13mech41)
+  </pre>
+  <p data-pid="93a448">Up a climb of 10° the weight splits (r21phys’s second footing): g cos θ square to the road, g sin θ down it, both acting at the mass centre. The part down the slope tips the bike back about the back contact, just as speeding up does. Call the distance ahead of the back contact d.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy on the climb">
+(a + g\sin\theta)\,h = g\cos\theta \cdot d @@ turning effects balance
+a = g\left(\tfrac{d}{h}\cos\theta - \sin\theta\right) @@ 
+9.8\,(0.929 \times 0.985 - 0.174) \approx 7.3 @@ m/s², less than on the level
+\htmlClass{new}{\tan\theta > \tfrac{d}{h}:\ \text{it tips standing still}} @@ a = 0
+  </pre>
+  <p data-pid="a264df">The back tyre’s drive force is m(a + g sin θ), so the front lifts when that force over the weight’s square part passes d/h, on any slope. At that moment the back tyre carries all the square part, so if its grip share is less than d/h, it slips before the front lifts: 12mech32’s tip or slide, stood on its end. Randy’s tyres grip with a share of 1.0, so he can lift the front, 0.93, but his front tyre slips before the back lifts, 1.07. Downhill, the slope helps the back lift instead.</p>
+  <p data-pid="ca61d6">Lift technique: <b>a two-wheeler’s front lifts when the drive force over the weight’s part square to the road passes the mass centre’s distance ahead of the back contact over its height; its back lifts when the front braking force over that part passes the distance behind the front contact over the height; on a slope θ that helps the tip, the greatest speeding up or slowing is g(d cos θ/h − sin θ); and if the grip share is less than d/h, the tyre slips first.</b></p>
+<div class="eqline c6" data-tex="a_{\max} = g\left(\tfrac{d}{h}\cos\theta - \sin\theta\right)"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·phys12.4.1</span><span class="ph understand">understand</span>When does a two-wheeler’s front or back wheel lift, and how do a slope and the tyre’s grip change the limit?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21phys125">
+  <h2 class="sthead"><span class="stno">21phys125</span>Water Under the Tyre</h2>
+  <p data-pid="815470">Evita lands an airliner on a runway under standing water. Its main tyres are pumped to 1.4 MPa. A rolling tyre must throw the water ahead of it aside, and the faster it rolls, the harder the water rushes in under its front edge. 12mech2 priced the push of a rushing fluid as half its density times its speed squared.</p>
+  <p data-pid="e8fd82">A tyre presses on the ground with about its own pressure over its footprint. When the water’s push matches it, the tyre lifts onto a film of water and its grip falls almost to nothing: the brakes do little and the steering less.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s tyres">
+\tfrac12 \rho v^2 = p @@ water’s push meets the tyre’s
+v = \sqrt{\tfrac{2 \times 1\,400\,000}{1000}} \approx 53 \text{ m/s} @@ 
+\htmlClass{new}{\text{tested: } 1.25 \times 53 \approx 66 \text{ m/s}} @@ about 128 knots
+  </pre>
+  <p data-pid="98f4eb">Tests on rolling tyres put the speed about a quarter higher than the plain balance, since the water does not meet the whole footprint head on. Pilots use 9 times the square root of the pressure, with the speed in knots and the pressure in pounds per square inch; a wheel that has stopped turning rides up lower, near 7.7 times. Evita touches down at about 70 m/s (13mech46), inside the band where her tyres can ride up, so wet runways have grooves cut across them to let the water out.</p>
+  <p data-pid="d2c77f">From here on, the <i>ride-up speed</i> is the speed at which a tyre lifts onto standing water. Ride-up technique: <b>a tyre rides up on standing water near the speed at which the water’s push, half its density times the speed squared, matches the tyre’s pressure; so the ride-up speed grows as the square root of the pressure, twice the speed for four times the pressure, with the factor set by tests, and deep water, worn tread and a wheel that has stopped turning all lower it.</b> A car’s softer tyres ride up at lower speeds than an airliner’s; deep tread grooves let the water out and raise the speed while they last.</p>
+<div class="eqline c6" data-tex="v_{\text{ride}} \propto \sqrt{p}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·phys12.5.1</span><span class="ph understand">understand</span>Why does the speed at which a tyre rides up on standing water grow as the square root of its pressure, and what lowers it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21phys126">
+  <h2 class="sthead"><span class="stno">21phys126</span>Riding an Upright Wall</h2>
+  <p data-pid="5c9af1">Joy rides a motorbike round the inside of a wooden drum 5 m in radius, with upright walls, at a fair. Nothing holds her up but the grip of her tyres on the wall.</p>
+  <p data-pid="8747d4">Going round takes a pull of v²/r on each kilogram toward the centre (r21phys’s third footing). Here the wall alone gives it, by pressing on the tyres. Grip can hold up to the grip share times that press, and it must hold her weight.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s least speed">
+\mu \tfrac{v^2}{r} \ge g @@ grip holds the weight, per kilogram
+v \ge \sqrt{\tfrac{gr}{\mu}} @@ 
+\mu = 0.8:\ \sqrt{\tfrac{9.8 \times 5}{0.8}} \approx 7.8 \text{ m/s} @@ 
+\htmlClass{new}{\text{about } 28 \text{ km/h, whatever she weighs}} @@ the mass cancels
+  </pre>
+  <p data-pid="43dc68">The bike must lean so that the wall’s press and the grip together point at the mass centre, or it would topple. Their up part is g and their inward part v²/r, so the bike stands out from the wall at an angle above level whose tangent is gr/v². At the least speed that tangent is μ; faster, the bike lies flatter. It is the tilted road of r21phys’s fourth footing turned through a right angle.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s lean">
+\tan\phi = \tfrac{gr}{v^2} @@ above level
+\htmlClass{new}{v = 10:\ \tan\phi = 0.49,\ \phi \approx 26^\circ} @@ 
+  </pre>
+  <p data-pid="60b31b">In a ball of steel mesh a rider goes over the top, upside down. There the mesh pushes down and the weight pulls down, so the top of 21mech104’s loop applies: the least speed at the top is √(gR), about 4.9 m/s in a ball 2.5 m in radius, and round the middle of the ball the wall’s least speed holds again.</p>
+  <p data-pid="a41de7">Wall technique: <b>a rider holds on an upright wall of radius r while the grip share times v²/r is at least g, so the least speed is √(gr/μ), whatever the weight; the bike leans out from the wall at an angle above level whose tangent is gr/v²; over the top of a ball of radius R the least speed is √(gR).</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·phys12.6.1</span><span class="ph understand">understand</span>What least speed keeps a rider on an upright wall, why does the weight not matter, and how must the bike lean?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21phys127">
+  <h2 class="sthead"><span class="stno">21phys127</span>Moves to Watch Out For</h2>
+  <p data-pid="317153">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{W/kg} = \text{climbing rate}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; divide the metres an hour by 3600, multiply by g, then add the road’s share (21phys121)
+\text{train drag} = A + Cv^2\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a train needs a third part in proportion to the speed, fitted from three readings (21phys122)
+\text{a coupling passes all the power}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the turning effect passes whole; the power only as the speed ratio (21phys123)
+a = g\,d/h \text{ on any slope}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; on a slope the weight’s part along it joins the tip: g(d cos θ/h − sin θ) (21phys124)
+\text{twice the pressure, twice the ride-up speed}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the ride-up speed grows as the square root of the pressure (21phys125)
+\text{a heavier rider needs more speed}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the weight and the grip both grow with the mass, so it cancels (21phys126)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·phys12.7.1</span><span class="ph understand">understand</span>Which move above treats an oil coupling as if it passed the power whole, and what is it that passes whole?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">21·phys12.8.1</span><span class="tagq">do</span>Turn a climbing rate on a steep road into power per kilogram, with the rolling and air shares, and say what share of the total the height takes.</div>
+  <div class="chq"><span class="chid">21·phys12.8.2</span><span class="tagq">make</span>Make coasting readings at three speeds for a train of your own, fit its three-part drag, and find its steady speed on a grade under a pull you choose.</div>
+  <div class="chq"><span class="chid">21·phys12.8.3</span><span class="tagq">converse</span>A wheel that lifts before the tyre slips shows that the grip share is more than the distance over the height. Decide whether a tyre that slips first shows that the grip share is less, and say why.</div>
+  <div class="chq"><span class="chid">21·phys12.8.4</span><span class="tagq">edge</span>Let the speed on an upright wall grow without end, and say what the bike’s lean and the wall’s press become.</div>
+  <div class="chq"><span class="chid">21·phys12.8.5</span><span class="tagq">open</span>Drag fitted on one railway line carries over poorly to another. Say what you would measure to tell which of the three parts changes with the line, and how you would know.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r21phys11.html">← 21·phys11 · how fast does a small thing settle?</a><a href="r21phys13.html">21·phys13 · where will a thrown thing land? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="67bfec">The climbing rate is <b>VAM</b>, from the Italian <i>velocità ascensionale media</i>, and climbing power per kilogram is <b>power-to-weight ratio</b>. The three-part drag is the <b>Davis equation</b> of <b>rail vehicle resistance</b>; its parts are <b>rolling resistance</b>, the speed term from <b>flange friction</b> and sway, and <b>aerodynamic drag</b>; the steady speed on a grade is the <b>balancing speed</b>. The oil coupling is a <b>fluid coupling</b>, its pump the <b>impeller</b> and its turbine the <b>runner</b> or turbine; the converter is a <b>torque converter</b>, its reactor the <b>stator</b> on a <b>sprag clutch</b>, the ratio of turning effects the <b>torque multiplication</b>, the point where it falls to 1 the <b>coupling point</b>, and the engine speed with the turbine held still the <b>stall speed</b>. Lifting the front is a <b>wheelie</b>, lifting the back a <b>stoppie</b> or <b>endo</b>, and the shift of weight between the tyres <b>weight transfer</b>. Riding up on water is <b>aquaplaning</b> or <b>hydroplaning</b>, the water’s push the <b>dynamic pressure</b>, and the pilots’ rule <b>Horne’s formula</b>; the cut grooves are <b>runway grooving</b>. The drum is a <b>wall of death</b> or <b>motordrome</b>, the ball a <b>globe of death</b>, and the pull toward the centre the <b>centripetal force</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="fccf6a">Italian cycling coaches named the climbing rate in the 1990s. W. J. Davis published the three-part drag in 1926, from tests of electric trains. Hermann Föttinger patented the oil coupling and the converter in 1905, for ships driven by steam turbines; Harold Sinclair fitted couplings to buses in the late 1920s, and the converter reached mass-made cars in the Buick Dynaflow of 1948. Walter Horne and colleagues at NASA’s Langley centre measured tyres riding up on water in the early 1960s. Board tracks for motorbikes were built in the United States from about 1909, and an upright drum was shown at Coney Island by 1911; the globe of death followed early in the 1900s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

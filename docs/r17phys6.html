@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·phys6 · What Does a Star Spectrum Say?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17phys5.html">← 17·phys5 how bright is a star, really?</a><a href="r17phys7.html">next: 17·phys7 what decides how much air a planet keeps, and how warm it stays? →</a></p>
+  <div class="tags"><span class="tag phys">17·phys6 · physics</span></div>
+  <h1>What Does a Star Spectrum Say?</h1>
+  <p data-pid="01cfe6">What does a star spectrum say? Spread a star’s light by colour and two things show: an overall glow, brighter at some colours than others, and dark lines where atoms in the star’s surface have taken light out. Both follow laws of temperature that rung 17 can read: 17phys3’s lump law for the glow, and the weight e to the minus E over kT for the atoms. This page reads a temperature from the difference of two magnitudes, corrects a star’s seen light to its whole output, measures a dark line by its area and reads the number of atoms from how that area grows, works out how many atoms have lost an electron and why that puts the classes of stars in order, dates a star from its spin, and reads a star’s true brightness from the width of a line.</p>
+  <p class="gesture" data-pid="f1a052">Take ratios, and logs of them: a ratio of light at two colours is a temperature, an area of a dip against the number of atoms is a curve with three straight parts on log axes, and a weight e to the minus E over kT times a count of places is a share of atoms. When a quantity follows a power law, draw it on log axes and read the power as the slope.</p>
+</header>
+
+<section class="class step" data-step="17phys61">
+  <h2 class="sthead"><span class="stno">17phys61</span>Colour as a Difference of Magnitudes</h2>
+  <p data-pid="daef10">In Orion, Betelgeuse is plainly orange and Rigel blue-white. Measure each star’s magnitude twice, once through a blue filter and once through a yellow-green one. From here on, a star’s <i>colour number</i> is its blue magnitude B less its yellow-green magnitude V, with both scales set so that the star Vega has 0 on each.</p>
+  <pre class="lines" data-k="ember" data-label="any star at any distance">
+B - V = -2.5 \log_{10} \tfrac{F_B}{F_V} + \text{const} @@ 17phys51’s magnitudes
+F_B \propto \tfrac{1}{d^2},\ \ F_V \propto \tfrac{1}{d^2} @@ both spread alike (8phys4)
+\htmlClass{new}{\text{the ratio, and } B - V, \text{ do not depend on } d} @@ distance cancels
+  </pre>
+  <p data-pid="0e112a">By 17phys3’s lump law, the ratio of a glowing body’s light at two colours depends on its temperature alone, so the colour number is a thermometer that works at any distance. A fit to the lump law, with T in kelvin, gives the Sun 5,780 K for its colour number of 0.65, Vega about 10,100 K, and Betelgeuse, at 1.85, about 3,300 K.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the Sun, x = B − V = 0.65">
+T \approx 4600\big(\tfrac{1}{0.92x + 1.7} + \tfrac{1}{0.92x + 0.62}\big) @@ a fit to the lump law
+4600\,(0.435 + 0.821) @@ 
+\htmlClass{new}{\approx 5780 \text{ K}} @@ the Sun’s surface
+  </pre>
+  <p data-pid="de2571">Dust between the stars takes more blue than yellow, so it makes a star’s colour number larger than its temperature allows. The extra, from here on the <i>reddening</i>, times about 3.1 is the dimming of V in magnitudes that 17phys52 left unmeasured. Old photographic plates saw mostly blue, so their magnitudes are close to B, and a plate magnitude less an eye magnitude was the first colour number.</p>
+  <p data-pid="c54a06">Colour technique: <b>the difference of a star’s magnitudes through two filters is minus 2.5 times the log of the ratio of its light at two colours; the distance cancels, so it reads the temperature through the lump law, and any excess over what the temperature allows measures the dust.</b> A third, ultraviolet filter gives a second colour number for the hottest stars.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys6.1.1</span><span class="ph understand">understand</span>Why does a difference of magnitudes through two filters measure a star’s temperature at any distance, and how does it measure dust too?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17phys62">
+  <h2 class="sthead"><span class="stno">17phys62</span>From Seen Light to Whole Output</h2>
+  <p data-pid="e659f6">A star of 30,000 K puts most of its light in the ultraviolet, which the yellow-green filter never sees; a cool red star of 3,300 K puts most of its light in the infrared. Only for a star like the Sun does the filter catch a large share. From here on, a star’s <i>whole-light correction</i> is the number of magnitudes to add to its V magnitude to get the magnitude of all its light, at every colour.</p>
+  <pre class="lines" data-k="ember" data-label="any star">
+M_{\text{all}} = M_V + \text{correction} @@ the correction is below 0
+\text{correction} = 2.5 \log_{10}(\text{share in } V) + \text{const} @@ from the lump law
+\htmlClass{new}{\tfrac{L}{L_{\odot}} = 10^{-0.4\,(M_{\text{all}} - 4.74)}} @@ the Sun’s M_all is 4.74
+  </pre>
+  <p data-pid="7a0107">The Sun’s correction is about −0.09. A star of 30,000 K has one near −3, and a red star of 3,300 K one near −2. Take a hot star of true V magnitude −4.0. Without the correction its output looks like 3,100 Suns; with it, about 50,000.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a hot star, M_V = −4.0, correction −3.0">
+10^{-0.4\,(-4.0 - 4.74)} = 10^{3.496} \approx 3100 @@ V light alone
+M_{\text{all}} = -4.0 - 3.0 = -7.0 @@ add the correction
+\htmlClass{new}{10^{-0.4\,(-7.0 - 4.74)} = 10^{4.696} \approx 50\,000} @@ Suns of whole output
+  </pre>
+  <p data-pid="57decd">Correction technique: <b>a magnitude through one filter misses the light outside that filter; add the whole-light correction, read from the temperature through the lump law, before turning magnitudes into output, and expect it to be largest for the hottest and the coolest stars.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys6.2.1</span><span class="ph understand">understand</span>Why must a magnitude through one filter be corrected before it gives a star’s whole output, and for which stars is the correction largest?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17phys63">
+  <h2 class="sthead"><span class="stno">17phys63</span>Measuring a Dark Line by Its Area</h2>
+  <p data-pid="80f4f3">Spread the Sun’s light finely and two dark lines sit close together in the yellow, where sodium atoms in the Sun’s surface take light out. Through a sharp instrument a line looks narrow and deep; through a blurry one, wide and shallow. Blurring moves light sideways but neither makes nor destroys it, so the area of the dip stays the same.</p>
+  <p data-pid="1d0ec5">From here on, with the light outside the line counted as 1, a line’s <i>dip area</i> is the area between 1 and the light across the line, an area as 16c computes them. It equals the width of a perfectly black strip that would take out the same light, so it is quoted as a length of wavelength.</p>
+  <pre class="lines" data-k="ember" data-label="any line, light F(λ) against the level outside, F_c">
+W = \textstyle\int \big(1 - \tfrac{F}{F_c}\big)\,d\lambda @@ the dip area (16c)
+\text{triangle: } \tfrac12 \times 0.02 \times 0.4 = 0.004 \text{ nm} @@ this page: base 0.02 nm, depth 0.4
+\htmlClass{new}{\text{same as a black strip } 0.004 \text{ nm wide}} @@ a length
+  </pre>
+  <p data-pid="a012be">The two sodium lines of the Sun have dip areas of about 0.075 and 0.056 nm. The stronger one has twice as many ways for an atom to take light, and yet its area is far less than twice the weaker one’s. Footing 4 says why.</p>
+  <p data-pid="576569">Dip-area technique: <b>measure a dark line by the area of its dip below the level outside it, in units of wavelength; the area does not change when an instrument blurs the line, so it can be compared between instruments, while the depth cannot.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys6.3.1</span><span class="ph understand">understand</span>What is a line’s dip area, and why is it a better measure than the line’s depth?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17phys64">
+  <h2 class="sthead"><span class="stno">17phys64</span>How the Dip Area Grows With the Atoms</h2>
+  <p data-pid="36f8ec">Add more and more sodium atoms along the line of sight. While few, each takes its own share of light, and the dip area grows in step with their number N. Once the centre is black, more atoms cannot darken it further; the dip grows only by widening.</p>
+  <p data-pid="38b648">The line’s centre takes light in proportion to N times e to the minus x², with x the distance from the centre in units of the line’s width; the middle goes black out to where that is about 1. Far out, collisions give the line thin wings that take light in proportion to N over x², black out to where that is about 1.</p>
+  <pre class="lines" data-k="ember" data-label="any line, x in units of its width">
+N e^{-x^2} = 1 \Rightarrow x = \sqrt{\ln N} @@ the black centre: barely grows
+\tfrac{N}{x^2} = 1 \Rightarrow x = \sqrt{N} @@ the black wings: grow as √N
+\htmlClass{new}{\text{slopes on log axes: } 1,\ \text{near } 0,\ \tfrac12} @@ few, many, very many
+  </pre>
+  <p data-pid="cd272e">From here on, this curve of log dip area against log N is the <i>growth curve</i>. Several lines of one kind of atom, of known relative strengths, give points that fall on its shape; slide them along until they fit, and the slide gives N. The sodium pair of footing 3 sit on the flat part, which is why doubling the strength gave far less than double the area.</p>
+  <p data-pid="5b166e">Growth technique: <b>a line’s dip area grows as the number of atoms while the line is weak, almost not at all once its centre is black, and as the square root of the number once its wings fill; fit lines of known relative strength to that three-part curve on log axes to read the number of atoms.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys6.4.1</span><span class="ph understand">understand</span>How does a line’s dip area grow as the absorbing atoms increase, and how are lines of known relative strength used to count the atoms?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17phys65">
+  <h2 class="sthead"><span class="stno">17phys65</span>How Many Atoms Have Lost an Electron</h2>
+  <p data-pid="5066e4">Hydrogen in the Sun’s surface keeps its electrons; in a star three times hotter, most of it has lost them. Freeing the electron costs χ = 13.6 electron volts, and 17phys3 weighs a state of energy E by e to the minus E over kT. A freed electron also has many places to go, a number per volume that grows as T to the power 3/2 (rung 30 counts them; here the count is taken as given), and fewer the more electrons are already there.</p>
+  <p data-pid="2a7599">From here on, the <i>freed ratio</i> is the number of hydrogen atoms that have lost their electron over the number that keep it. With T in kelvin, nₑ the free electrons in each cubic metre, and χ/k = 157,800 K:</p>
+  <pre class="lines" data-k="ember" data-label="this page: the Sun’s surface, T = 5,800 K, nₑ ≈ 4 × 10¹⁹ per m³">
+\text{ratio} = \tfrac{2.4 \times 10^{21}\, T^{3/2}}{n_e}\, e^{-157800/T} @@ places times the weight
+e^{-157800/5800} = e^{-27.2} \approx 1.5 \times 10^{-12} @@ 
+\htmlClass{new}{\tfrac{1.07 \times 10^{27} \times 1.5 \times 10^{-12}}{4 \times 10^{19}} \approx 4 \times 10^{-5}} @@ one atom in about 25,000
+  </pre>
+  <p data-pid="0ca40a">The same rule tells when the early universe, cooling as it spread, let its hydrogen keep electrons. The gas held about 6 × 10⁸ nuclei in each cubic metre. Half are freed when the ratio is 1 and nₑ is half the nuclei, so e to the χ/kT is 2 × 2.4 × 10²¹ T^{3/2} over 6 × 10⁸. Guess T, take ln, and repeat: the log changes slowly, so it settles fast.</p>
+  <pre class="lines" data-k="ember" data-label="this page: half freed in the early universe">
+T = 157800 \div \ln \tfrac{4.8 \times 10^{21}\, T^{3/2}}{6 \times 10^{8}} @@ run with a guess
+T = 4000:\ \ \ln(2.0 \times 10^{18}) \approx 42.2 \Rightarrow 3740 @@ 
+\htmlClass{new}{T = 3740:\ \ \ln(1.8 \times 10^{18}) \approx 42.0 \Rightarrow 3750} @@ settled: about 3,750 K
+  </pre>
+  <p data-pid="dad5f4">Freed technique: <b>the share of atoms that have lost an electron is the weight e to the minus χ over kT times the number of places for a free electron, growing as T to the power 3/2 and shrinking as free electrons crowd; because those places far outnumber the electrons in a thin gas, the change happens at a temperature far below χ over k.</b> By 3,000 K nearly every atom held its electron, and light could at last cross the universe freely.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys6.5.1</span><span class="ph understand">understand</span>What two things set the share of atoms that have lost an electron, and why does the change happen at a temperature far below the one the freeing energy suggests?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17phys66">
+  <h2 class="sthead"><span class="stno">17phys66</span>Why the Classes of Stars Run in Order</h2>
+  <p data-pid="30a8c4">Hydrogen’s lines in visible light are taken out only by atoms whose electron already sits one level up, 10.2 electron volts above the lowest. That upper level has four times as many states, so its share grows as 4 e to the minus 118,400 over T: more as the star is hotter. But the atom must still hold its electron, which footing 5 says fails above about 10,000 K.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>T, kelvin</th><th>share one level up</th><th>freed ratio</th><th>atoms that take visible light</th></tr>
+    <tr><th>6,000</th><td>1.1 × 10⁻⁸</td><td>0.00002</td><td>1.1 × 10⁻⁸</td></tr>
+    <tr><th>8,000</th><td>1.5 × 10⁻⁶</td><td>0.026</td><td>1.5 × 10⁻⁶</td></tr>
+    <tr><th>10,000</th><td>2.9 × 10⁻⁵</td><td>2.3</td><td>8.6 × 10⁻⁶</td></tr>
+    <tr><th>12,000</th><td>2.1 × 10⁻⁴</td><td>51</td><td>4.0 × 10⁻⁶</td></tr>
+    <tr><th>15,000</th><td>1.5 × 10⁻³</td><td>1,240</td><td>1.2 × 10⁻⁶</td></tr>
+  </table></div>
+  <p data-pid="3df735">The last column is the share one level up times the share still holding an electron, one over one plus the freed ratio. It rises, peaks near 10,000 K and falls. (This page holds the electrons’ crowding at a typical star’s surface value.) So hydrogen lines are strongest in white stars near 10,000 K and weak in both hotter and cooler ones.</p>
+  <pre class="lines" data-k="ember" data-label="any line from an excited level">
+\text{strength} \propto \underbrace{g\,e^{-E/kT}}_{\text{rises}} \times \underbrace{\tfrac{1}{1 + \text{ratio}}}_{\text{falls}} @@ 
+\htmlClass{new}{\text{a peak at a temperature of its own}} @@ each kind of atom
+  </pre>
+  <p data-pid="9979ea">Order technique: <b>a line’s strength is the share of atoms in its lower level, rising with temperature, times the share not yet freed, falling with temperature; each kind of atom’s lines peak at their own temperature, so which lines are strongest places a star on one scale of temperature.</b> Stars were first lettered by the strength of their hydrogen lines alone, and reordering the letters by temperature gave the classes their famously jumbled order.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys6.6.1</span><span class="ph understand">understand</span>Why is a line from an excited level weak in both the hottest and the coolest stars, and how does that let the lines sort stars by temperature?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17phys67">
+  <h2 class="sthead"><span class="stno">17phys67</span>A Star’s Age From Its Spin</h2>
+  <p data-pid="deaef7">Spots on the Sun come round every 26 days or so, and the Sun is 4.57 billion years old. Sun-like stars in a cluster about 650 million years old show brightness dips from their spots every 10 days. Young stars spin fast and old ones slowly: a wind from the star, tied to it by magnetism, carries spin away, and the faster the spin, the stronger the magnetism and the faster the loss.</p>
+  <p data-pid="608422">Write Ω for the rate of spin. If its rate of loss goes as Ω³, then u = 1/Ω² has a fixed slope, by 13e’s chain technique, so u grows in step with time and Ω falls as one over √t once the start is forgotten. The period of spin, P, is one over Ω, so it grows as √t: a straight line of slope 1/2 on log axes (17then1).</p>
+  <pre class="lines" data-k="ember" data-label="any star braked by its wind, Ω′ = −kΩ³">
+u = \Omega^{-2} \Rightarrow u^{\prime} = -2\Omega^{-3}\Omega^{\prime} = 2k @@ chain technique (13e)
+u = u_0 + 2kt \Rightarrow \Omega \approx \tfrac{1}{\sqrt{2kt}} @@ start forgotten
+\htmlClass{new}{t = t_{\odot} \big(\tfrac{P}{P_{\odot}}\big)^2} @@ calibrated on the Sun, same colour
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: two Sun-coloured stars">
+4.57 \times \big(\tfrac{10}{26}\big)^2 \approx 0.68 \text{ billion years} @@ the cluster: near its known age
+\htmlClass{new}{4.57 \times \big(\tfrac{13}{26}\big)^2 \approx 1.1 \text{ billion years}} @@ a field star spinning in 13 days
+  </pre>
+  <p data-pid="b08341">Spin-age technique: <b>for a star of given colour braked by its wind, the spin period grows as the square root of age, so the age is the Sun’s age times the square of the period over the Sun’s, calibrated on the Sun and on clusters of known age.</b> It fails for hot stars, which have little wind braking, and seems to weaken for stars older than the Sun.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys6.7.1</span><span class="ph understand">understand</span>Why does a star’s spin period grow as the square root of its age, and how is that turned into an age for a single star?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17phys68">
+  <h2 class="sthead"><span class="stno">17phys68</span>True Brightness From a Line’s Width</h2>
+  <p data-pid="f327cf">In cool stars, the deep dark line of ionised calcium in the violet has a narrow bright core at its middle. In giant stars the core is wider than in the Sun. Astronomers quote its width as a speed: the width over the line’s wavelength, times the speed of light; why a width is a speed is 24phys’s work. Calibrated on stars of known distance, the core’s width W in km/s gives the true magnitude.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a giant, W = 80 km/s, seen at m = 5.16">
+M_V \approx 27.59 - 14.94 \log_{10} W @@ the calibrated rule
+27.59 - 14.94 \times 1.903 \approx -0.84 @@ log₁₀ 80 ≈ 1.903
+m - M = 6.0 \Rightarrow d = 10^{11/5} \approx 160 \text{ pc} @@ 17phys52
+  </pre>
+  <p data-pid="df47ad">Hot stars have a second sign. Light of wavelength shorter than about 365 nm carries enough energy, hc/λ (17phys3), to free an electron from hydrogen’s second level, 3.4 electron volts deep, so the star’s light drops there. From here on, that drop is the <i>hydrogen step</i>. Its size reads the share in the second level, and so the temperature (footing 6). Just before the step, hydrogen’s lines crowd together; in a dense small star they blur into each other early, in a thin giant they stay sharp almost to the edge, so where the step begins reads how thin the gas is, and so the star’s true brightness.</p>
+  <pre class="lines" data-k="ember" data-label="the hydrogen step">
+\lambda = \tfrac{hc}{E} = \tfrac{1240 \text{ eV nm}}{3.4 \text{ eV}} \approx 365 \text{ nm} @@ where the step falls
+\htmlClass{new}{\text{size: temperature; start: brightness}} @@ two readings
+  </pre>
+  <p data-pid="191fe7">Width technique: <b>a feature of a spectrum that depends on how thin a star’s surface gas is, the width of a bright line core or the point where crowded lines blur into a step, reads the star’s true brightness once calibrated on stars of known distance; with the seen magnitude it gives the distance.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys6.8.1</span><span class="ph understand">understand</span>How can the width of a line, or where crowded lines merge into a step, give a star’s true brightness, and what does that give with its seen magnitude?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17phys69">
+  <h2 class="sthead"><span class="stno">17phys69</span>Moves to Watch Out For</h2>
+  <p data-pid="2a6ff1">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a far star looks redder, so } B - V \text{ grows with } d\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; both colours fall as one over the distance squared; only dust reddens (17phys61)
+\text{a hot star’s } V \text{ light is its output}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; most of its light is outside the filter: add the whole-light correction (17phys62)
+\text{a deeper line means more atoms}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; depth stops at black and changes with blurring; the dip area counts atoms (17phys63)
+\text{twice the atoms, twice the dip area}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only on the straight part; on the flat part the area barely grows (17phys64)
+\text{hotter star, stronger hydrogen lines}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; past about ten thousand kelvin the atoms lose their electrons first (17phys66)
+\text{half the spin period, half the age}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the age goes as the period squared: a quarter (17phys67)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·phys6.9.1</span><span class="ph understand">understand</span>Which move above reads the number of atoms from how deep a line is, and what measure should be used instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·phys6.10.1</span><span class="tagq">do</span>Pick a star of your own with a colour number and a seen magnitude, find its temperature from the fit, correct its light with a whole-light correction of your choice, and say how its output changes with and without the correction.</div>
+  <div class="chq"><span class="chid">17·phys6.10.2</span><span class="tagq">make</span>Make up a line, draw its dip for a few, many and very many atoms, measure each dip area by counting squares, and check that the three slopes on log axes come out near the growth curve’s.</div>
+  <div class="chq"><span class="chid">17·phys6.10.3</span><span class="tagq">converse</span>Lines of an excited level peak at a temperature of their own. Decide whether two kinds of atom could have lines that peak at the same temperature, and what would then tell them apart.</div>
+  <div class="chq"><span class="chid">17·phys6.10.4</span><span class="tagq">edge</span>Say what the freed ratio gives as the temperature heads to zero and as it grows without bound, and what the order technique then says about the strength of a line at each end.</div>
+  <div class="chq"><span class="chid">17·phys6.10.5</span><span class="tagq">open</span>The spin-age rule seems to weaken for stars older than the Sun. Say what kind of stars and what measurements would show whether the rule fails, and what change in a star’s wind could cause it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17phys5.html">← 17·phys5 · how bright is a star, really?</a><a href="r17phys7.html">17·phys7 · what decides how much air a planet keeps, and how warm it stays? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="529cda">The colour number is the <b>colour index</b>, here B − V, of the <b>UBV photometric system</b>, and the plate-less-eye number the older <b>photographic magnitude</b> less the <b>photovisual magnitude</b>. Reddening is <b>colour excess</b>, and the factor 3.1 is the <b>ratio of total to selective extinction</b>. The temperature fit is <b>Ballesteros’ formula</b>. The whole-light magnitude is the <b>bolometric magnitude</b> and the correction the <b>bolometric correction</b>. The dip area is the <b>equivalent width</b>, and the growth curve the <b>curve of growth</b>, with its <b>linear</b>, <b>flat</b> (or saturated) and <b>damping</b> (square-root) parts; the sodium pair are the <b>sodium D lines</b>, and the line’s centre shape is a <b>Gaussian</b> or <b>Doppler profile</b>. The freed ratio comes from the <b>Saha ionization equation</b>, the places for a free electron from the <b>thermal de Broglie wavelength</b>, and its full form uses the <b>partition function</b>. The early universe keeping its electrons is <b>recombination</b>, and light crossing freely afterwards <b>decoupling</b>. The classes are the <b>spectral classes</b> O, B, A, F, G, K, M of the <b>Harvard classification</b>, and the visible hydrogen lines the <b>Balmer series</b>. Dating by spin is <b>gyrochronology</b>, and the square root rule <b>Skumanich’s law</b>. The width rule is the <b>Wilson-Bappu effect</b>, on the <b>calcium K line</b>; the hydrogen step is the <b>Balmer jump</b>, and the blurring of crowded lines the <b>Inglis-Teller</b> limit.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="cdc7f9">Karl Schwarzschild used the difference of plate and eye magnitudes as a colour around 1900, and Harold Johnson and William Morgan set up the UBV system in 1953. Annie Jump Cannon and the Harvard team ordered the classes by 1901. Meghnad Saha published his equation in 1920, and Cecilia Payne used it in 1925 to show that stars are mostly hydrogen. Marcel Minnaert and Gerrit Mulders introduced the curve of growth in the early 1930s. Andrew Skumanich found the square root rule for spin in 1972, and Sydney Barnes named gyrochronology in 2003. Olin Wilson and Vainu Bappu published their width rule in 1957. Ballesteros published his temperature fit in 2012.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>21·math · Can Dropped Needles Measure Pi?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r21logi.html">← 21·logi where should the depots go, and whom should they serve?</a><a href="r21math2.html">next: 21·math2 how can cutting and sweeping find an area? →</a></p>
+  <div class="tags"><span class="tag math">21·math · mathematics</span></div>
+  <h1>Can Dropped Needles Measure Pi?</h1>
+  <p data-pid="cb8420">Can dropped needles measure pi? Sarah drops a sewing needle again and again on a floor of boards as wide as the needle is long, and counts how often it lands across a crack. The share settles near 2/π, so her count measures π. This page finds chances like that one as shares of an area. The random quantities become the coordinates of one point, the event becomes a region, and the integrals of rungs 15 to 21 find its size. It breaks a ribbon in two places, drops the needle, draws a chord “at random” three ways and gets three answers, scatters four pins, and parks cars along a kerb.</p>
+  <p class="gesture" data-pid="5238f0">Name each random quantity, and let the quantities be the coordinates of one point. If the point is as likely to land in any part as that part’s area says, the chance of an event is the area where it happens over the whole area. Before finding any area, say what is random, and over what.</p>
+</header>
+
+<section class="class step" data-step="21math1">
+  <h2 class="sthead"><span class="stno">21math1</span>A Ribbon Cut in Two Places</h2>
+  <p data-pid="0bc4d1">Claire cuts a ribbon 1 m long at two places chosen without looking, and tries to make a triangle from the three pieces. Sometimes it closes; sometimes one piece is too long. Call the two cut places x and y, in metres from the left end. The pair (x, y) is one point in the square of side 1.</p>
+  <p data-pid="18304c">From here on, a point is <i>dropped evenly</i> in a region when its chance of landing in any part is that part’s area over the region’s area. It is 15stat2’s equally likely pairs of decimals with the places made finer and finer: the share of pairs in a part heads to the part’s area. Two places, each even on [0, 1] and chosen without regard to each other, make a point dropped evenly in the square.</p>
+  <p data-pid="d8a63e">Three pieces make a triangle exactly when each is shorter than the other two together (18b2), so exactly when each is shorter than half the ribbon. With x below y, the pieces are x, y − x and 1 − y.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the ribbon">
+x \lt \tfrac12 @@ the left piece
+1 - y \lt \tfrac12, \text{ so } y \gt \tfrac12 @@ the right piece
+y - x \lt \tfrac12 @@ the middle piece
+(0, \tfrac12),\ (\tfrac12, \tfrac12),\ (\tfrac12, 1) @@ corners of the part: area ⅛ (18g4)
+\htmlClass{new}{\text{chance} = 2 \cdot \tfrac18 = \tfrac14} @@ x above y: the flip across y = x (20c3)
+  </pre>
+  <p data-pid="e39957">Share-of-area technique: <b>when the random quantities make a point dropped evenly in a region, the chance of an event is the area of the part where it happens over the area of the whole region.</b> Draw the part first, from inequalities; then find its area. If the point is not even, the technique does not apply as it stands. Claire cuts once, then cuts the longer piece. Fix the first cut at x, below ½ by the flip. The second cut lands evenly on a piece of length 1 − x, and makes a triangle only in a stretch of length x, so its chance is x/(1 − x). Average that over x (16g5).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the longer piece cut again">
+2\int_0^{1/2} \frac{x}{1 - x}\,dx @@ average over x even on [0, ½] (16g5)
+= 2\Big[-x - \ln(1 - x)\Big]_0^{1/2} @@ x/(1 − x) = −1 + 1/(1 − x) (17b)
+\htmlClass{new}{= 2\ln 2 - 1 \approx 0.386} @@ better than ¼
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·math.1.1</span><span class="ph understand">understand</span>How does the share-of-area technique turn a chance into an area, and why must the point be dropped evenly before the area can be read straight off?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21math2">
+  <h2 class="sthead"><span class="stno">21math2</span>A Needle on the Boards</h2>
+  <p data-pid="625e6e">Sarah drops a needle of length ℓ on a floor of boards of width d, with ℓ no more than d. Two numbers fix how it lies, as far as the cracks care: y, the distance from the needle’s middle to the nearest crack, from 0 to d/2; and θ, the angle between the needle and the cracks, from 0 to π/2. Dropped carelessly from a height, (θ, y) is taken as a point dropped evenly in that rectangle. Like 15stat3’s densities, this is a guess to be checked against counts, not a fact proved.</p>
+  <p data-pid="beb95d">Each half of the needle reaches ½ℓ sin θ across the boards (21b5). So the needle lies across a crack exactly when y ≤ ½ℓ sin θ: the part of the rectangle under a sine.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the needle">
+\text{whole} = \tfrac{\pi}{2} \cdot \tfrac{d}{2} = \tfrac{\pi d}{4} @@ the rectangle
+\text{part} = \int_0^{\pi/2} \tfrac{\ell}{2}\sin\theta\,d\theta = \tfrac{\ell}{2} @@ ∫ sin = −cos (21n1)
+\htmlClass{new}{\text{chance} = \frac{\ell/2}{\pi d/4} = \frac{2\ell}{\pi d}} @@ share of area (21math1)
+  </pre>
+  <p data-pid="22dbe9">Needle technique: <b>a needle of length ℓ dropped evenly on boards of width d, with ℓ ≤ d, lands across a crack with chance 2ℓ/(πd); so n drops with k crossings estimate π as 2ℓn/(dk).</b> With the needle as long as the boards are wide, the chance is 2/π, about 0.637. That is 21n.4.5’s chance, now found.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s count">
+\ell = d,\ \ n = 100,\ \ k = 63 @@ her drops and crossings
+\htmlClass{new}{\pi \approx \tfrac{2 \cdot 100}{63} \approx 3.17} @@ the estimate
+  </pre>
+  <p data-pid="1ad41b">The estimate creeps toward π slowly: each extra place of π needs about a hundred times as many drops. Why, and how sure an estimate can be, are questions for rung 30.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·math.2.1</span><span class="ph understand">understand</span>Which two quantities fix how a dropped needle lies relative to the cracks, and why is the chance of a crossing the area under a sine?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21math3">
+  <h2 class="sthead"><span class="stno">21math3</span>Random Over What?</h2>
+  <p data-pid="45a9a3">Joy asks: draw a chord of a circle of radius r at random. How likely is it to be longer than a side of the triangle with three equal sides set in the circle? Two corners a third of a turn apart are r√3 apart (21b4). A chord whose middle is p from the centre has length 2√(r² − p²) (18a4), so it beats r√3 exactly when p is less than r/2.</p>
+  <p data-pid="ff4765">Evita, Randy and Mike each answer, each choosing the chord a different way.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three chords">
+\text{ends even on the rim: } \tfrac13 @@ fix one end; the other must land on the far third
+\text{middle even on a radius: } \tfrac{r/2}{r} = \tfrac12 @@ turn the radius anywhere
+\text{middle even in the disc: } \tfrac{\pi (r/2)^2}{\pi r^2} = \tfrac14 @@ share of area (21math1); disc (21n3)
+  </pre>
+  <p data-pid="fc732c">From here on, the <i>dropping rule</i> of a random choice is the statement of which quantities are dropped evenly, and where. Say-over-what technique: <b>a chance found by area belongs to a stated dropping rule; different rules for the same words, “a random chord” or “a random line”, can give different chances, and the rule must match how the thing is really made.</b></p>
+  <p data-pid="04eb83">All three answers are right, each for its own rule; the question named no rule, so it named no chance. Sarah’s needle had a rule: even in the angle and even in the distance to a crack. Straws thrown from a height across a circle drawn on the floor make chords whose middles fall evenly along a radius, and the share comes out near ½.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·math.3.1</span><span class="ph understand">understand</span>Why can one question about a random chord have several right answers, and what must be stated before a chance is found by area?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21math4">
+  <h2 class="sthead"><span class="stno">21math4</span>Four Pins and a Band</h2>
+  <p data-pid="68a060">Randy drops four pins evenly on a triangular board and stretches a rubber band round them. Sometimes the band touches all four, and outlines a four-sided figure with no dent. Sometimes one pin lies inside the triangle of the other three, and the band touches only three.</p>
+  <p data-pid="0cb1c8">From here on, a region is <i>dentless</i> when the segment between any two of its points stays inside it. The band misses a pin exactly when that pin lies inside the triangle of the other three. Wherever three pins land, the fourth lands inside their triangle with chance its area over the board’s (21math1); averaged over where the three land, that is the mean triangle over the board. At most one pin can be inside the others’ triangle, since the other three are then corners of a triangle holding it, so the four cases add.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the pins">
+\text{chance of a pin inside} = 4 \cdot \tfrac{\text{mean triangle}}{\text{board}} @@ four cases that cannot happen together
+\text{triangular board: mean} = \tfrac{1}{12}\,\text{board} @@ found by integrals over many letters (rung 28)
+\htmlClass{new}{\text{chance of four corners} = 1 - \tfrac{4}{12} = \tfrac23} @@ the band touches all four
+  </pre>
+  <p data-pid="4a89f4">Four-pin technique: <b>four points dropped evenly in a dentless region fail to be the corners of a dentless four-sided figure with chance four times the mean area of the triangle of three of them, over the region’s area.</b> Rung 28’s integrals over several letters at once find the mean triangle; the technique turns a question about four points into one about three.</p>
+  <pre class="lines" data-k="ember" data-label="this page: other boards">
+\text{square: } 1 - 4 \cdot \tfrac{11}{144} = \tfrac{25}{36} @@ mean triangle 11/144 of the square
+\text{disc: } 1 - \tfrac{35}{12\pi^2} \approx 0.705 @@ mean triangle 35/(48π²) of the disc
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·math.4.1</span><span class="ph understand">understand</span>Why does the chance that four random points are the corners of a dentless figure come down to the mean area of a random triangle?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21math5">
+  <h2 class="sthead"><span class="stno">21math5</span>Cars Parked Along a Kerb</h2>
+  <p data-pid="dae882">Mike watches cars park along a kerb with no marked bays. Every car is one car-length long. Each driver picks a place evenly among the places where the car still fits, and never moves once parked. When no gap of one car-length is left, the kerb is full, with some space wasted. How many cars fill a kerb of length x, on average?</p>
+  <p data-pid="5f4965">From here on, M(x) is the mean count of cars on a kerb of length x, in car-lengths. A kerb shorter than 1 takes none, and one from 1 up to 2 takes exactly one. On a longer kerb, the first car’s back lands evenly at t on [0, x − 1], leaving gaps t and x − 1 − t that fill separately, each as a kerb of its own. Average over t (16g5); the flip t to x − 1 − t shows the two gaps have the same mean.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the kerb">
+M(x) = 1 + \text{mean of } \big(M(t) + M(x - 1 - t)\big) @@ the first car, then two kerbs
+= 1 + \frac{2}{x - 1}\int_0^{x - 1} M(t)\,dt @@ average over t (16g5)
+2 \le x \le 3:\ \ = 1 + \frac{2}{x - 1}\int_1^{x - 1} 1\,dt @@ M is 0 below 1, and 1 from 1 to 2
+\htmlClass{new}{M(x) = 1 + \frac{2(x - 2)}{x - 1}} @@ one car at x = 2, two at x = 3
+  </pre>
+  <p data-pid="619c2f">Split-in-copies technique: <b>when a random first step splits a problem into smaller copies of itself, the mean answer for size x is the first step’s own count plus the copies’ mean answers, averaged over where the first step lands.</b> It gives the kerb one stretch of length at a time, each from the ones before.</p>
+  <p data-pid="8d38ce">On a long kerb the share filled settles near 0.748, so about a quarter of the kerb is wasted however patient the drivers are. Finding that number needs rung 24, whose equations tie a function to its own rate.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·math.5.1</span><span class="ph understand">understand</span>How does the mean count for one length come from the mean counts for shorter lengths, when a random first step splits the problem in two?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21math6">
+  <h2 class="sthead"><span class="stno">21math6</span>Moves to Watch Out For</h2>
+  <p data-pid="0d038d">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a random chord has one chance}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it depends on the dropping rule: rim, radius and disc give ⅓, ½ and ¼ (21math3)
+\text{one cut, then the longer piece: } \tfrac14 \text{ again}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; that point is not even in the square; average x/(1 − x) instead (21math1)
+\text{crossing chance} = \tfrac{\ell}{d}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the part is the area under ½ℓ sin θ, over the rectangle πd/4 (21math2)
+\text{triangle or not: two cases, so } \tfrac12\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; two outcomes need not be equally likely; draw the part and find its area (21math1)
+\text{chance of a pin inside} = \tfrac{\text{mean triangle}}{\text{board}}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; any of the four pins can be the one inside: four times that (21math4)
+\text{fill share } 0.748 \text{ on every kerb}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; it settles only on long kerbs; short ones are found one stretch at a time (21math5)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·math.6.1</span><span class="ph understand">understand</span>Which move above gives a chance before the way of choosing is stated, and which footing catches it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">21·math.7.1</span><span class="tagq">do</span>Find the chance that a segment dropped evenly on a floor ruled into equal squares, as long as a square is wide, crosses no line at all.</div>
+  <div class="chq"><span class="chid">21·math.7.2</span><span class="tagq">make</span>Make a dropping rule of your own for a random chord, different from the three on the page, find its chance of beating the side of the triangle set in the circle, and say how a machine could carry the rule out.</div>
+  <div class="chq"><span class="chid">21·math.7.3</span><span class="tagq">converse</span>The needle technique turns π into a chance. Run it the other way: from the share of crossings in many drops, how is an unknown length found, and what must already be known?</div>
+  <div class="chq"><span class="chid">21·math.7.4</span><span class="tagq">edge</span>Find the chance of crossing at least one crack when the needle is longer than the boards are wide, and check that it heads to certainty as the needle grows.</div>
+  <div class="chq"><span class="chid">21·math.7.5</span><span class="tagq">open</span>When squares are dropped at random on a large floor, each where it still fits, until none fits, nobody has an exact formula for the share covered. Say how you would estimate it, and what would make you trust the estimate.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r21logi.html">← 21·logi · where should the depots go, and whom should they serve?</a><a href="r21math2.html">21·math2 · how can cutting and sweeping find an area? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="99d15d">Chance as a share of area is <b>geometric probability</b>, and a point dropped evenly is <b>uniformly distributed</b>; a dropping rule is a <b>probability distribution</b>, or the sampling method. The ribbon is the <b>broken stick problem</b>. The needle is <b>Buffon’s needle problem</b>; a floor ruled into squares is the <b>Buffon and Laplace</b> needle problem, and a needle longer than the boards the <b>long needle</b> case. The three chords are <b>Bertrand’s paradox</b>, and the straw rule is defended by Jaynes’s <b>method of transformation groups</b>. A dentless region is <b>convex</b>, and the band outlines the <b>convex hull</b>; the four pins are <b>Sylvester’s four-point problem</b>. The kerb is <b>Rényi’s parking problem</b>, its long-run share <b>Rényi’s parking constant</b>, and squares dropped until none fits are <b>random sequential adsorption</b>. Split-in-copies gives a <b>recursive</b> rule for a mean, here an <b>integral equation</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="e28f63">Georges-Louis Leclerc, Comte de Buffon, posed the needle in 1733 and published his answer in 1777; Pierre-Simon Laplace took up the ruled floor in 1812. Joseph Bertrand gave the three chords in his <i>Calcul des probabilités</i> of 1889, and Edwin Jaynes argued for the radius rule in 1973. James Joseph Sylvester posed the four points in 1864, and Wilhelm Blaschke showed in 1917 that the triangle gives the smallest chance of four corners and the disc the largest. Alfréd Rényi solved the parking problem in 1958. The broken stick was set in a Cambridge examination in the 1850s, and Henri Poincaré discussed it in his lectures on chance.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

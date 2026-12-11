@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>20·math2 · What Rules Does a Flat Fold Obey?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r20math.html">← 20·math what does one extra line or move reveal?</a><a href="r20math3.html">next: 20·math3 which shapes can tile a floor? →</a></p>
+  <div class="tags"><span class="tag math">20·math2 · mathematics</span></div>
+  <h1>What Rules Does a Flat Fold Obey?</h1>
+  <p data-pid="8b9421">What rules does a flat fold obey? Claire creases a square of paper so that four creases meet at one point, and it will not lie flat. She moves one crease a little and it folds flat at once. Each fold is a flip of part of the sheet (20c3), and flips keep every distance and angle (20d3). From that one fact this page finds the angle rule and the count rule at a corner that folds flat, reads fold drawings, predicts the pattern a cut makes in folded paper, follows the thickness of paper folded in half again and again, asks whether folding can lengthen an outline, and builds things that fold: sheets that open in one motion, pages that stand up, a ring that turns through itself, and solids made of many identical units.</p>
+  <p class="gesture" data-pid="c7fb29">A fold is a flip. Every rule on this page comes from asking what flips keep and what they reverse: they keep lengths and angles, and each one turns the paper over (20g3). At a corner that folds flat, the paper must come back to where it started, the same side up; that is the angle rule and the count rule.</p>
+</header>
+
+<section class="class step" data-step="20math21">
+  <h2 class="sthead"><span class="stno">20math21</span>Angles at a Flat Corner</h2>
+  <p data-pid="e18677">Claire’s first corner has four creases, with angles 100°, 70°, 80° and 110° between them going round. It folds flat. Her second has 100°, 80°, 90° and 90°, and it will not. In the first, the first and third angles add to 180°, and so do the second and fourth; in the second they do not.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s corners">
+100^\circ + 80^\circ = 70^\circ + 110^\circ = 180^\circ @@ the first: it folds flat
+100^\circ + 90^\circ = 190^\circ \ne 170^\circ @@ the second: it does not
+  </pre>
+  <p data-pid="63f500">Why: draw a small circle round the corner, then fold flat. Each piece between two creases keeps its angle (20d3) and lands round the same point. Walk round the circle on the paper: the image moves forward through the first angle, then each crease is a flip, so it turns back through the second, forward through the third, and so on. After the last angle it must be back where it began, the same side up. A flip turns the paper over (20g3), so the creases must be even in number (20g4).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the walk round the corner">
+\theta_1 - \theta_2 + \theta_3 - \theta_4 + \cdots = 0 @@ the walk comes home
+\theta_1 + \theta_2 + \theta_3 + \theta_4 + \cdots = 360^\circ @@ the angles fill the corner
+\htmlClass{new}{\theta_1 + \theta_3 + \cdots = \theta_2 + \theta_4 + \cdots = 180^\circ} @@ add, and halve
+  </pre>
+  <p data-pid="f70ed8">From here on, a <i>flat corner</i> is a point inside a sheet where creases meet and the folded sheet lies flat. Angle-rule technique: <b>at a flat corner the creases are even in number, and the angles between them, taken alternately, add to 180°.</b> For a single corner the rule is also enough: some choice of crease directions folds it flat. For a sheet with many corners, passing the rule at each is not enough, and checking a whole sheet is much harder.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·math2.1.1</span><span class="ph understand">understand</span>What does the angle rule say about a flat corner, and why must the creases there be even in number?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="20math22">
+  <h2 class="sthead"><span class="stno">20math22</span>Mountains and Valleys</h2>
+  <p data-pid="908fb1">Seen from the coloured side, a crease is a valley when the paper folds up towards you and a mountain when it folds away. Claire’s flat corner of four creases has three mountains and one valley. However she changes the angles, a flat corner of four creases always has three of one kind and one of the other.</p>
+  <p data-pid="e5831d">Why: cut out a tiny piece round the corner and fold it flat. Its edge becomes a squashed polygon with one corner at each crease: seen from above, its angle is 360° at a mountain and 0° at a valley. A polygon with n corners has angles adding to (n − 2) · 180°, from cutting it into triangles (18f6).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the squashed polygon">
+M \cdot 360^\circ + V \cdot 0^\circ = (n - 2) \cdot 180^\circ @@ angle sum
+2M = n - 2 = M + V - 2 @@ divide by 180°; n = M + V
+\htmlClass{new}{M - V = -2} @@ seen from the other side, +2
+  </pre>
+  <p data-pid="d6e1f0">Count-rule technique: <b>at a flat corner, the mountain creases and the valley creases differ in number by exactly two.</b> A road map creased in a grid has four creases at every crossing, all angles 90°, so the angle rule holds; the count rule says three must be of one kind and one of the other. A crossing with all four creases alike can never fold flat, and that is why a map refolds only one way.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·math2.2.1</span><span class="ph understand">understand</span>What does the count rule say about mountains and valleys at a flat corner, and how does a polygon’s angle sum prove it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="20math23">
+  <h2 class="sthead"><span class="stno">20math23</span>Reading and Drawing Folds</h2>
+  <p data-pid="ccb17b">Jean follows folding instructions for a paper bird. Each step is a drawing: a line of dashes is a valley fold, a line of dashes and dots is a mountain fold, an arrow shows which way the paper moves, a thin line is a crease made earlier, and a looped arrow means turn the paper over. The same marks are used in every country, so she needs no words.</p>
+  <p data-pid="4c5cb2">From here on, a <i>crease map</i> is the open square with every crease of the finished fold drawn on it at once, mountains in one style and valleys in another. A <i>base</i> is a standard folded shape that many designs start from: a square collapsed into a smaller square, or into a long diamond with four flaps. Designers draw crease maps first and work out the steps afterwards.</p>
+  <p data-pid="c43bb9">Fold-reading technique: <b>a fold drawing marks each crease by its kind, valley or mountain, and each movement by an arrow; a crease map shows every crease at once; and before folding, every flat corner on a crease map must pass the angle rule (20math21) and the count rule (20math22).</b> A map that fails either at one corner cannot be folded flat, however clever the steps.</p>
+  <p data-pid="b11d1b">Two habits change what the drawings allow. Some folders use only valley and mountain folds, one at a time, so every step is a single flip that a beginner can follow. Others fold thick paper that has been dampened, so it can be pressed into curves that hold their shape when dry; their models have soft curves that no crease map shows.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·math2.3.1</span><span class="ph understand">understand</span>What does a crease map show that a step drawing does not, and what must be checked at every corner of a crease map before folding?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="20math24">
+  <h2 class="sthead"><span class="stno">20math24</span>Fold, Then Cut</h2>
+  <p data-pid="ce68dd">Joy folds a square of paper in half, then folds the half into thirds round the middle of the fold, then in half again. The paper is now a thin wedge of 12 layers. She snips a few notches through all of them and opens the paper: a snowflake with six arms, each arm a mirror image of its neighbours.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s snowflake">
+2 \cdot 3 \cdot 2 = 12 \text{ layers} @@ half, thirds, half
+360^\circ / 12 = 30^\circ @@ each layer a wedge
+\htmlClass{new}{12 = 2 \cdot 6} @@ the symmetries of a regular hexagon (19f2)
+  </pre>
+  <p data-pid="248ec0">Why: the cut is copied into every layer, and two neighbouring layers are flips of each other across the crease between them (20c3). So the opened pattern is kept by the flip across each crease line, and by every product of those flips: two flips across crossing lines make a turn (20e2). These moves form a group (20b4) with one member for each layer.</p>
+  <p data-pid="3c39cd">Fold-then-cut technique: <b>a cut through every layer of a folded sheet is copied into each layer, each copy the flip of its neighbour across the crease between them; so the opened pattern is kept by the flip across every crease line and every product of those flips, and the layers count its copies.</b> It also runs the other way. To cut a square from the middle of a sheet with one straight cut, fold along the square’s two middle lines and then along one diagonal of the quarter: all four sides now lie on one line, and one cut takes the square out. Any figure of straight sides can be cut out by one straight cut after enough folding.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·math2.4.1</span><span class="ph understand">understand</span>Why is the pattern cut in a folded sheet kept by the flips across the creases, and what does the number of layers count?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="20math25">
+  <h2 class="sthead"><span class="stno">20math25</span>Folding in Half Again and Again</h2>
+  <p data-pid="e8c300">Mike folds a sheet of paper 0.1 mm thick in half, and in half again, and again. Each fold doubles the layers, so the thickness doubles (4g). After 42 folds the stack would reach past the Moon, about 384 000 km away. He cannot get past seven folds.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s stack">
+t_n = t \cdot 2^n @@ n folds, each doubling (4g)
+0.1\text{ mm} \cdot 2^{42} \approx 440\,000\text{ km} @@ 42 folds
+L_n = L / 2^n @@ each fold halves the length
+\htmlClass{new}{\tfrac{L_n}{t_n} = \tfrac{L}{t \cdot 4^n}} @@ length over thickness falls fourfold a fold
+  </pre>
+  <p data-pid="95cf12">The stack stops folding when it is too short for its thickness: the bend at each fold must wrap round every layer already there. Doubling technique: <b>folding in half n times multiplies the thickness by 2ⁿ and divides the length by 2ⁿ, so the ratio of length to thickness falls by 4 at every fold, and each extra fold needs about four times the paper.</b> A long, thin strip folded always the same way goes further than a sheet folded in alternate directions. The exact length the bends use needs the length of a half circle, which rung 21 measures.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·math2.5.1</span><span class="ph understand">understand</span>Why does each extra fold in half need about four times as much paper, and what stops a stack from folding again?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="20math26">
+  <h2 class="sthead"><span class="stno">20math26</span>A Longer Outline From Folding</h2>
+  <p data-pid="4a3ec9">Randy folds one corner of a square napkin 40 cm on a side over onto itself, along a line that cuts 10 cm off each of two edges. The outline loses two edges of 10 cm and gains the crease, about 14.1 cm. It is shorter than before.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one fold">
+160 - 10 - 10 + \sqrt{10^2 + 10^2} @@ right triangle (18a4)
+\approx 154.1\text{ cm} < 160\text{ cm} @@ shorter
+\text{crease piece } XY \le \text{hidden edge from } X \text{ to } Y @@ triangle inequality (18b2)
+\htmlClass{new}{\text{outline after} \le \text{outline before}} @@ for any one straight fold
+  </pre>
+  <p data-pid="ba8070">Why: after one fold the outline is made of pieces of the old edge, some flipped, which keeps their lengths (20d3), and pieces of the crease. Each piece of crease on the outline has its two ends joined by a piece of old edge that is now hidden, and a straight segment is no longer than any path between its ends.</p>
+  <p data-pid="a23d51">One-fold technique: <b>one straight fold of a flat shape never lengthens its outline, since each crease piece on the new outline replaces a piece of old edge with the same ends.</b> The surprise is that many folds together can: thin pleats, folded back and forth and pushed out as long points, make a folded square whose outline is longer than the square’s, and with enough points as long as you like.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·math2.6.1</span><span class="ph understand">understand</span>Why does one straight fold never lengthen the outline of a flat shape, and what lets many folds together do it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="20math27">
+  <h2 class="sthead"><span class="stno">20math27</span>One Motion Opens the Whole</h2>
+  <p data-pid="2d18d4">Sarah folds a map in a zigzag grid of equal parallelograms. Pulling two opposite corners opens the whole sheet at once, and pushing them closes it flat again. Every corner of the grid has four creases, three of one kind and one of the other (20math22), and its angles are a parallelogram’s, α and 180° − α, taken alternately (20math21).</p>
+  <pre class="lines" data-k="ember" data-label="this page: one corner of Sarah’s grid">
+80^\circ + 100^\circ = 180^\circ @@ alternate angles (20math21)
+3 \text{ mountains},\ 1 \text{ valley} @@ the count rule (20math22)
+\htmlClass{new}{\text{every corner a copy}} @@ one corner checked checks them all
+  </pre>
+  <p data-pid="5d8b94">From here on, a <i>rigid fold</i> is a crease pattern that can be folded with every panel kept flat, the creases working as hinges. Fold-mechanism technique: <b>a rigid fold whose crease angles are all fixed by one of them opens and closes in one motion; each corner must pass the angle and count rules, and a pattern of repeated corners repeats the motion across the sheet.</b> Showing that one angle fixes all the others needs rung 21’s angles.</p>
+  <p data-pid="451d96">Other rigid folds work the same way. A tube of paper squashed from its ends buckles into a pattern of diamonds, which can be creased in on purpose so the tube folds flat and springs back. A flat sheet cut so that thin parts of it bend like hinges becomes a mechanism with no separate parts. And folded toys move by the same hinges: a paper bird flaps its wings when its tail is pulled.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·math2.7.1</span><span class="ph understand">understand</span>What makes a crease pattern open and close in one motion, and what must each of its corners satisfy?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="20math28">
+  <h2 class="sthead"><span class="stno">20math28</span>Pages That Stand Up</h2>
+  <p data-pid="eaba16">Jean makes a card with a step that stands up when the card opens. She cuts two parallel slits across the middle fold, pushes the strip between them through, and creases it. The strip’s crease on the left page is 3 cm from the middle fold, and on the right page 5 cm.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s step">
+\text{spine to left crease} = 3,\ \text{to right crease} = 5 @@ measured on the pages
+\text{strip: } 5 \text{ from the left crease},\ 3 \text{ on} @@ opposite sides equal
+\htmlClass{new}{\text{a parallelogram at every opening}} @@ three sides decide (18f5, 18f6)
+  </pre>
+  <p data-pid="cc36dc">The spine and the three creases of the step are four hinges, and the four pieces between them have opposite sides equal, so they make a parallelogram however wide the card is open (18f5, 18f6). As the card closes, the angle at the spine shrinks to nothing and the parallelogram lies flat between the pages.</p>
+  <p data-pid="5e1f59">Parallel-fold technique: <b>a pop-up piece hinged to both pages lies flat when the card closes and stands when it opens when its creases and the spine make a parallelogram: each piece of the pop-up is as long as the distance, on the other page, from the spine to that page’s crease.</b> A piece glued across the spine in a V obeys a rule of equal angles instead, and rung 21’s angles carry it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·math2.8.1</span><span class="ph understand">understand</span>What lengths must a parallel pop-up piece have so that it stands when the card opens and lies flat when it closes, and why?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="20math29">
+  <h2 class="sthead"><span class="stno">20math29</span>A Ring That Turns Through Itself</h2>
+  <p data-pid="8c25d9">Terry prints a strip of triangles, folds it into six tetrahedra joined in a ring, each hinged to the next along an edge, and the ring turns through its own centre, over and over. In each tetrahedron the two hinge edges are opposite edges, and in the usual ring they are square to each other.</p>
+  <p data-pid="8df24f">A tetrahedron with that shape is easy to place in space (18a7): two opposite edges, one along the first axis at height q, one along the second axis at height −q. All four faces are then alike.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s tetrahedron">
+(\pm 1, 0, q),\ \ (0, \pm 1, -q) @@ the four corners
+u = (2, 0, 0),\ \ v = (0, 2, 0) @@ the two hinge edges
+|u + v|^2 = 8 = |u|^2 + |v|^2 @@ distance in space (18a7)
+\htmlClass{new}{u \perp v} @@ right triangle (18a4)
+  </pre>
+  <p data-pid="e09148">Turning-ring technique: <b>a ring of tetrahedra joined edge to edge turns through its own centre when each is hinged to its two neighbours along two opposite edges, square to each other; the net is one strip of triangles, each tetrahedron folded from four of them.</b> Six is the usual number for such a ring.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·math2.9.1</span><span class="ph understand">understand</span>How must each tetrahedron in a turning ring be hinged to its neighbours, and how can the hinge edges be shown to be square to each other?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="20math210">
+  <h2 class="sthead"><span class="stno">20math210</span>Many Units, One Solid</h2>
+  <p data-pid="e3bf25">Evita folds identical units, each a parallelogram of paper with two pockets and two tabs. Tucked together, each unit makes one edge of a solid with triangular faces, with a small pyramid standing on each face. To build the solid with eight faces, she needs one unit for each of its edges.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s count">
+E = \tfrac{3F}{2} @@ each face three edges, each edge two faces (4k)
+F = 8:\ E = 12 @@ the eight-faced solid
+F = 20:\ E = 30 @@ the twenty-faced solid
+\htmlClass{new}{\text{units} = E} @@ one unit an edge
+  </pre>
+  <p data-pid="17f010">Unit-count technique: <b>when each unit makes one edge, the units needed are the solid’s edges, counted as faces times sides per face, halved, since each edge lies on two faces.</b> Rung 42 ties the counts of faces, edges and corners together for every such solid.</p>
+  <p data-pid="3627ba">Evita wants three colours, with every face showing three different colours. The eight-faced solid’s edges fall into three rings of four, each ring going round its middle, and each face has one edge in each ring. So colour each ring with one colour: four units of each, and every face sees all three.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·math2.10.1</span><span class="ph understand">understand</span>How is the number of units for a solid counted when each unit makes one edge, and what must each colour do for every face to show three colours?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="20math211">
+  <h2 class="sthead"><span class="stno">20math211</span>Moves to Watch Out For</h2>
+  <p data-pid="cdd95c">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\theta_1 + \theta_2 = 180^\circ\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the angles must be taken alternately, first with third and second with fourth (20math21)
+\text{three creases at a flat corner}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a flat corner has an even number of creases, since each one turns the paper over (20math21)
+M = V\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; at a flat corner mountains and valleys differ by exactly two (20math22)
+\text{one more fold needs twice the paper}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; length over thickness falls fourfold a fold, so the paper needed grows about fourfold (20math25)
+\text{one fold can lengthen the outline}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; one straight fold never does; only many folds together can (20math26)
+\text{units} = \text{faces}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; each unit makes an edge: faces times sides, halved (20math210)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·math2.11.1</span><span class="ph understand">understand</span>Which move above takes the angles at a flat corner in the wrong grouping, and which rule of the page catches it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">20·math2.12.1</span><span class="tagq">do</span>Draw a crease map with one corner of six creases that passes both the angle rule and the count rule, and fold it flat.</div>
+  <div class="chq"><span class="chid">20·math2.12.2</span><span class="tagq">make</span>Make a pop-up card with two parallel steps of different depths, and state the lengths your rule demands before you cut.</div>
+  <div class="chq"><span class="chid">20·math2.12.3</span><span class="tagq">converse</span>The angle rule is needed for a single corner to fold flat. Is it also enough? Test corners of your own, and say what else must be chosen before the corner folds.</div>
+  <div class="chq"><span class="chid">20·math2.12.4</span><span class="tagq">edge</span>Say what the fold-then-cut copies look like when the creases are all parallel, as in a strip folded back and forth, and which moves keep the opened pattern.</div>
+  <div class="chq"><span class="chid">20·math2.12.5</span><span class="tagq">open</span>Nobody has found a formula for the number of ways a strip of stamps, joined end to end, can be folded into a pile. Count the ways for short strips by hand and look for a pattern.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r20math.html">← 20·math · what does one extra line or move reveal?</a><a href="r20math3.html">20·math3 · which shapes can tile a floor? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="83dea9">A flat corner is a <b>flat-foldable vertex</b>; the angle rule is <b>Kawasaki’s</b> result, also named for Justin, and the count rule is <b>Maekawa’s</b>. A step drawing uses the <b>Yoshizawa-Randlett system</b>, and a crease map is a <b>crease pattern</b>; the two bases are the <b>square base</b>, or <b>preliminary base</b>, and the <b>bird base</b>. Folding with valley and mountain folds only is <b>pureland origami</b>, and folding dampened paper is <b>wet-folding</b>. Joy’s snowflake is a <b>paper snowflake</b>; folding and cutting as an art is <b>kirigami</b>, and cutting a figure out with one cut is the <b>fold-and-cut problem</b>. Folding a map is <b>map folding</b>, and counting the folds of a strip is <b>stamp folding</b>. Randy’s question is the <b>napkin folding problem</b>, also <b>Arnold’s rouble problem</b>. Sarah’s grid is the <b>Miura fold</b>; a rigid fold is <b>rigid origami</b>, the squashed tube the <b>Yoshimura pattern</b>, the sheet with hinges cut in a <b>lamina emergent mechanism</b>, and moving models are <b>action origami</b>. Terry’s ring is a <b>kaleidocycle</b>. Jean’s card is a <b>pop-up</b> with a <b>parallel fold</b>, or <b>box fold</b>, and the glued piece is a <b>V-fold</b>; cut-and-fold pop-up buildings are <b>origamic architecture</b>. Evita’s units are <b>Sonobe units</b>, the craft is <b>modular origami</b>, and a ball of units is a <b>kusudama</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="7a2cdc">Toshikazu Kawasaki and Jacques Justin found the angle rule in the 1980s, and Jun Maekawa the count rule in the same years. Akira Yoshizawa devised the fold marks in the 1950s, Samuel Randlett and Robert Harbin spread them in English books, and Yoshizawa also developed wet-folding. John Smith described pureland folding in the 1970s. A Japanese puzzle book of 1721 asked for shapes cut with one cut; Erik Demaine, Martin Demaine and Anna Lubiw showed in 1998 that every figure of straight sides can be. Britney Gallivan, a high school student, folded a long strip in half twelve times in 2002 and worked out the length needed. Vladimir Arnold posed the napkin question in 1956, and Robert Lang and others later showed that folding can lengthen the outline. Koryo Miura designed his fold in the 1970s, and it opened a solar panel in space in 1995; Yoshimaru Yoshimura described the diamond buckling in 1955. Wallace Walker made the turning ring in 1958. Pop-up books grew in the 1800s, and Masahiro Chatani began origamic architecture in the 1980s. Mitsunobu Sonobe designed his unit in the 1960s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

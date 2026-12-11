@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>18·stat2 · How Do You Sort Things Into Groups Nobody Named?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r18stat.html">← 18·stat where is the middle of a map full of points?</a><a href="r18concl.html">next: 18·∎ conclusion →</a></p>
+  <div class="tags"><span class="tag stat">18·stat2 · statistics</span></div>
+  <h1>How Do You Sort Things Into Groups Nobody Named?</h1>
+  <p data-pid="a2dad3">How do you sort things into groups nobody named? A pile of records, stops on a map, plants in meadows or signals on a wire comes with no labels, yet some of them plainly belong together. 18a gave points a distance. This page first gives a distance to records whose columns mix numbers, ranks and kinds. Then it sorts by two plans: gather points round centres that move to their groups’ means, or join the two nearest groups again and again. It scores a sorting against another and against itself, asks how many groups there are and whether there are any, and ends with two sortings done in the field: meadows by their plants, and nerve signals by their shapes.</p>
+  <p class="gesture" data-pid="d0cedd">Choose a distance. Either pick centres, send each point to its nearest centre, move each centre to its group’s mean, and repeat; or start with every point alone and keep joining the two nearest groups, writing down how far apart they were. Then score the result: by pairs, against another sorting, or by how tight each group is next to how far it sits from the others.</p>
+</header>
+
+<section class="class step" data-step="18stat21">
+  <h2 class="sthead"><span class="stno">18stat21</span>How Unlike Are Two Records?</h2>
+  <p data-pid="8f08eb">Claire keeps a list of the animals at her shelter. Each record has four columns: kind (dog or cat), weight in kilograms, age band (young, adult, old) and coat (short or long). Gomez is a dog, 30 kg, adult, short-coated; Finn a dog, 12 kg, young, long-coated; Serena a cat, 4 kg, old, long-coated; Murphy a cat, 6 kg, adult, short-coated. Which two are most alike?</p>
+  <p data-pid="9f68e8">18a2’s distance cannot add kilograms to coats. So each column is first brought to a scale from 0 to 1: a number column’s difference is divided by its range, 26 kg here (4stat2); a rank column, the age band ranked 1 to 3, the same way by its range of ranks, 2; a kind column scores 0 for the same and 1 for different. Then the column scores are averaged.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Gomez against Finn">
+\text{kind: } 0 @@ both dogs
+\text{weight: } \tfrac{30 - 12}{26} \approx 0.69 @@ over the range
+\text{age: } \tfrac{2 - 1}{2} = 0.5 @@ over the range of ranks
+\text{coat: } 1 @@ different
+\htmlClass{new}{\tfrac{0 + 0.69 + 0.5 + 1}{4} \approx 0.55} @@ Serena and Murphy: about 0.39
+  </pre>
+  <p data-pid="aeaa48">Mixed-columns technique: <b>to measure how unlike two records are when their columns mix numbers, ranks and kinds, score each column from 0 to 1, a number or rank by its difference over the column’s range and a kind by 0 for the same and 1 for different, and average the scores.</b> A column missing from either record is left out of that average. Weights in the average let one column count for more, as in 5stat6’s weighted means.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·stat2.1.1</span><span class="ph understand">understand</span>How are columns of numbers, ranks and kinds brought to one scale, and how are they combined into one measure of unlikeness?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18stat22">
+  <h2 class="sthead"><span class="stno">18stat22</span>Centres and Groups, Taking Turns</h2>
+  <p data-pid="5d6d7a">Jean has six delivery stops and two vans, and wants two rounds with stops close together. On her grid the stops are A (1, 1), B (2, 1), C (1, 2), D (5, 4), E (6, 5) and F (5, 5). She picks two starting centres, badly, at A and B, and takes turns: each stop goes to its nearest centre, then each centre moves to the mean of its stops.</p>
+  <pre class="lines" data-k="ember" data-label="this page: total of squared distances to centres">
+\text{nearest to } A: \{A, C\};\ \text{to } B: \{B, D, E, F\} @@ first sort
+\text{centres } (1, 1.5),\ (4.5, 3.75):\ \text{total } 20.25 @@ move to the means
+B \text{ is now nearer } (1, 1.5) @@ re-sort
+\text{centres } (\tfrac43, \tfrac43),\ (\tfrac{16}{3}, \tfrac{14}{3}):\ \text{total } \tfrac83 @@ move again
+\htmlClass{new}{\text{no stop changes group: stop}} @@ 
+  </pre>
+  <p data-pid="a56999">Neither turn can raise the total of squared distances. Sending a point to its nearest centre lowers its own term or leaves it. Moving a centre to its group’s mean is best by 8stat1’s squared misses, used once for each coordinate. There are only so many ways to split the stops, so the turns must stop.</p>
+  <p data-pid="b49f1c">Centres technique: <b>to sort points into a chosen number of groups, pick starting centres, then take turns: send each point to its nearest centre, move each centre to the mean of its group; the total of squared distances never rises, and the turns stop when no point changes group.</b> Where they stop need not be the best split of all, so run from several starts and keep the lowest total. If each group must have the same size, as when each van takes as many stops, the first turn becomes a matching of points to places in groups.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·stat2.2.1</span><span class="ph understand">understand</span>What are the two turns of the centres method, and why can neither turn raise the total of squared distances?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18stat23">
+  <h2 class="sthead"><span class="stno">18stat23</span>Medians and Members as Centres</h2>
+  <p data-pid="94b2b6">Jean adds a seventh stop far out of town. Sent to the first round, it drags that round’s mean centre far from the other stops. A mean follows every far point; a median hardly moves (5stat6).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the first round’s east coordinates, with the far stop">
+1,\ 2,\ 1,\ 30 @@ the far stop at 30
+\text{mean } 8.5 @@ dragged out of town
+\htmlClass{new}{\text{median } 1.5} @@ stays with the stops
+  </pre>
+  <p data-pid="9999a0">So measure distance by city blocks, east part plus north part, and move each centre to the median of each coordinate of its group: by 8stat2’s median misses, that is the centre with the least total city-block distance. Sometimes a centre must be one of the points itself, a real stop where the van parks. Then each group’s centre is the member with the least total distance to the rest.</p>
+  <p data-pid="6a1df1">Robust-centre technique: <b>a centre can be any point that makes its group’s total distance least: the mean for squared distances, the median of each coordinate for city-block distances, or the best member when the centre must be one of the points; the turns of 18stat22 work with any of them.</b> One method lets the members choose: every point keeps passing two kinds of messages, how well each other point would suit it as a centre, and how ready each point is to serve, until a set of centres settles. The number of groups then comes out of the data and a setting for how keen each point is to be its own centre.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·stat2.3.1</span><span class="ph understand">understand</span>Why is a median a steadier centre than a mean, and what changes when a centre must be one of the points?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18stat24">
+  <h2 class="sthead"><span class="stno">18stat24</span>A Share in Every Group</h2>
+  <p data-pid="3f5cb0">A stop that sits between two rounds is put wholly in one. Could it belong a little to each? Say the stop is 1 km from the first centre and 3 km from the second. Give it a share in each group, larger for the nearer centre: here, in proportion to one over the distance squared.</p>
+  <pre class="lines" data-k="ember" data-label="this page: distances 1 and 3">
+\tfrac{1}{1^2} = 1,\ \ \tfrac{1}{3^2} = \tfrac19 @@ one over the distance squared
+\tfrac{1}{1 + 1/9} = 0.9,\ \ \tfrac{1/9}{1 + 1/9} = 0.1 @@ shares that add to 1
+\htmlClass{new}{\text{share } 0.9 \text{ and } 0.1} @@ 
+  </pre>
+  <p data-pid="173e62">Shares technique: <b>give each point a share in every group, falling with its distance to the group’s centre and adding to 1 over the groups; move each centre to the mean of all the points weighted by their shares squared, and repeat until the shares settle.</b> Squaring the shares lets the clear members steer each centre. A larger power in place of the square makes every share more even; as the power comes down toward 1, the shares harden into 18stat22’s one group each.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·stat2.4.1</span><span class="ph understand">understand</span>How does a point get a share in every group, and how do the shares move the centres?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18stat25">
+  <h2 class="sthead"><span class="stno">18stat25</span>Joining the Nearest Groups</h2>
+  <p data-pid="128f3f">Evita records five bird songs and times them: 2, 3, 5, 9 and 10 seconds. She does not know how many kinds of bird sang. Start with each song alone. Join the two nearest groups, and write down how far apart they were. Repeat until one group is left.</p>
+  <p data-pid="c67ce2">How far apart are two groups? Three common answers: their nearest two members, their farthest two members, or the mean over all pairs.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>join</th><th>nearest members</th><th>farthest members</th><th>mean of all pairs</th></tr>
+    <tr><th>{2} with {3}</th><td>1</td><td>1</td><td>1</td></tr>
+    <tr><th>{9} with {10}</th><td>1</td><td>1</td><td>1</td></tr>
+    <tr><th>{2, 3} with {5}</th><td>2</td><td>3</td><td>2.5</td></tr>
+    <tr><th>the last join</th><td>4</td><td>8</td><td>about 6.2</td></tr>
+  </table></div>
+  <p data-pid="3cc9c1">Joining technique: <b>start with every point as its own group and keep joining the two nearest groups, with a chosen rule for the distance between groups, writing the distance at each join; draw the joins as a tree with each join at its height, and cut the tree at any height to read off groups.</b> The nearest-members rule lets groups grow in long chains; the farthest-members rule keeps them round. A middle road keeps a few scattered members of each group, pulled part way toward its centre, and measures between those. A related idea lists the points so that each next one is the nearest to those already listed, writing how far it had to reach; runs of short reaches are crowded groups, and long reaches are the gaps between them.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·stat2.5.1</span><span class="ph understand">understand</span>How does the joining method build a tree of groups, and how do the rules for the distance between groups change its shape?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18stat26">
+  <h2 class="sthead"><span class="stno">18stat26</span>Sorting More Points Than Fit at Once</h2>
+  <p data-pid="f9e14e">Joining the nearest pair means comparing every pair, and a million points have half a million million pairs. Three tricks save the work.</p>
+  <p data-pid="131d19">First, follow nearest neighbours: from any group step to its nearest group, then to that one’s nearest, until two groups are each other’s nearest; join them, and carry on from the chain that is left. For the three rules of 18stat25 this gives the same tree as always joining the nearest pair. Second, sort roughly first: with a cheap rough distance and two cut-offs, a loose one and a tight one, take a point, put every point within the loose cut-off in its canopy, strike out those within the tight one as starting points, and repeat; then compare exactly only inside each canopy.</p>
+  <p data-pid="c25667">Third, keep only sums. A group needs only its count, its sum and its sum of squares in each coordinate, since 8stat1 gives the spread squared as the mean of the squares less the mean squared. Each point is read once, added to the sums of a group it lies close to, or held aside.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one coordinate of a group, with one point added">
+1, 2, 3:\ N = 3,\ \Sigma x = 6,\ \Sigma x^2 = 14 @@ 
+\text{mean } 2,\ \text{spread}^2 = \tfrac{14}{3} - 4 = \tfrac23 @@ 8stat1
+\text{add } 4:\ N = 4,\ \Sigma x = 10,\ \Sigma x^2 = 30 @@ add to each sum
+\htmlClass{new}{\text{spread}^2 = 7.5 - 6.25 = 1.25} @@ no point read twice
+  </pre>
+  <p data-pid="3545fc">Large-data technique: <b>to sort more points than can be compared all at once, join groups by following chains of nearest neighbours, compare exactly only inside rough canopies, or keep for each group only its count, sums and sums of squares, from which its mean and spread follow.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·stat2.6.1</span><span class="ph understand">understand</span>How do chains of nearest neighbours, rough canopies and kept sums each save work when there are too many points to compare every pair?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18stat27">
+  <h2 class="sthead"><span class="stno">18stat27</span>Do Two Sortings Agree?</h2>
+  <p data-pid="eda98f">Jean and Terry each sort the same five leaf photos, a to e, into kinds. Jean makes {a, b, c} and {d, e}; Terry makes {a, b} and {c, d, e}. The group names mean nothing, so compare pairs: for each pair of photos, did both put it together, or both apart?</p>
+  <pre class="lines" data-k="ember" data-label="this page: 10 pairs of photos (4stat4)">
+\text{together for Jean: } ab, ac, bc, de @@ 4 pairs
+\text{together for Terry: } ab, cd, ce, de @@ 4 pairs
+\text{together for both: } ab, de @@ 2 pairs
+\text{apart for both: } 10 - 6 = 4 @@ the 6 together for either
+\htmlClass{new}{\text{agree: } \tfrac{2 + 4}{10} = 0.6} @@ 
+\text{pairs together: } \tfrac{2}{\sqrt{4 \cdot 4}} = 0.5 @@ the second score
+  </pre>
+  <p data-pid="3bf7f2">Pair-count technique: <b>to compare two sortings of the same things, look at every pair: the share of pairs that both sortings treat alike, together or apart, scores their agreement, and the pairs together in both over the root of the product of the pairs together in each scores agreement on what belongs together.</b> Two sortings made by chance still agree on many pairs, since most pairs are apart in both; a corrected score subtracts what chance would give.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·stat2.7.1</span><span class="ph understand">understand</span>How are two sortings of the same things compared by pairs, and why do two sortings made by chance still agree on many pairs?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18stat28">
+  <h2 class="sthead"><span class="stno">18stat28</span>Do the Groups Hold Together?</h2>
+  <p data-pid="8c4637">Often there is no second sorting to compare with. Then a sorting is scored by itself: a point should be near its own group and far from the next nearest. Take stop B in Jean’s final rounds of 18stat22.</p>
+  <pre class="lines" data-k="ember" data-label="this page: B in the round {A, B, C}">
+a = \tfrac{1 + \sqrt2}{2} \approx 1.21 @@ mean distance to its own group
+b = \tfrac{\sqrt{18} + \sqrt{32} + 5}{3} \approx 4.97 @@ mean distance to the other round
+\htmlClass{new}{s = \tfrac{b - a}{b} \approx 0.76} @@ divide by the larger of a and b
+  </pre>
+  <p data-pid="28c0ad">Fit technique: <b>for each point take a, its mean distance to its own group, and b, its mean distance to the nearest other group; its fit is b less a over the larger of the two, near 1 when it sits well, near 0 on a border and below 0 when it is in the wrong group, and the mean fit scores the sorting.</b> Two other scores work by groups. One divides the least gap between points of different groups by the widest group: here √18 over √2, which is 3; larger is better. The other takes, for each group, the worst ratio of two groups’ spreads added over the distance between their centres, and averages; smaller is better.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·stat2.8.1</span><span class="ph understand">understand</span>How is each point’s fit to its group found, and what do the group scores compare?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18stat29">
+  <h2 class="sthead"><span class="stno">18stat29</span>How Many Groups, and Any at All?</h2>
+  <p data-pid="4fed27">The centres method needs the number of groups chosen first. Run it for one group, two, three and so on, and write down the total of squared distances. The total always falls as groups are added, down to 0 with every point alone, so the least total cannot choose. Look instead for the bend.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s six stops">
+\text{one group: } 43.3 @@ 
+\text{two: } 2.67 @@ a large fall
+\text{three: } 1.83 @@ a small fall
+\htmlClass{new}{\text{the bend is at two}} @@ 
+  </pre>
+  <p data-pid="8b48f6">But every method returns groups, even from points scattered evenly. So test first whether there are any. Scatter some spots at random over the region and find each one’s distance to the nearest point; take as many points of the data and find each one’s distance to its nearest other point. If the data are spread evenly, the two kinds of distance are alike and the first sum is about half the total of both; if the data are bunched, the random spots fall in the gaps and the share climbs toward 1.</p>
+  <p data-pid="8b886d">How-many technique: <b>before sorting, compare distances from random spots to the data with distances between data points, and sort only if the spots are clearly farther; then run the method for each number of groups and choose where the total of squared distances stops falling fast.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·stat2.9.1</span><span class="ph understand">understand</span>Why can the least total not choose the number of groups, and how do random spots test whether there are groups at all?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18stat210">
+  <h2 class="sthead"><span class="stno">18stat210</span>Splitting Meadows by Their Plants</h2>
+  <p data-pid="865c0c">Sarah lists the plants in four meadows down a slope: meadow 1 has marigold and meadowsweet; meadow 2, knapweed and thyme; meadow 3, rush and marigold; meadow 4, meadowsweet and knapweed. She wants the meadows in an order, wet to dry, and then split.</p>
+  <p data-pid="567d8e">Give each meadow a starting score. A plant’s score is the mean of the scores of the meadows it grows in; a meadow’s new score is the mean of its plants’ scores. Stretch the new scores back to run from 0 to 1, as 9stat43 put raw marks on a fixed scale, and repeat.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>meadow</th><th>start</th><th>pass 1</th><th>pass 2</th><th>pass 3</th><th>settled</th></tr>
+    <tr><th>1</th><td>1</td><td>1</td><td>1</td><td>0.75</td><td>0.29</td></tr>
+    <tr><th>2</th><td>0.5</td><td>0.5</td><td>0.67</td><td>0.75</td><td>1</td></tr>
+    <tr><th>3</th><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+    <tr><th>4</th><td>0</td><td>0.5</td><td>1</td><td>1</td><td>0.71</td></tr>
+  </table></div>
+  <p data-pid="1259fe">The settled order is 3, 1, 4, 2, and the plants line up too: rush 0, marigold 0.15, meadowsweet 0.5, knapweed 0.85, thyme 1. Split the order in the middle. Rush and marigold grow only in the first half, knapweed and thyme only in the second, so they mark the halves; meadowsweet grows in both and marks neither.</p>
+  <p data-pid="d3f049">Plant-split technique: <b>order the sites by passing mean scores back and forth between sites and species, stretching to 0 to 1 each time, until the order settles; split the sites in the middle, find the species that mark each half, repeat on each half, and print the table with sites and species both in their found order.</b> Why the passes settle on the main gradient, and on no other, is rung 31’s square axes.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·stat2.10.1</span><span class="ph understand">understand</span>How do mean scores passed between sites and species put the sites in order, and how are the marking species found after a split?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18stat211">
+  <h2 class="sthead"><span class="stno">18stat211</span>Sorting Nerve Signals by Their Shape</h2>
+  <p data-pid="17e4fc">A fine wire in a lab rat’s brain picks up the sharp signals of several nearby nerve cells, all mixed on one trace. Each cell’s signal has its own shape, since the cells differ in size and in distance from the wire. Mike measures each signal’s height and its width, and each becomes a point with two coordinates.</p>
+  <p data-pid="51aa5b">Sort the points with 18stat22’s centres, and each group is one cell. A check comes from the cells themselves: a cell cannot fire twice within about a thousandth of a second, so a group holding two signals closer than that holds two cells.</p>
+  <p data-pid="b182a3">Better, use four wires twisted together. A cell nearer one wire gives a taller signal on it, so each signal gives four heights, a point with four coordinates, and cells that look alike on one wire stand apart on four. Distance with four coordinates adds one squared part per coordinate, as 18a7 added the third; rung 27 makes that general. Choosing the two best coordinates from the whole shape is rung 31’s work. The same recordings have methods that are not sorting, reading where current enters and leaves the tissue from second differences down a probe and placing scalp sensors at measured fractions of arcs; those belong to a later biology annex.</p>
+  <p data-pid="61dd31">Signal-sort technique: <b>measure features of each recorded signal, such as its height on each of several nearby wires and its width, treat each signal as a point, sort the points into groups, and check that no group fires twice faster than one cell can.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·stat2.11.1</span><span class="ph understand">understand</span>How are mixed signals turned into points and sorted, and why do several nearby wires sort them better than one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18stat212">
+  <h2 class="sthead"><span class="stno">18stat212</span>Moves to Watch Out For</h2>
+  <p data-pid="93535e">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{average the raw differences of the columns}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; score each column from 0 to 1 first, by its range (18stat21)
+\text{the centres method finds the best split}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it stops where no point moves; run from several starts (18stat22)
+\text{one far point is harmless to a mean centre}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it drags the mean; use the median (18stat23)
+\text{nearest-member joining gives round groups}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it grows long chains; farthest members keep groups round (18stat25)
+\text{choose the number with the least total}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the total always falls; look for the bend (18stat29)
+\text{sort first, then ask if there are groups}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; every method returns groups; test with random spots first (18stat29)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·stat2.12.1</span><span class="ph understand">understand</span>Which move above chooses the number of groups by the least total, and what should be looked for instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">18·stat2.13.1</span><span class="tagq">do</span>Take a small set of points, run the centres method from two different starts, and compare the totals of squared distances and the mean fits of the two results.</div>
+  <div class="chq"><span class="chid">18·stat2.13.2</span><span class="tagq">make</span>Make up a table of records with a number column, a rank column and a kind column, and find the pair most alike and the pair least alike by the averaged column scores.</div>
+  <div class="chq"><span class="chid">18·stat2.13.3</span><span class="tagq">converse</span>Neither turn of the centres method raises the total. Decide whether a split that no turn changes must have the least total of all splits, and give an example or a reason.</div>
+  <div class="chq"><span class="chid">18·stat2.13.4</span><span class="tagq">edge</span>Say what tree the joining method builds, under the nearest-members rule and under the farthest-members rule, when all the points are equally spaced along a line.</div>
+  <div class="chq"><span class="chid">18·stat2.13.5</span><span class="tagq">open</span>No one score settles how many groups a set of data holds. Say what you would want the right number of groups to mean, and which score on this page comes closest to it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r18stat.html">← 18·stat · where is the middle of a map full of points?</a><a href="r18concl.html">18·∎ · conclusion →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="e9279c">Sorting without labels is <b>cluster analysis</b> or <b>clustering</b>. The mixed-columns measure is <b>Gower’s distance</b>. The centres method is <b>k-means clustering</b>, its two turns <b>Lloyd’s algorithm</b>; with equal group sizes it is <b>balanced clustering</b>. Medians as centres give <b>k-medians</b>, members as centres <b>k-medoids</b>, and centres chosen by messages <b>affinity propagation</b>, with <b>exemplars</b> as its centres. Shares in every group are <b>fuzzy c-means</b>, and the power on the shares the <b>fuzzifier</b>. Joining the nearest groups is <b>hierarchical clustering</b>, <b>agglomerative</b> when it joins; its tree is a <b>dendrogram</b>, and the rules are <b>single</b>, <b>complete</b> and <b>average linkage</b> (UPGMA). The middle road with scattered members is <b>CURE</b>, and the list of reaches is <b>OPTICS</b>, with its <b>reachability plot</b>. The chain of nearest neighbours is the <b>nearest-neighbor chain algorithm</b>, the rough first sort <b>canopy clustering</b>, and keeping only sums the <b>BFR algorithm</b>. The pair agreement is the <b>Rand index</b>, its chance-corrected form the <b>adjusted Rand index</b>, and the pairs-together score the <b>Fowlkes-Mallows index</b>. The fit is the <b>silhouette</b>; the gap over the widest group is the <b>Dunn index</b>, and the averaged worst ratio the <b>Davies-Bouldin index</b>. The bend is the <b>elbow method</b>, and the random-spot test the <b>Hopkins statistic</b>. The meadow split is <b>two-way indicator species analysis</b> (TWINSPAN), its passes <b>reciprocal averaging</b>, and the marking plants <b>indicator species</b>. Sorting nerve signals is <b>spike sorting</b>, the four twisted wires a <b>tetrode</b>, the pause after a signal the <b>refractory period</b>; the two other field methods are <b>current source density analysis</b> and the <b>10-20 system</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="7b22be">John Gower gave the mixed-columns measure in 1971. Hugo Steinhaus described the centres method in 1956; Stuart Lloyd set out its two turns in 1957, published in 1982; James MacQueen named it k-means in 1967. Single linkage goes back to Kazimierz Florek and colleagues in 1951 and Peter Sneath in 1957. J. C. Dunn gave fuzzy groups in 1973 and James Bezdek developed them in 1981. Brendan Frey and Delbert Dueck published affinity propagation in 2007. Jean-Paul Benzécri and J. Juan described nearest-neighbour chains in 1982. Andrew McCallum, Kamal Nigam and Lyle Ungar gave canopies in 2000; Paul Bradley, Usama Fayyad and Cory Reina the kept sums in 1998; Sudipto Guha, Rajeev Rastogi and Kyuseok Shim CURE in 1998; and Mihael Ankerst and colleagues OPTICS in 1999. William Rand gave his index in 1971, Edward Fowlkes and Colin Mallows theirs in 1983, Dunn his in 1973, David Davies and Donald Bouldin theirs in 1979, and Peter Rousseeuw the silhouette in 1987. Robert Thorndike used the bend in 1953, and Brian Hopkins and John Skellam proposed the random-spot test in 1954. Mark Hill described reciprocal averaging in 1973 and TWINSPAN in 1979. Bruce McNaughton and colleagues introduced twisted multi-wire recording in 1983.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

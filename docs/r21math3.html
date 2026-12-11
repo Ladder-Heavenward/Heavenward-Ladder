@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>21·math3 · How Can a Triangle Be Solved Without Tables?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r21math2.html">← 21·math2 how can cutting and sweeping find an area?</a><a href="r21math4.html">next: 21·math4 how do polygons and solids nest? →</a></p>
+  <div class="tags"><span class="tag math">21·math3 · mathematics</span></div>
+  <h1>How Can a Triangle Be Solved Without Tables?</h1>
+  <p data-pid="b1c692">How can a triangle be solved without tables? Randy maps a pond from one post, with two sides and the angle between them, and wants the rest using products and quotients only, the work logs make short (17c). This page gives rules shaped for few operations: a rule in half sums and half differences, a check that uses all six parts, squared lengths and squared sines that keep every step in fractions, products of cosines that fold to a fraction, a proof that few fractions are sines, a fraction that stands in for the sine, a long side found without a root, and the length of a belt round two wheels.</p>
+  <p class="gesture" data-pid="e151d3">Before working, choose the form of the rule that suits the tools at hand: products and quotients for logs, squares for fractions, folds for a product of cosines. Every rule here is rung 21’s sum, half-arc and sine-ratio techniques, rearranged so the hard step disappears.</p>
+</header>
+
+<section class="class step" data-step="21math31">
+  <h2 class="sthead"><span class="stno">21math31</span>Half the Sum, Half the Difference</h2>
+  <p data-pid="ae9e74">Randy stands at a post by a pond. Two other posts are 7 m and 5 m away, with 60° between his sightings. He wants the other two angles and the distance across. The cosine-side technique (21h2) adds squares, and logs, the short road through long products (17c), do nothing for adding. A rule built only from products and quotients does.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the half-angle rule">
+\frac{a - b}{a + b} = \frac{\sin A - \sin B}{\sin A + \sin B} @@ sine-ratio (21h3)
+= \frac{2\cos\frac{A + B}{2}\sin\frac{A - B}{2}}{2\sin\frac{A + B}{2}\cos\frac{A - B}{2}} @@ sums into products (21k3)
+\htmlClass{new}{\frac{a - b}{a + b} = \frac{\tan\frac{A - B}{2}}{\tan\frac{A + B}{2}}} @@ 
+  </pre>
+  <p data-pid="36690f">Half-angle technique: <b>in any triangle, (a − b)/(a + b) = tan ½(A − B) / tan ½(A + B); given two sides and the angle C between them, ½(A + B) is ½(π − C), so ½(A − B), and then A and B, come from products and quotients alone.</b> The third side then comes from the sine-ratio technique.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s pond">
+\tfrac{A + B}{2} = 60^\circ,\ \ \tan 60^\circ = \sqrt3 @@ angle-sum (18f6)
+\tan\tfrac{A - B}{2} = \tfrac{2}{12}\sqrt3 \approx 0.289 @@ the half-angle rule
+\tfrac{A - B}{2} \approx 16.1^\circ @@ arctan (21m2)
+A \approx 76.1^\circ,\ \ B \approx 43.9^\circ @@ half sum plus and minus half difference
+\htmlClass{new}{c = \tfrac{7\sin 60^\circ}{\sin 76.1^\circ} \approx 6.24\ \text{m}} @@ sine-ratio (21h3)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·math3.1.1</span><span class="ph understand">understand</span>How does the half-angle technique solve a triangle from two sides and the angle between them, and why does it need no adding of squares?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21math32">
+  <h2 class="sthead"><span class="stno">21math32</span>A Check That Uses Every Part</h2>
+  <p data-pid="37c053">Before he walks round the pond, Randy wants to check his answer. A good check uses all six parts, three sides and three angles, so that a slip in any of them shows.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the check">
+\frac{a + b}{c} = \frac{\sin A + \sin B}{\sin C} @@ sine-ratio (21h3)
+= \frac{2\sin\frac{A + B}{2}\cos\frac{A - B}{2}}{2\sin\frac{C}{2}\cos\frac{C}{2}} @@ sums into products (21k3); doubles (21d4)
+\htmlClass{new}{\frac{a + b}{c} = \frac{\cos\frac{A - B}{2}}{\sin\frac{C}{2}}} @@ ½(A + B) = π/2 − C/2, complement (21e3)
+  </pre>
+  <p data-pid="d5cbae">Every-part check: <b>a solved triangle satisfies (a + b)/c = cos ½(A − B) / sin ½C, and also (a − b)/c = sin ½(A − B) / cos ½C; a slip in any side or angle found shows as a mismatch.</b> The second rule comes the same way, from the difference of sines.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s check">
+\tfrac{7 + 5}{6.245} \approx 1.922 @@ left side
+\htmlClass{new}{\tfrac{\cos 16.1^\circ}{\sin 30^\circ} \approx \tfrac{0.961}{0.5} \approx 1.922} @@ right side: it passes
+  </pre>
+  <p data-pid="9c8afb">The check catches slips made while solving. It cannot catch a side misread in the field: a triangle solved without slips from a wrong reading passes too.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·math3.2.1</span><span class="ph understand">understand</span>What does the every-part check compare, and which kind of mistake can it not catch?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21math33">
+  <h2 class="sthead"><span class="stno">21math33</span>Squared Lengths and Spreads</h2>
+  <p data-pid="0bb664">Evita’s plot has corner pegs at A = (0, 0), B = (4, 0) and C = (1, 3) on a surveyor’s grid, in metres. Its sides are roots, and its angles need tables; but the squares of the sides and the squares of the sines are fractions.</p>
+  <p data-pid="6a2f20">From here on, the <i>squared length</i> Q of a side is its length squared, and the <i>spread</i> s between two lines is the square of the sine of the angle between them. For lines along (u₁, u₂) and (v₁, v₂), s = (u₁v₂ − u₂v₁)² / ((u₁² + u₂²)(v₁² + v₂²)), by sine-area (21h1) and the area from corners (18g4).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s plot">
+Q_a = 18,\ \ Q_b = 10,\ \ Q_c = 16 @@ sides facing A, B, C (18a2)
+s_A = \tfrac{9}{10},\ \ s_B = \tfrac12,\ \ s_C = \tfrac45 @@ the spread from directions
+\tfrac{s_A}{Q_a} = \tfrac{s_B}{Q_b} = \tfrac{s_C}{Q_c} = \tfrac{1}{20} @@ sine-ratio, squared (21h3)
+\htmlClass{new}{(Q_b + Q_c - Q_a)^2 = 4Q_bQ_c(1 - s_A)} @@ cosine-side, squared (21h2): 64 = 64
+  </pre>
+  <p data-pid="f54054">Spread technique: <b>with squared lengths and spreads, the spread rule s_A/Q_a = s_B/Q_b = s_C/Q_c and the cross rule (Q_b + Q_c − Q_a)² = 4Q_bQ_c(1 − s_A) solve a triangle, and when the corners have fraction coordinates every step stays in fractions.</b> The price: an angle and the angle that makes a half turn with it share a spread, so which one is meant must be kept track of apart from the numbers.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three spreads">
+(s_A + s_B + s_C)^2 = 2(s_A^2 + s_B^2 + s_C^2) + 4s_As_Bs_C @@ the angles make a half turn
+\htmlClass{new}{\tfrac{121}{25} = \tfrac{85}{25} + \tfrac{36}{25}} @@ Evita’s plot passes
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·math3.3.1</span><span class="ph understand">understand</span>What are squared lengths and spreads, and what does solving a triangle with them gain and lose?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21math34">
+  <h2 class="sthead"><span class="stno">21math34</span>Products That Fold Up</h2>
+  <p data-pid="22963f">Claire’s puzzle book asks for cos 20° · cos 40° · cos 80°, and her calculator is flat. Each angle is double the one before. Multiply by sin 20°, and the double technique (21d4) folds the product up one cosine at a time.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s product">
+\sin 20^\circ\cos 20^\circ = \tfrac12\sin 40^\circ @@ double (21d4)
+\tfrac12\sin 40^\circ\cos 40^\circ = \tfrac14\sin 80^\circ @@ again
+\tfrac14\sin 80^\circ\cos 80^\circ = \tfrac18\sin 160^\circ = \tfrac18\sin 20^\circ @@ half turn (21e4)
+\htmlClass{new}{\cos 20^\circ\cos 40^\circ\cos 80^\circ = \tfrac18} @@ divide by sin 20°
+  </pre>
+  <p data-pid="3f2897">Doubling-fold technique: <b>when sin α ≠ 0, the product cos α · cos 2α · ⋯ · cos 2ⁿ⁻¹α equals sin(2ⁿα) / (2ⁿ sin α); when 2ⁿα and α have the same sine, the product is 1/2ⁿ.</b> Each step multiplies by one more cosine and doubles once more, so induction (4c) proves it for every n.</p>
+<div class="eqline c6" data-tex="\prod_{k=0}^{n-1} \cos 2^k\alpha = \frac{\sin 2^n\alpha}{2^n \sin\alpha}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·math3.4.1</span><span class="ph understand">understand</span>How does multiplying by one sine fold a product of cosines whose arcs double, and when does the product come out as a simple fraction?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21math35">
+  <h2 class="sthead"><span class="stno">21math35</span>Which Fractions Can Be Sines</h2>
+  <p data-pid="28670f">Mike wants a ramp whose angle is a whole number of degrees and whose rise over slope length is a fraction. Thirty degrees gives ½ (21b4). He tries other whole numbers of degrees and finds no fraction but 0, ½ and 1. He never will.</p>
+  <p data-pid="ba9371">Write x = 2 cos θ and Tₙ = 2 cos(nθ). Products into sums (21k3) give each Tₙ from the two before, so by induction (4c) each Tₙ is a polynomial in x with whole coefficients and leading coefficient 1. A fifth of a turn shows the rule at work.</p>
+  <pre class="lines" data-k="ember" data-label="this page: cosines of multiples">
+T_0 = 2,\ \ T_1 = x,\ \ T_{n+1} = xT_n - T_{n-1} @@ products into sums (21k3)
+T_2 = x^2 - 2,\ \ T_3 = x^3 - 3x @@ 
+\theta = \tfrac{2\pi}{5}:\ \ T_3 = T_2 @@ 3θ = 2π − 2θ; reversal (21e1), whole turns (21b3)
+x^3 - x^2 - 3x + 2 = (x - 2)(x^2 + x - 1) = 0 @@ 
+\htmlClass{new}{2\cos\tfrac{2\pi}{5} = \tfrac{\sqrt5 - 1}{2}} @@ x is not 2, and x > 0 (21c2)
+  </pre>
+  <p data-pid="78441a">Whole-zero technique: <b>if θ is πm/n, a fraction of a half turn, then 2 cos θ is a zero of T₂ₙ − 2, a polynomial with whole coefficients and leading coefficient 1; so if cos θ is a fraction it is 0, ±½ or ±1, and the same holds for sin θ.</b> By fraction-zeros (9g3), a fraction zero of such a polynomial has bottom dividing 1, so 2 cos θ is whole, and it lies from −2 to 2. For the sine, sin θ = cos(π/2 − θ) (21e3), and π/2 − θ is again a fraction of a half turn.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·math3.5.1</span><span class="ph understand">understand</span>Why can the cosine of a fraction of a half turn be a fraction only when it is one of a few values, and how does the sine follow?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21math36">
+  <h2 class="sthead"><span class="stno">21math36</span>A Fraction for the Sine</h2>
+  <p data-pid="081a53">Jean marks the hour lines of a garden sundial and needs sines, with no table and no calculator. On [0, π], the sine is 0 at both ends, highest in the middle, and the same at x and π − x (21e4); so is y = x(π − x). A fraction made from y can be fitted to agree with the sine at the arcs found exactly (21b4).</p>
+  <pre class="lines" data-k="ember" data-label="this page: fitting the fraction">
+\sin x \approx \frac{y}{p + qy},\ \ y = x(\pi - x) @@ p and q to be chosen
+x = \tfrac{\pi}{2}:\ \ p + q\tfrac{\pi^2}{4} = \tfrac{\pi^2}{4} @@ sin = 1
+x = \tfrac{\pi}{6}:\ \ p + q\tfrac{5\pi^2}{36} = \tfrac{5\pi^2}{18} @@ sin = ½
+q = -\tfrac14,\ \ p = \tfrac{5\pi^2}{16} @@ take one from the other
+\htmlClass{new}{\sin x \approx \frac{16x(\pi - x)}{5\pi^2 - 4x(\pi - x)}} @@ multiply top and bottom by 16
+  </pre>
+  <p data-pid="adb220">Sine-fraction technique: <b>for x from 0 to π, sin x is close to 16x(π − x) / (5π² − 4x(π − x)); it is exact at 0, π/6, π/2, 5π/6 and π, and never off by more than about 0.0016.</b> In degrees it reads 4θ(180 − θ) / (40500 − θ(180 − θ)). The largest gap, near 11.5°, is found where the gap’s slope is 0 (21l3).</p>
+  <pre class="lines" data-k="ember" data-label="this page: checked against exact arcs">
+\tfrac{\pi}{4}:\ \ \tfrac{12}{17} \approx 0.7059 \text{ against } 0.7071 @@ sin = √2/2
+\htmlClass{new}{\tfrac{\pi}{3}:\ \ \tfrac{32}{37} \approx 0.8649 \text{ against } 0.8660} @@ sin = √3/2
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·math3.6.1</span><span class="ph understand">understand</span>How is a fraction fitted to stand in for the sine, and how is its error checked without a table?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21math37">
+  <h2 class="sthead"><span class="stno">21math37</span>A Long Side Without a Root</h2>
+  <p data-pid="8f67e6">Jean’s toy robot has a chip that can add, compare and multiply by fixed numbers, but has no square root. It knows how far across, a, and how far up, b, it is from its dock, and wants the straight distance √(a² + b²). A first guess: the larger plus half the smaller. At 4 across and 3 up that gives 5.5, against 5.</p>
+  <pre class="lines" data-k="ember" data-label="this page: how wrong">
+a \ge b \ge 0:\ \ b = a\tan\varphi,\ \ 0 \le \varphi \le \tfrac{\pi}{4} @@ tangent is steepness (21c3)
+\sqrt{a^2 + b^2} = a\sec\varphi @@ tangent-secant (21c4)
+\frac{\alpha a + \beta b}{\sqrt{a^2 + b^2}} = \alpha\cos\varphi + \beta\sin\varphi @@ divide
+\htmlClass{new}{\alpha = 1,\ \beta = \tfrac12:\ \text{from } 1 \text{ up to } \tfrac{\sqrt5}{2} \approx 1.118} @@ highest where tan φ = ½ (21l3)
+  </pre>
+  <p data-pid="0ee705">Larger-plus-smaller technique: <b>estimate √(a² + b²) by α times the larger plus β times the smaller; the ratio to the true length is α cos φ + β sin φ, where tan φ is the smaller over the larger, and the best α and β make it swing equally above and below 1.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: the best pair">
+\alpha = \tfrac{\alpha + \beta}{\sqrt2} \Rightarrow \beta = (\sqrt2 - 1)\alpha = \alpha\tan\tfrac{\pi}{8} @@ equal at both ends; half arc (21k2)
+\text{peak at } \varphi = \tfrac{\pi}{8}:\ \ \alpha\sec\tfrac{\pi}{8} @@ difference (21e2)
+\alpha = 1 - e,\ \ \alpha\sec\tfrac{\pi}{8} = 1 + e @@ equal swings
+\htmlClass{new}{e = \tan^2\tfrac{\pi}{16} \approx 0.040,\ \alpha \approx 0.960,\ \beta \approx 0.398} @@ half arc (21k2); at 4 and 3: 5.03
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·math3.7.1</span><span class="ph understand">understand</span>How is the error of estimating a long side as a multiple of the larger part plus a multiple of the smaller found, and how are the best multiples chosen?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21math38">
+  <h2 class="sthead"><span class="stno">21math38</span>A Belt Round Two Wheels</h2>
+  <p data-pid="dfdceb">Terry runs a belt in his workshop round a wheel of radius 0.3 m and one of 0.1 m, with centres 1 m apart. How long must the belt be, run open, and run crossed in a figure of eight so the wheels turn opposite ways?</p>
+  <p data-pid="bcbeaf">Each straight run touches both wheels, square to the radius at each touching point (18d3). For the open belt, slide a run toward the centres by the small radius: it becomes a line from the small wheel’s centre touching a circle of radius R − r about the big one, and makes a right triangle with long side d. With sin φ = (R − r)/d, the belt wraps the big wheel through π + 2φ and the small one through π − 2φ. For the crossed belt, R + r stands in for R − r, and both wraps are π + 2ψ.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the two belts">
+\text{open runs: } 2\sqrt{d^2 - (R - r)^2} @@ right-triangle (18a4)
+\text{open wraps: } R(\pi + 2\varphi) + r(\pi - 2\varphi) @@ arcs (21j3)
+\text{crossed runs: } 2\sqrt{d^2 - (R + r)^2} @@ sin ψ = (R + r)/d
+\text{crossed wraps: } (R + r)(\pi + 2\psi) @@ 
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s wheels">
+\sin\varphi = 0.2,\ \ \varphi \approx 0.201 @@ arcsin (21m2)
+\text{open} \approx 1.960 + 1.063 + 0.274 \approx 3.30\ \text{m} @@ 
+\sin\psi = 0.4,\ \ \psi \approx 0.412 @@ 
+\htmlClass{new}{\text{crossed} \approx 1.833 + 1.586 \approx 3.42\ \text{m}} @@ longer: more wrap, shorter runs
+  </pre>
+  <p data-pid="41682d">Belt technique: <b>a belt round two wheels is two straight runs, found from right triangles, plus two wrapped arcs, each radius times arc; open, the triangle uses R − r, crossed, R + r.</b> A crossed belt’s length depends only on R + r and d, so pairs of stepped wheels whose radii add to the same total can share one belt.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·math3.8.1</span><span class="ph understand">understand</span>How is the length of a belt round two wheels split into runs and wraps, and why does a crossed belt depend only on the sum of the radii?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21math39">
+  <h2 class="sthead"><span class="stno">21math39</span>Moves to Watch Out For</h2>
+  <p data-pid="a6c497">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\tan\tfrac{A - B}{2} = \tfrac{a - b}{a + b}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; multiply by tan ½(A + B), which is cot ½C (21math31)
+\text{the check passes, so the readings were right}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it catches slips in solving, not a misread side (21math32)
+\text{a spread fixes the angle}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; an angle and its partner to a half turn share a spread (21math33)
+\cos 20^\circ\cos 40^\circ\cos 80^\circ = \cos 140^\circ\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; cosines multiply; they do not add their arcs. Fold with a sine instead (21math34)
+\text{the sine fraction with } x \text{ in degrees}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; x is the arc in radians; the degree form has 40500 below (21math36)
+\text{open and crossed belts the same length}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; crossed runs use R + r and both wraps exceed a half turn (21math38)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·math3.9.1</span><span class="ph understand">understand</span>Which move above reads a check that passes as proof that the readings were right, and what can such a check catch?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">21·math3.10.1</span><span class="tagq">do</span>Solve a triangle of your own from two sides and the angle between them by the half-angle technique, then check it with both every-part rules.</div>
+  <div class="chq"><span class="chid">21·math3.10.2</span><span class="tagq">make</span>Make a product of cosines of your own, with arcs that double, whose value folds to a simple fraction, and prove its value.</div>
+  <div class="chq"><span class="chid">21·math3.10.3</span><span class="tagq">converse</span>If the cosine of an angle is a fraction, must the angle be a fraction of a half turn? Say what the whole-zero technique proves and what it leaves untouched.</div>
+  <div class="chq"><span class="chid">21·math3.10.4</span><span class="tagq">edge</span>Find, by slopes, where the sine fraction is furthest from the sine, and how far, and compare the gap near the ends with the gap in the middle as a share of the sine.</div>
+  <div class="chq"><span class="chid">21·math3.10.5</span><span class="tagq">open</span>Nobody knows whether a box exists whose three edges, three face diagonals and long diagonal all have whole lengths. Using squared lengths, say what such a box must satisfy, and how a search for one could be cut down.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r21math2.html">← 21·math2 · how can cutting and sweeping find an area?</a><a href="r21math4.html">21·math4 · how do polygons and solids nest? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="4b20d7">The half-angle technique is the <b>law of tangents</b>, and the every-part check is <b>Mollweide’s formula</b>. Squared length is <b>quadrance</b> and spread is <b>spread</b>; the spread rule is the <b>spread law</b>, the cross rule the <b>cross law</b>, the three spreads the <b>triple spread formula</b>, and the whole approach <b>rational trigonometry</b>. The doubling fold is <b>Morrie’s law</b>. The polynomials Tₙ are the <b>Chebyshev polynomials</b>, rescaled; the least polynomial of this kind with 2 cos(2π/n) as a zero is its <b>minimal polynomial</b>, a number that is a zero of such a polynomial is an <b>algebraic integer</b>, and the fraction-sine result is <b>Niven’s</b>. The sine fraction is <b>Bhāskara I’s sine approximation formula</b>. Larger-plus-smaller is the <b>alpha max plus beta min</b> algorithm. The belt is the <b>belt problem</b>, and stepped wheels are <b>cone pulleys</b>. The box is the <b>perfect cuboid</b> problem.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="8dc85c">Thomas Fincke printed the law of tangents in 1583, and François Viète used it about then. Karl Mollweide published the check in 1808; Isaac Newton had it in 1707 and Friedrich Wilhelm von Oppel in 1746. Norman Wildberger set out rational trigonometry in a book of 2005. Richard Feynman learned the doubling fold as a boy from a friend, Morrie Jacobs, and told James Gleick, who printed it in 1992. Ivan Niven proved the fraction-sine result in his book of 1956, and Derrick Lehmer found the polynomials for 2 cos(2π/n) in 1933. Bhāskara I gave the sine fraction in his Mahābhāskarīya, about 629.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

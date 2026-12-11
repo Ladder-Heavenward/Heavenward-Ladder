@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·aero · How Do Engines Breathe Thin Air?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17stat7.html">← 17·stat7 how do you reward an honest forecast?</a><a href="r17auto.html">next: 17·auto how do you choose a car’s gears and boost? →</a></p>
+  <div class="tags"><span class="tag aero">17·aero · aircraft</span></div>
+  <h1>How Do Engines Breathe Thin Air?</h1>
+  <p data-pid="3173ca">How do engines breathe thin air? An engine’s power follows the mass of air it swallows each turn, and the higher a plane climbs, the thinner the air it has to swallow. This page uses 17f’s proportional slope to find how air pressure falls with height, sizes the squeeze a compressor must give to hold sea-level pressure, and finds with a log the height where that squeeze runs out. It then finds with 17a’s log how hot squeezing makes the air, takes some of that heat back with a cooler or a spray of water, and turns to the jet engine, where one energy balance fixes how much fuel the turbine can take and the air is split between burning and cooling.</p>
+  <p class="gesture" data-pid="2240b8">Pressure falls by the same factor over every equal climb, so the squeeze needed grows as e to the height over a fixed height, and the height a compressor can hold is that fixed height times the log of its top squeeze. Each small squeeze warms the air by a fixed share, so the logs of temperature and pressure grow together. In a combustor, set the fuel by the turbine’s temperature cap, burn it with just enough air, and mix the rest in after.</p>
+</header>
+
+<section class="class step" data-step="17aero1">
+  <h2 class="sthead"><span class="stno">17aero1</span>Air Thins as You Climb</h2>
+  <p data-pid="c9fc75">Terry flies a small piston-engined plane from a field by the sea. Its cylinders fill with air at the pressure in the intake pipe, and as he climbs the pressure outside falls. How fast does it fall?</p>
+  <p data-pid="64d226">The pressure at a height holds up the weight of the air above it. Climb a small step and the pressure drops by the weight of that thin layer over its area: density times g times the step. The gas law (9chem) gives the density from the pressure, so the slope of pressure against height is a fixed number times the pressure itself.</p>
+  <pre class="lines" data-k="ember" data-label="this page: pressure against height">
+p' = -\rho g @@ weight of each thin layer
+\rho = \dfrac{pM}{RT} @@ gas law, M the mass of a mole (9chem)
+p' = -\dfrac{Mg}{RT}\,p @@ a proportional slope
+\htmlClass{new}{p = p_0\,e^{-h/H},\quad H = \dfrac{RT}{Mg}} @@ 17f3
+  </pre>
+  <p data-pid="2a9aa2">From here on, the air’s <i>e-fold height</i> H is RT over Mg: the climb over which the pressure falls by the factor e. For air at 288 K it is about 8.4 km.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the e-fold height of air">
+H = \dfrac{8.314 \times 288}{0.029 \times 9.81} @@ 
+\htmlClass{new}{H \approx 8400 \text{ m}} @@ half the pressure at about 5800 m
+  </pre>
+  <p data-pid="2f053a">Thin-air technique: <b>with the temperature taken as fixed, the pressure falls by the same factor over every equal climb, p = p₀e<sup>−h/H</sup> with H = RT/Mg, so the height where it has fallen to a share s of p₀ is H ln(1/s).</b> Real air cools as it rises (9nav6), so real pressure falls a little faster; up to about 6 km the fixed-temperature picture is within a few percent.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·aero.1.1</span><span class="ph understand">understand</span>How does the gas law turn the weight of the air above into a proportional slope, and what does the e-fold height measure?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17aero2">
+  <h2 class="sthead"><span class="stno">17aero2</span>The Height Where the Boost Runs Out</h2>
+  <p data-pid="2773d4">Terry’s engine has a supercharger: a compressor, geared to the crankshaft, that squeezes outside air before it reaches the intake pipe. From here on, the <i>squeeze ratio</i> is the pressure the compressor gives out over the pressure it takes in.</p>
+  <p data-pid="2bccf4">To hold the intake pipe at sea-level pressure at height h, the squeeze ratio must undo the thinning exactly.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the squeeze needed">
+r \cdot p_0\,e^{-h/H} = p_0 @@ 
+r = e^{h/H} @@ 
+\htmlClass{new}{h = 3000:\ r = e^{3000/8400} \approx 1.43} @@ 
+  </pre>
+  <p data-pid="5d4010">A geared compressor at full engine speed can give no more than its top squeeze ratio; lower down, a throttle wastes the extra. From here on, the <i>full-boost height</i> is the height where the squeeze needed equals the top ratio. Take logs (17c).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s full-boost height">
+e^{h_c/H} = r_{\max} @@ 
+h_c = H \ln r_{\max} @@ 
+\htmlClass{new}{r_{\max} = 2:\ h_c \approx 8400 \times 0.693 \approx 5800 \text{ m}} @@ 
+  </pre>
+  <p data-pid="3448f5">Full-boost technique: <b>the squeeze ratio needed to hold a set intake pressure grows as e<sup>h/H</sup>, so a compressor with top ratio r_max holds it up to the height H ln r_max; above that, the intake pressure, and roughly the power, falls by the factor e over each further H of climb.</b> A two-speed drive to the compressor gives two full-boost heights, one for each gear. A compressor turned by the exhaust instead has a valve that lets exhaust past it, and the valve closes as the plane climbs.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·aero.2.1</span><span class="ph understand">understand</span>Why does the height to which a compressor can hold a set intake pressure grow as the log of its top squeeze ratio, and what happens above that height?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17aero3">
+  <h2 class="sthead"><span class="stno">17aero3</span>Squeezing Air Warms It</h2>
+  <p data-pid="c08af1">Randy, Terry’s mechanic, measures the air leaving the compressor at full-boost height. It is far hotter than the air going in: the work of squeezing has gone into the air.</p>
+  <p data-pid="7c1648">For a machine that takes air in and pushes it out, each small rise in pressure costs work per mole equal to the volume times the rise, an area against the pressure axis (15chem4). The squeeze is quick, so no heat has time to leave, and all that work warms the air: the heat capacity per mole times the small rise in temperature (11chem3). The gas law gives the volume.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the squeeze-heat rule">
+c_p\,dT = V\,dp = \dfrac{RT}{p}\,dp @@ 
+c_p\,\dfrac{dT}{T} = R\,\dfrac{dp}{p} @@ divide by T
+c_p \ln \dfrac{T_2}{T_1} = R \ln \dfrac{p_2}{p_1} @@ add up: areas under 1/x (17a)
+\dfrac{T_2}{T_1} = \Big(\dfrac{p_2}{p_1}\Big)^{R/c_p} @@ 17g
+\htmlClass{new}{R/c_p = 8.314/29.1 \approx 0.286} @@ for air
+  </pre>
+  <p data-pid="a3b449">Squeeze-heat technique: <b>air squeezed quickly by a ratio r warms from T₁ to T₁r<sup>0.286</sup>, temperatures in kelvins; a real compressor turns some of its work into extra heat, so its rise is the ideal rise divided by its efficiency.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s compressor, efficiency 0.7">
+T_1 = 250 \text{ K},\ r = 2 @@ at full-boost height
+250 \times 2^{0.286} \approx 305 \text{ K} @@ ideal: a rise of 55
+55 \div 0.7 \approx 79 @@ the real rise
+\htmlClass{new}{T_2 \approx 329 \text{ K}} @@ 
+  </pre>
+  <p data-pid="218997">Hot charge costs twice. By the gas law its density is the squeeze ratio times T₁ over T₂, here 2 × 250/329, about 1.52 times the outside air’s and not 2. And hot charge can catch fire on its own before the spark, a hammering called knock that wrecks pistons.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·aero.3.1</span><span class="ph understand">understand</span>Why does air squeezed quickly warm by a power of the squeeze ratio, and how does that warming cut the gain in density?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17aero4">
+  <h2 class="sthead"><span class="stno">17aero4</span>Taking the Heat Back Off</h2>
+  <p data-pid="537a82">Randy fits a cooler between the compressor and the intake pipe: the hot charge runs through tubes with outside air blowing over them. From here on, a cooler’s <i>effectiveness</i> is the share of the gap between the charge and the cooling air that it takes away.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s cooler, effectiveness 0.7">
+T_3 = T_2 - \varepsilon\,(T_2 - T_c) @@ 
+= 329 - 0.7\,(329 - 250) @@ 
+\approx 274 \text{ K} @@ 
+\htmlClass{new}{\text{density: } 2 \times 250/274 \approx 1.82} @@ up from 1.52
+  </pre>
+  <p data-pid="861df1">The other way is to spray water into the charge. As the water turns to vapour it takes its boiling heat (11chem4) from the air, and heat lost is heat gained (11chem7). Per kilogram of air, with the air’s heat capacity 1.005 kJ per kilogram per kelvin and the water’s boiling heat about 2260 kJ per kilogram:</p>
+  <pre class="lines" data-k="ember" data-label="this page: water to cool the charge by 40 K">
+m_w L = m_a\,c_p\,\Delta T @@ 
+\dfrac{m_w}{m_a} = \dfrac{1.005 \times 40}{2260} @@ 
+\htmlClass{new}{\approx 0.018} @@ about 18 g of water per kilogram of air
+  </pre>
+  <p data-pid="382cf7">Charge-cooling technique: <b>a cooler takes back its effectiveness times the gap to the cooling air; sprayed water takes back its boiling heat, so the water needed per kilogram of air is the air’s heat capacity times the cooling over the boiling heat; either raises the density by the old temperature over the new, and moves the charge away from knock.</b> Water is carried and runs out, so it serves for minutes, at takeoff; a cooler weighs and drags but lasts. Early jet airliners sprayed water at takeoff for the same reason.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·aero.4.1</span><span class="ph understand">understand</span>How does a cooler’s effectiveness set the temperature of the charge it gives, and how is the water needed to cool a charge by a given amount found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17aero5">
+  <h2 class="sthead"><span class="stno">17aero5</span>How Much Fuel the Turbine Can Take</h2>
+  <p data-pid="5ec070">Jean looks after the engines of a jet airliner. The compressor squeezes the air, here to 800 K; in the combustor kerosene burns in it; and the hot gas drives a turbine. The turbine’s first blades, hot and spinning, cap the gas temperature reaching them, here at 1600 K.</p>
+  <p data-pid="7b0289">Burn f kilograms of fuel in each kilogram of air. From here on, a fuel’s <i>heat per kilogram</i> Q is the heat it gives burning completely, about 43,000 kJ for kerosene, and the burner burns a share η of it. Count the energy of the gas from the zero of temperature with a fixed heat capacity, 1.15 kJ per kilogram per kelvin for hot gas, and balance heat lost and gained (11chem7).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s fuel share">
+(1 + f)\,c_p T_4 = c_p T_3 + f\,\eta Q @@ energy out = energy in
+f\,(\eta Q - c_p T_4) = c_p\,(T_4 - T_3) @@ 
+f = \dfrac{c_p\,(T_4 - T_3)}{\eta Q - c_p T_4} @@ 
+= \dfrac{1.15 \times 800}{0.99 \times 43000 - 1.15 \times 1600} @@ 
+\htmlClass{new}{f \approx 0.0226} @@ 
+  </pre>
+  <p data-pid="e96645">Kerosene burns completely with about 14.7 kg of air for each kilogram, a fuel share near 0.068. From here on, that is the <i>full-burn share</i>.</p>
+<div class="eqline c6" data-tex="0.0226 \div 0.068 \approx 0.33"></div>
+  <p data-pid="cd0988">Fuel-cap technique: <b>the turbine’s temperature cap fixes the overall fuel share by one linear energy balance, f = c_p(T₄ − T₃)/(ηQ − c_pT₄), and it comes to well under the full-burn share, about a third here, so most of the air must pass through unburned.</b> More squeeze makes T₃ hotter and leaves still less room for fuel, which is why hotter blades are worth so much.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·aero.5.1</span><span class="ph understand">understand</span>How does the cap on the turbine’s gas temperature fix the fuel share, and why does that share come out well below the full-burn share?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17aero6">
+  <h2 class="sthead"><span class="stno">17aero6</span>Sharing the Air Between Burning and Cooling</h2>
+  <p data-pid="cd6387">Spread Jean’s fuel through all the air and the mix is too thin to keep a flame: it blows out. So the combustor splits its air. From here on, the <i>burning zone</i> is the front of the flame tube, where the fuel meets about its full-burn share of air; the rest of the air comes in further along.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s burning zone">
+\text{burning share} \approx 0.0226 \div 0.068 \approx 0.33 @@ 
+T_4 \approx 0.33\,T_b + 0.67\,T_3 @@ mixing, heat lost = heat gained
+\htmlClass{new}{T_b \approx (1600 - 0.67 \times 800) \div 0.33 \approx 3200 \text{ K}} @@ 
+  </pre>
+  <p data-pid="b8c5f3">The simple sum puts the burning zone above 3000 K, far past what any metal can stand. Real flames stop nearer 2500 K, because the hottest gas splits its own molecules, a matter for later chemistry. The wall of the flame tube is kept alive by a sheet of cool air let in along its inside through rows of slots, and the rest pours in through large holes behind the flame to mix the gas down.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>part of the air</th><th>about</th><th>its job</th></tr>
+    <tr><th>burning zone</th><td>a third</td><td>burn the fuel near the full-burn share, with a steady flame</td></tr>
+    <tr><th>wall sheet</th><td>a fifth</td><td>keep the hot gas off the flame tube’s wall</td></tr>
+    <tr><th>mixing holes</th><td>the rest</td><td>bring the gas down to the turbine cap, even across the blades</td></tr>
+  </table></div>
+  <p data-pid="93f138">Air-split technique: <b>give the burning zone the share of air that burns the fuel near its full-burn share, give the wall a sheet of cool air, and send the rest in after the flame to mix the gas down to the turbine cap; because the balance is linear, the shares mixed at their own temperatures land on the same T₄ as the overall balance.</b> The flame tubes may be separate cans round the shaft, one ring, or cans opening into a ring; each makes the same split.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·aero.6.1</span><span class="ph understand">understand</span>Why does a combustor not burn its fuel in all of its air at once, and what are the jobs among which its air is shared?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17aero7">
+  <h2 class="sthead"><span class="stno">17aero7</span>Moves to Watch Out For</h2>
+  <p data-pid="a7d6b3">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the same squeeze holds at every height}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the squeeze needed grows as e to the height over H (17aero2)
+h_c = H \times r_{\max}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the full-boost height is H times the log of the top ratio (17aero2)
+T_2 = T_1\,r^{0.286} \text{ in degrees C}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the rule needs temperatures counted from the zero of temperature, in kelvins (17aero3)
+\text{density gain} = r\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the warming cuts it to r times the old temperature over the new (17aero3)
+\text{spray water for the whole flight}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but the water is carried and runs out, so it serves for takeoff (17aero4)
+\text{burn the fuel in all the air}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; spread that thin, the flame blows out; burn it in a share and mix the rest in after (17aero6)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·aero.7.1</span><span class="ph understand">understand</span>Which move above takes the gain in density to be the squeeze ratio, and what does the gas law give instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·aero.8.1</span><span class="tagq">do</span>Choose a top squeeze ratio, a compressor efficiency and a cooler effectiveness, and find the full-boost height and the charge density there, with and without the cooler.</div>
+  <div class="chq"><span class="chid">17·aero.8.2</span><span class="tagq">make</span>Plan a two-speed drive for a supercharger: choose two top ratios so that the intake pressure never falls below a chosen share of sea-level pressure from the ground up to a chosen height.</div>
+  <div class="chq"><span class="chid">17·aero.8.3</span><span class="tagq">converse</span>The full-boost height grows without limit as the top squeeze ratio grows. Decide whether the charge density at that height, squeezed with a fixed efficiency and no cooler, also grows without limit, and give a reason.</div>
+  <div class="chq"><span class="chid">17·aero.8.4</span><span class="tagq">edge</span>Real air cools as it climbs. Say which way that moves a full-boost height worked out with a fixed temperature, and why.</div>
+  <div class="chq"><span class="chid">17·aero.8.5</span><span class="tagq">open</span>Say what limits how hot a turbine’s gas may be, and what you would measure to decide whether a hotter cap is worth what it costs.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17stat7.html">← 17·stat7 · how do you reward an honest forecast?</a><a href="r17auto.html">17·auto · how do you choose a car’s gears and boost? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="1f0882">The thin-air rule is the <b>barometric formula</b>, and the e-fold height is the <b>scale height</b>. The squeeze ratio is the <b>pressure ratio</b>, and the full-boost height is the <b>critical altitude</b>. A compressor geared to the crankshaft is a <b>supercharger</b>; one turned by the exhaust is a <b>turbocharger</b>, and its valve is the <b>wastegate</b>. The squeeze-heat rule is the <b>isentropic</b> relation for an ideal gas, with R/c_p written (γ − 1)/γ, and the efficiency is the <b>isentropic efficiency</b>. Knock is <b>engine knocking</b>. The cooler is an <b>intercooler</b> or <b>aftercooler</b>, and spraying water is <b>water injection</b>. In a <b>combustor</b>, the fuel share is the <b>fuel-air ratio</b>, the full-burn share is the <b>stoichiometric</b> ratio, the overall share over it is the <b>equivalence ratio</b>, the heat per kilogram is the <b>lower heating value</b>, η is the <b>combustion efficiency</b>, and the cap is the <b>turbine inlet temperature</b>. The flame tube is the <b>liner</b>; its zones are the <b>primary</b>, <b>secondary</b> and <b>dilution</b> zones; the wall sheet is <b>film cooling</b>; the layouts are the <b>can</b>, <b>annular</b> and <b>cannular</b> combustors.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="9d6dcb">Edmond Halley gave the rule that pressure falls by equal factors over equal climbs in 1686. Siméon Denis Poisson set out the power law for a gas squeezed with no heat let out in 1823. Sanford Moss ran an exhaust-driven compressor on an engine at the top of Pikes Peak in 1918. Frank Whittle and Hans von Ohain built the first working jet engines, with combustors, in the late 1930s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

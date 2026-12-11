@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·mech6 · How Much Water Can the Air Hold?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17mech5.html">← 17·mech5 how long will a bearing last?</a><a href="r17elec3.html">next: 17·elec3 how much panel and battery does a load need? →</a></p>
+  <div class="tags"><span class="tag mech">17·mech6 · mechanical engineering</span></div>
+  <h1>How Much Water Can the Air Hold?</h1>
+  <p data-pid="be73a4">How much water can the air hold? A cold glass sweats on a summer table, a bathroom mirror fogs, washing dries fast on a hot breezy day and slowly on a cool damp one, an air conditioner drips water outside, and a wall can rot from the inside where no rain ever reached it. All of these follow from one curve: the most water vapour air can hold, which grows nearly as an exponential in the temperature (17f). This page reads that curve as 17chem12 read a liquid’s vapour push, finds the drying power of air, the dew point, the wet-bulb reading, the water per kilogram of air and a cooling coil’s load, and then finds where inside a wall the vapour turns to water.</p>
+  <p class="gesture" data-pid="006b56">Find the most vapour push the air could hold at its temperature, and the push it actually holds. Their ratio is the humidity, their gap the drying power. Cool the air without changing its vapour and it is full at the dew point. Through a wall, work the temperature down layer by layer, work the vapour push down layer by layer, and look for the place where the vapour push passes the most the temperature there allows.</p>
+</header>
+
+<section class="class step" data-step="17mech61">
+  <h2 class="sthead"><span class="stno">17mech61</span>The Most Vapour the Air Can Hold</h2>
+  <p data-pid="f7aeb4">Leave a dish of water under a glass cover in a warm room. Water leaves the surface until the vapour above it pushes back as hard as the water evaporates, and then the amount stops changing. Warm the room and more leaves before it stops. From here on, the <i>full push</i> at a temperature is the vapour push of air standing over water at that temperature, as 17chem12 measured for other liquids.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the full push, T in °C, kPa">
+e_s(T) = 0.611\,\exp\!\big(\tfrac{17.27\,T}{T + 237.3}\big) @@ a fit to measurements
+e_s(0) \approx 0.61,\ \ e_s(20) \approx 2.34 @@ 
+e_s(30) \approx 4.24 @@ about 1.8 times the push at 20
+\htmlClass{new}{\tfrac{d}{dT}\ln e_s \approx 0.062 \text{ at } 20} @@ doubles every 11 °C (17j)
+  </pre>
+  <p data-pid="ed0019">From here on, the air’s <i>humidity</i> is the push its vapour actually has, e, over the full push at its temperature. Air at 50 per cent humidity holds half the vapour it could.</p>
+  <p data-pid="b18e2e">Full-push technique: <b>the most vapour air can hold is set by its temperature alone, through a measured curve that rises nearly as an exponential and doubles every eleven or so degrees near room temperature; the humidity is the vapour push held over that full push.</b> Air at the same humidity holds far more water when warm than when cold.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·mech6.1.1</span><span class="ph understand">understand</span>What sets the most vapour air can hold, and how does the humidity compare the vapour held with that most?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17mech62">
+  <h2 class="sthead"><span class="stno">17mech62</span>The Drying Power of the Air</h2>
+  <p data-pid="75014a">Sarah grows tomatoes in a greenhouse. The leaves lose water through tiny pores, and how fast depends on how far the air is from full. On a cool morning at 15 °C and a hot afternoon at 30 °C the humidity reads 50 per cent both times, yet the plants wilt in the afternoon.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the gap at 50 per cent humidity">
+D = e_s(T) - e = e_s(T)\,(1 - \text{humidity}) @@ the gap to full
+D_{15} = 1.71 \times 0.5 \approx 0.85 \text{ kPa} @@ the morning
+\htmlClass{new}{D_{30} = 4.24 \times 0.5 \approx 2.12 \text{ kPa}} @@ two and a half times the pull
+  </pre>
+  <p data-pid="4c6ad0">From here on, the air’s <i>drying gap</i> is the full push less the push it holds. Water leaves a wet leaf, a board in a kiln or a shirt on a line at a rate in proportion to the drying gap, not to the humidity. Growers aim for a gap of roughly 0.8 to 1.2 kPa: smaller and leaves stay damp, larger and the plant shuts its pores.</p>
+  <p data-pid="19119f">Drying-gap technique: <b>the drying power of air is its drying gap, the full push at its temperature less the vapour push it holds; at a fixed humidity the gap grows with temperature as fast as the full push does.</b> To slow drying on a hot day, raise the humidity enough to hold the gap, not to hold the humidity.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·mech6.2.1</span><span class="ph understand">understand</span>Why is the drying power of air its drying gap and not its humidity, and what happens to that gap when the air warms at a fixed humidity?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17mech63">
+  <h2 class="sthead"><span class="stno">17mech63</span>The Dew Point</h2>
+  <p data-pid="e7b539">Claire’s kitchen is at 22 °C and 60 per cent humidity. She pours iced water into a glass, and drops form on its outside. Air touching the glass is cooled without gaining or losing vapour, so its push e stays the same while the full push falls. When the two meet, the air is full and any more cooling squeezes water out.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s dew point">
+e = 0.6 \times 2.64 \approx 1.59 \text{ kPa} @@ the vapour held
+\gamma = \ln \tfrac{1.59}{0.611} \approx 0.954 @@ undo the exp (17e)
+T_d = \tfrac{237.3\,\gamma}{17.27 - \gamma} @@ solve the fit for T
+\htmlClass{new}{T_d \approx 13.9\ °\text{C}} @@ colder than this, drops form
+  </pre>
+  <p data-pid="ee298a">From here on, the <i>dew point</i> is the temperature at which the air’s own vapour push would be the full push. It depends only on how much vapour the air holds, not on how warm the air is now: heat Claire’s kitchen and the dew point stays at 13.9 °C while the humidity falls.</p>
+  <p data-pid="8cde6b">Dew-point technique: <b>the dew point is the temperature whose full push equals the vapour push the air holds, found by running the full-push curve backwards with ln; any surface colder than it gathers water from the air.</b> A mirror fogs because it is below the room’s dew point, and a window fogs on the side where the air is moist.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·mech6.3.1</span><span class="ph understand">understand</span>How is the dew point found from the vapour the air holds, and why does warming the air leave its dew point unchanged?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17mech64">
+  <h2 class="sthead"><span class="stno">17mech64</span>A Wet Thermometer Reads the Vapour</h2>
+  <p data-pid="a9d50e">Evita checks the air in a museum store with two thermometers on a handle, one with its bulb in a wet cloth, and swings them round until they settle. The dry one reads 25 °C, the wet one 18 °C. Water evaporating from the cloth takes its hidden heat (11chem4) from the bulb, and the drier the air, the faster it evaporates and the colder the bulb settles.</p>
+  <pre class="lines" data-k="ember" data-label="this page: from the two readings, p = 101.3 kPa">
+e = e_s(T_w) - 0.00066\,p\,(T - T_w) @@ heat in from the air = heat out in vapour
+e = 2.064 - 0.00066 \times 101.3 \times 7 @@ 
+e \approx 1.60 \text{ kPa} @@ the vapour held
+\htmlClass{new}{\tfrac{1.60}{e_s(25)} = \tfrac{1.60}{3.17} \approx 50\%} @@ the humidity
+  </pre>
+  <p data-pid="4c1961">The bulb settles where the heat flowing in from the warmer air just pays for the water leaving, the same balance as 17chem12’s wet surface drying at a steady rate. From here on, the <i>wet-bulb</i> reading is that settled temperature. The figure 0.00066 per degree is measured for a bulb swung fast enough; in still air the bulb reads warmer.</p>
+  <p data-pid="501692">Wet-bulb technique: <b>a wet bulb in moving air settles where the heat from the air pays for the evaporation; the vapour push held is the full push at the wet-bulb reading less a measured figure times the pressure times the gap between dry and wet readings.</b> The wet reading always lies between the dew point and the dry reading, and all three meet when the air is full.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·mech6.4.1</span><span class="ph understand">understand</span>Why does a wet bulb settle below the air temperature, and how do the dry and wet readings give the vapour the air holds?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17mech65">
+  <h2 class="sthead"><span class="stno">17mech65</span>Water Per Kilogram of Air, and the Chart</h2>
+  <p data-pid="f8304d">An engineer sizing a fan counts kilograms of dry air, because they pass through unchanged while vapour is added or taken away. In a mix of gases each pushes in proportion to its share of molecules (9chem10), and a mole of water weighs 18 g against about 29 g for dry air.</p>
+  <pre class="lines" data-k="ember" data-label="this page: water per kilogram of dry air">
+w = \tfrac{18}{29}\,\tfrac{e}{p - e} = 0.622\,\tfrac{e}{p - e} @@ kg of water per kg of dry air
+w = 0.622 \times \tfrac{1.59}{101.3 - 1.59} @@ Claire’s kitchen
+\htmlClass{new}{w \approx 0.0099 \text{ kg/kg} \approx 9.9 \text{ g/kg}} @@ 
+  </pre>
+  <p data-pid="b6488c">From here on, the air’s <i>water load</i> w is its kilograms of water per kilogram of dry air. Draw a chart with the temperature across and the water load up. The full-push curve becomes a line curving up across the top; below it each humidity is its own curve at that share of the height. Heating air moves it straight across, since w does not change; cooling it moves it straight back until it meets the top line at the dew point; spraying water into it moves it up and to the left along a line of one wet-bulb reading.</p>
+  <p data-pid="274e77">Air-chart technique: <b>plot moist air by its temperature and its water load, kilograms of water per kilogram of dry air; the top line is the full-push curve, heating and cooling move a state across at a fixed load, and the dew point is where that line meets the top.</b> Every reading on this page can then be read off the chart instead of worked.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·mech6.5.1</span><span class="ph understand">understand</span>Why does air-conditioning count water per kilogram of dry air, and how do heating, cooling and reaching the dew point move a state on the chart?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17mech66">
+  <h2 class="sthead"><span class="stno">17mech66</span>What a Cooling Coil Must Take Out</h2>
+  <p data-pid="0084a6">Mike’s shop takes in 1 kg of outside air each second at 32 °C with a water load of 0.018. A cold coil cools it to 13 °C, full, before it is blown in. On the chart the air moves across to the dew point, about 23 °C, then down along the top line to 13 °C, dropping water all the way down.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the coil, per kilogram of dry air, kJ">
+h = 1.006\,T + w\,(2501 + 1.86\,T) @@ warmth plus the vapour’s heat (13mech34)
+h_{\text{in}} = 32.2 + 46.1 \approx 78.3 @@ 
+w_{\text{out}} = 0.622\,\tfrac{1.50}{101.3 - 1.50} \approx 0.0093 @@ full at 13 °C
+h_{\text{out}} = 13.1 + 23.6 \approx 36.7 @@ 
+\htmlClass{new}{78.3 - 36.7 \approx 41.6 \text{ kW}} @@ the coil’s load
+(0.018 - 0.0093) \times 3600 \approx 31 \text{ L/h} @@ water to drain
+  </pre>
+  <p data-pid="046453">More than half of the load goes into turning vapour to water, not into cooling. The coil’s face must be colder than the dew point of the air leaving, or no water comes out and the room stays damp however cold it is.</p>
+  <p data-pid="918de4">Coil technique: <b>a cooling coil’s load is the dry-air flow times the drop in total heat per kilogram, read or worked from the chart, and the water it drains is that flow times the drop in water load; it dries the air only where its face is below the dew point.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·mech6.6.1</span><span class="ph understand">understand</span>How are a cooling coil’s load and the water it drains found, and why must its face be colder than the dew point to dry the air?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17mech67">
+  <h2 class="sthead"><span class="stno">17mech67</span>Where Water Forms Inside a Wall</h2>
+  <p data-pid="bfdc7f">Randy’s timber wall has, from inside out, plasterboard, 100 mm of mineral wool, and a 12 mm wood-chip board on the outside. In winter the room is at 20 °C and 50 per cent humidity, outside at 0 °C and 80 per cent. Heat flows out through the layers, and so does vapour, from the room’s higher push to the outside’s lower one.</p>
+  <pre class="lines" data-k="ember" data-label="this page: temperatures, resistances added (13mech22)">
+R = 0.13 + 0.06 + 2.5 + 0.09 + 0.04 = 2.82 @@ surfaces and layers, K·m²/W
+T = 20 - 20 \cdot \tfrac{2.69}{2.82} \approx 0.9\ °\text{C} @@ at the wool’s outer face: it takes nearly all the drop
+e_s(0.9) \approx 0.65 \text{ kPa} @@ the most the air there can hold
+  </pre>
+  <p data-pid="27797b">Vapour passes each layer as heat does, so its resistances add too. From here on, a layer’s <i>vapour thickness</i> is the thickness of still air that would hold vapour back as well as it does. The plasterboard is about 0.13 m, the wool 0.1 m, and the outer board about 2.4 m.</p>
+  <pre class="lines" data-k="ember" data-label="this page: vapour push, room 1.17 kPa, outside 0.49">
+\Delta e = 1.17 - 0.49 = 0.68 @@ shared by vapour thickness
+e = 1.17 - 0.68 \cdot \tfrac{0.23}{2.63} \approx 1.11 @@ at the wool’s outer face
+\htmlClass{new}{1.11 > 0.65:\ \text{water forms}} @@ on the back of the outer board
+\text{add a film of 20 m inside: } e \approx 0.56 @@ now under 0.65
+  </pre>
+  <p data-pid="b3a5f1">Wall-vapour technique: <b>work the temperature through a wall layer by layer from its heat resistances, work the vapour push through it from its vapour thicknesses, and wherever the vapour push passes the full push at the temperature there, water forms; put the layer that holds vapour back on the warm side and the more open layers outside.</b> A whole winter’s balance repeats this month by month and checks that summer dries what winter wet.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·mech6.7.1</span><span class="ph understand">understand</span>How do the temperature and vapour push worked through a wall show where water forms, and on which side should the layer that holds vapour back go?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17mech68">
+  <h2 class="sthead"><span class="stno">17mech68</span>Moves to Watch Out For</h2>
+  <p data-pid="1aa2f2">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{same humidity, same drying}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the drying gap grows with the full push, so warm air at one humidity dries far faster (17mech62)
+\text{warm the room, raise its dew point}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the dew point depends only on the vapour held; warming lowers the humidity instead (17mech63)
+\text{the wet bulb is the dew point}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the wet reading lies between the dew point and the dry reading (17mech64)
+\text{count water per cubic metre of air}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but air swells as it warms; per kilogram of dry air stays fixed (17mech65)
+\text{a coil’s load is all cooling}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; more than half can be turning vapour to water (17mech66)
+\text{put the tight layer outside}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; vapour piles up behind it where it is cold; the tight layer goes on the warm side (17mech67)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·mech6.8.1</span><span class="ph understand">understand</span>Which move above puts the layer that holds vapour back on the cold side of a wall, and what does working the vapour push through the layers show instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·mech6.9.1</span><span class="tagq">do</span>From a pair of dry and wet readings, find the vapour push held, the humidity, the dew point and the water load, and mark the state on a sketched air chart.</div>
+  <div class="chq"><span class="chid">17·mech6.9.2</span><span class="tagq">make</span>Make a wall of three layers of your choosing that gathers no water in a cold month, and show it by working the temperature and vapour push through it.</div>
+  <div class="chq"><span class="chid">17·mech6.9.3</span><span class="tagq">converse</span>Any surface below the dew point gathers water. Decide whether a surface above the dew point can still become wet from the air, and give a reason or a case.</div>
+  <div class="chq"><span class="chid">17·mech6.9.4</span><span class="tagq">edge</span>Say what the wet-bulb rule gives when the air is already full, and what a cooling coil does to air that is already below its dew point at the coil’s face.</div>
+  <div class="chq"><span class="chid">17·mech6.9.5</span><span class="tagq">open</span>The fit for the full push is close near room temperature. Say what you would measure to decide how far below freezing it can be trusted, where vapour stands over ice and not water.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17mech5.html">← 17·mech5 · how long will a bearing last?</a><a href="r17elec3.html">17·elec3 · how much panel and battery does a load need? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="a773dd">The study of moist air is <b>psychrometrics</b>. The full push is the <b>saturation vapour pressure</b>, and its fit the <b>Magnus formula</b> or <b>Tetens equation</b>; the humidity is the <b>relative humidity</b>. The drying gap is the <b>vapour-pressure deficit</b>, VPD. The <b>dew point</b> keeps its name; the swung pair of thermometers is a <b>sling psychrometer</b>, and the wet reading the <b>wet-bulb temperature</b>, with 0.00066 per degree the <b>psychrometer constant</b> for a ventilated bulb. The water load is the <b>humidity ratio</b> or mixing ratio, the chart the <b>psychrometric chart</b>, and h the <b>specific enthalpy</b> of moist air. The wall method is the <b>Glaser method</b> or dew-point method, the vapour thickness the <b>sd value</b> (equivalent air layer thickness), and the film a <b>vapour barrier</b> or vapour control layer.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="a7406d">Gustav Magnus fitted the vapour curve of water in 1844, and Otto Tetens gave the form used here in 1930. Ernst Ferdinand August named the psychrometer in 1825. Willis Carrier set out his rational psychrometric formulae and chart in 1911, and Richard Mollier drew the matching chart used in Europe in 1923. Helmut Glaser published his wall method in 1958 and 1959.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

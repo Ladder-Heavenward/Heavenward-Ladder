@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>21·nav6 · How Close Will the Other Ship Come?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r21nav5.html">← 21·nav5 how much can a small angle tell you?</a><a href="r21nav7.html">next: 21·nav7 how far does a thrown thing fly? →</a></p>
+  <div class="tags"><span class="tag nav">21·nav6 · navigation</span></div>
+  <h1>How Close Will the Other Ship Come?</h1>
+  <p data-pid="b3062a">How close will the other ship come? Terry is crossing a busy channel in a small ferry, and a cargo ship shows on his radar three miles off. He needs to know, within a few minutes, how near it will pass and when. The closing speed of 10phys10 answered this on a line; 21phys21 took a boat’s own motion away from the wind to get the wind it feels. This page does the same to another ship: subtract your own velocity, and its echo runs along a straight track past you. The foot of the perpendicular gives the closest approach and its time. Then the page finds the other ship’s true course from the plot, finds its distance from bearings alone by turning, carries rain echoes forward to say when the rain arrives, and tells which half of a storm to leave.</p>
+  <p class="gesture" data-pid="11d703">Watch the world from your own deck. Take your own velocity away from everything, and you stand still while the rest moves past you in straight lines. Then every question of meeting is a question about a line and a point: where is the line nearest the point, and when is it reached?</p>
+</header>
+
+<section class="class step" data-step="21nav61">
+  <h2 class="sthead"><span class="stno">21nav61</span>The Track Seen From Your Own Deck</h2>
+  <p data-pid="c8fc3e">Terry’s radar keeps his ferry at the centre of the screen, so it shows the cargo ship where it is from him, not where it is on the chart. He marks the echo at 1200: 3.0 miles east, 1.0 north. At 1206 it is 2.4 east, 0.6 north. From here on, the <i>seen track</i> is the line the other ship’s echo draws on a screen that keeps your own ship at its centre.</p>
+  <p data-pid="c944f2">The echo moved (−0.6, −0.4) in 6 minutes, a tenth of an hour, so it moves at (−6, −4) knots on the screen. That is the other ship’s velocity less Terry’s own, by 21phys1’s part by part sum. The nearest point of the seen track to the centre is the foot of the perpendicular from the centre. The square of the distance at time t is a sum of two squares in t, and its slope is 0 just where the line from the centre meets the track square on (the flat-top technique, 14a2).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the cargo ship, t in hours after 1200">
+P(t) = (3 - 6t,\ 1 - 4t) @@ the seen track
+\tfrac{d}{dt}|P|^2 = 0:\ \ P(t)\cdot(-6, -4) = 0 @@ square on
+-18 + 36t - 4 + 16t = 0 \Rightarrow t = \tfrac{22}{52} \approx 0.42 @@ about 25 minutes
+P \approx (0.46,\ -0.69),\ \ |P| \approx 0.83 @@ 
+\htmlClass{new}{\text{nearest } 0.83 \text{ miles, at about } 1225} @@ too close: act now
+  </pre>
+  <p data-pid="ab7600">From here on, the <i>nearest pass</i> is the least distance the other ship will come, and the <i>time to nearest</i> the time until then. Nearest-pass technique: <b>mark the other ship twice on a screen centred on your own ship, draw the seen track through the marks, and drop a perpendicular from the centre: its length is the nearest pass, and its foot, reached at the seen speed, gives the time to nearest; both hold only while neither ship changes course or speed.</b></p>
+<div class="eqline c6" data-tex="t_{\text{near}} = -\tfrac{P_0 \cdot V}{V \cdot V},\ \ \text{nearest} = |P_0 + t_{\text{near}} V|"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·nav6.1.1</span><span class="ph understand">understand</span>Why does a screen centred on your own ship turn the other ship’s motion into a straight track, and how does the perpendicular from the centre give the nearest pass and when it comes?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21nav62">
+  <h2 class="sthead"><span class="stno">21nav62</span>The Other Ship’s True Course, and a Bearing That Holds</h2>
+  <p data-pid="b06d38">Terry is steering north at 8 knots, (0, 8). The seen velocity was the other ship’s velocity less his own, so adding his own back gives its true velocity. The three arrows make a triangle: his own, the seen, and the true.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the triangle">
+\text{true} = \text{seen} + \text{own} @@ 
+= (-6, -4) + (0, 8) = (-6, 4) @@ part by part (21phys1)
+\text{speed } \sqrt{36 + 16} \approx 7.2 \text{ knots} @@ 
+\htmlClass{new}{\text{heading } 270^\circ + \arctan\tfrac{4}{6} \approx 304^\circ} @@ from north, toward east
+  </pre>
+  <p data-pid="fd3910">Seen-triangle technique: <b>the other ship’s true velocity is its seen velocity plus your own; and to judge what a change of your own course will do, take your new velocity away from its true velocity to get the new seen track, and drop the perpendicular again.</b> If Terry turns to starboard and slows, the seen track swings and its perpendicular from the centre grows: the triangle shows by how much before he turns.</p>
+  <p data-pid="2a1a7a">A seen track that runs straight through the centre means a meeting. The echo then moves straight toward the centre, so its direction from Terry never changes. That is 2nav3’s rule, and 21eng5’s chaser who holds the angle: a bearing that holds while the distance shrinks means collision. A bearing that changes only slowly means the perpendicular is short, and a big ship close by can bring danger even while its bearing drifts.</p>
+<div class="eqline c6" data-tex="\text{bearing steady},\ \text{range falling} \Rightarrow \text{nearest pass} = 0"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·nav6.2.1</span><span class="ph understand">understand</span>How is the other ship’s true velocity found from the seen track and your own velocity, and why does a bearing that holds while the distance falls mean the ships will meet?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21nav63">
+  <h2 class="sthead"><span class="stno">21nav63</span>Bearings Alone: Turn to Learn the Distance</h2>
+  <p data-pid="13b092">Joy is sailing at night with no radar. She sees another boat’s light and takes bearings with a hand compass, but bearings alone cannot give its distance: a boat twice as far away moving twice as fast across her sight would draw exactly the same bearings. So she changes course, and the change in how fast the bearing moves tells her.</p>
+  <p data-pid="26a3eb">Let the other boat be at distance R, along the line of sight. By the angle-rate technique (21p2), the bearing turns at the speed of the other boat relative to her, across the line of sight, over R. The other boat’s part across the line is unknown, but it does not change when she turns, and her own part across the line is known on each leg.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s two legs, across the line of sight">
+B_1^\prime = \tfrac{u - w_1}{R},\ \ B_2^\prime = \tfrac{u - w_2}{R} @@ u: the other boat; w: her own
+B_1^\prime - B_2^\prime = \tfrac{w_2 - w_1}{R} @@ u cancels
+\htmlClass{new}{R = \tfrac{w_2 - w_1}{B_1^\prime - B_2^\prime}} @@ the distance
+  </pre>
+  <p data-pid="19852b">Joy sails at 6 knots square across the line of sight, then turns to sail 6 knots square the other way: her across part changes by 12 knots. The bearing first drifts one way at 1.27° a minute, then the other way at 2.55° a minute. In radians an hour, the change is 3.82 × 60 / 57.3 ≈ 4.0. So the other boat is 12 / 4.0 = 3 miles off.</p>
+  <p data-pid="b1266e">From here on, the <i>bearing rate</i> is how fast the bearing turns. Two-leg technique: <b>with bearings alone, sail one leg and then another of different speed across the line of sight; the distance to the other vessel is the change in your own speed across the line of sight over the change in the bearing rate, in radians.</b> The turn must be quick, while the distance and the other boat’s course barely change, and the bearing rates must be read over several minutes, since a small rate is hard to read.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·nav6.3.1</span><span class="ph understand">understand</span>Why can bearings taken on one steady course never give the distance to another vessel, and how does a change of your own course across the line of sight give it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21nav64">
+  <h2 class="sthead"><span class="stno">21nav64</span>Moving the Echoes On</h2>
+  <p data-pid="9bf472">Mike runs a sailing club and watches the weather radar. A heavy shower’s centre is 30 km west and 12 km south of the club at 1400. Ten minutes later it is 25 km west and 10 km south. The displacement between the two frames, over the time between them, is its velocity (21nav4 adds such runs part by part).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the shower, east and north, in km">
+(-25, -10) - (-30, -12) = (5,\ 2) @@ moved in 10 minutes
+\text{velocity} = (30,\ 12) \text{ km an hour} @@ six times as much
+(-30, -12) = -(30, 12) \times 1 @@ it is one hour away
+\htmlClass{new}{\text{rain at the club about } 1500} @@ heading straight at it
+  </pre>
+  <p data-pid="970d8d">The same nearest-pass sum of 21nav61 says whether a shower moving at an angle will reach the club at all, and its own width says whether a near pass still wets it. Showers grow, die, and new ones form, so the carried-forward picture is trusted for an hour or two at most; after that, forecasts that solve the air’s motion do better.</p>
+  <p data-pid="4a26aa">From here on, to <i>move the echoes on</i> is to carry the whole radar picture forward at the velocity found from its last frames. Echo-moving technique: <b>find each rain cell’s displacement between two radar frames, divide by the time between them to get its velocity, and carry it forward to say when it reaches a place; the answer is trusted only as long as the cells keep their shape.</b></p>
+<div class="eqline c6" data-tex="\text{place at } t = \text{place now} + t \times \tfrac{\text{shift}}{\text{gap}}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·nav6.4.1</span><span class="ph understand">understand</span>How do two radar frames give a rain cell’s velocity, how is that used to say when rain reaches a place, and why does the method lose its worth after an hour or two?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21nav65">
+  <h2 class="sthead"><span class="stno">21nav65</span>Which Half of a Storm to Leave</h2>
+  <p data-pid="f8822b">Evita is delivering a yacht across a tropical sea when a storm is forecast. North of the equator, the wind blows round a storm’s centre anticlockwise, spiralling slightly in. So with her back to the wind, the centre lies on her left, a little ahead of square. South of the equator, everything turns the other way.</p>
+  <p data-pid="9c9aba">The storm itself moves, here at 15 knots toward the north west, and its whole wind field moves with it. On the right of its track, looking the way it goes, the circling wind blows the same way as the storm moves, and the two add (21phys1). On the left they partly cancel.</p>
+  <pre class="lines" data-k="ember" data-label="this page: circling wind 50 knots, storm moving at 15">
+\text{right of the track: } 50 + 15 = 65 \text{ knots} @@ the two add
+\text{left of the track: } 50 - 15 = 35 \text{ knots} @@ they partly cancel
+\htmlClass{new}{\text{right side: worse, and it blows a boat ahead of the storm}} @@ 
+  </pre>
+  <p data-pid="6159d8">From here on, the <i>hard half</i> is the side of a storm where its own motion adds to its circling wind: the right of its track north of the equator, the left south of it. Storm-half technique: <b>put your back to the wind to find the centre; if the wind turns steadily clockwise as the storm comes, you are in the hard half north of the equator, and if it turns anticlockwise, the easier half; leave the hard half with the wind on the bow and the easier half with the wind behind, and keep out of the track.</b></p>
+  <p data-pid="4a3763">Forecasts of where the centre will be carry errors that grow with time. Mariners widen the forecast track by about 100 miles a day ahead, 200 at two days, 300 at three, add the radius of the strong winds, and keep the whole widened band clear.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·nav6.5.1</span><span class="ph understand">understand</span>How does the wind’s direction show where a storm’s centre lies, why is one side of its track worse than the other, and how does the turning of the wind tell a sailor which side she is on?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21nav66">
+  <h2 class="sthead"><span class="stno">21nav66</span>Moves to Watch Out For</h2>
+  <p data-pid="7f95ed">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{bearing changing, so it will pass clear}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a slow change can still mean a short perpendicular; find the nearest pass (21nav62)
+\text{seen track} = \text{the other ship’s course}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; add your own velocity back to get its true course (21nav62)
+\text{nearest pass from one bearing and one range}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; you need two marks to draw the seen track (21nav61)
+\text{bearings alone, one course: distance known}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a farther, faster vessel draws the same bearings; turn and use two legs (21nav63)
+\text{carry the rain forward for a day}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; cells grow and die; trust it for an hour or two (21nav64)
+\text{both halves of a storm blow alike}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; its own motion adds on one side and takes away on the other (21nav65)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·nav6.6.1</span><span class="ph understand">understand</span>Which move above trusts a changing bearing to mean a safe pass, and what must be found instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">21·nav6.7.1</span><span class="tagq">do</span>From two marks of another vessel on a screen centred on your own, find the nearest pass and the time to it, then say how they change if you slow to half your speed.</div>
+  <div class="chq"><span class="chid">21·nav6.7.2</span><span class="tagq">make</span>Make a plotting sheet that lets a crew find the nearest pass, the time to it and the other vessel’s true course with a ruler and set square alone.</div>
+  <div class="chq"><span class="chid">21·nav6.7.3</span><span class="tagq">converse</span>A bearing that holds while the distance falls means the ships will meet. Say whether a bearing that changes always means they will not, and when a holding bearing with a rising distance can occur.</div>
+  <div class="chq"><span class="chid">21·nav6.7.4</span><span class="tagq">edge</span>Find what the two-leg method gives when the second leg changes only your speed along the line of sight, and why.</div>
+  <div class="chq"><span class="chid">21·nav6.7.5</span><span class="tagq">open</span>Showers grow and die as they move. Propose how a forecaster might carry forward a picture in which cells also change strength, and say what data would show it works.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r21nav5.html">← 21·nav5 · how much can a small angle tell you?</a><a href="r21nav7.html">21·nav7 · how far does a thrown thing fly? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="b98db6">Plotting on a screen centred on your own ship is <b>relative motion plotting</b> or <b>radar plotting</b>; the seen track is the <b>relative motion line</b>, and the triangle is the <b>relative motion triangle</b> or <b>speed triangle</b>. The nearest pass is the <b>closest point of approach</b> (CPA) and the time to nearest the <b>time to closest point of approach</b> (TCPA); machines that do this are <b>automatic radar plotting aids</b>. A bearing that holds while the range falls is <b>constant bearing, decreasing range</b> (CBDR), the rule behind the <b>collision regulations</b>. Tracking from bearings alone is <b>bearings-only tracking</b>, and the two-leg distance sum is known as <b>Ekelund ranging</b>. Moving the echoes on is <b>nowcasting</b> by <b>extrapolation</b> of radar echoes, sometimes by <b>optical flow</b>. The storm is a <b>tropical cyclone</b>; the hard half is the <b>dangerous semicircle</b>, the easier half the <b>navigable semicircle</b>; finding the centre with your back to the wind is <b>Buys Ballot’s law</b>; the wind turning clockwise is <b>veering</b>, and anticlockwise <b>backing</b>; the widened forecast band is the mariner’s <b>1-2-3 rule</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="18d8a5">William Reid, in 1838, and Henry Piddington, who coined the word cyclone in 1848, collected sailors’ logs into rules for steering out of storms. Christophorus Buys Ballot stated his law of wind and pressure in 1857. Plotting radar echoes by hand to find the nearest pass became standard ship’s practice in the mid 1900s, and international rules later required large ships to carry automatic plotting aids. The 1-2-3 rule is taught by the United States National Hurricane Center to mariners.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

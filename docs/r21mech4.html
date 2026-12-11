@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>21·mech4 · What Shape Must a Gear Tooth Be?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r21meas.html">← 21·meas how do you measure a machined surface and its errors?</a><a href="r21mech5.html">next: 21·mech5 how can pivots make a point run straight? →</a></p>
+  <div class="tags"><span class="tag mech">21·mech4 · mechanical engineering</span></div>
+  <h1>What Shape Must a Gear Tooth Be?</h1>
+  <p data-pid="2bc1ca">What shape must a gear tooth be? 5mech1 counted teeth and found the turns: a gear of g teeth driving one of h teeth turns it g/h of a turn for each turn. But the count says nothing about what happens inside one tooth. Square pegs for teeth keep the count and still make the driven wheel surge and lag on every peg. This page finds the rule a tooth’s flank must obey for the ratio to stay steady at every instant, with 21phys1’s parts of a motion and 18f7’s similar triangles. It draws the flank by unwinding a thread from a drum, and by rolling a coin round a circle, with 21j3’s arcs and 21q1’s rim angles. Then it asks how few teeth a gear may have, how hard a tooth may be pushed, what slanting or coning the teeth does to the push, how two gears that are not round can roll, and how a belt on two sliding cones gives every ratio between two ends.</p>
+  <p class="gesture" data-pid="6e8d43">At the point where two teeth touch, they push along the line square to both flanks. Neither may sink into the other, so the two touching points move at the same speed along that line. Split each point’s motion into its part along the line and its part across, and the ratio of the turns falls out as a ratio of two distances. Make those distances fixed, and the ratio is fixed.</p>
+</header>
+
+<section class="class step" data-step="21mech41">
+  <h2 class="sthead"><span class="stno">21mech41</span>The Push Line Must Pass One Point</h2>
+  <p data-pid="3ed9d8">Randy cuts two wooden wheels and glues square pegs round their rims for teeth. Turned by hand, the driven wheel makes its counted turns (5mech1), but within each peg it runs fast, then slow, then jumps as the next peg takes over. The count fixes the turns; it does not fix the speed inside a tooth.</p>
+  <p data-pid="a19c0a">Why: where two teeth touch, each presses on the other along the line square to both surfaces there. Neither tooth may sink into the other or pull away, so the two touching points move at the same speed along that line. A point on a wheel turning at ω moves square to its radius (21mech3), and its part along any line is ω times the distance from the wheel’s centre to that line (21phys1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: two wheels, centres O₁ and O₂">
+\omega_1 d_1 = \omega_2 d_2 @@ same speed along the push line
+\text{line meets } O_1O_2 \text{ at } P @@ 
+\tfrac{d_1}{d_2} = \tfrac{O_1P}{O_2P} @@ similar right triangles (18f7)
+\htmlClass{new}{\tfrac{\omega_1}{\omega_2} = \tfrac{O_2P}{O_1P}} @@ steady only if P stays put
+  </pre>
+  <p data-pid="42f1fd">From here on, the <i>push line</i> is the line square to both flanks at the point where they touch, and the <i>rolling circles</i> are the circles about each centre through P. Push-line technique: <b>two tooth flanks keep a steady speed ratio exactly when, at every touching point, the push line passes through one fixed point P on the line of centres; the ratio is then the inverse ratio of the two distances to P, and the rolling circles roll on each other without slipping.</b></p>
+  <p data-pid="ce8f1a">The rolling circles are the diameters of 5mech7: diameter is tooth size times teeth, so the ratio of the rolling radii is the ratio of the counts. The push-line technique adds that the count must hold at every instant, not only after a whole tooth.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·mech4.1.1</span><span class="ph understand">understand</span>What must be true of the push line at every touching point for a pair of teeth to keep a steady speed ratio, and why?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21mech42">
+  <h2 class="sthead"><span class="stno">21mech42</span>A Thread Unwound From a Drum</h2>
+  <p data-pid="394e92">Joy ties a pencil to the end of a thread wound on a cotton reel held flat on paper. She keeps the thread taut and unwinds it. The pencil draws a curve that starts on the reel and swings outward, getting flatter as it goes.</p>
+  <p data-pid="672f70">At each instant the thread turns about the point where it leaves the reel, so the pencil moves square to the thread (21mech3). So the thread is always square to the curve it draws, and it always touches the reel. Now cross a taut thread from one reel to another, turning together, and fix the pencil to the thread. On a card turning with each reel it draws one such curve. Where the two curves touch, their common square line is the thread, which never moves: it touches both reels and crosses the line of centres at one fixed P.</p>
+  <pre class="lines" data-k="ember" data-label="this page: rolling radius r, angle φ at P">
+r_b = r\cos\varphi @@ right triangle O₁, foot, P (21b)
+\omega_1 r_{b1} = \omega_2 r_{b2} @@ the thread’s speed (21j3)
+\htmlClass{new}{\tfrac{\omega_1}{\omega_2} = \tfrac{r_{b2}}{r_{b1}}} @@ set by the reels alone
+  </pre>
+  <p data-pid="cc793e">From here on, a gear’s <i>reel circle</i> is the circle its flank’s thread unwinds from, and the <i>push angle</i> φ is the angle between the push line and the common touching line of the rolling circles at P. Unwound-thread technique: <b>flanks drawn by a point of a taut thread unwound from a reel circle push along the thread’s line, which touches both reel circles; the ratio is the ratio of the reel circles, so it stays steady even if the centres are set a little apart, and each reel radius is its rolling radius times the cosine of the push angle.</b></p>
+  <p data-pid="281974">Moving the centres apart changes the push angle and the rolling circles, not the reels, so a gearbox whose bearings wear or warm keeps its ratio. Most of the world’s gears have these flanks, with a push angle of 20°.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·mech4.2.1</span><span class="ph understand">understand</span>Why does a flank unwound from a reel circle keep the speed ratio steady, and why does a small change in the distance between centres not spoil it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21mech43">
+  <h2 class="sthead"><span class="stno">21mech43</span>Tooth Size, Overlap and the Fewest Teeth</h2>
+  <p data-pid="75b7e0">Evita picks two gears for a model crane from a catalogue: each has 20 teeth of size 2 mm, so each rolling circle is 40 mm across (5mech7), with a push angle of 20°. Each tooth’s tip stands one tooth size outside the rolling circle. Will the teeth hand over smoothly?</p>
+  <p data-pid="5193a2">Teeth are spaced round the reel circle, so along the push line they come every 2π r_b over N, which is π m cos φ for tooth size m. Two teeth touch only on the part of the push line inside both tip circles. If that stretch is longer than one spacing, the next pair is already touching before the last pair lets go.</p>
+  <pre class="lines" data-k="ember" data-label="this page: r = 20, tip radius 22, in mm">
+r_b = 20\cos 20^\circ \approx 18.79 @@ reel radius
+\sqrt{22^2 - r_b^2} - 20\sin 20^\circ \approx 4.60 @@ each gear’s share of the stretch
+\pi m\cos\varphi \approx 5.90 @@ spacing along the push line
+\htmlClass{new}{\text{overlap} = \tfrac{9.19}{5.90} \approx 1.56} @@ more than 1: smooth
+  </pre>
+  <p data-pid="70a0d5">Fewer teeth bring a new trouble. The push line touches the small gear’s reel circle a distance r sin φ from P, and no thread flank exists inside the reel circle. A straight-sided cutter rolled against the blank (5mech29) reaches one tooth size past the rolling line, which is m / sin φ along the push line. If that is past the touching point, the cutter gouges the root of each tooth.</p>
+  <pre class="lines" data-k="ember" data-label="this page: when the cutter gouges the root">
+\tfrac{m}{\sin\varphi} \le r\sin\varphi = \tfrac{mN}{2}\sin\varphi @@ keep the cutter inside
+N \ge \tfrac{2}{\sin^2\varphi} @@ divide through by m
+\htmlClass{new}{\varphi = 20^\circ:\ N \ge 17.1} @@ so 18 teeth are clear
+  </pre>
+  <p data-pid="343e4c">From here on, the <i>overlap</i> is the length of push line where two teeth touch, over the tooth spacing along it. Fewest-teeth technique: <b>tooth size is rolling diameter over teeth; the overlap must be more than one so a new pair takes up before the old pair lets go; and a gear cut by a straight-sided cutter whose tips stand one tooth size out needs at least 2/sin²φ teeth, or the cutter gouges its roots.</b> A larger push angle allows fewer teeth: at 14.5° the limit is 32.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·mech4.3.1</span><span class="ph understand">understand</span>What is the overlap of two meshing gears and why must it exceed one, and why does a small gear risk having the roots of its teeth gouged?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21mech44">
+  <h2 class="sthead"><span class="stno">21mech44</span>A Coin Rolled Round the Rolling Circle</h2>
+  <p data-pid="1ee692">Sarah’s wall clock has wheels whose teeth bulge at the tips and run straight to the centre below. They are not drawn by a thread. Each is drawn by a small circle rolled round the rolling circle: outside it for the tips, inside it for the roots.</p>
+  <p data-pid="31d9bd">A rolling circle that does not slip is still, for an instant, at the point where it touches; so it turns about that point, and a point on its rim moves square to its line to the touching point. Roll one small circle outside gear one’s rolling circle and the same circle inside gear two’s. At every moment of meshing the small circle can sit touching both rolling circles at P, with its drawing point at the contact. So the push line passes through P (21mech41).</p>
+  <pre class="lines" data-k="ember" data-label="this page: a circle of radius R/2 rolled inside one of radius R">
+\text{arc rolled on the big circle} = R\theta @@ 21j3
+\text{same arc on the small one: } 2\theta \text{ at its centre} @@ radius R/2
+\text{at the big centre, on the small rim: } \theta @@ rim angle is half (21q1)
+\htmlClass{new}{\text{the point stays on one diameter}} @@ a straight flank
+  </pre>
+  <p data-pid="ed9191">From here on, the <i>drawing circle</i> is the small circle rolled round a rolling circle. Rolled-circle technique: <b>tips drawn by a drawing circle rolled outside one rolling circle, meshing with roots drawn by the same circle rolled inside the other, push along a line through P at every instant, so the ratio is steady; a drawing circle half the size of the rolling circle makes the roots straight lines to the centre.</b></p>
+  <p data-pid="b29189">Unlike the thread flanks, these push lines swing as the teeth turn, and the centres must be set exactly. In return the teeth slide less on each other and a pinion may have very few teeth, which is why clocks and watches use them.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·mech4.4.1</span><span class="ph understand">understand</span>How does a small circle rolled round a rolling circle draw flanks that keep the ratio steady, and what do these flanks give up compared with flanks unwound from a reel circle?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21mech45">
+  <h2 class="sthead"><span class="stno">21mech45</span>A Tooth Is a Short Beam</h2>
+  <p data-pid="34742d">Terry’s winch has a small gear with 20 teeth of size 2 mm and a face 20 mm wide. Its shaft carries a turning effect of 20 N·m, so at the 20 mm rolling radius each tooth in mesh is pushed by 20 / 0.02 = 1000 N. Will the tooth snap at its root?</p>
+  <p data-pid="9a4b77">A tooth is a short beam fixed at its root, pushed at its tip. 16strc4’s deep-beam technique gives the stress at the root: six times the bending, over the width times the square of the depth. Here the width is the face, the depth is the tooth’s thickness t at the root, and the bending is the push times the tooth’s height h.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the root stress">
+\sigma = \tfrac{6 W h}{F t^2} @@ deep-beam technique (16strc4)
+Y = \tfrac{t^2}{6 h m} @@ depends on the tooth’s shape only
+\sigma = \tfrac{W}{F m Y} @@ put Y in
+\htmlClass{new}{\tfrac{1000}{20 \cdot 2 \cdot 0.32} \approx 78 \text{ MPa}} @@ Y ≈ 0.32 for 20 teeth
+  </pre>
+  <p data-pid="1d6c4f">From here on, the <i>shape factor</i> Y is the root thickness squared over six times the height times the tooth size. Tooth-beam technique: <b>a gear tooth is a short beam pushed at its tip; its root stress is the push over the face width times the tooth size times a shape factor that depends only on the tooth count and push angle, and it must stay below what the metal can bear again and again.</b></p>
+  <p data-pid="0ba33c">A tooth can fail a second way: its surface pits where it touches. The two flanks are curved, each with a radius equal to its thread length from the reel, r sin φ at P (21mech43), and they touch on a thin strip, so the pressure there is far higher than the root stress, and grows more slowly than the push. The strip’s width comes from how two curved solids flatten, which needs a later rung’s slopes in two directions (rung 28).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·mech4.5.1</span><span class="ph understand">understand</span>Why can a gear tooth be treated as a short beam, and what second way of failing does the beam picture leave out?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21mech46">
+  <h2 class="sthead"><span class="stno">21mech46</span>Teeth on a Slant</h2>
+  <p data-pid="598371">Claire’s car gearbox whines less than an old one because its teeth are cut on a slant round the gear, like a screw thread of very long lead. A slanted tooth comes into mesh gradually, one end first, so many teeth share the work. But the push on a slanted tooth is square to its face, so it no longer lies in the plane the gear turns in.</p>
+  <p data-pid="07f1c4">Split the push N, which leans at the push angle φ out of the rolling surface, into a part toward the centre, N sin φ, and a part in the rolling surface, N cos φ. That second part is square to the slanted tooth, so it leans at the slant angle ψ to the direction of turning: split it again (21phys1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the three parts of the push">
+W_t = N\cos\varphi\cos\psi @@ turns the gear
+W_a = N\cos\varphi\sin\psi = W_t\tan\psi @@ pushes along the shaft
+W_r = N\sin\varphi = W_t\,\tfrac{\tan\varphi}{\cos\psi} @@ pushes the gears apart
+\htmlClass{new}{\psi = 30^\circ:\ W_a \approx 577,\ W_r \approx 420} @@ for W_t = 1000 N
+  </pre>
+  <p data-pid="a59f6d">From here on, the <i>slant angle</i> ψ is the angle between a tooth and the shaft’s direction. Slant technique: <b>a slanted tooth’s push splits into a turning part, a part along the shaft equal to the turning part times tan ψ, and a separating part equal to the turning part times tan φ over cos ψ; the bearings must carry the last two.</b></p>
+  <p data-pid="043077">Two slants of opposite hand side by side, a chevron of teeth, push along the shaft equally and oppositely, so the thrusts cancel. Two slanted gears on shafts that cross without meeting also mesh, if their slant angles add to the angle between the shafts; they touch at a point, not along a line, and slide more, so they carry light loads.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·mech4.6.1</span><span class="ph understand">understand</span>What does slanting the teeth do to the push on them, and how can the push along the shaft be cancelled?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21mech47">
+  <h2 class="sthead"><span class="stno">21mech47</span>Teeth on a Cone</h2>
+  <p data-pid="1538ee">Mike’s hand drill turns a crank on one side and spins the chuck at a right angle to it. The two gears are cones whose tips meet at one point where the two shafts cross. Cones with a common tip, touching along a line, roll on each other without slipping if, at every distance along that line, the two circles have radii in the ratio of the teeth.</p>
+  <pre class="lines" data-k="ember" data-label="this page: cone half-angles γ₁ and γ₂, shafts at Σ">
+r_1 = s\sin\gamma_1,\ \ r_2 = s\sin\gamma_2 @@ at distance s from the tip
+\tfrac{\sin\gamma_1}{\sin\gamma_2} = \tfrac{N_1}{N_2},\ \ \gamma_1 + \gamma_2 = \Sigma @@ same for every s
+\tan\gamma_1 = \tfrac{\sin\Sigma}{N_2/N_1 + \cos\Sigma} @@ the difference formula (21e2)
+\htmlClass{new}{\Sigma = 90^\circ:\ \tan\gamma_1 = \tfrac{N_1}{N_2}} @@ 15 and 45 teeth: 18.4°
+  </pre>
+  <p data-pid="ea20a3">From here on, a gear’s <i>cone angle</i> is the half-angle of the cone its teeth stand on. Cone technique: <b>gears on shafts that meet at an angle Σ stand on cones with a common tip, whose cone angles add to Σ and whose sines are in the ratio of the teeth; for a right angle, the small gear’s cone angle has tangent equal to its teeth over the large gear’s.</b></p>
+  <p data-pid="2667f8">A gear whose cone has opened flat, a cone angle of a right angle, is a crown wheel; it meets a pinion of N₁ teeth when sin γ₁ is N₁ over its own teeth. Teeth curved across the cone face come into mesh gradually, as slanted teeth do, and run quieter. The separating part of the push, W_t tan φ, splits again by the cone angle into a part along each shaft, by sin γ, and a part toward it, by cos γ.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·mech4.7.1</span><span class="ph understand">understand</span>How are the cone angles of two gears on meeting shafts found from the angle between the shafts and the tooth counts?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21mech48">
+  <h2 class="sthead"><span class="stno">21mech48</span>Gears That Are Not Round</h2>
+  <p data-pid="f85e3e">Joy cuts two equal ovals from card and pins each through the same one of its two special points, the points whose distances to the rim add to the oval’s length (18e2). She sets the pins one oval-length apart. Turned by hand, the ovals roll on each other all the way round without slipping, and the driven one speeds up and slows down once each turn.</p>
+  <p data-pid="dfa84a">Why: a rim point at reach r from one special point is 2α − r from the other (18e2). A half turn about the oval’s middle swaps the two special points (20c2), so the same oval has a rim point at reach 2α − r from the pinned one, and the arc to it from the far end equals the arc to the first from the near end (21d1). So as one oval rolls out from its near end, the other rolls out from its far end: the two reaches always add to the pin spacing, the touching point stays on the line of centres, and the arcs rolled match.</p>
+  <pre class="lines" data-k="ember" data-label="this page: oval length 2α, special points c from the middle">
+r_1 + r_2 = 2\alpha @@ the ellipse technique (18e2)
+\tfrac{\omega_2}{\omega_1} = \tfrac{r_1}{r_2} @@ push-line technique (21mech41)
+\text{from } \tfrac{\alpha + c}{\alpha - c} \text{ to } \tfrac{\alpha - c}{\alpha + c} @@ nearest and farthest (18h5)
+\htmlClass{new}{\alpha = 50,\ c = 20:\ 2.33 \text{ down to } 0.43} @@ once each turn
+  </pre>
+  <p data-pid="b500d2">From here on, a gear’s <i>rolling curve</i> is the curve that plays the rolling circle’s part when the gear is not round. Rolling-curve technique: <b>two rolling curves on fixed pins roll without slipping when their reaches along the line of centres always add to the pin spacing and they roll equal arcs; the speed ratio at each instant is then the ratio of the two reaches, so any wanted ratio k at each turn θ₁ gives r₁ = d·k/(1 + k), and the second gear’s turn is the area under k.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: designing a rolling pair">
+r_1 = \tfrac{k d}{1 + k},\ \ r_2 = \tfrac{d}{1 + k} @@ reaches add to d
+\htmlClass{new}{\theta_2 = \textstyle\int_0^{\theta_1} k\,d\theta} @@ the area under k (15); a whole turn for a whole turn
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·mech4.8.1</span><span class="ph understand">understand</span>When do two non-round curves on fixed pins roll on each other without slipping, and what decides the speed ratio at each instant?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21mech49">
+  <h2 class="sthead"><span class="stno">21mech49</span>Two Cones and a Belt</h2>
+  <p data-pid="9f59f0">Jean’s scooter has no gear lever. Its engine turns a pulley made of two cone halves, and a belt runs from it to a second pulley of two cone halves at the wheel. Squeezing one pulley’s halves together pushes the belt outward there, so it runs on a larger circle; the other pulley’s halves part, and the belt sinks in.</p>
+  <p data-pid="fc7a3d">The belt has one length. Its two straight runs touch both circles. With centres C apart and running radii a and b, a right triangle gives each straight run and the angle β at which the belt leaves; the belt wraps a half turn plus 2β on the larger circle and a half turn less 2β on the smaller (21j3).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the belt’s length, a ≥ b">
+\sin\beta = \tfrac{a - b}{C} @@ the leaving angle
+L = 2\sqrt{C^2 - (a - b)^2} @@ the straight runs (18a4)
+\quad + (\pi + 2\beta)a + (\pi - 2\beta)b @@ the two wraps
+\htmlClass{new}{C = 150,\ a = b = 40:\ L \approx 551.3} @@ in mm
+a = 60 \Rightarrow b \approx 15.8 @@ same belt: speeds differ 3.8 times
+  </pre>
+  <p data-pid="33b364">From here on, a pulley of two sliding cone halves is a <i>squeeze pulley</i>. Two-cone technique: <b>a belt on two squeeze pulleys gives a speed ratio equal to the driving running radius over the driven one, and takes every value between its ends; the belt’s fixed length ties the two radii, so as one grows the other shrinks, keeping their sum nearly fixed while the radii are close.</b> A belt of steel blocks pushed, not pulled, carries a car’s engine this way.</p>
+  <p data-pid="47f6f6">Another stepless drive has no belt: a weight swung back and forth by the engine drives the output through one-way clutches that let it turn only forward, and the load itself sets how far each swing carries it. It was built for cars and did not last; the squeeze pulley did.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·mech4.9.1</span><span class="ph understand">understand</span>How does a belt on two pulleys of sliding cone halves give every ratio between two ends, and why must one running radius shrink as the other grows?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21mech410">
+  <h2 class="sthead"><span class="stno">21mech410</span>Moves to Watch Out For</h2>
+  <p data-pid="e24abd">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{counts right, so the speed is steady}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the count fixes whole turns; the flank must keep the push line through P (21mech41)
+\text{centres moved apart: ratio changes}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; thread flanks keep the ratio of the reels, which do not move (21mech42)
+\text{any count of teeth will cut cleanly}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; below 2/sin²φ teeth the cutter gouges the roots (21mech43)
+\text{slanted teeth: the push stays in the turning plane}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a part W_t tan ψ pushes along the shaft (21mech46)
+\Sigma = 90^\circ:\ \tan\gamma_1 = \tfrac{N_2}{N_1}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the small gear has the narrow cone: N₁ over N₂ (21mech47)
+\text{squeeze both pulleys: both radii grow}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the belt’s length ties them: one grows, the other shrinks (21mech49)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·mech4.10.1</span><span class="ph understand">understand</span>Which move above confuses the whole-turn count of teeth with the speed inside a single tooth, and which footing corrects it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">21·mech4.11.1</span><span class="tagq">do</span>Draw a flank by unwinding a taut string from a round former, cut two gears with such flanks, and check by marking their rims that they keep step through a tooth.</div>
+  <div class="chq"><span class="chid">21·mech4.11.2</span><span class="tagq">make</span>Design a pair of gears for a chosen ratio and push angle: choose the tooth counts and size, find the overlap, and show that neither gear’s roots are gouged by a straight-sided cutter.</div>
+  <div class="chq"><span class="chid">21·mech4.11.3</span><span class="tagq">converse</span>Flanks whose push line always passes one fixed point keep a steady ratio. Decide whether two flanks that keep a steady ratio must have a push line through one fixed point, and give a reason.</div>
+  <div class="chq"><span class="chid">21·mech4.11.4</span><span class="tagq">edge</span>Say what happens to two flanks unwound from reel circles as the gears’ centres are pulled apart until their tip circles no longer overlap enough, and name the first thing to go wrong.</div>
+  <div class="chq"><span class="chid">21·mech4.11.5</span><span class="tagq">open</span>Tooth shapes other than thread flanks and rolled-circle flanks have been tried for quieter or stronger gears. Choose a property a tooth should have and try to say what family of flanks has it, and how you would be sure no better family exists.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r21meas.html">← 21·meas · how do you measure a machined surface and its errors?</a><a href="r21mech5.html">21·mech5 · how can pivots make a point run straight? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="d38158">The push-line technique is the <b>fundamental law of gearing</b>; the push line is the <b>line of action</b> and P the <b>pitch point</b>; the rolling circles are <b>pitch circles</b>. A thread flank is an <b>involute</b> of the reel circle, the <b>base circle</b>; such gears are <b>involute gears</b>. The push angle is the <b>pressure angle</b>, the tooth size the <b>module</b>, the tooth spacing round the rolling circle the <b>circular pitch</b> and along the push line the <b>base pitch</b>; the overlap is the <b>contact ratio</b>, and the gouged root is <b>undercut</b>. Flanks drawn by a rolled circle are <b>cycloidal</b> (the tips <b>epicycloids</b>, the roots <b>hypocycloids</b>), the drawing circle the <b>generating circle</b>; a point of a circle rolled inside one twice its size runs on a diameter, the <b>Tusi couple</b>. The tooth-beam technique is the <b>Lewis bending equation</b> and Y the <b>Lewis form factor</b>; the surface pressure is <b>Hertz contact stress</b> and the damage <b>pitting</b>. Slanted teeth make <b>helical gears</b>, the slant angle is the <b>helix angle</b>, the push along the shaft the <b>axial thrust</b>, and a chevron of teeth a <b>herringbone</b> or double helical gear; on shafts that cross without meeting they are <b>crossed helical</b> or <b>skew gears</b>. Gears on cones are <b>bevel gears</b>, the cone angle the <b>pitch angle</b>; a flat one is a <b>crown gear</b>, and curved teeth make <b>spiral bevel gears</b>. Gears that are not round are <b>non-circular gears</b>, the pinned ovals <b>elliptical gears</b>. A drive with every ratio between two ends is a <b>continuously variable transmission</b>; the squeeze pulley is a <b>variable-diameter pulley</b>, and the steel push belt is the <b>Van Doorne</b> belt. The swinging-weight drive is the <b>Constantinesco torque converter</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="fbc7c1">Philippe de La Hire studied rolled-circle teeth in the 1690s. Leonhard Euler proposed involute teeth in the 1750s. Robert Willis set out the law of gearing in his Principles of Mechanism (1841). Wilfred Lewis gave his tooth-beam equation in 1892, and Heinrich Hertz worked out the pressure between curved solids in 1882. Nasir al-Din al-Tusi described the circle rolled inside one twice its size in the thirteenth century. Leonardo da Vinci sketched non-circular gears and a stepless drive. André Citroën built his firm on chevron gears and used them for its badge in 1919. George Constantinesco built his torque converter in the 1920s. Hub van Doorne’s firm put a rubber-belt stepless drive in a small car in 1958, and the steel push belt followed in the 1980s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

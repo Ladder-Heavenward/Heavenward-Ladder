@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>21·aero · How Big Must a Tail Be, and How Is a Kite Trimmed?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r21stat2.html">← 21·stat2 what changes when the data are angles?</a><a href="r21auto.html">next: 21·auto what shapes turn inside a machine? →</a></p>
+  <div class="tags"><span class="tag aero">21·aero · aircraft</span></div>
+  <h1>How Big Must a Tail Be, and How Is a Kite Trimmed?</h1>
+  <p data-pid="eb0c48">How big must a tail be, and how is a kite trimmed? A tail steadies an aircraft by a turning effect, and 12phys3 measured a turning effect as a push times its arm. So a tail far behind the wing can be small, and a tail close to it must be large. Designers size tails by a ratio copied from aircraft that flew well. This page sizes a tailplane and a fin by that ratio, folds the two into a V by the cosine and sine of rung 21, finds the angle a kite’s line climbs at from its lift and drag, and finds where to tie the line so that the kite settles at the angle you want.</p>
+  <p class="gesture" data-pid="fffeb3">Multiply the tail’s area by its arm, and divide by the wing’s area times its chord or its span: the result is a number that aircraft of one kind share. Tilt a surface and both the air it meets and the push it gives shrink by a cosine. For a kite, the line runs along the air’s push, reversed, and the line’s knot must sit on that push’s line.</p>
+</header>
+
+<section class="class step" data-step="21aero1">
+  <h2 class="sthead"><span class="stno">21aero1</span>A Tail Sized by Area Times Arm</h2>
+  <p data-pid="84c354">Joy is drawing a two-seat light aircraft. Its wing has an area of 16 m², a mean chord of 1.5 m and a span of 10.7 m. The tail will sit 4.5 m behind the wing. She needs the areas of the tailplane and the fin before anything is built.</p>
+  <p data-pid="1d6bd9">21nav92’s dart flies point first because air pushes on its flights far behind its balance point. A tail does the same: its push grows with its area, and its turning effect with its area times its arm. The wing’s own upsetting turning effects grow with its area times its chord, nose up and down, and with its area times its span, nose left and right. From here on, a <i>tail number</i> is the tail’s area times its arm over the wing’s area times its chord, for the tailplane, or over the wing’s area times its span, for the fin. It has no units, so it can be copied from one aircraft to another of the same kind.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>kind of aircraft</th><th>tailplane number</th><th>fin number</th></tr>
+    <tr><th>glider</th><td>0.5</td><td>0.02</td></tr>
+    <tr><th>light, one engine</th><td>0.7</td><td>0.04</td></tr>
+    <tr><th>light, two engines</th><td>0.8</td><td>0.07</td></tr>
+    <tr><th>airliner</th><td>1.0</td><td>0.09</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s light aircraft, arm 4.5 m">
+S_t = 0.7 \times 16 \times 1.5 \div 4.5 @@ tailplane number times wing area times chord, over the arm
+\htmlClass{new}{S_t \approx 3.73 \text{ m}^2} @@ the tailplane
+S_f = 0.04 \times 16 \times 10.7 \div 4.5 @@ fin number, with the span
+\htmlClass{new}{S_f \approx 1.52 \text{ m}^2} @@ the fin
+  </pre>
+  <p data-pid="225f45">Tail-number technique: <b>size a tailplane so that its area times its arm, over the wing’s area times its mean chord, matches the number of aircraft of the same kind that flew well; size the fin the same way with the wing’s span in place of its chord; a longer arm lets a smaller tail do the same work.</b> A longer arm is not free: the body that carries the tail grows longer and heavier. Two fins at the ends of the tailplane may share the fin’s area between them, each one shorter.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·aero.1.1</span><span class="ph understand">understand</span>Why is a tail sized by its area times its arm rather than by its area alone, and why is a fin’s number found with the wing’s span but a tailplane’s with its chord?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21aero2">
+  <h2 class="sthead"><span class="stno">21aero2</span>A V-Tail Does Both Jobs</h2>
+  <p data-pid="2a1eb1">Joy tries a different tail: two surfaces in a V, each tilted up from level by an angle Γ, in place of the tailplane and the fin. When the nose pitches up a little, the air meets the tail from a little below. A surface tilted by Γ feels only the part of that change square to its face: cos Γ of it, by 21b5’s next-and-facing technique.</p>
+  <p data-pid="34a006">Its push is square to its face, and only cos Γ of the push points up. So in pitch the tilt costs a cosine twice, and a V surface counts as its area times cos²Γ. Side slip meets the surface through sin Γ, and the sideways part of its push is sin Γ of it, so in yaw it counts as its area times sin²Γ. 21c1’s circle then adds the two jobs.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a V-tail to match Joy’s tail">
+S\cos^2\Gamma = 3.73,\ \ S\sin^2\Gamma = 1.52 @@ pitch and yaw matched
+S = 3.73 + 1.52 = 5.25 \text{ m}^2 @@ add: cos² + sin² = 1 (21c1)
+\tan^2\Gamma = 1.52 \div 3.73 \approx 0.41 @@ divide one by the other
+\htmlClass{new}{\Gamma = \arctan 0.64 \approx 32.6°} @@ 21m2’s arctan: two panels of 2.6 m²
+  </pre>
+  <p data-pid="d7ae35">V-split technique: <b>a tail surface tilted at Γ from level works in pitch as its area times cos²Γ and in yaw as its area times sin²Γ, because the tilt cuts both the change of air it meets and the share of its push in each direction; so a V-tail that matches a tailplane and a fin has their two areas added, split into two panels tilted at the angle whose tangent squared is the fin’s area over the tailplane’s.</b></p>
+  <p data-pid="5697a8">The moving rear edges of the two panels do both pilots’ jobs: both up together to pitch, one up and one down to yaw, through a linkage that mixes the stick and the pedals. The V saves one surface and two corners where surfaces meet the body. Its sideways push acts above the body, so a yaw to the left also rolls the aircraft a little to the right, and the pilot must hold it with the ailerons.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·aero.2.1</span><span class="ph understand">understand</span>Why does a tilted tail surface count by the square of the cosine of its tilt in pitch, and how are a V-tail’s area and tilt found from the tailplane and fin it replaces?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21aero3">
+  <h2 class="sthead"><span class="stno">21aero3</span>The Line Climbs at Lift Over Drag</h2>
+  <p data-pid="9b6fec">Evita flies a flat kite in a steady, level wind. Held still in the sky, it feels three forces: the air’s push, its own weight, and the pull of its line. Split the air’s push as 21phys22 split a sail’s: lift, square to the wind and so straight up, and drag, along the wind. Her kite has a lift of 12 N, a drag of 4 N and a weight of 2 N.</p>
+  <p data-pid="8a838a">The three forces add to nothing (21phys1). So the line pulls exactly against the sum of lift, drag and weight. Upward the sum is lift less weight; downwind it is drag. At the kite the line points down and upwind, and its angle above level has that ratio for its tangent, by 21c3’s steepness.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s kite">
+\tan\theta = 12 \div 4 = 3,\ \ \theta \approx 71.6° @@ weight left out
+\tan\theta = (12 - 2) \div 4 = 2.5 @@ weight put in
+\htmlClass{new}{\theta \approx 68.2°} @@ the line’s angle at the kite (21m2)
+\text{pull} = \sqrt{10^2 + 4^2} \approx 10.8 \text{ N} @@ the line’s pull (18a4)
+  </pre>
+  <p data-pid="0ccfb5">Line-angle technique: <b>a kite held still has its line along the sum of its lift, drag and weight, reversed; at the kite the line climbs at the angle whose tangent is lift less weight over drag, so a kite with more lift for its drag, or less weight, flies nearer overhead.</b> The line’s own weight makes it sag, so the angle at the hand is lower than at the kite. The sagging line’s shape is the hanging chain of rung 29.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·aero.3.1</span><span class="ph understand">understand</span>How is the angle at which a kite’s line climbs found from its lift, drag and weight, and why does a kite with more lift for its drag fly nearer overhead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21aero4">
+  <h2 class="sthead"><span class="stno">21aero4</span>Where to Tie the Line</h2>
+  <p data-pid="442060">Evita’s kite is a flat sheet on a straight spine 1 m long. Its bridle has two legs: one from the nose, one from a point 0.8 m down the spine, knotted together at a ring where the line is tied. On a flat sheet the air’s push stands nearly square to the sheet, through 21nav92’s push centre on the spine.</p>
+  <p data-pid="4391ad">Held still, the kite has no turning effect about the ring, so the push’s line must pass through the ring. The ring therefore sits on the square to the spine through the push centre. Measured on flat sheets, the push centre lies about a quarter of the way back from the front edge when the sheet meets the wind at a small angle, and moves back toward the middle as the angle grows toward square on. So the foot of the square from the ring picks the angle the kite flies at.</p>
+  <pre class="lines" data-k="ember" data-label="this page: legs of 0.6 m and 0.75 m, fixed 0.8 m apart">
+0.75^2 = 0.6^2 + 0.8^2 - 2(0.6)(0.8)\cos A @@ 21h2’s cosine-side, A at the nose
+x = 0.6\cos A = \tfrac{0.6^2 - 0.75^2 + 0.8^2}{2 \times 0.8} @@ the foot, from the nose (21b5)
+\htmlClass{new}{x = 0.4375 \div 1.6 \approx 0.27 \text{ m}} @@ about a quarter back: small angle
+\text{front leg } 0.65:\ \ x = 0.5 \div 1.6 \approx 0.31 \text{ m} @@ farther back: larger angle
+  </pre>
+  <p data-pid="6f99de">Tow-point technique: <b>a kite settles at the angle whose push centre lies at the foot of the square from its tow point to its spine; move the tow point toward the nose and it settles at a smaller angle, with more lift for its drag, so it flies higher with a lighter pull; move it back and it flies lower and pulls harder.</b> Too far forward, no angle puts the push centre there, and the kite will not settle: it swoops and dives. In a light wind the tow point goes back, for more push; in a strong wind it goes forward.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·aero.4.1</span><span class="ph understand">understand</span>How does the place of the tow point decide the angle a kite flies at, and why does moving it toward the nose make the kite fly higher?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21aero5">
+  <h2 class="sthead"><span class="stno">21aero5</span>Moves to Watch Out For</h2>
+  <p data-pid="15d7cb">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+S_t = 0.7 \times 16 \times 1.5 \times 4.5\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the arm divides: area times arm is what the tail number fixes (21aero1)
+\text{one tail number for every aircraft}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; copy it from aircraft of the same kind (21aero1)
+\text{V panel in pitch} = S\cos\Gamma\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the tilt costs a cosine twice: S cos²Γ (21aero2)
+\tan\theta = D \div L\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the line’s tangent is lift less weight over drag (21aero3)
+\text{leave out the kite’s weight} @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; fair for a light kite in a good wind; in a light wind weight is a large share (21aero3)
+\text{tow point forward, more pull}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; forward gives a smaller angle, a lighter pull and a higher kite (21aero4)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·aero.5.1</span><span class="ph understand">understand</span>Which move above puts a tail’s arm on the wrong side of the sizing rule, and how should the arm enter it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">21·aero.6.1</span><span class="tagq">do</span>Choose a kind of aircraft, a wing and a tail arm. Size the tailplane and the fin by tail numbers, then find the V-tail that matches them, its total area and its tilt.</div>
+  <div class="chq"><span class="chid">21·aero.6.2</span><span class="tagq">make</span>Make a two-leg bridle for a flat kite, and say how long each leg must be to put the tow point at a chosen share of the way down the spine.</div>
+  <div class="chq"><span class="chid">21·aero.6.3</span><span class="tagq">converse</span>A V-tail that matches a tailplane and a fin has their areas added. Decide whether every pair of tilted panels with that total area matches both, and say what else must hold.</div>
+  <div class="chq"><span class="chid">21·aero.6.4</span><span class="tagq">edge</span>Say what happens to a V-tail’s tilt and area as the fin it must replace shrinks toward nothing, and to a kite’s line angle as its weight approaches its lift.</div>
+  <div class="chq"><span class="chid">21·aero.6.5</span><span class="tagq">open</span>Tail numbers are copied from aircraft that flew well, not worked from first principles. Say what you would measure on a model to find how small a tail may be before the model stops turning back into line, and why the answer might differ between kinds of aircraft.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r21stat2.html">← 21·stat2 · what changes when the data are angles?</a><a href="r21auto.html">21·auto · what shapes turn inside a machine? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="2286e2">The tail number is the <b>tail volume coefficient</b>: the <b>horizontal tail volume coefficient</b> for the tailplane, or <b>horizontal stabilizer</b>, and the <b>vertical tail volume coefficient</b> for the fin, or <b>vertical stabilizer</b>; the arm is the <b>tail moment arm</b> and the chord the <b>mean aerodynamic chord</b>. The whole tail is the <b>empennage</b>; two fins at the tailplane’s ends make a <b>twin tail</b>. A V of two surfaces is a <b>V-tail</b> or <b>butterfly tail</b>, its tilt the <b>dihedral angle</b>, its moving edges <b>ruddervators</b>, and the roll against a yaw <b>adverse roll</b>. A kite’s legs are its <b>bridle</b>, the ring the <b>tow point</b> or <b>towing point</b>, the angle it meets the wind the <b>angle of attack</b>, and the push centre the <b>centre of pressure</b>; setting the tow point is <b>trimming</b> the kite, and lift over drag is the <b>lift-to-drag ratio</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="b5bcc7">Jerzy Rudlicki, a Polish engineer, patented the V-tail in 1930 and saw it flown in 1931. Paul Purser and John Campbell of the American research body NACA tested the cosine-squared rule for V-tails in 1945, and the Beechcraft Bonanza, a light aircraft with a V-tail, flew in 1945 and was sold from 1947. Tables of tail volume coefficients for each kind of aircraft are a staple of design books such as Daniel Raymer’s, first published in 1989. Lawrence Hargrave flew his box kites in Australia in 1893 and studied where to tie their lines.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

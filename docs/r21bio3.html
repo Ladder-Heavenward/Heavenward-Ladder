@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>21·bio3 · How Does the Eye or Ear Get Fooled?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r21bio2.html">← 21·bio2 how do you test your own eyes?</a><a href="r21bio4.html">next: 21·bio4 how do you locate a point from two angles? →</a></p>
+  <div class="tags"><span class="tag bio">21·bio3 · biology</span></div>
+  <h1>How Does the Eye or Ear Get Fooled?</h1>
+  <p data-pid="e539f4">How does the eye or ear get fooled? Through a peephole a crooked room looks square, and a cat in one corner looks two thirds the size of the same cat in the other. Stripes behind a hole seem to move the wrong way, red letters float in front of blue, a dent in sand turns into a bump when the photo is turned round, and a tone climbs for ever without getting higher. Each time the senses solve a geometry problem with one assumption too many: that rooms are square, that light comes from above, that an edge moves the way it seems to, that a push felt is gravity. This page finds the geometry with 21comp3’s depth technique, dot products (18b), lines that meet (18c3), flips (20·phys), logs (17c), the tangent and its undoing (21m2) and decay (17j).</p>
+  <p class="gesture" data-pid="95a68e">Find what the sense actually measures, then the assumption it adds. A sight line fixes direction, not distance; an edge through a hole shows motion across itself only; the balance organ feels a sum of pulls, not which is gravity.</p>
+</header>
+
+<section class="class step" data-step="21bio31">
+  <h2 class="sthead"><span class="stno">21bio31</span>A Crooked Room That Looks Square</h2>
+  <p data-pid="6ad114">Terry builds a room in a shoebox with a peephole in the front. From the hole it looks like an ordinary square room with a back wall 100 cm wide, at a depth of 100 cm. When Serena walks into the left back corner, she looks small; when she walks into the right one, she looks large.</p>
+  <p data-pid="51f77c">From one eye point, a point at (x, y, z) is drawn at d·x/z across and d·y/z up (21comp3). Multiply all three of its numbers by one factor t and the t cancels: the point has slid along its own sight line, and its picture has not moved. Terry slid the left back corner along its sight line, half as far again, and grew the wall there to match.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s room">
+(tx, ty, tz) \mapsto \left(\tfrac{dx}{z},\ \tfrac{dy}{z}\right) @@ the t cancels (21comp3)
+(-50, 60, 100) \to (-75, 90, 150) @@ left back corner, t = 1.5
+\text{Serena at depth } 150 \text{ and at } 100 @@ one cat, two corners
+\htmlClass{new}{\text{drawn } \tfrac{100}{150} = \tfrac23 \text{ as tall on the left}} @@ and the eye trusts the square room
+  </pre>
+  <p data-pid="0b9094">Sight-line technique: <b>from one eye point, sliding a point along its sight line, multiplying its distance and its offsets by one factor, leaves the picture unchanged; so a room with its corners slid along their sight lines shows the picture of a square room, and the eye, trusting the square room, reads whatever stands in the far corner as small.</b></p>
+  <p data-pid="484772">The same sight lines draw a true picture by hand. Terry ties a string to a nail for the eye point, stretches it to a point of a jug, and marks where it crosses an upright frame; point by point the marks make the jug in perspective, because each mark is where its sight line meets the frame.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·bio3.1.1</span><span class="ph understand">understand</span>Why does sliding a point along its sight line leave the picture unchanged, and how does a crooked room use that to fool the eye about size?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21bio32">
+  <h2 class="sthead"><span class="stno">21bio32</span>Motion Seen Through a Hole</h2>
+  <p data-pid="8c8f9c">Randy cuts a round hole in a sheet of paper and drags a card ruled with upright stripes behind it, 3 cm a second to the right and 1 cm a second up. Through the hole the stripes seem to move straight to the right, at 3 cm a second. Upward motion along a stripe changes nothing that can be seen.</p>
+  <p data-pid="d62b51">Let n be a direction of length 1 square to the stripes. The part of the motion v that can be seen through the hole is the dot product v · n (18b), along n. Each edge therefore says only that v lies on a line, the line of all motions with that dot product (18c). A second set of stripes in another direction gives a second line, and two lines that are not parallel meet at one point (18c3).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s two cards">
+n_1 = (1, 0):\ \ v \cdot n_1 = 3 @@ upright stripes
+n_2 = (0.6, 0.8):\ \ v \cdot n_2 = 2.6 @@ slanted stripes, same motion
+v_1 = 3,\ \ 0.6 v_1 + 0.8 v_2 = 2.6 @@ two lines
+\htmlClass{new}{v = (3, 1)} @@ where they meet (18c3)
+  </pre>
+  <p data-pid="ce4281">Edge-motion technique: <b>through a small hole a straight edge shows only the part of its motion across itself, v · n for n of length 1 square to the edge; each edge confines the true motion to a line, and two edges in different directions pin it at the point where their lines meet.</b> Stripes behind a long narrow window are read as moving along the window, because their ends slide along its long sides; that is why the stripes on a turning pole seem to climb.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·bio3.2.1</span><span class="ph understand">understand</span>Why can a straight edge seen through a small hole show only part of its motion, and how do two edges give the whole of it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21bio33">
+  <h2 class="sthead"><span class="stno">21bio33</span>Red Seems Nearer Than Blue</h2>
+  <p data-pid="55d553">Claire looks at a poster of bright red letters on deep blue, 60 cm away. The page is flat, yet the red letters seem to float in front of the blue.</p>
+  <p data-pid="f6bf19">Her eyes bring red and blue to a focus at different depths (21bio23). Each pupil also sits a little to one side of the middle line of its eye, so light passes the eye’s lens off-centre, as through the edge of a thin prism, and red and blue from one point land a little apart sideways, the opposite way in each eye. Two eyes that see a point shifted towards each other aim along lines that meet in front of the page (18f7).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s red letters">
+z = \tfrac{De}{e + \delta} @@ crossed shift δ in all; eyes e apart
+D = 60,\ e = 6.4,\ \delta = 0.2:\ \ z = \tfrac{60 \times 6.4}{6.6} @@ in centimetres
+\htmlClass{new}{z \approx 58.2 \text{ cm}} @@ red about 1.8 cm in front
+  </pre>
+  <p data-pid="ff66f2">Colour-depth technique: <b>when the two eyes see one colour shifted sideways by δ in all, crossed, it seems to lie at distance De over (e + δ), nearer than the page; shifted the other way, at De over (e − δ), further off. The eye’s own colour spread shifts red and blue opposite ways, so on a flat page they seem to lie at different depths.</b> How big δ is follows from lens strengths by colour, rung 23, and the full account is on rung 36. In some people the pupils sit the other way, and blue floats in front.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·bio3.3.1</span><span class="ph understand">understand</span>How does a small crossed sideways shift between the two eyes make one colour seem nearer than a flat page?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21bio34">
+  <h2 class="sthead"><span class="stno">21bio34</span>Shading Read as Light From Above</h2>
+  <p data-pid="d49b17">Jean photographs Gomez’s paw prints in wet sand from above, with the sun at the top of the picture. On the screen the prints look like dents. She turns the photo a half turn (20c2) and every print looks like a bump.</p>
+  <p data-pid="af68dd">A bump lit from above is bright along its upper edge and dark along its lower one; a dent lit from above is the other way round, because its lower inside wall faces the light. The picture alone cannot say which way the light came. The eye settles it by taking the light to come from the top of the picture, and a half turn sends the top to the bottom.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>bright along</th><th>light taken from above</th><th>after a half turn</th></tr>
+    <tr><th>upper edge</th><td>bump</td><td>dent</td></tr>
+    <tr><th>lower edge</th><td>dent</td><td>bump</td></tr>
+  </table></div>
+  <p data-pid="88c1c9">Light-from-above technique: <b>the eye reads a patch lit along its upper edge as a bump and one lit along its lower edge as a dent, because it takes the light to come from above; a half turn of the picture swaps the edges, and every bump becomes a dent.</b> The eye holds a second assumption even harder: that a face bulges out. The inside of a mask is seen as a face standing out, and as the viewer walks past, the face seems to turn to follow them, since every depth has been read backwards.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·bio3.4.1</span><span class="ph understand">understand</span>Why does turning a shaded picture a half turn swap bumps and dents, and what does the eye take for granted to read them?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21bio35">
+  <h2 class="sthead"><span class="stno">21bio35</span>A Tone That Climbs for Ever</h2>
+  <p data-pid="08e282">Terry builds a tone on a computer from partials an octave apart, 55, 110, 220, and so on up to 7040 vibrations a second. Their loudness follows a bell, loudest in the middle and fading to nothing at both ends, and the bell is fixed on the log scale. Each step he raises every partial by a twelfth of an octave. Every step sounds higher; after twelve steps the tone is the one he started with.</p>
+  <p data-pid="d06e5a">Pitch is a frequency (6phys1), and an octave doubles it. Taking log₂ turns doubling into adding 1, so set each frequency f at the angle 2π log₂(f/55) on a circle (21j): an octave is one whole turn. Notes an octave apart sit at the same place on the circle and differ only in how many turns they have made.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s tone">
+\text{partials } 55 \cdot 2^k,\ \ k = 0, 1, \dots, 7 @@ an octave apart
+\text{step: every partial} \times 2^{1/12} \approx 1.0595 @@ a twelfth of a turn on the circle
+(2^{1/12})^{12} = 2 @@ twelve steps: every partial doubled
+\htmlClass{new}{55 \cdot 2^{k} \to 55 \cdot 2^{k+1}} @@ each partial lands where the next one was
+  </pre>
+  <p data-pid="550527">Pitch-circle technique: <b>set a note at the angle 2π log₂(f/f₀), so that an octave is a whole turn; a tone built from partials an octave apart, under a loudness bell fixed on the log scale, has a place on the circle but no height, so its steps climb round the circle and it comes back every twelve.</b> Each doubled partial takes the loudness the bell gives at its new place, which is the loudness the old partial had there. How partials add up into one sound is rung 32.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·bio3.5.1</span><span class="ph understand">understand</span>How can a tone that rises at every step come back to where it began, and which part of pitch does it keep and which does it drop?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21bio36">
+  <h2 class="sthead"><span class="stno">21bio36</span>Who Sees What in a Mirror</h2>
+  <p data-pid="c06d7b">Claire sits at a dressing table mirror. Mike, standing behind her and to one side, sees her face in the mirror. Is Claire looking at her own face there? Put the mirror along the floor line y = 0, Claire’s eye at (0, 1) and Mike’s at (2, 3).</p>
+  <p data-pid="ab9624">The flip-the-target technique of 20·phys finds the bounce: flip Mike’s eye across the mirror, and the straight line from Claire’s eye to the flipped eye meets the mirror at the point P where light bounces from one to the other. Light runs both ways along that path.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire and Mike">
+M = (2, 3) \mapsto M^{\prime} = (2, -3) @@ flip across the mirror
+(0, 1) + t(2, -4) \text{ meets } y = 0 \text{ at } t = \tfrac14 @@ the line from Claire’s eye
+P = (0.5, 0) @@ Mike sees Claire’s face here; she sees Mike
+\htmlClass{new}{\text{Claire sees her own eye at } (0, 0)} @@ straight in front of her
+  </pre>
+  <p data-pid="2a6e41">Flipped-eye technique: <b>to find what an eye sees at a point of a flat mirror, flip the eye across the mirror and draw the straight line from the flipped eye through the point; what lies on that line on the near side is seen there. Light runs both ways along a bounce, so if one person sees another’s face in a mirror, the other sees the first person there, and each sees their own eye only straight in front.</b> A picture that shows someone gazing at the face the viewer sees in the mirror has drawn the wrong ray.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·bio3.6.1</span><span class="ph understand">understand</span>If one person sees another’s face in a flat mirror, what does the other see at that same spot, and why?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21bio37">
+  <h2 class="sthead"><span class="stno">21bio37</span>Speeding Up Feels Like Tilting Back</h2>
+  <p data-pid="0ab12b">Sarah is flying a small plane in cloud, with no ground in sight. She opens the throttle in level flight and the plane speeds up at 3 m/s². She feels the nose rise, though it has not moved.</p>
+  <p data-pid="8c4957">From here on, the <i>balance organ</i> is the small weighted layer in each inner ear that feels which way it is pulled. It feels the sum of the pull of gravity, 9.8 m/s² down, and the backward pull that comes with speeding up. Forces add as arrows (21·phys), so the felt down leans back, and its slope is the push over gravity (21c3).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s climb that is not">
+\text{felt pull} = (-3,\ -9.8) @@ backward and down, part by part (21·phys)
+\tan\phi = \tfrac{3}{9.8} \approx 0.306 @@ lean of the felt down
+\htmlClass{new}{\phi = \arctan 0.306 \approx 0.30 \approx 17^\circ} @@ felt as the nose up (21m2)
+  </pre>
+  <p data-pid="cd3e32">Felt-tilt technique: <b>the balance organ feels only the sum of gravity’s pull and the pull that comes with changing speed, so speeding up by a along the way one faces feels like a tilt back by arctan(a/g), and slowing down like a tilt forward; only a view outside tells the two apart.</b> That is why a pilot in cloud flies by the instruments and not by feel.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·bio3.7.1</span><span class="ph understand">understand</span>Why does speeding up in a straight line feel like tilting back, and what fixes how large the felt tilt is?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21bio38">
+  <h2 class="sthead"><span class="stno">21bio38</span>A Steady Turn Stops Being Felt</h2>
+  <p data-pid="00b1a7">Randy sits on a swivel chair with his eyes shut, and Jean starts it turning and keeps it turning steadily. At first he feels the turn clearly. After half a minute he says he has stopped. When Jean stops the chair, he is sure he is turning the other way.</p>
+  <p data-pid="4f6efe">From here on, the <i>turn sensors</i> are three small fluid-filled loops in each inner ear. When the head starts turning, the fluid lags behind and bends a flap, and that bending is what is felt. In a steady turn the fluid is carried round with the loop, the flap springs back, and the felt turn dies away like a cooling cup (17j). Stop the chair, and the moving fluid bends the flap the other way.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s chair">
+\text{felt rate} = \omega_0 e^{-t/T} @@ equal steps, equal factors (17j)
+T = 10 \text{ s}:\ \ \text{halves every } 10 \ln 2 \approx 6.9 \text{ s} @@ doubling time, run backwards
+e^{-30/10} = e^{-3} \approx 0.05 @@ a twentieth left after half a minute
+\htmlClass{new}{\text{stop: felt rate } -\omega_0} @@ the fluid now runs ahead
+  </pre>
+  <p data-pid="619cbb">Fading-turn technique: <b>the turn sensors feel a change of turning, not turning itself; after a turn starts and holds steady, the felt rate fades as e to the minus t over T, halving every T ln 2, and stopping is then felt as a turn the other way.</b> The same fade lets a pilot in cloud in a steady gentle turn come to feel level.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·bio3.8.1</span><span class="ph understand">understand</span>Why does a steady turn stop being felt, and why is stopping then felt as a turn the other way?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21bio39">
+  <h2 class="sthead"><span class="stno">21bio39</span>Moves to Watch Out For</h2>
+  <p data-pid="d02abe">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{further corner, so a larger room}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; one eye point fixes only the sight lines; the far corner was slid along its own and grown to match (21bio31)
+\text{the stripes move the way they seem to}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a hole shows only the part across the edge; it takes two edges to pin the motion (21bio32)
+\text{crossed shift: } \tfrac{De}{e - \delta}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; crossed lines meet in front of the page, at De over (e + δ) (21bio33)
+\text{twelve steps up: an octave higher}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the bell stays put, so after twelve steps the tone is the one it began as (21bio35)
+\text{she sees herself where he sees her}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; light runs both ways along the bounce, so there she sees him (21bio36)
+\text{felt tilt} = \arctan\tfrac{g}{a}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the tangent of the tilt is the push over gravity, a over g (21bio37)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·bio3.9.1</span><span class="ph understand">understand</span>Which move above turns the push over gravity upside down, and what does the felt tilt become when it is put right?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">21·bio3.10.1</span><span class="tagq">do</span>Build a small crooked room from card and check from the peephole that two equal objects look unequal; measure how unequal and compare it with the ratio of their distances from the hole.</div>
+  <div class="chq"><span class="chid">21·bio3.10.2</span><span class="tagq">make</span>Make a set of stripes behind a long narrow window, predict which way they will seem to move when dragged in a slant direction, and check your prediction.</div>
+  <div class="chq"><span class="chid">21·bio3.10.3</span><span class="tagq">converse</span>A changing rate of turning is felt. Is every turn whose rate changes felt as a turn, and what does the fading technique say about a turn that speeds up very slowly and steadily?</div>
+  <div class="chq"><span class="chid">21·bio3.10.4</span><span class="tagq">edge</span>Find what the colour-depth technique gives when the shift away from each other is as large as the spacing of the eyes, and say what the two lines of sight then do.</div>
+  <div class="chq"><span class="chid">21·bio3.10.5</span><span class="tagq">open</span>Why some people see red nearer and others blue nearer on the same page is not fully settled. Say what you would measure in a group of people to test one explanation, and what result would count against it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r21bio2.html">← 21·bio2 · how do you test your own eyes?</a><a href="r21bio4.html">21·bio4 · how do you locate a point from two angles? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="d22053">Terry’s box is an <b>Ames room</b>, and a turning window built the same way an <b>Ames window</b>; making a near thing look as large as a far one is <b>forced perspective</b>, two equal photos of a tower side by side that seem to lean apart are the <b>leaning tower illusion</b>, the string and frame is a <b>perspective machine</b>, and a frame for choosing a view is a <b>director’s viewfinder</b>. Randy’s hole shows the <b>aperture problem</b>, and two edges pinning the motion is the <b>intersection of constraints</b>; the pole is the <b>barberpole illusion</b>. Related motion illusions include the <b>motion aftereffect</b>, <b>flash-lag illusion</b>, <b>stepping feet illusion</b>, <b>Ternus illusion</b>, <b>motion-induced blindness</b>, <b>lilac chaser</b> and <b>beta movement</b>. Colour depth is <b>chromostereopsis</b>, from the eye’s <b>chromatic aberration</b>; the paw prints are the <b>crater illusion</b> and the mask the <b>hollow-face illusion</b>. Terry’s tone is a <b>Shepard tone</b>, its glide version the <b>Shepard-Risset glissando</b>; the place on the circle is <b>pitch class</b> or <b>chroma</b>, the number of turns <b>pitch height</b>, and coming round again <b>pitch circularity</b>, studied also in <b>Deutsch’s scale illusion</b> and the <b>octave illusion</b>. The mirror mistake in pictures is the <b>Venus effect</b>. The balance organ is the pair of <b>otolith organs</b>, the turn sensors the <b>semicircular canals</b> and their flap the <b>cupula</b>. Speeding up felt as tilt is the <b>somatogravic illusion</b>, and a steady turn fading the <b>somatogyral illusion</b>; both are among the <b>sensory illusions in aviation</b>. A lone light that seems to wander in the dark is the <b>autokinetic effect</b>, and stumbling on a stopped moving stair the <b>broken escalator phenomenon</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="682321">Adelbert Ames Jr. built his room in 1946. Albrecht Dürer drew perspective machines with strings and frames in 1525. Frederick Kingdom, Ali Yoonessi and Elena Gheorghiu showed the leaning tower illusion in 2007. J. P. Guilford described the barberpole illusion in 1929, and Hans Wallach studied motion through holes in 1935. David Rittenhouse wrote about dents and bumps swapping when a picture is turned in 1786, and Richard Gregory used the hollow face to argue that seeing is a guess. Roger Shepard published his tone in 1964, and Jean-Claude Risset made the gliding version; Diana Deutsch reported the octave illusion in 1974 and the scale illusion in 1975. Marco Bertamini, Richard Latto and Alice Spooner named the Venus effect in 2003.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

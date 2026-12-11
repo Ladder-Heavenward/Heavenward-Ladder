@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>18·math4 · Which Lengths Can Be Built From a Square?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r18math3.html">← 18·math3 what else can a conic do?</a><a href="r18math5.html">next: 18·math5 why do three lines meet at one point? →</a></p>
+  <div class="tags"><span class="tag math">18·math4 · mathematics</span></div>
+  <h1>Which Lengths Can Be Built From a Square?</h1>
+  <p data-pid="ce7aa7">Which lengths can be built from a square? 18j played the straightedge-and-compass game, and 18j5 found that its moves reach exactly the numbers built from 0 and 1 by +, −, ×, ÷ and square roots. This page starts from one square and builds: a chain of rectangles whose long sides are √2, √3, √4 and on, a spiral of right triangles that draws every square root, a rectangle and a triangle whose cut-off part repeats the whole, a right-angled path and a circle that find the roots of a polynomial, and two folds of paper: one that cuts a side into thirds, and one that reaches a cube root no compass reaches.</p>
+  <p class="gesture" data-pid="ee1b03">Draw a square of side 1. Swing its diagonal down, halve a side and swing again, bisect an angle, or fold a corner onto a mark. After each move, find the new length with 18a4’s right triangles or 18f7’s similar triangles, and ask which equation it solves.</p>
+</header>
+
+<section class="class step" data-step="18math41">
+  <h2 class="sthead"><span class="stno">18math41</span>Root Rectangles From One Square</h2>
+  <p data-pid="0cabe6">Sarah prints posters on sheets that halve to the next size down: fold a sheet across its long side and each half has the same shape as the whole. Call the short side 1 and the long side r. Half a sheet has long side 1 and short side r/2.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a sheet that halves to its own shape">
+\tfrac{r}{1} = \tfrac{1}{r/2} @@ long over short, whole and half (5j2)
+r^2 = 2 @@ clear the fractions
+\htmlClass{new}{r = \sqrt2 \approx 1.414} @@ the positive root (8f3)
+  </pre>
+  <p data-pid="da5980">Sarah needs no ruler marked in √2 to cut such a sheet. Draw a square of side 1; its diagonal is √2 by 18a4. Swing the diagonal down with the compass, centred at a bottom corner, until it lies on the base line, and the rectangle of height 1 on that base has the sheet’s shape. From here on, a <i>root-n rectangle</i> is a rectangle with sides 1 and √n. Swing its diagonal down in the same way and the next one appears.</p>
+  <pre class="lines" data-k="ember" data-label="this page: each diagonal gives the next rectangle">
+1^2 + 1^2 = 2 @@ the square’s diagonal is √2 (18a4)
+1^2 + (\sqrt2)^2 = 3 @@ the root-2 rectangle’s diagonal is √3
+1^2 + (\sqrt3)^2 = 4 @@ √4 = 2: two squares side by side
+\htmlClass{new}{1^2 + (\sqrt n)^2 = n + 1} @@ every step, the same way
+  </pre>
+  <p data-pid="d2f57c">Sarah lays out a poster on a root-2 sheet. She swings the short side down onto the long side, which marks a square standing at the left end; that square’s far edge is a line across the sheet, and she starts the headline on it. Swung from the right end too, it gives a second such line. From here on, a <i>swing line</i> is the far edge of the square that a rectangle’s short side marks when it is swung onto the long side.</p>
+  <p data-pid="e8631f">Root-rectangle technique: <b>from a rectangle with sides 1 and √n, swing its diagonal onto the base line to get the rectangle with sides 1 and √(n + 1); swing its short side onto its long side instead to mark the square inside it, whose far edge is a swing line.</b> Every length here is built from 1 by square roots, as 18j5 says every compass length is; and only the root-2 rectangle halves to its own shape, since only r = √2 solves r² = 2.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·math4.1.1</span><span class="ph understand">understand</span>How does swinging a diagonal turn one root rectangle into the next, and what does swinging the short side mark instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18math42">
+  <h2 class="sthead"><span class="stno">18math42</span>A Spiral of Right Triangles</h2>
+  <p data-pid="7db9b6">Mike draws a snail shell on a card with a set square and a ruler marked in centimetres. He draws a right triangle with both legs 1 cm. On its long side he stands a new leg of 1 cm, at a right angle at the outer end, and draws the new long side back to the first corner; on that, another leg of 1 cm; and so on, each triangle leaning on the one before and all sharing one corner.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the long sides, in turn">
+(\sqrt n)^2 + 1^2 = n + 1 @@ legs √n and 1 (18a4)
+\sqrt2,\ \sqrt3,\ \sqrt4,\ \sqrt5,\ \ldots @@ each long side is the next leg
+\sqrt4 = 2,\ \sqrt9 = 3,\ \sqrt{16} = 4 @@ checks against the ruler
+  </pre>
+  <p data-pid="abfafe">From here on, the <i>root spiral</i> is this chain of right triangles, each with one leg 1, each standing on the long side of the one before, all round one shared corner. Root-spiral technique: <b>a right triangle with legs √n and 1 has long side √(n + 1), so a chain of such triangles round one corner draws the square root of every whole number from a single unit, each one a length that 18j5 says the compass reaches.</b></p>
+  <p data-pid="4b3538">Each new triangle is thinner than the last: the leg that faces the shared corner stays 1 while the other leg grows, so each adds less turn at the corner. Mike’s sixteenth triangle, whose long side is √17, ends just short of his first leg; a seventeenth would lie over the first. Adding the triangles’ angles to see this needs rung 21, where an angle becomes a length of arc and the angle each triangle adds gets a name.</p>
+<div class="eqline c6" data-tex="\text{after } \sqrt{17}\text{, the chain overlaps itself}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·math4.2.1</span><span class="ph understand">understand</span>Why does a chain of right triangles with one leg of unit length draw the square root of every whole number, and which later rung settles when the chain first overlaps itself?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18math43">
+  <h2 class="sthead"><span class="stno">18math43</span>A Rectangle That Keeps Its Shape</h2>
+  <p data-pid="890b36">Terry cuts cards for a game. When he trims a square off the end of a card, the piece left over has the same shape as the card, turned on its side, so he can trim it the same way again, and again. Call the card’s short side 1 and its long side r; the leftover has sides r − 1 and 1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a rectangle whose leftover repeats it">
+\tfrac{r}{1} = \tfrac{1}{r - 1} @@ long over short, card and leftover (5j2)
+r^2 - r - 1 = 0 @@ clear the fraction
+r = \tfrac{1 + \sqrt5}{2} @@ the quadratic formula (8i4), positive root
+\htmlClass{new}{r \approx 1.618} @@ 
+  </pre>
+  <p data-pid="18fb62">The compass builds r from a square of side 1. Mark the midpoint of the base (18j2) and swing the line from it to a far top corner down onto the base line. That line is √(1 + ¼) = √5/2 long by 18a4, so the swing ends ½ + √5/2 = r from the base’s start. From here on, a <i>self-repeating rectangle</i> is a rectangle whose sides are in the ratio r to 1, with this r.</p>
+  <p data-pid="14e406">Drawn on one card, Terry’s trims leave a nest of squares turning inward, each r times smaller than the one before. A quarter circle in each square, from one corner to the opposite one, joins the next smoothly and draws a spiral through the cuts. The root-5 rectangle of footing 1 holds the same figure: set a square in its middle, and the strip on each side is a self-repeating rectangle.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the strips beside the square in a root-5 rectangle">
+\tfrac{\sqrt5 - 1}{2} = r - 1 @@ each strip’s width
+\tfrac{1}{r} = \tfrac{2}{1 + \sqrt5} = \tfrac{\sqrt5 - 1}{2} @@ multiply top and bottom by √5 − 1
+\htmlClass{new}{1 \text{ over the width} = r} @@ so each strip is r to 1
+  </pre>
+  <p data-pid="ba831b">Self-repeating technique: <b>a rectangle whose leftover, after a square is cut off, has its own shape has sides in the ratio (1 + √5)/2 to 1; the compass builds it by swinging the line from a base midpoint to a far corner, and cutting squares off again and again leaves a nest of squares through which quarter circles draw a spiral.</b> The quarter circles only follow a smoother spiral that grows by the same factor r every quarter turn; that curve waits for rung 21’s turn and reach.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·math4.3.1</span><span class="ph understand">understand</span>What equation fixes the ratio of a rectangle whose leftover repeats its shape, and how does the compass build that ratio from a square?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18math44">
+  <h2 class="sthead"><span class="stno">18math44</span>A Triangle That Keeps Its Shape</h2>
+  <p data-pid="3159cf">Evita draws a five-pointed star for a badge. Each point of the star is a tall, narrow triangle with two equal sides, an angle of 36° at its tip and 72° at each foot. Call it ABC with tip A, AB = AC = r and base BC = 1, and bisect the angle at B (18j3); the bisector meets AC at D.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a bisector cuts off a smaller copy">
+\angle DBC = 36^\circ,\ \angle BDC = 72^\circ @@ half of 72°; then the angle sum (18f6)
+BD = BC = 1 @@ equal angles at C and D (18f5)
+\angle ABD = \angle A = 36^\circ:\ AD = BD = 1 @@ equal angles at A and B (18f5)
+\tfrac{BC}{AB} = \tfrac{DC}{BC}:\ \tfrac1r = \tfrac{r - 1}{1} @@ BDC has the angles of ABC (18f7)
+\htmlClass{new}{r^2 - r - 1 = 0} @@ footing 3’s ratio again
+  </pre>
+  <p data-pid="77bd4a">From here on, a <i>self-repeating triangle</i> is a triangle with two equal sides and an angle of 36° between them. The cut leaves a smaller self-repeating triangle, BDC, and a wide one, ABD, with angles 36°, 36° and 108°; bisect again in the small one and the same happens. The compass builds it from footing 3: on a base of 1, draw circles of radius r about both ends and join the ends to where they meet (18d4).</p>
+  <p data-pid="35fdde">Since r² = r + 1, the three lengths 1, √r and r fit 18a4’s right-triangle technique read backwards: the squares of the two shorter ones add to the square of the longest. From here on, the <i>root-r right triangle</i> is the right triangle with these sides; each side is √r times the one before. Its middle side √r is built by 18j5’s drawn root.</p>
+<div class="eqline c6" data-tex="1^2 + (\sqrt r)^2 = 1 + r = r^2"></div>
+  <p data-pid="710a1b">Self-repeating-triangle technique: <b>in a triangle with two equal sides and 36° between them, bisecting a foot angle cuts off a smaller triangle of the same shape, which forces the long side to be r times the base, with r² = r + 1; and the lengths 1, √r and r make a right triangle.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·math4.4.1</span><span class="ph understand">understand</span>Why does bisecting a foot angle of the self-repeating triangle leave a smaller triangle of the same shape, and what ratio of sides does that force?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18math45">
+  <h2 class="sthead"><span class="stno">18math45</span>A Path That Closes on a Root</h2>
+  <p data-pid="f3993b">Jean wants a rectangular pen whose two sides add to 3 m and whose area is 2 m². A side x then has x(3 − x) = 2, or x² − 3x + 2 = 0, and she would rather draw than calculate. First, one circle: mark (0, 1) and (3, 2), the second point at (sum, product), and draw the circle on that segment as diameter. By 18h1 its points X have (X − A) · (X − B) = 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the root circle of x² − 3x + 2">
+(x - 0)(x - 3) + (0 - 1)(0 - 2) = 0 @@ diameter (18h1) at X = (x, 0)
+x^2 - 3x + 2 = 0 @@ the pen’s equation
+\htmlClass{new}{x = 1 \text{ or } x = 2} @@ where the circle crosses the x-axis
+  </pre>
+  <p data-pid="4b0b3b">Second, a path. From (0, 0) walk 1 east, the coefficient of x²; turn left and walk −3, which is 3 backwards, so south; turn left again and walk 2, so west. The path ends at (−1, −3). Now fire a shot from the start toward (1, −x), turn it a right angle where it meets the second leg’s line x = 1, and see where it meets the third leg’s line y = −3.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the right-angle path for 1, −3, 2">
+P_1 = (1, -x) @@ the shot meets the line x = 1
+P_1 + s\,(x, 1) @@ turned a right angle: (x, 1) · (1, −x) = 0 (18a3)
+-x + s = -3:\ s = x - 3 @@ where it meets y = −3
+1 + x(x - 3) = -1 @@ it lands on the path’s end exactly when
+\htmlClass{new}{x^2 - 3x + 2 = 0} @@ that is, at a root
+  </pre>
+  <p data-pid="872e49">The gap left on the second leg, from where the shot meets it to the leg’s end, is x − 3, which is 1 · x − 3; on the third leg it is 2 + x(x − 3), the polynomial’s value. Each gap is the one before times x, plus the next coefficient. Root-path technique: <b>for a polynomial with coefficients aₙ, …, a₀, walk aₙ, then each next coefficient after a left turn, backwards when it is negative; a shot from the start with slope −x against the first leg, turned a right angle at each later leg’s line, leaves gaps aₙx + aₙ₋₁, then that times x plus aₙ₋₂, and so on, and lands on the end exactly when x is a root. For x² − sx + p, the circle on the segment from (0, 1) to (s, p) meets the x-axis at the roots.</b> For a cubic, finding the shot means trying slopes, or one fold: footing 7.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·math4.5.1</span><span class="ph understand">understand</span>In the right-angle path for a polynomial, what does the gap left at each leg hold, and why does the shot land on the end exactly at a root?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18math46">
+  <h2 class="sthead"><span class="stno">18math46</span>Folding a Square Into Thirds</h2>
+  <p data-pid="2ecbb4">Claire folds a paper box that needs a square sheet cut into thirds, and she has no ruler. She folds the bottom right corner up onto the middle of the top edge. The bottom edge, now lying slanted, crosses the left edge one third of the way up.</p>
+  <p data-pid="53c34c">Why: take the side as 1, and let the crease meet the right edge at height y. The right edge below the crease folds onto a segment of the same length y, from the crease to the top’s middle, and with the top’s right half and the part of the right edge above the crease it makes a right triangle. The folded corner is still a right angle, so the triangle at the top left has the same angles as that one.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the corner folded to the top’s middle">
+\left(\tfrac12\right)^2 + (1 - y)^2 = y^2 @@ the triangle at the top right (18a4)
+y = \tfrac58,\ \ 1 - y = \tfrac38 @@ its legs are ½ and ⅜, its long side ⅝
+\tfrac{3/8}{1/2} = \tfrac{1/2}{h} @@ the top left triangle: angles match (18f6, 18f7)
+\htmlClass{new}{h = \tfrac23} @@ down from the top: a third up from the bottom
+  </pre>
+  <p data-pid="e47236">From here on, a <i>fold move</i> is one of seven single creases that paper folders allow, each fixed by points and lines already on the sheet. Claire’s fold is move 2.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>move</th><th>the crease</th></tr>
+    <tr><th>1</th><td>through two points</td></tr>
+    <tr><th>2</th><td>places one point on another: their perpendicular bisector (18d2)</td></tr>
+    <tr><th>3</th><td>places one line on another: a bisector of their angle, or the parallel halfway</td></tr>
+    <tr><th>4</th><td>through a point, placing a line on itself: a perpendicular (18c4)</td></tr>
+    <tr><th>5</th><td>through a point, placing a second point on a line</td></tr>
+    <tr><th>6</th><td>places two points on two lines at once</td></tr>
+    <tr><th>7</th><td>places a point on a line and a second line on itself</td></tr>
+  </table></div>
+  <p data-pid="1dbf07">Corner-fold technique: <b>folding a corner of a square of side 1 onto a point of the opposite side at distance m from the corner above the folded one makes three right triangles of one shape, and the folded edge crosses the far side at 2m/(1 + m) down from the top.</b> Moves 1 to 5 build only what straightedge and compass build; move 6 does more.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·math4.6.1</span><span class="ph understand">understand</span>When a corner of a square is folded onto a point of the opposite side, why do the right triangles that appear have one shape, and how does that fix where the folded edge crosses the far side?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18math47">
+  <h2 class="sthead"><span class="stno">18math47</span>One Fold That Solves a Cubic</h2>
+  <p data-pid="99bf05">Mike has a box shaped as a cube and wants one of the same shape that holds twice as much. Its side must be ∛2 times as long, and 18j5 reports that straightedge and compass cannot reach ∛2. One fold can.</p>
+  <p data-pid="dfdfeb">Fold a point P onto a line ℓ, so that P lands at Q. The crease is the perpendicular bisector of PQ (18d2). On it, the point X straight above Q has d(X, P) = d(X, Q) = d(X, ℓ), so X is on the parabola with focus P and line ℓ (18e1). Any other point Y of the crease has d(Y, P) = d(Y, Q), which is more than d(Y, ℓ) (18c4), so Y is off the parabola: the crease touches it at X.</p>
+  <p data-pid="9ee112">Move 6 places two points on two lines at once, so its crease touches two parabolas. Fold P₁ = (0, ¼) onto y = −¼, whose parabola is y = x², and at the same time P₂ = (−½, 0) onto x = ½, whose parabola is y² = −2x. The crease is a line y = mx + q touching both.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the line touching both parabolas">
+x^2 - mx - q = 0 \text{ has a double root} @@ touching y = x² (18h4)
+m^2 + 4q = 0:\ q = -\tfrac{m^2}{4} @@ its discriminant is 0
+y^2 + \tfrac{2}{m}y - \tfrac{2q}{m} = 0 \text{ double} @@ put x = (y − q)/m in y² = −2x
+\tfrac{4}{m^2} + \tfrac{8q}{m} = 0:\ q = -\tfrac{1}{2m} @@ its discriminant is 0
+\htmlClass{new}{m^3 = 2} @@ set the two q’s equal
+  </pre>
+  <p data-pid="64aa8b">Two-point-fold technique: <b>folding a point onto a line makes a crease that touches the parabola with that point as focus and that line as its line; a fold that places two points on two lines at once touches two parabolas, and its slope solves an equation of the third degree.</b> Mike’s crease rises ∛2 for each step across. The same move cuts any angle into three equal angles, which 18j5 reports the compass cannot; showing that it does needs rung 21’s angles. And for a cubic, the shot of footing 5 that turns at two legs’ lines is found by one such fold.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·math4.7.1</span><span class="ph understand">understand</span>Why does folding a point onto a line make a crease that touches a parabola, and what does a fold that places two points on two lines at once let you solve?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18math48">
+  <h2 class="sthead"><span class="stno">18math48</span>Moves to Watch Out For</h2>
+  <p data-pid="4ae5fd">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the root-}n\text{ diagonal is } \sqrt{2n}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the sides are 1 and √n, so the diagonal is √(n + 1) (18math41)
+\text{every root rectangle halves to its own shape}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only the sheet with r² = 2 does; a root-3 sheet halves to another shape (18math41)
+r = \tfrac{1 - \sqrt5}{2} \text{ is a second card}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; that root of r² − r − 1 is negative, and no side is (18math43)
+\text{a } -3 \text{ leg is walked forward}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; a negative coefficient is walked backwards, or the path closes on the roots of another polynomial (18math45)
+\text{the corner fold cuts the side at } \tfrac12\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the right triangles of one shape put the cut at 2m/(1 + m), two thirds down for m = ½ (18math46)
+\text{folds reach only square roots}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; moves 1 to 5 do; the two-point fold solves an equation of the third degree (18math47)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·math4.8.1</span><span class="ph understand">understand</span>Which move above walks a negative coefficient forward, and what goes wrong with the right-angle path when it does?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">18·math4.9.1</span><span class="tagq">do</span>Choose a root rectangle a few steps beyond the square, build it from the square with straightedge and compass alone, list the moves in order, and mark both of its swing lines.</div>
+  <div class="chq"><span class="chid">18·math4.9.2</span><span class="tagq">make</span>Make a quadratic of your own with two whole-number roots, draw its root circle and its right-angle path, and check that both find the same roots.</div>
+  <div class="chq"><span class="chid">18·math4.9.3</span><span class="tagq">converse</span>The corner fold sends a point on the top edge to a cut on the far side. Decide whether every point of the far side is reached by some fold of this kind, and say how to choose the point on the top edge for a given cut.</div>
+  <div class="chq"><span class="chid">18·math4.9.4</span><span class="tagq">edge</span>Say what the right-angle path and its shot look like when the polynomial’s last coefficient is zero, and which root the shot then finds.</div>
+  <div class="chq"><span class="chid">18·math4.9.5</span><span class="tagq">open</span>Fold moves cut angles in three and double cubes, but for many lengths nobody knows the fewest folds that build them. Say how you would count the cost of a fold construction, and what would have to be shown to prove one construction the cheapest.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r18math3.html">← 18·math3 · what else can a conic do?</a><a href="r18math5.html">18·math5 · why do three lines meet at one point? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="d4141c">A root-n rectangle is a <b>root rectangle</b> (root-2 is the shape of <b>ISO 216</b> A-series paper), and the use of root rectangles in design is <b>dynamic symmetry</b>. The swing line is the line of the <b>rabatment of the rectangle</b>. The root spiral is the <b>spiral of Theodorus</b> (square root spiral, Pythagorean spiral). r is the <b>golden ratio</b>, φ; the self-repeating rectangle is the <b>golden rectangle</b>, the quarter-circle spiral the <b>whirling squares</b> approximation to the <b>golden spiral</b>, a <b>logarithmic spiral</b>. The self-repeating triangle is the <b>golden triangle</b>, the wide piece the <b>golden gnomon</b>, and the root-r right triangle the <b>Kepler triangle</b>. The root path is <b>Lill’s method</b>, its nested gaps <b>Horner’s method</b>, and the root circle the <b>Carlyle circle</b>. The corner fold is the first of <b>Haga’s</b> folds, the fold moves are the <b>Huzita-Hatori axioms</b> (Huzita-Justin axioms), and move 6 is the <b>Beloch fold</b>. Making a cube of twice the volume is <b>doubling the cube</b>, the Delian problem; cutting an angle in three is <b>angle trisection</b>; the field as a whole is the <b>mathematics of paper folding</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="dd9d84">Plato’s <i>Theaetetus</i>, of about 369 BCE, reports that Theodorus of Cyrene showed the square roots of 3 to 17 not to be fractions, and the spiral is a modern reading of how he drew them. Euclid’s <i>Elements</i> (about 300 BCE) cuts a line in “extreme and mean ratio”, the golden ratio. Johannes Kepler described the triangle in a letter of 1597. Jay Hambidge set out dynamic symmetry in the 1910s and 1920s, and Charles Bouleau wrote on rabatment in <i>The Painter’s Secret Geometry</i> (1963). Eduard Lill published his path in 1867; Thomas Carlyle’s circle dates from the early nineteenth century. Kazuo Haga found his fold in the late 1970s. Margherita Piazzolla Beloch showed in 1936 that one fold solves a cubic. Jacques Justin listed the fold moves in 1986 and Humiaki Huzita in 1989, and Koshiro Hatori added the seventh in 2001. Peter Messer gave a fold for ∛2 in 1986, and Hisashi Abe a fold that cuts an angle in three around 1980.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

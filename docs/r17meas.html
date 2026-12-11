@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·meas · How Hard and How Strong Is a Material?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17eng3.html">← 17·eng3 how fast does metal corrode, and how is it protected?</a><a href="r17cvl4.html">next: 17·cvl4 how do you grade rock and soil? →</a></p>
+  <div class="tags"><span class="tag meas">17·meas · measuring instruments</span></div>
+  <h1>How Hard and How Strong Is a Material?</h1>
+  <p data-pid="63d3dd">How hard and how strong is a material? A steel shaft, an oak strip, a concrete cylinder and a sheet of glass are each sent to a test bench with one question: will it do the job? The bench cannot load a whole bridge, so it presses, bends or squeezes a small piece and turns a load and a dent, a sag or a break into a number. This page builds those numbers: dents read as hardness, a dent that grows as a power read with 17h’s logs, a bar bent across two supports read with 16strc2’s sag, a disc split across its width, and the stiffnesses of one material turned into one another and read from the pitch of a tapped bar.</p>
+  <p class="gesture" data-pid="53c2be">Press, bend or squeeze a small piece with a load you know, and measure what it does: the size of a dent, the slope of a load against a sag, the load at a break. Divide by the right area or the right shape number to get a figure that belongs to the material, not to the piece. Where a reading grows as a power, take logs of two readings to find the power.</p>
+</header>
+
+<section class="class step" data-step="17meas1">
+  <h2 class="sthead"><span class="stno">17meas1</span>A Dent Read as a Number</h2>
+  <p data-pid="d23a4d">Evita’s shop has a batch of steel shafts and must know whether they were hardened. She presses a hard ball 10 mm across into one with the weight of 3000 kg and lifts it off. The dent is a round cap 4.0 mm across. A softer steel would have taken a wider dent under the same load.</p>
+  <p data-pid="5a6f63">From here on, a <i>hardness number</i> is a load over the area of the dent it leaves, with the load stated as the weight of a mass in kilograms and the area in square millimetres. The <i>ball test</i> divides by the curved area of the cap. That area is π times the ball’s width D times the cap’s depth; this page takes it as given, since curved areas need rung 18’s lengths of paths and come later.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the ball test, ball D, dent across d">
+\text{depth} = \tfrac12\big(D - \sqrt{D^2 - d^2}\big) @@ the cap’s depth, by 8’s roots
+\tfrac12\big(10 - \sqrt{100 - 16}\big) \approx 0.417 @@ mm
+\text{area} = \pi \times 10 \times 0.417 \approx 13.1 @@ mm squared
+\htmlClass{new}{\tfrac{3000}{13.1} \approx 229} @@ the hardness number
+  </pre>
+  <p data-pid="8f265e">Hard steels flatten a ball, so the <i>pyramid test</i> presses a diamond pyramid with a square base and reads the two diagonals of the square dent. For that pyramid’s fixed shape the slanted area is the diagonal squared over 1.854, so the number is 1.854 times the load over the diagonal squared; where the 1.854 comes from waits for rung 21’s angles. The <i>long-diamond test</i> uses a long, thin pyramid whose dent is seven times as long as wide, for thin coatings and brittle crystals, and reads only the long diagonal.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the pyramid test, load 30 kg, mean diagonal 0.45 mm">
+\text{number} = \tfrac{1.854\,P}{d^2} @@ P in kg, d in mm
+\htmlClass{new}{\tfrac{1.854 \times 30}{0.45^2} \approx 275} @@ a hardened steel
+  </pre>
+  <p data-pid="2b0b7c">Dent technique: <b>a hardness number is the load over the area of the dent it leaves, found from the dent’s measured width and the fixed shape of the presser; the same material gives near the same number with a ball or a pyramid up to middling hardness.</b> Times 9.81 turns kilograms’ weight per square millimetre into newtons per square millimetre, which are MPa.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas.1.1</span><span class="ph understand">understand</span>What does a hardness number divide by what, and why does each test need the fixed shape of its presser to find the area?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17meas2">
+  <h2 class="sthead"><span class="stno">17meas2</span>Hardness by Depth, Scratch, Spring and Bounce</h2>
+  <p data-pid="96c0f7">A factory floor cannot wait for a microscope to read every dent. Jean’s line checks gear blanks with a <i>depth test</i>: a diamond cone is pressed in by a small load to seat it, then a large load is added and taken off again, and a dial reads how much deeper the cone now sits. Each two thousandths of a millimetre deeper is one step down from 100.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the depth test, the cone scale">
+\text{number} = 100 - \tfrac{\text{extra depth}}{0.002\text{ mm}} @@ deeper is softer
+\htmlClass{new}{0.08\text{ mm deeper}: 100 - 40 = 60} @@ a hard gear steel
+  </pre>
+  <p data-pid="6ad8d7">Jean’s plant has three other jobs, and a scale for each. The grit for its grinding wheels is chosen by the <i>scratch order</i>, which ranks minerals by which scratches which, from talc at 1 to diamond at 10. Its rubber seals are checked with a <i>spring-pin gauge</i>, which presses a blunt pin in with a spring and reads how little it goes in, from 0 to 100. Its big press frames are checked by the <i>bounce test</i>, which fires a small hard-tipped body at the part and reads its speed back over its speed in, times 1000, so a casting too big to move is tested where it stands.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a bounce, in at 2.05 m/s, back at 1.5 m/s">
+\text{number} = 1000 \times \tfrac{1.5}{2.05} @@ speed back over speed in
+\htmlClass{new}{\approx 732} @@ read against a table for the metal
+  </pre>
+  <p data-pid="ddceaa">Scale technique: <b>each hardness scale turns one easy reading into a number by its own fixed rule, so numbers on different scales are compared only through tables measured on the same metals, and the scratch order is an order only, not a size.</b> Talc to gypsum is one step and corundum to diamond is one step, but the second gap is far the larger.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas.2.1</span><span class="ph understand">understand</span>Why can numbers from two hardness scales not be compared by a formula alone, and what kind of scale is the scratch order?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17meas3">
+  <h2 class="sthead"><span class="stno">17meas3</span>From Hardness to Strength</h2>
+  <p data-pid="b9fc20">Evita’s customer wants the shafts’ breaking stress in a pull test, not a hardness. Pulling a sample to breaking means cutting a shaft up. The dent from footing 1 is nearly free, and it already pushed the metal past springing back all round the ball.</p>
+  <p data-pid="c34f8a">Under a dent the metal flows, held in by the metal around it, so it carries about three times the stress at which it would flow if pulled freely. For steels, tests on thousands of samples give the breaking stress in a pull, in MPa, as about 3.45 times the ball-test number.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s shaft, ball-test number 229">
+\text{flow stress} \approx \tfrac{229 \times 9.81}{3} \approx 750 @@ MPa, held in by the metal around
+\htmlClass{new}{\text{breaking stress} \approx 3.45 \times 229 \approx 790} @@ MPa, a fitted rule for steels
+  </pre>
+  <p data-pid="05f0bb">Strength technique: <b>a hardness number is about three times the stress at which the metal flows, because the metal round the dent holds it in; for steels a fitted rule turns the ball-test number into the breaking stress in a pull.</b> The rule is a fitted line in 9eng2’s sense: it holds for the metals it was fitted on, and brass or cast iron need their own.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas.3.1</span><span class="ph understand">understand</span>Why is a hardness number several times the stress at which a metal flows, and when may a fitted rule turn it into a breaking stress?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17meas4">
+  <h2 class="sthead"><span class="stno">17meas4</span>A Dent That Grows as a Power</h2>
+  <p data-pid="1cc759">Randy presses the same 10 mm ball into a copper bar twice. Under the weight of 500 kg the dent is 2.0 mm across; under 3000 kg it is 4.0 mm. Six times the load only doubled the width.</p>
+  <p data-pid="964667">Guess a power: load P = c dⁿ for dent width d. Two readings fix it as 17h4’s two measurements fixed an exponential, but here logs are taken of both sides, so the power comes out as a ratio of two logs.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the power from two dents">
+\tfrac{3000}{500} = \big(\tfrac{4.0}{2.0}\big)^n @@ c cancels in the ratio
+\ln 6 = n \ln 2 @@ log-of-a-power (17c)
+\htmlClass{new}{n = \tfrac{\ln 6}{\ln 2} \approx 2.58} @@ the dent power
+  </pre>
+  <p data-pid="20f1f0">From here on, the <i>flat dent number</i> is the load over the dent’s flat circle, πd²/4, not its curved cap. For Randy’s bar it is 159 at the small load and 239 at the large one: it rises with load, because n is above 2. If n were exactly 2, load over d² would be fixed and so would the number.</p>
+<div class="eqline c6" data-tex="\tfrac{P}{\pi d^2/4} = \tfrac{4c}{\pi}\, d^{\,n - 2}"></div>
+  <p data-pid="1ebc67">Dent-power technique: <b>the load to make a dent grows as a power of its width, found from two dents as the log of the load ratio over the log of the width ratio; the power less 2 says how much the metal hardens as it is worked, near a half for soft annealed metal and near nothing for metal already worked hard.</b> To compare ball tests made with different loads, keep the load over the ball’s width squared the same.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas.4.1</span><span class="ph understand">understand</span>How is the power in a dent law found from two dents, and what does a power above two say about the metal?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17meas5">
+  <h2 class="sthead"><span class="stno">17meas5</span>Dents Too Small to See</h2>
+  <p data-pid="a0a114">Claire must test a coating on a lens only a few thousandths of a millimetre thick. Any dent wide enough to see would go through it. Her machine presses a sharp three-sided diamond in by a few hundred millionths of a millimetre and records load against depth the whole time, in and out.</p>
+  <p data-pid="197e07">As the diamond lifts, the coating springs back first, and the load falls along a steep curve. From here on, the <i>unloading slope</i> S is the slope of that curve where unloading starts, load per depth, as 13a’s slope. For this diamond’s fixed shape the dent’s flat area is 24.5 times the contact depth squared.</p>
+  <pre class="lines" data-k="ember" data-label="this page: contact depth 500 nm, peak load 50 mN, S = 0.2 mN per nm">
+A = 24.5\,(0.5\times10^{-6})^2 \approx 6.1\times10^{-12} @@ m squared
+\text{hardness} = \tfrac{0.05}{6.1\times10^{-12}} \approx 8.2\times10^{9} @@ Pa
+E_{\text{r}} = \tfrac{\sqrt{\pi}}{2}\,\tfrac{S}{\sqrt A} @@ S = 2 × 10⁵ N per m
+\htmlClass{new}{E_{\text{r}} \approx 0.886 \times \tfrac{2\times10^5}{2.47\times10^{-6}} \approx 72\times10^{9}} @@ Pa, near a glass
+  </pre>
+  <p data-pid="3a6461">Unloading technique: <b>record load against depth while a fixed-shape diamond goes in and comes out; the peak load over the flat area of contact is the hardness, and the slope where unloading starts, over the root of that area, gives the stiffness of the contact.</b> The √π/2 comes from the stress beneath a pressed tip, worked at rung 33; the stiffness found mixes the coating’s with the diamond’s, and a small correction takes the diamond out.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas.5.1</span><span class="ph understand">understand</span>What two numbers does a recorded press-and-lift give, and why is it the slope at the start of unloading that measures stiffness?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17meas6">
+  <h2 class="sthead"><span class="stno">17meas6</span>Bending a Bar to Measure It</h2>
+  <p data-pid="360311">Mike wants the stiffness and strength of oak for a stair rail. He lays a strip 20 mm wide and 10 mm deep across two supports 160 mm apart, presses down in the middle, and records load against sag. The line is straight at first, rising 220 N for each millimetre of sag; the strip breaks at 850 N.</p>
+  <p data-pid="13f4fc">Each half of the strip is a beam held level at the middle and pushed up by half the load at its support, so it sags as 16strc2’s tip sag, (P/2)(L/2)³/(3EI). Here E is the stiffness of 9strc1, stress over stretch. With the bending sum I = bd³/12, the straight part’s slope m = P/sag gives the stiffness. The bending is greatest at the middle, PL/4 by 12strc4, and 16strc’s deep-beam stress turns it into the breaking stress.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s strip, L = 160, b = 20, d = 10 mm">
+\text{sag} = \tfrac{PL^3}{48EI} = \tfrac{PL^3}{4Ebd^3} @@ the two halves, I = bd³/12
+E = \tfrac{L^3 m}{4bd^3} = \tfrac{160^3 \times 220}{4 \times 20 \times 1000} @@ m = 220 N per mm
+\htmlClass{new}{E \approx 11\,300} @@ MPa
+\htmlClass{new}{\sigma = \tfrac{3PL}{2bd^2} = \tfrac{3 \times 850 \times 160}{2 \times 20 \times 100} = 102} @@ MPa at the break
+  </pre>
+  <p data-pid="a3b022">Brittle pieces break at their worst flaw, and with one load in the middle only the metal just under it is stressed most. Pressing at two points, each a third of the span from a support, gives an even bending of PL/6 over the whole middle third, so every flaw there is tried. The breaking stress is then PL/(bd²).</p>
+  <p data-pid="f407d6">Bend-test technique: <b>bend a bar of known section across two supports, take the slope of the straight part of load against sag for the stiffness, L³m/(4bd³) for a load in the middle, and the breaking load for the strength, 3PL/(2bd²); pressing at two points spreads the worst bending over the middle third.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas.6.1</span><span class="ph understand">understand</span>How do the slope and the breaking load of a bend test give the stiffness and strength of a material, and why does pressing at two points try more of the bar?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17meas7">
+  <h2 class="sthead"><span class="stno">17meas7</span>Two Skins Spaced Apart</h2>
+  <p data-pid="c9b820">Sarah is building a light floor for a camper van. A 2 mm aluminium sheet bends like paper under a foot. Two 1 mm sheets glued to the faces of a 20 mm slab of stiff foam make a panel that hardly bends at all, and weighs little more than the sheet.</p>
+  <p data-pid="bdda9f">From here on, a <i>spaced panel</i> is two thin stiff skins held apart by a light core. By 16strc2’s section technique each skin adds its area times the square of its distance from the middle, and the skins are 10.5 mm from it. The foam adds almost nothing, since its stiffness is a few hundredths of the metal’s.</p>
+  <pre class="lines" data-k="ember" data-label="this page: bending sums per millimetre of width">
+\text{solid sheet: } \tfrac{2^3}{12} \approx 0.67 @@ mm⁴ per mm
+\text{panel: } 2 \times 1 \times 10.5^2 = 220.5 @@ each skin, area times distance squared
+\htmlClass{new}{\tfrac{220.5}{0.67} \approx 330} @@ times as stiff, same metal
+  </pre>
+  <p data-pid="98c93e">The skins carry the bending, one pulled and one squeezed, with stress M over the skin’s area times the spacing. The core carries the shear, about the shear over its width times the spacing, and it must not crush or slide. A soft core also adds a sag of its own, which a bend test on the panel finds by testing two spans: the bending sag grows as the span cubed, the core’s only as the span.</p>
+  <p data-pid="ef19b8">Spaced-panel technique: <b>a panel of two thin skins on a light core bends as if its stiffness were the skins’ area times the square of half their spacing, twice; the skins take the bending and the core takes the shear.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas.7.1</span><span class="ph understand">understand</span>Why does spacing two skins apart stiffen a panel so much more than adding their metal to one sheet, and what job is left to the core?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17meas8">
+  <h2 class="sthead"><span class="stno">17meas8</span>A Curve That Bends Over</h2>
+  <p data-pid="5f33f7">Terry’s pull test on an aluminium bar gives a straight line at first, stress in step with stretch as E says, and then a smooth bend over with no sharp corner. The designer needs one formula for the whole curve to feed a computer model of a bracket.</p>
+  <p data-pid="40b271">From here on, the <i>bend-over curve</i> writes the stretch as a springy part, stress over E, plus a part that stays, which grows as a high power of the stress. The <i>proof stress</i> σ₀ is the stress that leaves a stretch of two thousandths behind when the load is taken off.</p>
+  <pre class="lines" data-k="ember" data-label="this page: E = 70 000, σ₀ = 250 MPa, power n = 20">
+\varepsilon = \tfrac{\sigma}{E} + 0.002\big(\tfrac{\sigma}{\sigma_0}\big)^n @@ springy part, then what stays
+\sigma = 200: \ 0.00286 + 0.00002 @@ the second part is hardly there
+\sigma = 275: \ 0.00393 + 0.0135 @@ ten per cent more stress than σ₀
+\htmlClass{new}{n = \tfrac{\ln(\varepsilon_1/\varepsilon_2)}{\ln(\sigma_1/\sigma_2)}} @@ from two stretches that stay
+  </pre>
+  <p data-pid="4c4ead">Bend-over technique: <b>write the stretch as stress over E plus a fixed share times the stress over the proof stress to a power, and find the power from two readings of the stretch that stays by a ratio of logs.</b> The higher the power, the sharper the bend over; a power near 5 suits stainless steel, which bends over early and slowly.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas.8.1</span><span class="ph understand">understand</span>What are the two parts of the bend-over curve, and how does its power decide how sharply the curve turns?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17meas9">
+  <h2 class="sthead"><span class="stno">17meas9</span>Splitting a Disc Across Its Width</h2>
+  <p data-pid="c7de97">Concrete and rock are strong squeezed and weak pulled, but a pull test on concrete is hard to grip. Joy lays a concrete cylinder 150 mm across and 300 mm long on its side in a press and squeezes it along a line top and bottom. It splits cleanly in two down the loaded line at 212 kN.</p>
+  <p data-pid="008eda">Squeezing across a diameter pulls the two halves apart across that diameter, and nearly evenly all down it. The pull at splitting is 2P over π times the width times the length. The working that gives this needs the stresses inside a squeezed disc, carried at rung 33; the page uses the result.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s cylinder, D = 150, t = 300 mm">
+\sigma = \tfrac{2P}{\pi D t} @@ the pull across the loaded line
+\htmlClass{new}{\tfrac{2 \times 212\,000}{\pi \times 150 \times 300} \approx 3.0} @@ MPa
+  </pre>
+  <p data-pid="81eb54">Joy’s lab also tests glass and ceramic plates, which bring a different trouble: their cut edges are full of chips that would break first. So a thin disc is set on a ring and pressed in its middle by a ball, or set on three balls and pressed by a fourth. The middle of the lower face is then pulled evenly every way, far from the edges, and the breaking load gives the strength of the face itself.</p>
+  <p data-pid="e0017a">Split technique: <b>squeeze a disc or cylinder across a diameter and the pull that splits it is 2P/(πDt); to test a brittle plate away from its edges, press a thin disc in its middle on a ring or on balls.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas.9.1</span><span class="ph understand">understand</span>How does squeezing a cylinder across its width measure how well a material resists being pulled apart, and why are brittle plates pressed in their middle rather than at their edges?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17meas10">
+  <h2 class="sthead"><span class="stno">17meas10</span>One Material, Several Stiffnesses</h2>
+  <p data-pid="4cbfec">Pull a steel bar and it gets a little thinner as it gets longer; a rubber band does the same far more. From here on, the <i>narrowing share</i> ν is how much a bar narrows sideways, as a share of its width, over how much it stretches, as a share of its length: about 0.29 for steel and very nearly a half for rubber.</p>
+  <p data-pid="53e05f">Squeeze a steel cube equally on all six faces by a pressure p. Each side is shortened by p/E by the push on its own faces, and lengthened by ν p/E by each of the other two pushes. The volume share lost is about three times the side’s, by 13k’s nearby line for (1 − e)³.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the squeeze stiffness K, pressure over volume share lost">
+e = \tfrac{p}{E}(1 - 2\nu) @@ each side’s share
+\tfrac{\Delta V}{V} \approx 3e @@ (1 − e)³ ≈ 1 − 3e (13k)
+\htmlClass{new}{K = \tfrac{E}{3(1 - 2\nu)}} @@ endless as ν nears a half
+\text{steel: } \tfrac{200\,000}{3 \times 0.42} \approx 159\,000 @@ MPa
+  </pre>
+  <p data-pid="ab8606">Twisting gives a third stiffness, the sideways stiffness G, and G = E/(2(1 + ν)); the working tilts a square through a small angle and waits for rung 21. For steel that is 200 000 over 2.58, about 77 500 MPa. A fourth, the stiffness of a layer squeezed while it cannot spread sideways, is K + 4G/3, and sets how fast a push travels through ground or rock.</p>
+  <p data-pid="739dd7">Stiffness-turning technique: <b>a material that behaves the same every way has only two independent stiffnesses; from E and the narrowing share ν come the sideways stiffness E/(2(1 + ν)) and the squeeze stiffness E/(3(1 − 2ν)).</b> That is why rubber, with ν near a half, twists easily yet hardly gives at all when squeezed on every side.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas.10.1</span><span class="ph understand">understand</span>Why does a material that behaves the same in every direction have only two independent stiffnesses, and what happens to its squeeze stiffness as the narrowing share nears a half?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17meas11">
+  <h2 class="sthead"><span class="stno">17meas11</span>Stiffness From a Ringing Bar</h2>
+  <p data-pid="c40654">Joy has a steel bar 100 mm long and 5 mm thick, resting on two threads. She taps it with a light hammer, a microphone picks up the ring, and a counter reads about 2600 vibrations a second. Without bending it at all, she has its stiffness.</p>
+  <p data-pid="aff125">A bar bending to and fro is a spring and a mass. By 17mech’s units technique a spring of stiffness k with a mass m rings a number of times a second that grows as √(k/m). The bar’s bending stiffness grows as E b t³/L³, by footing 6, and its mass as ρ b t L, so its pitch grows as (t/L²)√(E/ρ). The fixed number in front, 1.028 for a free bar’s lowest ring, comes from rung 33’s beam vibrations.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the ring, run backwards for E">
+f = 1.028\,\tfrac{t}{L^2}\sqrt{E/\rho} @@ the lowest ring of a free bar
+E = 0.9465\,\rho f^2 \tfrac{L^4}{t^2} @@ square and rearrange
+\htmlClass{new}{0.9465 \times 7850 \times 2600^2 \times \tfrac{0.1^4}{0.005^2} \approx 201 \times 10^{9}} @@ Pa
+\sqrt{E/\rho} \approx 5000 @@ m/s: the speed a push runs along steel
+  </pre>
+  <p data-pid="c0fce7">Ring technique: <b>a free bar tapped lightly rings at a pitch set by its stiffness over its density and its thickness over its length squared, so a measured pitch, run backwards, gives E without loading the bar.</b> The test needs no break, so the same part can be checked again after heating or ageing. The quantity √(E/ρ) also times a push along a long bar: in the split-bar test a sample sits between two long bars and the pushes running through it, read at both bars, show how it behaves under a very fast squeeze.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas.11.1</span><span class="ph understand">understand</span>How does the pitch of a tapped bar give its stiffness, and why does the pitch grow with thickness but fall with the square of length?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17meas12">
+  <h2 class="sthead"><span class="stno">17meas12</span>Moves to Watch Out For</h2>
+  <p data-pid="c12d41">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{scratch order 10 is } \tfrac{10}{9} \text{ as hard as } 9\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the scratch order is an order only, with no equal steps (17meas2)
+\text{the ball test gives one number at any load}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the dent power is above 2, so the number moves with load unless load over ball width squared is held (17meas4)
+\text{take } m \text{ from the whole load and sag curve}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the stiffness uses the slope of the straight part only (17meas6)
+\text{double the core, double the stiffness}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the skins count by the square of their spacing (17meas7)
+\sigma = \tfrac{P}{Dt} \text{ for a split cylinder}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the pull across the loaded line is 2P/(πDt) (17meas9)
+K = \tfrac{E}{3} \text{ for every solid}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the narrowing share enters as E/(3(1 − 2ν)) (17meas10)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas.12.1</span><span class="ph understand">understand</span>Which move above takes the scratch order for a scale of equal steps, and what kind of scale is it instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·meas.13.1</span><span class="tagq">do</span>Plan a set of tests for a new plastic: say which hardness scale suits it, how you would find its stiffness two ways, one by bending and one by ringing, and how you would check they agree.</div>
+  <div class="chq"><span class="chid">17·meas.13.2</span><span class="tagq">make</span>Make a spaced panel on paper from two skins and a core of your choice, and find the core thickness that makes it as stiff as a solid sheet of the same weight made of the skin metal alone.</div>
+  <div class="chq"><span class="chid">17·meas.13.3</span><span class="tagq">converse</span>A high dent power means the metal hardens a lot as it is worked. Decide whether two metals with the same hardness number must have the same dent power, and give a reason or a pair that shows otherwise.</div>
+  <div class="chq"><span class="chid">17·meas.13.4</span><span class="tagq">edge</span>Say what the squeeze-stiffness formula gives when the narrowing share is a half, and what a negative narrowing share would mean for a material’s shape as it is pulled.</div>
+  <div class="chq"><span class="chid">17·meas.13.5</span><span class="tagq">open</span>Hardness is not one property of a material but a family of readings. Say what you would measure to decide whether a single number could stand for a material’s resistance to dents, scratches and wear together.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17eng3.html">← 17·eng3 · how fast does metal corrode, and how is it protected?</a><a href="r17cvl4.html">17·cvl4 · how do you grade rock and soil? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="2b2eaf">The ball test is the <b>Brinell hardness test</b>, the pyramid test the <b>Vickers hardness test</b>, the long-diamond test the <b>Knoop hardness test</b>, the depth test the <b>Rockwell hardness test</b> (the cone scale is Rockwell C), the scratch order the <b>Mohs scale</b>, the spring-pin gauge a <b>durometer</b> giving <b>Shore hardness</b>, and the bounce test the <b>Leeb rebound hardness test</b>. The fitted rule for steels is a <b>hardness conversion</b>, and the factor of about three the constraint factor of <b>Tabor’s relation</b>. The dent power law is <b>Meyer’s law</b>, the flat dent number the <b>Meyer hardness</b>, and the power the <b>Meyer index</b>. The recorded press-and-lift is <b>nanoindentation</b> (instrumented indentation), the three-sided diamond a <b>Berkovich tip</b>, the unloading slope the <b>contact stiffness</b>, and E_r the <b>reduced modulus</b>, by the <b>Oliver and Pharr method</b>. The bend tests are the <b>three-point</b> and <b>four-point flexural tests</b>, giving the <b>flexural modulus</b> and the <b>flexural strength</b> (modulus of rupture). The spaced panel is a <b>sandwich panel</b>, studied by <b>sandwich theory</b>. The bend-over curve is the <b>Ramberg and Osgood equation</b> and the proof stress the <b>0.2% offset yield strength</b>. The split test is the <b>Brazilian test</b> (diametral compression or split cylinder test), and the plate tests are the <b>ball-on-ring</b> and <b>ball-on-three-balls</b> tests. The narrowing share is <b>Poisson’s ratio</b>, E is <b>Young’s modulus</b>, G the <b>shear modulus</b>, K the <b>bulk modulus</b>, and K + 4G/3 the <b>P-wave modulus</b>. The ring test is the <b>impulse excitation technique</b>, and the split-bar test the <b>split Hopkinson pressure bar</b> (Kolsky bar).</p>
+  <h3>Who said it first</h3>
+  <p data-pid="4cae4a">Johan August Brinell showed his ball test at the Paris Exposition of 1900. Robert Smith and George Sandland devised the pyramid test at Vickers in 1921, and Frederick Knoop his long diamond at the National Bureau of Standards in 1939. Hugh and Stanley Rockwell patented the depth tester in 1914 and 1919. Friedrich Mohs set out his scratch order in 1812. Albert Shore sold his durometer in the 1920s, and Dietmar Leeb brought out the bounce tester in the 1970s. Eugen Meyer stated the dent power law in 1908, and David Tabor explained the factor of three in <i>The Hardness of Metals</i>, 1951. E. S. Berkovich described his tip around 1950, and Warren Oliver and George Pharr gave the unloading method in 1992. Walter Ramberg and William Osgood published their curve in 1943. Fernando Lobo Carneiro in Brazil and Tsunei Akazawa in Japan proposed the split cylinder test independently in 1943. Thomas Young described stretch stiffness in 1807 and Siméon Denis Poisson the narrowing share in the 1820s. Bertram Hopkinson used a long bar to time fast pushes in 1914, and Herbert Kolsky split it in two in 1949.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

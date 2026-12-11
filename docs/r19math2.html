@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>19·math2 · How Many Chords Hide in Twelve Notes?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r19math.html">← 19·math how do you map out a small group?</a><a href="r19math3.html">next: 19·math3 how many ways can a puzzle cube be scrambled? →</a></p>
+  <div class="tags"><span class="tag math">19·math2 · mathematics</span></div>
+  <h1>How Many Chords Hide in Twelve Notes?</h1>
+  <p data-pid="e935fc">How many chords hide in twelve notes? A piano repeats the same twelve notes in every octave, and a note an octave higher is heard as the same note, so the notes sit round a clock of twelve hours. A chord is a set of hours. Played higher it is the same kind of chord; read upside down it is its mirror. This page steps round the clock by a fixed gap, moves a whole row of twelve notes by sliding, flipping and reversing, sorts chords into types and counts the types of three notes, reads six famous chords as sets, finds the four notes and the rows that hold every gap once, checks one set of six that holds every type of three, and shows that six notes and the other six always hold the same gaps.</p>
+  <p class="gesture" data-pid="5735b5">Write notes as hours on a clock of twelve and add on the clock. A slide adds the same number to every hour; a flip takes every hour from 12. These are the 24 moves of the twelve-sided figure (19f2). Two chords are one type when a move carries one to the other, and a type is named by its most tightly packed form and by how many of its pairs sit at each gap.</p>
+</header>
+
+<section class="class step" data-step="19math21">
+  <h2 class="sthead"><span class="stno">19math21</span>Stepping Round the Clock</h2>
+  <p data-pid="24a1b7">Jean tunes a keyboard by fifths. From C she goes up seven keys, counting black and white, to G, then seven more to D, and on. From here on, on this page, the notes are the hours 0 to 11, with C at 0 and each key one hour; adding is on the clock, taking away 12 when the sum reaches 12, as for the turns by twelfths of 19a4. Her steps of 7 reach every hour before coming back. Steps of 3 do not.</p>
+  <pre class="lines" data-k="ember" data-label="this page: steps of a fixed size">
+7:\ 0, 7, 2, 9, 4, 11, 6, 1, 8, 3, 10, 5, 0 @@ all twelve, one loop
+3:\ 0, 3, 6, 9, 0 @@ three loops of four
+4:\ 0, 4, 8, 0 @@ four loops of three
+\htmlClass{new}{6:\ 0, 6, 0} @@ six loops of two
+  </pre>
+  <p data-pid="735537">Step-loop technique: <b>stepping round a clock of n hours by s splits it into gcd(s, n) loops, each of n/gcd(s, n) hours; one loop reaches every hour exactly when gcd(s, n) = 1.</b> Write g for the gcd (4j12).</p>
+  <pre class="lines" data-k="ember" data-label="this page: why">
+k \text{ steps come back} \iff n \mid ks @@ back at the start
+\iff \tfrac{n}{g} \mid k \cdot \tfrac{s}{g} @@ divide through by g
+\iff \tfrac{n}{g} \mid k @@ n/g and s/g share only 1 (5h)
+\htmlClass{new}{\text{loops of } \tfrac{n}{g} \text{ hours},\ g \text{ loops}} @@ the loops are copies (19d4)
+  </pre>
+  <p data-pid="0e68dd">On twelve hours, steps of 1, 5, 7 and 11 make one loop; 2 and 10 make two; 3 and 9 three; 4 and 8 four; 6 makes six. The loop of 7 is the order of keys a tuner or a songwriter walks round.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">19·math2.1.1</span><span class="ph understand">understand</span>Why does stepping round a clock by a fixed step split it into as many loops as the gcd of the step and the number of hours, and when does one loop reach every hour?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="19math22">
+  <h2 class="sthead"><span class="stno">19math22</span>Moving a Whole Row</h2>
+  <p data-pid="3edf6f">Randy writes a tune that uses each of the twelve notes once before any repeats. From here on, a <i>row</i> is a list of the twelve hours, each once. Randy’s row is P below. He can slide it, adding the same number to every hour; flip it, taking every hour from 12; reverse it, reading it backwards; or do these together.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s row and its moves">
+P:\ 0, 2, 11, 4, 10, 9, 5, 8, 1, 7, 3, 6 @@ the row
+\text{slide by } 5:\ 5, 7, 4, 9, 3, 2, 10, 1, 6, 0, 8, 11 @@ add 5 to each
+\text{flip}:\ 0, 10, 1, 8, 2, 3, 7, 4, 11, 5, 9, 6 @@ take each from 12
+\htmlClass{new}{\text{reverse}:\ 6, 3, 7, 1, 8, 5, 9, 10, 4, 11, 2, 0} @@ read backwards
+  </pre>
+  <p data-pid="9a88ac">From here on, the <i>row square</i> of a row is the table whose entry in row i and column j is the j-th hour less the i-th hour, on the clock. Its top row is the row itself, its first column the flip, every row a slide and every column a slide of the flip. Read backwards, rows and columns give the reversed forms.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>0</th><th>2</th><th>11</th><th>4</th><th>10</th><th>9</th><th>5</th><th>8</th><th>1</th><th>7</th><th>3</th><th>6</th></tr>
+    <tr><td>10</td><td>0</td><td>9</td><td>2</td><td>8</td><td>7</td><td>3</td><td>6</td><td>11</td><td>5</td><td>1</td><td>4</td></tr>
+    <tr><td>1</td><td>3</td><td>0</td><td>5</td><td>11</td><td>10</td><td>6</td><td>9</td><td>2</td><td>8</td><td>4</td><td>7</td></tr>
+    <tr><td>8</td><td>10</td><td>7</td><td>0</td><td>6</td><td>5</td><td>1</td><td>4</td><td>9</td><td>3</td><td>11</td><td>2</td></tr>
+    <tr><td>2</td><td>4</td><td>1</td><td>6</td><td>0</td><td>11</td><td>7</td><td>10</td><td>3</td><td>9</td><td>5</td><td>8</td></tr>
+    <tr><td>3</td><td>5</td><td>2</td><td>7</td><td>1</td><td>0</td><td>8</td><td>11</td><td>4</td><td>10</td><td>6</td><td>9</td></tr>
+    <tr><td>7</td><td>9</td><td>6</td><td>11</td><td>5</td><td>4</td><td>0</td><td>3</td><td>8</td><td>2</td><td>10</td><td>1</td></tr>
+    <tr><td>4</td><td>6</td><td>3</td><td>8</td><td>2</td><td>1</td><td>9</td><td>0</td><td>5</td><td>11</td><td>7</td><td>10</td></tr>
+    <tr><td>11</td><td>1</td><td>10</td><td>3</td><td>9</td><td>8</td><td>4</td><td>7</td><td>0</td><td>6</td><td>2</td><td>5</td></tr>
+    <tr><td>5</td><td>7</td><td>4</td><td>9</td><td>3</td><td>2</td><td>10</td><td>1</td><td>6</td><td>0</td><td>8</td><td>11</td></tr>
+    <tr><td>9</td><td>11</td><td>8</td><td>1</td><td>7</td><td>6</td><td>2</td><td>5</td><td>10</td><td>4</td><td>0</td><td>3</td></tr>
+    <tr><td>6</td><td>8</td><td>5</td><td>10</td><td>4</td><td>3</td><td>11</td><td>2</td><td>7</td><td>1</td><td>9</td><td>0</td></tr>
+  </table></div>
+  <p data-pid="03a788">Row-moves technique: <b>the slides, the flip followed by a slide, and the reverse of each, give at most 48 forms of a row; the row square lists the slides along its rows and the slides of the flip down its columns, so all 48 are read from it.</b> The tenth row of Randy’s square is his slide by 5. The forms are fewer only when some move carries the row to itself.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">19·math2.2.1</span><span class="ph understand">understand</span>How do sliding, flipping and reversing give the forms of a row, and how is the row square filled so that its rows and columns list those forms?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="19math23">
+  <h2 class="sthead"><span class="stno">19math23</span>Chord Types, Counted</h2>
+  <p data-pid="c338cd">Jean plays C, E and G: the hours 0, 4 and 7. One key higher it is 1, 5, 8 and sounds the same kind of chord. Flipped it is 0, 8, 5, the same gaps read the other way round, which musicians hear as its mirror. From here on, two sets of hours are the same <i>type</i> when a slide, or a flip then a slide, carries one to the other.</p>
+  <p data-pid="1b7aef">From here on, a set’s <i>packed form</i> is, among all the sets of its type written to start at 0, the one whose top hour is lowest, and among ties the one whose next hours are lowest in turn. Its <i>gap count</i> lists, for each gap size 1 to 6, how many of its pairs are that far apart the short way round the clock, so a gap of 7 counts as 5.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s chord">
+\{0, 4, 7\}:\ \text{gaps } 4,\ 3,\ 5 @@ 7 less 0 is 7: the short way, 5
+\text{gap count } \langle 0, 0, 1, 1, 1, 0 \rangle @@ one each of 3, 4, 5
+\htmlClass{new}{\text{packed form } 0, 3, 7} @@ the flip packs tighter
+  </pre>
+  <p data-pid="5073bd">Three hours cut the clock into three arcs, a + b + c = 12. A slide keeps the arcs in order round the clock; a flip reverses the order. Three arcs in any order can be reached that way, so a type of three notes is just three whole numbers of at least 1 adding to 12. There are twelve.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>arcs</th><th>packed form</th><th>sets</th><th>arcs</th><th>packed form</th><th>sets</th></tr>
+    <tr><td>1 1 10</td><td>0 1 2</td><td>12</td><td>2 2 8</td><td>0 2 4</td><td>12</td></tr>
+    <tr><td>1 2 9</td><td>0 1 3</td><td>24</td><td>2 3 7</td><td>0 2 5</td><td>24</td></tr>
+    <tr><td>1 3 8</td><td>0 1 4</td><td>24</td><td>2 4 6</td><td>0 2 6</td><td>24</td></tr>
+    <tr><td>1 4 7</td><td>0 1 5</td><td>24</td><td>2 5 5</td><td>0 2 7</td><td>12</td></tr>
+    <tr><td>1 5 6</td><td>0 1 6</td><td>24</td><td>3 3 6</td><td>0 3 6</td><td>12</td></tr>
+    <tr><td>3 4 5</td><td>0 3 7</td><td>24</td><td>4 4 4</td><td>0 4 8</td><td>4</td></tr>
+  </table></div>
+  <p data-pid="3e967f">Type-count technique: <b>a type is a class under the 24 slides and flips, and its sets number 24 over the moves that keep one of them (19chem3); for three notes the types match the ways of writing 12 as three whole numbers in any order, and the sets of all the types add to every way of choosing three hours (4k).</b> Here 7 · 24 + 4 · 12 + 4 = 220, the number of ways to choose three of twelve. For six notes the arcs no longer settle the type so simply; rung 42’s averaging over the moves (42l) counts 50 types.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">19·math2.3.1</span><span class="ph understand">understand</span>When are two sets of notes the same type, and how does cutting the clock into arcs count the types of three notes?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="19math24">
+  <h2 class="sthead"><span class="stno">19math24</span>Famous Chords as Sets</h2>
+  <p data-pid="9ba150">Sarah collects six chords known by name in music, and writes each as hours, C at 0, in the order the notes are stacked from the bottom. The steps between neighbours show how each is built; the packed form shows its type.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>chord, as named here</th><th>hours, bottom up</th><th>steps</th><th>packed form</th></tr>
+    <tr><th>the fourths chord</th><td>0 6 10 4 9 2</td><td>6 4 6 5 5</td><td>0 1 3 5 7 9</td></tr>
+    <tr><th>the two-chord chord</th><td>0 4 7 6 10 1</td><td>4 3, then 4 3</td><td>0 1 3 6 7 9</td></tr>
+    <tr><th>the half-shrunk seventh</th><td>5 11 3 8</td><td>6 4 5</td><td>0 2 5 8</td></tr>
+    <tr><th>the tritone three</th><td>0 6 11</td><td>6 5</td><td>0 1 6</td></tr>
+    <tr><th>the open fourths</th><td>4 9 2 7 11</td><td>5 5 5 4</td><td>0 2 4 7 9</td></tr>
+    <tr><th>the colours chord</th><td>0 8 11 4 9</td><td>8 3 5 5</td><td>0 1 3 4 8</td></tr>
+  </table></div>
+  <p data-pid="dfce2c">The fourths chord is a stack of fourths, some of them stretched or squeezed by one key. The two-chord chord is Jean’s chord 0, 4, 7 and the same chord slid by 6; so a slide by 6 carries it to itself, and it has only 12 sets in its type, not 24. The open fourths are three plain fourths and a third, and their packed form is the type of the five black keys.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the two-chord chord">
+\{0, 4, 7\} \cup \{6, 10, 1\} @@ Jean’s chord, and the slide by 6
+\text{slide by } 6:\ \{6, 10, 1, 0, 4, 7\} @@ the same set
+\htmlClass{new}{\text{keepers} \ge 2,\ \text{sets} = 24 / 2 = 12} @@ class times keepers (19chem3)
+  </pre>
+  <p data-pid="a35839">Read-as-set technique: <b>to place a named chord among the types, write its notes as hours, find its packed form and gap count, and read how it is built from the steps between its neighbours as stacked; a move that carries the chord to itself shows up as a type with fewer sets.</b> The packed form forgets the stacking, and the steps forget the type: a musician needs both.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">19·math2.4.1</span><span class="ph understand">understand</span>How is a chord known by name placed among the types, and what do the steps between its notes as stacked show that its packed form hides?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="19math25">
+  <h2 class="sthead"><span class="stno">19math25</span>Every Gap Once</h2>
+  <p data-pid="e8ecde">Four notes make six pairs, and there are six gap sizes. Claire asks whether four notes can hold every gap exactly once. She tries 0, 1, 4, 6.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the six pairs of 0, 1, 4, 6">
+1 - 0 = 1,\ \ 4 - 0 = 4,\ \ 6 - 0 = 6 @@ 
+4 - 1 = 3,\ \ 6 - 1 = 5,\ \ 6 - 4 = 2 @@ 
+\htmlClass{new}{\text{gap count } \langle 1, 1, 1, 1, 1, 1 \rangle} @@ every gap once
+  </pre>
+  <p data-pid="6f488c">Every-gap technique: <b>a set holds every gap size exactly once only when it has as many pairs as there are gap sizes; on twelve hours that means four notes, and a search of the 29 types of four notes finds exactly two that do: 0, 1, 4, 6 and 0, 1, 3, 7.</b> The two have the same gap count and are not the same type: a gap count does not name a type.</p>
+  <p data-pid="af5f42">A row can be asked the same of its eleven steps, each the next hour less this one. Claire’s row 0, 11, 1, 10, 2, 9, 3, 8, 4, 7, 5, 6 steps by 11, 2, 9, 4, 7, 6, 5, 8, 3, 10, 1: every step once. The steps of any row add to its last hour less its first. All eleven step sizes add to 66, which on the clock is 6.</p>
+  <pre class="lines" data-k="ember" data-label="this page: where such a row ends">
+1 + 2 + \cdots + 11 = \tfrac{11 \cdot 12}{2} = 66 @@ the doubled sum (4k8)
+66 = 5 \cdot 12 + 6 @@ on the clock, 6
+\htmlClass{new}{\text{last} - \text{first} = 6} @@ every such row ends a half-clock from its start
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">19·math2.5.1</span><span class="ph understand">understand</span>What makes a set of notes hold every gap size exactly once, and where must a row whose steps are all different end?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="19math26">
+  <h2 class="sthead"><span class="stno">19math26</span>One Set Holding Every Type</h2>
+  <p data-pid="7a1793">Mike wants six notes that hold, among their threes, all twelve types of three notes. Six notes have 20 threes (4k), so there is room. He tries 0, 1, 2, 4, 7, 8 and reduces each three to its packed form.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>three notes</th><th>packed form</th><th>three notes</th><th>packed form</th></tr>
+    <tr><td>0 1 2</td><td>0 1 2</td><td>1 2 4</td><td>0 1 3</td></tr>
+    <tr><td>0 1 4</td><td>0 1 4</td><td>1 2 7</td><td>0 1 6</td></tr>
+    <tr><td>0 1 7</td><td>0 1 6</td><td>1 2 8</td><td>0 1 6</td></tr>
+    <tr><td>0 1 8</td><td>0 1 5</td><td>1 4 7</td><td>0 3 6</td></tr>
+    <tr><td>0 2 4</td><td>0 2 4</td><td>1 4 8</td><td>0 3 7</td></tr>
+    <tr><td>0 2 7</td><td>0 2 7</td><td>1 7 8</td><td>0 1 6</td></tr>
+    <tr><td>0 2 8</td><td>0 2 6</td><td>2 4 7</td><td>0 2 5</td></tr>
+    <tr><td>0 4 7</td><td>0 3 7</td><td>2 4 8</td><td>0 2 6</td></tr>
+    <tr><td>0 4 8</td><td>0 4 8</td><td>2 7 8</td><td>0 1 6</td></tr>
+    <tr><td>0 7 8</td><td>0 1 5</td><td>4 7 8</td><td>0 1 4</td></tr>
+  </table></div>
+  <p data-pid="6acb4d">All twelve packed forms of footing 3 appear. 0, 1, 6 appears five times, and 0, 1, 4, 0, 1, 5, 0, 2, 6 and 0, 3, 7 twice each: twenty threes for twelve types leave eight repeats.</p>
+  <p data-pid="c75240">Every-type technique: <b>to check that a set holds every type of three notes, list its threes, reduce each to its packed form, and tick off the types; a set with fewer threes than there are types cannot pass, and one with more must repeat some.</b> A search of all 50 types of six notes finds that only the type of 0, 1, 2, 4, 7, 8 passes.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">19·math2.6.1</span><span class="ph understand">understand</span>How is a set checked for holding every type of three notes, and why must some types appear in it more than once?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="19math27">
+  <h2 class="sthead"><span class="stno">19math27</span>A Half and the Other Half</h2>
+  <p data-pid="f70eba">Mike’s six notes 0, 1, 2, 4, 7, 8 leave the other six, 3, 5, 6, 9, 10, 11. The other half’s packed form is 0, 1, 2, 5, 6, 8, a different type. Yet their gap counts agree.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the two halves">
+\{0, 1, 2, 4, 7, 8\}:\ \langle 3, 2, 2, 3, 3, 2 \rangle @@ Mike’s half
+\htmlClass{new}{\{3, 5, 6, 9, 10, 11\}:\ \langle 3, 2, 2, 3, 3, 2 \rangle} @@ the other half
+  </pre>
+  <p data-pid="6e8b20">Other-half technique: <b>a set of six of the twelve hours and the other six have the same gap count.</b> Call the halves A and B and fix a gap d. Write AB for how many x in A have x + d in B, and AA, BB, BA likewise. For d below 6, AA is the number of pairs of A at gap d; for d = 6 it is twice that, and the same holds for B.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why">
+AA + AB = 6 @@ each x in A: x + d is in A or B
+AB + BB = 6 @@ each y in B: y less d is in A or B
+\htmlClass{new}{AA = BB} @@ take the two lines from each other
+  </pre>
+  <p data-pid="17caaf">Sometimes a move carries a half onto the other half. Randy’s row of footing 2 starts with 0, 2, 4, 9, 10, 11. Flip it and slide by 5, taking every hour from 5, and it becomes 5, 3, 1, 8, 7, 6: exactly the other half. So the first six notes of that form of the row, played against the first six of the row, sound all twelve notes once. From here on, a half is <i>self-completing</i> when a slide, or a flip then a slide, carries it onto the other half; testing the 24 moves on the half finds out.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">19·math2.7.1</span><span class="ph understand">understand</span>Why does a set of half the hours always share its gap count with the other half, and what does it take for a move to carry a half onto the other half?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="19math28">
+  <h2 class="sthead"><span class="stno">19math28</span>Moves to Watch Out For</h2>
+  <p data-pid="f30e89">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{steps of } 8 \text{ reach every hour}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; 8 and 12 share 4: four loops of three hours (19math21)
+\text{reversing a row is flipping it}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; reversing reads the same hours backwards; flipping takes each hour from 12 (19math22)
+\text{a gap of } 7 \text{ counts as } 7\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; gaps are counted the short way round: 7 counts as 5 (19math23)
+\text{same gap count, so the same type}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; 0, 1, 4, 6 and 0, 1, 3, 7 share a gap count and are different types (19math25)
+\text{a row with every step once may end anywhere}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; its steps add to 66, so it ends 6 from where it starts (19math25)
+\text{every half is a move of the other half}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the halves share a gap count but can be different types (19math27)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">19·math2.8.1</span><span class="ph understand">understand</span>Which move above treats a shared gap count as a shared type, and what pair of sets breaks it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">19·math2.9.1</span><span class="tagq">do</span>Write a row of your own, fill its row square, and find every form whose first half is the other half of the row’s first half.</div>
+  <div class="chq"><span class="chid">19·math2.9.2</span><span class="tagq">make</span>Make a row whose steps are all different and which is not a slide, flip or reverse of the one built on this page.</div>
+  <div class="chq"><span class="chid">19·math2.9.3</span><span class="tagq">converse</span>Six notes and the other six always share a gap count. Decide whether two sets of the same size with the same gap count must be a set and its other half, or a move of one, and give a reason or a pair that breaks it.</div>
+  <div class="chq"><span class="chid">19·math2.9.4</span><span class="tagq">edge</span>Say what the step-loop technique gives on a clock whose number of hours is prime, and why such a clock has no chords that a slide carries to themselves except the empty set and the whole clock.</div>
+  <div class="chq"><span class="chid">19·math2.9.5</span><span class="tagq">open</span>Rows whose steps are all different exist on every clock with an even number of hours, but no rule is known for how many there are as the clock grows. Say how you would count them on small clocks, and what pattern you would test.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r19math.html">← 19·math · how do you map out a small group?</a><a href="r19math3.html">19·math3 · how many ways can a puzzle cube be scrambled? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="9836ba">The hours are <b>pitch classes</b>, and the clock is <b>pitch-class space</b>, arithmetic modulo 12; a gap size is an <b>interval class</b>. Stepping round is an <b>interval cycle</b>, and the loop of 7 the <b>circle of fifths</b>. A row is a <b>twelve-tone row</b> or <b>tone row</b>, and the method of writing with rows is <b>serialism</b>. A slide is a <b>transposition</b>, T with a number; a flip is an <b>inversion</b>, I; a reverse a <b>retrograde</b>, R; both together the <b>retrograde inversion</b>; the row square is the <b>twelve-tone matrix</b>. A type is a <b>set class</b> under transposition and inversion, named by its <b>Forte number</b>; the packed form is its <b>prime form</b>, and the gap count its <b>interval vector</b>. Sets of three, four, five and six notes are <b>trichords</b>, <b>tetrachords</b>, <b>pentachords</b> and <b>hexachords</b>. The fourths chord is the <b>mystic chord</b>; the two-chord chord the <b>Petrushka chord</b>; the half-shrunk seventh the <b>half-diminished seventh chord</b>, here voiced as the <b>Tristan chord</b>; the tritone three the <b>Viennese trichord</b>; the open fourths the <b>So What chord</b>, whose type is the <b>pentatonic scale</b>; the colours chord the <b>Farben chord</b>. The every-gap sets are the <b>all-interval tetrachords</b>, and the every-gap rows <b>all-interval twelve-tone rows</b>. Two types with one gap count are <b>Z-related</b>. The set holding every type of three is the <b>all-trichord hexachord</b>. The other-half technique is <b>Babbitt’s hexachordal complement rule</b>, and a self-completing half shows <b>hexachordal combinatoriality</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="75cab6">Nikolai Diletsky drew a circle of keys by fifths in 1679. Arnold Schoenberg set out writing with twelve-tone rows in the early 1920s, and Milton Babbitt named combinatoriality and gave the other-half rule in the 1940s and 1950s. Howard Hanson listed the sets of notes in 1960, and Allen Forte named the set classes, prime forms and interval vectors in 1973. Alexander Scriabin built music on the mystic chord around 1910, Igor Stravinsky used the Petrushka chord in 1911, Richard Wagner opened his opera Tristan und Isolde with the Tristan chord, finished in 1859, and Arnold Schoenberg wrote the Farben chord in 1909. The So What chord is Bill Evans’s voicing on Miles Davis’s So What of 1959. Fritz Heinrich Klein wrote an all-interval row in 1921, and Alban Berg used one in his Lyric Suite of 1926; Stefan Bauer-Mengelberg and Melvin Ferentz counted 1,928 of them, up to the moves, by computer in 1965.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

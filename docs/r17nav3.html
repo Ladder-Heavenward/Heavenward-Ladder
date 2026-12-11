@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·nav3 · What Do Weather Scales and Indices Measure?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17nav2.html">← 17·nav2 how does air change as you climb?</a><a href="r17nav4.html">next: 17·nav4 how do you add up decibels? →</a></p>
+  <div class="tags"><span class="tag nav">17·nav3 · navigation</span></div>
+  <h1>What Do Weather Scales and Indices Measure?</h1>
+  <p data-pid="2b9bcf">What do weather scales and indices measure? A skipper logs the wind as a number judged from the sea, a harbour master reads two thermometers to forecast fog, a forecaster tags an air mass with one temperature, a lookout names the farthest headland, a cloud brightens behind a ship, a storm reaches a top wind and stops, and an observatory rates a magnetic storm from 0 to 9. Each turns a raw reading into a number on a scale built from a power, an exponential or a log, all of rung 17’s making. This page builds each scale and says what its steps mean.</p>
+  <p class="gesture" data-pid="25cc83">Ask what the raw reading is, and what law ties it to the thing you care about: a power, an exponential, or a balance of two powers. Then read the scale backwards with a log or a root, and ask whether one step of the scale is a fixed amount or a fixed factor.</p>
+</header>
+
+<section class="class step" data-step="17nav31">
+  <h2 class="sthead"><span class="stno">17nav31</span>Wind Force From the Look of the Sea</h2>
+  <p data-pid="be09d2">Terry keeps the log on a fishing boat with no wind meter. He writes the wind as a number from 0 to 12, judged from the sea: small waves with frequent white horses are 4; large waves with white foam crests everywhere are 6; high waves whose crests break into streaks of spray are 8.</p>
+  <p data-pid="828b08">From here on, the <i>sea-look number</i> B is that judged number. Long after the scale was in use, it was tied to measured wind by a power: the speed in metres a second is about 0.836 times B to the power three halves.</p>
+  <pre class="lines" data-k="ember" data-label="this page: sea-look number to speed">
+v \approx 0.836\,B^{3/2} \text{ m/s} @@ the fitted power
+B = 4:\ 0.836 \times 8 \approx 6.7 \text{ m/s} @@ about 13 knots
+B = 8:\ 0.836 \times 22.6 \approx 18.9 \text{ m/s} @@ about 37 knots
+\htmlClass{new}{B = 12:\ \approx 34.8 \text{ m/s}} @@ the top of the scale
+  </pre>
+  <p data-pid="8d4bcc">Read backwards, with 17c’s log of a power: ln v = ln 0.836 + (3/2) ln B, a straight line on paper with two log rulers. So B is the speed over 0.836, to the power two thirds. A measured 15 m/s is about 6.9, logged as 7.</p>
+<div class="eqline c6" data-tex="B = (v/0.836)^{2/3} = (17.9)^{2/3} \approx 6.9"></div>
+  <p data-pid="b03c07">The wind’s push on a sail or a hull goes as v² (14nav3), so it goes as B³: force 8 pushes about 8 times as hard as force 4, though the number has only doubled. Sea-look technique: <b>an eye-judged scale is tied to a measurement by a power law; for wind, speed ≈ 0.836 B^{3/2} m/s, read backwards as B = (v/0.836)^{2/3}, and since the wind’s push goes as v², it goes as B³.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·nav3.1.1</span><span class="ph understand">understand</span>Why does doubling the number on an eye-judged wind scale far more than double the wind’s push, and how is the number recovered from a measured speed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17nav32">
+  <h2 class="sthead"><span class="stno">17nav32</span>Two Thermometers and the Dew Point</h2>
+  <p data-pid="3edfc2">Jean is harbour master and wants to know whether fog will form tonight. She has two thermometers. The dry one reads 25 °C; the other, wrapped in wet cloth and swung through the air, reads 18 °C. Water evaporating from the cloth cools it, and the drier the air, the bigger the gap.</p>
+  <p data-pid="13f95c">From here on, the <i>full vapour pressure</i> e_s(T) is the pressure of the vapour in air holding all the water vapour it can at temperature T. It grows nearly as an exponential of temperature, by a fitted formula with T in °C.</p>
+  <pre class="lines" data-k="ember" data-label="this page: full vapour pressure, hPa">
+e_s(T) = 6.112\,e^{17.62T/(243.12 + T)} @@ the fitted formula
+e_s(18) \approx 20.6,\quad e_s(25) \approx 31.6 @@ wet and dry readings
+  </pre>
+  <p data-pid="93d489">The air’s own vapour pressure is the full vapour pressure at the wet reading, less a share for the gap: about 0.00066 per degree times the air’s pressure, here 1000 hPa. The <i>relative humidity</i> is the air’s vapour pressure over the full one at its own temperature. The <i>dew point</i> is the temperature at which the air’s vapour would be full: undo the exponential with a log.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s two readings">
+e = 20.6 - 0.00066 \times 1000 \times 7 \approx 16.0 @@ hPa in the air
+\tfrac{16.0}{31.6} \approx 0.51 @@ relative humidity, 51 per cent
+\gamma = \ln \tfrac{16.0}{6.112} \approx 0.96 @@ undo the exponential
+T_d = \tfrac{243.12\,\gamma}{17.62 - \gamma} \approx 14.0 \text{ °C} @@ the dew point
+\htmlClass{new}{w = \tfrac{0.622 \times 16.0}{1000 - 16.0} \approx 10.1 \text{ g/kg}} @@ water per kg of dry air
+  </pre>
+  <p data-pid="d5d261">If the air drifting in over the sea cools below 14 °C tonight, fog forms: the same gap 9nav62 read for cloud base. Humidity technique: <b>the full vapour pressure grows nearly exponentially with temperature; the air’s own vapour pressure is the full value at the wet reading less a share for the gap; the relative humidity is their ratio at the air’s temperature, and the dew point is the temperature whose full vapour pressure equals the air’s, found by undoing the exponential with a log.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·nav3.2.1</span><span class="ph understand">understand</span>How do a dry and a wet reading give the air’s vapour, and why does finding the dew point need a log?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17nav33">
+  <h2 class="sthead"><span class="stno">17nav33</span>A Temperature That Stays Fixed Through Cloud</h2>
+  <p data-pid="3bef44">Forecasters follow masses of air for days across an ocean. The air’s temperature is a poor tag: it falls as the air rises, and rises again when cloud forms and the vapour gives up its heat. They want a number the air keeps. Take Jean’s air of footing 2, at 25 °C, 1000 hPa and 10.1 g of water per kg.</p>
+  <p data-pid="92edf0">Dry first. Rising clear air cools at g/c_p, about 9.8 K a kilometre (9nav61), while its pressure falls at the rate of the weight of air (17nav21). Divide one slope by the other, and use 17i’s log slope.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the dry tag">
+\tfrac{dT}{dz} = -\tfrac{g}{c_p},\quad \tfrac{dp}{dz} = -\tfrac{pg}{RT} @@ 
+\tfrac{dT}{dp} = \tfrac{RT}{c_p\,p} @@ slope over slope
+\ln T - \tfrac{R}{c_p} \ln p \text{ is fixed} @@ log slope (17i)
+\htmlClass{new}{\theta = T\big(\tfrac{1000}{p}\big)^{0.286}} @@ R/c_p = 287/1005
+  </pre>
+  <p data-pid="18a8cd">From here on, the <i>brought-down temperature</i> θ is the temperature the air would have if brought dry to 1000 hPa; it stays fixed while clear air rises or sinks. In cloud, each kilogram of vapour that condenses gives L, about 2.5 million J, to the air. Add that hidden heat to the tag. The energy per kilogram c_pT + gz + Lw stays nearly fixed too.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s air, at 1000 hPa">
+T + \tfrac{Lw}{c_p} = 298.2 + \tfrac{2.5 \times 10^6 \times 0.0101}{1005} @@ 
+\approx 323 \text{ K} @@ with the heat added
+\htmlClass{new}{\theta_e \approx 298.2\,e^{0.084} \approx 324 \text{ K}} @@ the share multiplied in
+  </pre>
+  <p data-pid="5b04b9">Kept-temperature technique: <b>the temperature air would have brought dry to 1000 hPa, θ = T(1000/p)^{R/c_p}, stays fixed while clear air rises or sinks; multiplying it by e^{Lw/(c_pT)}, for the heat held in the vapour, gives a temperature that stays fixed through cloud too, and so tags a mass of air wherever it goes.</b> Air from warm seas tags well above 330 K, air from the polar ice well below 290 K.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·nav3.3.1</span><span class="ph understand">understand</span>Why does the air’s plain temperature make a poor tag for a mass of air, and what must be added to get one that stays fixed through cloud?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17nav34">
+  <h2 class="sthead"><span class="stno">17nav34</span>How Far You Can See</h2>
+  <p data-pid="c2c650">Mike is the lookout at a coastal station. He reports visibility as the distance to the farthest dark headland he can make out against the sky. The haze between him and a headland scatters skylight toward him and dims the headland’s darkness, so with distance the headland fades into the sky.</p>
+  <p data-pid="478171">Each metre of haze removes the same share of the contrast that reaches it: the contrast’s slope is in proportion to the contrast itself, so it decays as an exponential (17f). From here on, σ is the air’s <i>haze rate</i>. A dark object starts at full contrast, and the eye loses it at about 0.02.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the farthest dark object">
+C = C_0\,e^{-\sigma x} @@ equal shares lost
+e^{-\sigma V} = 0.02 \Rightarrow V = \tfrac{\ln 50}{\sigma} = \tfrac{3.912}{\sigma} @@ 
+\sigma = 0.4 \text{ per km}:\ V \approx 9.8 \text{ km} @@ light haze
+\htmlClass{new}{\sigma = 4 \text{ per km}:\ V \approx 1 \text{ km}} @@ fog
+  </pre>
+  <p data-pid="af5420">Weather services use 0.05 in place of 0.02, giving 3.0/σ, the distance an observer can name with certainty. At night a light is judged instead. Its light reaching the eye is its strength I, dimmed by the haze, and spread as one over the distance squared; it is seen while that stays above the eye’s threshold. Solve by trial, as 17h solved equations a log cannot undo.</p>
+  <pre class="lines" data-k="ember" data-label="this page: in fog, σ = 3 per km">
+\tfrac{I\,e^{-\sigma x}}{x^2} = E_t,\quad \tfrac{I}{E_t} = 10^{10} \text{ m}^2 @@ a bright light
+x \approx 2.4 \text{ km} @@ by trial
+\htmlClass{new}{\text{a dark object: } 3.912/3 \approx 1.3 \text{ km}} @@ the light is seen nearly twice as far
+  </pre>
+  <p data-pid="aef205">At airports, instruments measure σ along the runway and compute how far a pilot will see the runway lights. Seeing-range technique: <b>contrast fades by the same factor for each equal distance of haze, so the farthest a dark object can be seen is ln(1/ε) over the haze rate, 3.912/σ for a threshold ε of 0.02; a light is seen while its strength, dimmed by the haze and spread as one over the distance squared, stays above the eye’s threshold.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·nav3.4.1</span><span class="ph understand">understand</span>Why does contrast fade by equal factors over equal distances, and why can a bright light be seen farther than a dark object in the same haze?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17nav35">
+  <h2 class="sthead"><span class="stno">17nav35</span>More Drops, Brighter Cloud</h2>
+  <p data-pid="0bc875">Seen from space, ships crossing a sheet of low cloud over the ocean leave bright lines behind them. The specks in their exhaust give the cloud more drops to grow on, so the same water is shared among more, smaller drops. The cloud holds no more water, yet it looks brighter.</p>
+  <p data-pid="ec27c3">With the water fixed, N drops of radius r hold N r³ of it, so r goes as N to the power −1/3. Light is scattered by the drops’ total cross-section, N r², which goes as N^{1/3}. From here on, a cloud’s <i>dimming depth</i> τ is how many factors of e a straight beam would be dimmed crossing it; a cloud reflects about the share τ/(τ + 7.7) of the sunlight.</p>
+  <pre class="lines" data-k="ember" data-label="this page: doubling the drops">
+N r^3 \text{ fixed} \Rightarrow \tau \propto N r^2 \propto N^{1/3} @@ 
+\tau = 10:\ A = \tfrac{10}{17.7} \approx 0.565 @@ the sheet of cloud
+\htmlClass{new}{\tau = 10 \times 2^{1/3} \approx 12.6:\ A \approx 0.621} @@ twice the drops
+  </pre>
+  <p data-pid="0ddf82">Sunlight on the top of the atmosphere averages about 340 W per square metre over day and night, so the brighter cloud sends back about 19 W per square metre more, under that cloud. With 17i’s log slope, the rise for each factor of e in the drop count is A(1 − A)/3, largest when A is a half: middling clouds respond most.</p>
+  <pre class="lines" data-k="ember" data-label="this page: how much, and where most">
+340 \times 0.056 \approx 19 \text{ W/m}^2 @@ cooling under the cloud
+\tfrac{dA}{d \ln N} = \tfrac{A(1 - A)}{3} @@ log slope (17i)
+  </pre>
+  <p data-pid="bb5278">Bright-cloud technique: <b>with the cloud’s water fixed, the dimming depth grows as the cube root of the drop count, and the reflected share τ/(τ + 7.7) rises by A(1 − A)/3 for each factor of e in the count, most for middling clouds.</b> One proposal links this to life: tiny sea plants give off a sulphur gas that seeds drops, so more sunshine could mean more plants, brighter cloud and a cooler sea, a loop. How strong the loop is, if it acts at all, is still argued.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·nav3.5.1</span><span class="ph understand">understand</span>Why does sharing the same cloud water among more drops make a cloud brighter, and which clouds respond most?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17nav36">
+  <h2 class="sthead"><span class="stno">17nav36</span>A Storm as a Heat Engine</h2>
+  <p data-pid="cf738c">A hurricane over a warm sea is 14phys5’s heat engine. Air spirals in along the surface, takes heat and vapour from the sea at about 300 K, rises in the wall around the eye, and flows out at the cloud tops at about 200 K. The work the engine makes keeps the wind going against drag on the sea.</p>
+  <p data-pid="1add81">From here on, the <i>heat number</i> C_k and the <i>drag number</i> C_d say how strongly wind passing over the sea takes up heat and loses speed; their ratio is about 0.9. Each second, a square metre of sea gives the air heat C_kρVΔk, where Δk is the heat per kilogram the sea could still give the air, mostly as vapour, here about 12 000 J. Drag takes force C_dρV² times speed V.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a sea at 300 K, cloud tops at 200 K">
+\varepsilon = \tfrac{300 - 200}{300} = \tfrac13 @@ the cap (14phys52)
+\varepsilon\,C_k\rho V \Delta k = C_d\rho V^3 @@ work made equals drag
+V^2 = \varepsilon\,\tfrac{C_k}{C_d}\,\Delta k @@ 
+\htmlClass{new}{V = \sqrt{\tfrac13 \times 0.9 \times 12\,000} \approx 60 \text{ m/s}} @@ the top wind
+  </pre>
+  <p data-pid="999a33">Work made grows as V and drag as V³: at low speed the engine wins and the wind grows, until they balance. The heat that drag makes near the sea is itself fed back into the engine, so the full sum divides the temperature gap by the cold side in place of the hot, which raises the limit. Warmer seas and colder tops raise it further; most storms never reach it.</p>
+<div class="eqline c6" data-tex="V = \sqrt{\tfrac12 \times 0.9 \times 12\,000} \approx 73 \text{ m/s}"></div>
+  <p data-pid="f510b6">Storm-limit technique: <b>a storm’s top wind is where the work its heat engine makes, the share times the heat taken from the sea, which grows as the speed, balances the loss to drag at the sea, which grows as the speed cubed; so the top wind squared is the share times the ratio of heat number to drag number times the heat the sea can still give each kilogram.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·nav3.6.1</span><span class="ph understand">understand</span>Why does a storm’s heat engine set a top wind, rather than letting the wind grow without limit?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17nav37">
+  <h2 class="sthead"><span class="stno">17nav37</span>A Magnetic Storm Scale</h2>
+  <p data-pid="862f17">Joy works at a magnetic observatory. Every three hours she reads the trace of the field’s level part and finds its largest swing, top less bottom, after taking away the quiet pattern of a normal day. Today the swing was 150 nT, nanotesla, billionths of a tesla.</p>
+  <p data-pid="46dc82">From here on, the <i>swing number</i> K is the step of a 0 to 9 table that the swing falls in. For a station where step 9 starts at 500 nT, the lower edges are these.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>K</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr>
+    <tr><th>nT from</th><td>0</td><td>5</td><td>10</td><td>20</td><td>40</td><td>70</td><td>120</td><td>200</td><td>330</td><td>500</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s swing">
+120 \le 150 < 200 \Rightarrow K = 6 @@ read the band
+\ln 5, \ln 10, \ldots, \ln 500: @@ the edges on a log ruler
+1.6,\ 2.3,\ 3.0,\ 3.7,\ 4.2,\ 4.8,\ 5.3,\ 5.8,\ 6.2 @@ 
+\htmlClass{new}{\text{steps } 0.7 \text{ down to } 0.4} @@ nearly even
+  </pre>
+  <p data-pid="813b4e">Each edge is about 1.5 to 2 times the last, so the scale is nearly a log scale: one more step means the swing multiplied, not increased by a fixed amount. Stations far north, where swings are larger, scale the whole table up, with step 9 from about 2500 nT; stations near the equator scale it down, to about 300. The same K then means the same disturbance for that place, and a planetary index averages many stations.</p>
+  <p data-pid="487170">Swing-number technique: <b>to rate a magnetic storm, take the largest swing of the field in three hours and read its step from a table whose edges grow by nearly equal factors, scaled for the station; one more step means the swing multiplied by a factor, not increased by a fixed amount.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·nav3.7.1</span><span class="ph understand">understand</span>Why does one more step on a magnetic storm scale mean a multiplied swing, and why does each station use its own table?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17nav38">
+  <h2 class="sthead"><span class="stno">17nav38</span>Voltage Along a Long Line</h2>
+  <p data-pid="cb5236">In a great magnetic storm, the swinging field drives currents through the ground itself. They show at the surface as a weak electric field along the ground: a fraction of a volt per kilometre on most rock, several volts per kilometre over hard old rock that carries current poorly. A power line earthed at both ends through its transformers closes a loop with the ground.</p>
+  <p data-pid="cd398e">The field changes over minutes, so to the line it acts almost like a steady battery. The voltage along the line is the ground’s field times the line’s length, and the current is that voltage over the loop’s resistance (7phys3).</p>
+  <pre class="lines" data-k="ember" data-label="this page: a 200 km line">
+2 \text{ V/km} \times 200 \text{ km} = 400 \text{ V} @@ along the line
+\htmlClass{new}{I = \tfrac{400}{4} = 100 \text{ A}} @@ a loop of 4 ohms
+  </pre>
+  <p data-pid="97d9f2">A transformer is built for alternating current. A near-steady current of tens of amps through its windings pushes its iron past what it can carry, so it heats and can trip its protection, and a grid can lose many transformers in one storm. Longer lines, east to west across poorly conducting rock, collect the most.</p>
+  <p data-pid="d30b86">The faster the magnetic field changes, the larger the ground’s field, in proportion to its slope, just as 14elec’s push-back voltage grows with speed; how large for a given slope depends on the rock beneath, and rung 28’s law of induction carries that part. Ground-voltage technique: <b>a long line earthed at both ends sees a voltage equal to the ground’s electric field along it times its length, and drives a near-steady current, that voltage over the loop’s resistance, through its transformers; the ground’s field grows with how fast the magnetic field changes.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·nav3.8.1</span><span class="ph understand">understand</span>Why does a slowly changing magnetic field act on a long earthed line like a steady battery, and what sets the current it drives?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17nav39">
+  <h2 class="sthead"><span class="stno">17nav39</span>Moves to Watch Out For</h2>
+  <p data-pid="940546">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{force } 8 \text{ pushes twice force } 4\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; speed goes as the number to the power three halves, and the push as speed squared, so the push goes as the number cubed (17nav31)
+\text{relative humidity} = \tfrac{\text{wet}}{\text{dry}}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the ratio is of vapour pressures, the air’s over the full one at its temperature, not of the two readings (17nav32)
+\theta \text{ fixed through cloud}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; condensing vapour warms the air; only the tag with the vapour’s heat multiplied in stays fixed through cloud (17nav33)
+V = \tfrac{3.912}{\sigma} \text{ for lights at night}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a light is seen while its dimmed, spread light stays above the eye’s threshold, often much farther (17nav34)
+\text{more water is the only way to brighter cloud}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; with the water fixed, more drops raise the dimming depth as the cube root of their count (17nav35)
+K = 8 \text{ is twice } K = 4\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; each step multiplies the swing; the steps are factors, not amounts (17nav37)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·nav3.9.1</span><span class="ph understand">understand</span>Which move above treats each step of a nearly logarithmic scale as a fixed amount, and what does one step multiply instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·nav3.10.1</span><span class="tagq">do</span>Take a wet and a dry reading on a cool morning and a warm afternoon, and find the relative humidity and dew point each time. Say whether the air’s water changed, or only its temperature.</div>
+  <div class="chq"><span class="chid">17·nav3.10.2</span><span class="tagq">make</span>Make up an eye-judged scale for something you watch, rain or traffic or crowd noise, and choose a power law that would tie it to a measurement. Say what one step would multiply.</div>
+  <div class="chq"><span class="chid">17·nav3.10.3</span><span class="tagq">converse</span>A storm that reaches its top wind has balanced its engine against drag. Decide whether a storm that has stopped strengthening must have reached that balance, and name something else that could stop it.</div>
+  <div class="chq"><span class="chid">17·nav3.10.4</span><span class="tagq">edge</span>Say what the seeing range of a dark object becomes when the haze rate is very small, and what then limits how far a lookout can see.</div>
+  <div class="chq"><span class="chid">17·nav3.10.5</span><span class="tagq">open</span>Whether sea plants, cloud drops and sunshine form a loop strong enough to steady the climate is still argued. Say which link of the loop you would try to measure first, and how.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17nav2.html">← 17·nav2 · how does air change as you climb?</a><a href="r17nav4.html">17·nav4 · how do you add up decibels? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="2341d8">The sea-look number is the <b>Beaufort scale</b>, the full vapour pressure the <b>saturation vapour pressure</b> given by the <b>Magnus formula</b> (or August, Roche and Magnus formula), the two thermometers a <b>psychrometer</b> (<b>wet-bulb</b> and <b>dry-bulb</b>), and w the <b>mixing ratio</b>. The brought-down temperature is the <b>potential temperature</b>, the tag of footing 3 the <b>equivalent potential temperature</b>, and c_pT + gz + Lw the <b>moist static energy</b>. The haze rate is the <b>extinction coefficient</b>, the farthest dark object <b>Koschmieder’s law</b> and the <b>meteorological optical range</b>, the night rule <b>Allard’s law</b>, and the airport figure <b>runway visual range</b>. The dimming depth is <b>optical depth</b>, the brightening by more drops the <b>Twomey effect</b> (a part of <b>cloud albedo</b>), the bright lines <b>ship tracks</b>, and the proposed loop the <b>CLAW hypothesis</b>. The storm limit is <b>maximum potential intensity</b>, with the <b>Carnot efficiency</b> as its share. The swing number is the <b>K-index</b> and its planetary average <b>Kp</b>; the currents of footing 8 are <b>geomagnetically induced currents</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="3163f1">Francis Beaufort drew up his scale in 1805; George Simpson fitted it to measured speeds in 1906, and the power three halves was adopted in 1946. Heinrich Gustav Magnus published his vapour-pressure fit in 1844. Harald Koschmieder gave the law of visual range in 1924. Sean Twomey described the brightening of cloud by more drops in 1974, and Robert Charlson, James Lovelock, Meinrat Andreae and Stephen Warren proposed the plankton loop in 1987, their initials naming it. Kerry Emanuel derived the storm limit from the heat engine in 1986. Julius Bartels introduced the K-index in 1938. The largest storm on record, in 1859, was seen by Richard Carrington as a flare on the sun; in March 1989 a storm left the Québec grid dark for about nine hours.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

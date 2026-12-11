@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·crypt3 · Can a Login Be Copied and Replayed?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17crypt2.html">← 17·crypt2 why does a key checked in halves fall so fast?</a><a href="r17econ.html">next: 17·econ what do growth rates say about towns and countries? →</a></p>
+  <div class="tags"><span class="tag crypt">17·crypt3 · cryptography</span></div>
+  <h1>Can a Login Be Copied and Replayed?</h1>
+  <p data-pid="bb8631">Can a login be copied and replayed? 3crypt met the listener who records a code and plays it back, and beat him with codes that go stale. Every proof of who you are faces the same listener, and three more besides: one who bounces your own question back at you, one who steals what the server keeps, and one who simply carries your answers to somewhere far away. This page builds a proof from a fresh question, closes the door to the question sent back, finds why a stored scrambled form can work as well as the password, meets the relay that passes every check, bounds a distance by timing at the speed of light, and asks what a person can do that a fake screen or a fake caller cannot copy.</p>
+  <p class="gesture" data-pid="12c02f">For every login ask: what here is fresh, so that a copy made yesterday fails today? What is stored, and could a copy of it answer in my place? Could my answer be carried somewhere I am not, and would anything notice the time it took? And who started the conversation: me, by a path only the real system answers, or the screen in front of me?</p>
+</header>
+
+<section class="class step" data-step="17crypt31">
+  <h2 class="sthead"><span class="stno">17crypt31</span>A Fresh Question Each Time</h2>
+  <p data-pid="3e1c03">Claire’s office door has a reader, and her badge holds a secret key that the door system shares. When she holds the badge up, the door sends a fresh random number of 64 bits. The badge mixes the number with its key in a scramble that nobody can run backwards, and sends the result. The door does the same sum and compares.</p>
+  <p data-pid="5bbd6c">From here on, on this page, a <i>fresh question</i> is a random number the checker makes new for each login, and the <i>answer</i> is the scramble of the question with the shared key. A listener who records the badge hears one question and its answer. Tomorrow the door asks a different question.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a listener with recordings">
+2^{64} \text{ possible questions} @@ counted-functions (4k9)
+n \text{ recorded answers} @@ 
+\text{chance one fits: at most } n / 2^{64} @@ separate piles (4k5)
+n = 10^6 \approx 2^{20}:\ \ 2^{-44} @@ a million recordings
+\htmlClass{new}{\approx 6 \times 10^{-14}} @@ a recording is stale (3crypt5)
+  </pre>
+  <p data-pid="68fc1d">Fresh-question technique: <b>to prove you hold a key without sending it, answer a fresh random question with a scramble of the question and the key; a recorded answer fits a later question only if the same question comes again, so b bits of question leave a replayer at most one chance in 2ᵇ per recording.</b> 3crypt’s changing codes needed a shared clock; a fresh question needs none, only a second message.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·crypt3.1.1</span><span class="ph understand">understand</span>Why does answering a fresh random question with a keyed scramble defeat a listener who replays recorded answers, and how does the size of the question bound the replayer’s chance?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17crypt32">
+  <h2 class="sthead"><span class="stno">17crypt32</span>The Question Sent Back</h2>
+  <p data-pid="0f0cbd">Evita’s laptop and her office server prove themselves to each other with one shared key. The laptop asks the server a fresh question and the server answers; the server asks the laptop a fresh question and the laptop answers. Both use the same scramble with the same key.</p>
+  <p data-pid="332fd0">An impostor posing as the server receives the laptop’s question. He cannot answer it. So he opens a second conversation with the real laptop, posing as the server again, and in it he asks the laptop that very question. The laptop answers it, as it answers every question, and the impostor hands the answer back in the first conversation.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two conversations at once">
+\text{first: laptop asks } q @@ impostor cannot answer
+\text{second: impostor asks laptop } q @@ the same question, sent back
+\text{second: laptop answers } f_k(q) @@ it answers every question
+\htmlClass{new}{\text{first: impostor answers } f_k(q)} @@ the check passes
+  </pre>
+  <p data-pid="92e38c">The fix is to make an answer say which way it goes. Mix into the scramble a label, “from the server” or “from the laptop”, or give each direction its own key. Then the laptop’s answer to its own question is the wrong answer for a server to give.</p>
+<div class="eqline c6" data-tex="f_k(q,\ \text{from laptop}) \ne f_k(q,\ \text{from server})"></div>
+  <p data-pid="25eba6">Sent-back technique: <b>when both sides answer questions with the same key, an impostor can make one side answer its own question in a second conversation; so make every answer depend on who gives it, by a label in the scramble or a key for each direction.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·crypt3.2.1</span><span class="ph understand">understand</span>How can an impostor use a second conversation to answer a question he cannot answer himself, and what change to the answers stops him?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17crypt33">
+  <h2 class="sthead"><span class="stno">17crypt33</span>A Stored Value That Works as the Password</h2>
+  <p data-pid="4a83eb">Jean’s office network never sends her password. The server keeps a scrambled form of it, and a login answers the server’s fresh question with a scramble of the question and that scrambled form. Her laptop works out the scrambled form from what she types, then answers, and keeps the scrambled form in its memory so she need not type it again all day.</p>
+  <p data-pid="a233c9">Now look at what the answer needs: the question and the scrambled form. Not the password. Someone who copies the scrambled form out of the laptop’s memory, or out of the server’s file, can answer every question the server will ever ask, as Jean, without ever learning her password.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what a login needs">
+\text{answer} = f_s(q),\ \ s = \text{scrambled form} @@ 
+\text{password} \to s \to \text{answer} @@ the password is only a way to get s
+\htmlClass{new}{\text{hold } s \Rightarrow \text{ answer any } q} @@ s works as the password
+  </pre>
+  <p data-pid="4eff1c">From here on, a <i>site mix</i> is a random string a site mixes into the password before scrambling it, so the same password gives a different scrambled form at every site. A site mix keeps a copy from working anywhere else, and fresh questions keep recorded answers stale. Neither saves the site the copy was taken from. For that the server must store something that can check an answer but cannot make one, which needs keys with a public half; 44·crypt and 46·crypt carry that part.</p>
+  <p data-pid="870379">Stored-value technique: <b>if the answer to a login’s question can be worked out from what the server or the device stores, then what is stored is itself a password; guard it as one, give it a site mix so a copy works in one place only, and where you can, store a value that checks answers but cannot make them.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·crypt3.3.1</span><span class="ph understand">understand</span>When the answer to a login’s question is worked out from a stored scrambled form, why is a copy of that form as good as the password, and what do a site mix and fresh questions fix and leave unfixed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17crypt34">
+  <h2 class="sthead"><span class="stno">17crypt34</span>A Relay Passes Every Check</h2>
+  <p data-pid="e011b7">Mike’s car unlocks without a button when its key is within a metre or two. The car sends a fresh question by radio, and the key in his pocket answers it, as in footing 1. One night two people stand by the car and by his front door, each with a radio. The first carries the car’s question to the second, who plays it near the key on the hall table; the key’s answer comes back the same way, and the car opens.</p>
+  <p data-pid="53adb8">Nothing in the answer is wrong. It is the key’s own answer to the car’s own fresh question. The relay did not need to know the key, break the scramble, or record anything for later. From here on, a <i>relay</i> is a pair of radios, or of anything, that passes each message unchanged between two places.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what each check sees">
+\text{fresh question} \checkmark @@ the car made it
+\text{right key} \checkmark @@ the key answered it
+\text{right direction} \checkmark @@ footing 2’s label is intact
+\htmlClass{new}{\text{near? never asked}} @@ the one thing the relay changes
+  </pre>
+  <p data-pid="ce36fb">Relay technique: <b>a relay that passes every message unchanged makes every answer correct, so no check of what is said can tell a far answer from a near one; only when it arrives can.</b> Fresh questions defeat the listener who copies an answer for later; a relay copies it for now.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·crypt3.4.1</span><span class="ph understand">understand</span>Why can no check of the content of the answers detect a relay that passes every message unchanged, and what is left that a relay does change?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17crypt35">
+  <h2 class="sthead"><span class="stno">17crypt35</span>Timing Bounds the Distance</h2>
+  <p data-pid="6d3c47">Mike’s next car times its question. Radio travels at the speed of light, about 30 centimetres in a billionth of a second, and nothing faster carries a message. The question goes out and the answer comes back, so a key at distance d needs at least the time to cover 2d.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a bound from the clock">
+d \le \tfrac{c\,t}{2},\ \ c \approx 3 \times 10^8 \text{ m/s} @@ distance is speed times time
+d = 2 \text{ m}:\ t \ge 13 \text{ ns} @@ 
+\text{relay of } 50 \text{ m adds} \ge 333 \text{ ns} @@ 
+\htmlClass{new}{1\,\mu\text{s of slack} = 150 \text{ m}} @@ every delay is distance given away
+  </pre>
+  <p data-pid="c5e1ff">So the key may not stop to scramble. In the usual design the two sides first agree two strings of secret bits for this one login. Then the car fires a quick series of one-bit questions, and for each the key sends back the matching bit from the first string or the second, a look-up with no working. The scrambled check of all the bits comes afterwards, with no hurry.</p>
+  <p data-pid="124a5a">A relay that wants to beat the clock must answer before the real key has heard the question, which means guessing. In the usual design a guessed round is wrong at least a quarter of the time, so it survives n rounds with chance at most (3/4)ⁿ, and logs turn the chance into a count of rounds.</p>
+  <pre class="lines" data-k="ember" data-label="this page: rounds needed">
+(3/4)^n \le 2^{-20} @@ one in a million
+n \ln \tfrac43 \ge 20 \ln 2 @@ log-of-a-power (17c)
+\htmlClass{new}{n \ge 13.86 / 0.288 \approx 48.2} @@ so 49 rounds
+  </pre>
+  <p data-pid="1af774">Distance-bound technique: <b>time a quick run of one-bit questions answered by look-up, with no working; the round trip bounds the distance by half the speed of light times the time, and a relay must either add delay or guess, and many rounds make guessing hopeless.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·crypt3.5.1</span><span class="ph understand">understand</span>How does timing one-bit questions bound how far away the answerer is, why must the answers need no working, and how do many rounds defeat a relay that guesses?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17crypt36">
+  <h2 class="sthead"><span class="stno">17crypt36</span>A Key Only the System Can Catch</h2>
+  <p data-pid="335fc9">Sarah sits down at a shared computer in a library and sees the usual login screen. It may not be the usual login screen. Someone could have left a program running that draws an exact copy, keeps whatever is typed, then shows “wrong password” and gets out of the way, so the real screen appears for her second try.</p>
+  <p data-pid="548659">Nothing on the screen can settle it, because a program can draw any picture. So ask a different question: what can Sarah do that only the real system can answer? Some computers set aside one key combination that no program is ever shown. The system alone catches it, and it always answers by showing its own login screen, whatever was on the screen before.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what the user can test">
+\text{the picture: any program can draw it} @@ tells nothing
+\text{the set-aside keys: only the system sees} @@ 
+\htmlClass{new}{\text{press first, then type}} @@ the screen that follows is the system’s
+  </pre>
+  <p data-pid="7cb449">From here on, a <i>trusted path</i> is a way for the user to reach the real system that no other program can sit on. The same worry comes back inside a bank’s website, where a box can pop up asking her to sign in again: a box the bank did not open is drawn by whoever opened it.</p>
+  <p data-pid="63817e">Trusted-path technique: <b>a login can be trusted only through a path an impostor cannot copy: something the user starts, which only the real system can catch or answer; what the screen shows, however exact, is never that path.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·crypt3.6.1</span><span class="ph understand">understand</span>Why can no picture on a screen prove it belongs to the real system, and what must a user be able to do that only the real system can answer?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17crypt37">
+  <h2 class="sthead"><span class="stno">17crypt37</span>Ring Back on a Number You Already Have</h2>
+  <p data-pid="4df737">Randy’s phone rings, and the screen shows the name of his bank. The caller knows his name and asks him to read out a code the bank has just sent by text, “to stop a payment”. A text arrives at the same moment, from the bank’s name, in the same thread as the bank’s real messages.</p>
+  <p data-pid="86e01c">The name on the screen is what the caller sent. Telephone networks pass along a calling number that the caller sets, and a text’s sender name is just as easily written. So neither proves the bank is there. The call was started by the caller, and so it is the caller’s path, not Randy’s.</p>
+  <pre class="lines" data-k="ember" data-label="this page: who started the path">
+\text{shown number, sender name: set by the sender} @@ tells nothing
+\text{the call: started by the caller} @@ his path
+\htmlClass{new}{\text{hang up, ring the card’s number}} @@ Randy’s path
+  </pre>
+  <p data-pid="a294c1">Randy ends the call and rings the number printed on the back of his card. That number came to him long before, by a way the caller does not control, and the bank answers it. Ring-back technique: <b>a call or message you did not start proves nothing about who sent it; check it by starting a new conversation yourself, on a number or address you already held before it arrived.</b> This is footing 6’s trusted path, made by the user out of a number she or he already trusts.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·crypt3.7.1</span><span class="ph understand">understand</span>Why does a name or number shown on an incoming call or message prove nothing about the sender, and what does a person do instead to reach the real one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17crypt38">
+  <h2 class="sthead"><span class="stno">17crypt38</span>Moves to Watch Out For</h2>
+  <p data-pid="d94b58">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{record the answer, play it back later}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the next login asks a fresh question, so the old answer fits it almost never (17crypt31)
+\text{one key and one scramble for both ways}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; an impostor can send your question back to you in a second conversation (17crypt32)
+\text{the stored form is safe: it is not the password}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; if a login can be answered from it, it is a password (17crypt33)
+\text{right answers, so the key is near}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a relay makes every answer right; only the time shows distance (17crypt34)
+\text{scramble the answer, then time it}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; every microsecond of working is about 150 m of distance given away (17crypt35)
+\text{the caller’s name is right, so answer}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; end the call and start your own on a number you already hold (17crypt37)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·crypt3.8.1</span><span class="ph understand">understand</span>Which move above trusts that a correct answer proves the answerer is near, and what does a checker need besides correct answers?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·crypt3.9.1</span><span class="tagq">do</span>A checker asks questions of a fixed number of bits and a listener records answers for a long time. Work out how many bits the questions need so that a stated number of recordings gives the listener a stated small chance of a fit.</div>
+  <div class="chq"><span class="chid">17·crypt3.9.2</span><span class="tagq">make</span>Design a login between two devices that share one key and prove themselves to each other, and show step by step that the question sent back no longer works.</div>
+  <div class="chq"><span class="chid">17·crypt3.9.3</span><span class="tagq">converse</span>Fresh questions defeat replayed answers. Decide whether a login that defeats every replayed answer must use a fresh question, and give a reason or a login that does without one.</div>
+  <div class="chq"><span class="chid">17·crypt3.9.4</span><span class="tagq">edge</span>The distance bound assumes the key answers instantly. Say what a checker can still conclude when the honest key needs a known, fixed time to answer, and what that does to the bound.</div>
+  <div class="chq"><span class="chid">17·crypt3.9.5</span><span class="tagq">open</span>A trusted path needs something the user can do that no program can copy. Say what such a thing could be on a phone with only a touch screen, and what a user would have to remember to use it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17crypt2.html">← 17·crypt2 · why does a key checked in halves fall so fast?</a><a href="r17econ.html">17·econ · what do growth rates say about towns and countries? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="2f1759">A proof by fresh question is <b>challenge and response authentication</b> (often written challenge-response), and the fresh number is a <b>nonce</b>. When both sides prove themselves it is <b>mutual authentication</b>, and the question sent back is the <b>reflection attack</b>. A stored value that works as the password is <b>pass the hash</b>, best known against <b>NTLM</b>; schemes that store a value which checks but cannot make a proof are <b>augmented password-authenticated key agreement</b>, such as <b>SRP</b>, and a site mix is a <b>salt</b>. The relay is a <b>relay attack</b>, also called <b>mafia fraud</b> and, for chess, the <b>chess grandmaster problem</b>. Timing one-bit questions is a <b>distance-bounding protocol</b>. The set-aside key combination is a <b>secure attention key</b>, such as Ctrl+Alt+Del; the way it opens is a <b>trusted path</b>, and the fake screen is <b>login spoofing</b>. A box popping up inside a real session is <b>in-session phishing</b>; the fake call is <b>voice phishing</b>, and faking the shown number or sender is <b>caller ID spoofing</b> and <b>SMS spoofing</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="32c711">Roger Needham and Michael Schroeder set out the study of login messages between computers in 1978. John Conway described someone who knows nothing of chess drawing against two grandmasters by passing each one’s moves to the other, in <i>On Numbers and Games</i>, 1976; Yvo Desmedt and colleagues turned it into the relay attack on identification in 1987 and 1988. Stefan Brands and David Chaum proposed distance bounding in 1993, and Gerhard Hancke and Markus Kuhn gave the two-string look-up design in 2005. Aurélien Francillon, Boris Danev and Srdjan Čapkun showed relays opening cars with keyless entry in 2011. Paul Ashton published pass the hash in 1997. Windows NT made Ctrl+Alt+Del its secure attention key in 1993; David Bradley had chosen the keys at IBM in 1981 as a restart.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·meas2 · How Do You Read a Reading on a Log Scale?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17bio4.html">← 17·bio4 how do animals and people weigh up rewards?</a><a href="r17stat8.html">next: 17·stat8 how many copies before you find the one you want? →</a></p>
+  <div class="tags"><span class="tag meas">17·meas2 · measuring instruments</span></div>
+  <h1>How Do You Read a Reading on a Log Scale?</h1>
+  <p data-pid="ac5442">How do you read a reading on a log scale? A column sorts plastic chains by size, a dye kit turns copper in lake water into a colour, a batch of dusk switches turns lamps on at slightly different light levels. None of these instruments gives the amount straight out. Each gives a reading that runs in a straight line, or climbs an S, against the log of the amount, and 17then1 showed that the log is what makes such a curve readable. This page runs knowns to draw the curve and reads unknowns back through it, finds the range where the reading can be trusted, scales readings between two controls, steps an amount up by doublings, reads the level at which half of many tries say yes, counts tiny things by the portions that hold none, compares a sample’s strength with a reference, and measures how a second gas crowds a sensor.</p>
+  <p class="gesture" data-pid="48bce9">Run known amounts first and plot the reading against the log of the amount. Read an unknown back through that curve, and only where the curve is steep. Between two knowns, interpolate in the log, not in the amount. Where the answer is a yes or a no, count the share that say yes at each level and read the level where the share is a half.</p>
+</header>
+
+<section class="class step" data-step="17meas21">
+  <h2 class="sthead"><span class="stno">17meas21</span>A Ladder of Known Sizes</h2>
+  <p data-pid="909b1b">Randy’s lab sorts plastic chains by size in a column packed with porous beads, a cousin of 14chem2’s columns. Big chains cannot enter the pores and come out first; small chains wander through the pores and come out later. The reading is the volume of liquid that has run through when a chain comes out. From here on, a <i>ladder</i> is a set of knowns of stated size run through the instrument to fix its curve.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>chain mass, g/mol</th><th>1,000</th><th>10,000</th><th>100,000</th><th>1,000,000</th></tr>
+    <tr><th>log of the mass</th><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+    <tr><th>out at, mL</th><td>18.0</td><td>15.3</td><td>12.5</td><td>9.8</td></tr>
+  </table></div>
+  <p data-pid="44f9b9">Each tenfold step in mass moves the reading by nearly the same amount, so the reading is a straight line in the log of the mass (17then1). An unknown comes out at 13.6 mL, between the rungs at 10,000 and 100,000.</p>
+  <pre class="lines" data-k="ember" data-label="this page: reading the unknown">
+\tfrac{15.3 - 13.6}{15.3 - 12.5} \approx 0.61 @@ its place between the two rungs
+\log M \approx 4 + 0.61 = 4.61 @@ interpolate in the log
+\htmlClass{new}{M \approx 10^{4.61} \approx 40\,000} @@ not 10,000 + 0.61 × 90,000
+  </pre>
+  <p data-pid="5b02a5">Ladder technique: <b>when an instrument’s reading is a straight line in the log of a size, run a ladder of knowns to fix the line, and read an unknown by placing its reading between the two rungs that bracket it, interpolating in the log and not in the size; read nothing outside the ladder’s ends, where the line is not known to hold.</b> Chains too big for every pore all come out together, so the line stops there.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas2.1.1</span><span class="ph understand">understand</span>Why must an unknown be placed between two rungs of a ladder in the log of the size and not in the size itself, and why read nothing outside the ladder’s ends?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17meas22">
+  <h2 class="sthead"><span class="stno">17meas22</span>An S-Curve Read Backwards</h2>
+  <p data-pid="9bf8e4">Jean tests lake water for copper with a dye kit. Copper turns the dye from yellow to blue, and a meter reads how blue. With little copper the reading sits on a floor; with a lot, every dye molecule is taken and the reading sits on a ceiling. Between, against the log of the copper, it climbs an S.</p>
+  <p data-pid="e885d4">From here on, the kit’s <i>S-curve</i> is the reading A against the amount x with four numbers: the floor b, the ceiling t, the middle amount c, where A is halfway, and the steepness s. Against ln x it is the curve below, with real powers from 17g.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the S-curve and its reverse">
+A = b + \dfrac{t - b}{1 + (c/x)^{s}} @@ halfway at x = c
+(c/x)^{s} = e^{-s \ln(x/c)} @@ an S in ln x (17g)
+\htmlClass{new}{x = c \left(\dfrac{A - b}{t - A}\right)^{1/s}} @@ solve for x (17h2)
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s kit, b = 0.05, t = 1.25, c = 20 µg/L, s = 1.5">
+A = 0.85:\ \tfrac{0.80}{0.40} = 2 @@ 
+x = 20 \times 2^{1/1.5} \approx 31.7\ \mu\text{g/L} @@ the copper
+\text{10\% to 90\% of the climb: } x \text{ from } 20/9^{2/3} @@ where the S is steep
+\htmlClass{new}{\approx 4.6 \text{ to } 86.5\ \mu\text{g/L}} @@ the trusted range
+  </pre>
+  <p data-pid="3f024f">Near the floor and the ceiling a small error in the reading moves x a long way, so the kit reports only its trusted range. Below it, 5stat7’s smallest signal applies: run blanks, and claim nothing for a reading the blanks could give. Finding the four numbers that fit a set of standards best needs rung 31’s least squares; here they are given.</p>
+  <p data-pid="76ce54">S-curve technique: <b>when a reading climbs an S against the log of the amount, run standards to fix its floor, ceiling, middle and steepness, turn an unknown’s reading back into an amount through the reversed curve, and report only inside the steep middle, the trusted range, with blanks setting the smallest amount claimed.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas2.2.1</span><span class="ph understand">understand</span>What do the four numbers of an S-curve each fix, and why is a reading near the floor or the ceiling not turned into an amount?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17meas23">
+  <h2 class="sthead"><span class="stno">17meas23</span>Two Controls, Then the Halfway Amount</h2>
+  <p data-pid="e8aeee">Claire tests a powdered carbon that takes colour out of dyed waste water. Jars get 0.25, 0.5, 1, 2 and 4 g/L of carbon, each amount double the last. Two more jars are the controls: dyed water with no carbon, and clear water with no dye. From here on, a jar’s <i>share left</i> is its reading less the clear jar’s, over the no-carbon jar’s less the clear jar’s.</p>
+  <pre class="lines" data-k="ember" data-label="this page: no carbon 1.20, clear 0.04">
+\text{share left} = \dfrac{A - 0.04}{1.20 - 0.04} @@ 0 to 1 between the controls
+1\ \text{g/L}:\ 0.57,\quad 2\ \text{g/L}:\ 0.31 @@ a half lies between them
+  </pre>
+  <p data-pid="f92e97">The amounts are spaced evenly in the log, so the halfway amount is interpolated in the log, here the log to base 2, where the step from 1 to 2 g/L is one unit.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the amount that halves the colour">
+\tfrac{0.57 - 0.5}{0.57 - 0.31} \approx 0.27 @@ its place in the step
+\htmlClass{new}{1 \times 2^{0.27} \approx 1.2\ \text{g/L}} @@ log to base 2 (17g4)
+  </pre>
+  <p data-pid="d6a8cc">Halfway technique: <b>scale every reading between two controls, the one where nothing has acted and the one where the effect is complete, so that each becomes a share from 1 to 0; then read the amount that leaves a share of a half by interpolating in the log between the two amounts that bracket it.</b> Scaling first lets two runs on two days, with two different meters, be compared.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas2.3.1</span><span class="ph understand">understand</span>Why are readings scaled between two controls before the halfway amount is read, and why is that amount interpolated in the log?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17meas24">
+  <h2 class="sthead"><span class="stno">17meas24</span>Stepping Up by Doublings</h2>
+  <p data-pid="b8a227">Mike tests how much dust an air filter can take before it chokes. He blows dust in at a fixed fan setting, each step bringing the running total in the filter to double the last, and reads the airflow as a share of the clean filter’s. He stops at the first step that has cut the flow by a fifth.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>dust in the filter, g</th><th>1</th><th>2</th><th>4</th><th>8</th><th>16</th></tr>
+    <tr><th>airflow, % of clean</th><td>99</td><td>97</td><td>94</td><td>89</td><td>76</td></tr>
+  </table></div>
+  <p data-pid="185ee0">The dust stays in the filter, so the amount that counts is the running total, not the step just added. The fall to 80% happens between 8 g and 16 g.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the dust that cuts the flow a fifth">
+\tfrac{89 - 80}{89 - 76} \approx 0.69 @@ its place in the last doubling
+8 \times 2^{0.69} \approx 12.9\ \text{g} @@ in the log
+\htmlClass{new}{\text{not } 8 + 0.69 \times 8 \approx 13.5\ \text{g}} @@ in the amount
+  </pre>
+  <p data-pid="1f2a38">Doubling-step technique: <b>to find the amount that gives a set response, raise the amount by doublings, stop at the first step past the response, and interpolate in the log between the last two steps; when what is added stays, count the running total.</b> Doublings cover a wide range in few steps, and the final step is never more than twice the answer.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas2.4.1</span><span class="ph understand">understand</span>Why does a test that steps an amount up by doublings interpolate its answer in the log, and when must the running total be used in place of the step?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17meas25">
+  <h2 class="sthead"><span class="stno">17meas25</span>Half the Portions Say Yes</h2>
+  <p data-pid="e5c260">Sarah counts fine metal flakes in a sample of used gear oil. Her detector says only yes or no: a portion holds a flake, or it does not. She dilutes the sample tenfold, again and again, and runs eight portions of 0.1 mL at each level.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>dilution</th><th>10⁻¹</th><th>10⁻²</th><th>10⁻³</th><th>10⁻⁴</th><th>10⁻⁵</th><th>10⁻⁶</th></tr>
+    <tr><th>portions with a yes, of 8</th><td>8</td><td>8</td><td>8</td><td>5</td><td>1</td><td>0</td></tr>
+  </table></div>
+  <p data-pid="d0350f">Give each portion its own last level, the most dilute level at which it would still say yes. The share saying yes at a level is the share whose last level lies beyond it, like 15stat4’s area so far run backwards, and the mean last level is the sum of those shares, one per tenfold step, less half a step since each portion stops somewhere inside a step. From here on, the <i>half level</i> is the dilution at which half the portions say yes.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the half level, in tenfold steps">
+3 - \tfrac12 + \big(1 + \tfrac58 + \tfrac18 + 0\big) @@ from the last level all yes
+\htmlClass{new}{= 4.25:\ \text{dilution } 10^{-4.25}} @@ the half level
+\tfrac{5/8 - 1/2}{5/8 - 1/8} = 0.25:\ \ 4 + 0.25 @@ bracketing a half gives the same
+  </pre>
+  <p data-pid="7109dd">Half-level technique: <b>when each portion of a diluted sample says only yes or no, run several portions at each of a run of equal steps in the log, and read the half level as the last level where all say yes, less half a step, plus one step for each level’s share of yes from there on; interpolating between the two levels that bracket a half gives a close second reading.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas2.5.1</span><span class="ph understand">understand</span>How does the share of yes at each level give the half level, and why is half a step taken off?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17meas26">
+  <h2 class="sthead"><span class="stno">17meas26</span>Counting by the Portions That Hold None</h2>
+  <p data-pid="7bc205">Sarah’s yes and no can be turned into a count. Suppose the flakes are scattered at random, with m flakes in a portion on average. Cut the portion into n tiny parts; each holds a flake with chance m/n, independently, and the portion is empty only if every part is (5stat4).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the chance a portion holds none">
+\big(1 - \tfrac{m}{n}\big)^{n} \to e^{-m} @@ as n grows, as in 17e4
+\text{share empty} = e^{-m} @@ 
+\htmlClass{new}{m = -\ln(\text{share empty})} @@ logs (17c)
+  </pre>
+  <p data-pid="bb4e91">At the half level half the portions are empty, so each holds ln 2, about 0.69 flakes on average. That turns the half level into a count of flakes in the oil.</p>
+  <pre class="lines" data-k="ember" data-label="this page: flakes per mL of oil">
+0.69 \times 10^{4.25} / 0.1 \approx 1.2 \times 10^{5} @@ from the half level
+10^{-4}:\ \tfrac38 \text{ empty},\ m = -\ln\tfrac38 \approx 0.98 @@ one level alone
+\htmlClass{new}{0.98 \times 10^{4} / 0.1 \approx 1.0 \times 10^{5}} @@ eight portions is a coarse ruler
+  </pre>
+  <p data-pid="9632f1">Empty-portion technique: <b>when tiny things are scattered at random through a liquid, the share of portions holding none is e to the minus the mean number per portion, so the mean is minus the log of the share empty; at the half level the mean is ln 2, and the dilution and the portion size turn it into a count in the sample.</b> The count is best from a level where between a fifth and four fifths are empty.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas2.6.1</span><span class="ph understand">understand</span>Why is the share of empty portions e to the minus the mean number per portion, and what mean number does the half level stand for?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17meas27">
+  <h2 class="sthead"><span class="stno">17meas27</span>Shares Turned Into Spreads</h2>
+  <p data-pid="a0c10e">Joy tests a batch of 40 dusk switches, the kind that turn a street lamp on as daylight fails. In a dark room she raises the light and counts how many have switched their lamp off at each level. No two switch at exactly the same light, and the share switched off climbs an S against the log of the light.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>light, lux</th><th>5</th><th>10</th><th>20</th><th>40</th><th>80</th></tr>
+    <tr><th>switched off, of 40</th><td>2</td><td>8</td><td>20</td><td>32</td><td>38</td></tr>
+    <tr><th>spreads, from the bell table</th><td>−1.64</td><td>−0.84</td><td>0</td><td>0.84</td><td>1.64</td></tr>
+  </table></div>
+  <p data-pid="767457">Suppose the log of each switch’s light level is bell shaped across the batch. Then each share is the area so far of a bell curve, and the bell table (15stat7) turns it into a number of spreads from the mean. From here on, a share’s <i>spread value</i> is that number. Against the log of the light the spread values lie on a straight line, fitted by 13stat2’s best line.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the line, log to base 10">
+\text{spread value} = 2.74\,(\log x - 1.30) @@ the best line
+\text{half switched: } \log x = 1.30,\ x = 20\ \text{lux} @@ where the line crosses 0
+\htmlClass{new}{99\%:\ \log x = 1.30 + \tfrac{2.33}{2.74},\ x \approx 141} @@ about 141 lux
+  </pre>
+  <p data-pid="1f4cc0">Spread-value technique: <b>when each item in a batch responds at its own level, turn the share responding at each level into its spread value by the bell table and plot it against the log of the level; if the points lie on a line, the batch’s log levels are bell shaped, the line’s zero gives the level where half respond, and one over its slope gives the spread, from which the level for any share follows.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas2.7.1</span><span class="ph understand">understand</span>What does turning shares into spread values do to an S-curve, and what do the zero and the slope of the resulting line tell?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17meas28">
+  <h2 class="sthead"><span class="stno">17meas28</span>Strength Against a Reference</h2>
+  <p data-pid="fb27a6">Evita’s dye works makes a new batch of blue dye and compares it with a reference batch. Cloth dyed with more dye reads darker, and over the middle of its range the reading is a straight line in the log of the dye used. The new batch reaches a reading of 0.60 with 1.6 g, the reference with 2.0 g, and the two lines run parallel.</p>
+  <p data-pid="072921">If the new batch is the reference made a factor ρ stronger, x g of it acts like ρx g of the reference, and log(ρx) = log ρ + log x (17c). Its line is the reference’s slid sideways by log ρ, with the same slope. From here on, a batch’s <i>strength ratio</i> is that factor ρ.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the sideways gap">
+\log 2.0 - \log 1.6 \approx 0.097 @@ the gap between the lines
+\htmlClass{new}{\rho = 10^{0.097} = 1.25} @@ the new batch is a quarter stronger
+  </pre>
+  <p data-pid="e7f028">Some readings are a straight line in the amount itself, through the blank. A rinse that bleaches a coloured test liquid takes out colour in proportion to the mL added, and its strength is the ratio of its slope to the slope of a reference bleach. From here on, its <i>reference worth</i> is that ratio times the reference’s strength.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two straight lines through the blank">
+\text{reference, 1 g/L: } 0.040 \text{ per mL} @@ 
+\text{rinse: } 0.030 \text{ per mL} @@ 
+\htmlClass{new}{\tfrac{0.030}{0.040} \times 1 = 0.75\ \text{g/L of reference}} @@ the rinse’s reference worth
+  </pre>
+  <p data-pid="83d2b9">Reference technique: <b>a sample that is the reference made stronger or weaker by a factor gives, against the log of the amount, a line parallel to the reference’s, slid sideways by the log of the factor; against the amount itself, a line through the blank whose slope is the reference’s times the factor; lines that are not parallel, or do not pass through the blank, mean the sample is not the same stuff, and no single factor describes it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas2.8.1</span><span class="ph understand">understand</span>Why does a sample that is the reference made stronger give a parallel line on a log axis, and what does it mean when the lines are not parallel?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17meas29">
+  <h2 class="sthead"><span class="stno">17meas29</span>A Second Gas Crowds the Sites</h2>
+  <p data-pid="c8c6b1">Terry’s leak sensor for hydrogen reads through sites on a hot surface that hydrogen sticks to. Damp air reads lower: water vapour sticks to the same sites. Gases land on empty sites and leave at their own rates, and in balance the share of sites holding each gas is its amount over its own fixed amount K, over one plus the sum of those terms.</p>
+  <pre class="lines" data-k="ember" data-label="this page: hydrogen at x, vapour at y">
+\theta = \dfrac{x/K_A}{1 + x/K_A + y/K_B} @@ share of sites with hydrogen
+x\,\text{ replaced by }\,x\,(1 + y/K_B) @@ gives the same θ as no vapour
+\htmlClass{new}{\text{the S slides right by } \log(1 + y/K_B)} @@ the same shape (17c)
+  </pre>
+  <p data-pid="fb8761">From here on, the <i>crowding ratio</i> r at a vapour level is the hydrogen needed for a reading with vapour over the hydrogen needed without. Then r − 1 = y/K_B, so log(r − 1) against log y is a line of slope 1 that crosses 0 at log K_B.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s three runs">
+y = 5,\ 10,\ 20\ \text{g/m}^3:\ r = 1.5,\ 2,\ 3 @@ 
+r - 1 = 0.5,\ 1,\ 2 @@ doubles as y doubles: slope 1
+\htmlClass{new}{K_B = 10\ \text{g/m}^3} @@ where r − 1 = 1
+  </pre>
+  <p data-pid="79e1ab">Crowding technique: <b>a second gas that takes the same sites multiplies the amount of the first needed for any reading by one plus its amount over its own fixed amount, so the whole S slides right along the log axis without changing shape; plotting the log of the crowding ratio less one against the log of the second gas gives a line of slope 1 whose crossing gives that fixed amount, and a slope other than 1 means the crowding is not simple sharing of sites.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas2.9.1</span><span class="ph understand">understand</span>How does a second gas competing for the same sites move a sensor’s S-curve, and how does the crowding ratio give the second gas’s fixed amount?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17meas210">
+  <h2 class="sthead"><span class="stno">17meas210</span>Moves to Watch Out For</h2>
+  <p data-pid="287735">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{between rungs, interpolate in the mass}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the reading is a line in the log of the mass, so interpolate in the log (17meas21)
+\text{a reading near the ceiling gives an amount}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; near the floor and ceiling a small error moves the amount a long way; report the trusted range only (17meas22)
+\text{read the half amount from raw readings}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; scale between the two controls first (17meas23)
+\text{the dust is the last step added}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; dust stays in the filter: count the running total (17meas24)
+\text{half the portions empty, so } m = \tfrac12\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the share empty is e to the minus m, so m = ln 2 (17meas26)
+\text{lines not parallel, quote one ratio}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a single factor holds only when the lines are parallel (17meas28)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas2.10.1</span><span class="ph understand">understand</span>Which move above interpolates between two rungs in the size itself, and what should be interpolated instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·meas2.11.1</span><span class="tagq">do</span>Choose four numbers for an S-curve of your own, pick a reading inside its trusted range, and turn it back into an amount; then find how far the amount moves when the reading is off by a twentieth of the climb, inside the range and near the ceiling.</div>
+  <div class="chq"><span class="chid">17·meas2.11.2</span><span class="tagq">make</span>Make up a run of yes and no counts at tenfold dilutions, scattered at random from a count you choose, and check how close the half level and the empty-portion count come to your choice.</div>
+  <div class="chq"><span class="chid">17·meas2.11.3</span><span class="tagq">converse</span>A sample that is the reference made stronger gives a parallel line. Decide whether a parallel line proves that a sample is the reference made stronger, and give a reason or a case where it fails.</div>
+  <div class="chq"><span class="chid">17·meas2.11.4</span><span class="tagq">edge</span>Say what the half level gives when every portion at every level says yes, or none do, and what the dilutions must be changed to.</div>
+  <div class="chq"><span class="chid">17·meas2.11.5</span><span class="tagq">open</span>An S-curve has four numbers, and a few standards barely pin the floor and the ceiling. Say what you would test to decide how many standards, and at which amounts, a kit needs.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17bio4.html">← 17·bio4 · how do animals and people weigh up rewards?</a><a href="r17stat8.html">17·stat8 · how many copies before you find the one you want? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="cf24b7">The size-sorting column is <b>size-exclusion chromatography</b>, called <b>gel permeation chromatography</b> when it sorts plastics; the ladder is a set of <b>calibration standards</b>, and any curve run backwards from knowns is a <b>calibration curve</b> or <b>standard curve</b>. The S-curve is a <b>logistic function</b> in the log of the amount, fitted as a <b>four-parameter logistic</b> curve; its middle is the <b>inflection point</b>, the trusted range the <b>dynamic range</b> or <b>working range</b>, and the smallest amount claimed the <b>limit of detection</b>. Scaling between two controls is <b>normalization</b>, and interpolating in the log is <b>logarithmic interpolation</b>. Diluting tenfold again and again is <b>serial dilution</b>; the half level by summing shares is the <b>Spearman-Kärber method</b>, and by cumulative counts the <b>Reed-Muench method</b>; the share empty as e to the minus the mean is the zero term of the <b>Poisson distribution</b>, met in full at rung 22. The spread value is the <b>probit</b>, and a batch whose log levels are bell shaped follows the <b>log-normal distribution</b>. The sideways gap is read by the <b>parallel-line method</b>, the slope ratio by the <b>slope-ratio method</b>, and a dye’s strength ratio is its <b>relative colour strength</b>. Gases sharing sites follow the <b>Langmuir adsorption model</b> with <b>competitive adsorption</b>, and a gas sensor’s response to a gas it was not built for is its <b>cross-sensitivity</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="256836">Siméon Denis Poisson set out the distribution that bears his name in 1837. Pierre François Verhulst named the logistic curve in 1845. Charles Spearman gave the summing method in 1908 and G. Kärber again in 1931; L. J. Reed and H. Muench published theirs in 1938. Chester Bliss named the probit in 1934. Irving Langmuir set out adsorption on a surface of sites in 1916 to 1918. Jerker Porath and Per Flodin sorted molecules by size in beads of gel in 1959, and J. C. Moore applied the method to plastics in 1964.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

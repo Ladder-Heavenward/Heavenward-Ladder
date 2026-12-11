@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·stat8 · How Many Copies Before You Find the One You Want?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17meas2.html">← 17·meas2 how do you read a reading on a log scale?</a><a href="r17bio7.html">next: 17·bio7 how do you compare two piles of reads? →</a></p>
+  <div class="tags"><span class="tag stat">17·stat8 · statistics</span></div>
+  <h1>How Many Copies Before You Find the One You Want?</h1>
+  <p data-pid="e669fb">How many copies before you find the one you want? A new file spreads across a network, each machine that has it passing it on; an inspector scans random stretches of a long pipe looking for one weld; a machine hands out badges of twenty kinds at random; a sorting plant passes ore again and again to pick out one rare grain in ten thousand. In the first, copies multiply by the same factor each round, 17j1’s equal steps, equal factors. In the others, the chance of still missing what you want is multiplied by the same factor with each draw or each pass. Either way the count of rounds or draws sits in an exponent, and 17h2’s logs bring it down. This page counts rounds to a number of copies, reads a starting count from the round at which copies cross a bar, finds the draws for a set chance of catching one wanted piece and of seeing every kind, and counts the passes that sort a rare grain to a set purity.</p>
+  <p class="gesture" data-pid="374158">Write what happens in one round or one draw as a factor: copies times one plus the share of sends that land, the chance of missing times one less the share covered, the odds times the sorting factor. After n rounds the factor has been applied n times. Set that power equal to what you want, take logs, and divide; if the log you divide by is below 0, turn the inequality.</p>
+</header>
+
+<section class="class step" data-step="17stat81">
+  <h2 class="sthead"><span class="stno">17stat81</span>Copies Multiply Each Round</h2>
+  <p data-pid="65f93c">Mike’s network pushes a new file out from one machine. Each minute, every machine that has the file sends it to one machine that does not. From here on, a <i>round</i> is one such minute, and the copies after n rounds are the start doubled n times.</p>
+  <pre class="lines" data-k="ember" data-label="this page: rounds to a thousand copies">
+N = N_0 \cdot 2^{\,n} @@ doubling each round
+2^{\,n} \ge 1000 \iff n \ge \log_2 1000 \approx 9.97 @@ 17h2
+\htmlClass{new}{10 \text{ rounds}} @@ 
+  </pre>
+  <p data-pid="04a8d5">Not every send lands: a busy machine drops one in ten. From here on, the <i>landing share</i> e is the share of sends that land, and each round multiplies the copies by 1 + e.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one send in ten dropped, e = 0.9">
+N = N_0\,(1 + e)^{n} @@ 
+n = \dfrac{\ln(N / N_0)}{\ln(1 + e)} = \dfrac{\ln 1000}{\ln 1.9} \approx 10.8 @@ change of base (17h1)
+\htmlClass{new}{11 \text{ rounds}} @@ one more than perfect doubling
+  </pre>
+  <p data-pid="646021">Copy-round technique: <b>when each copy makes one more copy per round, with a share e of the attempts succeeding, the copies after n rounds are the start times one plus e to the n, and the rounds to reach a count are the log of the count over the start divided by the log of one plus e.</b> This holds while few machines have the file; once many do, sends land on machines that already have it, and the growth slows.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·stat8.1.1</span><span class="ph understand">understand</span>How many rounds does a count of copies take to reach a target when each round multiplies it by one plus the landing share, and when does the rule stop holding?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17stat82">
+  <h2 class="sthead"><span class="stno">17stat82</span>The Round at Which Copies Cross a Bar</h2>
+  <p data-pid="2326c5">Mike’s monitor cannot see a file on a handful of machines; it notices only when the copies pass 1,000. Read to a fraction of a round by interpolating the count in the log, the round of crossing tells how many copies there were at the start. From here on, a file’s <i>crossing round</i> is that round.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the start from the crossing round">
+N_0\,(1 + e)^{n_c} = 1000 @@ the bar is crossed at the crossing round
+N_0 = 1000\,/\,(1 + e)^{n_c} @@ 
+n_c(B) - n_c(A) = 3 \Rightarrow \tfrac{N_0(A)}{N_0(B)} = 2^3 = 8 @@ with perfect doubling
+  </pre>
+  <p data-pid="36b0ba">The landing share changes from day to day, so Mike starts a reference file on 1, 10 and 100 machines in the same run. Each tenfold more at the start crosses log to base 1 + e of 10 rounds sooner, so the crossing round is a straight line in the log of the start, and its slope gives e.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the reference line">
+\text{start } 1,\ 10,\ 100:\ n_c = 10.8,\ 7.2,\ 3.6 @@ falls 3.6 rounds per tenfold
+\log_{1+e} 10 = 3.6 \Rightarrow 1 + e = 10^{1/3.6} \approx 1.9 @@ perfect doubling gives 3.3
+\htmlClass{new}{n_c = 5.0:\ N_0 = 1000 / 1.9^{5} \approx 40} @@ an unknown file in the same run
+  </pre>
+  <p data-pid="71ed8d">Crossing-round technique: <b>when copies multiply by one plus e each round and are seen only once they pass a fixed bar, the start is the bar over one plus e to the crossing round; a crossing round later by d means a start smaller by the factor one plus e to the d; and a reference started at known counts in the same run draws the crossing round as a line in the log of the start, whose slope gives e.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·stat8.2.1</span><span class="ph understand">understand</span>How does the round at which copies cross a fixed bar give the starting count, and how does a reference run at known starts give the factor each round?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17stat83">
+  <h2 class="sthead"><span class="stno">17stat83</span>Draws Needed to Catch One Wanted Piece</h2>
+  <p data-pid="46cd27">Sarah’s crew inspects a 20 km pipe by scanning random 100 m stretches. Each scan covers a share 1/200 of the pipe, and the scans fall independently. She wants to be 99% sure that one particular weld has been scanned at least once.</p>
+  <p data-pid="2eeb5c">From here on, a draw’s <i>cover share</i> f is the chance that one draw holds the piece wanted. One draw misses with chance 1 − f, and n draws all miss with chance (1 − f) to the n, by 5stat4’s chance product.</p>
+  <pre class="lines" data-k="ember" data-label="this page: scans for 99%">
+(1 - f)^{n} \le 0.01 @@ the chance of missing
+n \ge \dfrac{\ln 0.01}{\ln(1 - f)} = \dfrac{\ln 0.01}{\ln 0.995} \approx 918.7 @@ ln 0.995 < 0 turns the order (17h2)
+\htmlClass{new}{919 \text{ scans}} @@ 
+  </pre>
+  <p data-pid="2fbbfa">For a small cover share, 17a3’s bounds put ln(1 − f) just below −f, so the draws are about (1/f) ln(1/(1 − P)): about 2.3 times one over f for 90%, 3 times for 95%, 4.6 times for 99%. Scanning 200 stretches, as many as the pipe holds, still misses the weld more than a third of the time.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one pipe’s worth of scans">
+(1 - \tfrac{1}{200})^{200} \approx 0.37 @@ close to 1/e, as in 17e4
+200 \ln 100 \approx 921 @@ the quick rule
+  </pre>
+  <p data-pid="4af84f">One-piece technique: <b>if each independent draw holds the wanted piece with chance f, the chance of catching it at least once in n draws is one less one less f to the n, and the draws needed for chance P are the log of one less P over the log of one less f, about one over f times the log of one over one less P when f is small.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·stat8.3.1</span><span class="ph understand">understand</span>How many independent draws are needed for a set chance of catching a piece that each draw holds with a small chance, and why do as many draws as there are pieces fall short?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17stat84">
+  <h2 class="sthead"><span class="stno">17stat84</span>Draws Needed to See Every Kind</h2>
+  <p data-pid="4671b9">Randy’s badge machine gives one of 20 kinds at random, each equally likely. Seeing one given kind with chance 95% is footing 3 with f = 1/20. Seeing every kind is harder: each of the 20 must turn up.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one given kind, 95%">
+0.95^{\,n} \le 0.05 \iff n \ge 58.4 @@ 17stat83
+\htmlClass{new}{59 \text{ draws}} @@ about 20 ln 20
+  </pre>
+  <p data-pid="28d4da">The chance that some kind is missing is at most the sum of the chances that each one is: where two kinds are both missing, the sum counts that case twice. From here on, this is the <i>sum bound</i>. Making the sum at most 0.05 makes the chance of missing any kind at most 0.05.</p>
+  <pre class="lines" data-k="ember" data-label="this page: every kind, 95%">
+20 \times 0.95^{\,n} \le 0.05 @@ the sum bound
+n \ge \dfrac{\ln 0.0025}{\ln 0.95} \approx 116.8 @@ 
+\htmlClass{new}{117 \text{ draws}} @@ about 20 ln 400
+  </pre>
+  <p data-pid="73d250">Every-kind technique: <b>with N kinds equally likely, n draws miss a given kind with chance one less one over N to the n, and miss some kind with chance at most N times that; so about N times the log of N over the miss chance allowed is enough to see every kind, more than seeing one kind by about N times the log of N.</b> The last few kinds take most of the draws, since each new draw is mostly a kind already seen.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·stat8.4.1</span><span class="ph understand">understand</span>Why does seeing every one of many equally likely kinds take more draws than seeing one given kind, and how does the sum bound give enough draws?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17stat85">
+  <h2 class="sthead"><span class="stno">17stat85</span>Sorting Passes Multiply the Odds</h2>
+  <p data-pid="4e2b4a">Evita’s plant concentrates a rare ore mineral: one grain in 10,000 is the one wanted. Each pass through a sorter keeps 90% of the wanted grains and only 3% of the rest. From here on, a mix’s <i>odds</i> are wanted grains to unwanted ones, and a pass’s <i>sorting factor</i> is the share of wanted kept over the share of unwanted kept.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one pass">
+\text{odds after} = \text{odds before} \times \tfrac{0.90}{0.03} @@ each kind kept by its own share
+\text{sorting factor} = 30 @@ 
+  </pre>
+  <p data-pid="2e68f7">The share wanted cannot pass 1, so it cannot grow by a fixed factor; the odds can, and do, by the sorting factor every pass. Evita wants nine wanted grains to one unwanted.</p>
+  <pre class="lines" data-k="ember" data-label="this page: passes to nine to one">
+\tfrac{1}{9999} \times 30^{\,n} \ge 9 @@ 
+n \ge \dfrac{\ln(9 \times 9999)}{\ln 30} \approx 3.35 @@ 17h2
+\htmlClass{new}{4 \text{ passes: odds } 81 \text{ to } 1} @@ wanted kept: 0.9⁴ ≈ 66%
+  </pre>
+  <p data-pid="08dc29">Sorting technique: <b>a pass that keeps a share a of the wanted and b of the rest multiplies the odds by a over b, so the passes needed to take the odds from a start to a target are the log of target over start divided by the log of a over b; each pass also keeps only a of the wanted, so purity is bought with the share of wanted lost.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·stat8.5.1</span><span class="ph understand">understand</span>Why do repeated sorting passes multiply the odds and not the share of what is wanted, and what does each extra pass cost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17stat86">
+  <h2 class="sthead"><span class="stno">17stat86</span>Moves to Watch Out For</h2>
+  <p data-pid="93d06e">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{one send in ten dropped: still } \log_2 \text{ rounds}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; each round multiplies by one plus the landing share, not 2 (17stat81)
+\text{crossing three rounds later: a third of the start}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; each round is a factor, so three rounds are a factor of eight with perfect doubling (17stat82)
+\text{as many scans as stretches: the weld is sure}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; every scan can miss it; that many scans miss it about 37% of the time (17stat83)
+\text{every kind takes } N \text{ times one kind’s draws}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; every kind takes about N ln N more than one kind, not a multiple (17stat84)
+\text{each pass multiplies the share wanted by } 30\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the odds multiply; the share cannot pass 1 (17stat85)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·stat8.6.1</span><span class="ph understand">understand</span>Which move above trusts as many draws as there are pieces to catch a given one for certain, and what chance of missing does that leave?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·stat8.7.1</span><span class="tagq">do</span>Choose a cover share and a chance of catching that you want, find the draws by the exact log and by the quick rule, and say how far apart the two are.</div>
+  <div class="chq"><span class="chid">17·stat8.7.2</span><span class="tagq">make</span>Make up a sorter that keeps most of the wanted and a little of the rest, and find the number of passes that keeps the most wanted grains while reaching a purity you choose.</div>
+  <div class="chq"><span class="chid">17·stat8.7.3</span><span class="tagq">converse</span>A crossing round later by one means a start smaller by one plus the landing share. Decide whether two files that cross on the same round must have started on the same number of machines, and give a reason or a case where it fails.</div>
+  <div class="chq"><span class="chid">17·stat8.7.4</span><span class="tagq">edge</span>Say what the draws needed for a set chance become as the cover share grows towards one, and as the chance wanted grows towards certainty.</div>
+  <div class="chq"><span class="chid">17·stat8.7.5</span><span class="tagq">open</span>The sum bound overcounts the cases where two or more kinds are missing. Say how you would find out how much it overcounts for many kinds, and whether the extra draws it asks for matter.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17meas2.html">← 17·meas2 · how do you read a reading on a log scale?</a><a href="r17bio7.html">17·bio7 · how do you compare two piles of reads? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="f59a4d">Copies multiplying each round is <b>exponential growth</b>; machines passing an update to random partners run a <b>gossip protocol</b>, and the landing share is the protocol’s <b>efficiency</b>. Reading a start from the round a growing count crosses a fixed bar is the <b>threshold method</b>, and the line of crossing rounds against the log of the start is a <b>calibration curve</b>. The chance of at least one success in n independent tries is the complement of the <b>geometric distribution</b>’s tail; the sum bound is <b>Boole’s inequality</b>, or the <b>union bound</b>; seeing every kind is the <b>coupon collector’s problem</b>. In ore sorting the odds after a pass are the <b>grade</b> written as a ratio, the share of wanted kept is the <b>recovery</b>, and the sorting factor is the <b>enrichment ratio</b>; the sorters include <b>froth flotation</b> and <b>magnetic separation</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="243a7d">Abraham de Moivre posed a version of the coupon collector’s problem in De Mensura Sortis in 1712, and George Pólya gave its general form in 1930. George Boole stated his inequality in 1854. Froth flotation was patented for mineral ores in the first years of the 1900s. Alan Demers and colleagues at Xerox PARC described copying updates between database machines by random pairs in 1987.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

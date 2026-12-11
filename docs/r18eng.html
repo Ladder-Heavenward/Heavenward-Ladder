@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>18·eng · How Does a Drafter Draw Curves With Fixed Tools?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r18econ3.html">← 18·econ3 can a majority be steered anywhere?</a><a href="r18meas.html">next: 18·meas how does a machine know where it is? →</a></p>
+  <div class="tags"><span class="tag eng">18·eng · engineering</span></div>
+  <h1>How Does a Drafter Draw Curves With Fixed Tools?</h1>
+  <p data-pid="aff886">How does a drafter draw curves with fixed tools? Before screens, every line of a ship, a roof or a guitar neck was drawn by hand, and the shape had to be right because the tool made it right. This page takes the drawing office’s kit apart with rung 18’s coordinates: triangles that carry a ratio, a bevel and a gauge, a fixed angle sliding on two pins, linkages of parallelograms, a stick with two pegs that draws an ellipse, threads that outline a parabola, two arcs joined smoothly, a batten bent through measured points, a floor plan shrunk into a roof, and frets laid out by one projection.</p>
+  <p class="gesture" data-pid="c5fc81">Ask what the tool keeps fixed: a ratio, an angle, a direction, two distances, a tangent line. Write that in coordinates, and the curve the tool draws follows from it.</p>
+</header>
+
+<section class="class step" data-step="18eng1">
+  <h2 class="sthead"><span class="stno">18eng1</span>Similar Triangles Carry a Ratio</h2>
+  <p data-pid="b744b2">Randy shades the cut faces of a drawing with lines 2 millimetres apart. He holds a rule still, sets the long leg of a right triangle against it, and draws along the triangle’s longest side, three times its shortest. Each time he slides the triangle 6 millimetres along the rule, the next line falls 2 millimetres from the last.</p>
+  <p data-pid="2e7cbc">The slide and the gap make a small right triangle: its longest side is the slide along the rule, and its angle at the rule is the tool’s own angle there. So it is similar to the tool (18f7), and the gap is the slide times shortest over longest.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the gap from the slide">
+\tfrac{\text{gap}}{\text{slide}} = \tfrac{\text{shortest side}}{\text{longest side}} = \tfrac13 @@ similar triangles (18f7)
+\text{gap} = 6/3 = 2 \text{ mm} @@ 
+\htmlClass{new}{\text{slide } 0.3 \text{ mm off} \Rightarrow \text{gap } 0.1 \text{ mm off}} @@ the error shrinks by the same ratio
+  </pre>
+  <p data-pid="117cd7">Jean copies a map at two thirds of its size with a pair of crossed legs pinned where they cross, 9 centimetres from the points at one end and 6 from the points at the other. The angles at the pin are equal (18f6), and each pair of legs makes an isosceles triangle, so the two triangles have equal angles and are similar: every opening taken at the long end comes out two thirds as wide at the short end.</p>
+  <p data-pid="cb9e64">Ratio-tool technique: <b>a pair of similar triangles carries a ratio: set the ratio once in the tool, by its shape or by where its pin sits, and every length taken on one side comes out scaled by it on the other, errors included.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·eng.1.1</span><span class="ph understand">understand</span>How does a tool built on similar triangles turn one length into another at a fixed ratio, and what happens to an error in setting it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18eng2">
+  <h2 class="sthead"><span class="stno">18eng2</span>Copying an Angle, and Finding a Radius</h2>
+  <p data-pid="222b49">Sarah is fitting a shelf to a wall that leans. She sets a sliding bevel, a straight stock with a blade that locks at any angle, against the wall and the floor, locks it, and carries it to the board. The locked bevel is rigid, and a rigid move keeps every opening (18f2), so the angle marked on the board is the angle at the wall.</p>
+  <p data-pid="ad9c4b">Then she must match the curved front of an old shelf. A radius gauge is a set of thin leaves, each cut to a circle of one radius; the leaf that sits on the curve with no light showing names the radius. With no gauge, she measures a chord across the curve and the height of the curve above the chord’s middle. The centre is on the chord’s perpendicular bisector (18d2), at r − h from the chord.</p>
+  <pre class="lines" data-k="ember" data-label="this page: chord 60 cm, height 5 cm">
+(r - h)^2 + (c/2)^2 = r^2 @@ centre, chord’s middle and one end (18a4)
+r = \tfrac{(c/2)^2 + h^2}{2h} @@ solve for r
+\htmlClass{new}{r = \tfrac{900 + 25}{10} = 92.5 \text{ cm}} @@ 
+  </pre>
+  <p data-pid="754325">Chord-and-height technique: <b>the radius of a circular curve is the square of half a chord plus the square of the curve’s height above the chord’s middle, all over twice that height.</b> On a flat curve the height is small and sits below the line, so a small slip in measuring it moves the radius a long way.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·eng.2.1</span><span class="ph understand">understand</span>How does a locked bevel copy an angle, and how is the radius of a curve found from a chord and its height?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18eng3">
+  <h2 class="sthead"><span class="stno">18eng3</span>A Fixed Angle Sliding on Two Pins</h2>
+  <p data-pid="d5055b">Mike must draw an arc through three marks on a long board, so flat that its centre lies metres off the bench. He hinges two straight arms at the angle the three marks make at the middle mark, puts pins at the two end marks, and slides the arms so each keeps touching its pin. The hinge traces the arc.</p>
+  <p data-pid="6b67dd">Why the hinge stays on one circle: let the pins be A and B, the hinge X, and O the centre of the circle through A, B and X (18d3). The triangles OAX and OBX are isosceles, so their base angles are equal (18f5), and their angle sums (18f6) give the angle at O.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the angle at the centre is twice the angle at the hinge">
+\angle OXA = \angle OAX = \alpha,\ \ \angle OXB = \angle OBX = \beta @@ isosceles
+\angle AOX = 180^\circ - 2\alpha,\ \ \angle BOX = 180^\circ - 2\beta @@ angle sums (18f6)
+\htmlClass{new}{\angle AOB = 2\alpha + 2\beta = 2\,\angle AXB} @@ the angles round O make 360°
+  </pre>
+  <p data-pid="c92db9">So every hinge position puts the centre at a point of AB’s perpendicular bisector (18d2) that sees A and B at twice the hinge angle, and only one point of that line on the hinge’s side does: every hinge position is on one circle. For a wide hinge angle, as on a flat arc, O falls on the far side of AB and a difference takes the place of the sum. Fixed-angle technique: <b>a vertex whose two arms keep touching two fixed pins, at a fixed angle, moves on one circle through the pins; and an edge fixed to the vertex at a fixed angle to one arm always passes through one fixed point of that circle.</b></p>
+  <p data-pid="a02ac4">The second half is the same step again: the edge meets the circle at a point V with the angle AXV fixed, so the chord AV has a fixed angle at O, and V never moves. A drafter puts a third edge on the hinge and rules lines that all pass through V, even when V, the far-off point of a perspective drawing, lies off the board.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·eng.3.1</span><span class="ph understand">understand</span>Why does the vertex of a fixed angle sliding against two pins trace a circle, and how does that let a tool rule lines through a point off the board?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18eng4">
+  <h2 class="sthead"><span class="stno">18eng4</span>Parallelograms That Keep a Direction</h2>
+  <p data-pid="04525c">Claire’s drafting board carries a ruler head on an arm of two parallelograms of rods pinned at their corners: the first hinged to the board’s edge, the second hinged to the first’s far side, and the head on the second’s far side. Wherever she pushes the head, its rulers point the same way, so every line she draws with them is parallel to the last.</p>
+  <p data-pid="3ad054">A frame of four rods whose opposite rods are equal stays a parallelogram however its corners swing: a diagonal splits it into two triangles with three sides equal in pairs (18f5), so the alternate angles that make opposite sides parallel stay equal (18f6).</p>
+  <pre class="lines" data-k="ember" data-label="this page: one parallelogram ABCD, with A and B fixed">
+D - C = A - B @@ opposite sides as displacements (18f6)
+D^{\prime} - C^{\prime} = A - B @@ after any swing, still a parallelogram
+\htmlClass{new}{\text{the far side keeps its direction and length}} @@ it can only slide
+  </pre>
+  <p data-pid="c19dec">Linkage technique: <b>in a chain of parallelograms with one side fixed, the far side of each keeps its direction and length wherever the joints swing, so a ruler on the last keeps its direction, and a pen on it copies the displacement of a pen at the start.</b> A copying desk uses the second half: a second pen, joined to the writer’s by parallelograms, moves exactly as the first and writes a copy of every letter. The ink itself is laid by a ruling pen, two steel blades whose gap, set by a screw, fixes the line’s width.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·eng.4.1</span><span class="ph understand">understand</span>Why does the far side of a parallelogram linkage keep its direction, and what two drawing jobs does that do?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18eng5">
+  <h2 class="sthead"><span class="stno">18eng5</span>Two Pegs in Crossed Slots</h2>
+  <p data-pid="9bd0a4">Joy wants an oval tabletop 120 by 80 centimetres. She cuts two straight slots crossing at right angles, and a stick with two pegs 20 centimetres apart, one peg in each slot. A pencil sits on the stick 40 centimetres beyond the peg in the across slot, so 60 from the other peg. As she swings the stick with the pegs in their slots, the pencil draws the oval.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the pencil’s place, slots on the axes">
+A = (u, 0),\ B = (0, v),\ u^2 + v^2 = (a - b)^2 @@ pegs a − b apart (18a2)
+P = B + \tfrac{a}{a - b}(A - B) @@ a from B, through A (18a5)
+P = \big(\tfrac{a\,u}{a - b},\ -\tfrac{b\,v}{a - b}\big) @@ 
+\htmlClass{new}{\tfrac{x^2}{a^2} + \tfrac{y^2}{b^2} = \tfrac{u^2 + v^2}{(a - b)^2} = 1} @@ the ellipse of 18e2
+  </pre>
+  <p data-pid="62b24e">Pegs-in-slots technique: <b>a stick with two pegs sliding in two slots that cross at right angles, and a pencil on the stick at distance a from one peg and b from the other, beyond it, draws the ellipse with half-axes a and b centred where the slots cross.</b> For Joy’s table a = 60 and b = 40. It is the same ellipse as two pins and a loop of string, with no string to stretch; a pencil between the pegs, a from one and b from the other, draws an ellipse too, by the same steps.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·eng.5.1</span><span class="ph understand">understand</span>Why does a pencil on a stick whose two pegs slide in crossed slots draw an ellipse, and what sets its half-axes?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18eng6">
+  <h2 class="sthead"><span class="stno">18eng6</span>Straight Threads That Make a Curve</h2>
+  <p data-pid="562a80">Evita hammers ten nails, evenly spaced, along each of two edges of a board that meet at a corner, and runs a thread from the k-th nail on one edge to the (10 − k)-th on the other, for every k. The threads are straight, yet a curve appears where they crowd. Put the corner at the origin and the nails at whole numbers on the axes, and write n for the number of nails on an edge.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the thread from (k, 0) to (0, m), with k + m = n">
+T = \big(\tfrac{k^2}{n},\ \tfrac{m^2}{n}\big) @@ on the thread: k/n + m/n = 1
+X = T + t\,(k,\ -m) @@ the thread, through T
+x - y = (k - m) + tn @@ since k + m = n
+x + y = \tfrac{k^2 + m^2}{n} + t\,(k - m) @@ 
+\htmlClass{new}{(x - y)^2 - 2n(x + y) + n^2 = t^2 n^2} @@ the rest cancels
+  </pre>
+  <p data-pid="e20987">So each thread meets the curve (x − y)² − 2n(x + y) + n² = 0 only at T, with a double root there: it touches the curve at T (18h4). Turned an eighth of a turn, with u = (x + y)/√2 and v = (x − y)/√2, the curve is 2v² − 2√2 nu + n² = 0, a parabola (18h3).</p>
+  <p data-pid="aa0e58">Thread technique: <b>threads joining the k-th of n evenly spaced pins on one edge to the (n − k)-th on the other all touch one parabola, which touches the two edges at their last pins.</b> Pins round a circle, with pin k joined to pin 2k, crowd into a heart-shaped curve instead; proving that needs the turning functions of rung 21.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·eng.6.1</span><span class="ph understand">understand</span>Why do straight threads between evenly spaced pins on two edges outline a parabola, and how is the touching shown?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18eng7">
+  <h2 class="sthead"><span class="stno">18eng7</span>Two Arcs That Meet Smoothly</h2>
+  <p data-pid="e27ec3">Terry sets up a cutting machine whose head moves only along straight lines and circular arcs. A cut must leave (0, 0) heading along the x-axis and arrive at (4, 2) heading the same way. No single arc does it; two arcs meeting at a point where they share a tangent line do.</p>
+  <p data-pid="a8a531">From here on, a <i>joined pair</i> is two circular arcs that meet at a point J where they share a tangent line. Take J = (2, 1). The first arc’s centre lies on the line through (0, 0) at right angles to the start direction, since a tangent stands at right angles to its radius (18·cb13.2), and on the perpendicular bisector of the segment to J (18d2); the second arc’s centre the same way from (4, 2).</p>
+  <pre class="lines" data-k="ember" data-label="this page: J = (2, 1)">
+O_1 = (0, r):\ 2^2 + (1 - r)^2 = r^2,\ r = 2.5 @@ first centre
+O_2 = (4, 2 - s):\ 2^2 + (1 - s)^2 = s^2,\ s = 2.5 @@ second centre
+J - O_1 = (2, -1.5) = O_2 - J @@ the same direction
+\htmlClass{new}{O_1,\ J,\ O_2 \text{ on one line}} @@ so the tangents at J agree
+  </pre>
+  <p data-pid="f897a9">Joined-pair technique: <b>two arcs meet smoothly at J exactly when J and the two centres lie on one line, since each tangent at J stands at right angles to its radius; each centre is where the line at right angles to its end direction meets the perpendicular bisector of that end and J.</b> A machine cuts a smooth curve as a chain of such pairs, because a pair can match any two end points with any two end directions.</p>
+  <p data-pid="8b5c77">Not every choice of J gives a joined pair; the meeting points that work lie on one circle through the two ends, and choosing the best of them is rung 21’s work.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·eng.7.1</span><span class="ph understand">understand</span>When do two circular arcs join smoothly, and how is each arc’s centre found from its end, its direction and the meeting point?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18eng8">
+  <h2 class="sthead"><span class="stno">18eng8</span>A Batten Through the Offsets</h2>
+  <p data-pid="1a23b8">Jean is building a boat from a table of offsets: at evenly spaced stations along the hull, the half-width of the hull at each height. In a large shed she draws the lines full size: she marks each offset, bends a thin wooden batten through the marks, holds it with weights, and draws along it. Here are the offsets at one height.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>station</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
+    <tr><th>half-width</th><td>0.0</td><td>1.6</td><td>2.8</td><td>3.6</td><td>3.9</td><td>3.7</td><td>3.0</td></tr>
+    <tr><th>change</th><td></td><td>1.6</td><td>1.2</td><td>0.8</td><td>0.3</td><td>−0.2</td><td>−0.7</td></tr>
+    <tr><th>change of change</th><td></td><td></td><td>−0.4</td><td>−0.4</td><td>−0.5</td><td>−0.5</td><td>−0.5</td></tr>
+  </table></div>
+  <p data-pid="86d60a">From here on, a curve through marks is <i>fair</i> when the change of its change, from one gap to the next, moves steadily, with no jump and no sign that flips and flips back. A 3.6 misread as 3.3 shows at once: the changes become 1.6, 1.2, 0.5, 0.6, and the change of change jumps from −0.7 to +0.1. The batten will not pass through that mark without a visible bump.</p>
+  <p data-pid="0deb67">Every point of the hull shows in three drawings: from above as (station, half-width), from the end as (half-width, height), and from the side as (station, height), the three pairs of a point in space (18a7). A half-width read off one drawing must match the same one read off another.</p>
+  <p data-pid="84cb3a">Fairing technique: <b>draw each line through its offsets with a bent batten, check that its change of change moves steadily, and check that every point agrees in all three views; where they disagree, correct the offset, not the batten.</b> The batten bends as little as it can between its weights; 13·comp2’s smooth curves, cubic pieces joined with matching slope, are the drawing office’s copy of the same idea.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·eng.8.1</span><span class="ph understand">understand</span>How does a drafter check that a curve through measured offsets is fair, and why is every point checked in three views?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18eng9">
+  <h2 class="sthead"><span class="stno">18eng9</span>From a Floor Plan to a Roof</h2>
+  <p data-pid="ff0deb">Mike is roofing a house 10 metres by 6 with the same pitch on all four sides. Picture every wall line moving inward at one speed, staying parallel to itself. Each corner moves along the bisector of its angle, since a moving corner stays equally far from its two wall lines (18d5). Where the shrinking plan has passed at time t, the roof stands at t times the pitch.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the 10 by 6 plan">
+(0, 0) \to (t, t),\ \ (10, 0) \to (10 - t, t) @@ corners along the bisectors
+t = 3:\ (0, 0),\ (0, 6) \text{ meet at } (3, 3) @@ one short end has shrunk to a point
+t = 3:\ (10, 0),\ (10, 6) \text{ meet at } (7, 3) @@ and the other
+\htmlClass{new}{\text{ridge from } (3, 3) \text{ to } (7, 3),\ \text{length } 4} @@ the long sides meet along it
+  </pre>
+  <p data-pid="828f00">The four corner paths are the hips, where two roof faces meet over a corner, and the segment where the long sides meet is the ridge. From here on, the <i>shrink lines</i> of a plan are the paths its corners trace as its edges move in at one speed, until the plan is gone.</p>
+  <p data-pid="61ad75">Shrink-line technique: <b>move every edge of a plan inward at one speed; each corner travels along the bisector of its angle, and when an edge shrinks to nothing its two neighbours meet and a new corner travels on; the paths traced are the hips and ridges of a roof of one pitch over the plan.</b> On a plan with an inward corner, as in an L-shaped house, that corner’s path is a valley, and a moving corner can strike an edge and split the plan in two.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·eng.9.1</span><span class="ph understand">understand</span>How do the shrink lines of a floor plan give the hips and ridges of a roof of one pitch, and what happens when an edge shrinks to nothing?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18eng10">
+  <h2 class="sthead"><span class="stno">18eng10</span>Frets by One Projection</h2>
+  <p data-pid="3b599e">Randy is making a guitar neck. Equal steps need fret k to leave the fraction 2<sup>−k/12</sup> of the string vibrating (17g), so that twelve frets halve it. With no table of powers, a drafter can lay the frets out with a straightedge alone.</p>
+  <p data-pid="9c9161">Mark 0, 1, …, 12 evenly along the x-axis from Q = (0, 0), and lay the string along the y-axis from Q. Project each mark from the point O = (−29, 29): the line from O through mark k meets the string at a height y<sub>k</sub>. Put the bridge at twice y<sub>12</sub>, so that fret 12 halves the string.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the projection">
+O + t\big((k, 0) - O\big),\ x = 0 \Rightarrow t = \tfrac{29}{29 + k} @@ where the line crosses the string
+y_k = 29(1 - t) = \tfrac{29k}{29 + k} @@ the fret’s place
+\text{bridge at } 2y_{12} = \tfrac{696}{41} @@ fret 12 halves the string
+\htmlClass{new}{1 - \tfrac{y_k}{2y_{12}} = \tfrac{696 - 17k}{696 + 24k}} @@ the string left vibrating
+  </pre>
+  <p data-pid="207e64">From here on, a <i>cent</i> is a hundredth of an equal step: two string lengths differ by 1200 times the base-two log of their ratio, in cents (17g4).</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>fret</th><th>projected</th><th>equal step</th><th>cents off</th></tr>
+    <tr><th>1</th><td>0.9431</td><td>0.9439</td><td>−1.5</td></tr>
+    <tr><th>3</th><td>0.8398</td><td>0.8409</td><td>−2.2</td></tr>
+    <tr><th>6</th><td>0.7071</td><td>0.7071</td><td>0.1</td></tr>
+    <tr><th>9</th><td>0.5954</td><td>0.5946</td><td>2.3</td></tr>
+    <tr><th>11</th><td>0.5302</td><td>0.5297</td><td>1.6</td></tr>
+  </table></div>
+  <p data-pid="54ec1e">Projection-fret technique: <b>projecting evenly spaced marks from one point onto a line puts them at a fraction of the form (p + qk)/(r + sk) of the mark number k; with the ends fixed and the point placed well, the frets stay within a few cents of equal steps.</b> Here the worst fret is off by less than two and a half cents.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·eng.10.1</span><span class="ph understand">understand</span>How does projecting evenly spaced marks from one point lay out frets, and how is its error against equal steps measured?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18eng11">
+  <h2 class="sthead"><span class="stno">18eng11</span>Moves to Watch Out For</h2>
+  <p data-pid="4db214">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{gap} = \text{slide}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the gap is the slide times the tool’s shortest side over its longest (18eng1)
+r = c^2/(2h)\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the radius is the square of half the chord plus the square of the height, over twice the height (18eng2)
+\text{a fixed hinge angle draws a straight line}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a fixed angle against two pins keeps its vertex on one circle (18eng3)
+\text{the pencil’s path is a circle}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; with distances a and b from the pegs it is the ellipse with half-axes a and b (18eng5)
+\text{fair the batten, then fix the offsets}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; a bump shows a bad offset; correct the offset, then the batten runs fair (18eng8)
+\text{evenly spaced frets}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; equal steps shrink the string by one ratio each fret, so the frets close up toward the bridge (18eng10)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·eng.11.1</span><span class="ph understand">understand</span>Which move above mistakes a curve that a fixed tool draws for a simpler one, and what does the tool really keep fixed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">18·eng.12.1</span><span class="tagq">do</span>Choose a curve of your own, a circle, an ellipse or a parabola, and name a fixed tool from this page that draws it. Say in coordinates what the tool keeps fixed and why the curve follows.</div>
+  <div class="chq"><span class="chid">18·eng.12.2</span><span class="tagq">make</span>Make a joined pair of arcs between two ends of your own choosing with given directions, finding both centres and checking that they line up with the meeting point.</div>
+  <div class="chq"><span class="chid">18·eng.12.3</span><span class="tagq">converse</span>Every point on an arc through two pins sees the pins at the same angle. Decide whether every point that sees two pins at a given angle must lie on one arc, and give a reason.</div>
+  <div class="chq"><span class="chid">18·eng.12.4</span><span class="tagq">edge</span>In a stick with two pegs in crossed slots, the pencil is placed exactly at one peg. Say what curve it draws, and what the ellipse technique gives with one half-axis zero.</div>
+  <div class="chq"><span class="chid">18·eng.12.5</span><span class="tagq">open</span>A projection from one point gives a fraction of a fixed form, and equal steps need a power. Say how you would search for the point that keeps the worst fret closest, and what you would measure to know you had found it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r18econ3.html">← 18·econ3 · can a majority be steered anywhere?</a><a href="r18meas.html">18·meas · how does a machine know where it is? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="cdef89">The scale triangle and its rule are <b>Marquois scales</b>; the crossed legs are a <b>reduction compass</b> or <b>proportional dividers</b>. The sliding bevel is a <b>sliding T bevel</b>, the leaves a <b>radius gauge</b> or <b>fillet gauge</b>, and the height above a chord the <b>sagitta</b>. The hinge on two pins drawing a flat arc is a <b>cyclograph</b>, and with the third edge ruling to a far point a <b>centrolinead</b>; the property behind both is the <b>inscribed angle</b>, or the angle in the same segment. The arm of parallelograms is a <b>drafting machine</b>, the copying desk a <b>polygraph</b>, and the blade pen a <b>ruling pen</b>. The stick with two pegs is the <b>trammel of Archimedes</b>, or <b>ellipsograph</b>. Threads between pins are <b>string art</b> or <b>curve stitching</b>; the curve the threads touch is their <b>envelope</b>, and the heart-shaped one is a <b>cardioid</b>. A joined pair is a <b>biarc</b>, and cutting along arcs is <b>circular interpolation</b>. Drawing a hull full size from offsets is <b>lofting</b>, the table a <b>table of offsets</b>, the weighted batten a <b>flat spline</b> held by <b>ducks</b>, and the three drawings the <b>half-breadth plan</b>, <b>body plan</b> and <b>sheer plan</b>. The shrink lines are the <b>straight skeleton</b>, and the roof a <b>hip roof</b>. The fret projection is <b>Strähle’s construction</b>, equal steps are <b>equal temperament</b>, and the cent is the <b>cent</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="9f07bc">Marquois scales take their name from Thomas Marquois, an eighteenth-century teacher in England. The polygraph was patented by John Isaac Hawkins in 1803, and Thomas Jefferson used one for his letters from 1804. Peter Nicholson described the centrolinead in the early 1800s. The trammel bears Archimedes’ name, though its origin is uncertain. Mary Everest Boole taught curve stitching to children late in the nineteenth century. Biarcs were studied for computer drawing by K. M. Bolton in 1975. Shipwrights lofted hulls from offsets for centuries, and aircraft makers took up lofting in the 1930s and 1940s. The straight skeleton was defined for computing by Oswin Aichholzer, Franz Aurenhammer and others in 1995, though roof builders had long drawn it. Daniel Strähle published his fret construction in Sweden in 1743, and J. Murray Barbour measured its error in 1957.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

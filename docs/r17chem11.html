@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·chem11 · How Much Can a Membrane Let Through?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17chem10.html">← 17·chem10 why must a new crystal or drop grow past a size before it lasts?</a><a href="r17chem12.html">next: 17·chem12 how do pressure and heat move a boiling point? →</a></p>
+  <div class="tags"><span class="tag chem">17·chem11 · chemistry</span></div>
+  <h1>How Much Can a Membrane Let Through?</h1>
+  <p data-pid="c1cfa6">How much can a membrane let through? Where a river meets the sea, fresh water would pass through a membrane into the salt water with a push of about 26 atmospheres (15chem5), and that push can turn a turbine. A dairy washes sugar out of whey through a membrane that holds the protein back. A hot metal foil lets hydrogen through and nothing else. In each, the flow goes as a driving difference over a resistance. This page finds the back-pressure that draws most power from salt meeting fresh water, finishes 15chem4’s gas work with 17a’s ln to find the most there is, adds a voltage to see how high a sodium-driven carrier can pile up sugar, washes a salt out exponentially (17f), scores a feed water by how fast it clogs a test filter, and splits gases with palladium, membranes, beds and cold.</p>
+  <p class="gesture" data-pid="c1946d">Write the flow through a square metre as a permeability times the driving difference: a pressure, a crowding measured by RT ln of a ratio, a voltage, or a difference of square roots. Where the driving difference is used up as the flow runs, the result is exponential; where power is flow times push, it is a parabola with its top at half.</p>
+</header>
+
+<section class="class step" data-step="17chem111">
+  <h2 class="sthead"><span class="stno">17chem111</span>Power From Fresh Water Meeting Salt</h2>
+  <p data-pid="56b804">A plant at a river mouth pumps river water along one side of a membrane and seawater along the other. Water crosses into the seawater, which is held at a pressure ΔP, and the swollen, pressed stream drives a turbine. The osmotic push of seawater over river water, Δπ, is about 26 bar (15chem5).</p>
+  <p data-pid="4ab461">Water crosses at a rate in proportion to the push left over, Δπ − ΔP. From here on, a membrane’s <i>water pass</i> A is the volume crossing a square metre each hour for each bar left over. The power is the flow times the pressure it is raised to.</p>
+  <pre class="lines" data-k="ember" data-label="this page: power per square metre">
+W = A(\Delta\pi - \Delta P)\,\Delta P @@ zero at both ends
+W^{\prime} = A(\Delta\pi - 2\Delta P) = 0 @@ zero slope (14a)
+\htmlClass{new}{\Delta P = \tfrac{\Delta\pi}{2},\ \ W_{\max} = \tfrac{A\,\Delta\pi^2}{4}} @@ the top of a parabola
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: A = 1 litre per m² per hour per bar">
+\Delta P = 13\ \text{bar}:\ 13\ \text{L per m}^2\text{ per hour} @@ half of 26
+\tfrac{0.013\ \text{m}^3}{3600\ \text{s}} \times 1\,300\,000\ \text{Pa} @@ flow times pressure
+\htmlClass{new}{\approx 4.7\ \text{W per m}^2} @@ a megawatt needs about 210,000 m²
+  </pre>
+  <p data-pid="799182">Back-pressure technique: <b>power drawn from a membrane flow is the flow, in proportion to the driving push less the back-pressure, times the back-pressure; it is greatest when the back-pressure is half the push, and then it is the permeability times the push squared over four.</b> Two cousins: salt ions crossing membranes that pass only one sign of charge give a voltage directly, with no turbine; and a strong solution can pull water out of a weaker one with no pressure at all, to concentrate it, which gives no power. A plant also passes the outgoing pressure to the incoming seawater through a pressure exchanger, so as not to waste it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·chem11.1.1</span><span class="ph understand">understand</span>Why is the power from a membrane flow greatest at half the driving push, and what is it there?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17chem112">
+  <h2 class="sthead"><span class="stno">17chem112</span>The Most That Mixing Can Give</h2>
+  <p data-pid="04b7fe">How much is in a litre of river water reaching the sea at all? The sea is so large that its osmotic push hardly changes as the litre joins it. Pushing a litre of water into it against 26 bar is a box under a pressure curve (15chem4).</p>
+  <pre class="lines" data-k="ember" data-label="this page: one litre into the open sea">
+2\,600\,000\ \text{Pa} \times 0.001\ \text{m}^3 = 2600\ \text{J} @@ push times volume
+\htmlClass{new}{\tfrac{2600\ \text{J}}{1\ \text{kg} \times 9.8} \approx 265\ \text{m}} @@ as if the litre fell from a dam that high
+  </pre>
+  <p data-pid="d2763e">A tank of seawater taking in fresh water is different: as it swells, its salt thins and its push falls. The salt particles push like a gas, Π = nRT/V (15chem5). 15chem4 needed the area under nRT/V and could only squeeze it; ln has slope 1/x (17b), so 16c finishes it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one litre of seawater taking in one litre">
+W = \int_{V_1}^{V_2} \tfrac{nRT}{V}\,dV = nRT \ln \tfrac{V_2}{V_1} @@ 17b, 16c, 17c
+nRT = \Pi_1 V_1 = 2600\ \text{J} @@ at the start
+\htmlClass{new}{W = 2600 \ln 2 \approx 1800\ \text{J}} @@ less than 2600: the push fell as it went
+  </pre>
+  <p data-pid="749e9a">A plant run at one back-pressure takes ΔP times the volume, and at the best ΔP that is half of Δπ times the volume: at most half the box. Mixing technique: <b>the most work fresh water can give in diluting a salt solution is the area under the osmotic push against volume, push times volume while the push holds steady, and nRT ln of the volume ratio for a dilute solution whose push falls as it swells; a single stage at a fixed back-pressure gets at most half of it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·chem11.2.1</span><span class="ph understand">understand</span>What is the most work fresh water can give in diluting a salt solution, and why does a single stage at one back-pressure get at most half?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17chem113">
+  <h2 class="sthead"><span class="stno">17chem113</span>A Carrier That Spends Sodium to Pile Up Sugar</h2>
+  <p data-pid="99ac55">The cells lining the gut take sugar in from digested food, even when the cell already holds far more sugar than the gut does. A carrier in their skin takes two sodium ions in with each sugar. Sodium is crowded outside and sparse inside, and the inside sits at about 0.07 V below the outside, so sodium ions are pulled in two ways.</p>
+  <p data-pid="3f9f35">A mole going from crowded to sparse gives RT ln of the crowding ratio, as footing 2’s gas work said. A mole of single charges is 96,500 C (7chem3), and crossing a voltage V gives 96,500V joules. The energies add, so the ratios they buy multiply (17c): the sugar can climb until its RT ln of inside over outside equals the energy of the two sodiums.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 37 °C, sodium 145 outside and 12 inside">
+RT = 8.314 \times 310 \approx 2577\ \text{J} @@ 
+RT \ln \tfrac{145}{12} \approx 2577 \times 2.49 \approx 6400\ \text{J} @@ the crowding
+96\,500 \times 0.07 \approx 6760\ \text{J} @@ the voltage
+\text{two sodiums: } 2 \times 13\,160 \approx 26\,300\ \text{J} @@ 
+\ln \tfrac{\text{sugar in}}{\text{sugar out}} \le \tfrac{26\,300}{2577} \approx 10.2 @@ 
+\htmlClass{new}{\text{ratio} \le e^{10.2} \approx 27\,000} @@ one sodium: e^5.1, about 165
+  </pre>
+  <p data-pid="33f559">Carrier technique: <b>a carrier that couples several ions to one molecule can pile that molecule up until RT ln of its ratio across the membrane equals the sum, over the ions, of RT ln of each ion’s crowding ratio plus its charge in moles times 96,500 times the voltage; each extra ion multiplies the ratio reached.</b> A carrier that takes one kind of molecule alone only lets it run down its own crowding; one that swaps two kinds in opposite directions spends one’s fall to push the other out.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·chem11.3.1</span><span class="ph understand">understand</span>How high a ratio can a carrier that couples ions to a molecule build, and why does each extra coupled ion multiply that ratio?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17chem114">
+  <h2 class="sthead"><span class="stno">17chem114</span>Washing a Salt Out at Constant Volume</h2>
+  <p data-pid="405c6c">Randy’s dairy makes a whey protein powder. The whey runs past a membrane whose pores hold the protein but pass water, milk sugar and salts. To wash the sugar out, he adds water to the tank exactly as fast as liquid leaves through the membrane, so the tank’s volume V₀ stays the same.</p>
+  <p data-pid="e405b3">From here on, a <i>tankful</i> N is the water added so far over V₀. The sugar leaves at its concentration in the tank, so its concentration falls at a rate in proportion to itself: proportional-slope (17f).</p>
+  <pre class="lines" data-k="ember" data-label="this page: continuous washing">
+\tfrac{dC}{dN} = -C @@ each bit of water carries out the tank’s own concentration
+C = C_0\,e^{-N} @@ proportional-slope (17f)
+\htmlClass{new}{99\% \text{ out: } N = \ln 100 \approx 4.6} @@ 17h
+  </pre>
+  <p data-pid="11dbfc">The other way is in batches: double the tank with water, then filter it back down. Each tankful halves the sugar, so 99% takes log₂ 100 ≈ 6.6 tankfuls. Washing continuously takes less water. If the membrane holds back part of the sugar, so that only a share s of the tank’s concentration passes, the wash is e<sup>−sN</sup> and slower.</p>
+  <p data-pid="ab0a0f">Wash technique: <b>topping up a tank as fast as it filters, so its volume stays the same, washes out a substance that passes freely as e to the minus the number of tankfuls added; one that passes only in part is washed as e to the minus that share times the tankfuls.</b> Pumping the feed along the membrane instead of straight at it sweeps the surface and keeps it open; membranes are graded by what they hold, from fine solids, to proteins, to sugars and the larger ions.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·chem11.4.1</span><span class="ph understand">understand</span>How does the amount left change as a tank is washed at constant volume, and why does washing continuously use less water than washing in batches?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17chem115">
+  <h2 class="sthead"><span class="stno">17chem115</span>How Fast a Test Filter Clogs</h2>
+  <p data-pid="dcd405">Terry runs a plant that makes drinking water from seawater by pushing it through membranes that hold back salt. Fine silt, living slime and salts that come out of solution as the water is concentrated all clog those membranes. Before the water reaches them, Terry tests it: he presses it through a fresh test filter at a fixed pressure and times how long 500 mL takes, at the start and again after fifteen minutes of running.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one test">
+t_{\text{start}} = 30\ \text{s},\ \ t_{\text{end}} = 50\ \text{s} @@ the filter has slowed
+1 - \tfrac{30}{50} = 0.4 @@ flow lost, as a share
+\htmlClass{new}{0.4 \times \tfrac{100}{15} \approx 2.7} @@ percent lost per minute
+  </pre>
+  <p data-pid="1e35c3">From here on, the <i>clog score</i> is that percent of flow lost per minute. Makers of salt-holding membranes ask for a score under about 3, and below 5 at the worst; a higher score means the feed needs better filtering first. Shaking the membrane, or sweeping it fast, slows the build-up.</p>
+  <p data-pid="3a698a">Clog technique: <b>score a feed by the share of a test filter’s flow lost over a fixed time at a fixed pressure, per minute, from the times to pass a fixed volume at the start and the end; the higher the score, the faster it will clog a membrane.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·chem11.5.1</span><span class="ph understand">understand</span>How is a feed water’s clog score found from a test filter, and what does a high score warn of?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17chem116">
+  <h2 class="sthead"><span class="stno">17chem116</span>When Water Breaks Into a Water-Shy Pore</h2>
+  <p data-pid="ecb29e">Jean tests a membrane for a still that makes fresh water from warm salt water: water vapour crosses its pores, but liquid must not. Its walls shed water, like 8cvl3’s tent cloth, and a round pore of radius r in a fully water-shy wall holds back a pressure of up to 2γ/r.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a pore of radius 0.1 µm">
+\tfrac{2 \times 0.072}{0.0000001} @@ γ = 0.072 N per metre
+\htmlClass{new}{= 1\,440\,000\ \text{Pa} \approx 14\ \text{bar}} @@ above this, water enters
+  </pre>
+  <p data-pid="abf4b9">Entry technique: <b>liquid enters a pore that sheds it once the pressure across it passes twice the surface pull over the pore’s radius; smaller pores, a stronger pull and walls that shed water better all raise that pressure.</b> Real membranes hold a few bar, because their widest pores are wider and their walls shed water less than fully; the factor for a wall that sheds water partly needs the angles of rung 21. Warm water pulls more weakly, so the entry pressure falls as the still runs hotter.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·chem11.6.1</span><span class="ph understand">understand</span>What sets the pressure at which a liquid enters a pore that sheds it, and why does a wider pore let it in sooner?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17chem117">
+  <h2 class="sthead"><span class="stno">17chem117</span>Hydrogen Through a Palladium Wall</h2>
+  <p data-pid="5a2cb4">Evita’s laboratory runs a fuel cell that needs very pure hydrogen. She makes it by passing methanol and steam over a hot catalyst, which gives hydrogen mixed with carbon dioxide and a little carbon monoxide, and then lets the mix flow past a thin, hot foil of palladium. Only hydrogen crosses.</p>
+  <p data-pid="fb102d">On the metal each hydrogen molecule splits into two atoms, and the atoms dissolve and wander through. Take as a physical premise that the atoms dissolved go as the square root of the hydrogen pressure. So the flow goes as the difference of the square roots on the two sides, over the wall’s thickness.</p>
+  <pre class="lines" data-k="ember" data-label="this page: feed and outlet pressures of hydrogen">
+J = \tfrac{k}{L}\big(\sqrt{p_{\text{feed}}} - \sqrt{p_{\text{out}}}\big) @@ k: the metal’s pass; L: thickness
+9 \text{ and } 1\ \text{bar}:\ 3 - 1 = 2 @@ 
+\text{twice the flow: } \sqrt{p_{\text{feed}}} = 5 @@ outlet kept at 1 bar
+\htmlClass{new}{p_{\text{feed}} = 25\ \text{bar, not } 18} @@ roots, not pressures, are what differ
+  </pre>
+  <p data-pid="73de4f">Root technique: <b>hydrogen crosses a metal wall at a rate in proportion to the difference of the square roots of its pressures on the two sides, over the thickness; the wall area for a wanted flow is that flow times the thickness over the metal’s pass times the difference of roots.</b> As the feed runs along the wall its hydrogen is used up; where its pressure falls to the outlet’s, the flow stops, so some hydrogen always leaves with the waste gas. Hydrogen is also made from methane and steam, and was once made by passing steam over hot iron.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·chem11.7.1</span><span class="ph understand">understand</span>Why does hydrogen’s flow through a metal wall go as a difference of square roots, and how is the wall sized for a wanted flow?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17chem118">
+  <h2 class="sthead"><span class="stno">17chem118</span>Air Split by Cold, by a Bed, or by a Membrane</h2>
+  <p data-pid="f191dd">Joy packs salad in nitrogen to keep it fresh, and needs a little, about 95% pure; a glassworks nearby needs more oxygen, 90% pure; a steelworks needs thousands of tonnes a day of very pure oxygen. The guide: a membrane for small flows of nitrogen; a bed of grains that grabs one gas under pressure and lets it go when the pressure drops, for middling flows; cold, which liquefies air and boils its parts off one by one, for the largest flows, the purest gases, and liquids.</p>
+  <p data-pid="dd677b">In Joy’s membrane, oxygen passes α times as easily as nitrogen, for the same difference of its own pressure. Air at a feed pressure φ times the outlet’s has oxygen share 0.21; the gas that passes has share y. Oxygen’s share times the outlet pressure can never pass its share times the feed pressure, so y is at most 0.21φ. Writing each gas’s flow as its pass times its pressure difference gives a quadratic in y, solved as usual.</p>
+  <pre class="lines" data-k="ember" data-label="this page: α = 5, the gas that passes">
+\tfrac{y}{1-y} = \tfrac{\alpha\,(0.21 - y/\varphi)}{0.79 - (1-y)/\varphi} @@ the two flows’ ratio
+\varphi = 2:\ y \approx 0.33 @@ held down by the pressure ratio
+\varphi = 10:\ y \approx 0.52 @@ 
+\htmlClass{new}{\varphi \to \infty:\ \tfrac{y}{1-y} = \tfrac{5 \times 0.21}{0.79},\ y \approx 0.57} @@ held down by α alone
+  </pre>
+  <p data-pid="ae4a54">Joy sells what stays behind: air robbed of oxygen, so rich in nitrogen. The steelworks’ liquefier compresses air, cools it back to room temperature, sends it through a long exchanger against the cold returning gas, and lets it out through a valve. Part comes out liquid. A balance of heat held (11chem) on the whole cold box gives the share: heat held coming in equals heat held going out. It is only above 0 because squeezed real air holds less heat than loose air at the same temperature, the molecules’ pull of 15chem3.</p>
+  <pre class="lines" data-k="ember" data-label="this page: heat held per kg, counted from liquid air at 1 bar">
+\text{in, 200 bar, warm: } 390\ \text{kJ} @@ from a table
+\text{out, 1 bar, warm: } 427\ \text{kJ};\ \ \text{liquid: } 0 @@ 
+390 = y \cdot 0 + (1 - y) \cdot 427 @@ heat held in = out
+\htmlClass{new}{y = \tfrac{427 - 390}{427} \approx 0.087} @@ about a twelfth comes out liquid
+  </pre>
+  <p data-pid="00e805">Air technique: <b>choose by scale and purity, a membrane for small flows, a pressure-swing bed for middling ones and cold for the largest and purest; a membrane’s permeate purity is set by its selectivity and the pressure ratio together, never above the feed share times the pressure ratio; a liquefier’s liquid share is the drop in heat held on squeezing over the heat held by the warm gas above the liquid.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·chem11.8.1</span><span class="ph understand">understand</span>What limits the purity of the gas that passes a membrane, and how does a balance of heat held give the share of air a liquefier turns to liquid?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17chem119">
+  <h2 class="sthead"><span class="stno">17chem119</span>Moves to Watch Out For</h2>
+  <p data-pid="3c8c46">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\Delta P = \Delta\pi \text{ gives the most power}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; at ΔP = Δπ no water crosses; the top is at half (17chem111)
+\text{batch washing: dilute, filter, repeat} @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but takes about 6.6 tankfuls for 99% against 4.6 (17chem114)
+\text{only sodium’s crowding limits the carrier}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the voltage adds a term as large as the crowding (17chem113)
+\text{two sodiums double the sugar ratio}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; energies add, so ratios multiply: the ratio is squared (17chem113)
+\text{twice the feed pressure, twice the hydrogen}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; flow goes as the difference of square roots (17chem117)
+\text{a more selective membrane, any purity}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the pressure ratio caps the purity whatever the selectivity (17chem118)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·chem11.9.1</span><span class="ph understand">understand</span>Which move above assumes that doubling the feed pressure doubles the flow through a metal wall, and what does the flow follow instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·chem11.10.1</span><span class="tagq">do</span>Choose a membrane’s water pass and an osmotic push of your own, and find the best back-pressure, the most power per square metre, and the area for a power you name.</div>
+  <div class="chq"><span class="chid">17·chem11.10.2</span><span class="tagq">make</span>Make a washing plan for a tank that must lose nearly all of one dissolved substance and keep most of another that the membrane holds back only in part, and say how many tankfuls it takes.</div>
+  <div class="chq"><span class="chid">17·chem11.10.3</span><span class="tagq">converse</span>A carrier piling a molecule up must be spending some ion’s fall. Decide whether a carrier spending an ion’s fall must pile its molecule up, and give a case that shows it.</div>
+  <div class="chq"><span class="chid">17·chem11.10.4</span><span class="tagq">edge</span>Say what a metal wall’s hydrogen flow does when the outlet pressure equals the feed pressure, and what happens when the outlet is higher.</div>
+  <div class="chq"><span class="chid">17·chem11.10.5</span><span class="tagq">open</span>The power from salt meeting fresh water is free of fuel, yet few plants run. Say what you would measure to decide whether a membrane good enough to pay its way could be made.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17chem10.html">← 17·chem10 · why must a new crystal or drop grow past a size before it lasts?</a><a href="r17chem12.html">17·chem12 · how do pressure and heat move a boiling point? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="93c4f2">Power from salt meeting fresh water is <b>osmotic power</b> or blue energy; with a turbine it is <b>pressure-retarded osmosis</b>, with charged membranes <b>reversed electrodialysis</b>, and pulling water with a strong solution and no pressure is <b>forward osmosis</b>. The water pass is the <b>water permeability coefficient</b> A, the push times volume the <b>Gibbs free energy of mixing</b>, and the pressure exchanger an <b>energy recovery device</b> such as the <b>dual work exchanger</b>. The two-sodium sugar carrier is a <b>cotransporter</b> (symporter), the sodium-glucose one SGLT1; one kind alone is a <b>uniporter</b>, a swap an <b>antiporter</b>; all are <b>mediated transport</b>. Washing at constant volume is <b>diafiltration</b>, a tankful a <b>diavolume</b>, and the share passed the <b>sieving coefficient</b>; sweeping the surface is <b>cross-flow filtration</b>, and by finer pores the grades are <b>microfiltration</b>, <b>ultrafiltration</b> and <b>nanofiltration</b>, with salt held by <b>reverse osmosis</b>, often on a <b>thin-film composite membrane</b>. Clogging is <b>membrane fouling</b>, salts coming out <b>membrane scaling</b>, the clog score the <b>silt density index</b> (SDI), and shaking a <b>vibratory shear-enhanced process</b>; reversing the charge of electrodialysis to clear scale is <b>electrodialysis reversal</b>. The entry pressure is the <b>liquid entry pressure</b>, for <b>membrane distillation</b>. The square-root rule is <b>Sieverts’ law</b>, in <b>hydrogen purification</b> by palladium membranes, with hydrogen from a <b>methanol reformer</b>, a <b>methane reformer</b> (steam reforming) or, earlier, the <b>Lane hydrogen producer</b>. Splitting air is <b>air separation</b>: by membranes, <b>membrane gas separation</b>; by beds, <b>pressure swing</b> or <b>vacuum swing adsorption</b>; by cold, a <b>cryogenic gas plant</b> making <b>liquid air</b> by the <b>liquefaction of gases</b>, here the <b>Hampson-Linde cycle</b>, which rests on the <b>Joule-Thomson effect</b>. α is the <b>selectivity</b> and φ the <b>pressure ratio</b>. Passing a liquid mix through a membrane as vapour is <b>pervaporation</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="615e0f">Richard Pattle proposed power from mixing river and sea water in 1954, and Sidney Loeb worked out pressure-retarded osmosis in the 1970s; a prototype plant ran at Tofte in Norway from 2009. Adolf Sieverts measured the square-root rule for hydrogen in metals around 1911, and Thomas Graham had found hydrogen passing through palladium in 1866. Carl von Linde and William Hampson patented air liquefiers in 1895. Robert Crane proposed coupled sodium and sugar transport in 1960. The silt density index is set out in ASTM D4189.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

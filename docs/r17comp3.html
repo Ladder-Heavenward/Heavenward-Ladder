@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·comp3 · How Does a Search Engine Rank Pages for Words?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17comp2.html">← 17·comp2 how well can you do without knowing what comes next?</a><a href="r17comp4.html">next: 17·comp4 can every repeating task meet its deadline? →</a></p>
+  <div class="tags"><span class="tag comp">17·comp3 · computing</span></div>
+  <h1>How Does a Search Engine Rank Pages for Words?</h1>
+  <p data-pid="a95d20">How does a search engine rank pages for words? It cannot read every page each time someone types a query. It counts instead: which pages hold which words, how often, and how rare each word is across all the pages. The same counts do more than rank. This page builds the list of pages for every word, weighs a word by the log of how rare it is (17c), moves a query toward the pages a reader picks, keeps the sentences that carry the most weight, reads a word in all its lines with rates per million (5j), guesses a word from the keys pressed and a language from its letter triples, and scores a text for ease of reading and for who wrote it.</p>
+  <p class="gesture" data-pid="9d9199">Count every word on every page, once, and keep the counts in lists. To rank, add up the query words’ counts, each scaled by the log of how rare the word is. To compare bodies of text of different sizes, turn counts into rates. To guess, rank what you see and compare it with ranked lists you stored before.</p>
+</header>
+
+<section class="class step" data-step="17comp31">
+  <h2 class="sthead"><span class="stno">17comp31</span>A List of Pages for Every Word</h2>
+  <p data-pid="6e0af4">Mike runs a small cooking site with eight pages. Page 1 is “lemon cake with lemon icing”, page 2 “chocolate cake”, page 3 “lemon tea”, page 4 “chocolate biscuits and tea”, page 5 “carrot cake and tea”, page 6 “lemon chicken”, page 7 “cake tins, cake stands and cake boxes” and page 8 “carrot soup”.</p>
+  <p data-pid="521136">Reading all eight pages for every query is slow, and a real site has millions. From here on, a word’s <i>page list</i> is the list, in order, of the pages that hold it. The site builds the lists once, by reading each page and adding its number to the list of every word on it.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>word</th><th>page list</th></tr>
+    <tr><th>cake</th><td>1, 2, 5, 7</td></tr>
+    <tr><th>carrot</th><td>5, 8</td></tr>
+    <tr><th>lemon</th><td>1, 3, 6</td></tr>
+    <tr><th>tea</th><td>3, 4, 5</td></tr>
+    <tr><th>chocolate</th><td>2, 4</td></tr>
+  </table></div>
+  <p data-pid="4690cd">For “carrot cake”, walk the two lists side by side: compare the front numbers, keep any number on both, and step past the smaller. 5 against 1: step cake on. 5 against 2, then 5 against 5: keep 5. Then 8 against 7, and cake runs out.</p>
+  <pre class="lines" data-k="ember" data-label="this page: carrot and cake">
+\{5, 8\} \cap \{1, 2, 5, 7\} = \{5\} @@ both words (2g)
+\{5, 8\} \cup \{1, 2, 5, 7\} @@ either word: five pages
+  </pre>
+  <p data-pid="c3fccb">Page-list technique: <b>for each word keep the ordered list of the pages that hold it, built once; to find the pages holding several words, walk their lists side by side, keeping a number found on all and stepping past the smallest, so the work grows with the lengths of the lists and not with the number of pages.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·comp3.1.1</span><span class="ph understand">understand</span>What does a word’s page list hold, and how are the lists of several words walked together to find the pages holding them all?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17comp32">
+  <h2 class="sthead"><span class="stno">17comp32</span>Weighing a Word by How Rare It Is</h2>
+  <p data-pid="776532">Now rank. Counting how often the query words appear puts page 7 high for “carrot cake”: it says cake three times. But cake is on half the pages, and carrot is on only two. A rare word says more about a page than a common one.</p>
+  <p data-pid="e97000">From here on, a word’s <i>rarity weight</i> is the log of all the pages over the pages holding it, ln(N/n) (17a, 17c), and a page’s <i>score</i> for a query is the sum, over the query words, of the word’s count on the page times its rarity weight. A word on every page has weight ln 1 = 0 and adds nothing.</p>
+  <pre class="lines" data-k="ember" data-label="this page: “carrot cake”, eight pages">
+\text{cake: } \ln \tfrac84 = \ln 2 \approx 0.69 @@ on four pages
+\text{carrot: } \ln \tfrac82 = \ln 4 \approx 1.39 @@ on two pages
+\text{page 5: } 1.39 + 0.69 = 2.08 @@ one of each
+\text{page 7: } 3 \times 0.69 = 2.08 @@ cake three times
+\text{page 8: } 1.39 @@ carrot only
+  </pre>
+  <p data-pid="a4e0c4">Pages 5 and 7 tie exactly, since ln 4 + ln 2 = 3 ln 2. The fix is to let the third mention of a word count for less than the first. Replace a count c by c(k + 1)/(c + k), with k about 1.2: a count of 1 stays 1, and more mentions climb toward k + 1 and never past it. Page 7’s cake now gives 3 × 2.2/4.2 ≈ 1.57, times 0.69, about 1.09, and page 5 ranks first. Search engines also scale a long page’s counts down by its length against the average.</p>
+  <p data-pid="d831fa">Rarity technique: <b>score a page for a query by adding, over the query words, the word’s count on the page, flattened so that extra mentions add less and less, times the log of all the pages over the pages holding the word.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·comp3.2.1</span><span class="ph understand">understand</span>Why is a word weighed by the log of how rare it is, and why should extra mentions of a word on one page add less and less?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17comp33">
+  <h2 class="sthead"><span class="stno">17comp33</span>Moving the Query Toward the Pages the Reader Picked</h2>
+  <p data-pid="7c8d9b">Joy searches Mike’s site for “carrot cake” and marks page 5 as what she wanted and page 7 as not. The site can use her marks to rewrite the query. Write each page as its list of weights, one per word: its count times the word’s rarity weight. Write the query the same way, with weight 1 on each word typed.</p>
+  <p data-pid="6f12e0">From here on, the <i>moved query</i> is the old query plus ¾ of the marked-good page’s weights, less ¼ of the marked-bad page’s weights, word by word, with any weight below 0 set to 0. With several marked pages, use the average of each kind.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>word</th><th>query</th><th>page 5</th><th>page 7</th><th>moved query</th></tr>
+    <tr><th>carrot</th><td>1</td><td>1.39</td><td>0</td><td>2.04</td></tr>
+    <tr><th>cake</th><td>1</td><td>0.69</td><td>2.08</td><td>1.00</td></tr>
+    <tr><th>tea</th><td>0</td><td>0.98</td><td>0</td><td>0.74</td></tr>
+    <tr><th>tins</th><td>0</td><td>0</td><td>2.08</td><td>0</td></tr>
+  </table></div>
+  <p data-pid="48755a">Carrot grew, cake held, and tea came in: a word Joy never typed but the page she liked holds. Score the pages again by adding, over the words, the query’s weight times the page’s weight, and pages with carrot or tea rise. Moving technique: <b>to use a reader’s marks, move each word’s weight in the query toward its average weight in the pages marked good and away from its average in the pages marked bad; words from the good pages enter the query.</b> Measuring how close two such lists point, as an angle, waits for rung 31.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·comp3.3.1</span><span class="ph understand">understand</span>How does a reader’s marking of good and bad pages change the weights of a query, and how can a word the reader never typed enter it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17comp34">
+  <h2 class="sthead"><span class="stno">17comp34</span>Keeping the Sentences That Carry the Most Weight</h2>
+  <p data-pid="740b52">Evita wants a two-sentence summary of a short news report. 1: “The town library reopens on Monday after a year of building work.” 2: “The new library has a reading room for children.” 3: “The weather on Monday should be fine.” 4: “The building work cost less than planned.” 5: “Children can join free at the desk.”</p>
+  <p data-pid="bba644">Leave out the little words such as “the” and “on”. From here on, a word’s <i>report weight</i> is the number of times it appears in the report, and a sentence’s score is the sum of the report weights of its words that appear at least twice. Library, Monday, building, work and children each appear twice.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>sentence</th><th>words that repeat</th><th>score</th><th>after sentence 1 is kept</th></tr>
+    <tr><th>1</th><td>library, Monday, building, work</td><td>8</td><td>kept</td></tr>
+    <tr><th>2</th><td>library, children</td><td>4</td><td>2</td></tr>
+    <tr><th>3</th><td>Monday</td><td>2</td><td>0</td></tr>
+    <tr><th>4</th><td>building, work</td><td>4</td><td>0</td></tr>
+    <tr><th>5</th><td>children</td><td>2</td><td>2</td></tr>
+  </table></div>
+  <p data-pid="37a38c">Sentence 1 scores highest. Sentences 2 and 4 tie, but once sentence 1 is kept, the words it covers count for nothing, and sentence 2 still has children. The summary is sentences 1 and 2, in the report’s order. Summary technique: <b>weigh each word by how often the text uses it, scaled by how rare it is elsewhere, score each sentence by the weights of its words, and keep the top few in their original order, discounting words the kept sentences already cover.</b></p>
+  <p data-pid="97ab32">Another way scores a sentence by how many other sentences share its words, and how high those sentences score in turn, worked out in rounds until the scores settle. Why the rounds settle needs rung 27’s vectors and rung 30’s chance.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·comp3.4.1</span><span class="ph understand">understand</span>How is a sentence scored for a summary, and why should words already covered by a kept sentence count for less?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17comp35">
+  <h2 class="sthead"><span class="stno">17comp35</span>Reading a Word in All Its Lines</h2>
+  <p data-pid="dcee50">Claire wants to know how the word “bank” is used. She has a fixed body of text of 2,000,000 words, gathered from newspapers and books. From here on, a <i>line list</i> is every line of the body holding the word, with the word lined up in the middle, sorted by the word to its right.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>to the left</th><th>word</th><th>to the right</th></tr>
+    <tr><td>opened a</td><td>bank</td><td>account last</td></tr>
+    <tr><td>paid into the</td><td>bank</td><td>account each</td></tr>
+    <tr><td>the next</td><td>bank</td><td>holiday falls</td></tr>
+    <tr><td>sat on the</td><td>bank</td><td>of the river</td></tr>
+    <tr><td>a steep</td><td>bank</td><td>of the stream</td></tr>
+    <tr><td>the central</td><td>bank</td><td>raised its</td></tr>
+  </table></div>
+  <p data-pid="0a1092">Sorted this way, the senses fall into runs: money where “account” follows, ground where “of the river” follows. The word turns up 300 times in all. Bodies come in different sizes, so counts are turned into rates (5j).</p>
+  <pre class="lines" data-k="ember" data-label="this page: rates per million">
+\tfrac{300}{2\,000\,000} \times 1\,000\,000 = 150 @@ per million words
+\tfrac{40}{500\,000} \times 1\,000\,000 = 80 @@ a body of children’s books
+\htmlClass{new}{150 > 80} @@ compare rates, not counts
+  </pre>
+  <p data-pid="23bd7e">Her partner counts: of the 300, “account” follows 60 times and “holiday” 25. Lines technique: <b>to learn how a word is used, pull every line holding it from a fixed body of text, sort the lines by the words beside it, read its senses and habitual partners off the runs, and compare bodies by rates per million words, never by raw counts.</b> A list of every word of the body ranked by count is its <i>frequency list</i>, from here on.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·comp3.5.1</span><span class="ph understand">understand</span>How does sorting the lines holding a word by its right-hand neighbour show the word’s senses, and why are counts turned into rates per million?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17comp36">
+  <h2 class="sthead"><span class="stno">17comp36</span>Guessing the Word From the Keys</h2>
+  <p data-pid="7ab204">On an old phone keypad each digit key carries letters: 2 abc, 3 def, 4 ghi, 5 jkl, 6 mno, 7 pqrs, 8 tuv, 9 wxyz. Typing on it with one press per letter, Jean presses 4, 6, 6, 3.</p>
+  <p data-pid="e51dc5">From here on, a word’s <i>key string</i> is the digits of its letters in order. Several words share 4663: good, home, gone, hood and hoof. The phone keeps a frequency list (footing 5) and offers the commonest word first; a second key brings the next.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>key string</th><th>words, commonest first</th></tr>
+    <tr><th>4663</th><td>good, home, gone, hood, hoof</td></tr>
+    <tr><th>843</th><td>the, tie, vie</td></tr>
+    <tr><th>2273</th><td>case, care, bare, acre</td></tr>
+  </table></div>
+  <p data-pid="333e3c">Each time Jean picks a word, the phone adds to its count, so her own habits climb the list. Key-string technique: <b>map each word of a frequency list to its key string, store the words of each string in order of count, offer the commonest for the string typed, and raise a word’s count each time it is picked.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·comp3.6.1</span><span class="ph understand">understand</span>How does a phone choose which word to offer for a string of key presses, and how does it learn a user’s habits?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17comp37">
+  <h2 class="sthead"><span class="stno">17comp37</span>Guessing the Language From Its Letter Triples</h2>
+  <p data-pid="038b0a">Randy has a short text and wants to know its language. For each language he has a stored list of its commonest letter triples, ranked, gathered from a large body of text. From here on, a text’s <i>triple ranking</i> is its letter triples sorted by how often they appear. The page uses lists of four.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>rank</th><th>English list</th><th>French list</th><th>the text</th></tr>
+    <tr><th>1</th><td>the</td><td>les</td><td>the</td></tr>
+    <tr><th>2</th><td>and</td><td>ent</td><td>and</td></tr>
+    <tr><th>3</th><td>ing</td><td>que</td><td>ion</td></tr>
+    <tr><th>4</th><td>ion</td><td>ion</td><td></td></tr>
+  </table></div>
+  <p data-pid="0a0958">For each triple in the text’s ranking, take how far its rank is from its rank in a stored list; a triple missing from the list costs 4, the length of the list. Add these up. The smallest total names the language.</p>
+  <pre class="lines" data-k="ember" data-label="this page: distance to each list">
+\text{English: } 0 + 0 + |3 - 4| = 1 @@ all three found
+\text{French: } 4 + 4 + |3 - 4| = 9 @@ two missing
+\htmlClass{new}{1 < 9:\ \text{English}} @@ the nearer list
+  </pre>
+  <p data-pid="903a05">Triple technique: <b>to guess a text’s language, rank its letter triples by count, and for each stored language add up how far each triple’s rank is from its rank in that language’s list, with a fixed cost for a missing triple; the language with the smallest total is the guess.</b> Real lists hold a few hundred triples, and a sentence or two is enough.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·comp3.7.1</span><span class="ph understand">understand</span>How is a text’s ranked list of letter triples compared with a stored list, and what is charged for a triple the stored list lacks?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17comp38">
+  <h2 class="sthead"><span class="stno">17comp38</span>Scoring a Text for Ease and for Its Writer</h2>
+  <p data-pid="67f09c">Terry edits a club newsletter. Joy’s piece has 100 words in 5 sentences, with 150 syllables; Evita’s has 100 words in 10 sentences, with 130 syllables. Short sentences and short words read easily. From here on, a text’s <i>ease score</i> is 206.835, less 1.015 times its words per sentence, less 84.6 times its syllables per word. Higher is easier.</p>
+  <pre class="lines" data-k="ember" data-label="this page: ease scores">
+206.835 - 1.015 \times 20 - 84.6 \times 1.5 @@ Joy’s piece
+\approx 59.6 @@ harder
+206.835 - 1.015 \times 10 - 84.6 \times 1.3 @@ Evita’s piece
+\htmlClass{new}{\approx 86.7} @@ easier
+  </pre>
+  <p data-pid="313886">A piece arrives unsigned, of 2,000 words. Little words such as “upon” and “whilst” are used out of habit, not because of the subject, so their rates mark a writer. In past pieces Joy uses “upon” 3 times per thousand words and “whilst” never; Evita uses “upon” 0.2 times per thousand and “whilst” 0.5 times. The unsigned piece has no “upon” and one “whilst”: rates of 0 and 0.5 per thousand, close to Evita’s.</p>
+  <p data-pid="408414">Counts technique: <b>score a text’s ease from its words per sentence and syllables per word, and guess its writer by comparing its rates of little words, which follow habit and not subject, with each candidate’s rates.</b> Weighing many little words at once, with how far chance alone could move each rate, needs rung 30.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·comp3.8.1</span><span class="ph understand">understand</span>Which counts does an ease score use, and why do rates of little words tell writers apart better than rates of subject words?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17comp39">
+  <h2 class="sthead"><span class="stno">17comp39</span>Moves to Watch Out For</h2>
+  <p data-pid="8f9626">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{rank by how often the query words appear}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a page repeating a common word tied the page holding the rare word (17comp32)
+\text{a word on every page is a strong clue}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; its rarity weight is ln 1 = 0 (17comp32)
+\text{twice the mentions, twice the score}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; flattened counts climb toward k + 1 and never past it (17comp32)
+\text{the moved query keeps only the words typed}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; tea entered from the page marked good (17comp33)
+300 \text{ uses against } 40\text{: more common}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; bodies of different sizes are compared by rates per million (17comp35)
+\text{the top triple alone names the language}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the whole ranking is compared, with a cost for each missing triple (17comp37)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·comp3.9.1</span><span class="ph understand">understand</span>Which move above ranks pages by raw counts of the query words, and what does weighing by rarity do instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·comp3.10.1</span><span class="tagq">do</span>Take a few short pages of your own, build the page list of every word, and rank the pages for a query of a few words by counts times rarity weights.</div>
+  <div class="chq"><span class="chid">17·comp3.10.2</span><span class="tagq">make</span>Make a small set of pages and a query on which ranking by raw counts and ranking by counts times rarity weights put different pages first.</div>
+  <div class="chq"><span class="chid">17·comp3.10.3</span><span class="tagq">converse</span>A word on every page gets rarity weight zero. Decide whether a word with weight zero can never change which page ranks first, and give a reason or an example.</div>
+  <div class="chq"><span class="chid">17·comp3.10.4</span><span class="tagq">edge</span>Say what the moved query does when a reader marks one page good in one search and bad in the next, and what a search engine should do with marks that disagree.</div>
+  <div class="chq"><span class="chid">17·comp3.10.5</span><span class="tagq">open</span>Rates of little words tell some writers apart and fail on others. Say what you would count, and how many words of text you would want, before trusting a guess about who wrote an unsigned piece.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17comp2.html">← 17·comp2 · how well can you do without knowing what comes next?</a><a href="r17comp4.html">17·comp4 · can every repeating task meet its deadline? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="4d145b">The page list is an <b>inverted index</b> and its entries are <b>postings</b>; finding pages with every word is <b>Boolean retrieval</b>. The count of a word on a page is its <b>term frequency</b>, the rarity weight is <b>inverse document frequency</b>, and their product is <b>tf-idf</b>; the flattened count with length scaling is <b>Okapi BM25</b>. Moving the query is <b>relevance feedback</b> by the <b>Rocchio algorithm</b>, and adding words to it is <b>query expansion</b>; pages and queries as lists of weights make up the <b>vector space model</b>, scored by <b>cosine similarity</b>. Keeping weighty sentences is <b>sentence extraction</b>, a kind of <b>extractive summarization</b>; the rounds version is <b>TextRank</b> or <b>LexRank</b>. A fixed body of text is a <b>corpus</b>, the study is <b>corpus linguistics</b>, a line list is a <b>concordance</b> or <b>key word in context</b> (KWIC), habitual partners are <b>collocations</b>, and a frequency list keeps that name. Guessing from key strings is <b>T9</b> <b>predictive text</b>; guessing a language is <b>language identification</b> by letter <b>n-grams</b> with the <b>out-of-place measure</b>. The ease score is the <b>Flesch reading ease</b>; others are the <b>Flesch-Kincaid grade level</b> and the <b>Gunning fog index</b>. Telling writers apart by little words, or <b>function words</b>, is <b>stylometry</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="e496e1">Hans Peter Luhn proposed scoring sentences by their significant words in 1958, and showed key word in context indexes around 1960. Karen Spärck Jones introduced the rarity weight in 1972. Joseph Rocchio set out his feedback method in Gerard Salton’s SMART system, printed in 1971. Stephen Robertson and colleagues built BM25 for the Okapi system in the early 1990s. Rada Mihalcea and Paul Tarau gave TextRank, and Güneş Erkan and Dragomir Radev LexRank, in 2004. Henry Kučera and W. Nelson Francis built the Brown Corpus of a million words in the 1960s. T9 came from Tegic Communications in the 1990s, from Cliff Kushler and Martin King. William Cavnar and John Trenkle published the letter-triple ranking in 1994. Rudolf Flesch gave the ease score in 1948 and Robert Gunning the fog index in 1952. Frederick Mosteller and David Wallace settled the writers of the disputed essays of <i>The Federalist</i> by rates of little words in 1963 and 1964.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

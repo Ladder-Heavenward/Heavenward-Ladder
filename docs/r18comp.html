@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>18·comp · How Do You Number the Cells of a Map?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r18chem4.html">← 18·chem4 where does a substance or a mix sit on the map?</a><a href="r18comp2.html">next: 18·comp2 how does a screen turn lines into dots? →</a></p>
+  <div class="tags"><span class="tag comp">18·comp · computing</span></div>
+  <h1>How Do You Number the Cells of a Map?</h1>
+  <p data-pid="69ff5c">How do you number the cells of a map? Much of the farmland of the American Midwest was sold in squares a mile on a side, each named by a few counts from two surveyed lines. A board game laid out in hexagons needs a name for every cell, and a quick way to say how many moves apart two cells are. A computer that plans an orchard holds the land as a grid of numbers, one grid for height and one for soil. This page counts squares from a meridian and a baseline, sees why squares cannot stay square on a round earth, names hexagons on two slanted axes and then three numbers that add to nothing, measures and draws on them with 18a’s displacements, and combines whole map grids cell by cell, by neighbourhood and by zone.</p>
+  <p class="gesture" data-pid="20da66">Pick a starting cell and one step along each axis; a cell’s name is the number of steps of each kind that reach it. Then distance, neighbours and lines are adding and subtracting names. When the surface or the cell shape fights the grid, add a third axis or restart the count at fixed places.</p>
+</header>
+
+<section class="class step" data-step="18comp1">
+  <h2 class="sthead"><span class="stno">18comp1</span>Squares Counted From Two Lines</h2>
+  <p data-pid="240136">Randy’s farm deed reads: Section 14, Township 3 North, Range 2 West. Surveyors ran one line due north, a meridian, and one line due east and west, a baseline, and cut the land between into squares six miles on a side.</p>
+  <p data-pid="7b3857">From here on, a <i>township</i> is one of those six-mile squares. Its township number counts rows of squares north or south of the baseline, and its range number counts columns east or west of the meridian. Each township is cut into 36 one-mile <i>sections</i>, numbered back and forth like a plough turning at the end of each row.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th></th><th>west</th><th></th><th></th><th></th><th></th><th>east</th></tr>
+    <tr><th>north row</th><td>6</td><td>5</td><td>4</td><td>3</td><td>2</td><td>1</td></tr>
+    <tr><th></th><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td></tr>
+    <tr><th></th><td>18</td><td>17</td><td>16</td><td>15</td><td>14</td><td>13</td></tr>
+    <tr><th></th><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td></tr>
+    <tr><th></th><td>30</td><td>29</td><td>28</td><td>27</td><td>26</td><td>25</td></tr>
+    <tr><th>south row</th><td>31</td><td>32</td><td>33</td><td>34</td><td>35</td><td>36</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: where Randy’s section lies">
+\text{Township 3 North: } 12 \text{ to } 18 \text{ miles N} @@ third row of squares
+\text{Range 2 West: } 6 \text{ to } 12 \text{ miles W} @@ second column west
+\text{section 14: third row, fifth from west} @@ the table
+\htmlClass{new}{15 \text{ to } 16 \text{ N},\ \ 7 \text{ to } 8 \text{ W}} @@ miles from the two lines
+  </pre>
+  <p data-pid="380044">Count-from-two-lines technique: <b>a cell of a square grid is named by how many whole cells lie between it and each of two crossing reference lines, with the side of each line; smaller cells inside are named by a fixed numbering, and the cell’s place follows by multiplying counts by the cell’s side.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·comp.1.1</span><span class="ph understand">understand</span>How is a cell of a square grid named from two crossing lines, and how is its place recovered from the name?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18comp2">
+  <h2 class="sthead"><span class="stno">18comp2</span>Squares on a Round Earth</h2>
+  <p data-pid="d6bb2f">The east and west edges of every township run due north. On a globe, lines running due north all meet at the pole, so they draw closer as they go. A township six miles wide along its south edge is a little narrower along its north edge, and four townships further north the shortfall has grown four times over.</p>
+  <p data-pid="bb4fdf">The surveyors did two things. Every 24 miles north they ran a new east and west line, a <i>correction line</i> from here on, and measured the six-mile widths afresh along it. Roads that follow the section lines jog sideways where they cross one. And inside each township they pushed the shortfall into the sections along the north and west edges, so the other 25 sections stay a full mile on each side.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>what fights the grid</th><th>the fix</th></tr>
+    <tr><th>north lines draw together</th><td>restart the widths every fourth row of townships</td></tr>
+    <tr><th>a township is short</th><td>give the shortfall to the north and west rows of sections</td></tr>
+    <tr><th>a restart shifts the lines</th><td>let the roads jog at the correction line</td></tr>
+  </table></div>
+  <p data-pid="736bdc">Restart technique: <b>a grid of equal squares cannot cover a curved surface; restart the grid along fixed lines, so that errors never build up past one stretch, and put each cell’s shortfall into a chosen edge row so the rest stay whole.</b> How fast north lines draw together depends on how far from the equator they are, by the cosine of rung 21, which carries the exact amount.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·comp.2.1</span><span class="ph understand">understand</span>Why can a grid of equal squares not be kept on a curved surface, and what do restarting the grid and a chosen edge row each fix?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18comp3">
+  <h2 class="sthead"><span class="stno">18comp3</span>Hexagons on Two Slanted Axes</h2>
+  <p data-pid="0a3836">Claire is making a board game on a map of hexagons. On squares, a piece has four neighbours across an edge and four more across a corner, farther away, the trouble 18a8 warned of with distance along city blocks. On hexagons all six neighbours sit the same distance away, centre to centre.</p>
+  <p data-pid="78a55b">Take one step east as the displacement e = (1, 0) and one step to the north-east as f = (½, √3⁄2), both of length 1. From here on, a hexagon’s <i>slanted name</i> (q, r) says that its centre is q steps of e and r steps of f from the starting hexagon’s centre, as 18a1 built points from displacements.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a centre from its name">
+(q, r) \mapsto q\,e + r\,f @@ two displacements
+(2, 1) \mapsto (2,0) + (\tfrac12, \tfrac{\sqrt3}{2}) @@ two east, one north-east
+\htmlClass{new}{= (2.5,\ 0.87)} @@ about
+  </pre>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>neighbour</th><th>add to the name</th></tr>
+    <tr><th>east, west</th><td>(1, 0), (−1, 0)</td></tr>
+    <tr><th>north-east, south-west</th><td>(0, 1), (0, −1)</td></tr>
+    <tr><th>south-east, north-west</th><td>(1, −1), (−1, 1)</td></tr>
+  </table></div>
+  <p data-pid="fbc58e">Slanted-axes technique: <b>name each hexagon by its counts of steps along two axes sixty degrees apart; the six neighbours are the six names that differ by one of six fixed pairs.</b> The axes are slanted, so the names cannot be read with 18a2’s distance directly; the next footing fixes that.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·comp.3.1</span><span class="ph understand">understand</span>How do two slanted axes name every hexagon, and what are the six neighbours of a name?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18comp4">
+  <h2 class="sthead"><span class="stno">18comp4</span>Three Numbers That Add to Nothing</h2>
+  <p data-pid="b21865">Claire’s players want to know how many moves a piece needs. Add a third number to each name: s = −q − r. Now every hexagon has three numbers that add to 0, and each of the six moves adds 1 to one of them and takes 1 from another.</p>
+  <p data-pid="c6659b">From here on, the <i>three-number name</i> of a hexagon is (q, r, s) with q + r + s = 0. Each move changes the sum of the sizes of the three differences by at most 2, and a well chosen move always lowers it by 2. So the number of moves is half that sum, and that equals the largest of the three sizes.</p>
+  <pre class="lines" data-k="ember" data-label="this page: from (0, 0, 0) to (3, −1, −2)">
+|3| + |-1| + |-2| = 6 @@ sizes of the differences
+\htmlClass{new}{6/2 = 3 = \max(3, 1, 2)} @@ three moves
+  </pre>
+  <p data-pid="8288c3">To draw a straight row of hexagons, take the points part of the way along (18a5), one for each move, and round each to a hexagon. Round all three numbers; if they then fail to add to 0, redo the one that moved most in rounding from the other two.</p>
+  <pre class="lines" data-k="ember" data-label="this page: rounding a point to a hexagon">
+(0.4,\ 0.3,\ -0.7) \to (0,\ 0,\ -1) @@ sum is −1: wrong
+\text{changes } 0.4,\ 0.3,\ 0.3 @@ q moved most
+\htmlClass{new}{q = -r - s = 1:\ (1,\ 0,\ -1)} @@ a hexagon
+  </pre>
+  <p data-pid="d58c03">Three-number technique: <b>name each hexagon by three numbers that add to zero; the number of moves between two hexagons is half the sum of the sizes of the three differences, which is the largest of them, and a row between them is the points part of the way along, rounded with the number that moved most redone.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·comp.4.1</span><span class="ph understand">understand</span>Why does adding a third number that makes the sum zero turn distance on hexagons into simple arithmetic, and how is a point rounded to a hexagon?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18comp5">
+  <h2 class="sthead"><span class="stno">18comp5</span>Map Layers Combined Cell by Cell</h2>
+  <p data-pid="d04f89">Joy plans an orchard on a hillside cut into square cells. She has two maps as grids of numbers: height above the stream in metres, and soil depth in metres. Trees need height of at least 3, out of the frost that pools by the stream, and soil at least 1 deep.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>height</th><th></th><th></th><th></th><th></th></tr>
+    <tr><th></th><td>1</td><td>2</td><td>4</td><td>5</td></tr>
+    <tr><th></th><td>2</td><td>3</td><td>5</td><td>6</td></tr>
+    <tr><th></th><td>2</td><td>4</td><td>6</td><td>7</td></tr>
+    <tr><th></th><td>3</td><td>5</td><td>6</td><td>8</td></tr>
+  </table></div>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>soil depth</th><th></th><th></th><th></th><th></th></tr>
+    <tr><th></th><td>0.5</td><td>1.2</td><td>1.5</td><td>0.8</td></tr>
+    <tr><th></th><td>1.0</td><td>1.4</td><td>1.1</td><td>0.6</td></tr>
+    <tr><th></th><td>1.3</td><td>1.6</td><td>0.9</td><td>1.2</td></tr>
+    <tr><th></th><td>1.5</td><td>1.1</td><td>1.4</td><td>1.0</td></tr>
+  </table></div>
+  <p data-pid="4e15b5">From here on, a <i>layer</i> is a grid of numbers, one per cell, all over the same cells. A new layer is made by taking each cell in turn and combining the numbers that cell has in the old layers, here with 1c’s and: 1 where both conditions hold, 0 where not.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>good for trees</th><th></th><th></th><th></th><th></th></tr>
+    <tr><th></th><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+    <tr><th></th><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+    <tr><th></th><td>0</td><td>1</td><td>0</td><td>1</td></tr>
+    <tr><th></th><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+  </table></div>
+  <p data-pid="0bc3bb">Cell-by-cell technique: <b>layers over the same grid combine cell by cell: each cell of the new layer depends only on the numbers that same cell has in the old layers.</b> Adding, comparing and joining with and all work this way, and the order of the cells does not matter.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·comp.5.1</span><span class="ph understand">understand</span>What does it mean to combine layers cell by cell, and why does the order in which cells are visited not matter?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18comp6">
+  <h2 class="sthead"><span class="stno">18comp6</span>Neighbourhoods and Zones</h2>
+  <p data-pid="d5a8a4">Joy also wants to avoid steep cells, where soil washes off. Steepness is not in any one cell’s number: it is how the height changes from a cell to the cells around it. The cell in the second row and second column has height 3, and its eight neighbours have heights 1, 2, 4, 2, 5, 2, 4 and 6.</p>
+<div class="eqline c6" data-tex="\max |h - 3| = |6 - 3| = 3 \text{ m in one cell}"></div>
+  <p data-pid="0478e8">From here on, a <i>neighbourhood rule</i> makes each new cell from the old cells around it, and a <i>zone rule</i> makes each new cell from all the old cells in its zone, given by another layer. Joy’s farm has two fields, the west two columns and the east two. Counting the good cells in each field gives a layer whose every cell holds its field’s count.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>good cells per field</th><th></th><th></th><th></th><th></th></tr>
+    <tr><th></th><td>4</td><td>4</td><td>5</td><td>5</td></tr>
+    <tr><th></th><td>4</td><td>4</td><td>5</td><td>5</td></tr>
+    <tr><th></th><td>4</td><td>4</td><td>5</td><td>5</td></tr>
+    <tr><th></th><td>4</td><td>4</td><td>5</td><td>5</td></tr>
+  </table></div>
+  <p data-pid="32753d">Neighbourhood-and-zone technique: <b>a layer can be made from a fixed neighbourhood around each cell, such as its largest height difference, or from a whole zone named by another layer, such as a field’s total; with the cell-by-cell rule these three kinds build every map sum.</b> The east field has more good cells, so the first trees go there.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·comp.6.1</span><span class="ph understand">understand</span>How do a neighbourhood rule and a zone rule differ from a cell-by-cell rule, and what does each need besides the layer it reads?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18comp7">
+  <h2 class="sthead"><span class="stno">18comp7</span>Moves to Watch Out For</h2>
+  <p data-pid="1639eb">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{section 1 is the north-west corner}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; sections start at the north-east and turn back each row (18comp1)
+\text{every township is six miles wide}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; north lines draw together; the widths restart at correction lines (18comp2)
+\text{hex distance} = \sqrt{q^2 + r^2}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the axes are slanted; use the largest of the three differences (18comp4)
+\text{round each of the three, and stop}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the three may not add to zero; redo the one that moved most (18comp4)
+\text{steepness, cell by cell}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; steepness needs the neighbours; it is a neighbourhood rule (18comp6)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·comp.7.1</span><span class="ph understand">understand</span>Which move above uses the plane’s distance on slanted names, and what gives the number of moves instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">18·comp.8.1</span><span class="tagq">do</span>Choose two hexagons by three-number names, find how many moves apart they are, and draw the straight row between them by rounding.</div>
+  <div class="chq"><span class="chid">18·comp.8.2</span><span class="tagq">make</span>Make a numbering of the small squares of a large square, other than row by row, that keeps consecutive numbers side by side, and give a rule for a square’s place from its number.</div>
+  <div class="chq"><span class="chid">18·comp.8.3</span><span class="tagq">converse</span>Given the number of moves between two hexagons, decide how many hexagons are exactly that many moves from a fixed one, and prove the count.</div>
+  <div class="chq"><span class="chid">18·comp.8.4</span><span class="tagq">edge</span>Find what a neighbourhood rule should do at the edge of a layer, where some neighbours are missing, and compare two choices.</div>
+  <div class="chq"><span class="chid">18·comp.8.5</span><span class="tagq">open</span>A sphere cannot be covered by equal hexagons alone. Say what a good grid of near-equal cells on a globe would need, and whether there is a best one.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r18chem4.html">← 18·chem4 · where does a substance or a mix sit on the map?</a><a href="r18comp2.html">18·comp2 · how does a screen turn lines into dots? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="3a1929">The square survey is the <b>Public Land Survey System</b> (PLSS), also called the <b>rectangular survey system</b>; its lines are the <b>principal meridian</b> and the <b>baseline</b>, its counts are <b>township</b> and <b>range</b>, the back and forth numbering is <b>boustrophedon</b>, and a correction line is a <b>standard parallel</b>. Lines running north drawing together is <b>convergence of meridians</b>. A hexagon grid is a <b>hex map</b>; slanted names are <b>axial coordinates</b> and three-number names are <b>cube coordinates</b>; the number of moves is the <b>hex distance</b>, and drawing a row is <b>line drawing by linear interpolation</b>. Combining grids is <b>map algebra</b> on <b>raster</b> layers; the three kinds of rule are <b>local</b>, <b>focal</b> and <b>zonal</b> operations.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="87eb72">The Land Ordinance of 1785 set out the six-mile townships, and Thomas Hutchins began the first survey that year in eastern Ohio. The numbering of sections from the north-east corner dates from 1796. The first principal meridian was surveyed in 1819. Distance on a hexagonal grid was worked out by Eugene Luczak and Azriel Rosenfeld in 1976; Amit Patel’s 2013 guide made cube coordinates the common way to program it. C. Dana Tomlin named map algebra and its local, focal and zonal operations in the 1980s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

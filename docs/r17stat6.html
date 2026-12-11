@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·stat6 · How Many Are There When You Can Only See Some?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17stat5.html">← 17·stat5 how long is the long tail?</a><a href="r17stat7.html">next: 17·stat7 how do you reward an honest forecast? →</a></p>
+  <div class="tags"><span class="tag stat">17·stat6 · statistics</span></div>
+  <h1>How Many Are There When You Can Only See Some?</h1>
+  <p data-pid="840e63">How many are there when you can only see some? A crowd fills a square too thickly to count, snails hide in a lawn, deer slip away among trees, and the next bird at a feeder may be a kind nobody has listed yet. This page counts a crowd as area times a set density, scales counts in random squares up to a lawn and asks whether the snails are clumped, fits a falling chance of sighting with distance from a walked line by 14stat’s most likely guess and turns it into a width with an integral (16i1), and finds the chance that the next find is a new kind from the kinds found exactly once.</p>
+  <p class="gesture" data-pid="882e6f">Count where you can see everything and multiply by the area you could not count. Where sightings thin with distance, find the width that would give the same count if every animal in it were seen. For kinds never seen, take out each find in turn and ask whether it would have been new: only the kinds found once would.</p>
+</header>
+
+<section class="class step" data-step="17stat61">
+  <h2 class="sthead"><span class="stno">17stat61</span>Area Times Density</h2>
+  <p data-pid="bd0cdd">A fair fills the town square. From a high window Sarah photographs it and lays a grid of cells 10 m by 10 m over the picture. She sorts the cells by eye: 12 where people stand loosely, with room to walk between, 8 where they stand solidly, shoulder to shoulder in places, and 5 where they are packed tight.</p>
+  <p data-pid="d918ab">From here on, a <i>set density</i> is an agreed number of people per square metre for each look of a crowd. A common rule takes about 1 for loose, 2 for solid and 4 for packed. Each cell holds 100 m².</p>
+  <pre class="lines" data-k="ember" data-label="this page: the fair in the square">
+12 \times 100 \times 1 = 1200 @@ loose cells
+8 \times 100 \times 2 = 1600 @@ solid cells
+5 \times 100 \times 4 = 2000 @@ packed cells
+\htmlClass{new}{1200 + 1600 + 2000 = 4800} @@ separate piles add (4k5)
+  </pre>
+  <p data-pid="92cc70">Crowd-grid technique: <b>cover the crowd with a grid of cells of known area, give each cell the set density that matches its look, and add area times density over the cells; the count is only as good as the densities, so a quarter too high or low in every density moves the total by a quarter.</b> Here that is 3,600 to 6,000. Count a few cells head by head to check the densities, and count cells cut by an edge as half.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·stat6.1.1</span><span class="ph understand">understand</span>How is a crowd counted from a grid and set densities, and which part of the method sets how far the count can be trusted?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17stat62">
+  <h2 class="sthead"><span class="stno">17stat62</span>Squares at Random, and Whether the Things Clump</h2>
+  <p data-pid="d69184">Joy wants the number of snails in a lawn of 500 m². She drops eight squares of 0.25 m² at places chosen by a draw that cannot see the snails (6stat5) and counts the snails in each: 0, 3, 1, 0, 6, 0, 2 and 4.</p>
+  <pre class="lines" data-k="ember" data-label="this page: snails in the lawn">
+\bar c = \tfrac{16}{8} = 2 \text{ per square} @@ the mean (5stat1)
+2 \times 4 = 8 \text{ per m}^2 @@ four squares to the m²
+\htmlClass{new}{8 \times 500 = 4000 \text{ snails}} @@ scaled to the lawn
+  </pre>
+  <p data-pid="67ac97">The counts also say how the snails lie. Things scattered independently of one another give squares whose squared spread is about their mean; rung 22 shows why. Snails that gather in damp patches give many empty squares and a few full ones, a squared spread well above the mean.</p>
+  <pre class="lines" data-k="ember" data-label="this page: are the snails clumped?">
+\sigma^2 = \tfrac{4 + 1 + 1 + 4 + 16 + 4 + 0 + 4}{8} = 4.25 @@ squared misses (8stat1)
+\htmlClass{new}{\tfrac{\sigma^2}{\bar c} \approx 2.1} @@ well above 1: clumped
+  </pre>
+  <p data-pid="b560c7">Square-sample technique: <b>count in squares placed by a draw that cannot see the things, scale the mean per square up by the number of squares the whole area holds, and compare the squared spread of the counts with their mean: near 1 says scattered independently, well above 1 says clumped.</b> Clumped things make the mean per square swing more from one set of squares to the next, so they need more squares for the same trust.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·stat6.2.1</span><span class="ph understand">understand</span>How is a count in random squares scaled up to a whole area, and what does comparing the squared spread with the mean say about how the things lie?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17stat63">
+  <h2 class="sthead"><span class="stno">17stat63</span>Sightings That Thin With Distance</h2>
+  <p data-pid="a5cd26">Randy walks a straight line 3 km through a wood and notes each deer he sees and its distance from the line, measured square to the line. He sees 12, at 2, 5, 8, 10, 15, 20, 25, 30, 40, 55, 70 and 100 m. Deer on the line are always seen; far ones are often missed.</p>
+  <p data-pid="9c2b3a">From here on, the <i>sighting chance</i> g(x) is the chance a deer at distance x is seen, with g(0) = 1. Suppose g(x) = e to the minus x/s, for some reach s. With deer spread evenly, the distances seen follow a density proportional to g (15stat3); its area out to forever is s, so the density is g(x)/s.</p>
+  <pre class="lines" data-k="ember" data-label="the most likely reach (14stat2)">
+\textstyle\int_0^\infty e^{-x/s}\,dx = s @@ out to forever (16i1, 17f1)
+\ln L(s) = -n \ln s - \tfrac{1}{s}\textstyle\sum_i x_i @@ log of a product (17c1)
+-\tfrac{n}{s} + \tfrac{1}{s^2}\textstyle\sum_i x_i = 0 @@ slope 0 (17b1)
+\htmlClass{new}{\hat s = \tfrac{1}{n}\textstyle\sum_i x_i} @@ the mean distance
+  </pre>
+  <p data-pid="b39ed5">From here on, the <i>seen width</i> on each side of the line is the width that, if every deer in it were seen and none beyond, would give the same count: the area under g, which is s itself.</p>
+  <pre class="lines" data-k="ember" data-label="this page: deer in the wood">
+\hat s = \tfrac{380}{12} \approx 31.7 \text{ m} @@ seen width each side
+2 \times 31.7 \times 3000 \approx 190000 \text{ m}^2 @@ 19 hectares searched
+\htmlClass{new}{\tfrac{12}{19} \approx 0.63 \text{ deer per hectare}} @@ 
+  </pre>
+  <p data-pid="8e5e67">Seen-width technique: <b>walk a line, note each sighting’s distance from it, fit a sighting chance that is 1 on the line and falls with distance, take the area under it as the seen width on each side, and divide the count by twice the seen width times the line’s length.</b> For a chance falling as e to the minus x/s, the most likely s and the seen width are both the mean distance. It fails if animals on the line are missed, or move away before they are seen.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·stat6.3.1</span><span class="ph understand">understand</span>How does a sighting chance that falls with distance become a seen width, and what must be true on the line itself?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17stat64">
+  <h2 class="sthead"><span class="stno">17stat64</span>Kinds Not Yet Seen</h2>
+  <p data-pid="2ce01d">Claire logs every bird that visits her feeder for a week: 60 visits by 14 kinds. Six kinds came once, two came twice, two came three times, and four came 20, 12, 7 and 5 times. What is the chance that the next visitor is a kind not on her list?</p>
+  <p data-pid="71f273">Take out each visit in turn and treat it as the next one, with the other 59 as the log. It is a new kind exactly when its kind came only once. So of the 60 visits, 6 would have been new: the share of visits by kinds seen once.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the next visitor">
+\tfrac{6}{60} = 0.1 @@ next is a new kind
+\tfrac{2 \times 2}{60} \approx 0.067 @@ next is a kind now seen once
+\htmlClass{new}{\text{once-seen kinds: } \tfrac{6}{60} \to \tfrac{4}{60}} @@ part of their share is the unseen’s
+  </pre>
+  <p data-pid="83cc30">The second line uses the same trick: a visit by a kind seen twice, taken out, leaves a kind seen once, and there are 2 × 2 such visits. Counting the once-seen kinds at face value, 6 in 60, gives them too much; part of that share belongs to the kinds not yet seen.</p>
+  <p data-pid="b51e9d">Unseen-kinds technique: <b>the chance that the next find is a kind never found before is about the number of kinds found exactly once over the number of finds, and the chance that it is a kind found r times is about r + 1 times the number of kinds found r + 1 times, over the number of finds.</b> When many kinds have been found once, the list is far from complete; when none has, the next find is almost surely a known kind.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·stat6.4.1</span><span class="ph understand">understand</span>How is the chance that the next find is a new kind estimated from the kinds found once, and why does taking out each find in turn justify it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17stat65">
+  <h2 class="sthead"><span class="stno">17stat65</span>Moves to Watch Out For</h2>
+  <p data-pid="1d64ff">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{one set density for the whole crowd}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; loose and packed parts differ several times over; give each cell its own (17stat61)
+\text{put the squares where the snails are}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; squares chosen by eye see the snails; the draw must not (17stat62)
+\text{count all sightings as one full strip}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; far animals are missed, so the count is too low for that width; use the seen width (17stat63)
+\text{seen width} = \text{farthest sighting}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the seen width is the area under the sighting chance, here the mean distance (17stat63)
+\text{no new kind yet, so none to come}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the kinds seen once give the chance of a new one (17stat64)
+\text{spread equal to mean, so the count is exact}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; that only says the things lie scattered; the mean per square still swings (17stat62)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·stat6.5.1</span><span class="ph understand">understand</span>Which move above takes the farthest sighting as the width searched, and what should be used instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·stat6.6.1</span><span class="tagq">do</span>Count the kinds of something you can log, such as birds, leaves or cars, until you have several dozen finds, and estimate the chance that the next find is a new kind; then log more and see how often it was.</div>
+  <div class="chq"><span class="chid">17·stat6.6.2</span><span class="tagq">make</span>Make up a list of sighting distances for which a sighting chance falling as e to the minus x over s is a poor fit, and say what shape you would fit instead.</div>
+  <div class="chq"><span class="chid">17·stat6.6.3</span><span class="tagq">converse</span>Things scattered independently give a squared spread near the mean per square. Decide whether a squared spread near the mean shows that the things are scattered independently, and give a reason.</div>
+  <div class="chq"><span class="chid">17·stat6.6.4</span><span class="tagq">edge</span>Say what the unseen-kinds chance becomes when every find is a different kind, and what the seen width becomes when every sighting is on the line.</div>
+  <div class="chq"><span class="chid">17·stat6.6.5</span><span class="tagq">open</span>Counting the kinds of living things on the whole Earth needs an estimate of the kinds never seen. Say which of this page’s methods could help, and what each would assume that may not hold.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17stat5.html">← 17·stat5 · how long is the long tail?</a><a href="r17stat7.html">17·stat7 · how do you reward an honest forecast? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="fa5cd4">Area times set density over a grid is <b>Jacobs’s method</b> of <b>crowd counting</b>. Counting in random squares is <b>quadrat sampling</b>, and the squared spread over the mean is the <b>variance to mean ratio</b> or <b>index of dispersion</b>; things scattered independently follow the <b>Poisson distribution</b>. Counting from a line is <b>line transect</b> or <b>distance sampling</b>, the sighting chance is the <b>detection function</b>, and the seen width the <b>effective strip half-width</b>. The chance of a new kind from the kinds found once is the <b>Good and Turing estimate</b>, and the shares of the other kinds are its <b>adjusted counts</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="33486b">Herbert Jacobs, a journalism teacher at the University of California, Berkeley, counted crowds on the campus from his office window by a grid and set densities in the 1960s. Alan Turing worked out the unseen-kinds estimate in the 1940s, and his colleague I. J. Good published it in 1953. Line transect counts with a fitted detection function were set on a firm footing by Kenneth Burnham, David Anderson and Jeffrey Laake in 1980; squares counted at random go back to the plant ecologists Frederic Clements and Roscoe Pound in the 1890s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

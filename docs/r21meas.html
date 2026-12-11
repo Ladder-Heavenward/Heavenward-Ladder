@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>21·meas · How Do You Measure a Machined Surface and Its Errors?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r21mech3.html">← 21·mech3 how much tape is on a reel, and how fast must it spin?</a><a href="r21mech4.html">next: 21·mech4 what shape must a gear tooth be? →</a></p>
+  <div class="tags"><span class="tag meas">21·meas · measuring instruments</span></div>
+  <h1>How Do You Measure a Machined Surface and Its Errors?</h1>
+  <p data-pid="0c33cb">How do you measure a machined surface and its errors? A size read off a tool is only as good as the line it is read along: a scale off to one side, a slant, a little play or a wobble each put the reading wrong by an amount that can be worked out. And a surface that looks smooth is a row of tiny ridges, whose size the cutter’s path decides and whose shape a few numbers sum up. This page finds the error of a scale off the line with 21f3’s small arcs and of a slant with 21k2’s halves, reads play and wobble on a dial and halves them, lines up two shafts with 13b1’s rise and run, works the drill for a thread from 12mech26’s pitch and the middle of a thread from three wires and 21c3’s tangent, finds the ridge a round cutter leaves from 18a4’s right triangle, and sums a traced surface by 8stat1’s mean and spread, 16g5’s averages and 15h3’s area under x².</p>
+  <p class="gesture" data-pid="d31259">Ask first where the true line of measurement runs, and how far and at what angle the reading is taken from it. A reading off the line errs by the offset times the tilt; a reading at a slant errs by far less, about half the square of the tilt. For a surface, find the shape of one ridge from the cutter’s radius and its step, then average across a trace: the mean of the size of the departures, the root of the mean of their squares, and the share of metal at each depth.</p>
+</header>
+
+<section class="class step" data-step="21meas1">
+  <h2 class="sthead"><span class="stno">21meas1</span>Measuring Off the Line</h2>
+  <p data-pid="d4f761">Terry measures a block with a slide caliper. Its scale runs along the beam, but the jaws grip the block 40 mm out from the beam. The sliding jaw has a little play, so it can tip by a small angle θ as he squeezes. The tips of the jaws then move by about 40 mm times θ, and the scale does not see it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s caliper">
+\text{error} = 40 \times \tan \theta @@ offset times tilt (21c3)
+\tan \theta \approx \theta \text{ for small } \theta @@ radians (21f3)
+\theta = 0.001:\ 40 \times 0.001 = 0.04 \text{ mm} @@ 
+\htmlClass{new}{\text{offset } 0:\ \text{no such error}} @@ the scale in line
+  </pre>
+  <p data-pid="ab316b">A screw micrometer is built the other way: its spindle and the thing measured lie on one line, so the same small tip moves the reading hardly at all (21meas2 says how little). From here on, the <i>offset</i> of a measurement is the distance between the line along which the scale reads and the line along which the size is taken.</p>
+  <p data-pid="662deb">Offset technique: <b>when the scale lies an offset away from the line of measurement, a tilt θ of the moving part puts the reading wrong by the offset times tan θ, about the offset times θ in radians; put the scale in line with the size being taken, or keep the offset short, and the tilt costs almost nothing.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·meas.1.1</span><span class="ph understand">understand</span>Why does a tilt of the moving part put a reading wrong in proportion to the distance between the scale’s line and the line of the size, and how is that error made to vanish?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21meas2">
+  <h2 class="sthead"><span class="stno">21meas2</span>Measuring at a Slant</h2>
+  <p data-pid="624df2">Joy measures the height of a step with a rule held against its face, but the rule leans 2° from upright. The rule reads 300 mm along its slant. The true height is the part of that slant that is upright, 300 cos 2° (21b5), so the reading is too large by 300 times (1 − cos 2°).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s rule">
+\text{error} = L(1 - \cos \theta) = 2L \sin^2 \tfrac{\theta}{2} @@ halves (21k2)
+\approx 2L \big(\tfrac{\theta}{2}\big)^2 = \dfrac{L \theta^2}{2} @@ small arc (21f3)
+2^\circ \approx 0.0349:\ \dfrac{300 \times 0.0349^2}{2} @@ radians (21j)
+\htmlClass{new}{\approx 0.18 \text{ mm}} @@ too large
+  </pre>
+  <p data-pid="34e660">The error goes as the square of the slant: half the slant, a quarter of the error. That is why a small tip costs so little on a line in line with the scale, and so much off it: on the line it is a slant, off the line it is a turn about a distant point. How close the estimate L θ²/2 is waits for rung 23’s small angles.</p>
+  <p data-pid="20fbfa">Slant technique: <b>a length L read along a line that leans θ from the direction wanted is too large by L(1 − cos θ), which is 2L sin²(θ/2) and about L θ²/2 for a small θ in radians; the error grows as the square of the lean.</b> A reading of a movement taken at a slant to it is wrong by the same share, too small or too large as the instrument is built.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·meas.2.1</span><span class="ph understand">understand</span>How large is the error of a length read at a small slant, and why does it grow as the square of the slant and not in proportion?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21meas3">
+  <h2 class="sthead"><span class="stno">21meas3</span>Play and Wobble on a Dial</h2>
+  <p data-pid="332f1c">Randy has a dial gauge: a small plunger whose push turns a pointer round a dial marked in hundredths of a millimetre. He sets it against the cross slide of his lathe and turns the slide’s handle forward until the pointer just moves. Then he turns the handle back. The handle turns 0.06 mm’s worth before the pointer moves again: the screw and nut have that much play.</p>
+  <p data-pid="182ca8">From here on, the <i>play</i> of a drive is the motion of its handle that moves nothing when the direction reverses. Randy makes every setting by coming up to it the same way, so the play is always taken up on the same side and never enters a reading.</p>
+  <p data-pid="677c5c">Next he turns a shaft slowly under the plunger. The pointer swings between −0.03 and +0.05. From here on, the <i>wobble</i> of a turning surface is the largest reading less the least over a whole turn. A round shaft whose centre sits a distance e off the turning line comes nearest and goes farthest by e each way, so its wobble is 2e (21i1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s shaft">
+\text{wobble} = 0.05 - (-0.03) = 0.08 \text{ mm} @@ largest less least
+\text{reach} \approx R + e \cos \varphi @@ a circle off centre (21i1)
+\htmlClass{new}{e = \tfrac12 \times 0.08 = 0.04 \text{ mm}} @@ half the wobble
+  </pre>
+  <p data-pid="8239ba">Dial technique: <b>read play by moving a drive to a reading, reversing, and counting the handle’s motion before the reading moves again, and make every setting from the same side; read wobble as the largest less the least reading over a full turn, and for a round surface set off its turning line take half the wobble as the offset.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·meas.3.1</span><span class="ph understand">understand</span>How are play and wobble each read with a dial gauge, and why is a round surface’s offset half of its wobble?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21meas4">
+  <h2 class="sthead"><span class="stno">21meas4</span>Lining Up Two Shafts</h2>
+  <p data-pid="828a00">Sarah joins a motor to a pump through a coupling. She clamps a dial gauge to the motor’s half of the coupling and lets its plunger touch the pump’s half, first on the rim, then on the face, and turns both shafts together. On the rim the reading swings by 0.40 mm from top to bottom: the motor’s shaft sits 0.20 mm low, half the swing (21meas3). On the face, the tip traces a circle 100 mm across, and the gap is 0.10 mm wider at the top than at the bottom: the motor’s shaft points up toward the pump.</p>
+  <p data-pid="472379">Seen from the side, the motor’s shaft is a line. At the coupling it is 0.20 mm low, and its slope is 0.10 over 100, rising toward the pump. Going back from the coupling, it falls a further 0.001 mm for every millimetre (13b1). Its front feet are 200 mm back from the coupling and its rear feet 600 mm.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s shims">
+\text{slope} = \dfrac{0.10}{100} = 0.001 @@ face swing over its circle
+\text{front: } 0.20 + 0.001 \times 200 = 0.40 \text{ mm} @@ rise is slope times run (13b1)
+\htmlClass{new}{\text{rear: } 0.20 + 0.001 \times 600 = 0.80 \text{ mm}} @@ shim under each
+  </pre>
+  <p data-pid="191f88">With 0.40 mm under the front feet and 0.80 mm under the rear, the motor’s line rises by 0.40 mm at the front, and its slope changes by 0.40 over 400, cancelling both the offset and the slope. The same readings taken at the sides tell her how far to slide each foot sideways.</p>
+  <p data-pid="eb7f7c">Shaft-line technique: <b>read the rim and the face of a coupling while both shafts turn together; half the rim swing is the offset between the shafts’ centres, and the face swing over the diameter of its circle is the slope between them; the correction at each foot is the offset plus that slope times the foot’s distance from the coupling, with signs set by which way the shaft is off and which way it points.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·meas.4.1</span><span class="ph understand">understand</span>How do rim and face readings give the offset and the slope between two shafts, and how is the correction at each foot found from them?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21meas5">
+  <h2 class="sthead"><span class="stno">21meas5</span>Pitch, Lead and the Drill Before the Tap</h2>
+  <p data-pid="017411">Claire must cut a thread in a hole for a screw 8 mm across with a pitch of 1.25 mm: each turn of the screw moves it one pitch (12mech26). The threading tool, a tap, cuts the thread’s grooves into the wall of a drilled hole. So the hole must be drilled smaller than the screw, leaving metal for the thread, but not so small that the tap must cut the full depth and jams.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s hole">
+\text{drill} = D - P @@ size less pitch
+8 - 1.25 = 6.75 \text{ mm} @@ nearest drill: 6.8
+\text{turns for } 10 \text{ mm} = 10 \div 1.25 = 8 @@ one pitch a turn
+\htmlClass{new}{\text{two starts: lead} = 2 \times 1.25 = 2.5} @@ four turns
+  </pre>
+  <p data-pid="5d0ca0">The rule leaves the hole a little larger than the innermost size of a full thread, so the tap cuts most but not all of the thread’s depth: the thread keeps nearly all its strength and the tap turns freely. From here on, the <i>lead</i> of a screw is how far it moves in one turn. A screw with one groove has its lead equal to its pitch; a screw with two or more grooves wound side by side, as on a jar’s lid, moves by the number of grooves times the pitch, for a quick closing.</p>
+  <p data-pid="5e24d3">Tapping technique: <b>for a metric thread, drill the hole to the screw’s size less its pitch before tapping; a screw moves by its lead each turn, the number of its grooves times its pitch, so the turns needed for a distance are the distance over the lead.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·meas.5.1</span><span class="ph understand">understand</span>Why is a hole drilled to the screw’s size less its pitch before tapping, and how do the pitch and the number of grooves give the distance moved per turn?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21meas6">
+  <h2 class="sthead"><span class="stno">21meas6</span>Three Wires Read the Middle of a Thread</h2>
+  <p data-pid="030edd">Claire checks a screw 20 mm across with a pitch of 2.5 mm. What matters for its fit is not its outside but the size across the middle of its threads, where a groove is as wide as a ridge, half a pitch each. She lays three equal hard wires in the grooves, two on one side and one on the other, since grooves on opposite sides are half a pitch apart, and measures over them with a micrometer: 20.52 mm.</p>
+  <p data-pid="8ba24a">From here on, the <i>pitch line</i> is the line along the thread where groove and ridge are equally wide, and the <i>middle size</i> the diameter there. The groove is a V whose sides each lean 30° from the line across the thread. A wire of diameter W touching both sides has its centre W/2 over sin 30°, which is W, above the V’s bottom. The pitch line, where the V is P/2 wide, sits (P/4)/tan 30° above that bottom (21c3).</p>
+  <pre class="lines" data-k="ember" data-label="this page: one groove, then both sides">
+\text{centre above pitch line} = W - \tfrac{\sqrt3}{4} P @@ W less 0.433P
+\text{top of wire} = \tfrac32 W - \tfrac{\sqrt3}{4} P @@ add W/2
+M = E + 3W - \tfrac{\sqrt3}{2} P @@ both sides
+W = \dfrac{P}{\sqrt3} = 1.443:\ E = 20.52 - 4.330 + 2.165 @@ 
+\htmlClass{new}{E \approx 18.36 \text{ mm}} @@ the middle size
+  </pre>
+  <p data-pid="247fd6">The wire size P/√3 is chosen so the wires touch the sides right at the pitch line, where small errors in the angle of the sides matter least. Claire compares 18.36 mm with the limits for the middle size in the thread’s table (8meas1).</p>
+  <p data-pid="76e323">Three-wire technique: <b>to find the middle size of a 60° thread, measure over three equal wires laid in its grooves, two on one side and one on the other, and take away three wire diameters and add √3/2 of the pitch; wires of diameter the pitch over √3 touch at the pitch line.</b> For a thread whose sides meet at another angle the same steps hold with that angle’s sine and tangent.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·meas.6.1</span><span class="ph understand">understand</span>How does a measurement over wires laid in a thread’s grooves give the size across the middle of the thread, and why are three wires used and not two?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21meas7">
+  <h2 class="sthead"><span class="stno">21meas7</span>The Ridge a Round Cutter Leaves</h2>
+  <p data-pid="5fd149">Mike machines the curved face of a mould with a cutter whose end is a ball of radius 5 mm. It runs along the face in straight passes, stepping sideways 0.5 mm between them. Each pass carves a round trough, and between two troughs a thin ridge is left standing. Its height is the gap between the ball’s lowest point and where two balls 0.5 mm apart cross.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s ridge, in mm">
+(R - h)^2 + \big(\tfrac{s}{2}\big)^2 = R^2 @@ right triangle (18a4)
+h(2R - h) = \tfrac{s^2}{4} @@ opened out
+h \approx \dfrac{s^2}{8R} @@ h is tiny beside 2R
+\htmlClass{new}{\dfrac{0.25}{40} \approx 0.006 \text{ mm}} @@ six thousandths
+  </pre>
+  <p data-pid="6b07ae">Run backwards, a wanted ridge h needs a step of √(8Rh). The face is 100 mm wide and 150 mm long, and the cutter moves along at 2000 mm a minute. So it takes 100 over 0.5, 200 passes, each 150 mm: 30 000 mm, or 15 minutes. Half the ridge height needs the step cut by √2, so √2 times as many passes and as much time.</p>
+  <p data-pid="7304ae">From here on, the <i>step</i> of a cutter is the sideways distance between its passes, and the <i>ridge</i> the height of metal left between them. Ridge technique: <b>a ball cutter of radius R stepping sideways by s leaves ridges R less √(R² − s²/4) high, about s² over 8R; choose the step √(8Rh) for a wanted ridge h, and count the passes as the width over the step, and the time as the passes times the length over the cutter’s speed.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·meas.7.1</span><span class="ph understand">understand</span>How is the height of the ridge between two passes of a ball cutter found from its radius and step, and what does halving the ridge cost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21meas8">
+  <h2 class="sthead"><span class="stno">21meas8</span>Mean and Root-Mean-Square Departure</h2>
+  <p data-pid="87b579">Jean turns a shaft on a lathe. The tool’s tip is rounded, of radius 0.8 mm, and moves along 0.2 mm each turn. The surface it leaves, traced along the shaft by a fine stylus, is a row of shallow arcs, each a trough like 21meas7’s, with the feed as the step: from crest to trough Rt = f²/8r, which is 0.04 over 6.4, about 6.25 thousandths of a millimetre.</p>
+  <p data-pid="ec9080">To sum up a traced surface, first find its <i>middle line</i>: the level about which the trace’s ups and downs balance, the mean height (16g5). From here on, a surface’s <i>mean departure</i> is the mean of the sizes of its departures from the middle line (8stat2), and its <i>root departure</i> the square root of the mean of their squares (8stat1). One trough is near enough to y = Rt u², with u running from −1 to 1, so both can be worked exactly.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one trough of Jean’s shaft">
+\text{middle line} = \tfrac12 \textstyle\int_{-1}^{1} R_t u^2\,du = \tfrac13 R_t @@ area under u² (15h3)
+\text{mean departure} = R_t \textstyle\int_0^1 \big|u^2 - \tfrac13\big|\,du @@ by halves
+= \dfrac{4}{9\sqrt3} R_t \approx 0.257 R_t @@ split at u = 1/√3
+\text{root departure} = \sqrt{\tfrac15 - \tfrac19}\, R_t \approx 0.298 R_t @@ mean of squares (8stat1)
+\htmlClass{new}{0.257 \times 6.25 \approx 1.6 \text{ thousandths}} @@ about 0.032 f²/r
+  </pre>
+  <p data-pid="89f49c">So a turned finish is set by the feed squared over the tip’s radius: half the feed, a quarter of the roughness. The root departure is never less than the mean departure, since a spread squared is never below zero (8stat1); it weighs the deepest scratches more.</p>
+  <p data-pid="87b754">Departure technique: <b>trace a surface, draw its middle line at the mean height, and sum it by the mean of the sizes of the departures from that line and by the square root of the mean of their squares; for a turned surface both are fixed shares of the crest-to-trough height f² over 8r.</b> The same sums serve any traced profile, from a polished shaft to a road traced by a rolling straight-edge.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·meas.8.1</span><span class="ph understand">understand</span>How are the mean departure and the root departure of a traced surface found from its middle line, and why is the root departure never the smaller?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21meas9">
+  <h2 class="sthead"><span class="stno">21meas9</span>Peaks, Valleys and the Share of Metal</h2>
+  <p data-pid="f7129b">Randy has two surfaces with the same mean departure. One is Jean’s turned shaft, with sharp crests and round troughs. The other was ground and then lightly stoned, so its crests are flat and its troughs narrow and deep. The first wears quickly as its crests are rubbed away; the second bears a load on its flats at once, and its troughs hold oil. One number cannot tell them apart.</p>
+  <p data-pid="9a0468">Two more summaries can. From here on, a trace’s <i>peak-to-valley</i> is the highest crest less the lowest trough in each of five equal stretches of the trace, averaged over the five. And its <i>metal share</i> at a depth c below the highest crest is the share of the trace’s length where the surface stands at or above that level: what a flat plate pressed down to that depth would touch.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the metal share of one turned trough">
+\text{height } R_t u^2 \ge R_t - c @@ metal at depth c
+|u| \ge \sqrt{1 - c / R_t} @@ 
+\text{share} = 1 - \sqrt{1 - c/R_t} @@ u from −1 to 1
+\htmlClass{new}{c = \tfrac12 R_t:\ 1 - \tfrac{1}{\sqrt2} \approx 0.29} @@ little metal near the top
+  </pre>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>depth below top, share of Rt</th><th>0</th><th>¼</th><th>½</th><th>¾</th><th>1</th></tr>
+    <tr><th>turned: sharp crests</th><td>0</td><td>0.13</td><td>0.29</td><td>0.50</td><td>1</td></tr>
+    <tr><th>stoned: flat crests</th><td>0</td><td>most</td><td>most</td><td>most</td><td>1</td></tr>
+  </table></div>
+  <p data-pid="57e8d8">Metal-share technique: <b>sum a surface’s shape by its peak-to-valley, the mean over equal stretches of the highest crest less the lowest trough, and by its metal share at each depth, the share of the trace’s length at or above that level; a share that climbs slowly near the top marks sharp crests that wear away, and one that climbs fast marks flat tops that bear a load at once.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·meas.9.1</span><span class="ph understand">understand</span>What does the share of metal at each depth show about a surface that its mean departure cannot, and how is that share read off a trace?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21meas10">
+  <h2 class="sthead"><span class="stno">21meas10</span>Moves to Watch Out For</h2>
+  <p data-pid="096297">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{scale off to one side, tilt harmless}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the error is the offset times the tilt (21meas1)
+\text{twice the slant, twice the error}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a slant’s error goes as its square: four times (21meas2)
+\text{the wobble is the offset}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a round surface off centre swings by twice its offset; take half (21meas3)
+\text{set the slide by turning back to the mark}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; come up to every setting from the same side, or the play enters the reading (21meas3)
+\text{half the step, half the ridge}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the ridge goes as the step squared: a quarter (21meas7)
+\text{same mean departure, same surface}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it rates the roughness but hides whether crests are sharp or flat; read the metal share too (21meas9)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·meas.10.1</span><span class="ph understand">understand</span>Which move above treats a reading taken at a slant as if its error grew in step with the slant, and how does the error really grow?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">21·meas.11.1</span><span class="tagq">do</span>With a dial gauge or any reading tool, measure the play in a screw-driven slide and the wobble of something that turns, and say what offset the wobble implies.</div>
+  <div class="chq"><span class="chid">21·meas.11.2</span><span class="tagq">make</span>Design a measuring set-up for one size of a part of your choosing so that the scale lies on the line of the size, and say what errors of slant and play remain and how large they could be.</div>
+  <div class="chq"><span class="chid">21·meas.11.3</span><span class="tagq">converse</span>A surface with flat crests and deep narrow troughs has a metal share that climbs fast near the top. Decide whether every surface whose share climbs fast near the top must have flat crests, and give a reason.</div>
+  <div class="chq"><span class="chid">21·meas.11.4</span><span class="tagq">edge</span>Say what the ridge rule gives when the step is as wide as the cutter’s diameter, and what is actually left on the surface then.</div>
+  <div class="chq"><span class="chid">21·meas.11.5</span><span class="tagq">open</span>No small set of numbers sums up every kind of surface for every use, and new summaries keep being proposed. Choose a use, such as sealing, sliding or holding paint, and say which features of a trace you would test against that use, and how.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r21mech3.html">← 21·mech3 · how much tape is on a reel, and how fast must it spin?</a><a href="r21mech4.html">21·mech4 · what shape must a gear tooth be? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="734bcd">The error of a scale off the line is <b>Abbe error</b>, and keeping the scale on the line is the <b>Abbe principle</b>; the error of a slant is <b>cosine error</b>. The dial gauge is a <b>dial indicator</b> or <b>dial test indicator</b>; play is <b>backlash</b>, and wobble is <b>total indicator reading (TIR)</b> or <b>run-out</b>. Lining up shafts by readings on the coupling is <b>shaft alignment</b> by the <b>rim-and-face method</b>, and the correction is made with <b>shims</b>. The size-less-pitch rule gives the <b>tap drill</b> size of an <b>ISO metric screw thread</b>; the lead of a screw with several grooves is a <b>multi-start thread</b>. The middle size is the <b>pitch diameter</b>, measured by the <b>three-wire method</b> with <b>best-size wires</b>. The ridge is the <b>scallop height</b> or <b>cusp height</b>, the step the <b>step-over</b>, and the passes <b>raster passes</b> in <b>freeform surface machining</b>. The traced profile comes from a <b>profilometer</b>; the middle line is the <b>mean line</b>; the mean departure is <b>Ra</b>, the root departure <b>Rq</b> (RMS roughness), the crest-to-trough height of one turn <b>Rt</b> or the theoretical roughness, the averaged peak-to-valley <b>Rz</b>, and the metal share curve the <b>Abbott-Firestone curve</b> or <b>bearing area curve</b>. A road traced by a rolling straight-edge gives a <b>road roughness</b> profile, and a steel block with a tapered groove that shows the coarsest grains in a paint is a <b>Hegman gauge</b>, or fineness-of-grind gauge.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="5926f1">Ernst Abbe set out the rule of keeping the scale on the line of measurement in 1890. Dial indicators came into machine shops at the end of the nineteenth century. Joseph Whitworth proposed the first national standard screw thread in 1841, and William Sellers a 60° thread in 1864; the ISO metric thread was agreed in the mid twentieth century. Gustav Schmaltz built an early instrument to record a surface’s profile in 1929, and Ernest Abbott and Floyd Firestone proposed the bearing area curve in 1933, with an early stylus profilometer. The surface summaries Ra, Rq and Rz are defined in the standard ISO 4287 and its successor ISO 21920 of 2021.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

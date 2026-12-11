@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·comp4 · Can Every Repeating Task Meet Its Deadline?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17comp3.html">← 17·comp3 how does a search engine rank pages for words?</a><a href="r17crypt2.html">next: 17·crypt2 why does a key checked in halves fall so fast? →</a></p>
+  <div class="tags"><span class="tag comp">17·comp4 · computing</span></div>
+  <h1>Can Every Repeating Task Meet Its Deadline?</h1>
+  <p data-pid="32df2b">Can every repeating task meet its deadline? The small computer inside a weather station, a washing machine or a heating boiler runs the same few jobs over and over: read a sensor every few milliseconds, update a display, check a valve. Each job must be done before its next turn comes round. This page adds up each task’s share of the machine and compares the total with a bound, finds the bound’s limit with 17g’s slopes of powers, lays tasks into a fixed table built from 5h’s least common multiple, fits tasks that must each be served at least once in every few days, and runs the busiest stretch of work at the steady speed it needs, which costs least energy because power bends up with speed (14g).</p>
+  <p class="gesture" data-pid="6c9237">Divide each task’s running time by its period and add the shares. If the total is over 1, nothing can work; under a bound, a simple rule is sure to work. When no rule runs the machine, build a table that repeats every least common multiple of the periods. When speed can change, find the stretch with the most work per unit of time and run it steadily.</p>
+</header>
+
+<section class="class step" data-step="17comp41">
+  <h2 class="sthead"><span class="stno">17comp41</span>Adding the Shares, and the Soonest Deadline First</h2>
+  <p data-pid="ac9a67">Randy programs the controller of a garden weather station. Task A reads the wind every 5 milliseconds and takes 2 to run; task B reads the rain gauge every 7 milliseconds and takes 4. Each run must finish before the task’s next run is due.</p>
+  <p data-pid="b59dd9">From here on, a task’s <i>share</i> is its running time over its period: the part of the machine’s time it needs, as a ratio (5j). A’s share is 2/5 and B’s is 4/7. If the shares added to more than 1, the tasks would need more time than there is, and nothing could save them.</p>
+<div class="eqline c6" data-tex="\tfrac25 + \tfrac47 = \tfrac{34}{35} \le 1"></div>
+  <p data-pid="d53b6b">Randy’s rule: at every moment, run the waiting job whose deadline comes soonest. From here on, that is the <i>soonest-deadline rule</i>.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>milliseconds</th><th>0 to 2</th><th>2 to 6</th><th>6 to 8</th><th>8 to 12</th><th>12 to 14</th></tr>
+    <tr><th>runs</th><td>A</td><td>B</td><td>A</td><td>B</td><td>A</td></tr>
+    <tr><th>why</th><td>A due at 5</td><td>B due at 7, A’s next at 10</td><td>A due at 10</td><td>B due at 14</td><td>A due at 15</td></tr>
+  </table></div>
+  <p data-pid="8059b6">Every job finishes in time, and the pattern repeats every 35 milliseconds, the least common multiple of 5 and 7 (5h). Soonest-deadline technique: <b>tasks that repeat, each due by its next release, all meet their deadlines under the soonest-deadline rule exactly when their shares add to at most 1.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·comp4.1.1</span><span class="ph understand">understand</span>What is a task’s share, and when does the soonest-deadline rule meet every deadline?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17comp42">
+  <h2 class="sthead"><span class="stno">17comp42</span>Fixed Ranks, and a Bound That Heads to ln 2</h2>
+  <p data-pid="12b2fa">Many controllers do not compare deadlines while running. Each task gets a fixed rank instead, and the machine always runs the highest-ranked waiting job. From here on, the <i>shorter-period rule</i> ranks a task higher the shorter its period. Run Randy’s tasks that way: A outranks B.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>milliseconds</th><th>0 to 2</th><th>2 to 5</th><th>5 to 7</th><th>at 7</th></tr>
+    <tr><th>runs</th><td>A</td><td>B</td><td>A</td><td>B has had 3 of its 4</td></tr>
+  </table></div>
+  <p data-pid="9f0052">At 5 A comes back and pushes B aside, and B misses its deadline at 7, though the shares are under 1. For n tasks under fixed ranks there is a lower bound that is always safe: shares adding to at most n(2<sup>1/n</sup> − 1) all meet their deadlines under the shorter-period rule. Two tasks give about 0.83, and Randy’s 0.97 is over it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the bound as n grows">
+n = 1, 2, 3, 10:\ 1,\ 0.83,\ 0.78,\ 0.72 @@ it falls
+n(2^{1/n} - 1) = \dfrac{2^x - 1}{x},\ x = \tfrac1n @@ rewrite
+\to (2^x)' \text{ at } 0 = 2^0 \ln 2 @@ a slope (13a, 17g)
+\htmlClass{new}{= \ln 2 \approx 0.69} @@ never below this
+  </pre>
+  <p data-pid="dfe562">Shorter-period technique: <b>under fixed ranks, giving the higher rank to the shorter period, n repeating tasks all meet their deadlines if their shares add to at most n(2<sup>1/n</sup> − 1), which is never below ln 2; above the bound they may or may not, and must be checked over a full cycle.</b> With B taking 2 milliseconds instead of 4, the shares are 0.69 and the shorter-period rule is safe. Fixed ranks are kept for their simplicity: when the machine is overloaded, the lowest-ranked task is the one that fails.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·comp4.2.1</span><span class="ph understand">understand</span>Why can tasks whose shares fill less than the whole machine still miss deadlines under fixed ranks, and what does the safe bound head to as the number of tasks grows?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17comp43">
+  <h2 class="sthead"><span class="stno">17comp43</span>A Fixed Table Built on the Least Common Multiple</h2>
+  <p data-pid="796906">Sarah’s pump controller has no operating system at all: it runs a table, written by hand, of which task goes when. Task A runs every 25 milliseconds for 10; task B every 50 for 8; task C every 100 for 5.</p>
+  <p data-pid="6f688f">From here on, the <i>long cycle</i> is the least common multiple of the periods, after which the whole pattern repeats, and a <i>frame</i> is one of the equal slices the long cycle is cut into; at each frame’s start the controller runs the tasks listed for that frame. The frame length f must divide the long cycle, be at least the longest running time, so no task is cut in two, and for every period T meet one more test.</p>
+  <pre class="lines" data-k="ember" data-label="this page: choosing the frame">
+\operatorname{lcm}(25, 50, 100) = 100 @@ the long cycle (5h)
+2f - \gcd(f, T) \le T @@ for every period T (4j)
+f = 20:\ 40 - 5 = 35 > 25 @@ fails for A
+f = 25:\ 25 \le 25,\ 25 \le 50,\ 25 \le 100 @@ passes for all
+  </pre>
+  <p data-pid="d8a7d0">The test says a job released just after a frame starts can still be picked up at the next frame’s start and finished by that frame’s end; the gcd measures how soon after a frame’s start a release can fall. f = 10 passes too, but 25 means fewer frame starts. With f = 25, the long cycle holds four frames.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>frame</th><th>1</th><th>2</th><th>3</th><th>4</th></tr>
+    <tr><th>tasks</th><td>A, B, C</td><td>A</td><td>A, B</td><td>A</td></tr>
+    <tr><th>time used</th><td>23 of 25</td><td>10 of 25</td><td>18 of 25</td><td>10 of 25</td></tr>
+  </table></div>
+  <p data-pid="62b82a">Frame-table technique: <b>to run repeating tasks with no operating system, take the long cycle as the least common multiple of the periods, choose a frame length that divides it, holds the longest task and passes 2f − gcd(f, T) ≤ T for every period, and fill the frames by hand so each task runs once in each of its periods.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·comp4.3.1</span><span class="ph understand">understand</span>What fixes the length of the long cycle, and what conditions must a frame length satisfy?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17comp44">
+  <h2 class="sthead"><span class="stno">17comp44</span>Served at Least Once in Every Few Days</h2>
+  <p data-pid="8cd038">Claire drives one van and can visit one shop a day. Shop A must be visited at least once in every 2 days, shop B once in every 4, and shops C and D once in every 8. From here on, a shop’s <i>density</i> is 1 over its number of days, and the van’s density is their sum.</p>
+  <pre class="lines" data-k="ember" data-label="this page: densities">
+\tfrac12 + \tfrac14 + \tfrac18 + \tfrac18 = 1 @@ four shops
+\text{A B A C A B A D, repeated} @@ a plan that fits
+  </pre>
+  <p data-pid="517292">Density over 1 can never fit: over a long run, each shop needs at least its density of the days. Density at most 1 is not always enough. Shops needing visits in every 2 and every 3 days have density 5/6 and fit: A B A B. Add any third shop and nothing fits, since A takes every other day and B then needs every one of the rest.</p>
+  <p data-pid="cb512b">A safe test: if the density is at most ½, round each shop’s number of days down to a power of two. That at most doubles each density, so the total is at most 1, and powers of two with total at most 1 always nest into a plan like Claire’s. Shops needing every 3, 5 and 7 days have density about 0.68; rounded to 2, 4 and 4 the total is exactly 1, and A B A C fits.</p>
+  <p data-pid="9f8b23">Density technique: <b>tasks that must each be served at least once in every a days, one task a day, cannot fit if the sum of 1/a is over 1, and always fit if it is at most ½, by rounding each a down to a power of two; in fact every density up to 5/6 fits, and just above 5/6 some do not.</b> That 5/6 is enough was proved only in 2024, by a long search over cases.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·comp4.4.1</span><span class="ph understand">understand</span>Why can tasks whose densities add to more than the whole never fit, and why does rounding each period down to a power of two give a safe test?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17comp45">
+  <h2 class="sthead"><span class="stno">17comp45</span>Running the Busiest Stretch at a Steady Speed</h2>
+  <p data-pid="485a28">Evita’s phone chip can run fast or slow. Its power grows as the cube of its speed, so energy, power times time, is s³ × t. Work of 6 units in 2 seconds at a steady speed 3 costs 27 × 2 = 54; at speed 2 for a second and then 4 for a second it costs 8 + 64 = 72. Power bends up with speed, so steady is cheapest (14g’s middle technique).</p>
+  <p data-pid="c179d2">The chip has three jobs, each with a start, a deadline and an amount of work: job 1 from 0 to 6 seconds, 3 units; job 2 from 2 to 4, 4 units; job 3 from 5 to 9, 2 units. From here on, a stretch’s <i>load</i> is the work of the jobs lying wholly inside it, over its length.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the busiest stretch, then the next">
+[2, 4]:\ \tfrac42 = 2;\quad [0, 6]:\ \tfrac76 @@ the busiest is [2, 4]
+\text{job 2 at speed 2; cut out } [2, 4] @@ close the gap
+\text{job 1: } [0, 4],\ \tfrac34;\quad \text{job 3: } [3, 7],\ \tfrac24 @@ times shifted
+\text{job 1 at } \tfrac34;\ \text{then job 3: } \tfrac23 @@ repeat
+\htmlClass{new}{16 + 1.69 + 0.89 \approx 18.6} @@ energy, s³ × t
+  </pre>
+  <p data-pid="bd107f">So job 2 runs at speed 2 from 2 to 4, job 1 at ¾ in the four seconds around it, and job 3 at ⅔ from 6 to 9. Running job 1 in the first two seconds alone would need speed 1.5 and cost 6.75 instead of 1.69. Busiest-stretch technique: <b>find the stretch with the greatest load, run its jobs at that load as a steady speed, cut the stretch out of the timeline, and repeat on what is left; when power bends up with speed, this meets every deadline with the least energy.</b> The proof that nothing beats it uses the bend and an exchange of work between stretches, and the page uses its result.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·comp4.5.1</span><span class="ph understand">understand</span>Why is a steady speed cheaper than a mix of speeds doing the same work, and what does the method do with the stretch of greatest load?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17comp46">
+  <h2 class="sthead"><span class="stno">17comp46</span>Moves to Watch Out For</h2>
+  <p data-pid="f3146b">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{shares under 1, so fixed ranks will do}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; shares of 34/35 still missed a deadline under the shorter-period rule (17comp42)
+\text{over the bound, so it must fail}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the bound is safe, not sharp; above it, check a full cycle (17comp42)
+\text{frame} = \text{the shortest period}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the frame must divide the long cycle, hold the longest task and pass 2f − gcd(f, T) ≤ T (17comp43)
+\text{density at most 1, so it fits}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; every 2 and every 3 days plus any third shop has density under 1 for a long third period and never fits (17comp44)
+\text{run flat out, then rest}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; power bends up with speed, so a steady speed does the same work for less (17comp45)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·comp4.6.1</span><span class="ph understand">understand</span>Which move above trusts that shares filling less than the whole machine are enough under fixed ranks, and what timeline shows otherwise?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·comp4.7.1</span><span class="tagq">do</span>Take a few repeating tasks of your own with shares that fill less than the whole machine, draw their timelines over a full cycle under the soonest-deadline rule and under the shorter-period rule, and mark any missed deadline.</div>
+  <div class="chq"><span class="chid">17·comp4.7.2</span><span class="tagq">make</span>Make a few repeating tasks whose shares add to more than the fixed-rank bound and that still all meet their deadlines under the shorter-period rule.</div>
+  <div class="chq"><span class="chid">17·comp4.7.3</span><span class="tagq">converse</span>Shares that fit within the whole machine guarantee the soonest-deadline rule works. Decide whether the soonest-deadline rule failing means the shares add to more than the whole machine, and give a reason.</div>
+  <div class="chq"><span class="chid">17·comp4.7.4</span><span class="tagq">edge</span>Say what happens to the frame-table method when one task’s period shares no factor with the others, and how long the long cycle becomes.</div>
+  <div class="chq"><span class="chid">17·comp4.7.5</span><span class="tagq">open</span>For tasks that need service at least once in every few slots, ask how to decide quickly whether a given set fits when its density lies between the proved safe level and the most that could ever fit, and say what you would try first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17comp3.html">← 17·comp3 · how does a search engine rank pages for words?</a><a href="r17crypt2.html">17·crypt2 · why does a key checked in halves fall so fast? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="3d3ac2">A task’s share is its <b>utilization</b>; the soonest-deadline rule is <b>earliest deadline first</b> (EDF), and the shorter-period rule is <b>rate-monotonic scheduling</b> (RMS), whose bound is the <b>Liu and Layland bound</b>. The study is <b>real-time scheduling</b> of <b>periodic tasks</b> with <b>implicit deadlines</b>. A hand-built table is a <b>cyclic executive</b>; the long cycle is the <b>major cycle</b> or <b>hyperperiod</b>, and a frame is a <b>minor cycle</b>. Service at least once in every a slots is <b>pinwheel scheduling</b>, and 5/6 is its <b>density threshold</b>. Running the busiest stretch first is the <b>YDS algorithm</b>, a method of <b>speed scaling</b> or <b>dynamic voltage and frequency scaling</b>; a stretch’s load is its <b>intensity</b>, and the busiest one is the <b>critical interval</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="e881fd">Chung Laung Liu and James Layland proved the bound n(2<sup>1/n</sup> − 1) and the result for earliest deadline first in 1973. Cyclic executives ran early real-time systems in the 1960s and 1970s, and T. P. Baker and Alan Shaw set out the frame tests in 1989. Robert Holte, Al Mok, Louis Rosier, Igor Tulchinsky and Donald Varvel introduced pinwheel scheduling in 1989; Akitoshi Kawamura proved in 2024 that density 5/6 is always enough. Frances Yao, Alan Demers and Scott Shenker gave the busiest-stretch method in 1995.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

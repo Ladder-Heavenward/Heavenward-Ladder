@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>21·nav20 · How Far Can a Telescope See, and Through How Much Air?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r21nav19.html">← 21·nav19 how far away is that star?</a><a href="r21nav21.html">next: 21·nav21 what can a dip in starlight reveal? →</a></p>
+  <div class="tags"><span class="tag nav">21·nav20 · navigation</span></div>
+  <h1>How Far Can a Telescope See, and Through How Much Air?</h1>
+  <p data-pid="787f08">How far can a telescope see, and through how much air? A star’s magnitude is a log of its light (17phys51), so every factor that multiplies the light adds to the magnitude: the width of the telescope, the distance of the star, and each layer of air in the way. 17phys53 found the faintest star a telescope shows. This page sizes the beam that leaves the eyepiece, says why a wide telescope helps a star more than a glowing patch, turns a focus distance into seconds of arc on a camera, times an exposure before the stars smear, measures the air’s dimming and takes it away, and reads a burst of particles from a dying star in a neighbouring galaxy.</p>
+  <p class="gesture" data-pid="39678c">Light that multiplies, magnitudes that add. A wider telescope, a nearer star and a thinner slice of air each multiply the light, so each is a number of magnitudes added or taken away. When the dimming is a fixed number of magnitudes for each layer, the brightness above all the air is a straight line read back to no air at all.</p>
+</header>
+
+<section class="class step" data-step="21nav201">
+  <h2 class="sthead"><span class="stno">21nav201</span>The Beam That Leaves the Eyepiece</h2>
+  <p data-pid="02b2f9">Evita’s telescope has a main mirror 200 mm wide and a focus distance of 1200 mm. With a 25 mm eyepiece its power is 1200 over 25, or 48 (9meas21). Light from a star fills the whole mirror, comes to a point at the focus, and leaves the eyepiece as a narrow parallel beam. Evita sees that beam as a small bright disc if she holds a card behind the eyepiece.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s eyepieces">
+\tfrac{1200}{25} = 48 @@ power (9meas21)
+\tfrac{200}{48} \approx 4.2\ \text{mm} @@ the beam leaving the eyepiece
+\tfrac{200}{7} \approx 29 @@ lowest power for a pupil of 7 mm
+\htmlClass{new}{\tfrac{1200}{29} \approx 42\ \text{mm}} @@ the longest eyepiece worth using
+  </pre>
+  <p data-pid="bd73f7">From here on, the <i>eye beam</i> is the width of the parallel beam that leaves the eyepiece, and a telescope’s <i>focal ratio</i> is its focus distance over its width, the f-number of 17phys43. The rays that enter at the mirror’s edge cross at the focus and spread to the eyepiece; the two triangles that meet at the focus have the same shape (18f7), so the beam is the mirror’s width times the eyepiece’s focus distance over the mirror’s.</p>
+<div class="eqline c6" data-tex="\text{eye beam} = \tfrac{D}{\text{power}} = \tfrac{f_{\text{eyepiece}}}{N}"></div>
+  <p data-pid="5ea4b9">Eye-beam technique: <b>the beam leaving the eyepiece is the telescope’s width over the power, which is also the eyepiece’s focus distance over the focal ratio; a beam wider than the eye’s pupil spills light on the iris, so the lowest useful power is the telescope’s width over the pupil’s.</b> A dark-adapted pupil opens to about 7 mm, and less with age. The highest useful power is set by how finely the mirror can separate two points, which waves and 32·phys carry.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·nav20.1.1</span><span class="ph understand">understand</span>What sets the width of the beam that leaves an eyepiece, and why is there a lowest power worth using?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21nav202">
+  <h2 class="sthead"><span class="stno">21nav202</span>Points Gain With Width, Patches With the Ratio</h2>
+  <p data-pid="06a7c8">Jean’s telescope is 80 mm wide at focal ratio 6; Evita’s is 200 mm, also at focal ratio 6. On a star, Evita’s shows two magnitudes fainter, by 17phys53. They photograph a faint glowing cloud, each with the same camera, and need the same exposure. A star is a point: all the light the mirror catches lands on a spot that stays a spot. A cloud is a patch: its picture grows with the focus distance.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two telescopes at focal ratio 6">
+5 \log_{10} \tfrac{200}{80} \approx 2.0 @@ stars: magnitudes gained (17phys53)
+\text{light caught} \propto D^2 @@ the mirror’s area
+\text{patch area} \propto f^2 @@ the picture grows with the focus
+\htmlClass{new}{\text{light per area} \propto \tfrac{D^2}{f^2} = \tfrac{1}{N^2}} @@ the same for both
+  </pre>
+  <p data-pid="0e92a3">Patch technique: <b>a point of light gains with the telescope’s width squared, whatever the focal ratio; a glowing patch gives light per area of picture in proportion to one over the focal ratio squared, whatever the width.</b> So for a cloud a faster ratio cuts the exposure, and for faint stars only a wider mirror helps. Jean at focal ratio 4 would need (4/6)², under half the time, on the cloud.</p>
+  <p data-pid="6eda3f">To the eye the same rule closes a door. The eye’s own focal ratio is set by its pupil, and the eye beam can be no wider than the pupil before light is lost. So a telescope never shows a patch brighter per area than the naked eye sees it at its widest pupil: it shows the patch bigger, and bigger is what lets a faint patch be noticed.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·nav20.2.1</span><span class="ph understand">understand</span>Why does a wider telescope help a faint star but not the brightness per area of a faint patch, and what does help the patch?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21nav203">
+  <h2 class="sthead"><span class="stno">21nav203</span>Seconds of Arc on the Sensor</h2>
+  <p data-pid="5c462c">Claire fits her camera at Evita’s focus, 1200 mm from the mirror. Its sensor has square pixels 3.76 thousandths of a millimetre across. The Moon spans about 31 minutes of arc. Will it fit, and how much sky does each pixel see?</p>
+  <p data-pid="e1e6b9">A star at a small angle θ from the axis lands f tan θ from the centre of the picture, and for a small θ in radians tan θ is about θ (21f2). From here on, a <i>second of arc</i> is a sixtieth of a minute, 1/3600 of a degree. A half turn is π radians and 180 degrees (21j2), so one radian is 180 × 3600 / π seconds.</p>
+  <pre class="lines" data-k="ember" data-label="this page: seconds per millimetre">
+\tfrac{180 \times 3600}{\pi} \approx 206\,265 @@ seconds of arc in a radian (21j2)
+\tfrac{206\,265}{1200} \approx 172\ \text{per mm} @@ Evita’s focus
+172 \times 0.00376 \approx 0.65\ \text{per pixel} @@ each pixel
+\htmlClass{new}{\tfrac{31 \times 60}{172} \approx 10.8\ \text{mm}} @@ the Moon’s picture
+  </pre>
+  <p data-pid="7ec7f9">Sky-scale technique: <b>at focus distance f, each millimetre of the picture spans 206 265 / f seconds of arc, with f in millimetres; the angle a picture covers is its size times that, so long as the angle is small enough that tan θ is θ.</b> The Moon is 10.8 mm across, so it fits a sensor about 23 mm wide with room to spare.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·nav20.3.1</span><span class="ph understand">understand</span>How is the angle of sky that a millimetre of the picture covers found from the focus distance, and when does the rule hold?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21nav204">
+  <h2 class="sthead"><span class="stno">21nav204</span>How Long Before the Stars Trail</h2>
+  <p data-pid="d3bf6a">Claire puts her camera on a fixed stand with a 24 mm lens to catch the Milky Way. Photographers tell her to keep the exposure under 500 divided by the focus distance, here about 21 seconds. Where does 500 come from?</p>
+  <p data-pid="6c1af8">The sky turns once a star day, 86 164 seconds, so a star on the sky’s equator moves about 15 seconds of arc each second (5nav5). Sky-scale turns that into millimetres on the sensor, and a trail is too long when it passes an allowed smear b. A star a turn δ from the sky’s equator moves on a smaller circle, of radius cos δ times the equator’s (21cb18.1), so it moves more slowly.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s 24 mm lens">
+\tfrac{360 \times 3600}{86\,164} \approx 15.04 @@ seconds of arc each second
+\tfrac{15.04 \times 24}{206\,265} \approx 0.00175\ \text{mm/s} @@ the drift on the sensor
+t = \tfrac{206\,265}{15.04}\cdot\tfrac{b}{f} \approx 13\,700\,\tfrac{b}{f} @@ time to smear b
+\htmlClass{new}{b \approx 0.036\ \text{mm gives } t \approx \tfrac{500}{f}} @@ the photographers’ rule
+  </pre>
+  <p data-pid="177ec9">Trail technique: <b>a fixed camera may expose for about 13 700 times the allowed smear over the focus distance, in millimetres and seconds, divided by cos δ for a star at turn δ from the sky’s equator; the rule of 500 is this with a smear of about 0.036 mm.</b> Pixels on a new sensor are a tenth of that, so a sharp-to-the-pixel picture needs about a tenth of the time. Near the pole stars barely trail: at δ of 60°, cos δ is ½ and the time doubles.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·nav20.4.1</span><span class="ph understand">understand</span>Where does a rule for the longest exposure before stars trail come from, and how should it change for stars near the sky’s pole?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21nav205">
+  <h2 class="sthead"><span class="stno">21nav205</span>How Much Air Is in the Way</h2>
+  <p data-pid="9f5596">Mike watches a star climb in the east. Low down it looks dimmer than when it is high, though nothing about the star has changed. Its light comes through more air. Take the air as flat layers, with the star’s light slanting through at an angle z from straight up.</p>
+  <p data-pid="84b1af">A layer of thickness h is crossed along a slant whose side next to z is h, so the slant is h over cos z (21b5), that is, h sec z (21c4). Every layer is crossed at the same angle, so the whole air is crossed sec z times as thickly as straight up. From here on, a star’s <i>air count</i> is sec z, the air crossed in units of the air straight overhead.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s star">
+z = 0:\ \sec 0 = 1 @@ straight up
+z = \tfrac{\pi}{6}:\ \sec z \approx 1.155 @@ 30° from straight up
+\htmlClass{new}{z = \tfrac{\pi}{3}:\ \sec z = 2} @@ twice the air, 60° from straight up
+  </pre>
+  <p data-pid="f2310e">Air-count technique: <b>light arriving at angle z from straight up crosses sec z times the air overhead, as long as the air may be taken as flat layers.</b> Near the horizon sec z runs off without bound, but the real air curves with the Earth (23nav), so the count stays near 38 at the horizon; the flat rule is good to about z of 75°.</p>
+  <p data-pid="01ee65">Each layer passes the same share of the light, so the layers act as stacked filters: their darknesses add (17phys42), and the star’s magnitude grows by a fixed amount for each unit of air count. From here on, that amount is the air’s <i>dimming rate</i> k, in magnitudes for each air count.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·nav20.5.1</span><span class="ph understand">understand</span>Why does a star’s light cross more air at a slant, by what factor, and where does the flat-layer rule fail?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21nav206">
+  <h2 class="sthead"><span class="stno">21nav206</span>Reading the Brightness Above the Air</h2>
+  <p data-pid="602116">Mike measures his star twice: magnitude 5.03 at air count 1.155, and 5.20 at air count 2. The star has not changed, so all the difference is air. By air-count, the magnitude is the magnitude above the air plus k times the air count: a straight line in the air count, with slope k (13a1).</p>
+<div class="eqline c6" data-tex="m = m_0 + kX"></div>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s two readings">
+k = \tfrac{5.20 - 5.03}{2 - 1.155} \approx 0.20 @@ the slope
+m_0 = 5.03 - 0.20 \times 1.155 \approx 4.80 @@ back to no air
+\htmlClass{new}{5.20 - 0.20 \times 2 = 4.80} @@ the other reading agrees
+  </pre>
+  <p data-pid="ced679">Zero-air technique: <b>measure the same star at two or more air counts, draw the magnitude against the air count, and carry the line back to an air count of 0; the line’s height there is the star’s magnitude above the air, and its slope is the night’s dimming rate.</b> The rate is larger for blue light than red, so it is found for each filter, and it changes from night to night. A good high site gives about 0.2 magnitudes per air count in yellow light.</p>
+  <p data-pid="2d6862">With two readings the line is fixed. With many readings, each a little off, the best line through them all is rung 30’s work. The same line, drawn for the Sun through a clear day, gives the sunlight above the air.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·nav20.6.1</span><span class="ph understand">understand</span>How is a star’s brightness above the air found from readings taken through the air, and what does the slope of the line tell you?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21nav207">
+  <h2 class="sthead"><span class="stno">21nav207</span>Counting a Burst From a Dying Star</h2>
+  <p data-pid="e4eba5">On 23 February 1987, tanks of water deep underground in Japan, the United States and the Caucasus mountains caught about two dozen neutrinos within 13 seconds (8phys43 met neutrinos). They came from a star that had just fallen in on itself and blown apart in a small galaxy beside ours, about 51 400 parsecs away. The catches showed that about 5 × 10¹³ of one kind passed through each square metre of Earth, each carrying about 15 MeV.</p>
+  <p data-pid="faa3ce">Run 8phys43’s count-from-power backwards: the count through each square metre times the skin of a ball as wide as the distance is the count sent out. Five other kinds of neutrino left in about the same numbers, so multiply by six.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the burst">
+r \approx 51\,400 \times 3.09 \times 10^{16} \approx 1.59 \times 10^{21}\ \text{m} @@ the distance (17phys52’s parsec)
+4\pi r^2 \approx 3.2 \times 10^{43}\ \text{m}^2 @@ the skin (21o4)
+5 \times 10^{13} \times 3.2 \times 10^{43} \approx 1.6 \times 10^{57} @@ one kind sent out
+\times 6 \approx 10^{58} @@ all six kinds
+10^{58} \times 2.4 \times 10^{-12}\ \text{J} \approx 2.3 \times 10^{46}\ \text{J} @@ 15 MeV each
+\htmlClass{new}{\approx 190 \times \text{the Sun’s light in } 10^{10}\ \text{years}} @@ 3.8 × 10²⁶ W for 3.2 × 10¹⁷ s
+  </pre>
+  <p data-pid="fedfb7">Burst-count technique: <b>the count a source sent out is the count through each unit of area here times 4πr², and the energy is that count times each one’s energy; a source that sends every kind alike is counted from one kind times the number of kinds.</b> The burst carried more energy in ten seconds than the Sun will give as light in its life.</p>
+  <p data-pid="a978d9">The neutrinos had travelled about 168 000 years, 5.3 × 10¹² seconds, and the fast and slow ones arrived within 13 seconds: their speeds differ by less than 13 over 5.3 × 10¹², about 2.5 parts in a million million. Turning that into a bound on the neutrino’s mass needs the link between energy and speed that 29·phys builds. The light came about three hours later, not because light is slower, but because it had to wait for the star’s outer layers to blow open.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·nav20.7.1</span><span class="ph understand">understand</span>How is the total count and energy of a burst found from what passes through a small area far away, and what does a narrow spread of arrival times say?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21nav208">
+  <h2 class="sthead"><span class="stno">21nav208</span>How Near Before It Outshines the Moon?</h2>
+  <p data-pid="23e4ec">The same star peaked at magnitude about 2.9, easy to see by eye from the southern sky. How bright would such a burst be if it went off among the nearby stars? By 17phys52 its true magnitude is its seen magnitude less five times the log of its distance over 10 parsecs.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the true magnitude">
+M = 2.9 - 5 \log_{10} \tfrac{51\,400}{10} @@ distance (17phys52)
+= 2.9 - 5 \times 3.71 \approx -15.7 @@ its true peak
+  </pre>
+  <p data-pid="7dff37">The full Moon is magnitude about −12.7. Run 17phys52 the other way: the distance at which a true magnitude of −15.7 is seen at −12.7. Bursts of this kind are often brighter, near a true magnitude of −17. The neutrinos go as one over the distance squared too, so a tank of the 1987 size would count about twelve times the distance ratio squared.</p>
+  <pre class="lines" data-k="ember" data-label="this page: as bright as the full Moon">
+d = 10^{(-12.7 + 15.7 + 5)/5} \approx 39\ \text{pc} @@ a burst like 1987’s
+d = 10^{(-12.7 + 17 + 5)/5} \approx 72\ \text{pc} @@ a brighter one
+\htmlClass{new}{12 \times \big(\tfrac{51\,400}{39}\big)^2 \approx 2 \times 10^{7}} @@ neutrinos one tank would catch at 39 pc
+  </pre>
+  <p data-pid="2bb717">Near-burst technique: <b>to find how near a source of known true magnitude must be to look as bright as a chosen object, set its seen magnitude to the object’s and run the distance technique backwards; every count that spreads evenly grows by the square of the distance ratio.</b> Rare as such bursts are, one among the nearer stars would hang in the sky like a second Moon for weeks.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·nav20.8.1</span><span class="ph understand">understand</span>How do you find how near a source of known true brightness must be to match a chosen brightness, and how does its count of particles change with that distance?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21nav209">
+  <h2 class="sthead"><span class="stno">21nav209</span>Moves to Watch Out For</h2>
+  <p data-pid="1239df">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{more power shows fainter stars}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the light caught is set by the width; power only sets the eye beam (21nav201)
+\text{a lower focal ratio shows fainter stars}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; points gain with width; the ratio speeds only patches (21nav202)
+\text{the telescope makes the cloud brighter}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; per area it can only match the naked eye; it makes the cloud bigger (21nav202)
+\text{air count } \propto \text{ height lost}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the count is sec z, the slant over the straight path (21nav205)
+m_0 = m - k\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; take away k times the air count, not k once (21nav206)
+\text{the light came late, so light is slower}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the light left later, when the star’s outer layers opened (21nav207)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·nav20.9.1</span><span class="ph understand">understand</span>Which move above mixes up what the width of a telescope does with what its power or its focal ratio does, and which footings catch it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">21·nav20.10.1</span><span class="tagq">do</span>Choose a telescope and a camera, find the sky each pixel sees and the longest exposure on a fixed stand before stars smear by a chosen number of pixels, for a star on the sky’s equator and one near the pole.</div>
+  <div class="chq"><span class="chid">21·nav20.10.2</span><span class="tagq">make</span>Make up three readings of one star at three air counts with a little error in each, draw the line by eye, and say how far the brightness above the air could be off.</div>
+  <div class="chq"><span class="chid">21·nav20.10.3</span><span class="tagq">converse</span>The air-count technique says more air gives more dimming. Say whether a star that dims as it sinks proves the dimming is in the air, and what reading would tell the air from a change in the star.</div>
+  <div class="chq"><span class="chid">21·nav20.10.4</span><span class="tagq">edge</span>Say what the eye-beam technique gives when the power is so low that the beam is wider than the pupil, and what the trail technique gives for a star at the sky’s pole.</div>
+  <div class="chq"><span class="chid">21·nav20.10.5</span><span class="tagq">open</span>Nobody yet knows the exact mass of the lightest neutrino. Say what a burst’s spread of arrival times can and cannot settle about it, and what you would want to measure in the next burst.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r21nav19.html">← 21·nav19 · how far away is that star?</a><a href="r21nav21.html">21·nav21 · what can a dip in starlight reveal? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="0de528">Power is <b>magnification</b>. The eye beam is the <b>exit pupil</b>, whose image of the main mirror is the <b>Ramsden disc</b>; focal ratio is the <b>f-number</b> or <b>f-ratio</b>, and the light caught is the <b>light-gathering power</b>, whose limit is the <b>limiting magnitude</b>. Brightness per area is <b>surface brightness</b>, which no lens or mirror can raise, a fact of <b>étendue</b> or <b>conservation of radiance</b>. Seconds of arc per millimetre is the <b>plate scale</b> or <b>image scale</b>, and per pixel the <b>pixel scale</b>. The exposure rule is the <b>500 rule</b>, with stricter forms such as the <b>NPF rule</b>; 15 seconds of arc a second is the <b>sidereal rate</b>. The air count is <b>airmass</b>, sec z the <b>plane-parallel</b> approximation, the dimming <b>atmospheric extinction</b> with its <b>extinction coefficient</b>, and the line back to no air a <b>Bouguer line</b> or <b>Langley extrapolation</b>, from the <b>Beer-Lambert law</b>. The burst is a <b>core-collapse supernova</b>, this one <b>SN 1987A</b> in the <b>Large Magellanic Cloud</b>; its particles are <b>supernova neutrinos</b>, the six kinds the three <b>flavours</b> and their <b>antineutrinos</b>, and a burst among the nearby stars is a <b>near-Earth supernova</b>. The distance technique’s m − M is the <b>distance modulus</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="dfbede">Jesse Ramsden made fine instruments in London in the 1700s, and his disc is named for him. Pierre Bouguer measured the dimming of the Moon’s light through air in 1729, and Johann Heinrich Lambert put the rule into mathematics in 1760; Samuel Langley used the line back to no air to measure sunlight in the 1880s. The 500 rule comes from the days of film; its origin is not recorded. On 23 February 1987 the Kamiokande II detector in Japan caught 11 or 12 neutrinos, the IMB detector in the United States 8, and the Baksan detector in the Caucasus 5; Ian Shelton and Oscar Duhalde saw the new star the next night. Georgiy Zatsepin proposed in 1968 to weigh neutrinos by the spread of a burst. Masatoshi Koshiba shared the 2002 Nobel Prize in physics for the catch.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

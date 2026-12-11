@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·crypt2 · Why Does a Key Checked in Halves Fall So Fast?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17comp4.html">← 17·comp4 can every repeating task meet its deadline?</a><a href="r17crypt3.html">next: 17·crypt3 can a login be copied and replayed? →</a></p>
+  <div class="tags"><span class="tag crypt">17·crypt2 · cryptography</span></div>
+  <h1>Why Does a Key Checked in Halves Fall So Fast?</h1>
+  <p data-pid="872816">Why does a key checked in halves fall so fast? 17·crypt counted a key’s choices as a product: every place in the key multiplies the guesser’s work, and logs turn that product into bits. The count is only true if the guesser must get every place right at once. A lock that says “the first half is right” before the second half is tried lets the guesser win each half in turn, and then the counts add instead of multiplying. This page counts what a worn keypad and a dial lock really leave, finds how a lock that answers in halves falls from ten million guesses to eleven thousand, sweeps three short keys cut from one secret in a single search, counts the keys that open a lock built to take a master key, and finds that a long key grown from the clock has only the bits of the clock.</p>
+  <p class="gesture" data-pid="9e9a59">Ask of every key: must the guesser get it all right at once, or can a part be checked, or guessed, on its own? All at once, the parts’ counts multiply (4k6) and their bits add. Part by part, the counts add (4k5), and the bits are those of the biggest part, plus a little. Then ask where the key came from: a key made from something smaller has no more bits than the smaller thing.</p>
+</header>
+
+<section class="class step" data-step="17crypt21">
+  <h2 class="sthead"><span class="stno">17crypt21</span>What a Worn Keypad and a Dial Really Leave</h2>
+  <p data-pid="61cd36">The keypad on Claire’s side gate takes a code of four digits. Each place may be any of ten digits, so by counted-functions (4k9) there are ten thousand codes. After a year of use, four buttons are shiny and the other six are clean.</p>
+  <p data-pid="53338d">Now a guesser knows which four digits the code uses. If each is used once, the code is an arrangement of those four (4k11). If only three buttons are worn, one digit is used twice: choose which, then arrange four symbols with one pair alike (4k19).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the gate’s keypad">
+10^4 = 10\,000 \text{ codes} @@ counted-functions (4k9)
+\log_2 10\,000 \approx 13.3 \text{ bits} @@ bits (17crypt2)
+\text{four worn: } 4! = 24 \approx 4.6 \text{ bits} @@ arrangements (4k11)
+\text{three worn: } 3 \cdot \tfrac{4!}{2!} = 36 @@ which digit twice, then kinds (4k19)
+\htmlClass{new}{\log_2 36 \approx 5.2 \text{ bits}} @@ fewer worn buttons, more codes
+  </pre>
+  <p data-pid="f3b1a7">Randy’s bike lock has a dial of forty numbers and opens to three in turn. Order matters and a number may come twice, so it is counted like a password, not like a choice of three things from forty (4k13). The “combination” in its name is the wrong count.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the dial lock">
+40^3 = 64\,000 \text{ settings} @@ order counts, repeats allowed
+\tbinom{40}{3} = 9\,880 @@ the count its name suggests
+\htmlClass{new}{\log_2 64\,000 \approx 16.0 \text{ bits}} @@ 
+  </pre>
+  <p data-pid="a179c9">Leak technique: <b>every fact the guesser learns about a key shrinks the set of keys still possible, and the bits that remain are the log of what is left, counted with the counting technique that fits the leak.</b> A worn keypad turns a count of functions into a count of arrangements; a dial, misnamed, is still a count of functions.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·crypt2.1.1</span><span class="ph understand">understand</span>How does a fact the guesser learns about a key change the count of keys still possible, and how do you pick the counting technique that fits the leak?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17crypt22">
+  <h2 class="sthead"><span class="stno">17crypt22</span>A Lock That Answers Half at a Time</h2>
+  <p data-pid="586fb2">Mike’s home router lets a new gadget join by typing an eight-digit number printed on its label. The last digit is worked out from the first seven, so only seven are free. Counted all at once, that is ten million numbers, about 23 bits.</p>
+  <p data-pid="bd2c51">The router checks the number in two halves, and says which half was wrong. A guesser tries the first four digits until the router accepts that half, then the last four, of which only three are free. The two searches are separate piles (4k5), so their counts add.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the router’s number">
+10^7 = 10\,000\,000 @@ all at once: stages multiply (4k6)
+\log_2 10^7 \approx 23.3 \text{ bits} @@ 
+10^4 + 10^3 = 11\,000 @@ in halves: separate piles (4k5)
+\log_2 11\,000 \approx 13.4 \text{ bits} @@ about ten bits gone
+11\,000 \times 3 \text{ s} \approx 9 \text{ hours} @@ at about three seconds a try
+\htmlClass{new}{\text{on average about half: } 4.6 \text{ hours}} @@ half each pile (17crypt3)
+  </pre>
+  <p data-pid="1ed407">From here on, on this page, a key is <i>checked in parts</i> when the guesser can learn whether one part is right without the others. Then the bits of the whole are not the sum of the parts’ bits. They are close to the bits of the biggest part.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why the bits of a sum are small">
+n_1 + \dots + n_k \le k \cdot \max n_i @@ each part at most the biggest
+\log_2 (n_1 + \dots + n_k) @@ 
+\le \log_2 k + \log_2 \max n_i @@ log-of-a-product (17c)
+\htmlClass{new}{\text{two halves: at most one bit more}} @@ k = 2
+  </pre>
+  <p data-pid="76b7df">Halves technique: <b>if a key’s parts can be checked one at a time, the guesser’s count is the sum of the parts’ counts, not their product; in bits it is at most the biggest part’s bits plus the log of the number of parts, where all at once it would be the sum of their bits.</b> A lock must answer only “all right” or “wrong”, never which part was wrong.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·crypt2.2.1</span><span class="ph understand">understand</span>Why does a lock that reports each part of a key separately turn the guesser’s product of counts into a sum, and what does that do to the bits?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17crypt23">
+  <h2 class="sthead"><span class="stno">17crypt23</span>Three Short Keys Cut From One Secret</h2>
+  <p data-pid="fe8f47">An older office login, used by Jean’s company for its remote network, works like this. The server keeps a scrambled form of Jean’s password, 128 bits long (17crypt3). It sends a fresh 64-bit message; her laptop locks that message with an older cipher whose keys are only 56 bits, and sends back what it got. The scrambled form is too long for one key, so it is padded with zeros to 168 bits and cut into three keys of 56 bits, and the same message is locked three times.</p>
+  <p data-pid="ceb08f">A listener who hears one login has the message and its three locked copies. The third key is 16 bits of the scrambled form and 40 zeros, so it falls to 2¹⁶ tries on its own. The first two keys are 56 bits each, and they lock the same message, so the listener sweeps all 2⁵⁶ keys once and tests each against both locked copies.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one login, overheard">
+2^{128} \text{ for the scrambled form at once} @@ what the length suggests
+2^{56} \cdot 2^{56} \cdot 2^{16} = 2^{128} @@ three keys all at once (4k6)
+2^{56} + 2^{56} + 2^{16} \approx 2^{57} @@ three keys checked apart (17crypt22)
+\htmlClass{new}{2^{56} + 2^{16} \approx 2^{56}} @@ one sweep serves both long keys
+  </pre>
+  <p data-pid="e6b8f0">The sweep of 2⁵⁶ keys is about 7 × 10¹⁶ lockings, a day or so of work for special-purpose hardware. The prize is not the password but the scrambled form, and for this login the scrambled form is all a login needs.</p>
+  <p data-pid="7da6ea">One-sweep technique: <b>when several short keys each lock the same known message, one sweep of the short keys tests every guess against all the locked copies at once, so the work is one short search, however many keys there are.</b> Cutting a long secret into short keys makes the halves technique’s sum, and locking one message with each makes even the sum collapse to one term.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·crypt2.3.1</span><span class="ph understand">understand</span>When a long secret is cut into several short keys that each lock the same known message, why is the work only one search of a short key?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17crypt24">
+  <h2 class="sthead"><span class="stno">17crypt24</span>Split Pins: Many Keys Open One Lock</h2>
+  <p data-pid="91042f">Each of the doors in Sarah’s office has a pin lock with five pins. At each pin the key may be cut to one of six depths, so there are 6⁵ = 7,776 different keys. Sarah’s key opens her own door, and the caretaker’s one key opens every door.</p>
+  <p data-pid="8a236a">The trick is a split pin. A pin with an extra small piece in it lines up at two depths, so two cuts at that place both turn the lock. From here on, a <i>split place</i> is a pin position that accepts two depths. With s split places, a key must match one of two depths at each of those and the one depth at the rest.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one door with split places">
+6^5 = 7\,776 \text{ keys} @@ counted-functions (4k9)
+2^s \text{ keys open a door with } s \text{ splits} @@ stages multiply (4k6)
+s = 5:\ 2^5 = 32 \text{ keys} @@ her key, the caretaker’s, and thirty more
+\log_2 7\,776 \approx 12.9 \text{ bits} @@ 
+\htmlClass{new}{12.9 - 5 = 7.9 \text{ bits}} @@ log-of-a-quotient (17c)
+  </pre>
+  <p data-pid="1ac94b">Only two of those 32 cuts were ever meant to open the door. The other thirty were never handed out, but a key cut at random from the 7,776 fits about one time in 243, where a lock with no splits lets in one in 7,776.</p>
+  <p data-pid="4116d7">Split-place technique: <b>each split place doubles the keys that open a lock, so s split places let 2ˢ keys in and take s bits off the guesser’s count, whatever the number of depths.</b> A lock built for one extra key always admits many more than one.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·crypt2.4.1</span><span class="ph understand">understand</span>Why does each place that accepts two depths double the keys that open a lock, and how many bits does that cost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17crypt25">
+  <h2 class="sthead"><span class="stno">17crypt25</span>A Key Grown From the Clock</h2>
+  <p data-pid="e71fa6">A file-locking program got into Terry’s web server and locked his files, each with a 128-bit key, then asked for money to unlock them. Counted as random, that key would take far longer than the age of the universe to guess (17crypt3).</p>
+  <p data-pid="35ef4c">But the program made its keys with a generator: a fixed recipe that turns a starting number into a long run of numbers that look random. From here on, a <i>seed</i> is that starting number. The same seed always gives the same run, as 3crypt’s runs did. This program took its seed from the computer’s clock, in seconds, at the moment it locked each file.</p>
+  <p data-pid="68d2e3">Every locked file carries the time it was last changed, to the second. So the guesser need only try the seconds in a short window around it, grow each into a key with the same recipe, and test whether that key unlocks the file.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s locked files">
+2^{128} \text{ keys, counted as random} @@ 17crypt2
+\text{a window of one hour: } 3\,600 \text{ seeds} @@ 
+\log_2 3\,600 \approx 11.8 \text{ bits} @@ 
+\text{in millionths: } 3.6 \times 10^9 \approx 2^{31.7} @@ a finer clock, still small
+\htmlClass{new}{\text{bits of the key} \le \text{bits of the seed}} @@ 
+  </pre>
+  <p data-pid="8fa934">Seed technique: <b>a key made by a fixed recipe from a seed has no more bits than the seed; if the seed is a clock reading known to lie in a window, the key has only the log of the number of ticks in the window.</b> The key looked long, but the guess is of the seed, and the seed was a time anyone could read.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·crypt2.5.1</span><span class="ph understand">understand</span>Why does a key grown from a seed by a fixed recipe have no more bits than its seed, and what does that mean when the seed is read from a clock?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17crypt26">
+  <h2 class="sthead"><span class="stno">17crypt26</span>Moves to Watch Out For</h2>
+  <p data-pid="618aa4">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+10^4 \cdot 10^3 \text{ guesses for the halves}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; halves checked one at a time are separate piles: their counts add (17crypt22)
+\text{three keys, so three sweeps of } 2^{56}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; legal but wasted: both long keys lock the same message, so one sweep tests both (17crypt23)
+\text{a dial lock: } \tbinom{40}{3} \text{ settings}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; order matters and numbers repeat, so it is counted with functions (17crypt21)
+\text{fewer worn buttons, fewer codes}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; three worn buttons give more codes than four, because one digit repeats (17crypt21)
+\text{the master key is the only extra key}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; every mix of the two depths at the split places opens the door (17crypt24)
+\text{a 128-bit key has 128 bits}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a key grown from a clock seed has only the seed’s bits (17crypt25)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·crypt2.6.1</span><span class="ph understand">understand</span>Which move above multiplies the counts of parts that are checked one at a time, and what should be done with them instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·crypt2.7.1</span><span class="tagq">do</span>A code lock takes a code of several digits and reports after each digit whether it was right. Count the guesses it needs in the worst case, and compare its bits with a lock that reports only at the end.</div>
+  <div class="chq"><span class="chid">17·crypt2.7.2</span><span class="tagq">make</span>Design a way to check a long code in parts that does not leak which part was wrong, and say what the lock must keep from the guesser until the whole code is in.</div>
+  <div class="chq"><span class="chid">17·crypt2.7.3</span><span class="tagq">converse</span>The halves technique says checking in parts makes the counts add. Decide whether a key whose counts add must be one that is checked in parts, and give a reason or an example.</div>
+  <div class="chq"><span class="chid">17·crypt2.7.4</span><span class="tagq">edge</span>A lock where every place is a split place lets in two to the number of places keys. Say how many bits are left when each place has only two depths, and what that lock still keeps out.</div>
+  <div class="chq"><span class="chid">17·crypt2.7.5</span><span class="tagq">open</span>A generator’s seed can be drawn from many small events inside a computer. Say how you would estimate the bits in such a seed, and why no test of the output alone can prove the seed had many.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17comp4.html">← 17·comp4 · can every repeating task meet its deadline?</a><a href="r17crypt3.html">17·crypt3 · can a login be copied and replayed? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="bf810e">Guessing every key in turn is a <b>brute-force attack</b>; learning a key part by part is <b>divide and conquer</b>. Reading worn buttons is a <b>smudge attack</b>. The router’s eight-digit number is the <b>Wi-Fi Protected Setup (WPS) PIN</b>, and its last digit a <b>check digit</b>. The office login is <b>MS-CHAPv2</b>; its scrambled form is the <b>NT hash</b>, and the older cipher with 56-bit keys is <b>DES</b>. Split pins are <b>master wafers</b> in a <b>master key system</b>; the door’s own key is the <b>change key</b>, and the keys that open a door by accident are <b>incidental master keys</b> or <b>ghost keys</b>. The file-locking program is <b>ransomware</b>, this one <b>Linux.Encoder.1</b>; a generator is a <b>pseudorandom number generator</b>, and its seed a <b>random seed</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="a7984e">Stefan Viehböck published the WPS half-at-a-time weakness in December 2011, and Craig Heffner released a tool for it about the same time. Bruce Schneier, Mudge and David Wagner analysed the MS-CHAP family in 1998 and 1999; Moxie Marlinspike and David Hulton showed the one-sweep search of MS-CHAPv2 in 2012. Linus Yale Jr. patented pin locks in the 1860s. The Linux.Encoder.1 program was found in November 2015, and Bitdefender released a tool that recovered its clock-seeded keys within days. Adam Aviv and colleagues studied smudges on touch screens in 2010.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·elec · Which Fuse Blows First?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17mech4.html">← 17·mech4 how fast does heat cross a gap?</a><a href="r17elec2.html">next: 17·elec2 how do sound engineers budget level and delay? →</a></p>
+  <div class="tags"><span class="tag elec">17·elec · electrical engineering</span></div>
+  <h1>Which Fuse Blows First?</h1>
+  <p data-pid="734f10">Which fuse blows first? A fault on one socket circuit should blow that circuit’s fuse and leave the lights on, and a fault on one street should trip that street and leave the town lit. Every protective device on the way to the fault feels the same current; the trick is to set each so the nearest acts first, and the next one up waits just long enough to be sure. Surges of voltage need the same care from the other side: a clamp must hold the voltage down before any insulation gives way. This page reads a fuse’s melting time from the heat it can take (9elec2), plots time against current with 17then1’s log-log ruler, sets two relays with 17g’s real powers so they act in turn, counts the shots of a switch that tries again, finds the voltage that sparks across a gap from 17b’s slope of ln, and sizes a clamp and the energy it must swallow with 17f’s decay curve.</p>
+  <p class="gesture" data-pid="b78a62">Plot each device’s time against current on paper ruled in logs. Keep the curve of the device nearer the fault below the next one’s, with a margin, at every current the fault can draw. For voltage, find the least voltage each gap or insulation can stand, and choose a clamp whose voltage stays below it with room to spare, and which can take the surge’s energy.</p>
+</header>
+
+<section class="class step" data-step="17elec1">
+  <h2 class="sthead"><span class="stno">17elec1</span>The Heat a Fuse Can Take</h2>
+  <p data-pid="3560cb">Jean’s workshop has a main fuse where the supply comes in and a smaller fuse on each socket circuit. A fault on a drill’s cable draws 500 amps through both. A fuse is a short thin wire; the current heats it as 9elec2’s cable was heated, and in a short fault the heat has no time to escape. The wire melts when the heat reaches a fixed amount, so the current squared times the time is a fixed figure for each fuse.</p>
+  <p data-pid="80a0ff">From here on, a fuse’s <i>melting figure</i> is that fixed current squared times time, in amps squared seconds. Say the socket fuse’s is 200 and the main fuse’s is 2,500.</p>
+  <pre class="lines" data-k="ember" data-label="this page: melting times at 500 A">
+t = K / I^2 @@ K: the melting figure
+\text{socket: } 200 / 500^2 = 0.0008\ \text{s} @@ 
+\text{main: } 2500 / 500^2 = 0.01\ \text{s} @@ 
+\htmlClass{new}{\ln t = \ln K - 2\ln I} @@ log-log (17then1): slope −2
+  </pre>
+  <p data-pid="4ab0b6">On paper ruled in logs both ways, each fuse is a straight line of slope −2, and the two lines are parallel, a fixed distance ln 12.5 apart. The socket fuse melts first at every fault current, by the same factor. At small currents the wire loses heat as fast as it gains it, and the line turns up steeply to a least current below which the fuse never melts.</p>
+  <p data-pid="a885be">Fuse technique: <b>in a short fault a fuse melts when the current squared times the time reaches its melting figure, so its curve on log-log paper is a line of slope −2; a fuse nearer the fault acts first if its whole figure, melting and arc together, stays below the next fuse’s melting figure at every fault current.</b> A loose joint that sparks may draw too little current to melt any fuse; a separate breaker watches the shape of the current for the ragged pattern of an arc.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·elec.1.1</span><span class="ph understand">understand</span>Why is a fuse’s melting curve a straight line on paper ruled in logs both ways, and what keeps the fuse nearer a fault acting first?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17elec2">
+  <h2 class="sthead"><span class="stno">17elec2</span>Two Relays, One Curve Slid Along</h2>
+  <p data-pid="85c2ec">Evita looks after a substation that feeds a factory. A relay at the factory end watches its feeder, set to pick up at 200 amps; a relay at the substation watches the whole line, set at 400. Each is a small computer that opens its breaker after a time that falls as the current rises. Both use one standard curve, with a dial that multiplies the time.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the standard curve">
+t = T \cdot \dfrac{0.14}{(I/I_s)^{0.02} - 1} @@ T: the time dial
+20^{0.02} = e^{0.02 \ln 20} \approx 1.0617 @@ a real power (17g)
+\text{factory, } T = 0.1:\ \ 0.1 \cdot \tfrac{0.14}{0.0617} \approx 0.227\ \text{s} @@ fault of 4000 A
+10^{0.02} \approx 1.0471:\ \ \tfrac{0.14}{0.0471} \approx 2.97 @@ substation, 4000/400
+  </pre>
+  <p data-pid="51bc89">The substation must wait the factory’s time plus a margin for its breaker to open and for errors: say 0.3 seconds. So it needs 0.527 seconds at 4,000 amps, and its dial is 0.527 over 2.97, about 0.18. Check a smaller fault of 2,000 amps: the factory relay takes 0.297 seconds and the substation 0.77, a gap of 0.47. The curves come closest at the largest fault, so that is where the margin is set.</p>
+<div class="eqline c6" data-tex="\ln t = \ln T + \ln\tfrac{0.14}{(I/I_s)^{0.02} - 1}"></div>
+  <p data-pid="f81e41">Turning the dial multiplies every time by T, and on log paper that slides the whole curve up by ln T (17c). Grading technique: <b>give each relay the same curve shape, set the one nearer the fault to pick up at a lower current, then slide each curve up by its time dial until it sits above the next one down by a margin at the largest fault current, where the curves are closest.</b> A second, instant setting trips at once on currents too large to come from beyond the next device.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·elec.2.1</span><span class="ph understand">understand</span>How are two relays on one line set so the nearer acts first at every fault current, and why is the margin checked at the largest current?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17elec3">
+  <h2 class="sthead"><span class="stno">17elec3</span>Try Again, Then Lock Out</h2>
+  <p data-pid="23e376">Randy’s farm hangs off a long overhead line in the country. Most faults there pass: a branch swings onto a wire, flashes and falls clear. Opening the line and closing it again a moment later brings the power back. A switch on the pole does this by itself, and a branch line to the farm has its own fuse.</p>
+  <p data-pid="ad36ee">From here on, a <i>try-again switch</i> opens on a fault, waits, and closes again, a set number of times, then stays open until someone resets it. Its first two openings are fast, quicker than the branch fuse can melt; its last two are slow, slower than the fuse.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the shots for every hundred faults">
+\text{first fast opening clears } 80 @@ the fault passed
+\text{second fast opening clears } 10 \text{ more} @@ 
+\text{lasting: } 10 \to \text{slow shots} @@ the fuse melts first
+\htmlClass{new}{\text{branch: } 10 \text{ out};\ \text{line: } 0} @@ if the fault is on the branch
+  </pre>
+  <p data-pid="8897b9">A passing fault anywhere costs everyone a blink. A lasting fault on the branch melts its fuse during a slow shot, and only the farm stays dark; on the main line the switch locks out after its last shot. Each time the switch opens, the voltage across its parting contacts swings up for a moment, and they must part far and fast enough to stand it.</p>
+  <p data-pid="e37ced">Try-again technique: <b>where most faults pass, open and close again a set number of times before locking out; make the first shots faster than the fuses beyond, to save them from passing faults, and the last shots slower, so a lasting fault melts only the nearest fuse.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·elec.3.1</span><span class="ph understand">understand</span>Why does a switch that tries again open fast on its first shots and slowly on its last ones?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17elec4">
+  <h2 class="sthead"><span class="stno">17elec4</span>When a Gap Sparks Over</h2>
+  <p data-pid="59e2a0">Claire lays out a circuit board for a supply that makes 1,000 volts, and the board must also work in a hut 3,000 metres up a mountain. Two tracks with air between them form a gap. A free electron in the gap is speeded up by the voltage and knocks others loose; if enough are knocked loose, the gap sparks over. The number knocked loose depends on how often an electron hits a molecule along the way, so on the pressure times the gap.</p>
+  <p data-pid="0a33fe">From here on, the <i>pressure-gap figure</i> is the pressure times the gap, in kilopascals times centimetres. For air, the spark-over voltage is close to this rule, with the constants measured.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the spark-over voltage of air">
+V(x) = \dfrac{B x}{\ln(A x) - K} @@ x: pressure-gap figure
+A = 112.5,\ B = 2737.5,\ K \approx 1.53 @@ air
+V^\prime = B\,\dfrac{\ln(Ax) - K - 1}{(\ln(Ax) - K)^2} = 0 @@ quotient (13i3), ln (17b)
+\htmlClass{new}{x = e^{K + 1}/A \approx 0.11,\ V \approx 305} @@ the least spark-over
+  </pre>
+  <p data-pid="39dbcc">Below about 305 volts no gap in air sparks over at any width; the real figure is about 330. At sea level, 101 kilopascals, a 1 millimetre gap gives x about 10.1 and V about 5,000 volts. Up the mountain the pressure is about 70, x is 7.0, and V falls to about 3,700: a quarter less. Narrow the gap far enough, or pump the air out, and V rises again, which is why switches that open in a vacuum stand high voltages across short gaps.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a 1 mm gap at two heights">
+x = 10.1:\ \ \ln(1136) - 1.53 \approx 5.51 @@ sea level
+V \approx 2737.5 \times 10.1 / 5.51 \approx 5020 @@ 
+\htmlClass{new}{x = 7.0:\ \ V \approx 3730} @@ at 3,000 metres
+  </pre>
+  <p data-pid="a541fc">Gap technique: <b>the voltage that sparks across a gap depends only on the pressure times the gap; it has a least value at one figure, rises on the wide side as the pressure-gap figure grows, and rises on the narrow side as the gas thins; so a clearance chosen at sea level must grow where the pressure is lower.</b> The rule holds for a field spread evenly between flat faces; sharp points spark over sooner.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·elec.4.1</span><span class="ph understand">understand</span>What does the voltage that sparks across a gap depend on, why does it have a least value, and why must clearances grow at height?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17elec5">
+  <h2 class="sthead"><span class="stno">17elec5</span>A Clamp Below What Insulation Can Stand</h2>
+  <p data-pid="6d3f67">Mike checks a transformer on a pole of an 11,000 volt line. A lightning surge on the line could reach hundreds of thousands of volts; the transformer’s insulation is tested to stand 75,000 volts of a short surge. A clamp from the line to the earth passes almost no current at the line’s voltage and a huge current once the voltage climbs, so it holds the voltage down.</p>
+  <p data-pid="d99ecb">From here on, the <i>withstand level</i> is the surge voltage the insulation is tested to stand, and the <i>clamp voltage</i> is the voltage left across the clamp while the surge passes. This clamp’s current goes as its voltage to a high power: 36,000 volts at 10,000 amps, with power 30.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the clamp’s voltage against current">
+I = k\,V^{30} @@ a steep power
+\ln I = \ln k + 30 \ln V @@ straight on log-log (17then1)
+I \times 2 \Rightarrow V \times 2^{1/30} = e^{(\ln 2)/30} @@ real power (17g)
+\htmlClass{new}{36 \times 1.0234 \approx 36.8\ \text{kV}} @@ at 20,000 A
+  </pre>
+  <p data-pid="47a2b8">Doubling the current lifts the voltage only about 2 percent, so the clamp holds near 37,000 volts. Against the 75,000 volt withstand that leaves about twice, well past the fifth that guides ask for once the voltage on the leads between clamp and transformer is added. The insulators on the pole carry two metal horns as well: a gap that sparks over through air before a surge can creep across the insulator’s surface.</p>
+  <p data-pid="12d49b">The clamp must also take the surge’s energy. The current falls as a decay curve, 10,000 amps with a time constant of 20 millionths of a second, while the voltage stays near 36,000; the energy is the area under voltage times current (16elec6). A cable charged to the clamp voltage and let out through it adds half its capacitance times its voltage squared (16elec4).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the energy the clamp swallows">
+E \approx V \textstyle\int_0^\infty I_0\,e^{-t/\tau}\,dt = V I_0 \tau @@ out to forever (16i, 17f)
+36\,000 \times 10\,000 \times 0.00002 @@ 
+= 7200\ \text{J} @@ the surge
+\htmlClass{new}{\tfrac12 \times 10^{-6} \times 36\,000^2 \approx 650\ \text{J}} @@ a cable of 1 µF
+  </pre>
+  <p data-pid="17c194">Clamp technique: <b>choose a clamp whose voltage at the largest expected surge current stays below the insulation’s withstand level by a margin; because its current grows as a high power of its voltage, its voltage barely moves as the current grows; and check that it can take the surge’s energy, the clamp voltage times the area under the current, plus any stored charge let out through it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·elec.5.1</span><span class="ph understand">understand</span>How is a surge clamp chosen against the insulation it protects, and how is the energy it must take estimated?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17elec6">
+  <h2 class="sthead"><span class="stno">17elec6</span>Moves to Watch Out For</h2>
+  <p data-pid="67d399">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{bigger rating, so the main fuse is safe}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the nearer fuse’s whole figure, melting and arc, must stay below the next one’s melting figure (17elec1)
+\text{margin checked at a small fault}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the curves come closest at the largest fault current, so set the margin there (17elec2)
+\text{turn the dial and the curve changes shape}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the dial multiplies every time, so on log paper the same curve slides up by ln T (17elec2)
+\text{lock out on the first fault}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; most faults pass; trying again saves the fuses and the power (17elec3)
+\text{wider gap always safer, narrower always worse}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; below the least point a narrower gap or thinner gas stands more (17elec4)
+\text{double the current, double the clamp voltage}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the current grows as the voltage to a high power, so the voltage moves by 2 to the one over that power (17elec5)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·elec.6.1</span><span class="ph understand">understand</span>Which move above forgets where two time curves come closest, and why is that the place to set the margin?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·elec.7.1</span><span class="tagq">do</span>Choose two fuses with melting figures of your own, plot both on log-log paper over a range of fault currents, and say by what factor the nearer one is faster.</div>
+  <div class="chq"><span class="chid">17·elec.7.2</span><span class="tagq">make</span>Make up three relays in a row along a line, with pick-up currents and a largest fault current at each, and set their time dials so each waits for the one beyond it by a margin.</div>
+  <div class="chq"><span class="chid">17·elec.7.3</span><span class="tagq">converse</span>A gap that sparks over at a low voltage has a pressure-gap figure near the least point. Decide whether every gap near the least point sparks over at a low voltage, whatever the gas, and give a reason.</div>
+  <div class="chq"><span class="chid">17·elec.7.4</span><span class="tagq">edge</span>Say what happens to the grading of two relays when the fault current is only a little above the pick-up current of the farther relay.</div>
+  <div class="chq"><span class="chid">17·elec.7.5</span><span class="tagq">open</span>Lines fed from both ends, or with small generators along them, send fault current in either direction. Say what a relay would need to know, besides the size of the current, to stay graded.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17mech4.html">← 17·mech4 · how fast does heat cross a gap?</a><a href="r17elec2.html">17·elec2 · how do sound engineers budget level and delay? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="6aee83">Setting devices so the nearest acts first is <b>protection coordination</b> or <b>discrimination</b>, also called <b>selectivity</b>; the melting figure is the fuse’s <b>I²t</b> (pre-arcing I²t, and total clearing I²t with the arc), and the curves are <b>time-current curves</b> on log-log paper. The relays are <b>overcurrent relays</b>, kinds of <b>protective relay</b>; a relay built round a small computer is a <b>numerical relay</b>. The standard curve is the IEC <b>standard inverse</b> curve, the dial the <b>time multiplier setting</b> (TMS), the pick-up current the <b>plug setting</b>, and the margin the <b>grading margin</b>. In <b>ANSI device numbers</b>, 50 is the instant trip, 51 the time overcurrent relay, 52 the breaker and 79 the reclosing relay. The try-again switch is a <b>recloser</b> or <b>autorecloser</b>; locking out is <b>lock-out</b>, fast shots that spare the fuses are <b>fuse saving</b>, and a pole fuse that drops open is a <b>fuse cutout</b>. The breaker watching for the ragged current of a spark is an <b>arc-fault circuit interrupter</b> (AFCI). The swing of voltage across parting contacts is the <b>transient recovery voltage</b>. The spark-over rule is <b>Paschen’s law</b>, its least point the <b>Paschen minimum</b>, and K comes from the <b>secondary electron emission coefficient</b>; the knocking loose is a <b>Townsend avalanche</b>. Matching clamps to insulation is <b>insulation coordination</b>; the withstand level is the <b>basic insulation level</b> or <b>lightning impulse withstand voltage</b>, the clamp voltage the <b>residual voltage</b> or <b>protective level</b>. The clamp is a <b>surge arrester</b>, made of metal-oxide <b>varistors</b>; small clamps in a home <b>surge protector</b> are varistors or <b>transient-voltage-suppression diodes</b>. The horns are <b>arcing horns</b>, and the rings fitted round the ends of high-voltage insulators to spread the field away from sharp points are <b>corona rings</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="94f358">Friedrich Paschen measured the spark-over voltage against pressure times gap in 1889, and John Sealy Townsend explained it by the knocking loose of electrons around 1897 to 1903. Fuses were patented for electric lighting by Thomas Edison in 1890, building on earlier wire links. The standard inverse curve began as the shape of the induction disc relay of the early twentieth century and was written into the British and international standards later; the first numerical relays came into service in the 1980s. Reclosers came into use on country lines in the 1930s and 1940s. Zinc oxide varistors were developed by Matsushita in Japan around 1968, and metal-oxide surge arresters replaced gapped silicon carbide ones from the late 1970s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>
