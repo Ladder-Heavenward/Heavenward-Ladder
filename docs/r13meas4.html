@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>13·meas4 · How Full Is the Tank?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r13meas3.html">← 13·meas3 how is pressure checked against a weight?</a><a href="r13meas5.html">next: 13·meas5 how do electrical thermometers work? →</a></p>
+  <div class="tags"><span class="tag vcls">flow and level</span><span class="tag meas">13·meas4 · measuring instruments</span></div>
+  <h1>How Full Is the Tank?</h1>
+  <p data-pid="c5f8f1">How full is the tank? A mill’s oil tank, a boiler’s drum, a water tower and a syrup tank are all closed, tall and dark inside, and each must be read from outside, often from a control room far away. 12auto8 read a truck’s drum through a sight tube and turned depth into volume by the tank’s chart. This page goes to the instruments a plant really uses: the hand tape and its two ways of reading, the glass beside a hot drum and why it reads low, floats on tapes and weights on wires, a pressure at the bottom read as a depth by 8cvl1, and echoes of sound and radio timed from the roof by 8meas36, with 13m8’s relative errors to say how far each is thrown off when the liquid or the air is not what the gauge assumed.</p>
+  <p class="gesture" data-pid="a09951">Every level gauge finds one surface and reports its height above a fixed point: by touching it, by floating on it, by weighing the liquid above a point, or by timing an echo off it. Each needs a fixed zero, checked by hand, and each is thrown off by one thing it assumes: the tape’s mark, the liquid’s density, or the speed of the wave.</p>
+</header>
+
+<section class="class step" data-step="13meas41">
+  <h2 class="sthead"><span class="stno">13meas41</span>Dipping a Tank by Hand</h2>
+  <p data-pid="1baf00">Randy gauges a tank of rapeseed oil at a mill. On its roof is a hatch with a brass mark, the point every reading is taken from, and stamped beside it is the distance from that mark straight down to a steel plate on the floor: 12.000 m. Randy has a steel tape on a reel with a heavy brass bob at its end.</p>
+  <p data-pid="933ad2">From here on, the <i>reference mark</i> is that point on the hatch, and the <i>reference height</i> is its stamped distance down to the floor plate. Randy can read the oil two ways. Dipping to the floor, he lowers the bob until it just touches the plate, winds the tape up, and reads where the oil wetted it: that is the depth of oil. Dipping to the surface, he holds a chosen whole metre of tape at the reference mark, so the bob only dips in, and reads the wetted length on the bob: the empty space above the oil is the tape held less the wetted length.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two readings of one tank">
+\text{to the floor: wetted at } 7.415 \text{ m} @@ the oil’s depth
+\text{to the surface: } 5.000 - 0.415 = 4.585 \text{ m} @@ held less wetted: the space
+12.000 - 4.585 = 7.415 \text{ m} @@ reference height less space
+\htmlClass{new}{\text{the two agree}} @@ so the zero is sound
+  </pre>
+  <p data-pid="8c61cc">Before dipping he smears the bob’s foot with a paste that turns red where it touches water. A red band 0.04 m deep means water lies under the oil; both depths go through 12auto81’s tank chart, and the oil is the volume at 7.415 m less the volume at 0.04 m. Once a year he also lowers the tape to the plate and reads the full distance. If it reads short of 12.000 m, sludge sits on the plate or the roof has sagged, and floor dips are wrong by that much while surface dips, taken from the mark, are not.</p>
+  <p data-pid="c5424e">Dip technique: <b>read a tank by tape from a fixed reference mark, either down to the floor plate, where the wetted length is the depth, or held at the mark, where the reference height less the empty space is the depth; check the reference height now and then, find water under the product with a paste that changes colour, and turn every depth into a volume by the tank’s chart.</b> Hand dipping is how every automatic gauge on this page is checked.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·meas4.1.1</span><span class="ph understand">understand</span>What do the two ways of dipping a tank each measure, and why does checking the reference height tell you which way to trust?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13meas42">
+  <h2 class="sthead"><span class="stno">13meas42</span>A Glass Beside the Drum</h2>
+  <p data-pid="890308">Claire watches the water in a boiler’s steam drum. Beside the drum stands a tall glass, joined to the drum’s steam space at its top and its water space at its bottom, as 12auto82’s sight tube was joined at both ends. Each joint has a valve, and a third valve at the foot blows the glass through to clear scale.</p>
+  <p data-pid="7be325">The water in the drum is near boiling and much lighter than cold water, about 800 kg per cubic metre. The glass loses heat to the room, and its water cools to about 900. By 8cvl1, the two columns balance when their pushes at the bottom joint match, so the cooler, heavier column stands lower.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the drum stands 0.50 m above the bottom joint">
+\rho_{\text{glass}}\, g\, h_{\text{glass}} = \rho_{\text{drum}}\, g\, h_{\text{drum}} @@ equal pushes at the joint
+h_{\text{glass}} = 0.50 \times \tfrac{800}{900} \approx 0.444 \text{ m} @@ the glass’s height
+\htmlClass{new}{\text{reads } 56 \text{ mm low}} @@ the drum is fuller than it looks
+  </pre>
+  <p data-pid="493a37">Where a glass would break or stain, a plant fits a steel tube in its place with a float inside carrying a magnet. Outside, a column of small flaps, each white on one side and red on the other, turns over as the magnet passes, and the column shows red up to the level. The joints, the valves and the density rule are the same.</p>
+  <p data-pid="818280">Glass technique: <b>a glass or tube joined to a vessel at top and bottom shows the level by 8cvl1, but only if its liquid has the vessel’s density; where the vessel’s liquid is hotter or lighter, the glass stands lower in the ratio of the two densities, and the reading is corrected or the glass kept warm.</b> A float with a magnet carries the same reading out through a steel wall.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·meas4.2.1</span><span class="ph understand">understand</span>Why does a glass beside a hot vessel read low, and what sets by how much?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13meas43">
+  <h2 class="sthead"><span class="stno">13meas43</span>A Float on a Tape, and a Weight on a Wire</h2>
+  <p data-pid="8eb69d">Jean’s fuel depot has tall tanks with a float on each surface. A thin steel tape runs from the float up over pulleys on the roof and down the outside to a counter at the foot, where a spring drum keeps it taut. As the level rises the float lifts and the counter turns; it is set once, against a hand dip from 13meas41.</p>
+  <p data-pid="36eaf2">A float sinks until it pushes aside its own mass of liquid (12phys26). Jean’s float has a mass of 2 kg and a flat face of 0.2 square metres, so how deep it sits depends on the liquid. Set on water and used on a lighter fuel, it sits deeper and reads low.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the float’s sinking">
+\tfrac{2}{1000 \times 0.2} = 0.0100 \text{ m} @@ in water
+\tfrac{2}{850 \times 0.2} \approx 0.0118 \text{ m} @@ in fuel
+\htmlClass{new}{\text{reads about } 1.8 \text{ mm low}} @@ a fixed offset, so zero on the product
+  </pre>
+  <p data-pid="da241a">Newer tanks use a weight on a wire. A long, heavy cylinder hangs from a fine wire wound on a drum, and the drum’s motor is run to keep the wire’s pull at one set value. In air the cylinder is too heavy for that pull, so the motor lowers it; once it is partly under, the liquid holds up part of its weight, and the motor stops. As the level moves, the motor follows, and turns of the drum count the level. Lowered further on purpose, the same cylinder finds where water meets the oil, and the pull at two depths gives the density.</p>
+  <p data-pid="7c57ef">Float technique: <b>a float, or a weight held at a set pull, follows the surface, and a tape or a counted wire carries its height to a counter; the float sits at a depth of its mass over the liquid’s density times its area, so set the counter against a hand dip on the liquid it will float in.</b> A float that sticks on a guide wire, or a tape that stretches, reads wrong without warning, which is why the hand dip is repeated.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·meas4.3.1</span><span class="ph understand">understand</span>How does a float or a weight held at a set pull follow a surface, and why must the counter be set on the liquid it will float in?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13meas44">
+  <h2 class="sthead"><span class="stno">13meas44</span>Reading Depth From a Pressure at the Bottom</h2>
+  <p data-pid="78fae3">Mike runs a tall tank of cooling water. A pressure sensor near its floor reads 39.2 kPa above the air’s pressure. By 8cvl1, the push at depth h is ρgh, so the sensor reads a depth. Its output goes to the control room as 8meas26’s current.</p>
+  <pre class="lines" data-k="ember" data-label="this page: depth from the bottom pressure">
+h = \tfrac{p}{\rho g} = \tfrac{39\,200}{1000 \times 9.81} @@ depth technique run backwards
+h \approx 4.00 \text{ m} @@ with water
+\tfrac{39\,200}{1100 \times 9.81} \approx 3.63 \text{ m} @@ if it were brine
+\htmlClass{new}{\tfrac{\Delta h}{h} \approx -\tfrac{\Delta \rho}{\rho}} @@ relative errors, power one (13m8)
+  </pre>
+  <p data-pid="a45d78">A tank closed at its top has gas pressure on its surface too, and a single sensor would add it to the depth. So a closed tank is read with two joints, one at the bottom and one above the liquid, and the sensor reads only their difference. A tank of dirty or crusting liquid is read without a joint at all: a pipe is dipped to near the floor and air is bubbled slowly out of its foot, so the air in the pipe stands at the pressure at the foot, and a gauge on the air line reads the depth.</p>
+  <p data-pid="67cd86">Sensors are checked on the bench by 9phys35’s known weights on a known piston, and zeroed with the tank empty. A second sensor a known height above the first gives the density: the difference of the two pressures over g times their spacing.</p>
+  <p data-pid="9f4cb0">Bottom-pressure technique: <b>a pressure read at a point near the floor, less the pressure on the surface, is ρg times the depth above the point; so the depth is that pressure over ρg, and a share of error in the assumed density is the same share of error in the depth, the other way.</b> It reads depth above the sensor, never above the floor, so the sensor’s own height is added.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·meas4.4.1</span><span class="ph understand">understand</span>How does a pressure read near the floor give a depth, and why does an error in the assumed density pass straight into the depth?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13meas45">
+  <h2 class="sthead"><span class="stno">13meas45</span>Echoes From the Roof</h2>
+  <p data-pid="0e8d24">Sarah’s plant stores syrup in a tank 6 m tall. A gauge on the roof sends a short burst of sound down, times its echo off the surface, and halves the time, as 8meas36 timed a wall. Sound in air at 20 °C runs at about 343 m/s, and the speed grows as the square root of the air’s temperature in kelvin (13n5). The gauge assumes 20 °C, but the warm syrup heats the air above it to 40 °C.</p>
+  <pre class="lines" data-k="ember" data-label="this page: sound over warm syrup">
+\tfrac{313}{293} \approx 1.068 @@ temperature, in kelvin
+\sqrt{1.068} \approx 1.034 @@ speed: half the share, by 13m8
+5.00 \times 1.034 \approx 5.17 \text{ m} @@ true distance when the gauge says 5.00
+\htmlClass{new}{\text{reads } 0.17 \text{ m too high}} @@ the level is lower than shown
+  </pre>
+  <p data-pid="2631f7">So sound gauges carry a thermometer and correct the speed. They also go blind close to the gauge, where the burst is still ringing, lose the echo in foam, and catch false echoes from ladders and stirrers, which are recorded once with the tank empty and ignored after. A radio wave does not care about the air’s temperature, but it is so fast that 10 m there and back takes under a tenth of a millionth of a second. A radar gauge therefore sweeps its frequency up at a steady rate and mixes what it hears with what it is sending: the echo left earlier, at a lower frequency, and the two beat, as 6phys10’s strings did, at a rate in proportion to the distance.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a sweeping radar, 10 m to the surface">
+t = \tfrac{2 \times 10}{3 \times 10^8} \approx 6.67 \times 10^{-8} \text{ s} @@ there and back
+\text{sweep: } 10^9 \text{ Hz in } 10^{-3} \text{ s} = 10^{12} \text{ Hz/s} @@ the rate of rise
+\htmlClass{new}{10^{12} \times 6.67 \times 10^{-8} \approx 66\,700 \text{ Hz}} @@ the beat, easily counted
+  </pre>
+  <p data-pid="5cb96d">Echo technique: <b>a gauge on the roof times an echo off the surface, halves it and multiplies by the wave’s speed to get the empty space, and the reference height less that space is the level; sound must be corrected for the air’s temperature, while radar, by sweeping its frequency and counting the beat, turns a time too short to clock into a frequency.</b> Oils give a weak radar echo, so a rod hung into the tank is used to guide the wave down to them.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·meas4.5.1</span><span class="ph understand">understand</span>Why must a sound gauge know the air’s temperature when a radar gauge need not, and how does sweeping the frequency turn a tiny time into something countable?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13meas46">
+  <h2 class="sthead"><span class="stno">13meas46</span>Moves to Watch Out For</h2>
+  <p data-pid="20962c">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{floor dip trusted with sludge on the plate}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; check the reference height; a surface dip from the mark is not fooled (13meas41)
+\text{the glass shows the drum’s level}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a cooler glass stands lower in the ratio of the densities (13meas42)
+\text{float counter set on water, used on fuel}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the float sits deeper in a lighter liquid; set it on the product (13meas43)
+\text{one bottom sensor on a closed tank}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the gas on the surface adds its pressure; read the difference between two joints (13meas44)
+\text{a denser liquid than assumed reads high}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the depth is pressure over ρg, so a denser liquid reads low (13meas44)
+\text{sound gauge used over warm liquid uncorrected}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; correct the speed for the air’s temperature first (13meas45)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·meas4.6.1</span><span class="ph understand">understand</span>Which move above gets the direction of a density error wrong, and which way does the reading really go?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">13·meas4.7.1</span><span class="tagq">do</span>For a tank of a height and liquid of your choosing, give the reading of a floor dip, a surface dip, a bottom pressure sensor and a roof echo gauge at one level, and say which would drift if the liquid warmed.</div>
+  <div class="chq"><span class="chid">13·meas4.7.2</span><span class="tagq">make</span>Make a bubbler from a straw, a squeeze bottle and a clear tube of water bent into a U, dip it into a jar, and show that the difference in the U follows the depth of the straw’s foot.</div>
+  <div class="chq"><span class="chid">13·meas4.7.3</span><span class="tagq">converse</span>A correct bottom pressure gives a correct depth. Decide whether a correct depth reading proves the sensor’s density setting is right, and give a reason or a case.</div>
+  <div class="chq"><span class="chid">13·meas4.7.4</span><span class="tagq">edge</span>Say what a roof echo gauge reads when the tank is filled into its blind zone, and what a float gauge reads when the float rests on the floor of an empty tank.</div>
+  <div class="chq"><span class="chid">13·meas4.7.5</span><span class="tagq">open</span>Every gauge here is checked by a hand dip. Say how you would decide how often a tank must be dipped by hand, and what records would tell you a gauge has begun to drift.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r13meas3.html">← 13·meas3 · how is pressure checked against a weight?</a><a href="r13meas5.html">13·meas5 · how do electrical thermometers work? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="aaedb7">Hand reading is <b>manual tank gauging</b> with a <b>gauge tape and bob</b> (in ships and small tanks a <b>dipstick</b>); the reference mark is the <b>reference gauge point</b>, the reference height the <b>reference height</b>, the floor plate the <b>datum plate</b>, a floor dip an <b>innage</b> reading and a surface dip an <b>ullage</b> (or outage) reading; the paste is <b>water-finding paste</b>. The glass is a <b>sight glass</b> or <b>gauge glass</b> (on a boiler, the <b>water gauge</b>), with <b>isolating</b> and <b>blowdown valves</b>; the tube with flaps is a <b>magnetic level gauge</b> (magnetic level indicator). The float on a tape is a <b>float and tape gauge</b>; the weight on a wire is a <b>servo tank gauge</b> with a <b>displacer</b>, and a hanging displacer read by a spring or twisting tube is a <b>displacer level transmitter</b>. Depth by pressure is <b>hydrostatic level measurement</b>, with a <b>differential pressure transmitter</b> on closed tanks; the air pipe is a <b>bubbler</b> (purge or dip-tube system); two sensors for density make <b>hydrostatic tank gauging</b>. The echo gauges are <b>ultrasonic level transmitters</b> and <b>radar level transmitters</b>, the blind zone the <b>blocking distance</b>, the sweeping method <b>frequency-modulated continuous-wave</b> (FMCW) radar, and the rod-guided kind <b>guided wave radar</b>, which works by <b>time-domain reflectometry</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="e11029">Dipping a tank with a marked rod is older than any record of it. Float gauges with tapes were in use on oil tanks by the early twentieth century, and servo gauges came later in that century (not yet revisited). Bubblers were long used for tanks of corrosive liquids (not yet revisited). Ultrasonic level gauges spread in industry from the 1960s, and radar level gauges were first fitted to tankers’ cargo tanks in Sweden in the 1970s, before moving to storage tanks on land (not yet revisited).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

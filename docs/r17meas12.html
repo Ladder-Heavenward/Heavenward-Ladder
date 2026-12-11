@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·meas12 · How Loud Is It?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17meas11.html">← 17·meas11 how is a colour measured?</a><a href="r17meas13.html">next: 17·meas13 how do you count particles of radiation? →</a></p>
+  <div class="tags"><span class="tag vcls">light, colour and sound</span><span class="tag meas">17·meas12 · measuring instruments</span></div>
+  <h1>How Loud Is It?</h1>
+  <p data-pid="69fd73">How loud is it? A whisper moves the air by a few ten-thousandths of a pascal; a jet at take-off, close by, by a few hundred pascals. 17then3 put such sounds on a log scale in decibels, and 17phys3 added them up over bands, machines and days. This page is about the instrument that gives those numbers: a microphone whose thin plate moves less than an atom’s width for a quiet room, a meter that turns its voltage into decibels, filters that hear as an ear does, a leaky average that sets how fast the needle follows, and the calibrator that keeps it honest. It ends with two microphones face to face, which measure not only how loud but which way the sound is going, and so find where it comes from.</p>
+  <p class="gesture" data-pid="893f5c">A sound level meter measures one thing, the pressure’s swing at one point, and everything else is arithmetic done on it: square it, weight it by band, average it over a set time, and take ten times the log. Each of those choices is a setting on the meter, and a level means little unless the settings are stated with it.</p>
+</header>
+
+<section class="class step" data-step="17meas121">
+  <h2 class="sthead"><span class="stno">17meas121</span>A Thin Plate Beside a Fixed Plate</h2>
+  <p data-pid="580eeb">Randy checks the noise of a new pump. His meter’s microphone is a metal cylinder about 13 mm across. Inside, a stretched plate of foil a few micrometres thick sits about 20 micrometres in front of a fixed plate with holes in it. The two plates are a capacitor, held at 200 volts. When the air’s pressure swings, the foil moves toward and away from the fixed plate, the charge held cannot follow at once, and the voltage between the plates swings with the pressure.</p>
+  <p data-pid="8f75ca">From here on, a microphone’s <i>sensitivity</i> is its output voltage for each pascal of pressure swing. Randy’s is 50 mV per pascal. A small amplifier sits right behind it, because the capacitor is tiny and the cable would swamp it. A fine hole lets the air inside the cylinder follow slow changes of weather, so only the sound’s quick swings move the foil.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what the microphone gives out">
+1 \text{ Pa} \to 50 \text{ mV} @@ its sensitivity
+0.1 \text{ Pa} \to 5 \text{ mV} @@ a busy office
+\htmlClass{new}{0.0006 \text{ Pa} \to 0.03 \text{ mV}} @@ a whisper
+  </pre>
+  <p data-pid="596669">Some microphones keep their charge locked in a plastic layer on the fixed plate and need no 200 volts. Size is a trade: a large foil is more sensitive and hisses less, so it reads quiet rooms, but above a few thousand vibrations a second the microphone’s own body bends the sound round it; a small one reaches higher notes and louder sounds. Each microphone is also built for one kind of field: pointed at the source in open air, set flush in a wall, or bathed in sound from all sides in a hall. Used in the wrong one, it reads high notes wrongly.</p>
+  <p data-pid="f97220">Plate technique: <b>a measuring microphone is a capacitor of a thin stretched foil and a fixed plate with a held charge; the pressure moves the foil, the voltage follows, and the sensitivity, in volts per pascal, turns the voltage back into pressure; choose its size for the range of levels and pitches, and its kind for the field it will sit in.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas12.1.1</span><span class="ph understand">understand</span>How does a capacitor of two plates turn a pressure swing into a voltage, and what is traded when a larger or smaller microphone is chosen?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17meas122">
+  <h2 class="sthead"><span class="stno">17meas122</span>Pascals Into Decibels</h2>
+  <p data-pid="4d4287">Randy’s pump swings the pressure up and down, and its average is zero. So the meter squares the pressure moment by moment, averages the squares, and takes the square root: the swing’s <i>root-mean-square</i>, from here on, is that number. The power a sound carries goes as its pressure squared, so the squares are what should be averaged.</p>
+  <p data-pid="11f73a">17then3 measured a level as ten times the log of a power over a faintest power. With power as pressure squared, the log of a power gives a factor of two (17c): ten times the log of the squares is twenty times the log of the pressures. From here on, the <i>pressure level</i> is twenty times the log, base ten, of the root-mean-square pressure over 20 micropascals, about the faintest a young ear hears at its keenest pitch.</p>
+  <pre class="lines" data-k="ember" data-label="any pressure, and some sounds">
+L_p = 20\log_{10}\dfrac{p}{20\ \mu\text{Pa}} @@ the same as 10 log of p² over its reference
+0.0006 \text{ Pa} \to 30 \text{ dB} @@ a whisper
+0.1 \text{ Pa} \to 74 \text{ dB} @@ a busy office
+1 \text{ Pa} \to 94 \text{ dB} @@ the calibrator’s tone
+\htmlClass{new}{200 \text{ Pa} \to 140 \text{ dB}} @@ a jet engine close by
+  </pre>
+  <p data-pid="8ac9f3">From whisper to jet the pressure spans a factor of about three hundred thousand, which no single amplifier setting reads well: at the bottom the microphone’s own hiss takes over, at the top the amplifier clips. Meters either switch ranges or run two amplifiers side by side, and each range has its stated span.</p>
+  <p data-pid="10034e">Pressure-level technique: <b>square the pressure, average, take the square root, and state the level as twenty times the log of that over 20 micropascals; this equals ten times the log of the squared pressure over its reference, so levels found this way add by 17phys31’s level sum.</b> A reading near the bottom of a range is partly the meter’s own hiss, and one near the top may be clipped.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas12.2.1</span><span class="ph understand">understand</span>Why does a sound level meter square the pressure before it averages, and why is the level twenty times a log of pressures and not ten?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17meas123">
+  <h2 class="sthead"><span class="stno">17meas123</span>Hearing as an Ear Hears</h2>
+  <p data-pid="37bfdc">Randy’s pump hums low and whines high, and the ear is deaf to much of the hum. 17phys3 rated noise through a filter that weights the frequencies the way the ear hears them, and left the filter’s circuit to rung 37. At the instrument it is a switch: the meter runs the microphone’s voltage through a fixed filter before squaring. The filter’s effect, band by band, is a table of decibels added to each band’s level.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>band, Hz</th><th>63</th><th>125</th><th>250</th><th>500</th><th>1000</th><th>2000</th><th>4000</th></tr>
+    <tr><th>ear filter, dB</th><td>−26.2</td><td>−16.1</td><td>−8.6</td><td>−3.2</td><td>0</td><td>+1.2</td><td>+1.0</td></tr>
+    <tr><th>flat-ish filter, dB</th><td>−0.8</td><td>−0.2</td><td>0</td><td>0</td><td>0</td><td>−0.2</td><td>−0.8</td></tr>
+  </table></div>
+  <p data-pid="e69281">From here on, the <i>ear filter</i> is the first row and the <i>flat-ish filter</i> the second; a third setting, flat, adds nothing. Through the ear filter, 17phys31’s fan, 55, 50, 45, 40, 38, 35 and 30 dB in the bands from 63 Hz up, loses its low bands.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the fan through each filter">
+\text{flat: } 56.7 \text{ dB} @@ level sum (17phys31)
+\text{ear: } 28.8,\ 33.9,\ 36.4,\ 36.8,\ 38,\ 36.2,\ 31.0 @@ each band plus its weight
+\text{ear: } 43.8 \text{ dB} @@ level sum
+\text{flat-ish: } 56.1 \text{ dB} @@ 
+\htmlClass{new}{56.1 - 43.8 \approx 12 \text{ dB}} @@ the gap says: mostly low hum
+  </pre>
+  <p data-pid="619670">Ear-filter technique: <b>before squaring, weight the signal by a fixed filter, the ear filter for loudness as heard and the flat-ish filter for loud or low-pitched sound and for sharp peaks; read a band table as decibels added to each band’s level, then sum by powers; a large gap between the flat-ish and ear readings shows that most of the energy is low.</b> The ear filter was drawn from the ear’s keenness at quiet levels, so it underrates low hum in loud sound; that is why the flat-ish filter exists.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas12.3.1</span><span class="ph understand">understand</span>What does a weighting filter do to each band before the meter sums them, and what does a large gap between the two weighted readings say about a sound?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17meas124">
+  <h2 class="sthead"><span class="stno">17meas124</span>Fast, Slow and the Running Average</h2>
+  <p data-pid="3b45c7">Randy’s pump clatters when a valve shuts. His meter’s display does not jump with every swing; it follows a running average of the squared pressure that forgets the past at a fixed rate. Each moment the average moves toward the newest square by a share that stays the same per unit time: 17j1’s equal steps, equal factors. So after a sound starts, the reading closes the gap to its true level exponentially.</p>
+  <p data-pid="0a7e98">From here on, the meter’s <i>forgetting time</i> is the time in which the gap shrinks by a factor of e. The fast setting forgets in 0.125 s, the slow in 1 s. A burst of 0.1 s at a steady 90 dB never lets the average arrive.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a 0.1 s burst at 90 dB">
+\overline{p^2}(t) = p^2\,\big(1 - e^{-t/\tau}\big) @@ after the start (17j1)
+\text{slow: } 90 + 10\log_{10}\big(1 - e^{-0.1}\big) \approx 79.8 \text{ dB} @@ top of the reading
+\text{fast: } 90 + 10\log_{10}\big(1 - e^{-0.8}\big) \approx 87.4 \text{ dB} @@ 
+\htmlClass{new}{\text{fall: } 10\log_{10} e \approx 4.34 \text{ dB per } \tau} @@ fast 34.7 dB a second, slow 4.3
+  </pre>
+  <p data-pid="96ac29">So the fast or slow reading of a short sound is not its level, and the setting must be stated: a level of 80 dB, slow, and 87 dB, fast, can be the same clatter. The highest reading in a run is kept as the maximum on that setting. For true peaks a separate detector holds the largest swing of the pressure itself, before any averaging, through the flat-ish filter.</p>
+  <p data-pid="534df4">An integrating meter forgets nothing: it adds up the squared pressure over the whole run, divides by the run’s length, and shows ten times the log, 17phys33’s day-average done in the instrument. It also shows the run’s time, so a reading can be stated as a level over a stated time, and it can erase the last few seconds when a door bangs that has nothing to do with the pump.</p>
+  <p data-pid="0a8b5f">Running-average technique: <b>a sound level meter follows an average of the squared pressure that closes on its target exponentially, with a forgetting time of one eighth of a second on fast and one second on slow, and falls by about 4.3 dB per forgetting time once a sound stops; short sounds therefore read low, the more so on slow; an integrating meter averages over the whole run instead, and every reading states its setting and its time.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas12.4.1</span><span class="ph understand">understand</span>How does a running average with a fixed forgetting time follow a sound that starts and stops, and why must every reading state its averaging setting?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17meas125">
+  <h2 class="sthead"><span class="stno">17meas125</span>A Known Tone and a Quiet Background</h2>
+  <p data-pid="57df3a">Before and after each job Randy slides a calibrator over the microphone: a small box with its own tiny loudspeaker and a sensor that holds a tone of 1000 Hz at exactly 1 pascal, 94 dB, inside the cavity. His meter reads 93.6, so he sets it up by 0.4 dB. If the check after the job differs from the one before by more than a few tenths, the whole job’s readings are in doubt. Once a year the meter and the calibrator go to a laboratory, which checks the microphone against a reference microphone and the filters at every band.</p>
+  <p data-pid="4adecd">A pistonphone is a stiffer check: a piston driven by a cam squeezes the cavity by a known volume, 250 times a second, for about 124 dB. Its level depends on the air’s pressure, so it comes with a barometer and a table of corrections. Meters themselves come in two classes; the better class holds tighter limits on every filter, setting and direction. In the field the user’s own body reflects sound into the microphone, so the meter goes on a tripod or at arm’s length; and wind roars on a bare microphone, so it wears a foam ball.</p>
+  <p data-pid="f01a29">The pump is not the only sound. With the pump on, the meter reads 68 dB; with it off, 62 dB. Powers add (17phys31), so they also subtract.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the pump alone">
+10^{6.8} - 10^{6.2} \approx 6.31 \times 10^{6} - 1.58 \times 10^{6} @@ take off the background’s power
+\htmlClass{new}{10\log_{10}(4.73 \times 10^{6}) \approx 66.7 \text{ dB}} @@ the pump alone
+\text{gap } 10 \text{ dB}: -0.46,\ \ \text{gap } 3 \text{ dB}: -3.0 @@ the correction shrinks fast
+  </pre>
+  <p data-pid="20ad8a">Known-tone technique: <b>check the meter against a calibrator’s known tone before and after every job and adjust to it, distrust the job if the two checks differ, and send meter and calibrator for laboratory checks at set times; take a background reading with the source off and remove its power from the total, trusting the result only when the source is several decibels above the background.</b> With a gap under about 3 dB the source cannot be told from the background.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas12.5.1</span><span class="ph understand">understand</span>Why is a meter checked against a known tone both before and after a job, and how is a background reading taken off a total?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17meas126">
+  <h2 class="sthead"><span class="stno">17meas126</span>Two Microphones Face to Face</h2>
+  <p data-pid="fd0c56">Randy wants to know which part of the pump is loud: the motor, the casing or the pipe. A pressure meter cannot say, because pressure has no direction. His intensity probe has two matched microphones facing each other across a spacer 12 mm long. The sound’s power crossing each square metre each second, its <i>intensity</i> from here on, is the pressure times the air’s speed, averaged; the probe gets both from the two pressures.</p>
+  <p data-pid="b65885">A thin slab of air between the microphones is pushed by the difference of the two pressures. Its mass is the density times the area times the gap, so by force equals mass times rate of change of speed, the difference fixes how fast its speed changes. The area under that change over time (16c) is the air’s speed, and the pressure is the mean of the two.</p>
+  <pre class="lines" data-k="ember" data-label="a slab of air between the two microphones">
+\rho\,\Delta r\,\dfrac{dv}{dt} = -(p_2 - p_1) @@ force on the slab per unit area
+v(t) = -\dfrac{1}{\rho\,\Delta r}\displaystyle\int (p_2 - p_1)\,dt @@ speed: an area (16c)
+\htmlClass{new}{I = \overline{\tfrac{p_1 + p_2}{2}\,v}} @@ mean pressure times speed, averaged
+  </pre>
+  <p data-pid="ae0f99">Intensity has a sign: positive when the sound runs from the first microphone toward the second. Pointing the probe at each part of the pump and moving it close over a grid, Randy maps the intensity: it runs out strongly from the pipe flange and back into the casing at one place, where the casing is absorbing sound made nearby. In open air, far from the pump, the intensity level and the pressure level nearly agree; close to a machine, or in a ringing room, the pressure level is much higher. When that gap grows near the probe’s own limit, set by how well its two microphones are matched, the reading cannot be trusted. A short spacer reads high pitches, a long one low.</p>
+  <p data-pid="f9f315">The pump’s whole output follows by boxing it in an imagined surface and adding the intensity across it times each patch’s area. A fan outside the box sends sound in through one side and out through another, and its part adds to zero.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a box of five faces, each 1 m², on a hard floor">
+(2.0 + 1.5 + 1.0 + 1.0 + 0.5) \times 10^{-4} @@ mean intensity out of each face, W/m²
+= 6.0 \times 10^{-4} \text{ W} @@ times the areas, added
+\htmlClass{new}{10\log_{10}\dfrac{6.0 \times 10^{-4}}{10^{-12}} \approx 87.8 \text{ dB}} @@ the pump’s power level
+  </pre>
+  <p data-pid="bbf4bc">Probe technique: <b>two matched microphones a short gap apart give the pressure as their mean and the air’s speed from the area under their difference over time, divided by the density times the gap; their product, averaged, is the intensity, with a direction; map it close over a machine to find where sound leaves, and add it times area over a closed surface to find the machine’s whole output, since sound from outside that passes through adds to zero.</b> Many microphones in a ring or a grid, timed against one another, draw a picture of where the sound comes from, which a later rung explains.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas12.6.1</span><span class="ph understand">understand</span>How do two microphones a short gap apart give the air’s speed as well as its pressure, and why does sound from a source outside a closed surface add nothing to the output measured across it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17meas127">
+  <h2 class="sthead"><span class="stno">17meas127</span>Moves to Watch Out For</h2>
+  <p data-pid="9db4ce">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{average the pressure, then take the log}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the pressure averages to zero; square, average and root first (17meas122)
+L_p = 10\log_{10}(p/p_0)\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; power goes as pressure squared, so it is twenty times the log of pressures (17meas122)
+\text{a short clatter read on slow is its level}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the running average never arrives; state the setting or integrate (17meas124)
+\text{check the calibrator once, after the job}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; check before and after, and distrust the job if they differ (17meas125)
+\text{source alone} = 68 - 62 = 6 \text{ dB}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; subtract powers, not decibels (17meas125)
+\text{high pressure level near a machine, so it is the source}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; pressure has no direction; an intensity probe shows which way the sound runs (17meas126)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas12.7.1</span><span class="ph understand">understand</span>Which move above subtracts decibels where it should subtract powers, and what does the correct working give when the gap between the readings is small?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·meas12.8.1</span><span class="tagq">do</span>For a short burst of steady sound of your choosing, find what a meter shows on fast and on slow, and how long each takes to fall back by a set amount after the burst ends.</div>
+  <div class="chq"><span class="chid">17·meas12.8.2</span><span class="tagq">make</span>Make a running average in a spreadsheet that moves toward each new squared value by a fixed share per step, feed it a burst, and check that it closes and falls exponentially.</div>
+  <div class="chq"><span class="chid">17·meas12.8.3</span><span class="tagq">converse</span>A source well above the background is easy to read. Decide whether a total reading only slightly above the background proves the source is quiet, and what else might explain it.</div>
+  <div class="chq"><span class="chid">17·meas12.8.4</span><span class="tagq">edge</span>Say what an intensity probe reads in a perfectly ringing room where sound runs equally every way, and what a pressure meter reads there.</div>
+  <div class="chq"><span class="chid">17·meas12.8.5</span><span class="tagq">open</span>The ear filter comes from the ear’s keenness for quiet single tones. Say how you would test whether a better filter could rank everyday noises in the order people find them loud.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17meas11.html">← 17·meas11 · how is a colour measured?</a><a href="r17meas13.html">17·meas13 · how do you count particles of radiation? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="781e15">The instrument is a <b>sound level meter</b>, its microphone a <b>condenser microphone</b> (measurement microphone), the fixed plate the <b>backplate</b>, the 200 volts the <b>polarisation voltage</b>, and the charge locked in plastic an <b>electret</b> (prepolarised microphone); the small amplifier is the <b>preamplifier</b>, the fine hole the <b>static pressure equalisation vent</b>. The three fields are <b>free field</b>, <b>pressure</b> and <b>random incidence</b> (diffuse field). The pressure level is the <b>sound pressure level</b> (SPL), re 20 μPa, and the root-mean-square the <b>RMS</b> value. The ear filter is <b>A-weighting</b>, the flat-ish filter <b>C-weighting</b>, flat <b>Z-weighting</b>, giving <b>dB(A)</b> and <b>dB(C)</b>. The forgetting time is the <b>time weighting</b>, <b>Fast</b> (F, 125 ms) and <b>Slow</b> (S, 1 s), with an older <b>Impulse</b> setting; the highest reading is <b>L<sub>AFmax</sub></b>, the peak <b>L<sub>Cpeak</sub></b>, and the integrating meter reads the <b>equivalent continuous sound level</b>, L<sub>eq</sub>; erasing the last seconds is <b>back-erase</b>. The calibrator is an <b>acoustic calibrator</b> or <b>sound calibrator</b>, the stiffer one a <b>pistonphone</b>; the classes are <b>Class 1</b> and <b>Class 2</b>, and the foam ball a <b>windscreen</b>. Taking off the background is <b>background noise correction</b>. The intensity probe is a <b>p-p sound intensity probe</b>, the slab rule <b>Euler’s equation</b> of motion in its linear form, the gap limit the <b>pressure-residual intensity index</b>, the gap between the two levels the <b>pressure-intensity index</b>, and the boxed output the <b>sound power level</b>, re 1 pW; a ring of timed microphones is a <b>microphone array</b> or <b>acoustic camera</b>, doing <b>beamforming</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="032ceb">Edward C. Wente of the Bell Telephone Laboratories described the condenser microphone as a calibrated instrument in 1917. Fletcher and Munson measured the ear’s curves of equal loudness in 1933, from which the A-weighting was drawn in the 1930s (not yet revisited). Harry F. Olson patented a probe that sensed the air’s speed in the early 1930s; the two-microphone intensity method was worked out in the 1970s, independently by Frank Fahy and by Jing-Yau Chung (not yet revisited). Today’s meters are specified by the standard IEC 61672.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

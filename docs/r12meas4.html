@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12·meas4 · How Do You Measure a Force or a Twist?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r12meas3.html">← 12·meas3 how does a load cell weigh a truck or a grain?</a><a href="r12meas5.html">next: 12·meas5 how does a meter count water and gas? →</a></p>
+  <div class="tags"><span class="tag vcls">force, torque and motion</span><span class="tag meas">12·meas4 · measuring instruments</span></div>
+  <h1>How Do You Measure a Force or a Twist?</h1>
+  <p data-pid="242bef">How do you measure a force or a twist? A force has no colour and no length; it shows only in what it does to something that gives a little. A pull of a few newtons on a drawer handle, a squeeze of half a meganewton in a testing machine, the turning effect on a wheel nut and the twist in a ship’s spinning shaft are all read the same way: let a piece of metal bend, squeeze or twist by a tiny amount, read that amount, and turn it into newtons by a scale fixed with known weights. This page builds the instruments from the spring in proportion (5j), the turning effect (12phys3), the lever that multiplies a weight (12phys7), the divider and the balance bridge (7phys4, 7phys44) and the weights that check an instrument (9phys35).</p>
+  <p class="gesture" data-pid="b93e81">For each instrument, name the piece that gives, say how its give is read, and say what known load fixed the scale. Then ask what else could make the piece give, or the reading move, and how the instrument cancels it or how you correct for it.</p>
+</header>
+
+<section class="class step" data-step="12meas41">
+  <h2 class="sthead"><span class="stno">12meas41</span>A Spring That Reads a Push</h2>
+  <p data-pid="609ed3">Sarah checks how hard a cable plug must be pulled before it lets go. She uses a hand force gauge: a steel spring inside a tube, a rod with a hook on its end, and a rack on the rod that turns a needle round a dial. The spring stretches in proportion to the pull (5j), so the needle’s sweep reads newtons. A second, loose needle is pushed round by the first and stays at the highest reading when the pull drops.</p>
+  <p data-pid="9029ea">Before she uses it she checks it with known masses. A mass of m kilograms hangs with a weight of m times 9.8 newtons. She holds the gauge hook down, as she will use it, and sees that it reads 0.4 newtons with nothing on: the rod and hook weigh that much and pull the spring themselves. So she sets the zero in that position first.</p>
+  <pre class="lines" data-k="ember" data-label="this page: checking a 50 N gauge, hook down">
+\text{nothing hung: } 0.4 \text{ N} \to \text{zeroed} @@ the rod and hook’s own weight
+1 \text{ kg}: 9.8 \text{ N reads } 9.8 @@ 
+5 \text{ kg}: 49 \text{ N reads } 48.5 @@ going up
+5 \text{ kg}: 49 \text{ N reads } 49.4 @@ coming down from more
+\htmlClass{new}{\tfrac{49.4 - 48.5}{50} \approx 2\% \text{ of full scale}} @@ the rub in the rack
+  </pre>
+  <p data-pid="10f020">The rack rubs, so the needle stops a little short going up and a little long coming down. Sarah reads only while the pull rises, which is how it was checked, and the loose needle holds the peak at the moment the plug lets go.</p>
+  <p data-pid="803f16">Spring-gauge technique: <b>a spring gauge reads a force by a spring’s stretch, which is in proportion to the pull; set its zero in the position it will be used in, since its own moving parts pull it, check it with known masses at several points, and read it the same way it was checked, rising, because rubbing makes rising and falling readings differ.</b> Pulling at a slant to the gauge’s line reads less than the pull; how much less waits for rung 21’s arrows.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·meas4.1.1</span><span class="ph understand">understand</span>Why must a spring force gauge be zeroed in the position it is used in, and why is it read only while the force rises?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12meas42">
+  <h2 class="sthead"><span class="stno">12meas42</span>A Steel Ring Carries the Weights Up the Scale</h2>
+  <p data-pid="c4d674">Mike must check a testing machine that squeezes concrete blocks with up to 500 kilonewtons. That is the weight of 51 tonnes; no shop can stack so many known weights. He uses a ring of hard steel, about the size of a dinner plate, with a boss on top and one below. Squeezed between them, the ring flattens slightly, and its inside height shortens in proportion to the squeeze. A screw gauge across the inside reads that shortening to a thousandth of a millimetre.</p>
+  <p data-pid="9e19f3">From here on, a <i>carrier ring</i> is such a ring whose squeeze was read in a national laboratory against known weights, and which carries that knowledge to machines too big for weights. The laboratory’s largest machines stack weights directly, or multiply them by levers (12phys7). The ring comes with a table of its shortening at each load, read at one temperature, and a correction for each degree off it.</p>
+  <p data-pid="f26e87">The screw gauge must touch the far side without pushing it. So a thin steel reed sits beside the screw and is kept buzzing; Mike turns the screw until its tip just touches the reed and the buzz dies. Then the screw is read. With the machine showing 310 kN, the ring reads 0.912 mm, between two rows of its table.</p>
+  <pre class="lines" data-k="ember" data-label="this page: reading the ring between two rows">
+300 \text{ kN}: 0.898 \text{ mm},\ \ 320 \text{ kN}: 0.958 \text{ mm} @@ the ring’s table
+\tfrac{0.912 - 0.898}{0.958 - 0.898} = \tfrac{0.014}{0.060} \approx 0.23 @@ the share of the way
+300 + 0.23 \times 20 \approx 304.7 \text{ kN} @@ a straight line between rows
+\htmlClass{new}{\tfrac{310 - 304.7}{304.7} \approx 1.7\% \text{ high}} @@ the machine’s error here
+  </pre>
+  <p data-pid="de9c75">Carrier-ring technique: <b>to check a machine too large for known weights, squeeze a steel ring whose shortening was read against known weights in a standards laboratory; read its shortening with a screw that just touches a buzzing reed, find the load on a straight line between the neighbouring rows of its table, correct for temperature, and compare with the machine’s reading at several points up its range.</b> A machine whose error stays within about one part in a hundred at every point passes the strictest class.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·meas4.2.1</span><span class="ph understand">understand</span>How does a calibrated steel ring carry the accuracy of known weights to a machine too large for them, and how is a reading between two rows of its table turned into a load?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12meas43">
+  <h2 class="sthead"><span class="stno">12meas43</span>A Foil That Changes Its Resistance</h2>
+  <p data-pid="346dee">Claire’s kitchen scale has no spring you can see. Its platform rests on one short aluminium bar, fixed at one end. A load bends the bar very slightly: its top face stretches and its bottom face is squeezed. Glued to the faces are four thin foils, each a zigzag of fine metal track on a plastic film. From here on, a part’s <i>stretch share</i> is its change in length over its length, and a <i>stretch gauge</i> is such a foil glued to a part to read its stretch share.</p>
+  <p data-pid="7cf81b">A stretched track is longer and thinner, so its resistance grows. The share it grows by is about twice the stretch share, and a squeezed track falls by the same share. At full load the bar stretches only one part in a thousand, so a 120 ohm gauge changes by a quarter of an ohm, far too little to read on a meter. So the four gauges are wired as two dividers side by side (7phys4), each with a stretched gauge and a squeezed one, crossed so that the two middles move apart.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the bridge’s output, x the share each gauge changes">
+\text{left: } R(1 + x) \text{ over } R(1 - x) @@ stretched on top
+\text{middle at } \tfrac{1 - x}{2}\,V @@ divider (7phys4)
+\text{right: crossed, middle at } \tfrac{1 + x}{2}\,V @@ 
+\htmlClass{new}{\text{output} = x V} @@ the difference
+x = 2 \times 0.001,\ V = 5 \text{ V}: \ 10 \text{ mV} @@ at full load
+  </pre>
+  <p data-pid="7cabdb">A warmer kitchen raises all four resistances by the same share (8meas24), so each divider’s ratio, and the output, stay put. The foil is also made to grow with warmth just as the bar does, so the bar’s own growth reads as nothing. What is left is calibrated: a zero with the platform empty, then known masses at several points across the range, and the largest gap, as a share of full scale, tells how far a reading may be trusted (8meas22).</p>
+  <p data-pid="bf9a7a">Stretch-gauge technique: <b>glue gauges whose resistance changes by about twice their stretch share where a part bends or squeezes under the load; wire two that stretch and two that squeeze as crossed dividers, so the output is the gauges’ share of change times the supply voltage, and warmth, which changes all four alike, cancels; then calibrate the zero and the scale with known masses.</b> From here on, a <i>force block</i> is a shaped piece of metal with such a bridge on it, and most electronic force gauges, scales and weighbridges are force blocks.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·meas4.3.1</span><span class="ph understand">understand</span>Why does a stretch gauge need a bridge of four to read a load, and why does a change of temperature not move the bridge’s output?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12meas44">
+  <h2 class="sthead"><span class="stno">12meas44</span>A Wrench That Clicks at a Set Turning Effect</h2>
+  <p data-pid="9066c5">Jean tightens a car’s wheel nuts to the turning effect the maker gives, which sets their pull (12mech25). Her torque wrench is a tube with a square drive at the head. Inside, a spring pushes a small block against a step in a lever. She screws the handle round to set the spring. When the turning effect at the head reaches the setting, the lever tips past the block with a click and a small give, and she stops pulling.</p>
+  <p data-pid="5d4a69">The turning effect is her pull times its distance from the nut (12phys3). An older kind needs no spring: a long bar bends in proportion to the turning effect (5j), while a thin pointer fixed at the head carries no load and stays straight, so the bar’s bend shows on a scale under the pointer’s tip. An electronic kind is a force block (footing 3) shaped as a bar.</p>
+  <p data-pid="9a255c">Sometimes a nut is out of reach and Jean adds an extension in line with the wrench. Then her hand is further from the nut than the wrench knows, and the nut gets more than the setting. With L from the drive to the marked grip on the handle, and E the extension:</p>
+  <pre class="lines" data-k="ember" data-label="this page: a wrench of L = 0.40 m with E = 0.10 m">
+\text{click at a pull of } F = T_{\text{set}} / L @@ what the wrench feels
+\text{the nut gets } F (L + E) = T_{\text{set}} \tfrac{L + E}{L} @@ 
+\htmlClass{new}{T_{\text{set}} = 100 \times \tfrac{0.40}{0.50} = 80 \text{ N m}} @@ for 100 N m at the nut
+  </pre>
+  <p data-pid="001e4d">Click-wrench technique: <b>a torque wrench reads the turning effect at its head by a spring that releases at a set value, a bar that bends in proportion, or a force block; pull at the marked grip, slowly and square to the bar, stop at the first click, and with an extension in line set the wrench to the wanted value times the wrench’s length over the length with the extension.</b> It is checked on a tester at a low, a middle and a high setting, five pulls each, and must agree to within a few parts in a hundred; a spring left wound up for months weakens, so it is stored at its lowest setting.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·meas4.4.1</span><span class="ph understand">understand</span>How does a click wrench know when the set turning effect is reached, and how must its setting change when an extension is added in line?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12meas45">
+  <h2 class="sthead"><span class="stno">12meas45</span>Turning Effect on a Spinning Shaft</h2>
+  <p data-pid="f748b5">Randy measures the turning effect a motor passes to a pump on a test bench. Between them he fits a short steel shaft. Twisting a shaft stretches it along a slant one way round and squeezes it along the slant the other way, while lines straight along the shaft stay the same length. So he glues four stretch gauges round it, two along each slant, and wires them as in footing 3. A straight pull or a bend stretches the gauges in ways that cancel in the bridge; the twist does not.</p>
+  <p data-pid="ae11c1">The shaft spins, so the wires cannot simply hang off it. Older sensors carry the supply and the output through rings with brushes rubbing on them, which wear and add noise. Most now carry a tiny radio on the shaft, powered through a coil round it that never touches. Weights on an arm cannot be hung on a spinning shaft, so Randy checks the bridge with a known resistor: put across one gauge, it lowers that arm by a known share, as a known twist would.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a resistor across one 120 Ω gauge">
+\tfrac{120 \times 59\,880}{120 + 59\,880} = 119.76\ \Omega @@ side by side (7phys4)
+\tfrac{0.24}{120} = 0.002 @@ the share it falls
+\htmlClass{new}{\text{like a stretch share of } 0.001} @@ the gauge changes by twice its stretch share
+  </pre>
+  <p data-pid="d753d8">A ship’s propeller shaft, as thick as a tree trunk, is often read another way. Two toothed wheels sit some metres apart on it, each passing a sensor that clicks as each tooth goes by. Under load the shaft twists, so the far wheel lags the near one by a small angle, and its clicks come late by a small time. The lag in degrees is that time times the degrees the shaft turns each second, and the turning effect is in proportion to the lag, with a scale found from the shaft’s size or a test.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 90 turns a minute, scale 0.30° for each 1000 kN m">
+90 \div 60 \times 360 = 540^\circ \text{ a second} @@ 
+540 \times 0.000\,25 \text{ s} = 0.135^\circ @@ lag beyond the unloaded gap
+\htmlClass{new}{\tfrac{0.135}{0.30} \times 1000 = 450 \text{ kN m}} @@ turning effect
+  </pre>
+  <p data-pid="e21d85">Shaft technique: <b>read the turning effect in a spinning shaft by four stretch gauges along the slants, where twist stretches and squeezes, in one bridge that cancels pull and bend, carried off the shaft by rings or radio and checked with a known resistor across one gauge; or by the lag between two toothed wheels a known length apart, in proportion to the turning effect, timed against the unloaded gap.</b> The power passed on is the turning effect times the turning speed, which 15meas2 reads on a bicycle crank.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·meas4.5.1</span><span class="ph understand">understand</span>Why are stretch gauges on a turning shaft set along slants, and how do two toothed wheels on a long shaft read its turning effect without touching it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12meas46">
+  <h2 class="sthead"><span class="stno">12meas46</span>Moves to Watch Out For</h2>
+  <p data-pid="e3692a">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{zero the gauge lying flat, then hang}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; its own rod and hook pull it when hung; zero it in the position it is used (12meas41)
+\text{read the ring on its table, ignore warmth}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the table holds at one temperature; add its correction per degree (12meas42)
+\text{one gauge on an ohmmeter}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; its change is a fraction of an ohm and warmth moves it too; four in a bridge (12meas43)
+T_{\text{set}} = T_{\text{wanted}} \text{ with an extension}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; set the wanted value times L over L plus E (12meas44)
+\text{click, then pull to a second click}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; stop at the first click; a second adds more than the setting (12meas44)
+\text{gauges straight along a shaft for twist}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; twist stretches and squeezes along the slants (12meas45)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·meas4.6.1</span><span class="ph understand">understand</span>Which move above lets the extra length of an extension go unnoticed, and what setting does the footing it cites give instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">12·meas4.7.1</span><span class="tagq">do</span>Check a spring balance or kitchen scale you can reach against objects whose mass you know another way, at the bottom, middle and top of its range, and say how far its readings may be trusted.</div>
+  <div class="chq"><span class="chid">12·meas4.7.2</span><span class="tagq">make</span>Design a check for a torque wrench using only known masses, a level bar and a vice, and say where the masses hang and what each one should make the wrench read.</div>
+  <div class="chq"><span class="chid">12·meas4.7.3</span><span class="tagq">converse</span>A bridge of four stretch gauges ignores a change that moves all four alike. Decide whether a bridge that shows no output must have no load on its part, and give a reason or a load that shows it.</div>
+  <div class="chq"><span class="chid">12·meas4.7.4</span><span class="tagq">edge</span>Say what a carrier ring reads when it is squeezed off-centre, and what a twist sensor on a shaft reads when the shaft is stopped with its brake held on.</div>
+  <div class="chq"><span class="chid">12·meas4.7.5</span><span class="tagq">open</span>Every force instrument reads the give of a piece of metal, and every piece of metal slowly creeps under a steady load. Say how you would find out how long a force gauge can be left loaded before its reading can no longer be trusted.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r12meas3.html">← 12·meas3 · how does a load cell weigh a truck or a grain?</a><a href="r12meas5.html">12·meas5 · how does a meter count water and gas? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="81f3aa">The hand gauge is a <b>force gauge</b> or push-pull gauge, its cousin a <b>spring scale</b>, the loose needle a <b>peak hold</b> or maximum pointer, and the gap between rising and falling readings <b>hysteresis</b>. The carrier ring is a <b>proving ring</b>, read by a <b>micrometer</b> with a <b>vibrating reed</b>; the laboratory’s weight-stacking machine is a <b>deadweight force standard machine</b>, and an instrument that carries accuracy to another a <b>transfer standard</b>. Checking a testing machine’s force scale is <b>verification</b> under ISO 7500-1, whose best class is class 0.5. The stretch share is <b>strain</b>, the stretch gauge a <b>strain gauge</b> (foil strain gauge), its ratio of resistance change to strain the <b>gauge factor</b>, and the four in crossed dividers a <b>full Wheatstone bridge</b>. A foil made to grow with its metal is <b>self-temperature-compensated</b>, and the force block a <b>load cell</b>, rated in <b>millivolts per volt</b>. The wrench is a <b>torque wrench</b>: the click kind a <b>click-type</b> or micrometer torque wrench, the bending bar a <b>beam-type</b> torque wrench, and the electronic kind a <b>digital torque wrench</b>; ISO 6789 sets how they are checked. The shaft sensor is a <b>rotary torque sensor</b> or <b>torque transducer</b>, carried off by <b>slip rings</b> or <b>telemetry</b> powered through a <b>rotary transformer</b>; the known resistor is <b>shunt calibration</b>, and the two toothed wheels a <b>phase-shift torque meter</b> or shaft power meter.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="eab1c2">Lord Kelvin reported in 1856 that a metal wire’s resistance changes when it is stretched. Edward Simmons and Arthur Ruge made the bonded wire strain gauge independently in 1938, and Peter Eisler’s printed-foil method gave the foil gauge in the early 1950s. The proving ring was developed by Herbert Whittemore and Samuel Petrenko at the US National Bureau of Standards in the early 1920s. Conrad Bahr, working for New York City’s water department, patented a torque wrench in 1918.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

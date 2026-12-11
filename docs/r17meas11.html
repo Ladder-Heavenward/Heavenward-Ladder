@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·meas11 · How Is a Colour Measured?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17meas10.html">← 17·meas10 how does a spectrometer split light?</a><a href="r17meas12.html">next: 17·meas12 how loud is it? →</a></p>
+  <div class="tags"><span class="tag vcls">light, colour and sound</span><span class="tag meas">17·meas11 · measuring instruments</span></div>
+  <h1>How Is a Colour Measured?</h1>
+  <p data-pid="27e389">How is a colour measured? A paint shop, a printer and a car plant all need to say that this batch matches that one, and an eye in a showroom is a poor judge: it tires, it adapts to the room, and two people disagree. This page takes the instruments that do the job to their real parts. A box with three filtered light cells gives three numbers at once; a spectrophotometer spreads the light into bands and reads each; software turns either into a space where equal steps look nearly equal, and one number says how far a batch is off. It ends with the meters that read the shine of a surface and the milkiness of a clear sheet, which colour alone does not capture.</p>
+  <p class="gesture" data-pid="5710ba">Every colour reading is a weighted sum, as 9meas6 weighed sunlight band by band: the light coming off the sample, times a weight for each band, added up. The instrument only measures the light; the weights stand in for an average eye, and a white tile of known reflectance turns the cells’ volts into numbers anyone can compare.</p>
+</header>
+
+<section class="class step" data-step="17meas111">
+  <h2 class="sthead"><span class="stno">17meas111</span>Three Filtered Cells: the Colorimeter</h2>
+  <p data-pid="cd7923">Claire runs a paint shop and checks each batch of a blue against a dried card of the standard. Her instrument is a small box: a lamp lights the paint at a fixed angle, and the light that comes back passes through three coloured glass filters onto three light cells, each giving a voltage. Each filter is cut so that its cell’s response across the bands, filter and cell together, follows one of three weighting curves that stand for the average eye’s three kinds of colour cell.</p>
+  <p data-pid="e0a3c0">Each cell therefore adds up, in one glance, the light in every band times that band’s weight: 9meas6’s weighted sum, done by glass instead of by hand. With endlessly thin bands the sum becomes the area under a curve (15a). From here on, a colour’s <i>three sums</i> are X, Y and Z, one from each weighting curve; Y’s curve is the eye’s sense of brightness, so Y alone says how light the colour is.</p>
+  <pre class="lines" data-k="ember" data-label="any sample, any band of width Δλ">
+X = k\,\textstyle\sum S(\lambda)\,R(\lambda)\,\bar x(\lambda)\,\Delta\lambda @@ lamp, sample, weight
+Y,\ Z:\ \bar y,\ \bar z \text{ in place of } \bar x @@ the other two cells
+k = 100 \big/ \textstyle\sum S(\lambda)\,\bar y(\lambda)\,\Delta\lambda @@ a perfect white has Y = 100
+  </pre>
+  <p data-pid="8028a0">The volts mean nothing until the box is set on a white ceramic tile whose three sums are certified. Each cell’s gain is chosen so the tile reads its certificate; a reading of the black opening, or of a black trap, is taken off first. Claire’s box reads the tile’s Y as 1.860 V against a certified 93.0, so each volt is worth 50, and her standard’s Y cell reads 0.400 V.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s standard">
+\text{gain} = \tfrac{93.0}{1.860} = 50 \text{ per volt} @@ set on the white tile
+Y = 50 \times 0.400 = 20.0 @@ the standard
+X = 18.0,\ \ Z = 38.0 @@ the other two cells, set the same way
+x = \tfrac{X}{X + Y + Z} = \tfrac{18.0}{76.0} \approx 0.237 @@ share of the first sum
+\htmlClass{new}{y = \tfrac{20.0}{76.0} \approx 0.263} @@ shares that ignore brightness
+  </pre>
+  <p data-pid="b43041">Colorimeter technique: <b>a colorimeter lights the sample with one lamp and reads the returned light through three filters shaped to the three weighting curves, so each cell gives one of the three sums directly; its gains are set on a certified white tile, after the dark reading is taken off, and the shares of the three sums give the colour’s hue and fullness apart from its brightness.</b> No glass matches the curves exactly, so the box reads true near the colours it was set on and drifts on colours whose light is bunched in a few bands; and since it sees only its own lamp, it cannot say how the colour looks under any other light.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas11.1.1</span><span class="ph understand">understand</span>How does a colorimeter turn light into three numbers at once, what is it set against, and why does it go wrong on colours whose light is bunched in a few bands?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17meas112">
+  <h2 class="sthead"><span class="stno">17meas112</span>A Spread Rainbow, Read Band by Band</h2>
+  <p data-pid="606861">Claire’s supplier uses a spectrophotometer. A flash lamp lights the paint inside a hollow ball painted white within, so the light reaches it from every side. Light leaving the paint at a small angle off square goes through a slit onto a grating, a mirror ruled with fine grooves that spreads it into its colours; how a grating bends light waits for rung 32. The spread rainbow falls on a row of light cells, each catching a band ten nanometres wide, from 400 to 700 nm: thirty one bands.</p>
+  <p data-pid="19d048">From here on, a sample’s <i>reflectance</i> in a band is the share of the light falling on it that it sends back, the reflecting cousin of 17phys41’s pass fraction. Each band is read three times: the sample, the white tile, and a black trap with nothing in it. The trap’s reading is stray light and the cells’ own dark signal, and comes off both.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the 450 nm band of Claire’s blue">
+\text{sample } 1840,\ \text{tile } 2040,\ \text{trap } 40 @@ counts from one cell
+\tfrac{1840 - 40}{2040 - 40} = 0.900 @@ the paint against the tile
+\htmlClass{new}{R = 0.900 \times 0.920 = 0.828} @@ the tile’s certified reflectance
+  </pre>
+  <p data-pid="05e7d9">With thirty one reflectances on file, the three sums are worked out in software for any lamp and any set of weights: daylight, a shop’s lamps, a warm bulb. That is what a colorimeter cannot do. Two paints with different reflectances can give equal sums under daylight and unequal ones under the shop’s lamps: they match by the window and not by the till. The spectrophotometer catches such a pair from one reading of each.</p>
+  <p data-pid="e37e8e">The ball has a small door in it opposite the viewing angle. Shut, the mirror shine off the surface is counted with the colour; open, the shine escapes and only the colour is counted, as the eye sees it when it avoids the glare. Other instruments light at 45 degrees and look straight down, which leaves the shine out by their geometry.</p>
+  <p data-pid="5a9422">Spectrophotometer technique: <b>spread the light returned by the sample into narrow bands with a grating, read each band for the sample, a certified white tile and a black trap, and take the sample’s reflectance as its reading less the trap’s over the tile’s less the trap’s, times the tile’s certified reflectance; then work out the three sums for any lamp and any weights, and state the lighting geometry, with the shine counted or left out.</b> Its errors come from a dirty or chipped tile, a band too wide for sharp features, stray light in the spreader, paints that glow under the lamp’s ultraviolet, and samples that let light in at one point and out at another.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas11.2.1</span><span class="ph understand">understand</span>What three readings does a spectrophotometer take in each band, how does it turn them into a reflectance, and what can it say about two samples that a three-filter box cannot?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17meas113">
+  <h2 class="sthead"><span class="stno">17meas113</span>A Space Where Equal Steps Look Equal</h2>
+  <p data-pid="8a2c0c">Claire’s new batch reads X 18.6, Y 20.4, Z 37.0 against the standard’s 18.0, 20.0, 38.0. The three sums say the colours differ, but not by how much to an eye: a change of 1 in Y is plain to see in a dark colour and invisible in a pale one, because the eye answers roughly to the cube root of the light, not to the light itself.</p>
+  <p data-pid="9ec8d7">So each sum is first divided by the same sum for a perfect white under the same lamp, and its cube root is taken (8f4’s roots). From here on, a colour’s <i>even-step numbers</i> are three numbers built from those cube roots: a lightness from 0 for black to 100 for white, a red-to-green number, and a yellow-to-blue number.</p>
+  <pre class="lines" data-k="ember" data-label="any colour, white Xₙ, Yₙ, Zₙ">
+L^* = 116\,(Y/Y_n)^{1/3} - 16 @@ lightness
+a^* = 500\,\big[(X/X_n)^{1/3} - (Y/Y_n)^{1/3}\big] @@ red is plus, green minus
+b^* = 200\,\big[(Y/Y_n)^{1/3} - (Z/Z_n)^{1/3}\big] @@ yellow is plus, blue minus
+  </pre>
+  <p data-pid="7127ef">Under daylight the white is Xₙ 95.05, Yₙ 100, Zₙ 108.88. For very dark colours, with a share under about 0.009, the cube root is swapped for a straight line that meets it, so the numbers stay finite and smooth near black.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the standard and the batch">
+(0.1800/0.9505)^{1/3} \approx 0.5743 @@ the standard’s first root
+(0.2000)^{1/3} \approx 0.5848,\ \ (0.3800/1.0888)^{1/3} \approx 0.7041 @@ 
+L^* = 51.84,\ a^* = -5.27,\ b^* = -23.85 @@ the standard
+\htmlClass{new}{L^* = 52.29,\ a^* = -4.05,\ b^* = -21.83} @@ the batch, the same way
+  </pre>
+  <p data-pid="d99032">Even-step technique: <b>divide each of the three sums by the same sum for white under the same lamp, take cube roots, and form a lightness, a red-to-green and a yellow-to-blue number from them; a step of one in any of the three then looks about the same size anywhere in the space.</b> The batch is a shade lighter and, mostly, less blue: its b* has risen toward zero.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas11.3.1</span><span class="ph understand">understand</span>Why are the three sums turned into cube roots before colours are compared, and what do the three even-step numbers each say about a colour?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17meas114">
+  <h2 class="sthead"><span class="stno">17meas114</span>One Number for How Far Off</h2>
+  <p data-pid="3e62d2">Claire’s customer accepts a batch if it is within 1.0 of the standard. Within what? The three differences of the even-step numbers are combined into one, as 10meas5 combined unrelated spreads: square each, add, take the square root. That the result is the straight-line distance between two points of the space is rung 18’s right-triangle rule (18a4).</p>
+  <pre class="lines" data-k="ember" data-label="this page: batch against standard">
+\Delta L^* = 0.45,\ \ \Delta a^* = 1.22,\ \ \Delta b^* = 2.02 @@ differences
+\Delta E = \sqrt{0.45^2 + 1.22^2 + 2.02^2} @@ by squares (10meas5)
+\htmlClass{new}{\Delta E \approx 2.40 > 1.0} @@ rejected
+  </pre>
+  <p data-pid="0252fa">The parts say what to do, which the one number cannot: the batch is too yellow and too little green, so the tinter adds blue and a touch of green, and remeasures. A difference of about 2 is near what a trained eye can just see side by side; tolerances run from about 0.5 for car panels that sit side by side to 2 or more for things never seen together.</p>
+  <p data-pid="9e38cc">The space is only nearly even. Eyes are fussier about hue than about fullness, and fussier in blues and greys than in bright yellows, so the plain distance passes some batches an eye rejects and rejects some it passes. Later formulas weight the lightness, fullness and hue parts differently in each region of the space; the most used one was agreed in 2001, and its working needs the angles of rung 21. A plant chooses one formula, states it with every tolerance, and never compares numbers from two.</p>
+  <p data-pid="d60409">Distance technique: <b>a colour difference is the square root of the sum of the squared differences of the three even-step numbers; accept a batch if it lies inside the agreed tolerance, read the three parts to see which way to correct it, and state the formula used, since the refined formulas that weight hue, fullness and lightness by region give different numbers for the same pair.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas11.4.1</span><span class="ph understand">understand</span>How are three differences in the even-step numbers combined into one, and why must a tolerance always name the formula used?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17meas115">
+  <h2 class="sthead"><span class="stno">17meas115</span>Shine and Milkiness</h2>
+  <p data-pid="e5804a">Mike makes piano cases and must hold a mirror finish from case to case; the colour can be perfect and the case still look wrong if it is dull. His gloss meter shines a narrow beam at 60 degrees from square onto the lacquer and catches, through a small window, only the beam reflected at the matching 60 degrees on the other side: the mirror part of the light, not the scattered part.</p>
+  <p data-pid="11e1f8">From here on, a surface’s <i>shine number</i> is that mirror reading as a share of the reading from a polished black glass standard of a set kind, counted as 100. The scale is set on that glass and a second, duller check tile; a fingerprint on the glass throws every later reading off. Mike’s lacquer reads 92 at 60 degrees. Above about 70 the 60 degree readings crowd together, so for high shine the meter is switched to 20 degrees, which spreads them out; below about 10, to 85 degrees, a glancing angle at which even a flat finish reflects.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>shine at 60 degrees</th><th>angle to use</th><th>for</th></tr>
+    <tr><th>above about 70</th><td>20 degrees</td><td>high gloss: lacquer, polished cars</td></tr>
+    <tr><th>about 10 to 70</th><td>60 degrees</td><td>most paints</td></tr>
+    <tr><th>below about 10</th><td>85 degrees</td><td>flat and eggshell finishes</td></tr>
+  </table></div>
+  <p data-pid="dbed70">Jean makes clear plastic sheet for shop windows and must keep it from looking milky. Her haze meter sends a beam straight through the sheet into a white ball like the spectrophotometer’s. The ball’s far wall has a door: shut, the ball counts all the light that came through; open, the straight beam escapes into a black trap, and the ball counts only the light the sheet scattered aside by more than two and a half degrees. Four readings are taken, with and without the sheet and with the door shut and open; the two without the sheet take off the ball’s own scatter.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s sheet">
+T_1 = 100.0,\ T_2 = 90.0 @@ door shut: no sheet, sheet
+T_3 = 0.4,\ T_4 = 4.0 @@ door open: no sheet, sheet
+\text{total passed} = \tfrac{T_2}{T_1} = 90.0\% @@ 
+\htmlClass{new}{\text{haze} = \tfrac{T_4}{T_2} - \tfrac{T_3}{T_1} = 4.0\%} @@ scattered share, ball’s own taken off
+  </pre>
+  <p data-pid="20ba01">Shine-and-haze technique: <b>read shine as the mirror reflection at a set angle, as a share of a polished black glass standard counted as 100, using 60 degrees for most finishes, 20 for high gloss and 85 for flat ones; read haze as the share of the light passing through a clear sample that is scattered aside by more than a small set angle, from four readings in a white ball that take off the ball’s own scatter.</b> Neither is a colour, and both change how a colour looks; a curved, small or ridged surface defeats the gloss meter’s small window.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas11.5.1</span><span class="ph understand">understand</span>What does a gloss meter catch and what does it compare it with, why does it change angle for very shiny and very flat surfaces, and how does a haze meter separate scattered light from the straight beam?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17meas116">
+  <h2 class="sthead"><span class="stno">17meas116</span>Moves to Watch Out For</h2>
+  <p data-pid="8eee58">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the box matched under its lamp, so it matches in the shop}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a three-filter box sees only its own lamp; two paints can match under one light and not another (17meas112)
+\text{skip the white tile: the cells are new}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; volts mean nothing until the gains are set on a certified tile, dark reading first (17meas111)
+\text{compare the three sums directly}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; equal steps in the sums do not look equal; take cube roots against white first (17meas113)
+\Delta E = \Delta L^* + \Delta a^* + \Delta b^*\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; square, add, and take the root, as unrelated parts combine (17meas114)
+\text{tolerance } 1.0,\ \text{formula not named}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the refined formulas give different numbers for the same pair; name the one used (17meas114)
+\text{read a mirror finish at 60 degrees}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; high shine crowds together at 60; switch to 20 degrees (17meas115)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas11.6.1</span><span class="ph understand">understand</span>Which move above trusts one lamp to stand for every light, and which instrument would catch the pair it misses?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·meas11.7.1</span><span class="tagq">do</span>Take the three sums of two colours of your choosing, work out their even-step numbers against a daylight white, find their colour difference, and say which part of it is largest.</div>
+  <div class="chq"><span class="chid">17·meas11.7.2</span><span class="tagq">make</span>Make a crude three-filter colour box from a light cell and three coloured filters, set it on a sheet of white paper, and see whether it ranks a few coloured cards in the same order of lightness as your eye.</div>
+  <div class="chq"><span class="chid">17·meas11.7.3</span><span class="tagq">converse</span>Equal reflectances in every band give equal three sums under any lamp. Decide whether equal three sums under one lamp give equal reflectances, and explain.</div>
+  <div class="chq"><span class="chid">17·meas11.7.4</span><span class="tagq">edge</span>Say what happens to the even-step numbers as a colour nears black, and why the cube root is replaced by a straight line there.</div>
+  <div class="chq"><span class="chid">17·meas11.7.5</span><span class="tagq">open</span>No colour-difference formula yet agrees with every observer in every part of the space. Say what experiment you would run to test whether a formula treats blues and yellows fairly.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17meas10.html">← 17·meas10 · how does a spectrometer split light?</a><a href="r17meas12.html">17·meas12 · how loud is it? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="3a666b">The three weighting curves are the <b>CIE colour matching functions</b> of the <b>CIE 1931 standard observer</b> (with a wider-field <b>1964 10° observer</b>); the three sums are the <b>tristimulus values</b> X, Y, Z, Y being the <b>luminance factor</b>, and the shares x, y the <b>chromaticity coordinates</b>. The three-filter box is a <b>tristimulus colorimeter</b> (or <b>colorimeter</b>), and filters that match the curves exactly would meet the <b>Luther condition</b>. The band reader is a <b>spectrophotometer</b>, here a <b>diode-array spectrophotometer</b>, its ball an <b>integrating sphere</b> (Ulbricht sphere), the door a <b>gloss trap</b>, the two settings <b>SCI</b> (specular component included) and <b>SCE</b> (specular component excluded), and the geometries <b>d/8</b> and <b>45/0</b>; the white tile is a <b>reflectance standard</b>, the daylight white <b>illuminant D65</b>, and paints that match under one light only show <b>metamerism</b>. The even-step numbers are <b>CIELAB</b> (L*, a*, b*), a <b>colour space</b>; the plain distance is <b>ΔE*ab</b> (CIE76), and the refined formulas <b>CMC l:c</b>, <b>CIE94</b> and <b>CIEDE2000</b> (ΔE00). The smallest seen difference is a <b>just-noticeable difference</b>. The shine number is the <b>gloss unit</b> (GU) read by a <b>glossmeter</b> at <b>20°, 60° and 85°</b>; the milkiness is <b>haze</b>, read by a <b>hazemeter</b>, with the total passed being <b>luminous transmittance</b>; shine blurred near the mirror angle is <b>reflection haze</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="8c73ec">William David Wright and John Guild measured how observers matched colours with three lights in 1928 to 1931, and the CIE adopted the 1931 standard observer from their data. Robert Luther stated the condition for filters in 1927. Arthur C. Hardy built a recording spectrophotometer, sold from 1935. Richard Ulbricht described the integrating sphere about 1900. Richard S. Hunter devised early gloss methods in the 1930s and an opponent colour scale in 1948; the CIE adopted CIELAB in 1976, CIE94 in 1995 and CIEDE2000 in 2001.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

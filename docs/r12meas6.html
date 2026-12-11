@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12·meas6 · How Do You Test Insulation, Earthing and Parts?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r12meas5.html">← 12·meas5 how does a meter count water and gas?</a><a href="r12meas7.html">next: 12·meas7 how bright is it? →</a></p>
+  <div class="tags"><span class="tag vcls">electricity and magnetism</span><span class="tag meas">12·meas6 · measuring instruments</span></div>
+  <h1>How Do You Test Insulation, Earthing and Parts?</h1>
+  <p data-pid="07670a">How do you test insulation, earthing and parts? An electrician signing off a wiring job, or a fitter putting a motor back, has to read resistances from a few thousandths of an ohm to a few thousand million. 8meas25 gave the rule for insulation, a megohm for each kilovolt, and 7elec5 the fault loop that must be short enough to open the guard. Neither says what the instruments in the van are, or why their readings wander. This page opens the insulation tester and watches its reading grow with time, reads a bonding wire and a ring of sockets with a strong current, reads a live fault loop from the sag of the supply, reads an earth rod with spikes pushed into a field, and puts a small alternating voltage across a capacitor or a coil to read its size.</p>
+  <p class="gesture" data-pid="2fcfbe">For every test, ask what the instrument pushes through the thing and what it reads back, and which other paths share that push: the leads, a dirty surface, a charging cable, the soil’s own stray voltages, the clips’ own capacitance. Each instrument is built to take one of those out: a guard, a nulled lead, a separate sense pair, a reversed current, a reading of the open clips.</p>
+</header>
+
+<section class="class step" data-step="12meas61">
+  <h2 class="sthead"><span class="stno">12meas61</span>A High Voltage From a Small Battery</h2>
+  <p data-pid="c6221e">Mike has rewound a water pump’s motor and tests the insulation between its windings and its frame before it goes back. His tester runs on six small cells, about 9 V, yet puts 500 V or 1000 V across the insulation. Inside, a small switching circuit chops the battery’s current, steps it up and smooths it into a high steady voltage. It can give only about a milliampere, so a short across the leads is safe for the tester and for Mike’s hands on the leads, though not for a hand across the live terminals.</p>
+  <p data-pid="7913db">As the cells run down, the high voltage sags a little. So the tester reads both the voltage it actually puts across the insulation and the current that flows, and shows their ratio, the proportion law (7phys3). The sag then drops out of the reading. From here on, the <i>guard terminal</i> is a third terminal on the tester, held at the voltage of the line terminal as in 7phys48, that carries away current which must not count.</p>
+  <p data-pid="b676af">Mike’s motor has a terminal block whose surface is dusty and a little damp. Current creeps across that surface from a winding to the frame, side by side with the current through the insulation proper. A bare wire wound round the block and joined to the guard catches the creeping current before it reaches the frame’s lead.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the dusty block, with and without the guard">
+\text{insulation } 5000\ \text{M}\Omega,\ \text{surface } 500\ \text{M}\Omega @@ side by side
+\tfrac{5000 \cdot 500}{5000 + 500} \approx 455\ \text{M}\Omega @@ no guard (7phys4)
+\htmlClass{new}{\text{guarded: } 5000\ \text{M}\Omega} @@ the creeping current is not counted
+  </pre>
+  <p data-pid="a8fe92">Insulation-tester technique: <b>an insulation tester steps a battery up to a set test voltage through a circuit that can give only a small current, reads the voltage it actually applies and the current that flows, and shows their ratio, so a sagging battery does not spoil the reading; a guard terminal, held at the line’s voltage and joined round any surface that may leak, carries the surface current past the meter so that only the insulation itself is read.</b> The test voltage is chosen to suit the circuit: lower for low-voltage wiring, 500 V for mains wiring, 1000 V and above for larger machines; electronic parts that the test voltage would harm are unplugged first.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·meas6.1.1</span><span class="ph understand">understand</span>Why does an insulation tester show the ratio of the voltage it applies to the current it reads, and what does its guard terminal keep out of the reading?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12meas62">
+  <h2 class="sthead"><span class="stno">12meas62</span>A Reading That Grows With Time</h2>
+  <p data-pid="43f4cc">When Mike presses the test button, the reading starts low and climbs. Three currents flow at once. The windings and the frame are two conductors with a gap, a capacitor (7phys21), and the first rush charges it. Then the insulation itself slowly soaks up charge for minutes. Under both, a small steady current leaks straight through.</p>
+  <p data-pid="ee3348">From here on, the <i>soak current</i> is the current insulation takes in slowly as it settles under a voltage, and the <i>time ratio</i> is the reading after ten minutes over the reading after one. Clean, dry insulation keeps soaking, so its reading keeps climbing and the ratio is large. Damp or dirty insulation leaks so much that the leak swamps the soak, and the reading hardly moves.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the motor’s readings at 500 V">
+1\ \text{min: } 400\ \text{M}\Omega @@ 
+10\ \text{min: } 1200\ \text{M}\Omega @@ 
+\htmlClass{new}{\tfrac{1200}{400} = 3.0} @@ above the usual floor of 2: clean and dry
+  </pre>
+  <p data-pid="136bd6">Warmth makes insulation leak more. A common working rule takes the resistance to halve for each 10 degrees warmer, so readings are put back to one reference warmth before they are compared with last year’s (not yet revisited). And when the test ends, the capacitor is still charged, holding half of CV² (7phys25). The tester drains it through its own resistor and shows the voltage falling; the leads stay on until that reads near zero.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what the windings hold after the test">
+C = 0.2\ \mu\text{F at } 1000\ \text{V} @@ 
+\tfrac12 \cdot 0.000\,000\,2 \cdot 1000^2 = 0.1\ \text{J} @@ half of CV squared (7phys25)
+\text{read } 300\ \text{M}\Omega \text{ at } 30^\circ\text{, ref } 20^\circ @@ 
+\htmlClass{new}{300 \cdot 2 = 600\ \text{M}\Omega \text{ at } 20^\circ} @@ one halving undone
+  </pre>
+  <p data-pid="6604bf">Time-reading technique: <b>an insulation reading climbs while the part’s capacitance charges and its insulation soaks up charge, so it is read at a set time, and the reading after ten minutes over the reading after one shows the insulation’s state: large for clean and dry, near one where leakage swamps the soak; readings are put back to one reference warmth before comparing, and the charge left on the part is drained before the leads come off.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·meas6.2.1</span><span class="ph understand">understand</span>Why does an insulation reading climb while the voltage is held, and what does the ratio of a late reading to an early one say about the insulation?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12meas63">
+  <h2 class="sthead"><span class="stno">12meas63</span>A Bonding Wire and a Ring, Read With a Strong Current</h2>
+  <p data-pid="b9da77">Sarah checks the earth wire from a kitchen’s main terminal to the metal sink, 20 m of 1.5 mm² copper. Copper of one square millimetre and one metre long resists about 0.0172 Ω, so she expects about 0.23 Ω (9elec1). Her continuity tester drives at least 200 mA through the wire from a low voltage, because a joint hanging by a strand or a film of corrosion can pass a tiny current well and still fail under a real one.</p>
+  <p data-pid="138be0">Her leads add their own resistance. She clips them together first and presses the zero key, and the tester takes that reading off every later one. A small battery-like push at a joint of two metals (7phys10) would add one way and subtract the other, so the tester reads with the current one way, then reversed, and shows the mean.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the sink’s earth wire">
+0.0172 \cdot \tfrac{20}{1.5} \approx 0.23\ \Omega @@ expected (9elec1)
+\text{leads together: } 0.18\ \Omega @@ the zero
+\text{reads } 0.43\ \text{and } 0.39 \to 0.41\ \Omega @@ both ways, the mean
+\htmlClass{new}{0.41 - 0.18 = 0.23\ \Omega} @@ as expected: whole
+  </pre>
+  <p data-pid="2eef54">The kitchen’s sockets are on a ring: the live and neutral wires leave the board, visit every socket and come back. At the board Sarah reads each wire end to end: live 0.52 Ω, neutral 0.52 Ω. Then she joins the live’s first end to the neutral’s second end, and the live’s second end to the neutral’s first, and reads between live and neutral at every socket. From any socket there are two routes, one each way round, and each takes the live part one way and the neutral part the other, a whole wire’s worth in all.</p>
+  <pre class="lines" data-k="ember" data-label="this page: every socket on the crossed ring">
+\text{each route: } x r + (1 - x) r = r @@ a share x one way, the rest the other
+\text{two routes side by side: } \tfrac{r}{2} @@ (7phys4)
+\htmlClass{new}{\tfrac{0.52 + 0.52}{4} = 0.26\ \Omega} @@ the same at every socket
+  </pre>
+  <p data-pid="dd2f40">Continuity technique: <b>read a low resistance with a test current strong enough to show a poor joint, after zeroing the leads, with the current one way and then the other, and compare the reading with the wire’s length over its area times the metal’s resistance; on a ring, read each wire end to end, cross the ends, and expect the same quarter of their sum at every point, so that a point reading higher shows a break, a poor joint or a branch.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·meas6.3.1</span><span class="ph understand">understand</span>Why is a low resistance read with a strong test current, both ways round and with the leads zeroed, and why does a crossed ring read the same at every point on it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12meas64">
+  <h2 class="sthead"><span class="stno">12meas64</span>A Live Loop Read From a Sag</h2>
+  <p data-pid="3f1772">7elec5 added the resistances round the fault loop on paper. Randy measures one in a working house, with the power on. His loop tester plugs into a socket and reads the voltage between live and earth with no load: 232.0 V. Then for a moment, about two cycles of the mains, it joins a 10 Ω resistor from live to the earth pin, and reads again: 218.0 V.</p>
+  <p data-pid="059c08">The supply has a hidden resistance, its wires back to the street transformer and the earth path home, and it took the missing voltage, as a battery’s did in 7phys42. The test current is the loaded voltage over the 10 Ω. From here on, the <i>loop reading</i> is the drop over that current.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the loop at one socket">
+I = \tfrac{218.0}{10} = 21.8\ \text{A} @@ the test current
+R_{\text{loop}} = \tfrac{232.0 - 218.0}{21.8} \approx 0.64\ \Omega @@ the sag over the current (7phys42)
+\tfrac{232}{0.64} \approx 360\ \text{A} @@ the current a fault would draw
+\htmlClass{new}{360 \ge 5 \cdot 32 = 160\ \text{A}} @@ opens a 32 A breaker at once
+  </pre>
+  <p data-pid="e49e17">The supply’s voltage wanders by itself while the tester looks, so it takes several sags and averages them. A circuit guarded by a device that trips on a small leak to earth, a few hundredths of an ampere, would trip under 21.8 A; for those circuits a slower tester sends a current too small to trip it over many cycles, and reads a noisier answer. And the wires are cool at the test but warm in use: at 0.004 more for each degree (8meas24), wires 50 degrees warmer resist a fifth more, so the reading must sit below about four fifths of the limit.</p>
+  <p data-pid="ff70d3">Loop-test technique: <b>read a live loop by measuring the supply’s voltage unloaded, joining a known resistor for a moment and measuring again; the drop over the test current is the loop’s resistance, the supply over that is the fault current, which must reach the guard’s instant-trip current; average several tests against the supply’s own wander, use a small current where a leak guard would trip, and allow for the wires warming in use.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·meas6.4.1</span><span class="ph understand">understand</span>How does a loop tester find the resistance of a live loop without switching anything off, and why must its reading sit well below the limit worked out on paper?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12meas65">
+  <h2 class="sthead"><span class="stno">12meas65</span>An Earth Rod Read With Two Spikes</h2>
+  <p data-pid="301e3d">Claire’s farm workshop has its own earth: a copper rod driven 3 m into a field. She tests it with an earth tester and two steel spikes on long leads. The far spike goes in 40 m away, more than ten rod lengths; the tester drives current from the rod, through the soil, to it. The middle spike goes in on the line between them; the tester reads the voltage from the rod to it. Drive pair and sense pair are separate, as in 7phys47, so the spikes’ own contact with the soil drops out.</p>
+  <p data-pid="5d69c5">Near the rod the middle spike reads too little; near the far spike it reads the far spike’s soil too. In between there is a flat stretch where moving it changes little. For soil the same all through, the true value sits at about 62 per cent of the way, a figure whose reason needs 16elec2’s shells round an electrode. So she reads there, and a tenth of the distance either side.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>middle spike from the rod</th><th>share of the way</th><th>reading</th></tr>
+    <tr><td>10 m</td><td>25%</td><td>18 Ω</td></tr>
+    <tr><td>20.8 m</td><td>52%</td><td>24.1 Ω</td></tr>
+    <tr><td>24.8 m</td><td>62%</td><td>25.0 Ω</td></tr>
+    <tr><td>28.8 m</td><td>72%</td><td>26.0 Ω</td></tr>
+    <tr><td>36 m</td><td>90%</td><td>38 Ω</td></tr>
+  </table></div>
+  <p data-pid="befd97">The three middle readings agree within a few per cent, so the flat stretch is real and the rod is 25 Ω. If they had not agreed, the far spike was too close and she would move it further. The soil holds stray currents from the mains and small battery-like pushes where metals meet wet ground (7phys10). So the tester drives an alternating current at a rate unlike the mains’, or reverses a steady one, and keeps only the part that reverses with it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a stray push of 0.30 V, test current 10 mA">
+\text{forward: } 0.25 + 0.30 = 0.55\ \text{V} @@ 
+\text{reversed: } {-}0.25 + 0.30 = 0.05\ \text{V} @@ 
+\htmlClass{new}{\tfrac{0.55 - 0.05}{2 \cdot 0.010} = 25\ \Omega} @@ the stray push cancels
+  </pre>
+  <p data-pid="705e19">Fall-of-voltage technique: <b>read an earth electrode by driving current through the soil to a far spike and sensing the voltage on a middle spike, so the spikes’ own resistance drops out; read at about 62 per cent of the way and a tenth either side, and accept the reading only if the three agree, else move the far spike further; use a reversing current so that stray voltages in the soil cancel.</b> A row of four equally spaced spikes reads the soil itself, which 16elec2 turns into the soil’s own resistance.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·meas6.5.1</span><span class="ph understand">understand</span>Why must the sense spike be read at several places between an earth electrode and the far spike, and what does it mean when those readings disagree?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12meas66">
+  <h2 class="sthead"><span class="stno">12meas66</span>A Small Alternating Voltage Across a Part</h2>
+  <p data-pid="2e61f9">Terry sorts a box of unmarked capacitors and coils with an LCR meter. It does not charge a part and wait. It puts a small alternating voltage across it, about 1 V rising and falling a thousand times a second, through four clips, a drive pair and a sense pair (7phys47). It reads the voltage, the current, and how far the current’s peaks come before or after the voltage’s.</p>
+  <p data-pid="4c3384">From here on, a part’s <i>opposition</i> at a rate is the size of the voltage over the size of the current. Through a resistor the current keeps in step. Through a capacitor its peaks come a quarter cycle early, and the opposition is one over 2π times the rate times the capacitance; through a coil they come a quarter cycle late, and the opposition is 2π times the rate times the coil’s size. Here these are taken as measured; rung 21 carries the turning that makes the quarter cycle, and rung 26 the way the parts combine.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two parts at 1000 a second">
+\text{early, opposition } 1592\ \Omega @@ a capacitor
+C = \tfrac{1}{2\pi \cdot 1000 \cdot 1592} \approx 0.1\ \mu\text{F} @@ 
+\text{late, opposition } 62.8\ \Omega @@ a coil
+\htmlClass{new}{L = \tfrac{62.8}{2\pi \cdot 1000} = 0.01\ \text{H}} @@ ten millihenries
+  </pre>
+  <p data-pid="83ab45">Real parts are not pure. The coil’s wire resists 2.5 Ω, and the capacitor wastes a little too, so its peaks come a shade less than a quarter cycle early. The meter shows a loss figure beside the size: for a capacitor, its wasting resistance over its opposition; for a coil, the inverse, opposition over resistance, a quality figure. Terry chooses whether the meter treats the waste as a resistance in a row with the part or beside it: in a row for small oppositions, beside it for large.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the waste in each part, and the clips">
+\text{coil: } \tfrac{62.8}{2.5} \approx 25 @@ quality figure
+\text{capacitor: } \tfrac{8}{1592} \approx 0.005 @@ loss figure
+\text{open clips read } 3\ \text{pF};\ \text{part reads } 25\ \text{pF} @@ 
+\htmlClass{new}{25 - 3 = 22\ \text{pF}} @@ side by side, they added (7phys23)
+  </pre>
+  <p data-pid="8e3a82">LCR technique: <b>read a capacitor or coil by putting a small alternating voltage at a set rate across it on four clips and reading the voltage, the current and how far the current leads or lags; the size follows from the opposition and the rate, a loss or quality figure shows its waste, the waste is modelled in a row for small oppositions and beside the part for large ones; read the open clips and the shorted clips first and take them off, and state the rate and level, since many parts change with both.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·meas6.6.1</span><span class="ph understand">understand</span>How does an LCR meter tell a capacitor from a coil, and why must its open and shorted clips be read before a small part is measured?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12meas67">
+  <h2 class="sthead"><span class="stno">12meas67</span>Moves to Watch Out For</h2>
+  <p data-pid="493df2">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{read the insulation at switch-on}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the first reading is the charging rush; read at a set time, then again later (12meas62)
+\text{dusty block: the low reading is the winding}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; surface creep reads side by side with the insulation; guard it out (12meas61)
+\text{reading } 0.41\ \Omega \text{ is the wire}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; take off the zeroed leads first (12meas63)
+\text{loop test at full current on a leak-guarded circuit}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the leak guard trips; use the small-current tester (12meas64)
+\text{one reading, middle spike anywhere}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; read at about 62 per cent and either side, and check they agree (12meas65)
+\text{small capacitor read without opening the clips}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the clips’ own capacitance adds; read them open and take it off (12meas66)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·meas6.7.1</span><span class="ph understand">understand</span>Which move above trusts a single reading taken in the soil, and what three readings show that a reading of an earth electrode can be trusted?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">12·meas6.8.1</span><span class="tagq">do</span>With a meter that reads low resistances, zero your leads, read a length of wire both ways round, and compare the mean with the length over the area times the metal’s resistance for each unit wire.</div>
+  <div class="chq"><span class="chid">12·meas6.8.2</span><span class="tagq">make</span>Make up a table of insulation readings taken each minute for ten minutes on two imagined machines, one clean and dry and one damp, and say which features of each table show its state.</div>
+  <div class="chq"><span class="chid">12·meas6.8.3</span><span class="tagq">converse</span>A good earth electrode gives agreeing readings across the flat stretch between the spikes. Decide whether three agreeing readings prove the electrode is good, or only that the reading is trustworthy, and give a reason.</div>
+  <div class="chq"><span class="chid">12·meas6.8.4</span><span class="tagq">edge</span>Say what a loop tester reads when the earth wire is broken between the socket and the board, and what a continuity tester reads on a ring that has been joined into a single long run by mistake.</div>
+  <div class="chq"><span class="chid">12·meas6.8.5</span><span class="tagq">open</span>Insulation slowly ages, and its readings fall over years. Say what record of readings would let you predict when a machine’s insulation will need renewing, and what would make such a forecast uncertain.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r12meas5.html">← 12·meas5 · how does a meter count water and gas?</a><a href="r12meas7.html">12·meas7 · how bright is it? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="fa815f">The insulation tester is a <b>megohmmeter</b> or <b>insulation resistance tester</b>, often called a <b>Megger</b>; its step-up circuit a <b>DC to DC converter</b>, its guard the <b>guard terminal</b>, and older models read by a <b>ratio meter</b> of crossed coils. The charging rush is the <b>capacitive charging current</b>, the soak current the <b>dielectric absorption current</b> and the steady part the <b>leakage current</b>; the ten-to-one-minute ratio is the <b>polarisation index</b>, and the shorter thirty-to-sixty-second ratio the <b>dielectric absorption ratio</b>; putting readings back to one warmth is <b>temperature correction</b>. The strong-current test is a <b>continuity test</b> by a <b>low-resistance ohmmeter</b>, zeroing the leads is <b>lead nulling</b>, and the ring check is the <b>ring final circuit test</b>, with its readings r1, rn and r2 and the <b>figure of eight</b> cross-connection. The loop reading is the <b>earth fault loop impedance</b>, Zs, read by a <b>loop tester</b>; the fault current it predicts is the <b>prospective fault current</b>; the leak guard is a <b>residual-current device</b>, and the small-current tester a <b>no-trip</b> or <b>non-tripping</b> loop tester. The earth test is the <b>fall-of-potential method</b>, or <b>three-point test</b>, with a <b>current spike</b> and a <b>potential spike</b>, the 62 per cent figure the <b>61.8 per cent rule</b>; four spikes in a row read <b>soil resistivity</b> by the <b>Wenner method</b>. The parts meter is an <b>LCR meter</b>; the opposition is <b>impedance</b>, made of <b>reactance</b> and resistance; the capacitor’s waste is its <b>equivalent series resistance</b> and its loss figure the <b>dissipation factor</b>, D; the coil’s quality figure is its <b>Q factor</b>; the in-a-row and beside models are the <b>series</b> and <b>parallel equivalent circuits</b>; the four clips are <b>Kelvin clips</b>, and reading the open and shorted clips is <b>open and short compensation</b>. Inside, many such meters work as an <b>auto-balancing bridge</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="d876e6">Sydney Evershed built portable insulation testers from 1889, sold as the Megger from 1903. Frank Wenner of the United States Bureau of Standards described the four-spike method for soil in 1915 (not yet revisited). The 61.8 per cent rule for the potential spike was set out by G. F. Tagg in the 1960s (not yet revisited). The ring final circuit was brought into British wiring in 1947, with the fused plug made for it. Samuel Hunter Christie described the balance bridge in 1833 and Charles Wheatstone made it widely known in 1843; James Clerk Maxwell described a bridge for coils in 1873. Self-balancing digital LCR meters came into common use in the 1970s (not yet revisited).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

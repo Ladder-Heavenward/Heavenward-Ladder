@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9·meas5 · How Does a Gauge Read Pressure?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r09meas4.html">← 9·meas4 how do you measure an angle in a workshop?</a><a href="r09meas6.html">next: 9·meas6 how does a meter read current and voltage? →</a></p>
+  <div class="tags"><span class="tag vcls">pressure and vacuum</span><span class="tag meas">9·meas5 · measuring instruments</span></div>
+  <h1>How Does a Gauge Read Pressure?</h1>
+  <p data-pid="bf3fa4">How does a gauge read pressure? A pressure cannot be seen. A gauge turns it into something that can: a height of liquid, the swing of a pointer, a voltage or a current. Every gauge does this by letting the pressure push on something, a liquid, a curled tube or a thin plate, and reading how far it moved. 8cvl1 showed that a still liquid pushes with its density times g times its depth, 9mech1 that a pressure on an area makes a force, and 9phys35 that known weights on a known piston make a known pressure to check a gauge against. This page reads a pressure difference as two liquid levels, stretches the scale with a wide well or a sloping tube, follows a curled tube’s tip through its gears to the pointer, checks a dial up and down, reads thin flexing plates by their stretch or their gap, and asks what each gauge holds on its other side.</p>
+  <p class="gesture" data-pid="3fcb96">Let the pressure push, and read how far it pushed. A liquid column is its own scale: the level gap times the liquid’s density times g. A curled tube or a thin plate needs a scale made for it, so check it with known pressures going up and coming down, and know what sits behind it: empty space, the open air, or a second pressure.</p>
+</header>
+
+<section class="class step" data-step="9meas51">
+  <h2 class="sthead"><span class="stno">9meas51</span>Two Levels in a U-Tube</h2>
+  <p data-pid="3a0315">Terry services a gas boiler. Beside its valve is a small test point, and he pushes a rubber hose from it onto one leg of a clear U-shaped tube, half filled with water and hung upright on a scale. The other leg is open to the room. With the hose off, he first slides the scale until its zero lines up with the two water levels, which stand together.</p>
+  <p data-pid="cc66f8">When he opens the gas, the water in the joined leg falls 100 mm below the zero and the water in the open leg rises 100 mm above it. The gas pushes harder than the open air by just the push of the water standing between the two levels (8cvl1), so it is the whole level gap that counts, not either leg alone.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the gas pressure">
+100 + 100 = 200 \text{ mm} = 0.2 \text{ m} @@ the gap between the levels
+1000 \times 9.8 \times 0.2 = 1960 \text{ Pa} @@ density times g times gap
+\htmlClass{new}{\approx 2.0 \text{ kPa above the open air}} @@ a usual gas supply (not yet revisited)
+  </pre>
+  <p data-pid="db869a">From here on, a <i>two-leg gauge</i> is a U-shaped clear tube part filled with a liquid, with one pressure on each leg, read by the gap between its two levels. Water bends up at the glass, so Terry reads each level at the bottom of its curved surface, with his eye level with it. Mercury bends the other way and is read at the top of its curve. For pressures too large for a water tube, mercury, 13.6 times as dense, stands 13.6 times shorter.</p>
+  <p data-pid="f3955b">Two-leg technique: <b>join the two pressures to the two legs of a U-tube part filled with a liquid of known density, zero the scale with both legs open, and read the gap between the levels at the same edge of each curved surface; the pressure difference is the liquid’s density times g times that gap.</b> The tube must hang upright, both legs must be of one bore and free of bubbles, and warm liquid is a little less dense, so a careful reading notes its temperature.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·meas5.1.1</span><span class="ph understand">understand</span>Why does a U-tube read a pressure difference by the gap between its two levels rather than by either level alone, and what must be checked for the reading to be right?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9meas52">
+  <h2 class="sthead"><span class="stno">9meas52</span>A Wide Well and a Sloping Tube</h2>
+  <p data-pid="55c3c4">Reading two legs is slow. Sarah’s gauge has only one leg to read: a clear tube 5 mm across rising from a wide metal well 50 mm across, and the pressure is put on the well. The well’s level falls as the tube’s rises, but only a little, since the liquid that leaves the well spreads over an area a hundred times the tube’s.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the well’s share">
+\left(\tfrac{5}{50}\right)^2 = \tfrac{1}{100} @@ tube’s area over well’s (5c12)
+\text{tube up } 100 \text{ mm} \Rightarrow \text{well down } 1 \text{ mm} @@ the same volume
+\htmlClass{new}{\text{gap} = 101 \text{ mm, not } 100} @@ so each scale mark is drawn short
+  </pre>
+  <p data-pid="85dc7a">The maker draws the marks on the tube’s scale about a hundredth short, so the single level reads the whole gap. Joy needs the small difference across a fan in an air duct, a few tens of pascals. She uses a tube that slopes, rising 1 mm for every 10 mm along it, filled with a red oil about 0.83 as dense as water (not yet revisited). A small rise is read as a long run along the tube.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a sloping tube">
+\tfrac{50}{830 \times 9.8} \approx 0.00615 \text{ m} = 6.15 \text{ mm} @@ the rise for 50 Pa
+6.15 \times 10 = 61.5 \text{ mm} @@ the run along the tube
+\text{set at 1 in 9: } 6.15 \times 9 \approx 55.3 \text{ mm} @@ a little tilt
+\htmlClass{new}{55.3 \div 61.5 \approx 0.9:\ \text{reads } 10\% \text{ low}} @@ so it carries a bubble level
+  </pre>
+  <p data-pid="d5dd2f">Stretched-scale technique: <b>a wide well under a single tube lets one level be read, with the scale drawn short by the tube’s area over the well’s; a tube that slopes stretches each unit of rise into a longer run along it, and a lighter liquid stretches it again, so small differences become long readings; the slope must be set exactly, by the gauge’s own level, since the stretch is the run over the rise.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·meas5.2.1</span><span class="ph understand">understand</span>How does a wide well let a single level read the whole gap, and why does a sloping tube with a light liquid read small differences, and what does it demand of its setting?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9meas53">
+  <h2 class="sthead"><span class="stno">9meas53</span>A Curled Tube That Straightens</h2>
+  <p data-pid="e28766">Jean’s water pump has a round dial gauge reading 0 to 1000 kPa. Behind its face is a hollow brass tube, squashed flat into an oval and bent into three quarters of a circle. Its open end is soldered into the gauge’s threaded socket; its far end is sealed and free to move.</p>
+  <p data-pid="e39209">Water under pressure pushes the flat sides of the oval apart, making it rounder, and a rounder tube bent in an arc tends to uncurl. The free tip moves only a few millimetres, and over the gauge’s range it moves in step with the pressure. From here on, a <i>curled-tube gauge</i> is a dial gauge read from the tip of such a tube.</p>
+  <p data-pid="7e2000">A thin link carries the tip’s movement to a toothed arc on a lever, which turns a tiny toothed wheel on the pointer’s shaft. A hair-fine spring winds the shaft one way so the teeth always bear on the same side and the pointer cannot rattle. Where the link meets the lever sets how far the pointer swings for each millimetre of tip; pressing the pointer on its shaft at a new angle sets the zero.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what a gauge in the wrong place reads">
+\text{gauge } 2 \text{ m below the pipe} @@ joined by a water-filled line
+1000 \times 9.8 \times 2 = 19\,600 \text{ Pa} @@ the line’s own water (8cvl1)
+\htmlClass{new}{\text{reads about } 20 \text{ kPa high}} @@ subtract it, or mount the gauge level
+  </pre>
+  <p data-pid="b318d2">Curled-tube technique: <b>a flattened tube bent in an arc uncurls as the pressure inside rounds it, and its tip, moved in step with the pressure, turns the pointer through a link, a toothed arc and a small wheel; choose a gauge whose range puts the working pressure well below the top, since a tube pushed past its springy range keeps a bend and reads wrong ever after, and allow for any liquid standing between the gauge and the point it reads.</b> Makers advise a steady pressure no higher than about three quarters of the dial (not yet revisited). A gauge on a shaking pump is filled with a thick clear oil that slows the pointer, and one on steam hangs below a loop of pipe that holds water, so the hot steam never reaches the tube.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·meas5.3.1</span><span class="ph understand">understand</span>How does a curled tube turn a pressure into a pointer’s swing, which parts set its zero and its span, and why is its range chosen well above the working pressure?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9meas54">
+  <h2 class="sthead"><span class="stno">9meas54</span>Checking a Dial Up and Down</h2>
+  <p data-pid="b6a885">Jean takes the gauge to a known-weight tester (9phys35) and reads it at five true pressures going up, then at the same five coming down, tapping the case lightly before each reading so the gears settle. The gauge is sold as one whose error stays within 1.6 parts in 100 of its full span: 16 kPa.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>true, kPa</th><th>going up</th><th>coming down</th><th>worst error</th></tr>
+    <tr><td>0</td><td>0</td><td>4</td><td>4</td></tr>
+    <tr><td>250</td><td>252</td><td>259</td><td>9</td></tr>
+    <tr><td>500</td><td>505</td><td>511</td><td>11</td></tr>
+    <tr><td>750</td><td>757</td><td>760</td><td>10</td></tr>
+    <tr><td>1000</td><td>1010</td><td>1010</td><td>10</td></tr>
+  </table></div>
+  <p data-pid="d5a460">Every error is within 16 kPa, so the gauge passes. But the pattern says more. Coming down it reads higher than going up at the same pressure: the tube and the gears lag behind the change. From here on, a gauge’s <i>lag gap</i> is the largest difference between its rising and falling readings at one true pressure, here 7 kPa at 250. Going up, its errors grow in step with the pressure, about 1 in 100 at every point, which says the span is set a little wide rather than the zero being off.</p>
+  <p data-pid="0fe99a">An error that is the same at every point is a zero error, put right by resetting the pointer; an error that grows in step with the pressure is a span error, put right by moving the link along the lever. After an adjustment the whole check is run again. Readings that lie on a line can also be corrected without adjusting: two pairs fix the line (9e), and running it backwards (9d) turns any later reading into a true one.</p>
+  <p data-pid="aefc87">Up-and-down technique: <b>check a dial gauge against known pressures at several points across its range, going up and then coming down, tapping before each reading; the worst error against the class’s share of full span says pass or fail, the gap between rising and falling readings is its lag, an error the same everywhere is a zero error and one growing with the pressure a span error.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·meas5.4.1</span><span class="ph understand">understand</span>Why is a dial gauge checked going up and then coming down, and how do the readings tell a zero error from a span error?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9meas55">
+  <h2 class="sthead"><span class="stno">9meas55</span>A Thin Plate for a Small Pressure</h2>
+  <p data-pid="d37911">Evita needs to read the gas pressure feeding a bakery oven, a few kilopascals. A curled tube barely stirs at that. Her gauge instead has a thin wavy metal plate 60 mm across clamped round its rim, with the gas on one side. Because its area is large, a small pressure makes a useful force (9mech1), and its middle moves far enough to drive a pointer.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why the plate is wide">
+\pi \times 0.03^2 \approx 0.00283 \text{ m}^2 @@ the plate’s area (5c12)
+2000 \times 0.00283 \approx 5.7 \text{ N} @@ force at 2 kPa
+\htmlClass{new}{\text{half the width: a quarter the force}} @@ area goes as the square
+  </pre>
+  <p data-pid="0b22a0">From here on, a <i>flex plate</i> is a thin plate, often pressed into rings of waves so it bends evenly, clamped at its rim and bulged by a pressure. Two flex plates soldered rim to rim make a <i>capsule</i>, whose middles move apart twice as far; stacking capsules adds their movements again, so a capsule stack reads the smallest pressures on a dial.</p>
+  <p data-pid="35eb5b">A flex plate has a second use. Thick, dirty or corrosive liquids would clog or eat a fine curled tube. A flex plate of a resistant metal sits flush in the pipe, and behind it a sealed space full of clean oil carries the pressure to an ordinary gauge. The oil adds its own error: if the gauge sits above or below the plate, the oil’s height pushes as 8cvl1 says, and warm oil swells against the plate.</p>
+  <p data-pid="855802">Flex-plate technique: <b>for small pressures, let the pressure bulge a wide thin plate, or a capsule or stack of capsules, whose large area makes a usable force and movement, and read the middle’s movement on a dial; to keep a fluid away from a delicate gauge, put a flex plate in its way and fill the space behind it with oil, allowing for the oil’s height and its swelling with warmth.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·meas5.5.1</span><span class="ph understand">understand</span>Why does a wide thin plate or a capsule read small pressures better than a curled tube, and what errors does an oil-filled plate in front of a gauge bring?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9meas56">
+  <h2 class="sthead"><span class="stno">9meas56</span>A Plate Read by Its Stretch or Its Gap</h2>
+  <p data-pid="6f2372">Claire’s factory needs pressures read in a control room, not on dials. Its sensors are flex plates too, but read electrically. In one kind the plate is a chip of silicon, thinned in the middle, with four tiny resistors made in its surface. When it bulges, two of them are stretched and grow, and two are squeezed and shrink.</p>
+  <p data-pid="a9ed6a">The four sit in a balanced bridge (8meas23), the stretched pair in opposite arms, so their changes add in the bridge’s voltage while a change of temperature, felt by all four alike, mostly cancels. A second kind sets the plate between two fixed plates, as one plate of two capacitors (7phys21): as it bulges toward one, that capacitor takes more charge for each volt and the other less, and the difference reads the bulge.</p>
+  <p data-pid="e95aec">From here on, a <i>pressure sender</i> is a flex-plate sensor with its own electronics, sending the reading down the wires as 8meas26’s current: 4 mA at the bottom of its range and 20 mA at the top. Claire’s reads 0 to 600 kPa and is sending 14 mA.</p>
+  <pre class="lines" data-k="ember" data-label="this page: reading the sender">
+\tfrac{14 - 4}{20 - 4} = \tfrac{10}{16} = 0.625 @@ its share of the span
+\htmlClass{new}{0.625 \times 600 = 375 \text{ kPa}} @@ the same share of the range
+\text{check: } 0, 300, 600 \text{ kPa} \Rightarrow 4, 12, 20 \text{ mA} @@ two fix the line, the middle checks it (9e)
+  </pre>
+  <p data-pid="a68a25">Sender technique: <b>read a flex plate electrically, by resistors on it in a bridge whose stretched and squeezed pairs add while temperature cancels, or by its gap to fixed plates as capacitors; send the reading as a current from 4 to 20 mA, and check it with known pressures at the bottom and top of its range, which fix its line, and one between that checks it.</b> What does not cancel drifts: the zero moves with temperature and with time, so its maker states a drift per degree and per year, and a sender is zeroed again where it is mounted, since even its own oil’s weight shifts it when it is laid on its side.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·meas5.6.1</span><span class="ph understand">understand</span>How is a thin plate’s bulge read as a voltage or a charge, why are four resistors used, and how is a sender sending a current checked?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9meas57">
+  <h2 class="sthead"><span class="stno">9meas57</span>What Is on the Other Side</h2>
+  <p data-pid="509b4b">Every gauge on this page compares two pressures: the one on its port and the one behind its liquid, tube or plate. What sits behind decides what it reads. Randy’s tyre gauge has the open air behind its element, so it reads how far the tyre is above the open air, as 9chem1 said.</p>
+  <p data-pid="0846c0">From here on, an <i>over-air</i> reading is one made with the open air behind the element; a <i>from-empty</i> reading is made with a sealed empty space behind it and gives the whole pressure; a <i>gap</i> reading has a second port behind it and gives the difference between two pressures. A gauge that reads both above and below the open air, as on 9auto62’s vacuum truck, is an over-air gauge with its zero in the middle of the dial.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the same tyre, two places">
+\text{sea level: } 220 + 101 = 321 \text{ kPa from empty} @@ over-air reading plus the air
+\text{mountain pass, air } 80 \text{ kPa: } 321 - 80 = 241 @@ the tyre unchanged, if as warm
+\htmlClass{new}{\text{over-air reads } 241,\ \text{from-empty still } 321} @@ the air moved, not the tyre
+  </pre>
+  <p data-pid="9b2f03">Turning an over-air reading into a from-empty one needs the local air pressure, not a fixed 101 kPa. A gap sensor across a filter might read 0.3 kPa clean and 1 kPa when clogged while the pipe itself runs at 500 kPa: both of its sides must stand that, and makers rate it for the line pressure as well as its small range. To zero it, a set of three valves shuts off both ports and joins them, so it sees no gap at all.</p>
+  <p data-pid="d825dd">Other-side technique: <b>every pressure element reads the difference between its port and what is behind it: the open air for an over-air reading, a sealed empty space for a from-empty reading, a second port for a gap reading; add the local air pressure to turn over-air into from-empty, and rate and zero a gap sensor for the line pressure both its sides carry.</b> Labels say which: kPa with a g or an a after it, or psig, psia and psid.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·meas5.7.1</span><span class="ph understand">understand</span>What decides whether a gauge reads a whole pressure, a pressure above the open air or a difference, and why does turning one kind into another need the local air pressure?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9meas58">
+  <h2 class="sthead"><span class="stno">9meas58</span>Moves to Watch Out For</h2>
+  <p data-pid="bdb920">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\Delta p = \rho g \times \text{one leg’s move}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the difference is the whole gap, both legs’ moves together (9meas51)
+\text{sloping tube: run read as rise}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; divide the run by the stretch, the run over the rise (9meas52)
+\text{working pressure at the dial’s top}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a tube driven past its springy range keeps a bend; leave room above (9meas53)
+\text{check the gauge going up only}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; come down through the same points too, or the lag is never seen (9meas54)
+\text{every error fixed by moving the pointer}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only an error the same everywhere is a zero error; one that grows is span (9meas54)
+p_{\text{empty}} = p_{\text{air}} + 101 \text{ kPa everywhere}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; add the local air pressure, which falls with height and changes with weather (9meas57)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·meas5.8.1</span><span class="ph understand">understand</span>Which move above reads only one of the two liquid levels, and which footing says why the whole gap is needed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">9·meas5.9.1</span><span class="tagq">do</span>Choose a pressure range and a liquid, and design a two-leg gauge, a wide-well gauge or a sloping-tube gauge to read it, giving the tube length you need and the size of one scale mark.</div>
+  <div class="chq"><span class="chid">9·meas5.9.2</span><span class="tagq">make</span>Plan an up-and-down check for a dial gauge of your choosing: the true pressures, the order, the class limit, and how you would decide from the results whether to reset the zero, move the link, or correct by a line.</div>
+  <div class="chq"><span class="chid">9·meas5.9.3</span><span class="tagq">converse</span>The other-side technique says an over-air gauge plus the local air gives the whole pressure. Decide whether a from-empty gauge less a fixed sea-level air pressure always gives a true over-air reading, and say when it does not.</div>
+  <div class="chq"><span class="chid">9·meas5.9.4</span><span class="tagq">edge</span>Say what each kind of gauge reads when both of its sides carry the same pressure, and what a from-empty gauge reads with its port open to a perfect vacuum.</div>
+  <div class="chq"><span class="chid">9·meas5.9.5</span><span class="tagq">open</span>Every gauge on this page reads a movement and trusts it to follow the pressure. Say how you would tell a gauge whose element is slowly creeping from one whose reading truly reflects a slowly changing pressure, without a second gauge.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r09meas4.html">← 9·meas4 · how do you measure an angle in a workshop?</a><a href="r09meas6.html">9·meas6 · how does a meter read current and voltage? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="1db8b9">The two-leg gauge is a <b>U-tube manometer</b>, and a pressure stated as a height a <b>head</b>, in millimetres or inches of water (mmH₂O, inH₂O) or of mercury (mmHg); the curved surface is the <b>meniscus</b>. The wide-well gauge is a <b>well-type</b> or <b>reservoir manometer</b>, and the sloping tube an <b>inclined manometer</b> or <b>draft gauge</b>. The curled-tube gauge is a <b>Bourdon tube</b> gauge; its link, toothed arc and small wheel are its <b>movement</b> (link, <b>sector</b> and <b>pinion</b>), and the hair-fine spring its <b>hairspring</b>. Its error allowance is its <b>accuracy class</b>, the share of full span; the lag gap is <b>hysteresis</b>. A glycerine-filled gauge is a <b>liquid-filled gauge</b>; the water loop on steam is a <b>siphon</b> or pigtail, and a damping plug a <b>snubber</b>. A flex plate is a <b>diaphragm</b>, two joined a <b>capsule</b>, and an oil-filled plate in front of a gauge a <b>diaphragm seal</b> or chemical seal. Resistors in silicon read by stretch make a <b>piezoresistive pressure sensor</b>; the plate between fixed plates a <b>capacitive pressure sensor</b>; a pressure sender a <b>pressure transmitter</b> with a <b>4 to 20 mA current loop</b>. Over-air, from-empty and gap readings are <b>gauge</b>, <b>absolute</b> and <b>differential pressure</b> (psig, psia, psid); a gauge reading both above and below the open air is a <b>compound gauge</b>, a sensor sealed at a fixed air pressure a <b>sealed gauge</b> sensor, and the three valves a <b>three-valve manifold</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="c2843b">Evangelista Torricelli stood mercury in a closed tube in 1643, and open U-tube gauges followed in the later 1600s. Eugène Bourdon patented his tube gauge in 1849. Lucien Vidi made the sealed capsule for his barometer without liquid in 1844. Charles Smith reported in 1954 that silicon changes its resistance strongly when stretched, the effect behind silicon pressure chips. Capacitive differential pressure transmitters became common in industry from about 1970.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

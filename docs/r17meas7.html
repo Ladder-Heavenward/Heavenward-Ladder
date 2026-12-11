@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·meas7 · How Do You Take a Temperature From Across a Room?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17meas6.html">← 17·meas6 how do modern flowmeters work without moving parts?</a><a href="r17meas8.html">next: 17·meas8 how do you measure a magnetic field? →</a></p>
+  <div class="tags"><span class="tag vcls">temperature and heat</span><span class="tag meas">17·meas7 · measuring instruments</span></div>
+  <h1>How Do You Take a Temperature From Across a Room?</h1>
+  <p data-pid="6ac4bd">How do you take a temperature from across a room? Molten steel, a kiln’s inside or a live joint in a switchboard cannot be touched by a thermometer, but each one glows, and 17phys4 showed that the whole glow grows as the fourth power of the temperature while 17phys5 showed its peak moving to shorter waves as it heats. An instrument that reads a temperature from that glow must still know how much of a perfect glower’s light the surface gives, what else is shining into it, and how much of its field the hot thing fills. This page reads a kiln with a mirror and a pile of junctions, matches a lamp’s filament to the glow, sets a hand thermometer for shine, reads a whole picture of temperatures with a thermal camera, and reads a temperature from the colour of the glow.</p>
+  <p class="gesture" data-pid="2a9325">Ask three things before trusting a glow: does the hot surface fill the instrument’s whole field, what share of a perfect glower’s light does it give at the wavelengths read, and what is reflected off it. Then read at the wavelengths where those doubts cost least.</p>
+</header>
+
+<section class="class step" data-step="17meas71">
+  <h2 class="sthead"><span class="stno">17meas71</span>A Mirror, a Pile of Junctions and the Fourth Power</h2>
+  <p data-pid="3d6beb">Evita fires a pottery kiln and watches it through a small hole in its wall. She aims a total-glow instrument at the hole: a curved mirror gathers the glow onto a pile of tiny thermocouple junctions joined in a row (14meas1), blackened to soak up every wavelength. The glow warms the hot junctions above the cold ones behind them, and the pile gives a small voltage.</p>
+  <p data-pid="51d774">From here on, a <i>perfect glower</i> is a surface that gives the full glow of 17phys4 at its temperature, and a hole into a closed hot space acts as one, since light that enters it is bounced round inside and almost none comes back out. By 17phys4 the voltage grows as the fourth power of the kiln’s temperature, less the fourth power of the pile’s own, which at room temperature is under one percent of the kiln’s at 1000 K.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s kiln">
+4.2\ \text{mV at } 1000\ \text{K} @@ set against a perfect glower
+8.4\ \text{mV}: \ T^{4} = 2 \times 1000^{4} @@ twice the voltage
+\htmlClass{new}{T = 1000 \times 2^{1/4} \approx 1189\ \text{K}} @@ the fourth root (8f4)
+  </pre>
+  <p data-pid="753d68">From here on, a surface’s <i>glow share</i> is the share of a perfect glower’s light it gives at the same temperature, as 9space5 used for a craft’s coating. If Evita aims at a pot’s glazed side with a glow share of 0.8 in place of the hole, the pile sees 0.8 of the full glow, and the instrument reads low by the fourth root of 0.8.</p>
+  <pre class="lines" data-k="ember" data-label="this page: aimed at the pot, not the hole">
+T_{\text{read}}^{4} = 0.8\, T^{4} @@ 
+\htmlClass{new}{T = \tfrac{T_{\text{read}}}{0.8^{1/4}} \approx 1.057\, T_{\text{read}}} @@ about 6% low before it
+  </pre>
+  <p data-pid="3e6d73">Moving the instrument back does not change the reading, as long as the hot surface fills the whole cone the mirror sees: the patch seen grows with the square of the distance as the glow from each part falls by the same square. From here on, the <i>distance to spot</i> of an instrument is the distance over the width of the patch it sees there. Total-glow technique: <b>gather the whole glow onto a blackened pile of junctions, set its voltage against a perfect glower at known temperatures, and read the temperature as the fourth root of the voltage’s share; aim at a hole into the hot space where one exists, make the hot surface fill the field, and divide by the fourth root of the glow share where it does not act as a perfect glower.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas7.1.1</span><span class="ph understand">understand</span>Why does a total-glow instrument read the same from near and far while the hot surface fills its field, and how is its reading corrected for a surface that is not a perfect glower?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17meas72">
+  <h2 class="sthead"><span class="stno">17meas72</span>A Filament That Vanishes Against the Glow</h2>
+  <p data-pid="30c969">Joy checks a furnace of molten steel with a small telescope. Inside it, in the plane where the furnace’s image forms, hangs a thin curved filament lit by a battery through a knob that sets its current. A red glass in the eyepiece passes only a narrow band near 0.65 μm. She turns the knob: a filament darker than the glow shows black against it, a brighter one shows bright, and at the match it vanishes. The current at the match is read on a meter marked in degrees.</p>
+  <p data-pid="cd22a6">From here on, a surface’s <i>brightness temperature</i> is the temperature a perfect glower would need to look as bright at the wavelength read. At 0.65 μm and furnace heat the lump law of 17phys3 is the plain exponential of its exponent, since the 1 it subtracts is a few millionths of the rest. So the brightness swings fast with temperature, and an eye that matches brightness to a few percent matches temperature to a few parts in a thousand.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why the match is sharp">
+L \propto \lambda^{-5}\, e^{-c_2/\lambda T},\ \ c_2 = 0.014\,388\ \text{m K} @@ the lump law, short waves
+\tfrac{c_2}{\lambda T} = \tfrac{0.014\,388}{0.65 \times 10^{-6} \times 1500} \approx 14.8 @@ at 1500 K
+\htmlClass{new}{1\% \text{ in } T \Rightarrow \text{about } 15\% \text{ in } L} @@ the slope of the exponent (17i)
+  </pre>
+  <p data-pid="965acc">The steel’s surface has a glow share of only about 0.4 at that red. Setting its glow, 0.4 of a perfect glower’s, equal to the filament’s and taking logs (17h) gives the true temperature from the brightness temperature. Hotter than about 1400 °C the filament itself would burn too bright, so a grey glass of known dimming is slid in front of the furnace and undone the same way.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy reads 1800 K">
+\tfrac{1}{T} = \tfrac{1}{T_{\text{b}}} + \tfrac{\lambda}{c_2} \ln \varepsilon @@ ε the glow share
+= \tfrac{1}{1800} + 4.52 \times 10^{-5} \times \ln 0.4 @@ 
+= 5.556 \times 10^{-4} - 0.414 \times 10^{-4} @@ 
+\htmlClass{new}{T \approx 1945\ \text{K}} @@ the total-glow way would say 2263 K
+  </pre>
+  <p data-pid="bb5f9e">Red-match technique: <b>match a filament of set current to the hot surface’s image through a narrow red filter, and read the current as a brightness temperature, scaled at fixed points such as gold’s freezing point and on standard lamps; correct for the surface by one over the true temperature equal to one over the brightness temperature plus the wavelength over c₂ times the log of the glow share, and for a grey glass by the same rule with its dimming.</b> The same wrong glow share costs far less at a short wavelength than in the total glow, which is why the red is read.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas7.2.1</span><span class="ph understand">understand</span>How does matching a filament to a hot surface through a narrow filter give a temperature, and why does an error in the glow share cost less at a short wavelength than in the total glow?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17meas73">
+  <h2 class="sthead"><span class="stno">17meas73</span>A Hand Thermometer and the Setting for Shine</h2>
+  <p data-pid="517b63">Claire points a hand infrared thermometer at a polished aluminium pipe carrying water she knows is at 80 °C. It reads 28 °C. Inside the gun a lens of a special plastic or of germanium focuses the long-wave glow between about 8 and 14 μm, where room air lets it through, onto a small pile of junctions; a red dot marks only the middle of the patch it sees.</p>
+  <p data-pid="d83eda">The gun cannot tell glow made by the pipe from glow of the room reflected in it. A surface with glow share ε gives ε of a perfect glower’s light and reflects the other share of the room’s. The gun is left at its usual setting of 0.95, right for paint, paper, wood and most dull surfaces; polished aluminium is nearer 0.1. Taking the fourth-power law as a stand-in for the gun’s band, which makers work exactly:</p>
+  <pre class="lines" data-k="ember" data-label="this page: what reaches Claire’s gun">
+0.1 \times 353^{4} + 0.9 \times 293^{4} @@ the pipe’s glow plus the room’s
+= 0.95\, T_{\text{read}}^{4} + 0.05 \times 293^{4} @@ what the gun assumes
+\htmlClass{new}{T_{\text{read}} \approx 301\ \text{K} \approx 28\ ^{\circ}\text{C}} @@ mostly the room, reflected
+  </pre>
+  <p data-pid="1158bf">She sticks a square of black tape on the pipe, waits a minute for it to warm to the pipe, and reads 79 °C. Turning the setting down to 0.1 would also cure it on paper, but then nine tenths of what is read is the room, and any warm thing behind her swings the reading. The gun has a distance to spot of 12: at 1.2 m it reads a patch 10 cm across, larger than the pipe, and it averages in the wall behind. It cannot read through a window, since glass stops these wavelengths: it reads the glass.</p>
+  <p data-pid="58ffd2">Shine technique: <b>an infrared thermometer reads the glow share times the surface’s glow plus the rest of the surroundings’ glow reflected, and works out the temperature from the glow share it is set to; so set the true glow share, or cover shiny surfaces with tape or paint of known high glow share and let it settle, stand close enough that the spot fits inside the surface, and do not read through glass.</b> A gun is checked by aiming it into a hole in a block held at a known temperature.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas7.3.1</span><span class="ph understand">understand</span>Why does an infrared thermometer read a shiny surface far too cold, and what three things must be right before its reading is trusted?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17meas74">
+  <h2 class="sthead"><span class="stno">17meas74</span>A Picture Made of Thermometers</h2>
+  <p data-pid="ed5a76">Sarah checks a switchboard under full load with a thermal camera. Behind a germanium lens, a chip holds a grid of tiny squares, say 320 across by 240 down. Each square is a thin membrane on two slender legs, a few micrometres above a mirror, in a sealed case pumped empty so no air carries its heat away. Long-wave glow warms each membrane a hair, and a film on it changes its resistance, read square by square.</p>
+  <p data-pid="2f188c">From here on, a <i>heat pixel</i> is one such square, a tiny resistance thermometer for the glow from one small patch of the scene. No two heat pixels start alike, so every few minutes a flap closes over the chip, all squares see the same flap, and each square’s offset from the rest is stored and taken off. That is the click a thermal camera makes.</p>
+  <p data-pid="274e41">The screen paints each pixel’s reading in a false colour across a chosen span. Each pixel can tell differences of about 0.05 K from its neighbours, but its reading is right only to about 2 °C or 2% at best, and only once the glow share and the reflected temperature are set as for the hand gun. Each pixel sees a square about 1.4 mm across for each metre of distance.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a bolt head 5 mm across">
+\text{at } 3\ \text{m}: \ 3 \times 1.4 = 4.2\ \text{mm a pixel} @@ the bolt barely fills one
+\text{half bolt at } 363\ \text{K},\ \text{half bar at } 303\ \text{K} @@ 
+\htmlClass{new}{\big(\tfrac{363^{4} + 303^{4}}{2}\big)^{1/4} \approx 337\ \text{K}} @@ reads 64 °C, not 90 °C
+\text{at } 1\ \text{m}: \ 1.4\ \text{mm a pixel} @@ three pixels across the bolt
+  </pre>
+  <p data-pid="2d4879">Camera technique: <b>a thermal camera is a grid of tiny resistance thermometers behind a lens that passes the long-wave glow, each offset corrected against a flap that covers them all; read a temperature only from a spot at least three pixels across, set the glow share and the reflected temperature, and trust differences between like surfaces in one picture far more than any single reading.</b> Three joints carrying the same load should look alike, so the one that glows is found even when no reading is exact.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas7.4.1</span><span class="ph understand">understand</span>How does a thermal camera turn long-wave glow into a picture of temperatures, and why must the spot read cover several pixels?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17meas75">
+  <h2 class="sthead"><span class="stno">17meas75</span>A Temperature From the Colour of the Glow</h2>
+  <p data-pid="c4a9ae">Randy pours molten metal through a cloud of fumes, and the stream is thinner than the spot his gun sees. A one-colour reading is spoiled: fumes dim the glow and the stream fills only part of the field. His two-colour instrument reads the same spot through two narrow filters near 0.9 and 1.0 μm and divides one reading by the other.</p>
+  <p data-pid="8b18df">Dimming by fumes, a half-filled field or any glow share that is the same at both colours multiplies both readings alike and cancels in the ratio. By the lump law, the ratio fixes the temperature, as 17phys61 read a star’s temperature from two filters.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s ratio">
+R = \big(\tfrac{\lambda_2}{\lambda_1}\big)^{5} e^{-\frac{c_2}{T}(\frac{1}{\lambda_1} - \frac{1}{\lambda_2})} @@ the lump law at two colours
+T = \tfrac{1599}{0.527 - \ln R}\ \text{K} @@ for 0.9 and 1.0 μm
+R = 0.583: \ T = \tfrac{1599}{0.527 + 0.539} \approx 1500\ \text{K} @@ clear or through fumes alike
+\htmlClass{new}{\text{one colour, half dimmed: } \approx 1408\ \text{K}} @@ 
+  </pre>
+  <p data-pid="7c72ed">The ratio pays for this where the glow share differs between the colours, as it does on bare metals. If it is 5% higher at the first colour than the second, the ratio rises 5%, and the reading climbs from 1500 K to about 1572 K, while a one-colour reading with a 5% wrong glow share errs by only about 7 K. From here on, a glow’s <i>colour temperature</i> is the temperature at which a perfect glower’s light has the same colour. Lamps are sold by it, a warm filament lamp near 2700 K, and smiths judged steel by its heat colours: a dull red near 700 °C, cherry near 850 °C, orange near 1000 °C, yellow near 1200 °C (not yet revisited).</p>
+  <p data-pid="132563">Colour technique: <b>read a glow through two narrow filters and take the ratio; dimming, a partly filled field and any glow share equal at both colours cancel, and the temperature follows from the lump law at the two wavelengths; use it through smoke and on small or moving targets, but expect it to err more than one colour where the glow share differs between them.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas7.5.1</span><span class="ph understand">understand</span>What cancels when a glow is read as a ratio of two colours, and when does the ratio read worse than a single colour?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17meas76">
+  <h2 class="sthead"><span class="stno">17meas76</span>Moves to Watch Out For</h2>
+  <p data-pid="e2fd4a">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{farther away reads cooler}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; while the surface fills the field the reading does not change with distance (17meas71)
+T = T_{\text{read}} / \varepsilon\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the glow share enters as a fourth root in the total glow and through the log at one colour (17meas72)
+\text{shiny pipe reads cold, so it is cold}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it reflects the room; tape it or set its glow share (17meas73)
+\text{one pixel on a small bolt is its temperature}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a spot needs about three pixels across, or the bar is averaged in (17meas74)
+\text{two colours always beat one}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; only where the glow share is equal at both; on bare metal the ratio errs more (17meas75)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas7.6.1</span><span class="ph understand">understand</span>Which move above trusts a reading taken from a surface that does not fill the instrument’s field, and what would you change to fix it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·meas7.7.1</span><span class="tagq">do</span>Choose a hot object you can safely reach, read it with an infrared thermometer bare and again where it carries a coating of known high glow share, and work out the glow share its bare surface must have.</div>
+  <div class="chq"><span class="chid">17·meas7.7.2</span><span class="tagq">make</span>Make a hole into a closed box or tin warmed in an oven, and say why the hole acts closer to a perfect glower than the outside of the same tin.</div>
+  <div class="chq"><span class="chid">17·meas7.7.3</span><span class="tagq">converse</span>A perfect glower gives a reading equal to its true temperature at every wavelength. Decide whether a surface whose brightness temperature is the same at two wavelengths must be a perfect glower, and give a reason.</div>
+  <div class="chq"><span class="chid">17·meas7.7.4</span><span class="tagq">edge</span>Say what a two-colour instrument reads as the hot surface shrinks to fill almost none of its field, and what a one-colour instrument reads in the same case.</div>
+  <div class="chq"><span class="chid">17·meas7.7.5</span><span class="tagq">open</span>Glow shares change as a surface oxidises, roughens or melts. Try to design a way of reading a hot surface’s temperature that needs no glow share at all, and say what it would cost.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17meas6.html">← 17·meas6 · how do modern flowmeters work without moving parts?</a><a href="r17meas8.html">17·meas8 · how do you measure a magnetic field? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="a8c605">Reading a temperature from glow is <b>radiation thermometry</b> or <b>pyrometry</b>. The total-glow instrument is a <b>total radiation pyrometer</b>, its pile of junctions a <b>thermopile</b>, the perfect glower a <b>black body</b>, and the hole in a closed space a <b>cavity</b> or <b>blackbody radiator</b>; the glow share is <b>emissivity</b>, and the distance over the spot width the <b>distance-to-spot ratio</b> or <b>D:S</b>. The filament instrument is the <b>disappearing-filament optical pyrometer</b>, the brightness temperature is the <b>radiance temperature</b>, the short-wave form of the lump law is <b>Wien’s approximation</b> to <b>Planck’s law</b>, c₂ is the <b>second radiation constant</b>, and the grey glass an <b>absorption</b> or <b>neutral density filter</b>. The hand gun is an <b>infrared thermometer</b>, its long-wave band the <b>atmospheric window</b>, and the reflected room the <b>reflected apparent temperature</b>. The thermal camera is an <b>uncooled microbolometer</b> camera, its pixels <b>microbolometers</b> of <b>vanadium oxide</b> or <b>amorphous silicon</b> on a <b>focal plane array</b>; the flap gives a <b>non-uniformity correction</b> (NUC), the smallest difference seen is the <b>NETD</b>, the patch one pixel sees the <b>instantaneous field of view</b> (IFOV), and the work is <b>thermography</b>. The two-colour instrument is a <b>ratio</b> or <b>two-colour pyrometer</b>, a surface whose glow share is the same at every wavelength a <b>grey body</b>, the colour match <b>colour temperature</b> (for lamps, <b>correlated colour temperature</b>), and the heat colours <b>incandescence</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="fbefa6">William Herschel found the infrared beyond the red of sunlight in 1800. Leopoldo Nobili and Macedonio Melloni built the thermopile around 1830. Josef Stefan found the fourth-power law from measurements in 1879 and Ludwig Boltzmann derived it in 1884; Wilhelm Wien gave his short-wave law in 1896 and Max Planck the full law in 1900. Charles Féry made a mirror-and-thermopile pyrometer in the early 1900s. Ludwig Holborn and Ferdinand Kurlbaum built the disappearing-filament pyrometer in 1901, after Everett Morse’s patent of 1899. Samuel Langley invented the bolometer in 1878. Uncooled microbolometer cameras were developed in the 1980s and sold widely from the 1990s (not yet revisited).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

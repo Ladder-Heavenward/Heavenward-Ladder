@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>16·meas3 · How Do You Measure Shaking?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r16meas2.html">← 16·meas2 how does a compass or gyro find north?</a><a href="r16meas4.html">next: 16·meas4 how do you measure heat itself? →</a></p>
+  <div class="tags"><span class="tag vcls">force, torque and motion</span><span class="tag meas">16·meas3 · measuring instruments</span></div>
+  <h1>How Do You Measure Shaking?</h1>
+  <p data-pid="6a5691">How do you measure shaking? A shaking part moves back and forth by a few micrometres or a few millimetres, many times a second, and it never holds still long enough to be read with a ruler. Every instrument for it hides a small mass on a spring inside a case. Bolted to a shaking machine, the mass either follows the case, and the spring’s push reads the acceleration, or it stays still while the case moves round it, and the gap reads the movement itself. 16space22 showed that a mass on a spring rings at its own rate, the square root of its stiffness over its mass, over 2π; 16phys1 found speed and distance as areas under acceleration and speed; 16g5 found an average as an area over a width. This page opens the case of an accelerometer, reads its mass three ways, turns acceleration into speed and movement, gives a shaking one number and then a spectrum of rates, builds the slow, still mass of a seismometer, and shows how the way a sensor is fixed down can make it lie.</p>
+  <p class="gesture" data-pid="459a9b">Hide a mass on a spring in a box and bolt the box to the shaking. If the spring is stiff and the shaking slow, the mass follows and the spring’s stretch reads acceleration; if the spring is soft and the shaking fast, the mass stays put and the gap reads the movement. Calibrate by turning it over or shaking it by a known amount, integrate with care, report the root of the mean square, split it by rate, and keep the sensor’s own rate, fixing included, far above what it reads.</p>
+</header>
+
+<section class="class step" data-step="16meas31">
+  <h2 class="sthead"><span class="stno">16meas31</span>A Mass on a Stiff Spring Inside a Case</h2>
+  <p data-pid="2db6bf">Claire keeps a factory’s pumps running. On each pump’s bearing housing she screws a small steel cylinder about the size of a thimble, with a cable coming out of its side. Inside it a little mass sits on a stiff spring fixed to the base. When the housing shakes, the base pushes the spring and the spring pushes the mass, and only the spring can make the mass change speed.</p>
+  <p data-pid="b41a4c">If the shaking is slow beside the mass’s own rate, the mass simply follows the base. Then by the second law (13phys5) the spring’s push, its stiffness times its stretch, is the mass times the acceleration. And 16space22’s own rate ties stiffness over mass to that rate.</p>
+  <pre class="lines" data-k="ember" data-label="this page: stretch for each unit of acceleration">
+k\,x = m\,a \ \Rightarrow\ x = \tfrac{m}{k}\,a @@ the spring moves the mass
+f_0 = \tfrac{1}{2\pi}\sqrt{k/m} \ \Rightarrow\ \tfrac{m}{k} = \tfrac{1}{(2\pi f_0)^2} @@ 16space22, turned round
+\htmlClass{new}{x = \tfrac{a}{(2\pi f_0)^2}} @@ stretch is acceleration over own rate squared
+  </pre>
+  <p data-pid="e4f369">From here on, an <i>acceleration sensor</i> is such a cased mass on a stiff spring, read by its spring’s stretch, and its <i>own rate</i> is the rate at which the mass would ring in the case. Claire’s rings at 30 000 times a second. Then 1 g, 9.8 m/s², stretches its spring by 9.8 over (2π × 30 000)², about 0.0000000003 m: a few widths of an atom. A sensor ringing at 3000 a second stretches a hundred times as far, but follows only a tenth as fast a shaking.</p>
+  <p data-pid="dec3b6">Acceleration-sensor technique: <b>a mass on a stiff spring in a case, shaken well below its own rate, follows the case, so the spring’s stretch is the acceleration over the square of 2π times the own rate; a high own rate gives a wide range of rates but a tiny stretch to read, and a low one a large stretch over a narrow range.</b> How far below its own rate a sensor can be trusted is 16meas38’s question.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·meas3.1.1</span><span class="ph understand">understand</span>Why does the stretch of a stiff spring inside a shaken case read the acceleration, and what does raising the own rate gain and cost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16meas32">
+  <h2 class="sthead"><span class="stno">16meas32</span>Three Ways to Read the Mass</h2>
+  <p data-pid="570213">The stretch is far too small to see, so it is read in other ways. In Claire’s sensor the spring is a ring of special ceramic between the mass and the base, which gives out an electric charge in step with how hard it is squeezed, taken here as measured. The charge leaks slowly away, so the sensor reads changes but not a steady push: it cannot feel gravity or a slow tilt. A tiny amplifier inside, fed over the same cable, turns the charge into a voltage, 100 mV for each g.</p>
+  <p data-pid="69aa51">Joy’s phone holds a second kind, cut from silicon: a mass hung on thin silicon springs, with rows of fingers that sit between fixed fingers, as the plates of capacitors (7phys21). The mass’s movement narrows one set of gaps and widens the other, read as 9meas56 read a thin plate. A third kind carries resistors on its silicon springs in a bridge (8meas23), and stands the largest jolts. Both silicon kinds read a steady acceleration too, gravity included.</p>
+  <p data-pid="6e4ac0">That gives a free check for the steady kinds. Held still, a sensor feels its support pushing it up at 1 g, so with its sensing direction pointing up it reads +1 g, and turned over, −1 g. Joy’s reads 2.640 V up and 0.660 V down.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the turn-over check">
+\tfrac{2.640 - 0.660}{2} = 0.990 \text{ V per g} @@ half the change is the scale
+\htmlClass{new}{\tfrac{2.640 + 0.660}{2} = 1.650 \text{ V at zero g}} @@ the middle is the zero
+  </pre>
+  <p data-pid="393c11">Three-readers technique: <b>read the mass’s movement by a squeezed ceramic, which gives charge for each change of push and so cannot read a steady acceleration; by silicon fingers as capacitors; or by resistors on silicon springs in a bridge, which both read steady acceleration; check a steady-reading sensor by turning it over, half the difference being its scale and the middle its zero, and check a ceramic one by shaking it a known amount, or back to back with a checked sensor on a shaker table (16space23).</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·meas3.2.1</span><span class="ph understand">understand</span>How do the three ways of reading the mass differ in what they can sense, and how is each kind checked?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16meas33">
+  <h2 class="sthead"><span class="stno">16meas33</span>From Acceleration to Speed and Movement</h2>
+  <p data-pid="441122">Claire often wants a housing’s speed or its movement, not its acceleration. 16phys1 gives them: the change of speed is the area under the acceleration, and the change of place the area under the speed. A meter can sum those areas as it goes. But any steady error in the acceleration is summed too.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a steady error of 0.01 m/s², summed">
+v_{\text{err}} = \textstyle\int_0^t 0.01\,ds = 0.01\,t @@ grows in step with time
+x_{\text{err}} = \textstyle\int_0^t 0.01\,s\,ds = 0.005\,t^2 @@ grows as its square
+\htmlClass{new}{t = 100 \text{ s}: \ 1 \text{ m/s and } 50 \text{ m}} @@ from a tiny error
+  </pre>
+  <p data-pid="027a83">So a vibration meter sums only the part of the signal that changes faster than a set lower rate, often ten times a second, and lets the slow part go: a shaking goes back and forth, so its true speed and movement stay small. From here on, a meter’s <i>low cut</i> is that lowest rate it passes. For a steady single tone of f times a second, the peak speed is the peak acceleration over 2πf, and the peak movement that over 2πf again; why waits for rung 21’s arcs.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 10 m/s² at two rates">
+f = 100:\ \tfrac{10}{628} \approx 16 \text{ mm/s},\ \ \tfrac{16}{628} \approx 0.025 \text{ mm} @@ speed, then movement
+f = 1000:\ \approx 1.6 \text{ mm/s},\ \ \approx 0.00025 \text{ mm} @@ ten times less, then a hundred
+  </pre>
+  <p data-pid="2ca7a3">Summing technique: <b>speed is the area under acceleration and movement the area under speed, so a meter sums the signal once for speed and twice for movement, but only above a low cut, since a steady error grows in step with time once summed and as its square twice; for one tone, each summing divides by 2π times the rate, so movement shows slow shaking, acceleration fast shaking, and speed the middle.</b> That is why slow machines are judged by movement, most by speed, and fast bearings and gears by acceleration.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·meas3.3.1</span><span class="ph understand">understand</span>Why must a meter that sums acceleration into speed and movement ignore the slowest part of the signal, and why do the three readings favour different rates of shaking?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16meas34">
+  <h2 class="sthead"><span class="stno">16meas34</span>One Number for a Shaking</h2>
+  <p data-pid="232ca6">Terry’s meter reads a pump motor’s housing and must give one number for a signal that never stops changing. Its largest value, the <i>peak</i>, catches a single jolt but says little of the rest; the distance from its lowest to its highest, the <i>peak to peak</i>, suits a movement. For speed, the meter gives the root of the mean of the square. From here on, a shaking’s <i>square-mean root</i> is the square root of the average of its square over a long enough time (16g5).</p>
+  <p data-pid="45372a">Take a zigzag signal that climbs steadily from 0 to its peak P in the first quarter of its cycle, falls back to 0 in the second, and does the same below 0 in the last two. Every quarter looks alike once squared, so the average of one quarter is the average of all.</p>
+  <pre class="lines" data-k="ember" data-label="this page: square-mean root of a steady climb">
+\text{avg of } (P t)^2 \text{ on } [0, 1] = P^2 \textstyle\int_0^1 t^2\,dt @@ 16g5’s average
+= P^2 \cdot \tfrac13 @@ the table (16f)
+\htmlClass{new}{\sqrt{P^2/3} = \tfrac{P}{\sqrt3} \approx 0.58\,P} @@ square-mean root
+\text{one smooth tone: } \tfrac{P}{\sqrt2} \approx 0.71\,P @@ why waits for rung 21
+  </pre>
+  <p data-pid="d3e373">The peak over the square-mean root, the <i>peak share</i>, is about 1.7 for the steady climb and 1.4 for one smooth tone. A bearing with a pitted track gives short sharp spikes: the square-mean root hardly moves, but the peak share climbs to five or more (not yet revisited), an early warning. Terry’s motor reads 2.8 mm/s for speed, on a scale for small machines that calls under 0.71 good, to 1.8 fine, to 4.5 a cause for concern and above that harmful (not yet revisited). He plans a repair.</p>
+  <p data-pid="488d2f">One-number technique: <b>report a shaking as its peak for single jolts, its peak to peak for movement, and the square root of the mean of its square for speed, which sums the shaking’s strength over the whole time; compare that speed with a severity scale for the machine’s size, and watch the peak share, since sharp spikes raise the peak long before the mean.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·meas3.4.1</span><span class="ph understand">understand</span>Why is a shaking’s strength reported as the root of the mean of its square, and what does the ratio of its peak to that number warn of?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16meas35">
+  <h2 class="sthead"><span class="stno">16meas35</span>Sorting a Shaking by Its Rates</h2>
+  <p data-pid="86d7af">Mike’s fan shakes, and he wants to know why. Its motor turns 1475 times a minute and its wheel has six blades. Each fault shakes at its own rate: a wheel out of balance once a turn, a shaft out of line or a loose foot often twice a turn, the blades as each passes the outlet.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the fan’s rates">
+1475 \div 60 \approx 24.6 \text{ a second} @@ once a turn
+2 \times 24.6 \approx 49.2 @@ twice a turn
+\htmlClass{new}{6 \times 24.6 \approx 147.5} @@ the blades passing
+  </pre>
+  <p data-pid="646c48">An old instrument sorts them by 16space22’s own rate. A row of thin steel reeds, each tuned a little higher than the last, stands on a base held to the machine. Every reed is shaken, but only the reed whose own rate matches a rate in the shaking swings wide; two rates set two reeds swinging. From here on, a shaking’s <i>rate chart</i> is its strength drawn against rate.</p>
+  <p data-pid="47267f">A modern analyser records the acceleration and splits it into hundreds of narrow bands at once, by a method that waits for rung 32, and draws the square-mean root in each band. Its bands can be no narrower than one over the length of the record. To tell 24.6 a second from another machine’s 25.0 nearby, 0.4 a second apart, Mike must record for at least 1 over 0.4, 2.5 s.</p>
+  <p data-pid="171097">Rate-chart technique: <b>work out the rates each fault would shake at from the machine’s turns and parts, then split the measured shaking into narrow bands of rate, by tuned reeds or by an analyser, and read which bands stand high; to part two rates, record for at least one over their difference.</b> Mike’s chart stands highest at 24.6, so he balances the wheel first.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·meas3.5.1</span><span class="ph understand">understand</span>How does splitting a shaking by its rates point to its cause, and why must the record be long to tell two close rates apart?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16meas36">
+  <h2 class="sthead"><span class="stno">16meas36</span>The Mass That Stays Still</h2>
+  <p data-pid="e41cba">Evita’s school runs a ground-shaking sensor in its cellar. Inside it a coil hangs on a soft spring around a fixed magnet, and its own rate is low, about 10 times a second. Now the spring is soft and the shaking fast: when the ground moves the case back and forth faster than the coil’s own rate, the soft spring cannot pass the motion on in time, and the coil stays nearly still while the magnet moves round it.</p>
+  <p data-pid="bc8f8d">So the gap between coil and magnet follows the ground itself. The coil moving past the magnet makes a voltage in step with their speed past each other, taken here as measured, so this sensor reads the ground’s speed. Evita’s gives 28.8 V for each metre a second.</p>
+  <pre class="lines" data-k="ember" data-label="this page: reading the ground’s speed">
+\tfrac{0.00288 \text{ V}}{28.8 \text{ V per m/s}} = 0.0001 \text{ m/s} @@ a reading of 2.88 mV
+\htmlClass{new}{= 0.1 \text{ mm/s}} @@ a passing lorry, say
+  </pre>
+  <p data-pid="8c6e53">From here on, a <i>still-mass sensor</i> is a cased mass on a soft spring, read above its own rate, where the mass stays still and the case moves round it. It is the acceleration sensor turned about: there the stiff spring made the mass follow, here the soft spring lets it stay. To read slow ground waves, which take many seconds to pass, the own rate must be lower still: old instruments hung a heavy mass as a gate swinging on a hinge set nearly upright, so that it swung back and forth only once in many seconds.</p>
+  <p data-pid="38035f">Still-mass technique: <b>to read the ground’s movement or speed, hang a mass on a soft spring whose own rate lies below the rates to be read; above that rate the mass stays nearly still and the gap or the coil’s speed past a magnet reads the ground’s movement or speed; a lower own rate reaches slower waves.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·meas3.6.1</span><span class="ph understand">understand</span>Why does a mass on a soft spring read the ground’s movement when the shaking is fast beside its own rate, and how does this differ from an acceleration sensor?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16meas37">
+  <h2 class="sthead"><span class="stno">16meas37</span>Holding the Mass in Place</h2>
+  <p data-pid="aa2497">A very soft spring sags, drifts with warmth and needs a huge mass, so the best ground sensors do something else. Randy’s observatory sensor watches its small mass with a capacitor gap (7phys21) and, the moment it starts to move, sends a current through a coil that pushes it back. The mass hardly moves at all.</p>
+  <p data-pid="74480f">The force needed to hold the mass still is its mass times the ground’s acceleration (13phys5), and the coil’s force is in step with its current, so the current reads the ground’s acceleration, over rates from a slow tide of the solid earth up to tens of times a second. From here on, a <i>held-mass sensor</i> is one whose mass is held still by a force and read by that force.</p>
+  <p data-pid="49f528">Randy checks it by sending a known current through a second, separate coil: that is a known force, as if the ground had shaken by a known amount, and the reply gives the scale. Its enemies are not quakes but its room. A tilt of the floor by 1 mm in a kilometre lets gravity pull about a millionth of g along a sideways sensor; a change of air pressure or a draught of warm air pushes the case. So it sits on rock in a deep vault, under insulation and inside a sealed case.</p>
+  <pre class="lines" data-k="ember" data-label="this page: tilt looks like acceleration">
+\text{slope } 10^{-6} \Rightarrow 9.8 \times 10^{-6} \text{ m/s}^2 @@ gravity’s share along a gentle slope
+\htmlClass{new}{\text{summed for } 100 \text{ s: } 0.001 \text{ m/s}} @@ 16meas33’s drift
+  </pre>
+  <p data-pid="f4b664">Held-mass technique: <b>hold the mass still with a coil fed back from a gap sensor, and read the current, which is in step with the ground’s acceleration over a wide band of rates; check the scale by a known current in a separate coil, and guard against tilt, warmth and air pressure, which act on the mass as false acceleration.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·meas3.7.1</span><span class="ph understand">understand</span>Why does holding a mass still with a force give a better ground sensor than a very soft spring, and what in its surroundings can look like ground motion?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16meas38">
+  <h2 class="sthead"><span class="stno">16meas38</span>How the Fixing Makes a Sensor Lie</h2>
+  <p data-pid="68db74">Back at the factory, Claire tries four ways of fixing her acceleration sensor to a pump: a stud screwed into a flat, clean, lightly greased face; a dab of hard glue; a magnet; and a pointed probe held by hand. Each fixing is itself a spring, and the sensor on it rings at a lower own rate than on its own: highest with the stud, a little lower glued, lower again on a magnet, and lowest on a hand probe, perhaps only a few hundred times a second (not yet revisited).</p>
+  <p data-pid="1b29ac">Near its own rate a sensor reads high, because the mass on its spring swings more than the case. For a sensor with little damping, its reading over the truth is one over one less the square of the shaking rate over the own rate; the reason waits for rung 24.</p>
+  <pre class="lines" data-k="ember" data-label="this page: reading over truth, r = rate over own rate">
+\tfrac{1}{1 - r^2} @@ little damping
+r = \tfrac13:\ \tfrac{9}{8} = 1.125 @@ 12.5% high
+r = \tfrac15:\ \tfrac{25}{24} \approx 1.04 @@ 4% high
+\htmlClass{new}{\text{magnet, own rate } 6000:\ \text{trust to } 1200} @@ a fifth, for 4%
+  </pre>
+  <p data-pid="4c32f7">The sensor also changes what it measures. Claire wants a thin cover plate whose own rate, with about 50 g of it moving, is 400 a second. Her 10 g sensor adds to the moving mass, and by 16space22 the rate falls as the square root of the mass grows.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the sensor’s own weight">
+400 \times \sqrt{\tfrac{50}{60}} \approx 365 @@ the plate with the sensor on
+\htmlClass{new}{\text{a 9\% lower rate}} @@ a sensor under a tenth of the mass costs about 5%
+  </pre>
+  <p data-pid="d94df6">Fixing technique: <b>a fixing is a spring that lowers the sensor’s own rate, most for a hand probe and least for a stud on a flat face, and readings run high near that rate, so trust a sensor only to a fraction of its fixed own rate, a fifth for a few parts in a hundred; keep its mass small beside the moving mass of the part, tape its cable down so the cable does not shake, and fix it along the direction to be read, since it feels a little of the shaking across it too.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·meas3.8.1</span><span class="ph understand">understand</span>How does the way a sensor is fixed change the rates it can be trusted at, and how can a sensor change the very shaking it reads?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16meas39">
+  <h2 class="sthead"><span class="stno">16meas39</span>Moves to Watch Out For</h2>
+  <p data-pid="9a6687">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{trust a sensor up to its own rate}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; near its own rate it reads high; keep to a fraction of the fixed own rate (16meas38)
+\text{ceramic sensor to read a slow tilt}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; its charge leaks away, so it cannot read a steady acceleration (16meas32)
+x = \textstyle\iint a \text{ with no low cut}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a steady error grows with the square of the time once summed twice (16meas33)
+\text{square-mean root} = P/\sqrt2 \text{ always}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; that holds for one smooth tone only; work out the average of the square (16meas34)
+\text{ground sensor on a stiff spring}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; a still mass needs a soft spring and an own rate below the waves (16meas36)
+\text{heavy sensor on a thin panel}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; its mass lowers the panel’s own rate by the square root of the masses (16meas38)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·meas3.9.1</span><span class="ph understand">understand</span>Which move above sums an acceleration signal with no lower limit on its rates, and which footing shows what happens to a small steady error?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">16·meas3.10.1</span><span class="tagq">do</span>Choose an own rate and a fixing for an acceleration sensor, and work out how far its spring stretches for one g and up to what rate of shaking you could trust it within a chosen share.</div>
+  <div class="chq"><span class="chid">16·meas3.10.2</span><span class="tagq">make</span>Plan a check of a machine’s shaking: where you would fix the sensors and how, what you would read, what rates you would expect from its parts, and how long you would record.</div>
+  <div class="chq"><span class="chid">16·meas3.10.3</span><span class="tagq">converse</span>A mass that follows its case reads acceleration and a mass that stays still reads movement. Decide whether one sensor can do both, and say over which rates each reading would hold.</div>
+  <div class="chq"><span class="chid">16·meas3.10.4</span><span class="tagq">edge</span>Say what an acceleration sensor reads in free fall, what a still-mass sensor reads when the shaking is exactly at its own rate, and what the square-mean root of a signal that never changes is.</div>
+  <div class="chq"><span class="chid">16·meas3.10.5</span><span class="tagq">open</span>A held-mass sensor cannot tell the ground’s sideways acceleration from a tiny tilt. Say what extra readings or arrangement of sensors might let you separate the two, and what would still be left uncertain.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r16meas2.html">← 16·meas2 · how does a compass or gyro find north?</a><a href="r16meas4.html">16·meas4 · how do you measure heat itself? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="3983e7">The acceleration sensor is an <b>accelerometer</b>, its mass the <b>seismic mass</b> or <b>proof mass</b>, and its own rate its <b>resonant frequency</b> or <b>natural frequency</b>. The squeezed ceramic is a <b>piezoelectric accelerometer</b>, its built-in amplifier fed over the cable <b>IEPE</b> (integrated electronics piezo-electric) and its scale its <b>sensitivity</b> in mV/g; the silicon kinds are <b>MEMS accelerometers</b>, <b>capacitive</b> and <b>piezoresistive</b>. The turn-over check is the <b>±1 g flip test</b> or tumble test, and the back to back check <b>back-to-back comparison calibration</b> against a reference on a <b>shaker</b>. A meter that sums its signal is an <b>integrating vibration meter</b>, the low cut a <b>high-pass filter</b>, and the slow wander of a summed error <b>integration drift</b>. The square-mean root is the <b>root mean square</b> (RMS), the peak share the <b>crest factor</b>, and the severity scale an <b>ISO 10816</b> (now ISO 20816) <b>vibration severity</b> chart. The tuned reeds make a <b>reed frequency meter</b> or <b>Frahm tachometer</b>; the rate chart is a <b>vibration spectrum</b>, the analyser an <b>FFT analyser</b> or <b>spectrum analyser</b>, the narrowest band its <b>frequency resolution</b>, and the rates of faults <b>running speed</b> (1×), <b>2×</b> and <b>blade pass frequency</b>. The still-mass sensor is a <b>seismometer</b>, the coil-and-magnet kind a <b>geophone</b> whose scale is its <b>sensitivity</b> in V/(m/s), and the gate-hinged kind a <b>horizontal pendulum</b>; the held-mass sensor is a <b>force-balance</b> or <b>force-feedback broadband seismometer</b>, its record a <b>seismogram</b>. The fixings are <b>stud</b>, <b>adhesive</b>, <b>magnetic</b> and <b>probe mounting</b>, the fixed own rate the <b>mounted resonance</b>, the sensor’s effect on the part <b>mass loading</b>, a shaking cable <b>cable whip</b>, and feeling the shaking across it <b>transverse sensitivity</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="c4a760">Zhang Heng built a vessel that showed the direction of a distant earthquake in the year 132. John Milne, with James Ewing and Thomas Gray, made recording seismographs with horizontal pendulums in Japan around 1880. Boris Galitzin read a seismometer with a coil and magnet in 1906. Gerhard Wielandt and Erhard Streckeisen built the held-mass broadband seismometer in the 1970s. Hermann Frahm made the tuned-reed meter around 1900. Piezoelectric accelerometers were sold from the 1940s, and the first silicon accelerometer on one chip with its electronics, for car air bags, came in 1991. James Cooley and John Tukey published the fast splitting of a record into rates in 1965. The ISO 10816 severity charts appeared in 1995.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

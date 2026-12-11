@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5·meas2 · How Do Clocks Keep Time?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r05meas.html">← 5·meas how do you measure small things in a workshop?</a><a href="r05meas3.html">next: 5·meas3 how does a balance weigh? →</a></p>
+  <div class="tags"><span class="tag vcls">time and frequency</span><span class="tag meas">5·meas2 · measuring instruments</span></div>
+  <h1>How Do Clocks Keep Time?</h1>
+  <p data-pid="f206f4">How do clocks keep time? A slanted rod throws a shadow, a pot of water fills through a small hole, a weight swings on a rod, a wheel rocks on a coiled spring, and a sliver of quartz rings in a can. Each is an instrument that turns time into something you can see: an angle, a height, a count of swings. Each has parts with names, a way to be read, a way to be set right, and errors with known causes. This page opens all five, with 5nav6’s fifteen degrees an hour, 5j’s ratios, 5i’s square of a sum, 5mech’s gear trains and 4g’s powers of two. 5nav11 already turns a sundial’s reading into clock time; this page builds the dial itself.</p>
+  <p class="gesture" data-pid="495801">For each clock, ask three things. What swings, flows or turns at a steady rate? What counts it and shows the count? And what makes the rate wander: warmth, wear, the size of the swing, the place it stands? Then write the clock’s error as a share of a day, because a share is what a regulator changes and what a check against a time signal measures.</p>
+</header>
+
+<section class="class step" data-step="5meas21">
+  <h2 class="sthead"><span class="stno">5meas21</span>A Shadow From a Slanted Edge</h2>
+  <p data-pid="39e2d4">Evita builds a sundial in her garden. The part that throws the shadow is a flat plate standing on edge; its top edge is the one that counts. From here on, a dial’s <i>shadow edge</i> is the straight edge whose shadow is read, and the <i>dial plate</i> is the face the shadow falls on, marked with hour lines.</p>
+  <p data-pid="cbb26e">The sun seems to go round the Earth’s axis, 15 degrees each hour (5nav6). If the shadow edge lies along that axis, the sun goes round the edge itself, and the shadow turns by the same 15 degrees every hour, whatever the season. So the edge must point at the sky’s pole, tilted up from level by the place’s latitude, and lie in the line from true south to true north.</p>
+  <pre class="lines" data-k="ember" data-label="this page: reading an angle as time">
+360 \div 24 = 15 @@ degrees of turning in one hour (5nav6)
+60 \div 15 = 4 @@ minutes of time for one degree
+\htmlClass{new}{\tfrac12 \times 4 = 2} @@ minutes of blur: the sun is half a degree wide
+  </pre>
+  <p data-pid="deaa0d">Evita finds true north without a compass. In the morning she marks where the tip of a post’s shadow touches a circle drawn round the post, and in the afternoon where it touches the circle again. Halfway between the two marks is true north, because the sun stands as high at equal times before and after noon. A compass would point to magnetic north, which can be many degrees off.</p>
+  <p data-pid="366d0e">Sundial technique: <b>a sundial gives sun time only when its shadow edge points at the sky’s pole, tilted by the latitude and set on the true north line; then the shadow turns at a steady 15 degrees an hour, and a dial plate square to the edge has its hour lines evenly spaced. It can be read to about two minutes, because the sun’s disc blurs the shadow’s edge.</b> On a level dial plate the hour lines crowd near noon and spread toward evening; placing them needs rung 21’s maths of turning. 5nav11’s two corrections then take sun time to clock time.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·meas2.1.1</span><span class="ph understand">understand</span>Why must the shadow edge of a sundial point at the sky’s pole, and what limits how finely its shadow can be read?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5meas22">
+  <h2 class="sthead"><span class="stno">5meas22</span>A Pot That Fills at a Steady Rate</h2>
+  <p data-pid="e93f45">Claire makes a water clock from a straight-sided pot with a small hole near the bottom. She fills it to 36 cm and marks the level every hour by the sundial. The pot empties in six hours, but the marks are not evenly spaced: full water pushes hard through the hole, and as it falls the stream slows.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>hour</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
+    <tr><th>level, cm</th><td>36</td><td>25</td><td>16</td><td>9</td><td>4</td><td>1</td><td>0</td></tr>
+    <tr><th>fall in that hour, cm</th><td></td><td>11</td><td>9</td><td>7</td><td>5</td><td>3</td><td>1</td></tr>
+  </table></div>
+  <p data-pid="b165e3">The levels are squares, 6 times 6 down to 0, and each hour’s fall is two less than the last. A pot like this keeps time only if its marks are made by a clock it is checked against. Old makers shaped the pot wider at the top, so the faster early flow fell a smaller height.</p>
+  <p data-pid="6da621">The better cure keeps the push the same. A top tank is fed a little too fast and spills its extra over a lip, so its level never moves; its hole then drips into a tall jar at one steady rate. A float in the jar carries a rod with hour marks past a pointer. From here on, an <i>outflow clock</i> reads the falling level of the pot that drains, and an <i>inflow clock</i> reads the rising level of the jar that is fed from a tank held full.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s inflow clock">
+24 \text{ cm in } 12 \text{ h} \to 2 \text{ cm an hour} @@ the float’s rate, a ratio (5j1)
+1 \text{ mm} = \tfrac{1}{20} \text{ of an hour} @@ the finest mark she can read
+\htmlClass{new}{= 3 \text{ minutes}} @@ the reading’s step
+  </pre>
+  <p data-pid="5e5aa1">Water clock technique: <b>a water clock runs evenly only if the push of the water on its hole never changes, so a good one feeds its measuring jar from a tank kept full by an overflow and reads a rising float; it is set against a sundial or the stars, and it drifts when the water warms and runs faster, or when grit narrows the hole.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·meas2.2.1</span><span class="ph understand">understand</span>Why are the hour marks of a draining pot unevenly spaced, and how does a tank kept full by an overflow make a water clock run evenly?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5meas23">
+  <h2 class="sthead"><span class="stno">5meas23</span>A Swing That Keeps Its Beat</h2>
+  <p data-pid="8c70eb">Mike times a weight on a rod swinging in a tall clock case. Wide swings and narrow swings take very nearly the same time, so a swing is a beat that does not care how hard it was started. From here on, a pendulum’s <i>beat</i> is the time of one swing, one way across.</p>
+  <p data-pid="3d8d94">What sets the beat is the length, from the pivot to the middle of the weight. Measured on many pendulums, four times the length gives twice the beat: the length goes with the square of the beat. A pendulum whose beat is one second is about 994 mm long; one beating half seconds is a quarter of that, about 248 mm.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a small share of length">
+(1 + e)^2 = 1 + 2e + e^2 @@ square of a sum (5i3)
+e = \tfrac{1}{100\,000}:\ e^2 \text{ is far smaller} @@ drop it
+\htmlClass{new}{\text{beat longer by } e \iff \text{length longer by } 2e} @@ length goes with the square
+  </pre>
+  <p data-pid="0f30c4">Mike’s steel rod grows by about 12 millionths of its length for each degree warmer, so the beat grows by 6 millionths, and the clock loses 6 millionths of a day: about half a second a day for each degree. A summer ten degrees warmer than the winter costs five seconds a day. Rods of wood, or of a nickel steel that hardly grows, cut this.</p>
+  <pre class="lines" data-k="ember" data-label="this page: setting the rate">
+\tfrac{30}{86\,400} = \tfrac{1}{2880} @@ Mike’s clock loses 30 s a day
+2 \times \tfrac{1}{2880} = \tfrac{1}{1440} @@ the share of length to take off
+\htmlClass{new}{994 \div 1440 \approx 0.7 \text{ mm}} @@ about seven tenths of a turn of the nut
+  </pre>
+  <p data-pid="5c7dd7">Pendulum technique: <b>a pendulum’s beat is set by its length, which goes with the square of the beat, so a small share of change in length changes the beat by half that share; a clock that loses is cured by raising the weight on its threaded nut, and one that drifts with the seasons needs a rod that does not grow with warmth.</b> The nut under the weight is turned once, the clock is compared with a time signal for a few days, and the turn is adjusted again.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·meas2.3.1</span><span class="ph understand">understand</span>Why does a small share of change in a pendulum’s length change its beat by only half that share, and how is a clock that loses set right?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5meas24">
+  <h2 class="sthead"><span class="stno">5meas24</span>Teeth That Let the Swing Out One at a Time</h2>
+  <p data-pid="6ae66d">A swing alone would die away, and nothing would count it. Mike’s clock does both jobs with a toothed wheel driven by a falling weight, and a rocking piece shaped like an anchor fixed to the pendulum’s pivot. From here on, the <i>escape wheel</i> is the toothed wheel the weight drives, the <i>pallets</i> are the two hooked ends of the anchor, and the <i>escapement</i> is the pair together.</p>
+  <p data-pid="5e56d4">At each swing one pallet lets a tooth slip past and the other catches the next. Each tooth goes by in two swings, one for each pallet, and as it slides off a pallet’s slanted face it gives the pendulum a small push, just enough to make up what rubbing took. The tick is a tooth landing on a pallet.</p>
+  <pre class="lines" data-k="ember" data-label="this page: counting the swings (5mech3)">
+30 \text{ teeth} \times 2 \text{ beats of } 1 \text{ s} @@ one turn of the escape wheel
+= 60 \text{ s} @@ the seconds hand rides on it
+\tfrac{64}{8} \times \tfrac{60}{8} = 8 \times 7.5 = 60 @@ two gear pairs slow it to the minute hand
+\htmlClass{new}{\tfrac{12}{1}} @@ a last pair takes minutes to hours
+  </pre>
+  <p data-pid="0d758f">The push is the escapement’s weak point. If the push varies, because the oil thickens or the weight’s drive is rough, the swing’s width varies, and wide swings run a little slow. An escapement whose pallets drive the wheel back a little at each tick lets the train’s roughness reach the pendulum; one whose pallet faces are shaped so the wheel simply stops dead disturbs the swing less.</p>
+  <p data-pid="013457">Escapement technique: <b>an escapement lets the driven wheel advance one tooth for every two swings and gives the pendulum a small push each time, so the wheel’s turning counts the swings and the gears after it turn that count into seconds, minutes and hours; its errors come from the push, which should be small, even and given near the middle of the swing.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·meas2.4.1</span><span class="ph understand">understand</span>How does an escapement both count a pendulum’s swings and keep them going, and why should its push be small and even?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5meas25">
+  <h2 class="sthead"><span class="stno">5meas25</span>A Wheel Rocked by a Coiled Spring</h2>
+  <p data-pid="a7a98a">A pendulum needs to hang still. Jean’s wristwatch moves with her arm, so it uses a small wheel that rocks back and forth on its axle, wound up and released by a very fine coiled spring. From here on, the <i>balance</i> is the rocking wheel and the <i>hairspring</i> is its coiled spring.</p>
+  <p data-pid="0be556">A stiffer spring snaps the wheel back faster; a heavier rim, or one with its weight further out, rocks more slowly. A sliding pointer holds the spring near its outer end, so moving it changes the spring’s working length: shorter is stiffer, and the watch gains. A lever, much like Mike’s anchor, lets the watch’s gear train out one tooth for each beat and gives the balance its push.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s watch on a listening stand">
+28\,800 \div 3600 = 8 @@ beats a second
+\text{rate } {+}6 \text{ s a day} @@ it gains
+\tfrac{6}{86\,400} \approx 0.007\,\% @@ the share to take off (5h10)
+\htmlClass{new}{\text{move the pointer toward slow}} @@ a longer working spring
+  </pre>
+  <p data-pid="2c3946">Jean lays the watch on a stand with a microphone that hears each tick, compares the ticks with its own quartz count, and prints the gain in seconds a day. It also shows whether the tick and the tock are evenly spaced, and it is run with the watch dial up, crown down and in other positions, because the balance’s pivots rub differently in each.</p>
+  <p data-pid="88e199">Balance technique: <b>a balance and hairspring rock at a beat set by the spring’s stiffness against the rim’s weight and how far out it lies; the watch is regulated by a pointer that changes the spring’s working length and is checked by listening to its ticks in several positions; its errors come from warmth softening the spring, from the positions and from the swing’s width.</b> A plain steel hairspring softens in warmth by enough to cost seconds a day per degree, so good watches use a nickel alloy whose stiffness hardly changes.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·meas2.5.1</span><span class="ph understand">understand</span>What sets the beat of a balance and hairspring, and how is a watch’s rate measured and changed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5meas26">
+  <h2 class="sthead"><span class="stno">5meas26</span>A Crystal That Rings in a Can</h2>
+  <p data-pid="f4b28e">Terry’s kitchen clock runs on a slice of quartz cut as a tiny tuning fork and sealed in a can. Quartz bends a little when a voltage is put across it, and gives a voltage back when it bends. A small circuit uses the voltage the fork gives to push it again, so the fork rings steadily at the one rate its size and cut allow.</p>
+  <p data-pid="b02c6e">The fork is cut to ring 32,768 times a second. That number is a power of two (4g4), so a chain of halving counters brings it to one tick a second, and each tick steps the motor that moves the seconds hand. From here on, the <i>ring rate</i> is how many times a second the crystal rings.</p>
+  <pre class="lines" data-k="ember" data-label="this page: halving down to seconds">
+2^{15} = 32\,768 @@ the ring rate
+32\,768 \div 2 \div 2 \cdots \div 2 @@ fifteen halvings
+\htmlClass{new}{= 1 \text{ tick a second}} @@ one step of the seconds hand
+  </pre>
+  <p data-pid="b89f39">The fork rings fastest near 25 degrees and slower both colder and warmer, by a share that goes with the square of the gap: about 34 thousand-millionths for each square degree. Terry’s clock in a 5 degree shed is 20 degrees off, 400 square degrees.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the cold shed">
+0.034 \times 400 = 13.6 @@ millionths slow
+13.6 \times 86\,400 \div 1\,000\,000 @@ seconds lost a day
+\htmlClass{new}{\approx 1.2 \text{ s a day}} @@ about half a minute a month
+  </pre>
+  <p data-pid="612e1d">Quartz technique: <b>a quartz clock counts the rings of a crystal kept ringing by its own voltage; a ring rate that is a power of two is halved down to seconds by counters, and the clock’s errors come from warmth away from the crystal’s best point, by a share going with the square of the gap, from slow ageing of the crystal, and from how closely it was trimmed.</b> Makers trim each fork by burning tiny amounts of metal off its tips, and some clocks drop a counted ring now and then to correct a fork that runs a little fast. A good watch kept near the warmth of a wrist stays within about fifteen seconds a month.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·meas2.6.1</span><span class="ph understand">understand</span>Why is a watch crystal made to ring at a power of two, and why does its error grow so quickly with the gap from its best warmth?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5meas27">
+  <h2 class="sthead"><span class="stno">5meas27</span>Moves to Watch Out For</h2>
+  <p data-pid="f3b84b">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{set the dial by a compass needle}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a compass points to magnetic north; the shadow edge must lie on the true north line (5meas21)
+\text{mark a draining pot in equal steps}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the stream slows as the pot empties, so each hour falls less (5meas22)
+\text{twice the length, twice the beat}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the length goes with the square of the beat; four times the length doubles it (5meas23)
+\text{clock loses: lower the weight}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; a longer pendulum beats more slowly; raise the weight to gain (5meas23)
+\text{one escape tooth per swing}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; each tooth goes by in two swings, one for each pallet (5meas24)
+\text{cold quartz runs fast}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the crystal is fastest near its best warmth and slower both ways (5meas26)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·meas2.7.1</span><span class="ph understand">understand</span>Which move above forgets that a pendulum’s length goes with the square of its beat, and what does that square do to the size of a correction?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">5·meas2.8.1</span><span class="tagq">do</span>Choose a pendulum clock, a balance watch or a quartz clock you can reach, compare it with a time signal at the same moment on several days, and work out its gain or loss as seconds a day and as a share of a day.</div>
+  <div class="chq"><span class="chid">5·meas2.8.2</span><span class="tagq">make</span>Design an inflow water clock that runs for a whole day: choose the jar’s height, the float rod’s marks and the finest step you could read, and say how you would set its marks against the sun.</div>
+  <div class="chq"><span class="chid">5·meas2.8.3</span><span class="tagq">converse</span>A shadow edge pointing at the sky’s pole gives evenly spaced hours on a dial plate square to it. Decide whether a shadow that turns evenly through the hours forces the edge to point at the pole, and give a reason.</div>
+  <div class="chq"><span class="chid">5·meas2.8.4</span><span class="tagq">edge</span>Say what happens to a pendulum clock, a balance watch and a quartz clock when each is carried to a place where everything falls a little more slowly, and which of them would not notice.</div>
+  <div class="chq"><span class="chid">5·meas2.8.5</span><span class="tagq">open</span>Clockmakers argue over which escapement disturbs a swing least. Say what you would measure on a pendulum, and how, to compare two escapements fairly.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r05meas.html">← 5·meas · how do you measure small things in a workshop?</a><a href="r05meas3.html">5·meas3 · how does a balance weigh? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="417a0f">The shadow edge is the <b>style</b> of the <b>gnomon</b>, set parallel to the Earth’s axis; the dial plate square to it makes an <b>equatorial</b> (or equinoctial) <b>sundial</b>, and a level one a <b>horizontal sundial</b>. The blur at the shadow’s edge is the <b>penumbra</b>, and the north-finding with a circle round a post is the <b>Indian circle</b> method. A water clock is a <b>clepsydra</b>; the outflow and inflow clocks are its <b>outflow</b> and <b>inflow</b> types, the tank kept full by an overflow gives a <b>constant head</b>, and the slowing stream follows <b>Torricelli’s law</b>. A pendulum whose beat does not depend on its swing is <b>isochronous</b>; the one-second pendulum is the <b>seconds pendulum</b>, the threaded nut is the <b>rating nut</b>, and a rod that does not grow gives <b>temperature compensation</b>, with <b>invar</b> as the nickel steel. Wide swings running slow is <b>circular error</b>. The anchor and escape wheel make the <b>anchor escapement</b>, which recoils; the one whose wheel stops dead is the <b>deadbeat escapement</b>; the arm from pivot to pendulum is the <b>crutch</b>, the gears are the <b>going train</b> and the last pair the <b>motion work</b>. The balance is the <b>balance wheel</b> and the hairspring the <b>balance spring</b>; the sliding pointer is the <b>regulator</b>, the watch’s escapement is the <b>lever escapement</b>, beats are counted as <b>vibrations per hour</b>, the listening stand is a <b>timegrapher</b>, uneven tick and tock is <b>beat error</b> and the positions give <b>positional error</b>; the nickel alloys are <b>Elinvar</b> and its successors. Quartz bending under a voltage is the <b>piezoelectric effect</b>; the circuit is a <b>crystal oscillator</b>, the fork a <b>tuning fork crystal</b>, the halving counters a <b>frequency divider</b>, the motor a <b>Lavet stepping motor</b>, the best warmth the <b>turnover temperature</b>, the slow drift <b>ageing</b> and the dropped rings <b>inhibition compensation</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="355ea5">Shadow clocks were used in Egypt by about 1500 BC, and a stone outflow water clock from the reign of Amenhotep III, about 1400 BC, was found at Karnak. Ctesibius of Alexandria built an inflow clock with a float, about 250 BC. Dials with the style set parallel to the Earth’s axis spread in Europe in the fifteenth century. Galileo Galilei noticed that a pendulum’s beat hardly depends on its swing, about 1602; Christiaan Huygens made the first pendulum clock in 1656, built by Salomon Coster, and the balance spring in 1675, a claim Robert Hooke disputed. The anchor escapement came about 1670, credited to Hooke or to William Clement, and George Graham’s deadbeat about 1715. Thomas Mudge invented the lever escapement about 1755. Charles Édouard Guillaume found invar and Elinvar and won the 1920 Nobel Prize in Physics for them. Pierre and Jacques Curie found the piezoelectric effect in 1880. Warren Marrison and J. W. Horton built the first quartz clock in 1927, and the first quartz wristwatch went on sale in Japan in 1969.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

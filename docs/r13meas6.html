@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>13·meas6 · How Does a pH Meter Measure Acid?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r13meas5.html">← 13·meas5 how do electrical thermometers work?</a><a href="r13meas7.html">next: 13·meas7 how big are the grains? →</a></p>
+  <div class="tags"><span class="tag vcls">chemistry and moisture</span><span class="tag meas">13·meas6 · measuring instruments</span></div>
+  <h1>How Does a pH Meter Measure Acid?</h1>
+  <p data-pid="1527be">How does a pH meter measure acid? 8chem1 said what an acid gives up, a hydrogen ion, and 8chem32 showed that a voltmeter on a cell reads only the sum of the steps round its loop. This page takes apart the instruments that read a solution: the thin glass bulb that answers to hydrogen ions, the reference half beside it and its leaking junction, the two buffers that set its line, the conductivity cell that reads all the ions at once, and the electrodes that answer to one other ion. For each it says what the parts are, how it is read, how it is set right, and where its errors come from.</p>
+  <p class="gesture" data-pid="52dadf">Each probe here is half of a cell. The meter reads a voltage, or a conductance, and a straight line turns it into what is wanted. The line is never trusted from the label: it is set each day with solutions of known value on either side of the sample, at a known temperature, because the glass ages, the junction clogs and the plates foul.</p>
+</header>
+
+<section class="class step" data-step="13meas61">
+  <h2 class="sthead"><span class="stno">13meas61</span>A Thin Glass Bulb</h2>
+  <p data-pid="b1b10a">Evita checks the sourness of her grape juice before it ferments. Her probe ends in a small bulb of special glass, thinner than a fingernail. Inside the bulb is a solution of fixed sourness and a silver wire coated with silver chloride. The bulb’s outer surface, soaked with water, swaps hydrogen ions with whatever it is dipped in.</p>
+  <p data-pid="551665">More hydrogen ions outside than inside builds a voltage across the glass. Each time the hydrogen ions outside are multiplied by ten, the voltage moves by the same step, about 59 mV at room temperature. So the meter counts tenfold steps. From here on, a solution’s <i>pH</i> is the number of tenfold steps its hydrogen ions stand below one mole a litre (8phys2); values between whole steps need rung 17’s logarithms, but the meter reads them as voltages between.</p>
+  <pre class="lines" data-k="ember" data-label="this page: tenfold steps">
+10^{-3}\ \text{mol/L} \Rightarrow \text{pH } 3 @@ three steps below one
+10^{-4}\ \text{mol/L} \Rightarrow \text{pH } 4 @@ ten times fewer ions
+\htmlClass{new}{\text{one step} \approx 59\ \text{mV}} @@ at 25 °C, the same each time
+  </pre>
+  <p data-pid="d5898a">The glass passes very little current: its resistance is about a hundred million ohms. An ordinary meter of ten million ohms would take most of the voltage itself, as 8meas21 warned. So a pH meter’s input draws almost nothing, a million times less than the glass allows.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the wrong meter on the glass">
+59 \times \tfrac{10}{100 + 10} \approx 5.4\ \text{mV} @@ a ten-megohm meter
+\htmlClass{new}{\text{a pH meter: all but a trace}} @@ a million megohms
+  </pre>
+  <p data-pid="2c1aed">Glass technique: <b>a thin bulb of special glass, wet on its outer face and filled with a solution of fixed pH and a silver chloride wire, gives a voltage that moves by the same step for each tenfold change of hydrogen ions outside; read it with a meter that draws almost no current, keep the glass wet, and expect it to read low in strong alkali with much sodium, to slow in the cold, and to lose step as it ages.</b> A bulb left dry answers slowly and weakly until it soaks again, so it is stored in its storage solution, not in pure water.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·meas6.1.1</span><span class="ph understand">understand</span>What does a glass electrode’s voltage follow, why must the meter draw almost no current, and how does the glass go wrong?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13meas62">
+  <h2 class="sthead"><span class="stno">13meas62</span>The Other Half and Its Junction</h2>
+  <p data-pid="0db1ec">Evita’s voltmeter needs two leads in the juice. 8chem32 showed it can only ever read the sum round the loop, so the second lead must bring a step that is the same in every sample. Her probe holds it in an outer sleeve: another silver chloride wire in strong potassium chloride solution.</p>
+  <p data-pid="cf74ba">That solution must touch the juice to close the loop, but must not mix with it. So it meets the juice through a tiny porous plug of ceramic set in the sleeve’s wall. A slow seep of potassium chloride flows out through the plug. From here on, the <i>junction</i> is that plug and the meeting of the two liquids in it.</p>
+  <p data-pid="f2eb73">Where two liquids meet, the faster ions run ahead and leave a small voltage behind. Potassium and chloride carry nearly equal shares of current (9chem32), so they run nearly together and the step stays small. That is why the fill is potassium chloride, and why it is kept strong.</p>
+  <p data-pid="f31ed7">Most pH trouble is at the junction. A plug clogged by solids, fat or a black silver deposit gives a drifting, sluggish reading. In very pure water there are too few ions to carry the current through the junction, and the reading wanders. The fill must stand above the sample so it seeps outward; a low fill lets the sample in. A probe with both halves in one body, the bulb inside and the sleeve round it, is the kind most people use.</p>
+  <p data-pid="7f08dc">Reference technique: <b>pair the glass with a reference half whose step is the same in every sample: a silver chloride wire in strong potassium chloride, meeting the sample through a porous junction that seeps outward, with the fill kept topped up and above the sample; drift and sluggishness most often mean a clogged junction or a sample with too few ions.</b> Moving the reading to another reference is 8chem33’s change of scale.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·meas6.2.1</span><span class="ph understand">understand</span>Why does a pH probe need a reference half, why is its fill potassium chloride, and what goes wrong at its junction?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13meas63">
+  <h2 class="sthead"><span class="stno">13meas63</span>Two Buffers Set the Line</h2>
+  <p data-pid="7233f2">Each morning Evita dips the probe in two buffers, solutions made to hold a stated pH even when a little acid or base gets in. In the pH 7.00 buffer it reads +3 mV. In the pH 4.01 buffer it reads +172 mV. Two points fix a line (13a1), and the meter takes its slope and its value at pH 7.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the line from two buffers, at 25 °C">
+\tfrac{172 - 3}{4.01 - 7.00} = \tfrac{169}{-2.99} \approx -56.5 @@ mV for each step
+56.5 \div 59.16 \approx 95.5\% @@ of the ideal step
+\text{sample: } +100\ \text{mV} @@ the juice
+\htmlClass{new}{7.00 + \tfrac{100 - 3}{-56.5} \approx 5.28} @@ its pH (13k1)
+  </pre>
+  <p data-pid="3dc78c">The slope tells the probe’s health. A new one gives nearly all of the ideal step; one that gives much below about ninety-five parts in a hundred, or whose reading at pH 7 is far from zero, is cleaned or replaced. The buffers are chosen on either side of the samples, so that the sample is read between them and not by running the line beyond them.</p>
+  <p data-pid="19c3ae">The ideal step is in proportion to the temperature counted from absolute zero (13n5). A thermometer in the probe lets the meter change the step. It cannot correct the sample itself: real solutions change their pH as they warm, so a pH is reported with its temperature. The buffers’ own values also shift a little with temperature, and their labels give a table.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the ideal step moves with temperature">
+59.16 \times \tfrac{283.15}{298.15} \approx 56.2\ \text{mV} @@ at 10 °C
+\htmlClass{new}{\text{a cold sample, a smaller step}} @@ the meter corrects this
+  </pre>
+  <p data-pid="5bb989">Buffer technique: <b>set the probe’s line each day with two or more buffers that bracket the samples, rinsing between them; read the slope as a share of the ideal step at that temperature and the offset at pH 7 to judge the probe; let a thermometer correct the step, and report each pH with its temperature, since the sample’s own pH moves.</b> Old or open buffers take up carbon dioxide from the air and drift, so they are kept closed and thrown away after use.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·meas6.3.1</span><span class="ph understand">understand</span>How do two buffers set a pH meter’s line, what does the slope say about the probe, and what can temperature correction not fix?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13meas64">
+  <h2 class="sthead"><span class="stno">13meas64</span>A Cell That Reads All the Ions</h2>
+  <p data-pid="de219d">Mike feeds his greenhouse with a dissolved fertiliser and wants to know how strong the feed is. pH will not tell him; he wants all the dissolved salt at once. He uses a conductivity probe: two small plates a fixed distance apart, open to the liquid, as in 9chem31.</p>
+  <p data-pid="70acbd">The conductance between the plates depends on the probe’s shape as well as the liquid: wider plates pass more, a longer gap less. From here on, a probe’s <i>cell constant</i> is its gap over its plate area, and the liquid’s <i>conductivity</i> is the conductance times the cell constant, in microsiemens per centimetre. It belongs to the liquid, not to the probe.</p>
+  <pre class="lines" data-k="ember" data-label="this page: setting the cell constant, then reading">
+\text{standard: } 1413\ \mu\text{S/cm at } 25\ ^\circ\text{C} @@ a set potassium chloride
+\text{probe reads } 1390\ \mu\text{S} @@ conductance
+1413 \div 1390 \approx 1.017\ \text{/cm} @@ cell constant
+500 \times 1.017 \approx 508\ \mu\text{S/cm} @@ the feed, at 18 °C
+\htmlClass{new}{508 \div (1 - 0.02 \times 7) \approx 591} @@ restated at 25 °C
+  </pre>
+  <p data-pid="256de8">Ions move faster when warm, about two parts in a hundred for each degree in ordinary waters, so readings are restated at 25 °C. The meter drives the plates with a current that reverses many times a second; a steady current would build up gas and charge on the plates and the reading would sink. For strong liquids, four rings are used, two to pass current and two to sense, for 8meas23’s reason; for dirty ones, a sealed ring coil that never touches the liquid.</p>
+  <p data-pid="570fe1">Conductivity technique: <b>read the conductance between plates driven by a reversing current, multiply by the cell constant found in a standard solution to get the liquid’s conductivity, and restate it at a reference temperature by a share for each degree; use four electrodes or a sealed coil where plates would foul or read too low.</b> It counts all the ions together and cannot say which they are.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·meas6.4.1</span><span class="ph understand">understand</span>What is a conductivity cell’s constant, why does the meter use a reversing current, and why is the reading restated at one temperature?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13meas65">
+  <h2 class="sthead"><span class="stno">13meas65</span>An Electrode for One Ion</h2>
+  <p data-pid="2af8d4">Jean checks nitrate in the water draining from a field. Her probe is built like the glass electrode, but its tip is a plastic membrane holding a substance that lets nitrate ions in and almost nothing else. It sits beside a reference half, as in footing 2.</p>
+  <p data-pid="e8a148">Like the glass, it moves by the same step for each tenfold change of its ion: about 59 mV for an ion of one charge, half that for an ion of two. For a negative ion the voltage falls as the ion grows. She calibrates with standards at tenfold steps, and the readings lie on a straight line against the number of steps.</p>
+  <pre class="lines" data-k="ember" data-label="this page: nitrate standards, and a sample">
+1,\ 10,\ 100\ \text{mg/L}: +180,\ +124,\ +68\ \text{mV} @@ a step of 56
+\text{sample } {+152}: \tfrac{180 - 152}{56} = 0.5 @@ half a step
+\htmlClass{new}{1 \times \sqrt{10} \approx 3.2\ \text{mg/L}} @@ half a tenfold (12f2)
+  </pre>
+  <p data-pid="aae38c">Real samples are not clean. Chloride and some other ions also get through the membrane a little and read as nitrate, so they are removed or allowed for. And an ion in a crowd acts as fewer than it is (7chem32), so Jean adds the same strong salt solution, in the same share, to every standard and every sample: the crowd is then alike in all of them. The membrane drifts, so she reads a standard again every hour or two.</p>
+  <p data-pid="e4da24">One-ion technique: <b>an electrode whose membrane admits one kind of ion gives, against a reference, a voltage moving by about 59 mV over the ion’s charge for each tenfold change; calibrate with standards at tenfold steps that bracket the samples, add the same salt adjuster to all, allow for ions that also pass, and recheck a standard often.</b> The pH bulb is the oldest electrode of this kind, for the hydrogen ion.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·meas6.5.1</span><span class="ph understand">understand</span>How does an electrode for a single ion turn a voltage into an amount, and what must be added or allowed for in a real sample?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13meas66">
+  <h2 class="sthead"><span class="stno">13meas66</span>Moves to Watch Out For</h2>
+  <p data-pid="823711">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{read the glass with any voltmeter}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the glass’s resistance needs a meter that draws almost nothing (13meas61)
+\text{store the probe in pure water}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the glass and the fill want a salt solution; pure water slows it (13meas61)
+\text{fill level below the sample}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the junction must seep outward or the sample gets in (13meas62)
+\text{calibrate at 4 and 7, read at 9}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; buffers must bracket the sample (13meas63)
+\text{temperature correction fixes the sample}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it fixes the step only; report the temperature (13meas63)
+\text{conductivity says which salt}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it counts all ions together (13meas64)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·meas6.6.1</span><span class="ph understand">understand</span>Which move above trusts a temperature correction to do more than it can, and what does it leave uncorrected?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">13·meas6.7.1</span><span class="tagq">do</span>Measure the conductivity of tap water, then of the same water with a pinch of salt stirred in, and say how much the reading changes for each degree as the water warms on the bench.</div>
+  <div class="chq"><span class="chid">13·meas6.7.2</span><span class="tagq">make</span>Write a daily check sheet for a pH meter: which buffers, in what order, what slope and offset you accept, and what you do when the probe fails.</div>
+  <div class="chq"><span class="chid">13·meas6.7.3</span><span class="tagq">converse</span>A pH probe gives the ideal step in two buffers. Say whether it must then read every sample correctly, and give a reason.</div>
+  <div class="chq"><span class="chid">13·meas6.7.4</span><span class="tagq">edge</span>Say what happens to a pH reading, and to a conductivity reading, in very pure water, and why each instrument struggles there.</div>
+  <div class="chq"><span class="chid">13·meas6.7.5</span><span class="tagq">open</span>An electrode for one ion always lets in a little of some others. Say how you would measure how much a second ion disturbs it, and how you would decide whether the disturbance matters for a given water.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r13meas5.html">← 13·meas5 · how do electrical thermometers work?</a><a href="r13meas7.html">13·meas7 · how big are the grains? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="15bfee">The bulb probe is a <b>glass electrode</b>, its inner wire a <b>silver chloride electrode</b> (Ag/AgCl) in an <b>inner filling solution</b>, and its wet outer face the <b>hydrated gel layer</b>. The ideal step is the <b>Nernst slope</b> from the <b>Nernst equation</b>, 59.16 mV per pH at 25 °C, and the glass’s failures in alkali the <b>alkaline error</b> or <b>sodium error</b>, in strong acid the <b>acid error</b>. The meter is a <b>pH meter</b> with a <b>high-impedance</b> input. The second half is a <b>reference electrode</b>, the plug a <b>diaphragm</b> or <b>liquid junction</b>, and the step at it the <b>liquid junction potential</b>; both in one body is a <b>combination electrode</b>. The buffers are <b>pH buffer solutions</b> or <b>calibration buffers</b>, and their slope check the <b>electrode slope</b> and <b>offset</b> (or <b>asymmetry potential</b>); the thermometer’s work is <b>automatic temperature compensation</b>. The plate probe is a <b>conductivity cell</b>, its constant the <b>cell constant</b>, the liquid’s value <b>electrical conductivity</b> or <b>specific conductance</b>, the potassium chloride solution a <b>conductivity standard</b>, the four-ring probe a <b>four-electrode cell</b>, and the coil an <b>inductive</b> or <b>toroidal conductivity sensor</b>. The one-ion probe is an <b>ion-selective electrode</b>, its disturbance by other ions given by a <b>selectivity coefficient</b>, the salt adjuster an <b>ionic strength adjuster</b> (for fluoride, <b>TISAB</b>), and the crowd effect <b>activity</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="0d26bf">Max Cremer found the voltage across thin glass in 1906, and Fritz Haber and Zygmunt Klemensiewicz built the glass electrode in 1909. Søren Sørensen defined pH in 1909. Arnold Beckman sold the first commercial pH meter with a valve amplifier in 1934 to 1935. Friedrich Kohlrausch measured the conductivity of solutions with alternating current from the 1860s to the 1870s. Ion-selective electrodes for ions other than hydrogen grew from the 1960s: Martin Frant and James Ross made the fluoride crystal electrode in 1966, and plastic membranes with carriers for potassium and nitrate followed.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>21·meas11 · How Do You See the Frequencies in a Signal?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r21meas10.html">← 21·meas10 how cold is nearly absolute zero?</a><a href="r21meas12.html">next: 21·meas12 how does a lab tell what is in a mixture? →</a></p>
+  <div class="tags"><span class="tag vcls">electricity and magnetism</span><span class="tag meas">21·meas11 · measuring instruments</span></div>
+  <h1>How Do You See the Frequencies in a Signal?</h1>
+  <p data-pid="996210">How do you see the frequencies in a signal? A radio transmitter should send one clean tone and nothing else; a cable or an aerial should pass some frequencies and send others back; a long cable may hide a crushed spot. From a few hertz to many gigahertz, three instruments answer. A spectrum analyser sweeps a narrow window across the frequencies and draws how much power falls in it at each; a network analyser sends its own tone through a part and compares what comes back and what comes through; a reflectometer sends a sharp step down a cable and times its echoes. Each has a floor of its own noise below which it sees nothing. This page reads them with 21k3’s products into sums, 21phys75’s mixing, 21meas74’s beats, 17phys31’s decibels, 17elec21’s voltage shares and 21phys81’s echoes in a tube.</p>
+  <p class="gesture" data-pid="c97845">To see one frequency among many, multiply the signal by a tone of your own and keep only the difference that lands in a fixed narrow window; sweep your tone, and the window walks across the signal. To see what a part does to each frequency, send in a known tone and divide what comes out by what went in, after measuring and taking off the instrument’s own errors on known parts. To see where along a cable something is wrong, time the echo. Below all of it lies the noise every warm part makes, which grows with the window’s width.</p>
+</header>
+
+<section class="class step" data-step="21meas111">
+  <h2 class="sthead"><span class="stno">21meas111</span>A Window Swept Across the Frequencies</h2>
+  <p data-pid="2d5390">Terry checks a small transmitter meant to send one tone at 50 MHz. He feeds it, through a pad that cuts its power, into a spectrum analyser. Inside, the signal is multiplied in a mixer by a tone the analyser makes itself, its sweep tone, which rises steadily. By 21k3, each part of the signal at f times the sweep tone at f_s gives two parts, at the difference and at the sum.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one part of the signal, mixed">
+\sin 2\pi f t \cdot \sin 2\pi f_s t @@ 
+= \tfrac12\cos 2\pi(f_s - f)t - \tfrac12\cos 2\pi(f_s + f)t @@ 21k3
+\text{a narrow filter at } 10.7 \text{ MHz keeps} @@ the fixed window
+\htmlClass{new}{f_s - f = 10.7:\ \text{shows } f = f_s - 10.7} @@ 
+  </pre>
+  <p data-pid="f44ec6">From here on, the <i>window</i> is that fixed narrow filter after the mixer. Only the part of the signal whose difference with the sweep tone falls in the window gets through. A detector reads its power, and the screen plots it upward against f_s less 10.7 MHz along the bottom. As the sweep tone rises from 10.7 to 110.7 MHz, the window walks across the signal from 0 to 100 MHz, and every tone appears as a peak where it lies.</p>
+  <p data-pid="77d764">The height is shown in decibels against a milliwatt (17phys31): 0 is a milliwatt, minus thirty a microwatt, so a strong carrier and a tone a million times weaker fit on one screen. Terry sees his carrier at 50 MHz and a smaller peak at 100 MHz, its double, forty decibels down.</p>
+  <p data-pid="2fdaca">There is a trap. A part of the signal at f_s plus 10.7 MHz also differs from the sweep tone by 10.7 and passes the window. With the sweep tone at 60.7, a tone at 71.4 MHz would show as if at 50. So a filter before the mixer stops everything above the range; better analysers put the window far above the range instead, so that the second answer always lies where the input filter has removed it.</p>
+  <p data-pid="49b15c">Swept-window technique: <b>a spectrum analyser multiplies the signal by a sweep tone and keeps only the difference that falls in a fixed narrow window, so at each moment it reads the power of the signal at the sweep tone less the window’s frequency, and plots it in decibels against frequency as the sweep tone rises; the input at the sweep tone plus the window’s frequency also passes, so a filter before the mixer, or a window placed above the range, removes that second answer.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·meas11.1.1</span><span class="ph understand">understand</span>How does a fixed narrow filter after a mixer let an analyser read one frequency at a time, and what second frequency would also pass if nothing stopped it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21meas112">
+  <h2 class="sthead"><span class="stno">21meas112</span>A Narrow Window Is a Slow One</h2>
+  <p data-pid="a71c66">Mike looks at two tones 2 kHz apart. With a window 10 kHz wide both fall inside together and he sees one broad hump. With a window 1 kHz wide he sees two peaks. From here on, a window’s <i>width</i> is the range of frequencies it lets through.</p>
+  <p data-pid="c806d7">But a narrow window is slow. Two tones both inside a window of width B differ by less than B, so they beat less than B times a second (21meas74). To tell whether a window holds one tone or two, it must be watched for about one beat, a time of about 1/B. In a sweep, each frequency stays in the window only for the share of the sweep time that the width is of the whole span.</p>
+  <pre class="lines" data-k="ember" data-label="this page: how long a sweep must take">
+\text{time in window} = T \cdot \tfrac{B}{S} @@ T sweep time, S span
+T\,\tfrac{B}{S} \ge \tfrac{k}{B} @@ k about 2 to 3
+T \ge \tfrac{k\,S}{B^2} @@ 
+S = 1 \text{ MHz},\ B = 10 \text{ kHz}:\ T \ge 25 \text{ ms} @@ k = 2.5
+\htmlClass{new}{B = 1 \text{ kHz}:\ T \ge 2.5 \text{ s}} @@ ten times narrower, a hundred times slower
+  </pre>
+  <p data-pid="e33a95">An analyser sets its sweep time from the width and span unless told otherwise, and warns if forced faster, since a too-fast sweep shows peaks too low and smeared to the right. For low frequencies, analysers instead record a stretch of the signal of length T and compute every frequency at once, spaced 1/T apart; why that works is carried by rung 32.</p>
+  <p data-pid="3d44f2">Window-width technique: <b>a window of width B separates tones more than about B apart, but needs about 1/B to settle, so each frequency must spend that long in the window and a sweep of span S takes at least about k S / B², a few times S over B squared; narrowing the window tenfold makes the sweep a hundredfold slower.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·meas11.2.1</span><span class="ph understand">understand</span>Why does halving an analyser’s window width make the sweep take four times as long, and what goes wrong if the sweep is forced faster?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21meas113">
+  <h2 class="sthead"><span class="stno">21meas113</span>The Floor of the Instrument’s Own Noise</h2>
+  <p data-pid="9c05c9">Claire looks for a faint tone from a distant beacon and sees only a ragged floor across the screen. Every warm resistor jiggles its electrons and makes a little power spread evenly over all frequencies, a fixed amount for each hertz of window at a given warmth. At room warmth it is 4 × 10⁻²¹ W for each hertz.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the warm floor in decibels">
+10\log_{10}\tfrac{4 \times 10^{-21}}{10^{-3}} \approx -174 @@ dBm in each hertz
+\text{window } 10 \text{ kHz}:\ -174 + 10\log_{10} 10^4 = -134 @@ 
+\text{the analyser’s own extra: } +24 \text{ dB} @@ from its maker’s sheet
+\htmlClass{new}{\text{floor} \approx -110 \text{ dBm}} @@ 
+  </pre>
+  <p data-pid="a45e35">From here on, the <i>noise floor</i> is the level the screen shows with nothing at the input. It rises by ten decibels for each tenfold widening of the window, and by every decibel of cutting pad switched in ahead of the mixer, since the pad cuts the signal but not the noise made after it. So Claire narrows the window to 100 Hz and switches the pad out: the floor drops twenty decibels.</p>
+  <p data-pid="48e1f6">A tone near the floor reads high, since its power and the noise’s add (17phys31). A tone equal to the floor reads three decibels high. To correct, turn both readings into powers, take the floor’s power from the reading’s, and turn back.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a tone on the floor">
+\text{floor } -110,\ \text{reading } -107 \text{ dBm} @@ 
+10^{-10.7} - 10^{-11} = 10^{-11} @@ mW
+\htmlClass{new}{\text{tone} = -110 \text{ dBm}} @@ three decibels less
+  </pre>
+  <p data-pid="1861fc">At the other end, too strong a signal overloads the mixer, which then makes false tones of its own. The test is to switch in ten more decibels of pad: the analyser raises its gain to match, so real tones stay put on the screen while false ones fall or vanish.</p>
+  <p data-pid="976733">Noise-floor technique: <b>warm parts make noise of a fixed power in each hertz, about −174 dBm at room warmth, so an analyser’s floor is that plus ten times the log of its window width in hertz, plus its own extra and any pad ahead of the mixer; a tone at the floor reads three decibels high and is corrected by taking powers apart, and the useful range lies between that floor and the level where the mixer makes false tones, which a step of extra pad exposes.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·meas11.3.1</span><span class="ph understand">understand</span>Why does narrowing the window lower the noise floor but not the height of a pure tone, and how do you tell a false tone the analyser makes from a real one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21meas114">
+  <h2 class="sthead"><span class="stno">21meas114</span>Sending a Tone and Comparing What Returns</h2>
+  <p data-pid="a9832e">Jean has a filter meant to pass a band near 900 MHz and an aerial meant to take in power there and send none back. A network analyser sweeps its own tone into the part. Two couplers, each a short line laid beside the main one, pick off a small known share of the wave going in and of the wave coming back. A third receiver at the far side reads the wave that comes through. Each receiver mixes its wave down to a fixed low frequency, as footing 1 did, and reads its size and its lag against the wave going in.</p>
+  <p data-pid="9d05e4">From here on, the <i>return share</i> is the returning wave over the wave sent in, and the <i>through share</i> the wave out the far side over the wave sent in. Each is a size and a lag: a turn and a stretch, as 20j4 wrote them. The analyser plots the size in decibels, twenty times the log as for any voltage share (17elec21), against frequency.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s aerial at 900 MHz">
+\text{return share size } 0.1 @@ 
+20\log_{10} 0.1 = -20 \text{ dB} @@ a voltage share
+\htmlClass{new}{\text{power sent back } 0.1^2 = 1\%} @@ ninety-nine per cent goes in
+  </pre>
+  <p data-pid="9a33cc">The lag of the through share grows with frequency, by a whole turn for each wavelength of delay in the part. So its slope against frequency gives the delay through the filter.</p>
+  <pre class="lines" data-k="ember" data-label="this page: delay from two lags">
+\text{lag} = 2\pi f \tau @@ τ the delay
+\tau = \tfrac{\Delta\,\text{lag}}{2\pi\,\Delta f} @@ 
+\htmlClass{new}{\tfrac{0.6\pi}{2\pi \times 10^{7}} = 30 \text{ ns}} @@ lag grew 0.6π over 10 MHz
+  </pre>
+  <p data-pid="9ad184">Network-analyser technique: <b>a network analyser sweeps its own tone into a part, picks off the waves going in, coming back and coming through with couplers and receivers that read size and lag, and divides: the return share and the through share at each frequency, each a size and a lag; sizes are shown as twenty times their log, and the slope of the through lag against frequency, over 2π, is the delay.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·meas11.4.1</span><span class="ph understand">understand</span>What does a network analyser divide by what, and how does the way a lag changes with frequency give a delay?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21meas115">
+  <h2 class="sthead"><span class="stno">21meas115</span>Taking Off the Analyser’s Own Errors</h2>
+  <p data-pid="858be4">Before measuring, Sarah screws three known ends onto the cable in turn: a short, an open, and a load that sends nothing back. The analyser’s couplers leak a little of the wave going in straight into the return receiver, and its cables and receivers scale and delay what they carry. From here on, the <i>leak</i> and the <i>scale</i> are those two errors, and the reading for any end is the leak plus the scale times the true return share.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two ends fix two errors, sizes only">
+m = D + T\,\Gamma @@ D leak, T scale, Γ true share
+\text{load, } \Gamma = 0:\ m = 0.03 \Rightarrow D = 0.03 @@ 
+\text{short, } \Gamma = -1:\ m = -0.92 \Rightarrow T = 0.95 @@ 
+\htmlClass{new}{\text{part reads } 0.22:\ \Gamma = \tfrac{0.22 - 0.03}{0.95} = 0.2} @@ 
+  </pre>
+  <p data-pid="d6151c">In truth each error is a size and a lag, and a third error, the analyser’s own port sending back part of what returns, needs the third known end, the open, to fix it. A part with two ends adds a joined-through step and more errors on the far side. All are found again at every frequency of the sweep.</p>
+  <p data-pid="098639">Correction holds only while nothing changes. A test cable bent after the known ends were measured changes its lag; a connector screwed tighter or looser sends back a little more or less; warmth shifts every receiver. So the work is checked with a known part, such as a length of precision line, and the ends are measured again when it drifts.</p>
+  <p data-pid="458ced">Known-end technique: <b>model each reading as the instrument’s leak plus its scale times the true share, with a third term for its own port, all sizes with lags; measure as many known ends as there are terms, a load, a short and an open, at every frequency, solve for the terms, and take them off every later reading; the correction lasts only while cables, connectors and warmth stay as they were, which a known check part confirms.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·meas11.5.1</span><span class="ph understand">understand</span>Why must an analyser measure as many known ends as its model has error terms, and what makes the correction stop holding?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21meas116">
+  <h2 class="sthead"><span class="stno">21meas116</span>Timing the Echo Down a Cable</h2>
+  <p data-pid="66ff0a">Randy’s long aerial cable has gone weak, and he cannot see along it. A reflectometer sends a sharp step of voltage down it and watches the near end on a fast screen. Where the cable changes, at the far end or at a crushed spot, part of the step comes back, as a push in a tube returns from its end (21phys81). The time to the echo is a trip there and back.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s cable">
+v = 0.66 \times 3 \times 10^{8} \approx 2 \times 10^{8} \text{ m/s} @@ plastic-filled cable
+\text{echo after } 150 \text{ ns} @@ 
+\htmlClass{new}{d = \tfrac{v\,t}{2} = \tfrac{2 \times 10^{8} \times 150 \times 10^{-9}}{2} = 15 \text{ m}} @@ there and back
+  </pre>
+  <p data-pid="3c32da">A fast step sees a long cable as a plain resistor of fixed size, its <i>line resistance</i> from here on, 50 Ω for most test cables. At a change to a resistance R, the share returned is (R − Z₀)/(R + Z₀); why is carried with waves at rung 33. An open end returns the whole step, so the trace jumps to twice; a short returns it upside down, so the trace falls to nothing; a crushed spot, of lower resistance, gives a small dip.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the height read as a return share">
+\Gamma = \tfrac{R - Z_0}{R + Z_0} @@ 
+\text{trace} = (1 + \Gamma) \times \text{step} @@ 
+\text{dip to } 0.9:\ \Gamma = -0.1 \Rightarrow R = Z_0\,\tfrac{1 + \Gamma}{1 - \Gamma} @@ 
+\htmlClass{new}{R = 50 \times \tfrac{0.9}{1.1} \approx 41\ \Omega} @@ crushed
+  </pre>
+  <p data-pid="9e020e">Two errors rule it. The speed must be known for that cable; it is set by measuring a known length first. And a step that takes a time to rise blurs two changes closer than about the speed times that rise time over two: a step rising in a nanosecond resolves about ten centimetres. This is 8meas36’s echo through a wall, done with voltage in a cable; 7phys49’s bridge finds a fault by resistance instead, and works only for faults that conduct.</p>
+  <p data-pid="ca98b1">Echo-timing technique: <b>send a sharp step down a cable and time each echo: the distance is the cable’s speed times the time over two, with the speed found on a known length; the echo’s height gives the return share, (R − Z₀)/(R + Z₀), so up for a higher resistance or an open end and down for a lower one or a short; two changes closer than the speed times the rise time over two blur into one.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·meas11.6.1</span><span class="ph understand">understand</span>How does a reflectometer tell an open end from a short and a crushed spot, and what limits how close two faults can be and still be told apart?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21meas117">
+  <h2 class="sthead"><span class="stno">21meas117</span>Moves to Watch Out For</h2>
+  <p data-pid="ae2e96">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{peak at } 50 \text{ MHz, so a tone at } 50\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a tone at the sweep tone plus the window’s frequency shows there too, unless filtered out (21meas111)
+\text{narrower window, same sweep time}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a narrow window needs a sweep k S / B² long, or peaks read low and smeared (21meas112)
+\text{reading } -107 \text{ on a } -110 \text{ floor, so } -107\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the noise adds its power: take it off in powers, the tone is −110 (21meas113)
+\text{a new peak, so the signal has it}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; add ten decibels of pad: a false tone made by the mixer falls, a real one stays (21meas113)
+\text{return share size } 0.1, \text{ so } 10\% \text{ of the power}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; power goes as the square: one per cent (21meas114)
+\text{calibrated, then the cable moved}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the correction holds only while the cables stay as measured; check with a known part (21meas115)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·meas11.7.1</span><span class="ph understand">understand</span>Which move above trusts a peak that the instrument itself may have made, and what step tells a real tone from a false one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">21·meas11.8.1</span><span class="tagq">do</span>Choose a span and two tones a little apart, and work out the window width that separates them, the least sweep time it needs, and the noise floor it gives for an analyser of a chosen extra noise.</div>
+  <div class="chq"><span class="chid">21·meas11.8.2</span><span class="tagq">make</span>Make up a leak and a scale, work out what a short, a load and a part of your choosing would read, then recover the part’s true share from those readings alone.</div>
+  <div class="chq"><span class="chid">21·meas11.8.3</span><span class="tagq">converse</span>A part that sends nothing back at any frequency gives no echo in a reflectometer. Decide whether a cable with no echo along it must pass every frequency equally well, and give a reason.</div>
+  <div class="chq"><span class="chid">21·meas11.8.4</span><span class="tagq">edge</span>Say what an analyser shows as its window is narrowed toward nothing, what a reflectometer shows at the end of a cable joined to a load equal to its line resistance, and what a return share of one means.</div>
+  <div class="chq"><span class="chid">21·meas11.8.5</span><span class="tagq">open</span>Every warm part makes noise, and cooling the input lowers it. Say what else would set a limit on the faintest tone an analyser could ever see, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r21meas10.html">← 21·meas10 · how cold is nearly absolute zero?</a><a href="r21meas12.html">21·meas12 · how does a lab tell what is in a mixture? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="4dc83b">The instrument of footing 1 is a <b>swept-tuned spectrum analyzer</b> of the <b>superheterodyne</b> kind; the sweep tone is the <b>local oscillator</b>, the window the <b>intermediate frequency</b> (IF) filter, its width the <b>resolution bandwidth</b> (RBW), the second answer the <b>image frequency</b>, and the filter before the mixer the <b>preselector</b>; the scale in decibels against a milliwatt is <b>dBm</b>, and the smoothing after the detector the <b>video bandwidth</b>. The kind that computes every frequency at once is an <b>FFT analyzer</b>. The warm noise is <b>thermal noise</b> or <b>Johnson-Nyquist noise</b>, kTB, about <b>−174 dBm/Hz</b>; the floor is the <b>displayed average noise level</b> (DANL), the analyser’s extra its <b>noise figure</b>, the pad the <b>input attenuator</b>, the false tones <b>intermodulation</b> and <b>harmonic distortion</b> products, and the range between floor and overload the <b>dynamic range</b>. The second instrument is a <b>vector network analyzer</b> (VNA), its couplers <b>directional couplers</b>; the return and through shares are the <b>S-parameters</b> S<sub>11</sub> and S<sub>21</sub>, the return share in decibels with its sign changed the <b>return loss</b>, and the delay from the lag’s slope the <b>group delay</b>. The leak is the <b>directivity</b> error, the scale the <b>reflection tracking</b>, the third term the <b>source match</b>; the known ends make <b>SOLT calibration</b> (short, open, load, thru), with twelve terms for two ports, and the check part is a <b>verification kit</b> or <b>airline</b>. The third instrument is a <b>time-domain reflectometer</b> (TDR); the line resistance is the <b>characteristic impedance</b> Z₀, the return share the <b>reflection coefficient</b> Γ, and the cable’s speed as a share of light’s its <b>velocity factor</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="700091">Edwin Armstrong devised the superheterodyne receiver in 1918, on which the swept analyser is built. John B. Johnson measured the noise of warm resistors and Harry Nyquist explained it, both at Bell Laboratories in 1928. Swept spectrum analysers became bench instruments in the 1960s, and vector network analysers with computer correction of their errors in the 1970s. Timing pulse echoes to find faults on long power and telephone lines was in use by the 1930s, and fast sampling TDR instruments came in the 1960s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

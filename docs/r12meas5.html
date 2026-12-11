@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12·meas5 · How Does a Meter Count Water and Gas?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r12meas4.html">← 12·meas4 how do you measure a force or a twist?</a><a href="r12meas6.html">next: 12·meas6 how do you test insulation, earthing and parts? →</a></p>
+  <div class="tags"><span class="tag vcls">flow and level</span><span class="tag meas">12·meas5 · measuring instruments</span></div>
+  <h1>How Does a Meter Count Water and Gas?</h1>
+  <p data-pid="f5c007">How does a meter count water and gas? Every house has one meter for each, and a city has thousands more on its mains, each turning a flow nobody can see into numbers on a dial that someone is billed for. This page counts water by filling and emptying a chamber, reads a main from a spinning rotor, counts gas with flexible bags that fill in turn and corrects it by the gas law, tests a meter against a tank, and reads the dials into a bill, using the gear ratios of rung 5 and the shares of 8meas.</p>
+  <p class="gesture" data-pid="f49365">Either trap the fluid in a pocket of known size and count the pockets, or let it spin a rotor and count the turns. Then find where the count slips, usually at the smallest flows, test the meter at the flows it will meet, and keep the units straight from dial to bill.</p>
+</header>
+
+<section class="class step" data-step="12meas51">
+  <h2 class="sthead"><span class="stno">12meas51</span>A Chamber Filled and Emptied, Counted</h2>
+  <p data-pid="001592">Randy’s house water meter holds a small round chamber with a piston inside that rolls round it, pushed by the water. Each turn, the piston takes in a pocket of water on one side and pushes it out on the other: 25 mL a turn, so 40 turns make a litre. A magnet on the piston turns a matching magnet behind a sealed window, and that turns the dials, which stay dry.</p>
+  <p data-pid="b4d57b">From here on, a <i>pocket meter</i> is a meter that traps the fluid in pockets of fixed size and counts them. Its dials are worked by gears. The litre hand must turn once for each 40 turns of the piston, so two pairs of gears on shared shafts give 1/40 by multiplying their fractions (5mech3).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s gear train">
+\tfrac{10}{50} \times \tfrac{10}{80} = \tfrac{1}{5} \times \tfrac{1}{8} = \tfrac{1}{40} @@ piston to the litre hand
+\text{then } \tfrac{1}{10} \text{ for each further dial} @@ 10 L, 100 L, a cubic metre
+\htmlClass{new}{40 \text{ turns} \to 1 \text{ L}} @@ 
+  </pre>
+  <p data-pid="720f26">The piston cannot touch its chamber everywhere, or it would jam, so a little water slips through the gap without turning it. That slip is about the same each hour, whatever the flow. Say it is 0.2 L an hour.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the slip as a share">
+1000 \text{ L an hour}: \tfrac{0.2}{1000} = 0.02\% @@ a shower: nothing
+10 \text{ L an hour}: \tfrac{0.2}{10} = 2\% @@ a running cistern
+\htmlClass{new}{1 \text{ L an hour}: \tfrac{0.2}{1} = 20\%} @@ a dripping tap, read a fifth low
+  </pre>
+  <p data-pid="188c69">Below some smallest flow the piston does not turn at all, and the meter reads nothing. Pocket technique: <b>a pocket meter counts the fluid as the size of its pocket times the number of pockets, and its gears turn that count into dials; the slip through its gaps is about steady, so it is a large share of a small flow and a tiny share of a large one, and the meter reads low at the smallest flows and not at all below its starting flow.</b> Wear widens the gaps, so an old meter reads lower.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·meas5.1.1</span><span class="ph understand">understand</span>How does a meter that traps fluid in pockets count a flow, and why is its error largest at the smallest flows?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12meas52">
+  <h2 class="sthead"><span class="stno">12meas52</span>A Rotor Spun by the Stream</h2>
+  <p data-pid="24b52c">Mike looks after a city water main a tenth of a metre across. No pocket meter could pass so much water, so the main has a rotor with curved blades set along the pipe, turned by the flow as a windmill is by the wind. A magnet on the rotor sends one pulse for every 10 L to his counter.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s counter">
+600 \text{ pulses in } 15 \text{ minutes} @@ 
+600 \times 10 = 6000 \text{ L in a quarter hour} @@ 
+\htmlClass{new}{6000 \times 4 = 24\,000 \text{ L} = 24 \text{ m}^3 \text{ an hour}} @@ 
+  </pre>
+  <p data-pid="af9e30">From here on, a <i>rotor meter</i> is a meter whose rotor turns at a speed in step with the flow, and its <i>pulse size</i> is the volume for each pulse it sends. The rotor is in step only over its working range. At small flows the drag of its bearings holds it back, and it reads low; a bend just before the meter swirls the water, which spins the rotor too fast or too slow, so the meter is set in a straight run of pipe, many times its width long. House meters of this kind turn a wheel of paddles struck by several jets from round its rim, so that the pushes on its bearing balance.</p>
+  <p data-pid="77d2a1">A school takes both large flows at the bell and tiny ones at night. Its meter is two meters in one body: a rotor meter for the large flows, and a small pocket meter in a side passage. A valve keeps the large one shut while the flow is small, so every drop passes the small one, and opens it when the flow rises.</p>
+  <p data-pid="2548fb">Rotor technique: <b>a rotor meter counts pulses, and the volume is the number of pulses times the pulse size; it reads true only between its smallest and largest flows, low below them, so it needs a straight run of pipe ahead of it and, where flows are sometimes tiny, a small pocket meter beside it that takes those.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·meas5.2.1</span><span class="ph understand">understand</span>How does a meter with a spinning rotor turn pulses into a volume, and what makes it read low or wrong?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12meas53">
+  <h2 class="sthead"><span class="stno">12meas53</span>Bags That Fill in Turn</h2>
+  <p data-pid="bc5147">Jean’s gas meter has two chambers, each split in two by a flexible sheet, so four spaces in all. Small sliding valves let gas into one space while the space on the other side of its sheet empties to the outlet; the sheet moves across, and then the valves swap. Levers from the two sheets turn a small crank, which works the valves and the dials, so each turn of the crank passes the four spaces’ worth of gas: about 1.2 L in a common house meter.</p>
+  <p data-pid="a2f239">From here on, a <i>bag meter</i> is a pocket meter for gas whose pockets are spaces closed by flexible sheets. Unlike water, gas changes its volume with its temperature and pressure (9chem3), so one cubic metre through the meter is not always the same amount of gas. Bills count gas at a standard temperature, 15 °C, which is 288 K (9chem2).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s meter outside in winter">
+\text{gas at } 5\,^{\circ}\text{C} = 278 \text{ K} @@ 
+1 \text{ m}^3 \times \tfrac{288}{278} \approx 1.036 \text{ m}^3 @@ the volume at 15 °C
+\htmlClass{new}{\text{read } 3.6\% \text{ low on the amount}} @@ cold gas fills less space
+  </pre>
+  <p data-pid="3f2594">Some bag meters carry a strip of two metals that bends as the temperature changes and shortens or lengthens the sheets’ stroke, so the dials count gas as if it were at 15 °C. Where they do not, the supplier multiplies by a fixed factor that allows for the usual temperature and for the small pressure the gas is kept at above the open air. The sheets also stiffen with age, so a bag meter, like a pocket meter, is tested again after some years.</p>
+  <p data-pid="23d142">Bag technique: <b>a bag meter passes a fixed volume of gas at each turn of its crank, through spaces closed by flexible sheets and switched by sliding valves; since gas fills more space warm than cold, the volume it counts is turned into an amount at a standard temperature and pressure, either by the meter itself or by a factor on the bill.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·meas5.3.1</span><span class="ph understand">understand</span>How does a gas meter with flexible sheets count a volume, and why must that volume be corrected before it can be billed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12meas54">
+  <h2 class="sthead"><span class="stno">12meas54</span>Testing a Meter Against a Tank</h2>
+  <p data-pid="2f5448">Terry tests house water meters before they are fitted. He runs water through each at a steady flow into a tank marked in litres, stops it, and compares what the meter counted with what the tank holds. The rules for house water meters name four flows: the smallest, a change-over flow 1.6 times it, the usual flow, and the largest, 1.25 times the usual. Between the smallest and the change-over the meter may be off by 5% of the true volume, and from there to the largest by 2%.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one meter, usual flow 2.5 cubic metres an hour">
+\text{smallest} = \tfrac{2.5}{160} \approx 0.016 \text{ m}^3 \text{ an hour} @@ a meter rated 160 to 1
+\text{change-over} = 1.6 \times 0.016 \approx 0.025 @@ that is 25 L an hour
+\text{largest} = 1.25 \times 2.5 \approx 3.1 @@ 
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s three runs">
+\text{smallest: } \tfrac{9.62 - 10}{10} = -3.8\% @@ within 5%
+\text{change-over: } \tfrac{9.85 - 10}{10} = -1.5\% @@ within 2%
+\text{usual: } \tfrac{100.6 - 100}{100} = +0.6\% @@ within 2%
+\htmlClass{new}{0.05(-3.8) + 0.15(-1.5) + 0.8(0.6) \approx +0.07\%} @@ weighted by a house’s share of water at each
+  </pre>
+  <p data-pid="de5c95">From here on, a meter’s <i>error</i> is what it counted less the true volume, as a share of the true volume (8meas1). The error over a year is each flow’s error weighted by the share of the year’s water that passes at that flow, so a meter can pass every test and still read low in a house with many small flows. In service, air left in the pipes after a repair pushes through the meter and is counted as water, so it reads high for a while.</p>
+  <p data-pid="66df5c">Meter-test technique: <b>run a known volume through the meter at each named flow, from the smallest to the largest, and take its error as what it counted less the true volume over the true volume; each must lie within its band, 5% at the smallest flows and 2% above the change-over, and the year’s error is the errors weighted by the shares of water at each flow.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·meas5.4.1</span><span class="ph understand">understand</span>How is a water meter tested at different flows, and why can a meter that passes every test still read low over a year?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12meas55">
+  <h2 class="sthead"><span class="stno">12meas55</span>From the Dials to the Bill</h2>
+  <p data-pid="b4ca76">Claire reads her own gas meter. Its older dials are small clocks, each turning one tenth as fast as the one to its right, and since each gear turns the next the other way (5mech1), neighbouring dials run in opposite senses. She reads each dial as the digit its pointer has last passed, in the sense it turns. A pointer that seems to sit exactly on a digit has passed it only if the dial to its right has passed 0.</p>
+  <p data-pid="afdedc">Her newer meter has a row of number drums that roll over from 99 999 back to 00 000. Last time it read 99 993, and now it reads 00 041. A meter of this kind counts in cubic metres; to bill gas as energy, the supplier multiplies by the fixed factor of the last footing, 1.02264 in Britain, and by the energy in each cubic metre, about 39.5 MJ, which it measures and states on the bill. Each kilowatt hour is 3.6 MJ.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s bill">
+100\,000 + 41 - 99\,993 = 48 \text{ m}^3 @@ the drums rolled over
+48 \times 1.02264 \approx 49.09 @@ at standard conditions
+49.09 \times 39.5 \approx 1939 \text{ MJ} @@ 
+\htmlClass{new}{\tfrac{1939}{3.6} \approx 539 \text{ kWh}} @@ times the price, plus a daily charge
+  </pre>
+  <p data-pid="40a0f0">When nobody reads the meter, the supplier bills an estimate, for example the same use a day as at the same season last year, times the days. The next true reading puts it right: the whole use between two true readings is billed, less what the estimates already billed. A meter that sends its readings by radio removes the estimate but not the count, which is still the meter’s own.</p>
+  <p data-pid="4168e0">Billing technique: <b>read each dial as the digit its pointer last passed in its own sense of turning, checking the next smaller dial when a pointer sits on a digit; take the use as the new reading less the old, adding the drums’ full count if they rolled over; and, for gas, turn cubic metres into energy by the correction factor, the energy in each cubic metre, and 3.6 MJ to the kilowatt hour.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·meas5.5.1</span><span class="ph understand">understand</span>How are a meter’s dials read into a use, and how is a gas meter’s volume turned into the energy on the bill?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12meas56">
+  <h2 class="sthead"><span class="stno">12meas56</span>Moves to Watch Out For</h2>
+  <p data-pid="9667ad">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a dripping tap: the meter counts it all}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the slip is steady, so it is a large share of a small flow (12meas51)
+\text{a rotor meter right after a bend}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the swirl spins the rotor wrong; give it a straight run (12meas52)
+\text{one cubic metre of gas is one amount}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; cold gas fills less space; correct to a standard temperature (12meas53)
+\text{passed every test, so true all year}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; weight each flow’s error by its share of the water (12meas54)
+00\,041 - 99\,993 = -99\,952\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the drums rolled over: add their full count first (12meas55)
+\text{every dial read clockwise}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; neighbouring dials turn opposite ways; follow each one’s own sense (12meas55)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·meas5.6.1</span><span class="ph understand">understand</span>Which move above trusts a meter at the smallest flows, and what about its working makes that wrong?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">12·meas5.7.1</span><span class="tagq">do</span>Choose a pocket meter’s pocket size and design a gear train of your own that turns its count into a dial reading one litre for each turn, saying how many gear pairs you need.</div>
+  <div class="chq"><span class="chid">12·meas5.7.2</span><span class="tagq">make</span>Make a year of household water use at several flows, invent a meter’s errors at each, and find the error over the year; then say which flow you would most want to improve.</div>
+  <div class="chq"><span class="chid">12·meas5.7.3</span><span class="tagq">converse</span>A meter that reads low at small flows reads low over the year. Decide whether a meter that reads low over the year must read low at small flows, and give a reason.</div>
+  <div class="chq"><span class="chid">12·meas5.7.4</span><span class="tagq">edge</span>Say what a pocket meter’s error becomes as the flow falls toward its slip, and what a gas bill would show if the correction for temperature were left out in a cold and a hot climate.</div>
+  <div class="chq"><span class="chid">12·meas5.7.5</span><span class="tagq">open</span>A meter counts what passes through it, but a city also loses water from its mains before any meter. Try to find a way of telling, from meter readings alone, how much a city’s pipes lose, and say what would make your answer uncertain.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r12meas4.html">← 12·meas4 · how do you measure a force or a twist?</a><a href="r12meas6.html">12·meas6 · how do you test insulation, earthing and parts? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="763768">A pocket meter is a <b>positive displacement meter</b>; Randy’s rolling piston is an <b>oscillating</b> or <b>rotary piston meter</b>, and another common kind is the <b>nutating disc meter</b>. The magnets that carry the count through the window are a <b>magnetic drive</b>, and the dials the <b>register</b>. The slip is <b>slippage</b>, and the smallest flow that turns it the <b>starting flow</b>. A rotor meter is a <b>velocity</b> or <b>inferential meter</b>; the city’s kind with a rotor along the pipe is a <b>Woltmann meter</b>, the house kind struck by jets a <b>multi-jet meter</b>, and the pulse size the meter’s <b>pulse value</b> or, inverted, its <b>K-factor</b>. Two meters in one body are a <b>combination meter</b>. A bag meter is a <b>diaphragm gas meter</b>, its volume per turn the <b>cyclic volume</b>, its bending strip a <b>temperature-compensating</b> device, and the fixed factor the <b>volume correction factor</b>. The four flows are Q₁ (<b>minimum</b>), Q₂ (<b>transitional</b>), Q₃ (<b>permanent</b>) and Q₄ (<b>overload flow rate</b>), the ratio Q₃ over Q₁ is <b>R</b>, and the bands are <b>maximum permissible errors</b>, as in the international recommendation OIML R 49. The energy in each cubic metre is the gas’s <b>calorific value</b>. Clock dials are a <b>dial register</b>, drums a <b>cyclometer register</b>, and meters read by radio <b>automatic meter reading</b> or <b>smart meters</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="d56e0a">Samuel Clegg built a gas meter that measured gas by a drum turning in water around 1815. Dry gas meters with flexible sheets followed in the 1840s, and are credited to Thomas Glover. Reinhard Woltmann described a vaned rotor for measuring the flow of rivers in 1790, the ancestor of the meters on city mains. The four named flows and their error bands were set out by the International Organization of Legal Metrology in its recommendation for water meters.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>15·meas3 · How Is a Sensor Calibrated and Its Drift Caught?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r15rail2.html">← 15·rail2 how do you know the track is true?</a><a href="r15concl.html">next: 15·∎ conclusion →</a></p>
+  <div class="tags"><span class="tag vcls">foundations of measurement</span><span class="tag meas">15·meas3 · measuring instruments</span></div>
+  <h1>How Is a Sensor Calibrated and Its Drift Caught?</h1>
+  <p data-pid="501f9c">How is a sensor calibrated and its drift caught? 8meas22 checked a meter against a balance and kept a table of corrections, and 8meas26 sent a reading down a wire as a current between a zero and a span. This page does the work a calibration bench does on any sensor, at any scale: it sets the zero and the span, draws the curve of a sensor that is not straight and reads it backwards, says how straight a straight one is and how far up and down disagree, decides how long a sensor may run before it is checked again, and catches a fault between checks with a standard that is measured every day.</p>
+  <p class="gesture" data-pid="b4d6f4">A sensor is a function from the true value to a reading. Calibrating finds that function at a few points against a better reference, adjusts it toward the line it should be, and keeps what is left as a curve or a correction. Then time is a second input: the function drifts, so bound how fast, and look often enough with a known standard that a drift is caught before it matters.</p>
+</header>
+
+<section class="class step" data-step="15meas31">
+  <h2 class="sthead"><span class="stno">15meas31</span>Zero and Span</h2>
+  <p data-pid="43fb4c">Jean’s pressure sensor on a water main should send 4 mA at no pressure and 20 mA at 10 bar, as 8meas26’s loop did. She takes it to the bench, opens it to the air, and joins it to a reference whose own error is a small fraction of what she must find. It reads 4.20 mA at no pressure and 19.80 mA at 10 bar.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the sensor as found">
+\text{should: } I = 4 + 1.6\,p @@ mA, p in bar
+\text{slope found: } \tfrac{19.80 - 4.20}{10} = 1.56 @@ (13a1)
+\text{found: } I = 4.20 + 1.56\,p @@ raised and too flat
+  </pre>
+  <p data-pid="351528">From here on, the <i>zero</i> is the reading at the bottom of the range, and the <i>span</i> is the change in reading from bottom to top. A zero error lifts the whole line by the same amount; a span error tilts it about its bottom end. The sensor has two adjusters, one for each.</p>
+  <p data-pid="75113b">Jean sets no pressure and turns the zero adjuster until it reads 4.00. Then she sets 10 bar and turns the span adjuster until it reads 20.00. On this sensor, as on many, the span adjuster moves the zero a little too, so she goes back to no pressure, sets the zero again, then the span again, until both hold together.</p>
+  <pre class="lines" data-k="ember" data-label="this page: zero, then span, then again">
+\text{zero: } 4.20 \to 4.00 @@ lowers the line
+\text{span: } 19.80 \to 20.00 @@ tilts it, moves zero to 4.03
+\htmlClass{new}{\text{repeat: } 4.00,\ 20.00} @@ both hold
+  </pre>
+  <p data-pid="bee505">Zero-and-span technique: <b>calibrate a sensor that should be straight by applying a known bottom value and adjusting the zero, then a known top value and adjusting the span, repeating until neither moves the other; record the readings before adjusting, as found, and after, as left, against a reference several times better than the allowance.</b> Two points fix a line (13k1), but only two points are checked; the next footings look between them.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·meas3.1.1</span><span class="ph understand">understand</span>What does a zero error do to a sensor’s line, what does a span error do, and why are zero and span set more than once?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15meas32">
+  <h2 class="sthead"><span class="stno">15meas32</span>A Curve Read Backwards</h2>
+  <p data-pid="e104fa">Some sensors are not meant to be straight. Terry’s temperature sensor is a small bead whose resistance falls steeply when it is cold and slowly when it is warm. He calibrates it in a stirred water bath beside a reference thermometer, at five temperatures, and draws the points as a curve.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>bath, degrees</th><th>0</th><th>25</th><th>50</th><th>75</th><th>100</th></tr>
+    <tr><th>bead, kΩ</th><td>33.6</td><td>10.0</td><td>3.6</td><td>1.5</td><td>0.7</td></tr>
+  </table></div>
+  <p data-pid="8fd6fe">From here on, the <i>calibration curve</i> is the graph of a sensor’s reading against the true value, found at points like these. In use the sensor gives a reading and the curve is run backwards, from reading to temperature (9d3). The bead reads 6.0 kΩ. Between 25 and 50 degrees, a straight chord through the two points gives:</p>
+  <pre class="lines" data-k="ember" data-label="this page: the chord between two points">
+\tfrac{10.0 - 6.0}{10.0 - 3.6} = \tfrac{4}{6.4} \approx 0.63 @@ share of the way
+25 + 0.63 \cdot 25 \approx 40.6 @@ degrees, by the chord
+\htmlClass{new}{6.0\ \text{k}\Omega \text{ is about } 37} @@ the curve bends
+  </pre>
+  <p data-pid="534b5f">The chord misses by over three degrees because the curve bends between the points (14g1). So Terry either takes more points where it bends most, or fits a formula of the right shape through all of them and runs that backwards. The formula used for such beads needs logarithms, which come at rung 17.</p>
+  <p data-pid="7b3c66">Curve technique: <b>calibrate a sensor that is not straight by finding its reading at enough true values to show its bend, fitting a curve of the right shape through them, and reading the curve backwards from reading to true value; a straight chord between points is safe only where the curve hardly bends.</b> 8meas22’s table of corrections is the same idea for a sensor that is nearly straight.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·meas3.2.1</span><span class="ph understand">understand</span>How is a calibration curve used to turn a reading into a true value, and why can a straight chord between two calibration points be wrong?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15meas33">
+  <h2 class="sthead"><span class="stno">15meas33</span>How Straight Is Straight</h2>
+  <p data-pid="69fe28">After Jean’s zero and span, the sensor reads right at both ends. She checks it at five points going up, then the same five coming down, and writes each error as a share of the span.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>pressure, % of range</th><th>0</th><th>25</th><th>50</th><th>75</th><th>100</th></tr>
+    <tr><th>error going up, % of span</th><td>0.00</td><td>+0.10</td><td>+0.15</td><td>+0.10</td><td>0.00</td></tr>
+    <tr><th>error coming down, % of span</th><td>+0.02</td><td>+0.16</td><td>+0.22</td><td>+0.15</td><td>0.00</td></tr>
+  </table></div>
+  <p data-pid="f05da6">From here on, the <i>straightness error</i> is the greatest departure of the sensor’s points from a chosen straight line. Measured from the line through the two end points, it is 0.15% going up. Measured from 13stat2’s best line through all the points, it is about half that, since the best line splits the bow above and below. A maker’s sheet should say which line it means.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two straightness numbers">
+\text{end-point line: } 0.15\% @@ the bow at the middle
+\text{best line: about } \pm 0.08\% @@ the bow split
+\htmlClass{new}{\text{up and down at middle: } 0.07\%} @@ the lag
+  </pre>
+  <p data-pid="1bd180">The down readings sit above the up readings: the sensor’s spring and seals lag behind a change and keep a little of where they were. From here on, the <i>lag</i> is the greatest gap between up and down readings at the same true value. It is found only by checking both ways, and no adjustment of zero or span removes it.</p>
+  <p data-pid="ee985e">Straightness technique: <b>check a sensor at several points across its range, both rising and falling; its straightness error is the greatest departure from a stated straight line, the end-point line or the best line, and its lag is the greatest gap between rising and falling readings at one value; both are stated as shares of the span.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·meas3.3.1</span><span class="ph understand">understand</span>How is a sensor’s departure from a straight line measured, why does the choice of line matter, and what does checking both up and down add?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15meas34">
+  <h2 class="sthead"><span class="stno">15meas34</span>Drift, and How Long Between Checks</h2>
+  <p data-pid="ac70ae">Jean has calibrated the same sensor each year for four years. Each time, before adjusting, she wrote down its error at the middle of the range, as found. Each time she set it back to near zero, as left.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>year</th><th>1</th><th>2</th><th>3</th><th>4</th></tr>
+    <tr><th>as left, % of span</th><td>0.00</td><td>+0.01</td><td>0.00</td><td>+0.02</td></tr>
+    <tr><th>a year on, as found</th><td>+0.04</td><td>+0.07</td><td>+0.05</td><td>+0.08</td></tr>
+  </table></div>
+  <p data-pid="1192ac">From here on, <i>drift</i> is the change in a sensor’s error with time while nothing is adjusted. Here the greatest drift in a year is 0.06% of span. If the sensor’s drift never runs faster than that, 14c2 bounds the change after any time by that rate times the time. The allowance is 0.25% of span, and the as-left error can be up to 0.05%.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the longest safe gap">
+0.05 + 0.06\,T \le 0.25 @@ as left, plus drift
+T \le \tfrac{0.20}{0.06} \approx 3.3 @@ years
+\htmlClass{new}{\text{check every three years}} @@ with room to spare
+  </pre>
+  <p data-pid="46e625">The bound is only as good as the past is a guide. So the gap is reset by results: if the sensor is found inside its allowance time after time, the gap may be lengthened a step; if it is ever found outside, the gap is shortened, and every reading since the last good check is in doubt and is reviewed.</p>
+  <p data-pid="eb0ecf">Drift technique: <b>record each calibration’s error as found, before adjustment, and as left, after it; take the fastest drift seen as a bound on the rate, and set the gap between calibrations so that the as-left error plus rate times gap stays inside the allowance; lengthen the gap after repeated good results and shorten it after any result outside.</b> Without the as-found record, the drift is thrown away at each adjustment and cannot be seen.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·meas3.4.1</span><span class="ph understand">understand</span>Why is a sensor’s error recorded before it is adjusted, and how does a bound on the drift rate set the time between calibrations?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15meas35">
+  <h2 class="sthead"><span class="stno">15meas35</span>A Standard Checked Every Day</h2>
+  <p data-pid="fe2c22">Claire’s workshop balance is calibrated once a year. But a balance can be knocked, or a draught can settle on it, on any day. So each morning, before weighing anything, she sets on it the same 200 g steel weight, kept in a box beside it and never used for anything else, and writes down the reading.</p>
+  <p data-pid="b0b3d0">From here on, a <i>check standard</i> is a steady object, of known and unchanging size, measured on the instrument at short intervals between calibrations to show that nothing has moved. It need not be the most exact standard; it must be stable, kept apart, and never adjusted to match.</p>
+  <pre class="lines" data-k="ember" data-label="this page: her morning checks">
+\text{first 20 days: mean } 200.002\ \text{g} @@ spread 0.001 g
+\text{limits: } 200.002 \pm 0.003 @@ three spreads (15stat23)
+\htmlClass{new}{\text{day 31: } 200.007 \Rightarrow \text{stop}} @@ outside
+  </pre>
+  <p data-pid="b58519">She charts each morning’s reading against the limits and uses 15stat23’s run rules, so a slow creep shows before any single reading leaves the limits. On day 31 she stops, does not weigh, and has the balance checked. Everything weighed since day 30’s good check is in doubt, and only that: a daily check shrinks the stretch of doubt from a year to a day.</p>
+  <p data-pid="ee16d2">Check-standard technique: <b>between calibrations, measure a stable object kept for the purpose at short regular intervals, chart its readings against limits set from its own early record, and stop using the instrument when a reading or a run breaks the rules; the readings in doubt are only those since the last good check.</b> A check standard catches a change; finding its cause and setting it right is a calibration.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·meas3.5.1</span><span class="ph understand">understand</span>What does a check standard measured between calibrations catch, and why does checking often shrink the number of readings in doubt?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15meas36">
+  <h2 class="sthead"><span class="stno">15meas36</span>Moves to Watch Out For</h2>
+  <p data-pid="4c07cc">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{set span, then zero, once}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the adjusters move each other; zero, span, and repeat until both hold (15meas31)
+\text{adjust first, then write it down}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the as-found error is the drift; record it before adjusting (15meas34)
+\text{join calibration points by chords}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; safe only where the curve hardly bends; take more points or fit a curve (15meas32)
+\text{check only going up}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the lag between rising and falling shows only both ways (15meas33)
+\text{in tolerance today, so keep the gap}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; set the gap from the drift bound and reset it by results (15meas34)
+\text{adjust the balance to the check weight}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a check standard catches change; never adjust to it (15meas35)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·meas3.6.1</span><span class="ph understand">understand</span>Which move above throws away the record that shows drift, and why is that record lost once the sensor has been adjusted?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">15·meas3.7.1</span><span class="tagq">do</span>Take a kitchen or bathroom scale and weigh the same sealed packet every day for two weeks, at the same place. Chart the readings and say whether the scale drifted.</div>
+  <div class="chq"><span class="chid">15·meas3.7.2</span><span class="tagq">make</span>Design a calibration record sheet for a sensor of your choice: which points, in which order, what is written as found and as left, and what result would shorten the gap between checks.</div>
+  <div class="chq"><span class="chid">15·meas3.7.3</span><span class="tagq">converse</span>A sensor with no lag reads the same rising and falling. Decide whether a sensor that reads the same rising and falling at every checked point must be perfectly straight, and give a reason.</div>
+  <div class="chq"><span class="chid">15·meas3.7.4</span><span class="tagq">edge</span>Say what the drift technique gives when the drift seen so far is zero, and what a check standard can tell you when the check standard itself has changed.</div>
+  <div class="chq"><span class="chid">15·meas3.7.5</span><span class="tagq">open</span>A drift bound comes from the past. Say how you would decide, for a new kind of sensor with no history, how long to run it before its first check, and what would make you change your mind.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r15rail2.html">← 15·rail2 · how do you know the track is true?</a><a href="r15concl.html">15·∎ · conclusion →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="a47c97">Setting the two ends is <b>zero and span adjustment</b>, or <b>two-point calibration</b>; the errors are <b>offset error</b> (or zero error) and <b>gain error</b> (or span error), and the before and after records are <b>as-found</b> and <b>as-left</b> data. A reference several times better than the allowance meets a <b>test accuracy ratio</b> or <b>test uncertainty ratio</b>, commonly four to one, and an unbroken chain of such references back to the units is <b>metrological traceability</b>. The curve is a <b>calibration curve</b>, the chord method <b>linear interpolation</b>, and the bead a <b>thermistor</b>, whose usual fitted formula is the <b>Steinhart-Hart equation</b>. The straightness error is <b>nonlinearity</b> or <b>linearity error</b>, as <b>terminal-based</b> (end-point) or <b>independent</b> (best-fit) <b>linearity</b>; the lag is <b>hysteresis</b>. Drift is <b>instrument drift</b> or <b>long-term stability</b>, and the gap the <b>calibration interval</b> or recalibration interval; adjusting it by results is described in guidance such as ILAC-G24 and OIML D 10. A check standard is also an <b>intermediate check</b> or <b>control standard</b>, and its chart a <b>control chart</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="970d4f">Walter Shewhart introduced control charts at Bell Telephone Laboratories in 1924, and Churchill Eisenhart set out the use of check standards and control charts for measuring processes at the National Bureau of Standards in 1963. John S. Steinhart and Stanley R. Hart published their thermistor formula in 1968. Guidance on choosing and adjusting calibration intervals was issued jointly by ILAC and OIML, as ILAC-G24 and OIML D 10, first in 2007.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

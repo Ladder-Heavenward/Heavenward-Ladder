@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>16·meas9 · How Do You Measure Gravity?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r16meas8.html">← 16·meas8 how does heat move through a material?</a><a href="r16concl.html">next: 16·∎ conclusion →</a></p>
+  <div class="tags"><span class="tag vcls">earth, weather and ocean</span><span class="tag meas">16·meas9 · measuring instruments</span></div>
+  <h1>How Do You Measure Gravity?</h1>
+  <p data-pid="0f5b0f">How do you measure gravity? The pull on each kilogram is about 9.8 newtons everywhere on the Earth, but not exactly: it is less on a hill, more near the poles, a little more over heavy rock and a little less over a hollow or a bed of salt. Those last differences are a few millionths of g or less, and they show what lies underground without digging. 13phys22 showed a swing’s beat goes as the square root of its length over g, 13phys35 found g from a falling mirror counted in light, and 13phys36 balanced an arm on a spring of no length. This page takes those principles into the field: the pendulums swung from place to place for a century, the spring meters that replaced them, the dropping instruments that give g itself, the loop that a survey walks to take out drift and tides, and the corrections that turn readings into a map of buried rock.</p>
+  <p class="gesture" data-pid="bbb150">A gravity reading is a tiny difference on top of a huge number, so every instrument is a way of reading a difference finely: of beats against a clock, of a spring’s balance against a screw, of a mirror’s fall against light. Then the known causes of difference are taken off one by one, the instrument’s drift, the tides, the height, the latitude and the rock between, and what is left is what was looked for.</p>
+</header>
+
+<section class="class step" data-step="16meas91">
+  <h2 class="sthead"><span class="stno">16meas91</span>A Pendulum Carried From Place to Place</h2>
+  <p data-pid="2c2ce0">Jean swings a survey pendulum kept in a sealed brass case. At the base station, where g was known, the pendulum was swung and its beat timed; then it was carried to each field station and swung again. Its length never changed, so by 13phys22 its beat squared is in proportion to one over g, and the ratio of the beats gives the ratio of the g’s. From here on, a <i>milligal</i> is a hundred-thousandth of a metre a second squared, about a millionth of g, and a <i>carried pendulum</i> is one swung at a base and at each station in turn.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the field beat 12 millionths longer">
+\tfrac{g_1}{g_0} = \big(\tfrac{T_0}{T_1}\big)^2 @@ beat squared goes as one over g
+\tfrac{\Delta g}{g} \approx -2\,\tfrac{\Delta T}{T} @@ relative errors through a power (13m8)
+-2 \times 12 \times 10^{-6} \times 9.8126\ \text{m/s}^2 @@ base g 9.8126
+\htmlClass{new}{\Delta g \approx -23.6\ \text{milligals}} @@ the field station pulls less
+  </pre>
+  <p data-pid="32893e">To read a beat to a few parts in ten million, the swings were not timed one by one. The pendulum’s swing was watched against a clock’s ticks, and the observer counted the swings between moments when the two lined up exactly; the closer the beats, the longer between line-ups, so the count read the small difference finely. The case was pumped nearly empty of air, its warmth read so that the length’s growth (9nav2) could be taken off, swings kept small since wider swings take longer, and two pendulums swung opposite ways on one stand so that its sway cancelled. A good survey reached about a milligal.</p>
+  <p data-pid="ead391">A carried pendulum gives only differences. To find g itself, a pendulum was made with two knife edges facing each other on one bar, and a sliding weight moved until its beat was the same hung from either edge. Then it swings like a simple pendulum whose length is the distance between the edges, which can be measured as a length. g is that distance over the beat squared, times a pure number, about 39.48, whose origin is 24phys’s.</p>
+  <p data-pid="027de9">Pendulum technique: <b>carry one pendulum of fixed length between stations and read the share of change in g as minus twice the share of change in its beat, timing the beat against a clock by counting swings between line-ups, in a case nearly empty of air, at a known warmth, with small swings and a stand whose sway is cancelled; for g itself, swing a bar from two facing edges, adjusted to equal beats, and use the distance between the edges as its length.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·meas9.1.1</span><span class="ph understand">understand</span>Why does the share of change in g come out twice the share of change in a carried pendulum’s beat, and what does a pendulum with two facing edges add?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16meas92">
+  <h2 class="sthead"><span class="stno">16meas92</span>A Spring Meter Read by a Screw</h2>
+  <p data-pid="409852">Joy’s survey uses a spring meter: 13phys36’s hinged arm held by a spring of no length, in a box the size of a small drum. The arm is watched against a reading line through an eyepiece, or by a pair of plates whose capacitance (7phys21) changes as it moves. Joy turns a dial that drives a fine screw through gears, which lifts the top of the spring until the arm sits on the line again. The dial’s counter is the reading. From here on, the <i>counter</i> is that reading, in the maker’s units, and the <i>meter’s table</i> turns it into milligals.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a reading through the table">
+\text{counter } 2156.32 @@ the arm back on its line
+2100 \to 2141.95\ \text{mGal},\ \text{then } 1.0213 \text{ a unit} @@ the table’s row
+2141.95 + 56.32 \times 1.0213 \approx 2199.47 @@ mGal, in the meter’s own count
+\text{between two known stations: } 152.30 \text{ read},\ 152.75 \text{ true} @@ a check over a hill
+\htmlClass{new}{\tfrac{152.75}{152.30} \approx 1.0030} @@ a factor on every difference
+  </pre>
+  <p data-pid="09547b">The spring changes length with warmth far more than gravity changes it, so the box is kept at one warmth by a heater on its own battery, which must never run down in the field. The arm is clamped for carrying and unclamped only after the meter is levelled by two bubbles, since a tilt reads as a change in g. The meter reads differences only, and its table can be a little off, so it is checked between two stations whose g is known from footing 3, chosen far apart in height so the difference is large; the ratio of true to read difference is a factor applied to everything.</p>
+  <p data-pid="a25b75">Even unclamped and untouched, the spring slowly lengthens, so the reading creeps by a steady amount each day; a knock can make it jump. Newer meters use a quartz spring held on its line by an electric force, whose size is the reading; they level themselves and read many times a second, averaging out the ground’s shaking. A few laboratory meters float a superconducting ball in a magnetic field and drift so little that they record the tides and the Earth’s slow breathing for years.</p>
+  <p data-pid="42d689">Spring-meter technique: <b>null a no-length spring meter by turning a screw until its arm returns to a line, read the counter, and turn it into milligals through the meter’s table; keep it at one warmth, level it before every reading, clamp it to carry, check its table by a factor between two stations of known g far apart in height, and expect a steady creep that the survey must take out.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·meas9.2.1</span><span class="ph understand">understand</span>How is a spring meter read, and why must its table be checked between two stations whose gravity is already known?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16meas93">
+  <h2 class="sthead"><span class="stno">16meas93</span>A Mirror Dropped in Empty Space</h2>
+  <p data-pid="d538a4">Claire’s instrument gives g itself, as 13phys35 did, and stands on the floor of a quiet building. Inside a pumped-out tube, a mirror shaped like the corner of a cube, which sends light straight back whatever its tilt, falls about twenty centimetres in about a fifth of a second. It does not fall freely in the tube: it rides in a small cart that a motor drives to fall with it, never touching it, so the last traces of air are pushed aside by the cart and the mirror falls alone. Then the cart catches it and lifts it back for the next drop.</p>
+  <p data-pid="12bd0c">The light comes from 8meas43’s laser held on iodine, and the time from an atomic clock checked against navigation satellites. The beam is split: one part bounces off the falling mirror, the other off a second corner mirror below, and the two are joined to count bands. The second mirror hangs from a long, soft spring held by an electric push, so it stays still while the floor shakes; it is the reference the fall is measured from. From here on, the <i>dropping meter</i> is that set of tube, cart, laser, clock and held mirror.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what a microgal asks of the clock">
+g = \tfrac{2h}{t^2} \text{ from rest} @@ or 13phys35’s three counts
+\tfrac{\Delta g}{g} \approx \tfrac{\Delta h}{h} - 2\,\tfrac{\Delta t}{t} @@ relative errors (13m8)
+\tfrac{\Delta t}{t} \le \tfrac12 \times 10^{-9},\ \ t = 0.2\ \text{s} @@ a microgal is a part in a billion
+\htmlClass{new}{\Delta t \le 10^{-10}\ \text{s}} @@ a tenth of a nanosecond
+  </pre>
+  <p data-pid="437fb1">From here on, a <i>microgal</i> is a thousandth of a milligal. Claire runs a hundred drops every hour for a day or two, and the scatter of their means is about a microgal or two. Each result is corrected. The Sun and Moon pull the ground and its g up and down twice a day by up to about two or three hundred microgals, worked out from their places. Air above weighs on the ground and pulls up on the instrument; a hectopascal more lowers g by about a third of a microgal. And g changes with height by about three microgals a centimetre, so the result is carried to a marked height on the floor using a spring meter read at two heights on a stand.</p>
+  <p data-pid="80b71e">Dropping-meter technique: <b>find g itself by dropping a corner mirror in a pumped tube inside a cart that falls with it, counting light bands from a held laser against a fixed corner mirror hung on a soft held spring, timed by an atomic clock to a tenth of a nanosecond; average many drops, take off the tides, the air’s pressure and the height to a marked point, and compare instruments at shared sites.</b> Dropping meters tie the spring meters’ differences to true values.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·meas9.3.1</span><span class="ph understand">understand</span>Why must a dropping meter’s mirror fall inside a cart that falls with it, and which corrections are taken off before its result is reported?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16meas94">
+  <h2 class="sthead"><span class="stno">16meas94</span>A Loop Back to Base</h2>
+  <p data-pid="8c8ae8">Joy’s survey day starts and ends at a base station, a brass mark whose g is known from a dropping meter. She reads the base, then each field station in turn, and comes back to the base at least every few hours. From here on, a <i>loop</i> is such a run from base back to base. Before anything else, each reading has the tide of that moment taken off, worked out from the Sun’s and Moon’s places.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>time</th><th>station</th><th>reading, tide off, mGal</th><th>drift to take off</th><th>difference from base</th></tr>
+    <tr><td>8:00</td><th>base</th><td>2199.47</td><td>0.00</td><td>0.00</td></tr>
+    <tr><td>9:00</td><th>A</th><td>2211.87</td><td>0.02</td><td>+12.38</td></tr>
+    <tr><td>10:00</td><th>B</th><td>2194.57</td><td>0.04</td><td>−4.94</td></tr>
+    <tr><td>11:00</td><th>base</th><td>2199.53</td><td>0.06</td><td>0.00</td></tr>
+  </table></div>
+  <p data-pid="149cac">The base read 0.06 milligals more at the end than at the start; nothing underground moved in three hours, so the meter crept. Taken as steady, it crept 0.02 an hour, and each reading has the creep up to its time taken off. If the creep might have been uneven, 14c2 still bounds the error at any time by the fastest creep times the time from the nearer base reading, which is why loops are kept short. A jump at the base, far off the steady creep, means a knock, and the stations since the last good base reading are read again.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the loop’s numbers">
+\tfrac{2199.53 - 2199.47}{3\ \text{h}} = 0.02\ \text{mGal an hour} @@ the creep, taken as steady
+A:\ 2211.87 - 0.02 - 2199.47 = +12.38 @@ 
+B:\ 2194.57 - 0.04 - 2199.47 = -4.94 @@ 
+\htmlClass{new}{g_A = g_{\text{base}} + 12.38 \times 1.0030} @@ footing 2’s factor
+  </pre>
+  <p data-pid="ecb7ea">Loop technique: <b>begin and end each run at a base of known g, take the tide off every reading, take off the meter’s creep as a steady rate from the base readings, keep loops short so that uneven creep stays small, read again after any jump, and add each station’s corrected difference, times the meter’s factor, to the base’s g.</b> Some stations are read in two loops on different days, and their agreement shows the survey’s real precision.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·meas9.4.1</span><span class="ph understand">understand</span>Why does a gravity survey return to its base station, and how is the meter’s creep taken out of the readings between?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16meas95">
+  <h2 class="sthead"><span class="stno">16meas95</span>From Readings to Buried Rock</h2>
+  <p data-pid="960311">Terry’s survey of a valley must find a hollow in the limestone before a road is built over it. His stations differ in g for reasons he is not looking for, and he takes each off. The Earth is fatter at the equator and spins, so g is larger toward the poles; a standard table gives the expected value at each latitude. A higher station is farther from the Earth’s middle: with g as GM over r squared (16phys2), the slope of g against r is minus twice g over r. And a higher station stands on more rock, which pulls it down.</p>
+  <pre class="lines" data-k="ember" data-label="this page: height, both ways">
+\tfrac{dg}{dr} = -\tfrac{2GM}{r^3} = -\tfrac{2g}{r} @@ 13h1, and g = GM over r squared
+\tfrac{2 \times 9.81}{6\,371\,000} \approx 3.08 \times 10^{-6}\ \text{per s}^2 @@ 0.308 mGal a metre
+0.0419 \times 2.67 \approx 0.112\ \text{mGal a metre} @@ a flat sheet of rock under the station
+\htmlClass{new}{50\ \text{m}:\ +15.4 - 5.6 = +9.8\ \text{mGal}} @@ added for a station 50 m up
+  </pre>
+  <p data-pid="bdf898">Why a flat, wide sheet of rock pulls by the same amount however far below it lies needs rung 28j’s double integrals; the page uses its result, 0.0419 milligals a metre for each gram a cubic centimetre of the rock’s density. Hills and valleys near a station pull it sideways and up, and a further correction from a map of the ground takes them off. From here on, what is left after all these is the <i>leftover</i>: it shows rock heavier or lighter than its surroundings. Over a bed of salt, lighter than rock, or a deep basin of loose sand and clay, it is low; over a dense body of ore or a buried ridge of hard rock, high.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a hollow 3 m across the middle, 10 m down">
+\Delta M \approx \tfrac43 \times 3.14 \times 1.5^3 \times (-2500) @@ the missing mass, in kg
+\approx -35\,300\ \text{kg} @@ a ball’s volume (14bio); π (8phys4)
+\Delta g = \tfrac{G\,\Delta M}{z^2} = \tfrac{6.67 \times 10^{-11} \times (-35\,300)}{100} @@ right above it
+\approx -2.4 \times 10^{-8}\ \text{m/s}^2 = -2.4\ \text{microgals} @@ a small dip
+\htmlClass{new}{\text{half the dip at } 0.77\,z \text{ to each side}} @@ its width gives its depth
+  </pre>
+  <p data-pid="6981b9">Off to one side the pull is weaker and slants, and only its upright part, the depth over the slant distance times the whole pull, is read; the dip falls to half at a sideways distance of about 0.77 times the depth, so a narrow dip means a shallow body and a wide one a deep body. A hollow this small needs stations a few metres apart and readings to a microgal or two; a larger or shallower one shows plainly. Repeated surveys find change too: water drawn from under a town lowers g there, and rock moving under a volcano raises or lowers it, and pairs of satellites that track the distance between them map the changes of water across whole continents month by month.</p>
+  <p data-pid="5e3d82">Survey technique: <b>from each station’s g take off the expected value for its latitude, add back the fall with height, twice g over the Earth’s radius for each metre, take off the pull of the rock beneath and of nearby hills, and read what is left as heavier or lighter rock below; a buried body’s dip or rise is GM over its depth squared at its peak, and its width at half the peak grows with its depth.</b> The same leftover can come from many shapes, so surveys are read together with drilling or other methods.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·meas9.5.1</span><span class="ph understand">understand</span>Which effects are taken off a gravity reading before what is left can be read as buried rock, and how does the width of a dip or rise tell how deep its cause lies?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16meas96">
+  <h2 class="sthead"><span class="stno">16meas96</span>Moves to Watch Out For</h2>
+  <p data-pid="88501a">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\tfrac{\Delta g}{g} = \tfrac{\Delta T}{T}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; g goes as one over the beat squared, so its share is minus twice the beat’s (16meas91)
+\text{the spring meter reads } g\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it reads differences, through a table checked between two known stations (16meas92)
+\text{time each drop to a microsecond}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a microgal asks for a tenth of a nanosecond on a fifth of a second (16meas93)
+\text{read the stations, skip the base}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; without base readings the meter’s creep cannot be taken out (16meas94)
+\text{lower } g \text{ on the hill, so light rock}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; take off height and the rock beneath first (16meas95)
+\text{a small dip means a small hollow}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the dip shrinks with depth squared; read the depth from its width (16meas95)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·meas9.6.1</span><span class="ph understand">understand</span>Which move above reads a difference in gravity as buried rock before taking off the known causes, and what are those causes?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">16·meas9.7.1</span><span class="tagq">do</span>Time a simple pendulum over many swings at the bottom and top of a tall building, and work out how finely you would need to time it to see the difference in gravity.</div>
+  <div class="chq"><span class="chid">16·meas9.7.2</span><span class="tagq">make</span>Plan a day’s gravity survey along a valley: choose the base, the stations and the order of the loops, and say when you would return to the base and why.</div>
+  <div class="chq"><span class="chid">16·meas9.7.3</span><span class="tagq">converse</span>A buried dense body makes a rise in the leftover gravity above it. Decide whether a rise in the leftover gravity must mean a buried dense body, and give an example of another cause or a reason why not.</div>
+  <div class="chq"><span class="chid">16·meas9.7.4</span><span class="tagq">edge</span>Say what a spring meter and a dropping meter each read on a ship or an aircraft, where the instrument itself is always speeding up and slowing down, and what more would be needed.</div>
+  <div class="chq"><span class="chid">16·meas9.7.5</span><span class="tagq">open</span>Instruments made of atoms cooled almost to stillness and dropped through light now rival the falling mirror. Say what you would test before trusting them for a survey, and what they might find that mirrors and springs cannot.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r16meas8.html">← 16·meas8 · how does heat move through a material?</a><a href="r16concl.html">16·∎ · conclusion →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="4ae60f">The carried pendulum is an <b>invariable pendulum</b> used in <b>relative gravimetry</b>; the line-up count is the <b>method of coincidences</b>; the two-edged pendulum is <b>Kater’s reversible pendulum</b>, an early <b>absolute gravimeter</b>. The milligal is the <b>milligal</b> (mGal), from the <b>gal</b>, one centimetre a second squared, and the <b>microgal</b> (µGal). The spring meter is a <b>relative gravimeter</b> with a <b>zero-length spring</b>, read by a <b>nulling</b> screw and <b>counter</b> through a <b>calibration table</b>; the factor is set on a <b>calibration line</b>; the creep is <b>instrument drift</b> and a jump a <b>tare</b>. Quartz meters with <b>electrostatic feedback</b> are made by several firms; the floating ball is a <b>superconducting gravimeter</b>. The dropping meter is a <b>free-fall absolute gravimeter</b>, its mirror a <b>corner cube retroreflector</b>, its cart a <b>drag-free cart</b> or co-falling chamber, its held mirror on a <b>superspring</b> or long-period isolator; its corrections are the <b>Earth tide</b>, the <b>atmospheric admittance</b> and the <b>vertical gravity gradient</b>; instruments meet at <b>key comparisons</b>. The loop is a <b>gravity survey loop</b> with <b>drift correction</b> and <b>tidal correction</b>. The expected value is <b>normal gravity</b> on the <b>reference ellipsoid</b> (the <b>International Gravity Formula</b>), the height term the <b>free-air correction</b>, the sheet of rock the <b>Bouguer correction</b> with the <b>Bouguer plate</b>, the hills the <b>terrain correction</b>, and the leftover the <b>Bouguer anomaly</b>; the half-width rule is a <b>depth rule</b>. Surveys for small hollows are <b>microgravity surveys</b>; repeated surveys are <b>time-lapse gravimetry</b>; the satellite pairs are <b>GRACE</b> and <b>GRACE Follow-On</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="0c5a7b">Jean Richer found in 1672 that his pendulum clock lost time near the equator. Henry Kater built his reversible pendulum in 1817. Robert von Sterneck made portable pendulum sets in the 1880s, and Potsdam’s value of g, measured by reversible pendulums around 1906, was the world’s reference until 1971. Felix Andries Vening Meinesz measured gravity at sea with pendulums from the 1920s. Lucien LaCoste and Arnold Romberg built the zero-length spring meter in the 1930s, and Pierre Bouguer worked out the pull of a sheet of rock from measurements in the Andes in the 1730s and 1740s. James Faller built falling-mirror gravimeters from the 1960s, leading to the instruments in wide use since the 1990s. The GRACE satellites flew from 2002 to 2017, and their successors from 2018.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>14·meas4 · How Fast Is It Turning?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r14meas3.html">← 14·meas3 how do you time something very short?</a><a href="r14meas5.html">next: 14·meas5 how high is the water? →</a></p>
+  <div class="tags"><span class="tag vcls">force, torque and motion</span><span class="tag meas">14·meas4 · measuring instruments</span></div>
+  <h1>How Fast Is It Turning?</h1>
+  <p data-pid="245571">How fast is it turning? A lathe’s chuck, a motor in a lift, a fan in a duct and a car’s wheel on a balancing machine turn anywhere from one turn a minute to tens of thousands, too fast to count by eye. Instruments count a mark once a turn, read a voltage that grows with the speed, count slots in a disc, freeze the turn with a flash, and find the heavy spot that makes a fast shaft shake. This page builds them on 14elec1’s push-back, 14meas36’s stroboscope, 9phys38’s toothed crank wheel, 12phys3’s turning effect, 12meas4’s force blocks and rung 14’s mean value technique.</p>
+  <p class="gesture" data-pid="781c5e">For each instrument, say what happens once a turn, or a set number of times a turn, and how the instrument times or counts it. Then ask what it would count twice, or miss, and what a half or a double of the true speed would look like to it.</p>
+</header>
+
+<section class="class step" data-step="14meas41">
+  <h2 class="sthead"><span class="stno">14meas41</span>A Mark Counted Each Turn</h2>
+  <p data-pid="1bd76f">Sarah needs the speed of a lathe’s chuck. She sticks one strip of shiny tape on its rim and points a hand tachometer at it from half a metre. The tachometer shines a beam; once a turn the tape flashes it back to a light cell, and the tachometer reads how often. It could count flashes for one second, but a count is out by up to one, and one flash a second is 60 turns a minute. So it times the gap between flashes on a fast clock.</p>
+  <pre class="lines" data-k="ember" data-label="this page: chuck at 3000 turns a minute, clock of a million ticks a second">
+\text{count for } 1 \text{ s}: 50 \pm 1 \text{ flashes} @@ 3000 ± 60 a minute, 2%
+\text{time one gap}: 20\,000 \pm 1 \text{ ticks} @@ 
+\htmlClass{new}{\tfrac{60}{0.020\,000} = 3000 \pm 0.15 \text{ a minute}} @@ 1 part in 20 000
+  </pre>
+  <p data-pid="220b0e">Two shiny marks, or a bright bolt head beside the tape, give two flashes a turn and a reading twice too high; Sarah covers them first. Where she cannot reach to stick tape, she uses the contact kind: a rubber cone pressed into the centre hole of the shaft, turning the instrument’s own counted shaft with it. Swapped for a wheel of known roll per turn, held against a moving belt, it reads the belt’s speed in metres a minute (13meas21). A car’s rev counter counts the sparks: a four-cylinder engine fires two cylinders each turn (5auto1), so it divides by two.</p>
+  <p data-pid="e6c957">Mark-count technique: <b>a tachometer counts a mark that passes once a turn, or a known number of times; at all but the highest speeds it times the gap between marks, since a count in a fixed time is out by one whole mark; make sure nothing else gives a mark, and divide by the marks per turn.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·meas4.1.1</span><span class="ph understand">understand</span>Why does a hand tachometer time the gap between marks rather than count marks in a fixed time, and what makes it read a whole multiple too high?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14meas42">
+  <h2 class="sthead"><span class="stno">14meas42</span>A Voltage in Step With the Speed</h2>
+  <p data-pid="f57b6e">Mike’s lift is driven by a motor whose speed is held by a controller. On the motor’s back end sits a small machine of its own: magnets and a turning coil, like a motor run as a generator. It makes a push-back voltage in proportion to its speed (14elec1). From here on, a <i>speed generator</i> is such a machine used only to read speed. Its plate says 20 volts for each 1000 turns a minute, and its sign flips when the lift reverses.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 20 V for each 1000 turns a minute">
+\text{reads } 29.4 \text{ V} @@ 
+\htmlClass{new}{\tfrac{29.4}{20} \times 1000 = 1470 \text{ turns a minute}} @@ 
+\text{if } 0.5 \text{ mA through a } 200\ \Omega \text{ winding}: \ 0.1 \text{ V lost} @@ proportion law (7phys3)
+  </pre>
+  <p data-pid="101e59">It reads true only while almost no current flows, or some of the voltage is spent inside its own winding, so it is read by a controller input of very high resistance (8meas21). Its brushes make the voltage ripple a little as each coil passes them, and its magnets weaken by a small share for each degree they warm, so a hot motor reads slow. Mike checks it at two speeds against a hand tachometer (footing 1) and adjusts the controller’s scale.</p>
+  <p data-pid="621515">Speed-generator technique: <b>a small generator on the shaft gives a voltage in proportion to the speed, signed by the direction; read it with almost no current drawn, allow for the ripple from its brushes and the share its magnets lose as they warm, and fix its scale against a counted speed.</b> Its great virtue is that it answers at once, with no counting time, which is why speed controllers liked it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·meas4.2.1</span><span class="ph understand">understand</span>Why does a speed generator give a voltage in proportion to its speed, and why must it be read with almost no current drawn?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14meas43">
+  <h2 class="sthead"><span class="stno">14meas43</span>Slots in a Disc</h2>
+  <p data-pid="03e886">Randy’s robot arm has a motor with a thin disc on its shaft, cut with 1024 slots round its edge. A lamp shines through the slots to a light cell, which gives 1024 pulses a turn. The controller reads speed every thousandth of a second, by counting the pulses since the last reading.</p>
+  <pre class="lines" data-k="ember" data-label="this page: counting for 1 ms">
+1 \text{ pulse in } 1 \text{ ms} = \tfrac{1000}{1024} \text{ turns a second} @@ 
+\htmlClass{new}{\approx 58.6 \text{ turns a minute per pulse}} @@ the coarsest step
+\text{at } 3000 \text{ a minute: } 51.2 \text{ pulses, read } 51 \text{ or } 52 @@ out by 2%
+  </pre>
+  <p data-pid="bb51c5">At low speed that step is larger than the speed itself, so the controller switches, as in footing 1, to timing the gap between pulses. A second ring of slots a quarter of a slot out of step tells the direction; 18meas carries how. If the disc sits a hair off-centre, its slots pass the light cell a little faster on one side of the turn and a little slower on the other, so the speed seems to wobble once a turn. But every whole turn still gives exactly 1024 pulses, so the mean over a whole turn is the true mean, and by the mean value technique (14c3) the shaft really turned at that speed at some moment in the turn.</p>
+  <p data-pid="0a8403">Slotted-disc technique: <b>a disc with n slots gives n pulses a turn; count them over a fixed time at high speed, where one pulse is the error, or time the gap between pulses at low speed; an off-centre disc or uneven slots make the speed seem to wobble within a turn, which cancels in the mean over whole turns.</b> An engine’s toothed crank wheel (9phys38) is read the same way, and a cylinder that fails to fire shows as the crank slowing in that cylinder’s share of the turn.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·meas4.3.1</span><span class="ph understand">understand</span>How does a slotted disc give a speed, why must it switch from counting to timing at low speed, and why does an off-centre disc still give the right mean over a whole turn?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14meas44">
+  <h2 class="sthead"><span class="stno">14meas44</span>A Flash That Stops the Turn, Checked and Fine-Tuned</h2>
+  <p data-pid="80f7c2">Claire checks a fan she cannot reach. 14meas36 gave the stroboscope: a mark lit by flashes stands still whenever the fan turns a whole number of times between flashes, so she starts well above the likely speed and turns the rate down to the first single still mark. This footing adds the check that she has the right mark, and a way to read finer than the dial.</p>
+  <p data-pid="cc6b36">If she started too low by mistake, the first still mark she meets is a half or a third of the speed. So she halves the rate she found: the mark must still stand still, single. Then she doubles it: two still marks must show, half a turn apart. A rate that passes both checks is the speed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a fan at 1480 turns a minute">
+\htmlClass{new}{1480: \text{ one mark, still}} @@ the rate found
+740: \text{ one mark, still} @@ the check at half
+2960: \text{ two marks, half a turn apart} @@ the check at double
+1470: \text{ the mark creeps forward once in } 6 \text{ s} @@ 10 turns a minute of difference
+  </pre>
+  <p data-pid="bc5772">The dial is marked only every ten flashes a minute. Near the speed, the mark creeps forward if the flashes are a little slow and back if a little fast, going once round for each turn of difference, as 9phys41’s figure drifts at the difference of its counts. So Claire sets a round rate just below, times how long the mark takes to go once round, and adds that difference. The flash rate itself comes from a crystal clock, checked against a counter.</p>
+  <p data-pid="2b3076">Strobe-check technique: <b>having found the first single still mark from above, check it by halving the rate, which must still freeze one mark, and doubling it, which must show two marks half a turn apart; read finer than the dial by setting a rate just off the speed and timing the mark’s creep, whose turns a minute are the difference of the two rates.</b> Flashes fired by the machine itself once a turn, from a sensor on its shaft, freeze it at any speed and show where a part sits at the moment of each pulse, which footing 6 uses.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·meas4.4.1</span><span class="ph understand">understand</span>How do halving and doubling the flash rate confirm a stroboscope reading, and how does the creep of a mark give the speed more finely than the dial?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14meas45">
+  <h2 class="sthead"><span class="stno">14meas45</span>A Heavy Spot Hangs Down</h2>
+  <p data-pid="e95e1f">Jean’s grinding wheel shakes when it spins. Off the machine, she puts it on a shaft resting on two level knife edges, where it rolls with almost no rubbing. However she sets it, it rolls back and settles with the same place at the bottom. That place is heavy: its weight, off the centre, has a turning effect (12phys3) that only vanishes when it hangs straight below.</p>
+  <p data-pid="2f0784">From here on, the <i>heavy spot</i> is that place. Jean clips small weights to the top, opposite the heavy spot, adding more until the wheel stays wherever she sets it. Then the turning effects balance at every angle: the clip’s mass times its distance from the centre equals the heavy spot’s.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the clip at 100 mm">
+\text{stays put with } 6 \text{ g at } 100 \text{ mm} @@ 
+\htmlClass{new}{6 \times 100 = 600 \text{ g mm}} @@ the wheel’s out-of-balance
+\text{the same: } 4 \text{ g at } 150 \text{ mm} @@ if the fixed weight must sit further out
+  </pre>
+  <p data-pid="8287e8">Still-balance technique: <b>a wheel on free bearings rolls until its heavy spot hangs at the bottom; add weight opposite, at the top, until it stays at any angle, and the out-of-balance is that weight times its distance from the centre, which any other weight and distance with the same product also cancels.</b> It works for a thin wheel. A wide one can be balanced still and yet shake when spun, as footing 6 shows.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·meas4.5.1</span><span class="ph understand">understand</span>How does a wheel resting on free bearings show its heavy spot, and how is the amount of out-of-balance read from the weight that cancels it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14meas46">
+  <h2 class="sthead"><span class="stno">14meas46</span>A Trial Weight Shows How Much</h2>
+  <p data-pid="5cbc7b">Terry balances a car’s wheel and tyre on a balancing machine. It clamps the wheel on a shaft and spins it. A heavy spot off the centre pulls the shaft round with it in a circle, and the pull grows as the square of the speed; why waits for rung 21. Force blocks (12meas43) at the shaft’s two bearings read the pull at each, and a mark on the shaft says at what angle each pull peaks.</p>
+  <p data-pid="c7fad1">A wide wheel can carry one heavy spot on its inner rim and another, opposite, on its outer rim. Resting still, their turning effects cancel; spinning, the two pulls form a pair that rocks the wheel end to end. So the machine reads two planes, the inner and outer rims, and tells Terry the weight and the place for each.</p>
+  <p data-pid="fa54bc">A fan built into a duct cannot go on a machine. Terry fixes a shake sensor on its bearing and reads the shake, and a flash fired by the shake each turn shows where the heavy spot is. He clips a trial weight opposite it and reads the shake again. With the speed unchanged, the shake is in proportion to the out-of-balance, so the trial weight’s share of the cure is the drop in shake over the shake before.</p>
+  <pre class="lines" data-k="ember" data-label="this page: shake 8.0 before, trial 10 g, shake 3.0 after">
+\text{drop } 8.0 - 3.0 = 5.0 @@ 
+10 \text{ g cures } \tfrac{5.0}{8.0} \text{ of it} @@ in proportion
+\htmlClass{new}{10 \times \tfrac{8.0}{5.0} = 16 \text{ g in all}} @@ replace the trial with 16 g
+  </pre>
+  <p data-pid="779da1">Trial-weight technique: <b>a spinning out-of-balance pulls on the bearings, growing as the square of the speed, so a machine reads its size and angle at two planes; in place, read the shake and the heavy spot’s angle with a flash, add a trial weight opposite, and scale it by the shake before over the drop in shake.</b> A trial weight that lands off the line through the heavy spot needs rung 21’s arrows to work out the cure.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·meas4.6.1</span><span class="ph understand">understand</span>Why can a wide wheel be balanced at rest and still shake when spun, and how does a trial weight tell you how much weight to add?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14meas47">
+  <h2 class="sthead"><span class="stno">14meas47</span>Moves to Watch Out For</h2>
+  <p data-pid="1da777">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{count marks for a second at low speed}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; one mark either way is 60 turns a minute; time the gap instead (14meas41)
+\text{read the speed generator on a low-resistance meter}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; current spends voltage inside its winding; draw almost none (14meas42)
+\text{speed from slots counted in part of a turn}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; an off-centre disc wobbles within a turn; take whole turns (14meas43)
+\text{one still mark, so that is the speed}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a half or a third of the speed also freezes it; check at half and at double (14meas44)
+\text{balanced at rest, so balanced spinning}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a wide wheel’s two opposite heavy spots rock it only when spun (14meas46)
+\text{weight} = \text{trial} \times \tfrac{\text{shake after}}{\text{shake before}}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; scale the trial by the shake before over the drop (14meas46)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·meas4.7.1</span><span class="ph understand">understand</span>Which move above could read a turning speed at a fraction of its true value, and what checks does the footing it cites add?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">14·meas4.8.1</span><span class="tagq">do</span>Find the turning speed of a fan, a wheel or a turntable you can reach by counting turns over a timed spell, and say how long a spell you need for the answer to be good to one part in a hundred.</div>
+  <div class="chq"><span class="chid">14·meas4.8.2</span><span class="tagq">make</span>Design a disc of slots and a counting time for a shaft that must be read from a slow crawl to a high speed, and say where the instrument should switch from counting pulses to timing the gaps.</div>
+  <div class="chq"><span class="chid">14·meas4.8.3</span><span class="tagq">converse</span>A mark lit at the turning rate stands still. Decide whether a mark that stands still must be lit at the turning rate, and list every rate that would give the same sight.</div>
+  <div class="chq"><span class="chid">14·meas4.8.4</span><span class="tagq">edge</span>Say what a speed generator reads when its shaft is held still, and what a balancing machine reads for a wheel whose only heavy spot sits exactly on its axis.</div>
+  <div class="chq"><span class="chid">14·meas4.8.5</span><span class="tagq">open</span>A shaft can shake for reasons other than a heavy spot: a bent shaft, a worn bearing, a loose foot. Say how you would tell from readings alone whether a trial weight is the right cure before you add one.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r14meas3.html">← 14·meas3 · how do you time something very short?</a><a href="r14meas5.html">14·meas5 · how high is the water? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="b1bae7">The hand instrument is a <b>tachometer</b>: a <b>photo tachometer</b> or optical tachometer with <b>reflective tape</b>, or a <b>contact tachometer</b> with a cone or a surface-speed wheel; a car’s is a <b>rev counter</b>, and turns a minute are <b>revolutions per minute</b>, rpm. Counting in a fixed time is <b>frequency counting</b>, timing the gap <b>period measurement</b>, and the one-count error the <b>±1 count error</b> or quantization error. The speed generator is a <b>tachogenerator</b> or tacho-generator, its plate value in volts per 1000 rpm, and its brush ripple <b>commutator ripple</b>. The slotted disc is an <b>optical rotary encoder</b>, its slots counted as <b>pulses per revolution</b>, the second ring a quarter out <b>quadrature</b> output, and timing the gaps the <b>period method</b> against the counting <b>frequency method</b>; reading a misfire from the crank’s speed is <b>misfire detection</b> by crankshaft speed. The flash instrument is a <b>stroboscope</b> or strobe tachometer, and the half and third rates <b>subharmonics</b>. The heavy spot is the <b>heavy spot</b>, and weight times distance the <b>unbalance</b>, in gram millimetres; balancing at rest is <b>static balancing</b>, and on a spinning machine at two planes <b>dynamic balancing</b> on a <b>balancing machine</b>, the rocking pair a <b>couple unbalance</b>. Balancing in place is <b>field balancing</b> by the <b>trial weight method</b> or <b>influence coefficient method</b>, and the allowed unbalance for each kind of machine is its <b>balance quality grade</b>, such as G6.3, under ISO 21940-11 (formerly ISO 1940-1).</p>
+  <h3>Who said it first</h3>
+  <p data-pid="5079cb">Dietrich Uhlhorn is said to have made a tachometer for machines in 1817. Simon Stampfer named the stroboscope in 1833, and Harold Edgerton’s electronic flash made the strobe tachometer practical in the 1930s. Carl Schenck’s company in Darmstadt built an early dynamic balancing machine in 1907. Optical encoders became common on machine tools and robots in the 1960s and 1970s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

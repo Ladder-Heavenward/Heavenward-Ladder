@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>21·meas4 · How Do You See and Measure an Atom?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r21space9.html">← 21·space9 how did the space shuttle come home?</a><a href="r21meas5.html">next: 21·meas5 how far away are the stars? →</a></p>
+  <div class="tags"><span class="tag vcls">length and position</span><span class="tag meas">21·meas4 · measuring instruments</span></div>
+  <h1>How Do You See and Measure an Atom?</h1>
+  <p data-pid="6bc682">How do you see and measure an atom? Atoms sit a few tenths of a nanometre apart, a thousand times closer than the finest light microscope can split. Yet a lab can map them one by one: with a sharp tip that passes a tiny current across a gap, with a tip on a spring that feels the surface, with a beam of electrons whose waves are shorter than an atom, and with X-rays turned aside by the rows of a crystal. This page builds each instrument with rung 17’s exponentials and logs, rung 21’s sines and small arcs, and 16mech34’s bent strip, and shows how each is calibrated against a crystal whose spacing is known.</p>
+  <p class="gesture" data-pid="9fcf09">For each instrument, write what it really reads: a current, a spot on a split light cell, a blur, an angle. Write the length wanted as a formula in that reading, and take the formula’s slope to see how a small slip in the reading moves the length. Then ask what length the instrument was checked against.</p>
+</header>
+
+<section class="class step" data-step="21meas41">
+  <h2 class="sthead"><span class="stno">21meas41</span>A Current Across an Empty Gap</h2>
+  <p data-pid="caa01b">Claire’s instrument holds a sharp tungsten tip, etched to a point, a few tenths of a nanometre above a clean gold surface in a vacuum. A small voltage, a tenth of a volt, is set between them. Though they do not touch, a current of about a billionth of an ampere crosses the gap, and it is measured to make the map.</p>
+  <p data-pid="17bfff">The current falls by about ten times for every 0.1 nm the gap widens. Why electrons cross an empty gap at all, and why the fall is exponential, is 35phys4’s work; here it is a measured fact. From here on, the <i>fall length</i> ℓ is the widening that cuts the current by the factor e.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the current against the gap d">
+I = I_0\,e^{-d/\ell} @@ 
+e^{0.1 \text{ nm}/\ell} = 10 \Rightarrow \ell = \tfrac{0.1}{\ln 10} @@ 
+\ell \approx 0.043 \text{ nm} @@ 
+d = \ell \ln \tfrac{I_0}{I},\ \ \Delta d \approx \ell\,\tfrac{\Delta I}{I} @@ the slope of ln (17b1)
+\htmlClass{new}{\tfrac{\Delta I}{I} = 2\% \Rightarrow \Delta d \approx 0.9 \text{ pm}} @@ a hundredth of an atom
+  </pre>
+  <p data-pid="b3983e">The tip rides on a tube of a ceramic that grows or shrinks a few nanometres for each volt across it. A control loop raises or lowers the tip to keep the current fixed as it sweeps row by row, so the gap stays fixed and the voltage sent to the tube traces the surface. The current comes almost all from the one atom at the very end of the tip, since the next atom up is a gap of 0.1 nm or more farther away and passes ten times less or fewer; that is why single atoms show.</p>
+  <p data-pid="a78443">Tunnel-tip technique: <b>a sharp tip held a few tenths of a nanometre from a conducting surface passes a current that falls about tenfold for each 0.1 nm of gap, so a loop that moves the tip to hold the current fixed traces the surface to a few thousandths of a nanometre in height, with the end atom of the tip giving atom-by-atom detail.</b> Its limits: the sample must conduct, a tip with two end atoms draws each feature twice, and a height map mixes the shape with how readily each atom gives up electrons.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·meas4.1.1</span><span class="ph understand">understand</span>Why does a current across a gap give such fine height readings, and what does a loop that holds the current fixed record?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21meas42">
+  <h2 class="sthead"><span class="stno">21meas42</span>A Spring That Feels the Surface</h2>
+  <p data-pid="9628fb">Evita must map a plastic film, which carries no current. Her instrument uses a silicon strip L = 125 µm long, fixed at one end, with a sharp tip under its free end. The tip rests on the film; as it passes a bump, the strip bends up by z. A laser shines on the back of the strip’s end and bounces to a light cell split into parts, D = 30 mm away. The spot’s place across the split is the reading.</p>
+  <p data-pid="dcd60a">A strip bent by a load at its tip sags by FL³/3EI and slopes at its end by FL²/2EI (16mech34), so its end turns by an angle 3z/(2L). A mirror turned by an angle turns the beam by twice that (20phys24), and a beam turned by a small angle moves a spot at distance D by D times the angle (21j3).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the light lever">
+\theta = \tfrac{3z}{2L} @@ the end’s turn, from the sag and slope
+\text{spot move} = 2\theta D = \tfrac{3D}{L}\,z @@ 
+\tfrac{3D}{L} = \tfrac{3 \times 30}{0.125} = 720 @@ 
+\htmlClass{new}{z = 0.1 \text{ nm} \Rightarrow 72 \text{ nm at the cell}} @@ 
+  </pre>
+  <p data-pid="040968">The push on the tip is the strip’s spring constant k times its bend. The cell’s volts per nanometre of bend are found by pressing the tip on hard sapphire, where the bend equals the stage’s move. k is found from the strip’s own trembling: each way a body can store energy holds on average half k<sub>B</sub>T (16phys2), so the average of kz²/2 is half k<sub>B</sub>T. A strip trembling by 0.20 nm on average, in the root-mean-square sense of 21meas8, at 293 K:</p>
+  <pre class="lines" data-k="ember" data-label="this page: the spring from its trembling">
+\tfrac12 k \langle z^2 \rangle = \tfrac12 k_B T @@ 
+k = \tfrac{1.38 \times 10^{-23} \times 293}{(0.20 \times 10^{-9})^2} @@ 
+\htmlClass{new}{k \approx \tfrac{4.04 \times 10^{-21}}{4.0 \times 10^{-20}} \approx 0.10 \text{ N/m}} @@ a soft strip
+  </pre>
+  <p data-pid="fb7b4a">Bending-strip technique: <b>a tip on a soft strip feels the surface by force, and a laser bounced off the strip’s end onto a split cell magnifies the bend by about 3D/L; the cell is scaled by pressing on a hard surface, and the spring constant from the average trembling, k = k<sub>B</sub>T over the mean square bend.</b> In contact the bend is held fixed; in the tapping way the strip is shaken near its natural swing and the shrinking of the swing is held fixed, which spares soft films. A tip of radius r draws a narrow ridge as wide as the tip itself, so widths are always too large; heights are not.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·meas4.2.1</span><span class="ph understand">understand</span>How does a laser bounced off a bent strip magnify the strip’s bend, and how is the strip’s spring constant found from its own trembling?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21meas43">
+  <h2 class="sthead"><span class="stno">21meas43</span>Electrons Shorter Than Light</h2>
+  <p data-pid="8eba8d">Mike’s electron microscope speeds electrons through 200 000 volts and sends them through a slice of crystal thin enough to pass them, then through coils that act as lenses. A light microscope cannot split points much closer than half a wavelength of light (16meas), about 200 nm. An electron has a wavelength h over its momentum, a measured fact whose why is 35phys1’s; its energy after the voltage V is eV, and that is p²/2m.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the electron’s wavelength">
+p = \sqrt{2meV},\ \ \lambda = \tfrac{h}{\sqrt{2meV}} @@ 
+V = 10^5:\ \tfrac{6.626 \times 10^{-34}}{\sqrt{2.92 \times 10^{-44}}} \approx 3.88 \text{ pm} @@ 
+V = 2 \times 10^5:\ \approx 2.74 \text{ pm} @@ 
+\htmlClass{new}{\text{near light’s speed: } 3.70 \text{ and } 2.51 \text{ pm}} @@ the correction is 29phys’s
+  </pre>
+  <p data-pid="3771ec">That is a hundred times shorter than an atom’s spacing, yet the best simple microscopes see only about 0.2 nm. The coils always bend rays far from the axis too strongly, and no shape of round coil cures it. From here on, the <i>edge blur</i> is the spread this gives a point, Cα³ for a cone of rays of half-angle α, with C a length fixed by the lens; and the <i>opening blur</i> is 0.61λ/α, the spread a narrow opening gives (16meas). A wide cone cuts one and swells the other, so the best α makes the slope of their sum zero.</p>
+  <pre class="lines" data-k="ember" data-label="this page: C = 1 mm, λ = 2.51 pm">
+b(\alpha) = \tfrac{0.61\lambda}{\alpha} + C\alpha^3 @@ the two blurs, added roughly
+b^{\prime}(\alpha) = -\tfrac{0.61\lambda}{\alpha^2} + 3C\alpha^2 = 0 @@ 
+\alpha = \big(\tfrac{0.61\lambda}{3C}\big)^{1/4} \approx 4.75 \times 10^{-3} @@ radians
+b \approx 0.322 + 0.107 \approx 0.43 \text{ nm} @@ the opening blur is three times the edge blur
+\htmlClass{new}{\text{finer: } 0.66\,C^{1/4}\lambda^{3/4} \approx 0.23 \text{ nm}} @@ 
+  </pre>
+  <p data-pid="ba1e2c">Electron-blur technique: <b>an electron’s wavelength is h over √(2meV), a few picometres, but the lens’s edge blur Cα³ against the opening blur 0.61λ/α sets the best cone and leaves a blur that goes as C to the quarter power times λ to the three-quarters; so higher voltage helps less than in proportion, and the gain comes from lenses with C made small by extra correcting coils.</b> Corrected microscopes reach below 0.1 nm. How the blurs combine exactly, rather than by a sum, is a later rung’s waves.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·meas4.3.1</span><span class="ph understand">understand</span>Why does an electron microscope see far less finely than its wavelength suggests, and how does the best width of the cone of rays balance the two blurs?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21meas44">
+  <h2 class="sthead"><span class="stno">21meas44</span>Spacing of Crystal Planes From a Turned Beam</h2>
+  <p data-pid="4e47b8">Joy grinds a silicon crystal to powder and puts it in a diffractometer. An X-ray tube with a copper target gives a strong line of wavelength 0.15406 nm; a thin nickel foil takes out a weaker second line. The beam strikes the powder, and a detector on an arm swings round, counting X-rays at each angle. The powder holds crystals at every turn, so some always lie right for each set of planes.</p>
+  <p data-pid="64de4d">From here on, the <i>glancing angle</i> θ is the angle between the ray and a set of parallel planes of atoms d apart. A ray turned back by the next plane down travels farther by d sin θ going in and d sin θ coming out (21b5). The turned rays add strongly only when that extra is a whole number of wavelengths; 32chem2 carries why only then.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one peak of silicon">
+2d\sin\theta = n\lambda @@ n = 1 for the first peak
+2\theta = 28.44^\circ,\ \sin 14.22^\circ \approx 0.2456 @@ 
+\htmlClass{new}{d = \tfrac{0.15406}{2 \times 0.2456} \approx 0.3136 \text{ nm}} @@ 
+  </pre>
+  <p data-pid="59abce">The sample turns by θ while the detector arm turns by 2θ, so the planes always meet the beam and the detector at equal angles. The arm’s zero may be off, and a sample face set a hair above the turning axis shifts every peak; both are found by mixing in a powder of known spacing and reading its peaks. Which peaks give d best? Take the slope of d = nλ/(2 sin θ).</p>
+  <pre class="lines" data-k="ember" data-label="this page: an angle slip of 0.01°">
+\tfrac{\Delta d}{d} \approx -\cot\theta\,\Delta\theta @@ the slope of sin is cos (21g1)
+\Delta\theta = 1.75 \times 10^{-4}:\ \theta = 14^\circ \Rightarrow 7 \times 10^{-4} @@ 
+\htmlClass{new}{\theta = 70^\circ \Rightarrow 6 \times 10^{-5}} @@ ten times better
+  </pre>
+  <p data-pid="373763">Turned-beam technique: <b>X-rays of known wavelength turned back by planes of atoms d apart peak where 2d sin θ = nλ; a diffractometer turns the sample by θ and the detector by 2θ, reads the peak angles, and gives d; zero and height errors are found from a mixed-in powder of known spacing, and peaks at large angles, where cot θ is small, give d most finely.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·meas4.4.1</span><span class="ph understand">understand</span>How does a diffractometer turn a peak’s angle into a spacing of planes, and why are peaks at large angles the most precise?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21meas45">
+  <h2 class="sthead"><span class="stno">21meas45</span>A Known Crystal as the Ruler</h2>
+  <p data-pid="899db6">Claire’s tip and Evita’s strip are moved by ceramic tubes, and a tube’s growth per volt is not steady. Sweeping up and sweeping down give slightly different maps, a tube keeps creeping for minutes after a step, and the whole set-up drifts as it warms by a hundredth of a degree. So each scanner is checked against lengths nature fixes. Flaked graphite shows a pattern of atoms that repeats every 0.246 nm, known from diffraction as in footing 4.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s graphite map">
+10 \text{ repeats} = 2.70 \text{ nm} @@ by the scanner’s own scale
+10 \times 0.246 = 2.46 \text{ nm} @@ true
+\htmlClass{new}{\text{factor} = \tfrac{2.46}{2.70} \approx 0.911} @@ every sideways reading times this
+  </pre>
+  <p data-pid="3acfe4">Heights are checked on steps one atom high: a silicon face cut a little off a plane of its crystal falls in steps of 0.314 nm. Drift is read by mapping one spot twice, some minutes apart, and dividing the shift by the time. Mike’s microscope is scaled the same way: at low power by a ruled grid of known spacing, at high power by the planes of a crystal seen as fine stripes.</p>
+  <p data-pid="df6974">Known-crystal technique: <b>scanners and electron lenses are scaled against lengths a crystal fixes, sideways by its repeat and upright by its one-atom steps, with each crystal’s spacing measured by X-rays; sweep both ways, wait out the creep, and read the drift by mapping one spot twice.</b> The silicon spacing behind it all has been measured against a laser of known wavelength by joining an X-ray instrument to an interferometer like 17meas3’s, to parts in a hundred million.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·meas4.5.1</span><span class="ph understand">understand</span>Why must a scanning tip or an electron microscope be scaled against a crystal, and which faults of a ceramic scanner does the checking have to allow for?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21meas46">
+  <h2 class="sthead"><span class="stno">21meas46</span>Moves to Watch Out For</h2>
+  <p data-pid="c41e46">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{current halves when the gap doubles}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it falls exponentially: about tenfold for each 0.1 nm (21meas41)
+\text{bend} = \text{spot move}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the light lever magnifies the bend by about 3D/L (21meas42)
+\text{a ridge’s width read off the map is true}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a tip draws a narrow ridge as wide as itself (21meas42)
+\text{blur} = \text{the electron’s wavelength}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the lens’s edge blur sets a limit about a hundred times coarser (21meas43)
+\text{the widest cone gives the finest view}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the edge blur grows as the cube of the cone; the best cone balances the two blurs (21meas43)
+\text{low-angle peaks give } d \text{ best}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the relative error goes as cot θ, smallest at large angles (21meas44)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·meas4.6.1</span><span class="ph understand">understand</span>Which move above expects the finest electron microscope picture from the widest cone of rays, and what sets the best cone instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">21·meas4.7.1</span><span class="tagq">do</span>Choose a strip length, a distance to the light cell and a smallest bend you want to see, and find the spot movement the cell must resolve.</div>
+  <div class="chq"><span class="chid">21·meas4.7.2</span><span class="tagq">make</span>Make a checklist for scaling a scanning tip microscope before a measuring session, in order, with what each step corrects and what known length it uses.</div>
+  <div class="chq"><span class="chid">21·meas4.7.3</span><span class="tagq">converse</span>A diffractometer turns a known wavelength into a spacing. Explain how a crystal of known spacing could be used backwards to measure an unknown X-ray wavelength, and which peaks you would choose.</div>
+  <div class="chq"><span class="chid">21·meas4.7.4</span><span class="tagq">edge</span>Say what happens to a tunnelling tip’s map when the end of the tip picks up a second atom at nearly the same height as the first, and how the map would show it.</div>
+  <div class="chq"><span class="chid">21·meas4.7.5</span><span class="tagq">open</span>Lens correctors have pushed electron microscopes below a tenth of a nanometre. Say what you think would limit them next, the lens, the sample, the electrons’ effect on the sample or something else, and how you would test your guess.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r21space9.html">← 21·space9 · how did the space shuttle come home?</a><a href="r21meas5.html">21·meas5 · how far away are the stars? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="6fc5a5">The current across the gap is the <b>tunnelling current</b>, the instrument the <b>scanning tunnelling microscope</b> (STM), the voltage the <b>bias</b>, and holding the current fixed the <b>constant-current mode</b>; the fall length is set by the <b>decay constant</b> κ, with ℓ = 1/(2κ). The ceramic is a <b>piezoelectric</b> material such as lead zirconate titanate, shaped as a <b>piezo tube scanner</b>. The spring instrument is the <b>atomic force microscope</b> (AFM), the strip a <b>cantilever</b>, the light lever <b>optical lever</b> or <b>beam-deflection</b> detection onto a <b>quadrant photodiode</b>; the scaling on sapphire gives the <b>deflection sensitivity</b>, the trembling method is the <b>thermal noise method</b> resting on <b>equipartition</b>, and the shaken way is <b>tapping mode</b> or <b>amplitude modulation</b>. Widened features are <b>tip convolution</b>. The microscope is a <b>transmission electron microscope</b> (TEM); h over momentum is the <b>de Broglie wavelength</b>, the edge blur <b>spherical aberration</b> with C the coefficient C<sub>s</sub>, the opening blur the <b>diffraction limit</b>, the finer limit the <b>Scherzer</b> resolution, and correcting coils <b>aberration correctors</b>. Turned X-rays are <b>X-ray diffraction</b>, the rule 2d sin θ = nλ <b>Bragg’s law</b>, the instrument a <b>powder diffractometer</b> with a <b>θ-2θ goniometer</b>, the copper line <b>Cu Kα</b> with the nickel foil a <b>Kβ filter</b>, and the mixed-in powder an <b>internal standard</b>. The scanner faults are <b>hysteresis</b>, <b>creep</b> and <b>thermal drift</b>; graphite for scaling is <b>highly oriented pyrolytic graphite</b> (HOPG), and the joined instrument an <b>X-ray interferometer</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="62587f">Gerd Binnig and Heinrich Rohrer built the scanning tunnelling microscope in Zurich in 1981 and shared a Nobel Prize for it in 1986. Binnig, Calvin Quate and Christoph Gerber made the atomic force microscope in 1986, and the optical lever was added by Gerhard Meyer and Nabil Amer in 1988. Jeffrey Hutter and John Bechhoefer gave the thermal method in 1993. Louis de Broglie proposed the electron’s wavelength in 1924. Max Knoll and Ernst Ruska built the first electron microscope in 1931. Otto Scherzer showed in 1936 that round electron lenses cannot avoid the edge blur, and working correctors came in the late 1990s, from Maximilian Haider, Harald Rose and Knut Urban, and from Ondrej Krivanek. Max von Laue found X-rays turned by crystals in 1912, and William Henry Bragg and William Lawrence Bragg gave the rule in 1913; Peter Debye and Paul Scherrer, and Albert Hull, used powders from 1916 to 1917. Ulrich Bonse and Michael Hart built the X-ray interferometer in 1965.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

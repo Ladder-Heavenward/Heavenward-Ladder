@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>13·meas2 · How Do You Measure Speed?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r13meas.html">← 13·meas how does an atomic clock tick?</a><a href="r13meas3.html">next: 13·meas3 how is pressure checked against a weight? →</a></p>
+  <div class="tags"><span class="tag vcls">force, torque and motion</span><span class="tag meas">13·meas2 · measuring instruments</span></div>
+  <h1>How Do You Measure Speed?</h1>
+  <p data-pid="1d214b">How do you measure speed? From a cart on a bench to a ship easing onto a quay, a ball off a racket and a spacecraft far away, no instrument reads a speed directly. It counts a wheel’s turns, lets a magnet drag a needle, times a flag through a beam, watches a surface slide past a camera, hears the pitch of an echo shift, or times light there and back and takes the slope. Rung 13 made a speed the slope of position against time, and 13m8 showed how errors spread through a quotient. This page builds the instruments on those, on 9nav3’s timed runs, 13phys9’s light gates and 6phys10’s beats.</p>
+  <p class="gesture" data-pid="0520ab">For each instrument, write down what it really senses: a count, a time, a shift in a picture, a beat. Then write the speed as that reading times or over something fixed, say how the fixed thing was found, and ask what would make it wrong.</p>
+</header>
+
+<section class="class step" data-step="13meas21">
+  <h2 class="sthead"><span class="stno">13meas21</span>Pulses From a Turning Wheel</h2>
+  <p data-pid="80d683">Joy’s bicycle has a small magnet on one spoke and a sensor on the fork. Each time the magnet passes, a switch in the sensor closes, and the computer on the handlebar times the gap between closings. It is told how far the wheel rolls in one turn. Joy finds that by rolling the bicycle one turn along the ground, sitting on it, and measuring between chalk marks: 2.10 metres, a little less than the size printed on the tyre gives, because her weight flattens it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one gap between pulses">
+\text{gap } 0.42 \text{ s}:\ \tfrac{2.10}{0.42} = 5.0 \text{ m/s} @@ roll per turn over the time per turn
+\htmlClass{new}{5.0 \times 3.6 = 18 \text{ km/h}} @@ change units (13n3)
+  </pre>
+  <p data-pid="c7779c">A car does the same with more marks. Each wheel carries a ring of 48 teeth, and a sensor gives a pulse as each tooth passes. At low speed the computer times the gap between pulses; at high speed the gaps are too short to time well, so it counts the pulses in a fixed time and divides. A count is out by at most one pulse, so a longer counting time, or more teeth, gives a finer speed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a car wheel rolling 1.95 m a turn">
+\text{in } 0.1 \text{ s: } 34 \text{ pulses} @@ 
+\tfrac{34}{48} \times 1.95 = 1.38 \text{ m} @@ turns times roll per turn
+\htmlClass{new}{1.38 / 0.1 = 13.8 \text{ m/s}} @@ about 50 km/h, give or take one pulse’s 0.4 m/s
+  </pre>
+  <p data-pid="752c26">Wheel-count technique: <b>a wheel’s speed over the ground is its roll per turn times its turns per second; read the turns by timing the gap between marks when they come slowly, or counting marks in a fixed time when they come fast, and find the roll per turn by rolling the loaded wheel along the ground, since its load, pressure and wear all change it.</b> The same count, kept running, is the distance gone.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·meas2.1.1</span><span class="ph understand">understand</span>How does a wheel-turn speedometer turn pulses into a speed, and why is the roll per turn found by rolling the loaded wheel rather than from its size?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13meas22">
+  <h2 class="sthead"><span class="stno">13meas22</span>A Needle Dragged by a Spinning Magnet</h2>
+  <p data-pid="2d4081">Randy’s old car has a speedometer with no electronics. A cable from the gearbox, turning in step with the wheels, spins a magnet inside a light aluminium cup that it never touches. The moving magnet sets currents swirling in the cup, and they drag it round, harder the faster the magnet spins. A hair spring holds the cup back, harder the further it turns (5j). The cup turns until the two balance, so the needle on it turns in proportion to the speed.</p>
+  <p data-pid="c33102">The maker chooses the gears for the size of tyre fitted, and the dial is checked on rollers at known speeds. A law in many countries says a speedometer may never read less than the true speed, and may read more by up to a tenth of it plus 4 km/h, so makers set them a few parts in a hundred high. Wear on the tyres pushes them higher still: a smaller wheel turns more times for the same road.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s car at a true 100 km/h">
+\text{allowed: } 100 \text{ to } 100 + 10 + 4 = 114 @@ 
+\text{new tyre } 1.95 \text{ m a turn, worn } 1.92 @@ tread worn off the radius
+\htmlClass{new}{\tfrac{1.95}{1.92} \approx 1.016} @@ reads 1.6% higher when worn
+  </pre>
+  <p data-pid="bc61d1">To check one, time a run between two posts a known distance apart, run both ways and take the mean of the speeds to cancel a slope or wind (9nav32), with the needle held steady. A ship’s log, a small propeller trailed in the water whose turns are counted, is checked the same way over a marked mile.</p>
+  <p data-pid="be92b2">Drag-cup technique: <b>a magnet turned by the wheels drags a cup against a hair spring, so the needle’s turn is in proportion to the speed; its scale is fixed by the gearing for one tyre size and checked by timed runs between posts both ways, and it is set to read a little high, since the law allows high readings but not low.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·meas2.2.1</span><span class="ph understand">understand</span>How does a spinning magnet move a speedometer needle in proportion to the speed, and why are such speedometers set to read a little high?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13meas23">
+  <h2 class="sthead"><span class="stno">13meas23</span>Speed as the Slope of Position</h2>
+  <p data-pid="fd14da">Mike logs a train’s position along the line from a satellite receiver once a second. Each position is good to about 3 metres either way. The speed is the slope of position against time (13a), so he takes a chord slope: the change in position over the change in time. But a chord over one second could be out by 3 metres at each end.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a chord of length h, each position out by up to e">
+\text{error in slope} \le \tfrac{2e}{h} @@ both ends out, opposite ways
+h = 1 \text{ s}: \ \pm 6 \text{ m/s} @@ useless
+\htmlClass{new}{h = 20 \text{ s}: \ \pm 0.3 \text{ m/s}} @@ usable
+  </pre>
+  <p data-pid="8f06a9">A long chord gives the mean speed over its length, not the speed at an instant, and the train may change speed in 20 seconds. Mike centres the chord on the time he wants: positions h before and h after. For a train gaining speed steadily, its position is a quadratic in time (9phys4), and the centred chord then gives the slope exactly.</p>
+  <pre class="lines" data-k="ember" data-label="this page: s(t) = at^2 + bt + c">
+s(t + h) - s(t - h) = 4aht + 2bh @@ the squares and c cancel
+\tfrac{s(t + h) - s(t - h)}{2h} = 2at + b @@ 
+\htmlClass{new}{= s^{\prime}(t)} @@ the slope at t (13d)
+  </pre>
+  <p data-pid="1ea7c9">Position-slope technique: <b>speed from logged positions is a chord slope; each position’s error e gives the slope an error up to 2e over the chord’s length, so a longer chord is steadier but averages over more change; a chord centred on the moment wanted gives the exact slope for steady speeding up, so choose the shortest centred chord whose error you can bear.</b> Satellite receivers mostly read speed another way, from the shifted pitch of footing 6, which is far steadier.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·meas2.3.1</span><span class="ph understand">understand</span>Why does a short chord give a noisy speed from logged positions, and why is a chord centred on the moment wanted better than one that starts there?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13meas24">
+  <h2 class="sthead"><span class="stno">13meas24</span>Light Gates and Their Flags</h2>
+  <p data-pid="7bc7e2">Terry times a glider on an air track. 13phys9 gave the idea: a card of width w blocks a beam for a time t and passes at w over t. The gate itself is a small lamp of invisible light facing a light cell across a gap. Its electronics start the clock when the light at the cell falls below half and stop it when it rises above half. The beam has a width of its own, about a millimetre, so the front edge and the back edge each take a moment to cross it; switching at half makes those moments cancel.</p>
+  <p data-pid="0317bc">The flag on the glider is 100.0 mm wide, measured with a calliper to half a millimetre. The gate times to a tenth of a millisecond. Errors through a quotient add as shares (13m8):</p>
+  <pre class="lines" data-k="ember" data-label="this page: blocked for 0.2000 s">
+v = \tfrac{0.1000}{0.2000} = 0.500 \text{ m/s} @@ 
+\tfrac{0.5}{100} + \tfrac{0.0001}{0.2} = 0.5\% + 0.05\% @@ shares add
+\htmlClass{new}{v = 0.500 \pm 0.003 \text{ m/s}} @@ the flag’s width dominates
+  </pre>
+  <p data-pid="837436">A flag reads the mean speed over its own width, which is close to the speed at its middle if the glider changes speed little meanwhile. For a thing with no flag, two gates a known distance apart time its front edge passing each, and the speed is that distance over the time, a mean over the gap between them.</p>
+  <p data-pid="cb068b">Gate technique: <b>a light gate starts and stops its clock as the light falls and rises through half, so a flag’s measured width over the time blocked is its speed; the flag’s and the clock’s errors add as shares, and the reading is a mean over the flag; two gates a known distance apart give a mean speed over that distance for anything that breaks both beams.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·meas2.4.1</span><span class="ph understand">understand</span>How does a light gate time a flag so that the beam’s own width does not matter, and how do the errors in the flag’s width and the time combine?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13meas25">
+  <h2 class="sthead"><span class="stno">13meas25</span>A Surface Sliding Past a Camera</h2>
+  <p data-pid="ef6f88">Claire’s computer mouse has no ball. Under it, a lamp lights the desk from a low slant so that every fibre and speck throws a shadow, and a tiny camera of 30 by 30 cells takes 1500 pictures a second. A chip beside it slides each picture over the one before, one cell at a time in each direction, and finds the shift at which the two match best. From here on, that shift is the picture’s <i>slide</i>.</p>
+  <p data-pid="422c11">The lens makes each cell see a patch of desk 0.05 mm across. So the mouse’s speed is the slide in cells, times the patch, times the pictures per second.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a slide of 4 cells a picture">
+4 \times 0.05 \text{ mm} = 0.2 \text{ mm a picture} @@ 
+\htmlClass{new}{0.2 \times 1500 = 300 \text{ mm/s}} @@ 
+\text{most it can follow: about } 15 \times 0.05 \times 1500 @@ half the picture a frame
+\approx 1100 \text{ mm/s} @@ faster, and the pictures no longer overlap
+  </pre>
+  <p data-pid="ffabb5">On glass or a glossy white sheet there is nothing to match, and the mouse stops. Lifted, its lens no longer sees the desk sharply and the patch size is wrong. Each slide is also rounded to whole cells, or to fractions found by comparing neighbours, and these small errors add up as the counts are summed.</p>
+  <p data-pid="f93e48">Slide technique: <b>a camera looking at a textured surface reads speed as the shift between successive pictures that makes them match best, times the patch of surface one cell sees, times the pictures per second; it needs texture, the patch must be known, so the distance to the surface must stay fixed, and the shift per picture must stay well under the picture’s size.</b> A small drone looking down does the same, with the patch growing in proportion to its height (9phys48), so it must also measure its height.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·meas2.5.1</span><span class="ph understand">understand</span>How does a camera watching a surface find the speed from successive pictures, and what limits the fastest speed it can follow?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13meas26">
+  <h2 class="sthead"><span class="stno">13meas26</span>Speed From a Shifted Echo</h2>
+  <p data-pid="8f4447">Evita’s tennis club has a radar on a post behind the server that shows each serve’s speed. It sends a steady radio wave at 24.125 billion cycles a second. With radio’s speed 300 million metres a second (13n), the crests are about 12.4 mm apart. The wave bounces off the ball and comes back, and the radar mixes the echo with what it is sending.</p>
+  <p data-pid="8f3c0f">If the ball comes towards the radar at v, the path out and back shortens by 2v each second, so 2v over the crest spacing more crests arrive each second than are sent. Mixed, the two waves beat at that difference (6phys10), and the radar counts the beats.</p>
+  <pre class="lines" data-k="ember" data-label="this page: crests 0.01243 m apart">
+\text{beats a second} = \tfrac{2v}{0.01243} @@ out and back
+8045 \text{ beats}: \ v = \tfrac{8045 \times 0.01243}{2} \approx 50.0 \text{ m/s} @@ 
+\htmlClass{new}{50.0 \times 3.6 = 180 \text{ km/h}} @@ 
+  </pre>
+  <p data-pid="af0a8b">The radar is checked with a tuning fork stamped with a speed. Struck and held before it, the fork’s prongs move to and fro at the beat rate that speed would give, and the display must show the stamped speed. The radar reads only the part of the motion along its beam: a ball moving across the beam at a slant reads low, by a share that waits for rung 21’s arrows. So the radar sits on the line of play.</p>
+  <p data-pid="024e31">Echo-pitch technique: <b>a radar mixes its sent wave with the echo, and the beats come at twice the speed towards it over the crest spacing; it reads only the speed along the beam, is checked with a tuning fork that vibrates at the beat rate of a stamped speed, and must be set in line with the motion.</b> A satellite receiver reads its speed from the same kind of shift in each satellite’s signal, and stations read a spacecraft’s speed along the line to it to a fraction of a millimetre a second.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·meas2.6.1</span><span class="ph understand">understand</span>Why does an echo from a thing moving towards a radar beat with the sent wave at a rate in proportion to its speed, and why does the radar read low when the motion is at a slant to the beam?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13meas27">
+  <h2 class="sthead"><span class="stno">13meas27</span>Speed From Timed Laser Pulses</h2>
+  <p data-pid="cd5eb5">Jean’s port guides a tanker onto its quay with lasers fixed on the quay facing the hull. Each sends short pulses of light and times each one’s return. Light out to the hull and back covers twice the range, so the range is light’s speed times the time, halved. A nanosecond of time is 15 cm of range, so the timing must be very fine.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one pulse">
+\text{back after } 200 \text{ ns} @@ 
+\htmlClass{new}{\tfrac{300\,000\,000 \times 0.000\,000\,2}{2} = 30 \text{ m}} @@ the range
+  </pre>
+  <p data-pid="346059">The speed is the slope of range against time (footing 3). Each range is good to about 2 cm, so the instrument fires many pulses and takes chords several seconds long. The pilot reads the approach in centimetres a second on a large board, and keeps it below the limit the quay was built for, often around 10.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two ranges 10 s apart">
+\tfrac{30.00 - 29.20}{10} = 0.080 \text{ m/s} @@ 8 cm/s, closing
+\htmlClass{new}{\pm \tfrac{2 \times 0.02}{10} = \pm 0.004 \text{ m/s}} @@ error 2e over h
+  </pre>
+  <p data-pid="8579f5">Laser-range technique: <b>time light pulses out and back, so the range is light’s speed times the time over two; the speed is the slope of range over time, its error the range error doubled over the chord’s length, so many pulses and long chords make it steady; a narrow beam picks out one target, and it reads only the speed along the beam.</b> A laser speed instrument held by hand works the same way over a fraction of a second.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·meas2.7.1</span><span class="ph understand">understand</span>How does an instrument that times light pulses find a speed, and why does it need many pulses rather than two?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13meas28">
+  <h2 class="sthead"><span class="stno">13meas28</span>Moves to Watch Out For</h2>
+  <p data-pid="41ad4b">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{roll per turn from the printed size}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; roll the loaded wheel one turn along the ground; load flattens it (13meas21)
+\text{worn tyres make it read low}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; a smaller wheel turns more for the same road, so it reads higher (13meas22)
+h \text{ as short as possible}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the slope’s error 2e over h grows as the chord shrinks (13meas23)
+\text{flag’s width from the label}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; its error adds as a share to the speed’s; measure it (13meas24)
+\text{beats} = v / \text{crest spacing}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the echo’s path is out and back: 2v over the spacing (13meas26)
+\text{radar set to one side of the play}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it reads only the speed along its beam (13meas26)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·meas2.8.1</span><span class="ph understand">understand</span>Which move above forgets that an echo travels both ways, and what does the footing it cites put in its place?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">13·meas2.9.1</span><span class="tagq">do</span>Find the roll per turn of a wheel you can reach by rolling it along the ground loaded and unloaded, and say how far the speeds a counter would show differ between the two.</div>
+  <div class="chq"><span class="chid">13·meas2.9.2</span><span class="tagq">make</span>Design a check for a speed instrument of your choice that needs no second speed instrument, and say what you would measure, with what, and how its error would compare with the instrument’s.</div>
+  <div class="chq"><span class="chid">13·meas2.9.3</span><span class="tagq">converse</span>A centred chord gives the exact slope for steady speeding up. Decide whether a centred chord that gives the exact slope at every moment means the speeding up must be steady, and give a reason or a motion that breaks it.</div>
+  <div class="chq"><span class="chid">13·meas2.9.4</span><span class="tagq">edge</span>Say what a radar reads for something moving straight across its beam, and what a surface-watching camera reads when the surface moves exactly half the picture each frame.</div>
+  <div class="chq"><span class="chid">13·meas2.9.5</span><span class="tagq">open</span>A long chord is steady but slow to notice a change, and a short one quick but noisy. Say how you would choose the chord for an instrument whose speed must be both steady and quick, and what you would test to see if your choice was right.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r13meas.html">← 13·meas · how does an atomic clock tick?</a><a href="r13meas3.html">13·meas3 · how is pressure checked against a weight? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="e84c67">The roll per turn is the wheel’s <b>rolling circumference</b>, found by a <b>rollout</b>; the magnet and switch a <b>reed switch</b> on a <b>cycle computer</b>, the toothed ring a <b>tone ring</b> or reluctor with a <b>wheel speed sensor</b>, and counting in a fixed time against timing the gap <b>frequency counting</b> against <b>period measurement</b>. The magnet and cup are an <b>eddy current speedometer</b> or drag-cup speedometer, driven by a <b>speedometer cable</b>, with a hair spring; the count kept running is the <b>odometer</b>. The rule on reading high is in UN ECE Regulation 39. The trailed propeller is a <b>taffrail log</b> or patent log, checked over a <b>measured mile</b>. The centred chord is a <b>central difference</b>, the one that starts at the moment a <b>forward difference</b>. The light gate is a <b>photogate</b> and the flag an <b>interrupter</b> or flag; the mouse’s camera is an <b>optical mouse</b> sensor, its matching <b>image correlation</b>, and the slide <b>optical flow</b>. The echo-pitch instrument is a <b>Doppler radar</b> or <b>radar gun</b>, the shift the <b>Doppler shift</b>, the beat the <b>beat frequency</b>, and the reading low at a slant the <b>cosine effect</b>; the fork is a <b>calibration tuning fork</b>. Spacecraft speeds read this way are <b>Doppler tracking</b>. The laser instrument is a <b>lidar</b>, ranging by <b>time of flight</b>; on a quay it is a <b>laser docking system</b> or berthing aid.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="efbbf7">Otto Schulze patented the eddy current speedometer in 1902. Christian Doppler described the shift of a wave from a moving source in 1842. Radar speed meters were developed in the late 1940s, and laser speed instruments came into use in the early 1990s. Richard Lyon and Steve Kirsch each built an optical mouse in 1980; the image-matching mouse sensor that needs no special pad came on sale in 1999. The air track for timing gliders came into school laboratories in the 1960s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

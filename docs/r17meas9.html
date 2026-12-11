@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·meas9 · How Is Electrical Energy Metered?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17meas8.html">← 17·meas8 how do you measure a magnetic field?</a><a href="r17meas10.html">next: 17·meas10 how does a spectrometer split light? →</a></p>
+  <div class="tags"><span class="tag vcls">electricity and magnetism</span><span class="tag meas">17·meas9 · measuring instruments</span></div>
+  <h1>How Is Electrical Energy Metered?</h1>
+  <p data-pid="55f4e5">How is electrical energy metered? A home is billed for the energy it took over a month, not for the power it drew at any one moment, and a factory is billed for that and for how well its current is used. The instruments are a pointer that multiplies voltage by current and settles on the average, a spinning disc that turns once for each fixed share of energy, an electronic meter that samples and multiplies thousands of times a second and reports over the air, and an analyser that logs every sag and surge of the supply. This page reads each with 7phys6’s power, 16g5’s averages, 15h4’s integrals from measurements, 16meas34’s square-mean root, 8meas22’s checks against a reference and 13m8’s relative errors.</p>
+  <p class="gesture" data-pid="3b02ab">Power is voltage times current at each moment, and energy is the area under power over time. So every energy meter multiplies the two at each instant and then adds up: a pointer averages by being too slow to follow, a disc adds by turning, a chip adds by summing samples. Then ask what the multiplying can get wrong: a current that is late, a current in short gulps, a coil that takes its own share, a disc that drags, a sensor that lags its partner.</p>
+</header>
+
+<section class="class step" data-step="17meas91">
+  <h2 class="sthead"><span class="stno">17meas91</span>A Pointer That Multiplies</h2>
+  <p data-pid="ac0766">Evita checks the power a workshop heater draws with a bench wattmeter. Inside, two fixed coils of thick wire carry the heater’s current. Between them hangs a light coil of fine wire on a spindle, joined through a large resistor across the supply, so its current follows the voltage. The two coils push on each other with a twist in proportion to the product of their currents, so to the product of current and voltage at that moment (7phys6). Why coils carrying currents push on each other is the physics of a later rung; here the push is taken as measured.</p>
+  <p data-pid="ac86db">The supply swings fifty times a second, and so does the product. The coil and pointer are far too heavy to follow, so they settle where a hair spring’s twist balances the average push. The pointer reads the average of voltage times current over a cycle (16g5).</p>
+  <pre class="lines" data-k="ember" data-label="this page: what the pointer settles on">
+\text{twist now} \propto v(t)\,i(t) @@ the two coils
+P = \tfrac{1}{T}\int_0^T v\,i\,dt @@ the average over a cycle
+\htmlClass{new}{\text{pointer} \propto P} @@ the spring balances the average
+  </pre>
+  <p data-pid="232790">The meter takes a little power itself. Joined with its fine coil across the heater, the thick coils also carry the fine coil’s current; joined across the supply side, the fine coil also feels the drop on the thick coils. Each way adds a small known amount, as 8meas21 found for a plain meter.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the meter’s own share">
+\text{fine coil } 10\,000\ \Omega:\ \tfrac{230^2}{10\,000} \approx 5.3 \text{ W} @@ across the heater
+\text{thick coils } 0.05\ \Omega:\ 10^2 \times 0.05 = 5 \text{ W} @@ across the supply
+\htmlClass{new}{\text{of } 2300 \text{ W: about } 0.2\%} @@ take it off, or ignore it
+  </pre>
+  <p data-pid="38c241">Wattmeter technique: <b>a wattmeter carries the load’s current in fixed coils and a current that follows the voltage in a moving coil, so its twist at each moment is in proportion to voltage times current; the pointer is too slow to follow the swings and settles on their average, which is the power; it adds its own small draw, the moving coil’s power or the fixed coils’ loss according to how it is joined, and the joining is chosen to make that the smaller.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas9.1.1</span><span class="ph understand">understand</span>Why does a wattmeter’s pointer read the average power when the product of voltage and current swings many times a second, and what does the meter add of its own?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17meas92">
+  <h2 class="sthead"><span class="stno">17meas92</span>Not All the Current Does Work</h2>
+  <p data-pid="53e204">Mike reads a workshop motor three ways at once: a voltmeter and an ammeter that each give the square-mean root (16meas34), and a wattmeter. The volts times the amps give 2300. The wattmeter gives 1840 W. Both are right. The current rises and falls late on the voltage, so for part of each cycle one is positive while the other is negative, and the product, the power, runs back to the supply.</p>
+  <p data-pid="d1ca54">A plain shape shows it. Let the voltage jump between plus and minus V each half cycle, and the current between plus and minus I, but late by a share s of a half cycle. For the share s of each half the two have opposite signs.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a late square current">
+\text{product} = +VI \text{ for } 1 - s,\ -VI \text{ for } s @@ each half cycle
+P = VI\,(1 - s) - VI\,s = VI\,(1 - 2s) @@ the average (16g5)
+\text{square-mean roots: } V \text{ and } I @@ the square is always V², I²
+\htmlClass{new}{\tfrac{P}{VI} = 1 - 2s} @@ a quarter late: one half
+  </pre>
+  <p data-pid="629680">From here on, the <i>volt-amps</i> of a load are its square-mean voltage times its square-mean current, and its <i>work share</i> is its power over its volt-amps, at most one. The wires and the transformer heat with the square-mean current, whatever the work share, so a supplier charges large users whose work share is low, and they add capacitors to bring it near one.</p>
+  <p data-pid="38fefc">Lateness is not the only cause. A charger that draws current in short gulps near the top of each half cycle, and none between, has a low work share with no lateness at all.</p>
+  <pre class="lines" data-k="ember" data-label="this page: current in gulps, on time">
+\text{current } I_p \text{ for a share } d \text{ of each half} @@ 
+P = V I_p\,d,\quad \text{square-mean current} = I_p\sqrt{d} @@ 
+\htmlClass{new}{\text{work share} = \tfrac{d}{\sqrt d} = \sqrt d} @@ gulps a quarter wide: one half
+  </pre>
+  <p data-pid="e1f081">Work-share technique: <b>a load’s volt-amps are its square-mean voltage times its square-mean current, its power is the wattmeter’s average of their product, and the power over the volt-amps is its work share, at most one; it falls below one when the current is late on the voltage or when the current comes in gulps, and the wiring carries the full square-mean current whatever the share.</b> For smooth swinging supplies the share is the cosine of the lag; rung 21 carries that (21elec1, 21phys75).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas9.2.1</span><span class="ph understand">understand</span>What do a voltmeter and ammeter miss that a wattmeter catches, and what two different causes make a load’s work share less than one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17meas93">
+  <h2 class="sthead"><span class="stno">17meas93</span>A Disc That Turns for Each Share of Energy</h2>
+  <p data-pid="a5b446">Joy’s house has an old meter with a window. Behind it an aluminium disc turns, with a dark mark on its rim. The plate reads 7.2 Wh for each turn. The disc sits between two cores: one wound with many turns of fine wire across the supply, one with a few turns of thick wire carrying the house’s current. Their fields stir currents in the disc and push it round with a twist in proportion to the power, as the wattmeter’s coils do.</p>
+  <p data-pid="d4b5cc">A permanent magnet straddles the disc’s edge, and a disc turning through a magnet is dragged in proportion to its speed. The disc speeds up until drag matches push, so its speed is in proportion to the power, and its turns count the area under power over time, the energy (16g4).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the disc’s two laws">
+\text{push} \propto P,\quad \text{drag} \propto \text{speed} @@ 
+\text{speed} = \tfrac{P}{K},\quad \text{turns} = \tfrac{1}{K}\int P\,dt = \tfrac{E}{K} @@ K the energy a turn
+\htmlClass{new}{K = 7.2 \text{ Wh a turn}} @@ stamped on the plate
+  </pre>
+  <p data-pid="4b6823">Joy switches off everything but the kettle and times ten turns of the mark: 130 seconds. So the kettle draws about two kilowatts, and the meter can be checked against the kettle’s plate, or the kettle against the meter.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a kettle, timed on the disc">
+10 \times 7.2 = 72 \text{ Wh in } 130 \text{ s} @@ 
+P = \tfrac{72 \times 3600}{130} \approx 1994 \text{ W} @@ Wh to joules
+\htmlClass{new}{\text{plate } 2000 \text{ W: within } 0.3\%} @@ 
+  </pre>
+  <p data-pid="e5bfb9">Disc-meter technique: <b>an induction meter pushes an aluminium disc with a twist in proportion to the power, from a voltage core and a current core, and drags it with a magnet in proportion to its speed, so the disc turns at a speed in proportion to the power and the count of its turns, times the energy a turn stamped on the plate, is the energy used; timing turns with one known load gives the power.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas9.3.1</span><span class="ph understand">understand</span>Why does a brake magnet make the disc’s speed follow the power, and how does a count of turns become an energy?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17meas94">
+  <h2 class="sthead"><span class="stno">17meas94</span>Reading the Dials and Setting the Disc</h2>
+  <p data-pid="abcee0">The disc drives a train of gears to a row of small dials, each worth ten of the one on its right. Neighbouring dials turn opposite ways. Joy reads each dial as the last figure its pointer has passed. A pointer that seems to sit on a figure has passed it only if the dial on its right has passed nought.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s five dials, left to right">
+4,\ 7,\ \text{on } 3,\ 9,\ 6 @@ as seen
+\text{right of the 3 reads } 9:\ \text{not past nought} @@ so the 3 is not reached
+\htmlClass{new}{47\,296 \text{ kWh}} @@ the middle dial reads 2
+  </pre>
+  <p data-pid="1b7bc2">The disc is set right at the factory and after repair by running it beside a reference meter (8meas22) at three loads. At full load the brake magnet is slid in or out: nearer the centre, the disc’s rim passes it slower, the drag falls and the disc speeds up. At a tenth of full load a small plate under the voltage core gives a light forward push that cancels the friction of the bearings. At a load whose current is late, a small loop sets the voltage core’s own lag.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a test at three loads">
+\text{error} = \tfrac{\text{meter} - \text{reference}}{\text{reference}} @@ as a share (13m8)
+\text{full load: } +0.8\% @@ slide the magnet out
+\text{tenth load: } -1.9\% @@ more friction push
+\htmlClass{new}{\text{late current, share } 0.5: +0.4\%} @@ within class
+  </pre>
+  <p data-pid="deeb5c">With the voltage on and nothing drawn, the friction push can turn the disc slowly for ever. So two small holes are cut in the disc; as one passes the voltage core the push on it fails and the disc stops there. Its errors with age: worn bearings drag and the meter reads low at light loads; a weakened magnet drags less and it reads high everywhere; at heavy loads the current core’s own field brakes the disc and it reads low.</p>
+  <p data-pid="8dfec5">Disc-setting technique: <b>read a dial register from the left, each dial as the last figure passed, counting a figure as passed only if the dial to its right has passed nought; set a disc meter against a reference at full load by the brake magnet’s place, at a tenth of load by a friction-cancelling push, and at a late current by the voltage core’s lag, and stop it creeping with holes in the disc; with age it drifts low at light loads from wear, and high everywhere as its magnet weakens.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas9.4.1</span><span class="ph understand">understand</span>Why is each adjustment of a disc meter made at a different load, and what does each kind of ageing do to its readings?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17meas95">
+  <h2 class="sthead"><span class="stno">17meas95</span>Sampling and Multiplying in a Chip</h2>
+  <p data-pid="fcbf8f">Claire’s new meter has no disc. The current passes through a short strip of an alloy whose resistance hardly changes with warmth (8meas24), about two hundred millionths of an ohm, with separate sense wires (7phys47), so its tiny voltage is in proportion to the current. A chain of resistors brings the supply voltage down to a fraction of a volt. A converter reads both thousands of times a second.</p>
+  <p data-pid="7424eb">For each pair of readings the chip multiplies voltage by current and adds the product, times the time between readings, to a running total. That is 15h4’s integral from measurements, done without stopping. Each time the total passes a fixed amount, it lights a lamp on the front for a blink and counts on.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four readings, a tenth of a millisecond apart">
+(v, i):\ (300, 12),\ (310, 13),\ (305, 12),\ (290, 11) @@ V and A
+\sum v\,i = 3600 + 4030 + 3660 + 3190 = 14\,480 @@ 
+\times 10^{-4} \text{ s} = 1.448 \text{ J} @@ this slice
+\htmlClass{new}{\text{blink each } 3600 \text{ J: } 1000 \text{ a kWh}} @@ stamped on the plate
+  </pre>
+  <p data-pid="a4644d">The lamp is how the meter is tested: a light sensor counts blinks against a reference meter, as turns were counted on the disc. Its errors come from its sensors. A current sensor that answers a few millionths of a second late makes every current reading late, which matters little when the current is on time and much when the current is already late (footing 2). So at the factory the chip is given a gain and a delay correction, each found against a reference at known loads.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a late sensor, square model of footing 2">
+\text{true } 1 - 2s,\ \text{read } 1 - 2(s + \delta) @@ δ the sensor’s lag share
+s = 0:\ \text{share off by } 2\delta @@ 
+\htmlClass{new}{s = \tfrac14:\ \text{off by } \tfrac{2\delta}{1/2} = 4\delta} @@ twice as much
+  </pre>
+  <p data-pid="8b4d70">Sampling-meter technique: <b>an electronic meter senses current as the voltage on a low, steady resistance or through a current sensor, brings the supply voltage down by a divider, reads both thousands of times a second, and adds each product times the time step to a running total, the energy; a lamp blinks once for each fixed energy so it can be tested against a reference; its errors are each sensor’s gain and any delay between them, which grows in weight as the current grows late, and are corrected in the chip at the factory.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas9.5.1</span><span class="ph understand">understand</span>Why does a delay between a meter’s voltage and current readings matter more for some loads than others, and how is an electronic meter tested?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17meas96">
+  <h2 class="sthead"><span class="stno">17meas96</span>A Meter That Keeps Time and Reports</h2>
+  <p data-pid="3fcf09">Sarah has solar panels, and her smart meter keeps two totals: energy taken from the grid and energy sent to it, by which way the power flows at each sample. Every half hour it stores the growth of each total in that half hour, with the time from its own clock, and sends the stored values over a radio link. The supplier can then charge a different price at each hour.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a check on stored half hours">
+\text{taken: } 8312.4 \to 8314.1 \text{ kWh} @@ total at the ends of an hour
+\text{half hours: } 0.9 + 0.8 = 1.7 @@ 
+\htmlClass{new}{8314.1 - 8312.4 = 1.7:\ \text{they agree}} @@ no reading lost
+  </pre>
+  <p data-pid="6c93f5">The half-hour values must add to the total’s growth; a gap flags a lost message or a clock reset. The clock is set over the link, since a meter whose clock runs a minute fast puts energy into the wrong price band. The meter also logs its cover being opened, a strong magnet held near its sensors, and power cuts with their times.</p>
+  <p data-pid="ae5208">Interval technique: <b>a smart meter keeps running totals of energy taken and energy sent, stores each total’s growth over every fixed interval with the time from a clock set over its link, and reports them; the intervals must add to each total’s growth, which checks the data, and a wrong clock moves energy between price bands without changing the totals.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas9.6.1</span><span class="ph understand">understand</span>What check do stored interval values allow against the running totals, and what does a wrong meter clock get wrong while leaving the totals right?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17meas97">
+  <h2 class="sthead"><span class="stno">17meas97</span>An Analyser That Logs the Supply’s Faults</h2>
+  <p data-pid="bda91d">Randy’s lights flicker and a machine trips now and then. An engineer leaves an analyser in the switch room for a week: voltage leads on each line and the neutral, and flexible current loops round each cable. It reads every cycle and works out the square-mean voltage over each half cycle, refreshed every half cycle.</p>
+  <p data-pid="213ddb">Against the declared 230 V it keeps bands. A half-cycle value below nine tenths of declared starts a dip, above eleven tenths a swell, and below one tenth an interruption (not yet revisited). For each it logs the start, the length and the worst value.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one logged event, half cycles of 10 ms">
+230,\ 229,\ 190,\ 185,\ 188,\ 228 \text{ V} @@ half-cycle values
+\text{below } 0.9 \times 230 = 207:\ \text{three} @@ 
+\htmlClass{new}{\text{dip, } 30 \text{ ms, down to } 185 \text{ V}} @@ the machine’s trip time
+  </pre>
+  <p data-pid="c64f4e">It also keeps slow summaries: square-mean values over blocks of a fifth of a second, then ten minutes, a flicker figure from how a lamp’s brightness would swing in that voltage, the work share and the peak share (16meas3) of the current. Two analysers built to the same rules give the same log; one built to other rules may count a different number of dips. Splitting a distorted wave into its pure tones, the harmonics, needs rung 21’s sines and a later rung’s splitting.</p>
+  <p data-pid="20e5b1">Supply-log technique: <b>a power-quality analyser reads every cycle of each line’s voltage and current, works out the square-mean voltage over each half cycle, and logs as an event every run of values outside set bands about the declared voltage, a dip, a swell or an interruption, with its start, length and worst value; it adds slow summaries of level, flicker, work share and peak share, and its counts are comparable only between instruments that follow the same rules.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas9.7.1</span><span class="ph understand">understand</span>Why does a supply analyser work out its value over each half cycle, and why can two analysers count a different number of dips on the same supply?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17meas98">
+  <h2 class="sthead"><span class="stno">17meas98</span>Moves to Watch Out For</h2>
+  <p data-pid="c10973">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{volts} \times \text{amps} = \text{power}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; that is the volt-amps; the power is the average of the product, smaller when the current is late or in gulps (17meas92)
+\text{current on time, so work share } 1\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; current in short gulps lowers the share with no lateness (17meas92)
+\text{disc runs fast, so tighten the bearings}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a fast disc at full load is set by the brake magnet’s place (17meas94)
+\text{pointer on 3, so read 3}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; it has passed 3 only if the dial to its right has passed nought (17meas94)
+\text{tested at full load, so good at every load}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; friction shows at light loads and lag at late currents: test at all three (17meas94)
+\text{tiny sensor delay, so ignore it}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; its error grows as the current grows late; correct it in the chip (17meas95)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas9.8.1</span><span class="ph understand">understand</span>Which move above takes the product of the square-mean voltage and current for the power, and what does the wattmeter catch that it misses?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·meas9.9.1</span><span class="tagq">do</span>Time the disc or count the blinking lamp on a meter you can see with one known appliance running, work out its power, and compare it with the appliance’s plate, saying how much of the gap could be the meter’s.</div>
+  <div class="chq"><span class="chid">17·meas9.9.2</span><span class="tagq">make</span>Make up a square voltage and a square current with a chosen lateness and gulp width together, and work out the power, the volt-amps and the work share; then check your answer against each cause taken alone.</div>
+  <div class="chq"><span class="chid">17·meas9.9.3</span><span class="tagq">converse</span>A wattmeter reading equal to volts times amps means a work share of one. Decide whether a work share of one means the current has the same shape as the voltage, and give a reason.</div>
+  <div class="chq"><span class="chid">17·meas9.9.4</span><span class="tagq">edge</span>Say what a disc meter, an electronic meter and a wattmeter each read when the load takes nothing, when the current is late by a whole quarter cycle of a smooth supply, and when power flows back into the grid.</div>
+  <div class="chq"><span class="chid">17·meas9.9.5</span><span class="tagq">open</span>Homes now both take and send energy, and appliances draw current in gulps. Say what a meter would need to measure to charge fairly for the heating a home’s current causes in the street’s cables, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17meas8.html">← 17·meas8 · how do you measure a magnetic field?</a><a href="r17meas10.html">17·meas10 · how does a spectrometer split light? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="8a6c26">The pointer instrument is an <b>electrodynamometer wattmeter</b>, its fixed coils the <b>current coils</b> and its moving coil the <b>pressure coil</b> or <b>voltage coil</b>; the square-mean root is the <b>RMS value</b>. The volt-amps are the <b>apparent power</b> in VA, the wattmeter’s average the <b>real power</b> or <b>active power</b> in W, and the work share the <b>power factor</b>; a late current is <b>lagging</b>, and the capacitors that fix it are <b>power factor correction</b>. Gulps of current give <b>distortion power factor</b>, lateness <b>displacement power factor</b>. The disc meter is an <b>induction watt-hour meter</b> or <b>electromechanical meter</b>, the energy a turn its <b>meter constant</b> K<sub>h</sub>, its dials the <b>register</b>, its brake the <b>braking magnet</b>, the friction push the <b>light load adjustment</b>, the lag loop the <b>lag adjustment</b> or <b>power factor adjustment</b>, the slow turning <b>creep</b> and the holes <b>anti-creep holes</b>. The electronic meter’s strip is a <b>shunt resistor</b> of <b>manganin</b>; other sensors are the <b>current transformer</b> and the <b>Rogowski coil</b>; the converter is an <b>analog-to-digital converter</b>, often of the <b>sigma-delta</b> kind, the lamp the <b>test LED</b> or <b>pulse output</b> in impulses per kWh, and the gain and delay corrections <b>calibration constants</b> and <b>phase compensation</b>. The reporting meter is a <b>smart meter</b> within <b>advanced metering infrastructure</b>, with <b>import</b> and <b>export registers</b>, <b>interval data</b> and <b>time-of-use tariffs</b>. The analyser is a <b>power quality analyzer</b>; its half-cycle value is the <b>RMS½</b>, the events <b>voltage sags</b> or <b>dips</b>, <b>swells</b> and <b>interruptions</b>, the flicker figure the <b>short-term flicker severity</b> P<sub>st</sub>, the pure tones <b>harmonics</b>, and the shared rules <b>IEC 61000-4-30</b> with its <b>Class A</b> instruments.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="ae2b46">Wilhelm Weber built the electrodynamometer in the 1840s. Oliver Shallenberger made an induction meter for alternating current in 1888, and Ottó Bláthy of the Ganz works patented the induction watt-hour meter in 1889, the form that ran in homes for a century. Elihu Thomson built a recording wattmeter around the same time. Electronic meters replaced discs from the 1990s; Italy fitted smart meters to most homes in the early 2000s. The rules for power-quality instruments were gathered in IEC 61000-4-30, first issued in 2003.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

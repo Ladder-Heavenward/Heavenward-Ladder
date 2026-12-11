@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>14·meas · How Does a Sensor Turn the World Into a Signal?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r14marine4.html">← 14·marine4 how is a craft powered under water?</a><a href="r14meas2.html">next: 14·meas2 how does light measure a distance? →</a></p>
+  <div class="tags"><span class="tag vcls">foundations of measurement</span><span class="tag meas">14·meas · measuring instruments</span></div>
+  <h1>How Does a Sensor Turn the World Into a Signal?</h1>
+  <p data-pid="8cb4f2">How does a sensor turn the world into a signal? 8elec2 set a part whose resistance follows heat or light in a divider, 7phys44 balanced a bridge, 7phys47 and 8meas23 took the leads out with four wires or three, and 9phys35 checked a load cell with known masses. But the signals real sensors give are tiny: millionths of a volt for each degree, thousandths of an ohm for a stretch. This page reads a sensor’s sensitivity as a slope, follows a thermocouple and its cold end, reads a strain gauge bridge off balance, builds a load cell from four gauges and six wires, lifts its millivolts with an amplifier that ignores what both wires share, turns the result into a count by halving, and asks how often a signal must be looked at to be seen truly.</p>
+  <p class="gesture" data-pid="0b8764">Ask of every link from the world to the number how much signal it gives for each unit of what is measured, and what else moves that signal. Arrange for the unwanted movers to cancel, read the wanted change against the same supply that drives it, and look often enough that nothing fast can pass itself off as something slow.</p>
+</header>
+
+<section class="class step" data-step="14meas1">
+  <h2 class="sthead"><span class="stno">14meas1</span>Volts for Each Degree: A Thermocouple</h2>
+  <p data-pid="5e59b1">Claire’s kiln has a thermocouple: two wires of different alloys, one of nickel and chromium and one of nickel and aluminium, welded together at the hot tip. Where the two wires end on the copper terminals of the controller, a small voltage appears, set by the difference in temperature between the tip and those terminals. From here on, a <i>transducer</i> is a part that turns one kind of quantity into another, usually into an electrical signal, and its <i>sensitivity</i> at an input is the slope of its output against its input there (13a3), in output units over input units (13n1).</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>tip above the terminals, °C</th><th>0</th><th>100</th><th>300</th><th>400</th><th>500</th></tr>
+    <tr><th>voltage, mV</th><td>0</td><td>4.096</td><td>12.209</td><td>16.397</td><td>20.644</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: the slope changes along the table">
+\tfrac{4.096 - 0}{100} \approx 41\ \mu\text{V per degree} @@ chord near the bottom (13a1)
+\htmlClass{new}{\tfrac{20.644 - 16.397}{100} \approx 42.5\ \mu\text{V per degree}} @@ chord near 400
+  </pre>
+  <p data-pid="80fa29">The terminals are not at 0 °C: they sit at the room’s 25 °C, worth 1.000 mV on the table. So a small sensor on the terminal block reads their temperature, and the controller adds back the voltage a thermocouple would make from 0 °C to there before it looks up the table. From here on, a <i>cold-end correction</i> is that added voltage.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 15.397 mV at the terminals">
+15.397 + 1.000 = 16.397\ \text{mV} @@ cold end added
+\to\ 400\ ^\circ\text{C} @@ from the table
+\text{left out: } 300 + \tfrac{15.397 - 12.209}{0.041\,88} \approx 376 @@ chord from 300 to 400
+\htmlClass{new}{\text{reads about } 24 \text{ degrees low}} @@ not exactly 25: the slope differs
+  </pre>
+  <p data-pid="c2cf63">Thermocouple technique: <b>a transducer’s sensitivity at an input is the slope of its output against its input there; a thermocouple gives a voltage set by the difference in temperature between its tip and the terminals where its wires end, so the instrument reads the terminals’ temperature, adds the voltage for it, and turns the sum into a temperature by the curved table, not by one slope.</b> An error in the cold end passes straight into the reading, and extension wire of the wrong alloy makes a new, unwanted junction.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·meas.1.1</span><span class="ph understand">understand</span>What is a transducer’s sensitivity, and why must a thermocouple’s instrument know the temperature where the wires end?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14meas2">
+  <h2 class="sthead"><span class="stno">14meas2</span>A Bridge Read Off Balance</h2>
+  <p data-pid="450f27">Terry glues a foil strain gauge to a steel bar: a zigzag of thin alloy foil on a plastic backing, 350 Ω, its long runs along the bar. When the bar stretches, the foil grows longer and thinner and its resistance rises. From here on, a gauge’s <i>stretch factor</i> is its share of change in resistance over its share of change in length; for this foil it is about 2.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a stretch of one part in a thousand">
+\tfrac{\Delta R}{R} = 2 \cdot 0.001 = 0.002 @@ the stretch factor
+\Delta R = 0.002 \cdot 350 = 0.7\ \Omega @@ too small to read on a meter
+  </pre>
+  <p data-pid="502adc">7phys44’s bridge found a resistance by balancing. A strain gauge changes too fast and too slightly for that. So the bridge is balanced once, at no load, with the gauge in one arm and three fixed 350 Ω resistors in the others, and then read off balance: the voltage between the two middles is the signal. Write x for the gauge’s share of change. With a supply V across the bridge, the gauge’s middle sits at V(1 + x)/(2 + x) and the other at V/2.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the output’s tangent line at balance">
+v(x) = V\big(\tfrac{1 + x}{2 + x} - \tfrac12\big) = V\big(\tfrac12 - \tfrac{1}{2 + x}\big) @@ the gap between middles
+\big(\tfrac{1}{2 + x}\big)' \text{ at } 0 = -\tfrac{1}{4} @@ 1/x at 2 (13a6, 13e)
+v'(0) = \tfrac{V}{4} @@ the sensitivity
+\htmlClass{new}{v \approx \tfrac{V}{4} \cdot x = \tfrac{5}{4} \cdot 0.002 = 2.5\ \text{mV}} @@ tangent line (13a7), 5 V supply
+  </pre>
+  <p data-pid="5eb805">The exact output, 2.4975 mV, is a tenth of a percent below the tangent line, small enough at these stretches. Warmth is the larger trouble: the foil’s resistance and the bar’s length both change with temperature. So a second gauge, on an unloaded scrap of the same steel beside it, goes in the neighbouring arm; warmth moves both alike and cancels, as 8meas23’s matched leads did.</p>
+  <p data-pid="f0fdb2">Off-balance technique: <b>to read a small change of resistance, balance a bridge once at rest and then read the voltage between its middles; near balance the output is the bridge supply over four times the gauge’s share of change, the tangent line at balance, and a matched gauge that feels the warmth but not the load, in the neighbouring arm, cancels the warmth.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·meas.2.1</span><span class="ph understand">understand</span>Why is a strain gauge bridge read off balance rather than balanced, and how does a second gauge in the neighbouring arm cancel warmth?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14meas3">
+  <h2 class="sthead"><span class="stno">14meas3</span>Four Gauges and Six Wires: A Load Cell</h2>
+  <p data-pid="dfad03">Sarah’s bench scale stands on a load cell: a block of aluminium machined so that its middle bends in a set way under load, with four gauges glued where it bends most. Two are stretched and two squeezed, and they make all four arms of the bridge, each stretched gauge opposite a stretched one. Then every arm moves the output the same way, the output is four times a single gauge’s and in exact proportion to the stretch, and warmth, which moves all four alike, cancels.</p>
+  <p data-pid="b23db8">A cell is rated by its output at full load for each volt of supply. From here on, a cell’s <i>millivolts per volt</i> is that rating. The reading is divided by the supply that is driving the bridge at that moment, so a supply that sags or drifts cancels out.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a 50 kg cell rated 2 mV per V">
+2 \cdot 10 = 20\ \text{mV at } 50\ \text{kg} @@ 10 V supply
+\tfrac{12.4}{10} = 1.24\ \text{mV per V} @@ reading over supply
+\htmlClass{new}{\tfrac{1.24}{2} \cdot 50 = 31\ \text{kg}} @@ its share of full load
+  </pre>
+  <p data-pid="075da6">The cell sits at the end of a long cable. Each supply wire has 2 Ω, so the bridge, 350 Ω, receives less than the 10 V the instrument sends. Two more wires, carrying no current, read the supply at the cell itself, as 7phys47’s sense pair read a part: that makes six wires, and the division above uses the supply the bridge really gets.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the supply lost on the cable">
+10 \cdot \tfrac{350}{354} = 9.887\ \text{V} @@ at the cell (8elec1)
+\htmlClass{new}{\text{unsensed: } 1.1\% \text{ low, } 0.35\ \text{kg at } 31} @@ sensed: nothing lost
+  </pre>
+  <p data-pid="7825bb">Load-cell technique: <b>a load cell carries four gauges where a shaped block bends, stretched and squeezed in opposite arms, so its bridge output is four times one gauge’s, in proportion to the load, with warmth cancelled; it is rated in millivolts per volt at full load, read as output over the supply actually reaching it, sensed by a separate pair of wires, and checked with known masses (9phys35).</b> A cell’s remaining errors are a slow creep under a steady load, a small difference between loading and unloading, and a load placed off its centre.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·meas.3.1</span><span class="ph understand">understand</span>Why are a load cell’s four gauges set stretched and squeezed in opposite arms, and why is its output divided by the supply measured at the cell?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14meas4">
+  <h2 class="sthead"><span class="stno">14meas4</span>Lifting Millivolts Off a Shared Voltage</h2>
+  <p data-pid="c4b4df">Sarah’s cell gives at most 20 mV, but each of its two output wires sits near 5 V, half the supply. The signal is the small gap between two large voltages that the wires share. Hum from mains wiring nearby also lands on both wires alike.</p>
+  <p data-pid="9809ae">From here on, an <i>amplifier</i> is a part whose output is its input times a fixed number, its <i>gain</i>; a <i>difference amplifier</i> multiplies the gap between its two inputs and ignores what they share. A difference amplifier made for sensors takes almost no current from either wire, so it does not sag the bridge (8elec5), and its maker gives a gain set by one resistor.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a gain of about 100">
+G = 1 + \tfrac{49.4\ \text{k}\Omega}{R_G} @@ the maker’s rule
+R_G = \tfrac{49\,400}{99} \approx 499\ \Omega @@ for G = 100
+\htmlClass{new}{20\ \text{mV} \cdot 100 = 2.0\ \text{V}} @@ full load, at the output
+  </pre>
+  <p data-pid="421b83">The amplifier adds errors of its own. It acts as if a small fixed voltage, its offset, sat in its input, and multiplies that with the signal. It ignores what the wires share only to a stated ratio, often about 100 000 to 1. And both of these drift with warmth.</p>
+  <pre class="lines" data-k="ember" data-label="this page: each error, in kilograms">
+\tfrac{50\ \mu\text{V}}{20\ \text{mV}} \cdot 50 = 0.125\ \text{kg} @@ offset of 50 μV
+\tfrac{5\ \text{V}}{100\,000} = 50\ \mu\text{V} \to 0.125\ \text{kg} @@ the shared 5 V, leaking through
+\htmlClass{new}{\text{both fixed: taken off at zero load}} @@ their drift is not
+  </pre>
+  <p data-pid="b89d68">Small-signal technique: <b>lift a small sensor signal with a difference amplifier that draws almost no current, multiplies the gap between its two wires by a gain set by one resistor, and ignores what the wires share to a stated ratio; refer each of its errors back to the input, compare it with the sensor’s full-scale signal, and take the fixed part off by a reading at zero load.</b> A twisted, screened cable keeps the hum alike on both wires, so that the amplifier can ignore it. How feedback inside the amplifier fixes its gain is carried at rung 28 (8elec2).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·meas.4.1</span><span class="ph understand">understand</span>Why must a sensor’s amplifier respond to the gap between its two wires and ignore what they share, and how are its own errors compared with the signal?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14meas5">
+  <h2 class="sthead"><span class="stno">14meas5</span>A Voltage Turned Into a Count by Halving</h2>
+  <p data-pid="2cfed0">The amplified voltage goes to a converter that turns it into a binary count. First a small capacitor is joined to the input and then cut off, holding the voltage still (7phys2) while the count is made. A ladder of resistors, like 7phys46’s but dividing by halves, can make any trial voltage that is a whole number of steps of a reference. A comparator (8elec6) says whether the held voltage is above or below each trial.</p>
+  <p data-pid="b80cdc">The converter runs 12e’s bisection. It tries half the reference: above keeps a 1 in the top place and below a 0. Then it halves the remaining interval, one place at a time, and each choice is a bit (12e6). With a 2.5 V reference and four bits, a held 1.80 V goes as follows.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four halvings of 1.80 V">
+1.25:\ \text{above} \to 1 @@ half the reference
+1.875:\ \text{below} \to 0 @@ 
+1.5625:\ \text{above} \to 1 @@ 
+1.71875:\ \text{above} \to 1 @@ 
+\htmlClass{new}{1011 = 11;\ \ 11 \cdot \tfrac{2.5}{16} = 1.719\ \text{V}} @@ within one step
+  </pre>
+  <p data-pid="cb163b">From here on, a converter’s <i>step</i> is the reference over two to the number of bits. Twelve bits on 2.5 V give 4096 steps of about 0.61 mV; for Sarah’s scale, with 2.0 V at full load, that is about 0.015 kg. The rounding to a step hides a spread of the step over the square root of twelve (10meas4). The reference’s own error scales every reading, so for a bridge it is best taken from the bridge’s supply, and the count is then a share of that supply. Scales that need finer steps use slower converters that average many quick coarse comparisons, reaching twenty bits and more.</p>
+  <p data-pid="3619fa">Halving-converter technique: <b>to turn a voltage into an n-bit count, hold it still on a capacitor and bisect: compare it with trial voltages from a halving ladder, keeping a 1 when it is above and a 0 when below, one bit for each halving; the step is the reference over two to the n, the rounding hides a spread of the step over the square root of twelve, and an error in the reference scales every count.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·meas.5.1</span><span class="ph understand">understand</span>How does halving turn a held voltage into a binary count one bit at a time, and what sets the size of one step?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14meas6">
+  <h2 class="sthead"><span class="stno">14meas6</span>How Often to Look</h2>
+  <p data-pid="45f800">Mike films a fan that turns 50 times a second with a camera that takes 48 frames a second. Between frames the fan turns once and a twenty-fourth, so on film it creeps forward a twenty-fourth of a turn each frame: two turns a second. At 52 frames a second it falls a twenty-sixth short of a whole turn each frame and seems to turn slowly backward.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what the frames show">
+\tfrac{50}{48} = 1 + \tfrac{1}{24}\ \text{turns a frame} @@ 
+\tfrac{1}{24} \cdot 48 = 2\ \text{turns a second} @@ seen forward
+\tfrac{50}{52} = 1 - \tfrac{1}{26}\ \text{turns a frame} @@ 
+\htmlClass{new}{\tfrac{1}{26} \cdot 52 = 2\ \text{turns a second back}} @@ seen backward
+  </pre>
+  <p data-pid="5041a4">Only the frames are kept, and nothing in them shows which story is true. At two frames a turn, half a turn each way looks the same. With more than two frames a turn, the smallest move from frame to frame is the true one. From here on, a <i>false slow</i> is a fast repetition that sampling shows as a slow one. A converter that reads a load cell ten times a second sees the 50 a second of mains hum as such a false slow, a wobble in the weight that no later sum can remove.</p>
+  <p data-pid="3a28ee">So the rule is to sample more than twice as often as the fastest repetition present, and, since a signal may hold repetitions faster than anyone wants, to put a filter before the converter that removes everything above half the sampling rate. Filters do not cut sharply, so real instruments sample at two and a half times or more. Splitting any signal into repetitions of this kind needs rung 21’s circle functions and more.</p>
+  <p data-pid="12eed6">Sampling technique: <b>sample more than twice as often as the fastest repetition in the signal, because at two samples or fewer to a repetition a fast one is shown as a false slow one that nothing after sampling can detect; so remove, with a filter before the converter, every repetition faster than half the sampling rate.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·meas.6.1</span><span class="ph understand">understand</span>Why must a signal be sampled more than twice as often as its fastest repetition, and why must the fast part be removed before sampling rather than after?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14meas7">
+  <h2 class="sthead"><span class="stno">14meas7</span>Moves to Watch Out For</h2>
+  <p data-pid="679abc">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{one slope turns every voltage into degrees}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the slope changes along the range; use the table (14meas1)
+\text{the thermocouple reads the tip’s temperature}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it reads the tip less the terminals; add the cold end (14meas1)
+\text{balance the gauge bridge at every reading}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but too slowly; read off balance (14meas2)
+\text{read the cell against the supply as set}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the cable drops some; sense it at the cell (14meas3)
+\text{amplify each output wire on its own}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the signal is the gap; the shared 5 V must be ignored (14meas4)
+\text{sample, then filter out the hum}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; a false slow cannot be removed after sampling; filter first (14meas6)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·meas.7.1</span><span class="ph understand">understand</span>Which move above tries to clean a signal after it has been sampled, and why can that not work?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">14·meas.8.1</span><span class="tagq">do</span>Take any sensor whose maker gives its output at several inputs, work out its sensitivity as the slope of chords along its range, and say over what span one slope would serve within a stated doubt.</div>
+  <div class="chq"><span class="chid">14·meas.8.2</span><span class="tagq">make</span>Make a chain from a quantity of your choosing to a count: pick a transducer, a bridge or divider, a gain and a converter, and show that one step of the count is small beside the doubt you need.</div>
+  <div class="chq"><span class="chid">14·meas.8.3</span><span class="tagq">converse</span>Two opposite gauges stretched equally in a full bridge give an output in exact proportion to the stretch. Decide whether a bridge whose output is in exact proportion to a load must have its gauges arranged that way, and give a reason.</div>
+  <div class="chq"><span class="chid">14·meas.8.4</span><span class="tagq">edge</span>Say what a halving converter gives for a held voltage exactly halfway between two steps, and for one above its reference; and say what a camera shows of a fan when the frames come exactly once a turn.</div>
+  <div class="chq"><span class="chid">14·meas.8.5</span><span class="tagq">open</span>Every link in a sensor chain adds a little doubt and a little delay. Say how one could decide, for a sensor chain of your choosing, which link most limits what the final number can be trusted for.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r14marine4.html">← 14·marine4 · how is a craft powered under water?</a><a href="r14meas2.html">14·meas2 · how does light measure a distance? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="0ba107">The transducer’s slope is its <b>sensitivity</b>; its departure from a straight line is <b>nonlinearity</b>. The kiln’s probe is a <b>type K thermocouple</b> (chromel against alumel), working by the <b>Seebeck effect</b>; the terminals are the <b>cold junction</b> or <b>reference junction</b>, the added voltage <b>cold-junction compensation</b>, the curved table the <b>thermocouple reference table</b>, and the matching wire <b>extension</b> or <b>compensating cable</b>. The foil gauge is a <b>strain gauge</b>, its stretch factor the <b>gauge factor</b>; the bridge is a <b>Wheatstone bridge</b> read in <b>deflection</b> rather than <b>null</b> mode; one active gauge is a <b>quarter bridge</b>, with a <b>dummy gauge</b> for <b>temperature compensation</b>; two active gauges a <b>half bridge</b>, four a <b>full bridge</b>. The block is a <b>load cell</b>, rated in <b>mV/V</b> (its <b>rated output</b>); dividing by the supply is <b>ratiometric measurement</b>, the supply the <b>excitation</b>, and the extra pair <b>sense lines</b> in a <b>six-wire</b> cell; its remaining errors are <b>creep</b>, <b>hysteresis</b> and <b>eccentric loading</b>. The difference amplifier for sensors is an <b>instrumentation amplifier</b>, the shared voltage the <b>common-mode voltage</b>, the ratio it ignores it by the <b>common-mode rejection ratio</b> (CMRR, usually quoted in decibels), the fixed input error the <b>input offset voltage</b>, and taking it off at zero load <b>taring</b> or <b>zeroing</b>; the gain rule is that of the AD620. The converter is a <b>successive-approximation analogue-to-digital converter</b> (SAR ADC), with a <b>sample-and-hold</b> circuit, a <b>DAC</b> made from an <b>R-2R ladder</b>, and a <b>comparator</b>; one step is the <b>least significant bit</b> (LSB), the rounding <b>quantisation error</b>; the averaging kind is the <b>delta-sigma converter</b>. The false slow is <b>aliasing</b>, the fan on film the <b>wagon-wheel effect</b>, the sampling rule the <b>Nyquist-Shannon sampling</b> rule with half the rate the <b>Nyquist frequency</b>, and the filter an <b>anti-aliasing filter</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="170394">Thomas Johann Seebeck found the thermoelectric effect in 1821. Charles Wheatstone made the bridge well known in 1843, after Samuel Hunter Christie described it in 1833. Edward Simmons and Arthur Ruge made the bonded wire strain gauge independently in 1938, and foil gauges followed in the early 1950s. Harry Nyquist set out the sampling limit for telegraph signals in 1928, Vladimir Kotelnikov proved it in 1933, and Claude Shannon gave it its common form in 1949. Successive-approximation converters were in use by the 1950s, and Analog Devices brought out the AD620 in the early 1990s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

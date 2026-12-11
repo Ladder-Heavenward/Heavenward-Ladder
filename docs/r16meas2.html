@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>16·meas2 · How Does a Compass or Gyro Find North?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r16meas.html">← 16·meas how does a microscope measure what it shows?</a><a href="r16meas3.html">next: 16·meas3 how do you measure shaking? →</a></p>
+  <div class="tags"><span class="tag vcls">angle and direction</span><span class="tag meas">16·meas2 · measuring instruments</span></div>
+  <h1>How Does a Compass or Gyro Find North?</h1>
+  <p data-pid="e609f3">How does a compass or gyro find north? A ship’s compass floats a magnet in a bowl of liquid, and the ship’s own steel pulls it aside. An aircraft feels the Earth’s field in a coil of iron driven back and forth to its limit. A gyrocompass ignores magnetism and settles on true north because the Earth turns under its spinning wheel, and a tunnel surveyor’s gyro finds north from that turning alone. This page builds each instrument with its real parts, then reads, sets and checks it, with 5nav5’s star day, 16g5’s averages, 16b’s area under a rate and 15i’s geometric sums.</p>
+  <p class="gesture" data-pid="c1892a">For each instrument, ask what it senses: the Earth’s magnetic field, or the Earth’s turning. Then ask what else it senses by mistake, the vehicle’s iron, a tilt, the vehicle’s own speed, the sensor’s own drift, and find the move that separates the two: a swing through every heading, a turn half round and back, a mean of the turning points.</p>
+</header>
+
+<section class="class step" data-step="16meas21">
+  <h2 class="sthead"><span class="stno">16meas21</span>A Magnet Floating on a Card</h2>
+  <p data-pid="1c7650">Mike’s boat steers by a compass in a bowl at the helm. Under a printed card, marked in degrees round the edge, lie a few parallel magnets. The card sits on a jewel on a fine pin, and the bowl is filled with a light oil that slows the card’s swinging. A line on the bowl, the <i>lubber line</i>, lies along the boat’s length; the degree under it is the boat’s heading. The bowl hangs in two rings on pivots, so it stays level as the boat rolls.</p>
+  <p data-pid="f96772">The card lines up with the level part of the Earth’s field. That field also slants down, steeply near the poles, so the card is weighted a little on one side to lie flat, and a card made for one half of the world tips in the other. A flexible chamber in the bowl lets the oil grow and shrink with warmth without a bubble forming.</p>
+  <p data-pid="1e62cc">The field’s level part does not point to true north. From here on, the <i>variation</i> at a place is the angle from true north to the field’s north, east or west; a chart prints it in its compass rose with a yearly change, because the field drifts; the change is given in minutes, sixtieths of a degree. Signed east plus and west minus, the true heading is the magnetic heading plus the variation.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s chart">
+\text{variation } 3^\circ \text{W in } 2016,\ 8^{\prime} \text{ E a year} @@ from the compass rose
+10 \times 8^{\prime} = 80^{\prime} \approx 1.3^\circ \text{ E} @@ ten years on
+\htmlClass{new}{\text{variation} \approx 1.7^\circ \text{W in } 2026} @@ brought up to date
+  </pre>
+  <p data-pid="08cafc">Compass technique: <b>a magnetic compass is a weighted card of magnets on a pivot in a damping liquid, read at the lubber line and kept level by rings; it points along the level part of the local field, so a reading becomes true only after the variation for that place and year is added, east plus and west minus.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·meas2.1.1</span><span class="ph understand">understand</span>What do the card, the liquid, the lubber line and the rings of a magnetic compass each do, and why must the variation be brought up to date before it is used?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16meas22">
+  <h2 class="sthead"><span class="stno">16meas22</span>The Ship’s Own Iron</h2>
+  <p data-pid="5f5b99">A steel hull is a magnet too, part fixed into it when it was built and part made in it by the Earth’s field as it heads different ways. It pulls the card aside by an amount that changes with the heading. From here on, the <i>deviation</i> on a heading is the angle from the field’s north to where the card points, signed as before.</p>
+  <p data-pid="0c95cb">To measure it, Mike swings the boat: he lines up two marks ashore whose true bearing he knows, and steers across that line on eight headings, a turn apart in eighths, reading the compass bearing of the marks each time. The difference from the magnetic bearing is the deviation for that heading. A card of these is kept by the wheel.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>heading</th><th>N</th><th>NE</th><th>E</th><th>SE</th><th>S</th><th>SW</th><th>W</th><th>NW</th></tr>
+    <tr><th>deviation, degrees</th><td>2 E</td><td>4 E</td><td>3 E</td><td>0</td><td>2 W</td><td>3 W</td><td>1 W</td><td>1 E</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: reading Mike’s card">
+\tfrac{2 + 4 + 3 + 0 - 2 - 3 - 1 + 1}{8} = 0.5^\circ \text{E} @@ the mean over a full turn (16g5)
+\text{compass } 090^\circ + 3^\circ \text{E} = 093^\circ @@ magnetic
+\htmlClass{new}{093^\circ - 1.7^\circ \approx 091^\circ \text{ true}} @@ plus the variation, which is west
+  </pre>
+  <p data-pid="5b1ea1">The part that is the same on every heading, the mean over the turn, usually means the lubber line is set crooked. The rest is taken out with correctors in the stand: small magnets laid fore and aft and across for the fixed part, two iron balls beside the bowl for the part made by the field, and an iron rod upright in front for the field’s downward slant. What is left after correcting is written on the card. How the deviation rises and falls round the turn, once and twice in a circle, is a wave that rung 21’s maths draws.</p>
+  <p data-pid="f88d97">Deviation technique: <b>a vehicle’s own iron turns the compass by a deviation that depends on the heading; it is found by swinging through equally spaced headings against marks of known bearing, its mean over the turn is a fixed error such as a crooked lubber line, most of it is cancelled by magnets and soft iron correctors, and the rest is kept on a card and added to every reading: compass plus deviation gives magnetic, plus variation gives true.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·meas2.2.1</span><span class="ph understand">understand</span>How is a compass’s deviation measured on every heading, and what does its mean over a full turn tell you?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16meas23">
+  <h2 class="sthead"><span class="stno">16meas23</span>A Core Driven to Its Limit Both Ways</h2>
+  <p data-pid="588868">Claire’s small aircraft carries no magnet on a pivot for its main heading. Out in a wingtip, away from the engine’s iron, sits a sensor of thin iron cores, each wound with two coils. From here on, a <i>fluxgate</i> is such a core: one coil drives it back and forth with an alternating current strong enough to fill it with magnetism to its limit each way, and the other coil listens.</p>
+  <p data-pid="50d6e1">With no outside field, the core reaches its limit equally late each way, and what the listening coil hears is the same on both halves of the drive. An outside field along the core helps one way and hinders the other, so the core reaches its limit early one way and late the other. The listening coil then carries a signal at twice the drive’s rate, whose size goes with the field along the core and whose sign says which way it points.</p>
+  <p data-pid="410edd">Two cores square to each other give the field’s two level parts, fore and aft and across, and the heading follows from them as an angle whose ratio of parts is theirs, rung 21’s job. The aircraft’s own magnetism adds a fixed amount to each part. To find it, Claire turns slowly through a full circle on the ground: each part swings between a top and a bottom, and the fixed amount is their middle.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a turn on the ground, millionths of a tesla">
+\text{fore and aft: } {-}14 \text{ to } 26 @@ its top and bottom
+\tfrac{26 + (-14)}{2} = 6 @@ the aircraft’s own share
+\text{across: } {-}22 \text{ to } 18 \to \tfrac{-22 + 18}{2} = -2 @@ the same for the other part
+\htmlClass{new}{\text{take } 6 \text{ and } {-}2 \text{ off every reading}} @@ the circle is centred again
+  </pre>
+  <p data-pid="fae1a8">Fluxgate technique: <b>a fluxgate drives an iron core to its limit both ways and reads, at twice the drive’s rate, how an outside field makes one way come sooner; two or three cores give the field’s level parts and so the heading, the vehicle’s own magnetism is found as the middle of each part’s swing in a full turn and taken off, and the cores are hung level or corrected for tilt, because a tilted core reads part of the field’s downward slant.</b> The heading goes out as an electrical signal, and in an aircraft it slowly corrects a gyro that shows the heading steadily through turns.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·meas2.3.1</span><span class="ph understand">understand</span>How does a core driven to its limit both ways sense a steady field, and how is a vehicle’s own magnetism found and removed from its readings?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16meas24">
+  <h2 class="sthead"><span class="stno">16meas24</span>A Spinning Wheel That Seeks North</h2>
+  <p data-pid="d65900">Jean’s ship has a gyrocompass below decks. Its heart is a heavy wheel spinning many thousand times a minute, hung so it can point any way. A free spinning wheel keeps pointing the same way among the stars. The Earth turns once in a star day (5nav5), so to the ship a free wheel seems to drift.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the Earth’s turning rate">
+23 \text{ h } 56 \text{ min} \approx 23.93 \text{ h} @@ one star day (5nav5)
+\htmlClass{new}{360^\circ \div 23.93 \text{ h} \approx 15.04^\circ \text{ an hour}} @@ the most a free wheel can seem to drift
+  </pre>
+  <p data-pid="a106d6">The gyrocompass is made heavy at the bottom, like a pendulum. As the Earth turns, a wheel whose axle points east of north is carried round so that its axle tilts out of level; the weight pulls to set it level again. A spinning wheel pushed to tip turns sideways instead, and here sideways is back toward north. The reason waits for a later rung; here it is taken as measured. From here on, the gyrocompass’s <i>settling</i> is this swing of its axle about the true north line, made to shrink by a damping weight or oil.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a swing that shrinks by a third (15i)">
+30^\circ,\ 10^\circ,\ 3.3^\circ,\ \ldots @@ each half-swing a third of the last
+30 \div 3^k < 0.1 \iff 3^k > 300 @@ small enough to steer by
+k = 6:\ 3^6 = 729 @@ six half-swings
+\htmlClass{new}{6 \times 42 \text{ min} \approx 4 \text{ h}} @@ so it is started hours before sailing
+  </pre>
+  <p data-pid="da4e16">The swing takes about 84 minutes, chosen on purpose: at that period the ship’s own speeding up or slowing down pushes the wheel and its pendulum together, and the axle stays on north. One error is left that the instrument cannot see: when the ship moves north or south, the north it settles on is tipped by about a degree for every 16 knots of that speed at the equator, more toward the poles. The officer enters the speed and latitude, and a corrector takes it off. Near the poles the Earth’s turning gives too little push, and the gyrocompass fails.</p>
+  <p data-pid="38c399">Gyrocompass technique: <b>a gyrocompass is a spinning wheel made bottom-heavy, so the Earth’s turning tilts it and the tilt turns it toward true north; damping shrinks its swing about north by a fixed share each half-swing, a swing of about 84 minutes keeps it steady as the ship speeds up or slows, and the error from the ship’s own north or south speed is taken off from the speed and latitude entered.</b> Its heading is sent out to repeaters round the ship, the steering and the radar.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·meas2.4.1</span><span class="ph understand">understand</span>Why does a bottom-heavy spinning wheel settle on true north, and why must a gyrocompass be started long before it is needed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16meas25">
+  <h2 class="sthead"><span class="stno">16meas25</span>North From the Earth’s Turning Alone</h2>
+  <p data-pid="731b04">Randy surveys a tunnel under a river. No star is visible and a compass is useless beside steel rails, so he sets a north-finding gyro on his surveying telescope. The gyro hangs from a thin tape in a cylinder, its wheel spinning, and swings slowly back and forth about north, like the gyrocompass without its damping. He watches a mark on its swinging part against a scale, and writes where it turns back.</p>
+  <p data-pid="aaf782">The swings shrink a little each time, so the middle of two turning points is off toward the earlier, wider one. Three turning points cure it: count the middle one twice. From here on, the <i>three-point mean</i> is the first plus twice the second plus the third, over four.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three turning points, scale divisions">
+a_1 = 12.0,\ a_2 = -9.6,\ a_3 = 11.6 @@ read as the mark turns back
+\tfrac{12.0 + (-9.6)}{2} = 1.2 @@ two points: pulled toward the wider swing
+\htmlClass{new}{\tfrac{12.0 + 2(-9.6) + 11.6}{4} = 1.1} @@ the three-point mean: north, on the scale
+  </pre>
+  <p data-pid="17509b">Newer north-finders hold no swinging wheel. A rate sensor fixed to a turntable reads how fast it is being turned, which at rest is the part of the Earth’s turning along its axis, plus the sensor’s own small false rate. Turned half round, the Earth’s part changes sign and the false rate does not, so half the difference of the two readings is the Earth’s part alone. Two such pairs, a quarter turn apart, give north as an angle (rung 21). Summed over a time, a rate gives the angle turned, the area under the rate (16b).</p>
+  <pre class="lines" data-k="ember" data-label="this page: a reading turned half round, degrees an hour">
+r_1 = E + b,\quad r_2 = -E + b @@ the Earth’s part E, the false rate b
+E = \tfrac{r_1 - r_2}{2},\quad b = \tfrac{r_1 + r_2}{2} @@ half the difference, half the sum
+\htmlClass{new}{r_1 = 6.02,\ r_2 = -5.98 \to E = 6.00,\ b = 0.02} @@ the false rate cancelled
+  </pre>
+  <p data-pid="ccbdcc">North-finding technique: <b>north can be found from the Earth’s turning alone, either by a hanging gyro whose swing about north is read at three turning points and averaged with the middle one counted twice, or by a rate sensor read, turned half round and read again, so its own false rate cancels and only the Earth’s part is left; the Earth’s part is largest at the equator and vanishes at the poles, where the method fails.</b> A sensor whose leftover false rate is a five-hundredth of the Earth’s level part finds north to about a tenth of a degree.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·meas2.5.1</span><span class="ph understand">understand</span>How does turning a rate sensor half round separate the Earth’s turning from the sensor’s own error, and why does a hanging gyro’s north need three turning points?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16meas26">
+  <h2 class="sthead"><span class="stno">16meas26</span>Moves to Watch Out For</h2>
+  <p data-pid="c483a1">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{compass reading} = \text{true heading}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; add the deviation for the heading, then the variation for the place and year (16meas22)
+\text{variation from an old chart, as printed}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the field drifts; add the yearly change first (16meas21)
+\text{one deviation for every heading}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the ship’s iron pulls by a different amount on each heading (16meas22)
+\text{fluxgate: read the field straight off}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; take off the vehicle’s own magnetism, the middle of each part’s swing (16meas23)
+\text{gyrocompass ready at switch-on}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; its swing about north takes hours to shrink (16meas24)
+\text{north from two turning points}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; a shrinking swing needs three, the middle counted twice (16meas25)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·meas2.6.1</span><span class="ph understand">understand</span>Which move above forgets that the error a vehicle’s iron makes depends on which way the vehicle heads, and how is that error measured?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">16·meas2.7.1</span><span class="tagq">do</span>Take a hand compass round a car, a bicycle or a steel shed, read it on several headings against a distant mark of known bearing, and draw up a deviation card for it.</div>
+  <div class="chq"><span class="chid">16·meas2.7.2</span><span class="tagq">make</span>Design a swing for a small boat’s compass: choose the marks, the headings and the order, and say how you would decide whether the mean deviation shows a crooked lubber line.</div>
+  <div class="chq"><span class="chid">16·meas2.7.3</span><span class="tagq">converse</span>Turning a rate sensor half round cancels its own false rate. Decide whether any error that cancels in a half turn must be the sensor’s own and not the Earth’s, and give a reason.</div>
+  <div class="chq"><span class="chid">16·meas2.7.4</span><span class="tagq">edge</span>Say what a magnetic compass, a fluxgate, a gyrocompass and a north-finding gyro each do at a pole of the Earth’s turning, and which still gives a usable north.</div>
+  <div class="chq"><span class="chid">16·meas2.7.5</span><span class="tagq">open</span>The Earth’s magnetic field drifts year by year in ways no one can forecast far ahead. Say what you would measure, and where, to decide how often a chart’s variation should be renewed.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r16meas.html">← 16·meas · how does a microscope measure what it shows?</a><a href="r16meas3.html">16·meas3 · how do you measure shaking? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="6cd5c0">The ship’s compass is a <b>liquid magnetic compass</b> with a <b>compass card</b>, <b>lubber line</b>, <b>gimbals</b> and an <b>expansion bellows</b>, in a stand called the <b>binnacle</b>. The angle to the field’s north is <b>magnetic variation</b> (or <b>declination</b>), the downward slant is <b>magnetic dip</b> (or <b>inclination</b>), and the card’s weight against dip is set by <b>zone</b>. The pull of the ship’s iron is <b>deviation</b>, measured in a <b>compass swing</b> on a <b>transit</b> and kept on a <b>deviation card</b>; the mean over a turn is <b>coefficient A</b>, the once-round and twice-round waves are the other <b>coefficients B to E</b>, fixed magnetism is <b>hard iron</b> and induced magnetism <b>soft iron</b>. The correctors are <b>fore-and-aft and athwartship magnets</b>, the <b>quadrantal spheres</b> and the <b>Flinders bar</b>; a <b>compass adjuster</b> fits them. Compass to true, add east, is remembered as <b>CADET</b>. The aircraft sensor is a <b>fluxgate compass</b>, its sensor a <b>flux valve</b> of <b>saturable cores</b> read at the <b>second harmonic</b>; the full-circle fix is <b>hard-iron calibration</b>, and the steadied display is a <b>remote-indicating</b> or <b>slaved gyro compass</b>. The spinning wheel’s keeping its direction is <b>rigidity in space</b> and its sideways turn <b>precession</b>; the bottom weight makes it <b>pendulous</b>, the swing is <b>settling</b>, the 84-minute period is <b>Schuler tuning</b>, the north-or-south error is <b>speed error</b>, and the outlying displays are <b>repeaters</b>. The tunnel instrument is a <b>gyrotheodolite</b>, the turning points are <b>reversal points</b> and the three-point mean the <b>Schuler mean</b>; the turntable method is <b>gyrocompassing</b> by <b>indexing</b>, with a <b>fibre-optic</b> or <b>ring laser gyroscope</b> whose false rate is its <b>bias</b>; the Earth’s rate is about 15.041 degrees an hour.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="2bd552">Shen Kuo described a magnetized needle and its variation from true north in 1088. William Gilbert explained the compass by a magnetic Earth in 1600. Matthew Flinders studied deviation on his voyage round Australia, 1801 to 1803, and the upright bar bears his name; George Airy worked out correctors for the iron ship Rainbow in 1838, and William Thomson, later Lord Kelvin, patented his compass with quadrantal spheres in 1876. Léon Foucault named the gyroscope in 1852, meaning it to show the Earth’s turning. Hermann Anschütz-Kaempfe built the first working gyrocompass in 1906 to 1908, and Elmer Sperry sold his in 1911; Max Schuler found the 84-minute period in 1923. The fluxgate was patented in the 1930s. Ring laser gyros date from 1963 and fibre-optic gyros from 1976.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

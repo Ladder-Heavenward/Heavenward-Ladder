@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·meas6 · How Do Modern Flowmeters Work Without Moving Parts?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17meas5.html">← 17·meas5 how do you measure nearly nothing?</a><a href="r17meas7.html">next: 17·meas7 how do you take a temperature from across a room? →</a></p>
+  <div class="tags"><span class="tag vcls">flow and level</span><span class="tag meas">17·meas6 · measuring instruments</span></div>
+  <h1>How Do Modern Flowmeters Work Without Moving Parts?</h1>
+  <p data-pid="8d270a">How do modern flowmeters work without moving parts? 15meas read flow from a narrowing that costs pressure and a wheel that wears; a modern plant wants meters that leave the pipe open, cost no pressure and never stick. Four kinds do most of that work. This page takes each to its real parts and its real faults: a magnet across the pipe read with 14elec1’s push-back voltage, sound timed both ways along a slanted path, a vibrating tube whose swing is shifted by the flow and whose pitch weighs the liquid by 12phys27, and eddies counted behind a bar, by 9phys34’s counting. It ends with how any of them is proved on a rig, with 17mech34’s straight pipe ahead of each.</p>
+  <p class="gesture" data-pid="da82ce">Each meter turns the flow into something electronics read well: a voltage, a difference of two times, a shift of one swing against another, or a count of eddies. Each has one constant that only a rig can fix, and one thing about the liquid it must assume: that it conducts, that it carries no bubbles, or that it flows fast enough to make clean eddies.</p>
+</header>
+
+<section class="class step" data-step="17meas61">
+  <h2 class="sthead"><span class="stno">17meas61</span>A Magnet Across the Pipe</h2>
+  <p data-pid="5ede4d">Joy’s water works meters its main with a short spool of pipe lined with rubber. Two coils above and below make a field straight across the pipe, and two small steel buttons, set in the lining at its sides, touch the water. The water is a conductor moving across the field, like the wires of 14elec1’s spinning motor, so it makes a voltage across the pipe in proportion to the field, the pipe’s width and the speed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: field 0.004 T, width 0.2 m, speed 2 m/s">
+E = B\,D\,v = 0.004 \times 0.2 \times 2 @@ the voltage between the buttons
+E = 0.0016 \text{ V} = 1.6 \text{ mV} @@ tiny, but steady
+Q = v \times \tfrac{\pi D^2}{4} = \tfrac{\pi D E}{4B} @@ the flow, from the voltage
+\htmlClass{new}{Q \approx 0.063\ \text{m}^3/\text{s}} @@ about 63 litres a second
+  </pre>
+  <p data-pid="2ee2f0">The buttons are themselves a small cell, as in 8chem3, and their own steady voltage can be tens of millivolts and drift. So the coils’ current is reversed several times a second. The flow’s voltage reverses with the field; the buttons’ does not. Half the difference of the two readings is the flow’s alone.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a 25 mV button voltage">
+25 + 1.6 = 26.6 \text{ mV} @@ field one way
+25 - 1.6 = 23.4 \text{ mV} @@ field reversed
+\htmlClass{new}{\tfrac{26.6 - 23.4}{2} = 1.6 \text{ mV}} @@ the flow’s voltage alone
+  </pre>
+  <p data-pid="08f3c7">Magnet technique: <b>a conducting liquid crossing a magnetic field makes a voltage across the pipe of the field times the width times the mean speed, so the flow is π times the width times the voltage over four times the field; reverse the field and halve the difference to remove the electrodes’ own voltage, and fix the meter’s constant on a rig.</b> It needs a liquid that conducts, so oils and pure water cannot be metered; a part-full pipe, coated electrodes or bubbles all read wrong.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas6.1.1</span><span class="ph understand">understand</span>How does a conducting liquid moving across a field give a voltage that measures its flow, and why is the field reversed again and again?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17meas62">
+  <h2 class="sthead"><span class="stno">17meas62</span>Timing Sound Both Ways</h2>
+  <p data-pid="54ccfb">Mike checks a pipe 0.2 m wide carrying water. Two sound heads are set on opposite sides, one upstream of the other, so that the straight path between them, 0.283 m long, crosses the pipe while running 0.200 m along it. Each sends a click to the other in turn. The flow carries the downstream click faster and holds the upstream click back.</p>
+  <p data-pid="d356c5">Along the path the stream moves at its own speed times the path’s run along the pipe over the path’s length, by similar triangles. Sound in still water runs at c, about 1480 m/s, but c changes with temperature; the trick is to make it cancel.</p>
+  <pre class="lines" data-k="ember" data-label="this page: path length L, run along the pipe X">
+\tfrac{1}{t_{\text{down}}} = \tfrac{c + vX/L}{L},\ \ \tfrac{1}{t_{\text{up}}} = \tfrac{c - vX/L}{L} @@ speed over distance, each way
+\tfrac{1}{t_{\text{down}}} - \tfrac{1}{t_{\text{up}}} = \tfrac{2vX}{L^2} @@ c cancels
+v = \tfrac{L^2}{2X}\big(\tfrac{1}{t_{\text{down}}} - \tfrac{1}{t_{\text{up}}}\big) @@ the stream’s speed
+\tfrac{0.283^2}{0.4} \times 9.989 \approx 2.00 \text{ m/s} @@ times measured 191.03 and 191.40 µs
+\htmlClass{new}{t_{\text{up}} - t_{\text{down}} \approx 0.37 \ \mu\text{s}} @@ so the clocks must resolve far less
+  </pre>
+  <p data-pid="3b2da2">One path across the middle samples the fast centre more than the slow edges, so it reads high, and a factor from the rig, a little under one, scales it to the mean speed; the factor changes with 17mech32’s Re, so the meter estimates Re and adjusts. Large meters use four or more paths at different heights across the pipe to sample the whole area. Heads clamped outside the pipe need the wall’s thickness and material set in, and bubbles or solids scatter the click.</p>
+  <p data-pid="e045b0">Transit-time technique: <b>send sound both ways along a slanted path and take the difference of one over each time; the speed of sound cancels, leaving twice the stream’s speed times the path’s run along the pipe over the path’s length squared; scale the path’s reading to the mean speed by a rig factor that depends on Re, or by several paths across the pipe.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas6.2.1</span><span class="ph understand">understand</span>Why does the speed of sound cancel when a click is timed both ways, and why does one path across the middle need a correcting factor?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17meas63">
+  <h2 class="sthead"><span class="stno">17meas63</span>A Swinging Tube That Weighs the Flow</h2>
+  <p data-pid="d661b7">Claire’s plant blends syrups sold by mass. Her meter sends the flow through a bent tube that a coil keeps swinging at its own natural pitch, as a tuning fork rings. Two pickups, one on the inlet side and one on the outlet side, each make a wave as the tube swings. With nothing flowing the two waves keep step. With flow, the liquid’s mass resists being swung differently on the way in and the way out, and the tube twists slightly, so one side lags the other by a time in proportion to the mass passing each second.</p>
+  <pre class="lines" data-k="ember" data-label="this page: flow constant 0.25 kg/s per µs, zero lag 0.4 µs">
+q_m = 0.25 \times (20.0 - 0.4) @@ lag measured 20.0 µs
+\htmlClass{new}{q_m = 4.9 \text{ kg/s}} @@ mass, not volume
+  </pre>
+  <p data-pid="e75c86">The same tube weighs the liquid. By 12phys27, the square of a swing’s time is a straight line in the mass swung, and the tube’s volume is fixed, so the square of the swing time is a straight line in the density. Two fills fix the line: air and water.</p>
+  <pre class="lines" data-k="ember" data-label="this page: swing time in ms">
+\text{air: } 10.000^2 = 100.00,\ \ \rho = 1.2 @@ first point
+\text{water: } 11.180^2 = 124.99,\ \ \rho = 998 @@ second point
+\text{slope} = \tfrac{998 - 1.2}{24.99} \approx 39.88 @@ kg/m³ per ms²
+\text{syrup: } 11.000^2 = 121.00 @@ measured
+\htmlClass{new}{\rho \approx 1.2 + 39.88 \times 21.00 \approx 839} @@ kg per cubic metre
+  </pre>
+  <p data-pid="527deb">Swinging-tube technique: <b>a tube swung at its natural pitch twists when liquid flows through it, and the time lag between its inlet and outlet sides, less the lag at no flow, times a rig constant is the mass flow; the square of its swing time, a straight line through two known fills, gives the density, and mass flow over density gives the volume flow.</b> Why the lag follows the mass flow needs arrows and turning frames, which come with rung 27. The zero is set with the tube full and still; bubbles (17mech39) spoil both readings, and heat, pressure and a strained mounting shift them.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas6.3.1</span><span class="ph understand">understand</span>What does the lag between the two sides of a swinging tube measure, and how does its swing time give the density?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17meas64">
+  <h2 class="sthead"><span class="stno">17meas64</span>Counting Eddies Behind a Bar</h2>
+  <p data-pid="69a365">Randy meters hot water round a factory’s heating loop with a pipe 0.1 m wide and a flat-faced bar 0.028 m wide set across it. Behind any blunt bar the stream peels off in eddies, first from one edge, then from the other, in a steady rhythm. A small sensor in the bar feels each eddy’s push and counts them.</p>
+  <p data-pid="a1d17f">From here on, the <i>eddy number</i> is the eddy rate times the bar’s width over the stream’s speed. Over a wide range of flows it stays near 0.2, so the rate is in proportion to the speed, and each eddy stands for a fixed volume passed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: speed 3 m/s, eddy number 0.2">
+f = \tfrac{0.2 \times 3}{0.028} \approx 21.4 \text{ per second} @@ the eddy rate
+Q = \tfrac{\pi \times 0.1^2}{4} \times 3 \approx 23.6 \text{ L/s} @@ the flow
+\htmlClass{new}{\tfrac{21.4}{23.6} \approx 0.91 \text{ eddies per litre}} @@ the meter’s count per litre
+  </pre>
+  <p data-pid="52bc84">A count is not spoilt by a long cable or a drifting sensor (9phys34), which is why the meter suits steam and hot gases. But eddies come raggedly at low Re, below about ten thousand, so the meter has a cutoff and reads nothing below it. A pipe that shakes at a rhythm near the eddies’ can be counted as flow, and a bend too close ahead upsets the rhythm, so the meter wants 17mech34’s straight run.</p>
+  <p data-pid="34f785">Eddy technique: <b>a blunt bar across a pipe sheds eddies at a rate in proportion to the speed, the eddy number near 0.2 times the speed over the bar’s width; count them and divide by the rig’s count per litre for the flow, above a cutoff in Re below which the count fails.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas6.4.1</span><span class="ph understand">understand</span>Why does a count of eddies behind a bar measure flow, and why does the meter stop reading at low flows?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17meas65">
+  <h2 class="sthead"><span class="stno">17meas65</span>Proving a Meter on a Rig</h2>
+  <p data-pid="6c743a">Every meter on this page carries a constant that only a measured flow can set. Terry runs a rig: a pump drives water from a sump through the meter under test, then through a fast swinging spout that can send the stream into a tank on a weighing scale. A timer starts and stops with the spout’s swing, so the swing’s own time cuts off the same at both ends.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one run of sixty seconds">
+\text{tank: } 294.0 \text{ kg},\ \ \text{meter: } 296.1 \text{ kg} @@ the two totals
+\tfrac{296.1 - 294.0}{294.0} \approx +0.71\% @@ the meter reads high
+\htmlClass{new}{\text{new constant} = \text{old} \times \tfrac{294.0}{296.1}} @@ scaled to the scale
+  </pre>
+  <p data-pid="d4bc00">Terry repeats at flows from a hundredth of full flow to full flow, spaced equally on 17h5’s log ruler, since a meter must be good across a range of a hundred to one. The errors are plotted against flow; a meter is passed if every point stays inside its band, and the rig itself must be several times more exact than the band it judges. Meters too large for any rig are checked in place against a second meter, or by timing the rise in a tank of known chart, as 16logi6 did.</p>
+  <p data-pid="8dc182">Proving technique: <b>pass a known mass or volume through the meter, measured by weighing a diverted stream over a timed run, compare the meter’s total, and scale its constant by the ratio; repeat at flows spread on a log scale over the meter’s range, with a rig several times more exact than the meter.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas6.5.1</span><span class="ph understand">understand</span>How is a flowmeter’s constant fixed on a rig, and why are the test flows spread on a log scale?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17meas66">
+  <h2 class="sthead"><span class="stno">17meas66</span>Moves to Watch Out For</h2>
+  <p data-pid="1514af">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a magnet meter on an oil line}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it needs a liquid that conducts; oils give no voltage (17meas61)
+\text{read the buttons with the field held steady}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; their own voltage then hides the flow’s; reverse the field and halve the difference (17meas61)
+\text{one sound time, divided by the path}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; one time needs the speed of sound; the difference of the two reciprocals cancels it (17meas62)
+\text{swinging tube zeroed while empty}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; set the zero with the tube full and the flow stopped (17meas63)
+\text{eddy meter trusted at a trickle}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; below its cutoff in Re the eddies are ragged and the meter reads nothing (17meas64)
+\text{prove at full flow only}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; test across the range, spaced on a log scale (17meas65)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas6.6.1</span><span class="ph understand">understand</span>Which move above expects one timed click to give the flow, and what does timing both ways remove?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·meas6.7.1</span><span class="tagq">do</span>For a pipe and a flow of your choosing, find the voltage a magnet meter gives, the time difference a sound meter must read, and the eddy rate behind a bar of your choosing, and say which reading is hardest to make.</div>
+  <div class="chq"><span class="chid">17·meas6.7.2</span><span class="tagq">make</span>Make eddies behind a pencil drawn through a tray of water sprinkled with pepper, at two speeds, and count how many come off each side in a set length, to check that the count grows with the speed.</div>
+  <div class="chq"><span class="chid">17·meas6.7.3</span><span class="tagq">converse</span>A magnet meter reads true on a full pipe of conducting liquid. Decide whether a reading of no voltage proves there is no flow, and list what else could cause it.</div>
+  <div class="chq"><span class="chid">17·meas6.7.4</span><span class="tagq">edge</span>Say what a sound meter’s path gives when it runs straight across the pipe with no run along it, and what a swinging tube’s density line gives for a tube full of nothing at all.</div>
+  <div class="chq"><span class="chid">17·meas6.7.5</span><span class="tagq">open</span>No meter here measures the flow’s mean speed directly: each samples something and is scaled by a rig. Say how you would decide which meter to trust in a pipe too short for the straight run each wants.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17meas5.html">← 17·meas5 · how do you measure nearly nothing?</a><a href="r17meas7.html">17·meas7 · how do you take a temperature from across a room? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="016da7">The magnet meter is the <b>magnetic flowmeter</b> (electromagnetic flowmeter, magmeter), working by <b>Faraday’s law of induction</b>; its buttons are <b>electrodes</b>, its rubber the <b>liner</b>, and the reversing field <b>pulsed DC excitation</b>; extra metal rings that tie the liquid to the meter’s earth are <b>grounding rings</b>. The sound meter is the <b>ultrasonic flowmeter</b> of the <b>transit-time</b> kind, its heads <b>transducers</b>, the outside kind <b>clamp-on</b>, several paths <b>multipath</b> or chordal, and the correcting factor the <b>profile factor</b> or meter factor. The swinging tube is the <b>Coriolis flowmeter</b> (mass flowmeter), its lag the <b>phase shift</b> or time shift, its pitch the tube’s <b>natural frequency</b>, and its density reading the vibrating-tube <b>densitometer</b>. The eddy meter is the <b>vortex flowmeter</b>, the bar the <b>bluff body</b> or shedder bar, the eddies a <b>Kármán vortex street</b>, the eddy number the <b>Strouhal number</b>, and the count per litre the <b>K-factor</b>. Proving on a rig is <b>flowmeter calibration</b>, the weighing method the <b>gravimetric method</b> with a <b>diverter</b> and <b>flying start and finish</b>, and a range of a hundred to one a <b>turndown</b> of 100:1.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="7e979c">Michael Faraday tried in 1832 to measure the Thames’s flow by the voltage across it at Waterloo Bridge, using the Earth’s own field, and failed only because his instruments were too weak. Gaspard-Gustave de Coriolis described the turning-frame force in 1835. Vincenc Strouhal measured the rhythm of eddies behind a wire in 1878, and Theodore von Kármán explained the double row of eddies in 1911. Industrial magnetic flowmeters spread from the 1950s, vortex meters from the late 1960s, and Coriolis meters from the late 1970s, when James E. Smith’s design came to market (not yet revisited). Transit-time ultrasonic meters came into industry from the 1960s (not yet revisited).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

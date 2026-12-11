@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9·meas6 · How Does a Meter Read Current and Voltage?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r09meas5.html">← 9·meas5 how does a gauge read pressure?</a><a href="r09meas7.html">next: 9·meas7 how dense is it? →</a></p>
+  <div class="tags"><span class="tag vcls">electricity and magnetism</span><span class="tag meas">9·meas6 · measuring instruments</span></div>
+  <h1>How Does a Meter Read Current and Voltage?</h1>
+  <p data-pid="5a2db8">How does a meter read current and voltage? 7phys41 gave a sensitive meter a bypass and a top-up resistor, and 8meas21 counted what each range costs, but neither opened the meter. A panel meter swings a needle on hair-thin springs; a bench meter steps through a dozen ranges on one knob; a meter on a thousand-amp cable never touches the current at all. This page opens the moving needle, carries a meter from milliamps to kiloamps with four-terminal bypass blocks, opens a multimeter’s ranges and fuses, works out and undoes what an inserted meter changes, chooses where two meters go, and reads a current through the jaws of a clamp.</p>
+  <p class="gesture" data-pid="353ebb">Ask what the meter really senses, a twist, a small voltage or a field, and what its range parts turn the quantity into. Then ask what the meter adds to the circuit, and either make that small, or know it and take it back out.</p>
+</header>
+
+<section class="class step" data-step="9meas61">
+  <h2 class="sthead"><span class="stno">9meas61</span>A Coil Between the Poles of a Magnet</h2>
+  <p data-pid="5e22af">Mike’s battery charger has a panel meter that swings fully across 90° at 1 mA. Behind the glass, a small rectangular coil of fine wire is wound on a light aluminium frame, set on pivots between the curved poles of a magnet, round a fixed iron core. Two flat hair springs, one above and one below, hold the coil at zero and carry the current into it; the pointer is fixed to the coil.</p>
+  <p data-pid="368012">A measured law: a coil carrying a current in a magnet’s gap is twisted in proportion to the current, and the curved poles and the core keep that twist the same at every angle. The springs twist back in proportion to the angle. The needle rests where the two balance, so the angle is a straight-line function of the current (9e), and the scale is even.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s meter">
+k_{\text{coil}}\, I = k_{\text{spring}}\, \theta @@ the twists balance
+\theta = \tfrac{k_{\text{coil}}}{k_{\text{spring}}}\, I = 90^{\circ} \text{ per mA} @@ a straight line through 0
+\htmlClass{new}{I = \tfrac{\theta}{90^{\circ}}\ \text{mA}} @@ run backwards (9d), the scale’s marks
+  </pre>
+  <p data-pid="b7c07d">When the coil swings, the aluminium frame moving in the magnet carries currents of its own that slow it, so the needle settles without swinging back and forth. A zero screw turns the springs’ outer ends; a strip of mirror beside the scale lets the eye line the needle up with its own reflection, so it reads from straight in front. The meter reads current in one direction only: a reversed current drives the needle against its stop.</p>
+  <p data-pid="2e3e89">From here on, a meter’s <i>class</i> is its largest error as a percent of full scale, anywhere on the scale. Mike’s is class 1.5, so any reading may be off by 0.015 mA. At 0.8 mA that is under 2% of the reading; at 0.1 mA it is 15%. Moving-coil technique: <b>a coil in a magnet’s even gap is twisted in proportion to its current and held by springs that twist back in proportion to the angle, so the angle is a straight-line function of the current; zero it with the screw, read it with the eye on the mirror, and read in the upper part of the scale, since its error is a fixed share of full scale.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·meas6.1.1</span><span class="ph understand">understand</span>Why does a moving-coil meter have an even scale, and why should a reading be taken in the upper part of its scale?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9meas62">
+  <h2 class="sthead"><span class="stno">9meas62</span>A Bypass Block for a Thousand Amps</h2>
+  <p data-pid="f70bda">Joy’s workshop needs to read the 1000 A from a welding set. for Mike’s 1 mA, 100 Ω movement 7phys41’s bypass would be about a millionth of the coil’s resistance, 0.0001 Ω, smaller than the joint where a cable is bolted on, so the joint would change the reading. In its place she bolts in a bypass block: thick strips of a special alloy brazed between two brass end blocks. Each block has a large bolt for the cable and a small screw for the meter’s thin leads.</p>
+  <p data-pid="76f90c">From here on, a <i>bypass block</i> is a bypass rated by the current it carries and the small voltage it gives at that current, read on a millivolt meter whose scale is marked in amps. The small screws sit on the strips themselves, so the bolted joints carry the current but are outside the part whose voltage is read: 7phys47’s four wires.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a 1000 A, 75 mV block">
+R = \tfrac{0.075}{1000} = 0.000\,075\ \Omega @@ the voltage over the current
+\text{a joint of } 0.000\,020\ \Omega \text{ in the read part} @@ would read 27% high
+\text{heat: } 1000 \times 0.075 = 75\ \text{W} @@ power, 7phys6
+\htmlClass{new}{100\ \text{A block: } \tfrac{0.075}{100} = 0.000\,75\ \Omega} @@ same meter, a new scale
+  </pre>
+  <p data-pid="926d4b">The block warms under its own 75 W. 8meas24’s share for each degree is about 0.0039 for copper, so a copper block 50 degrees warm would read about 20% high; the alloy’s share is near 0.000 01, a twentieth of a percent for the same rise. Blocks are still run at about two thirds of their rating for long loads, and the meter’s leads are part of its scaling, so they are kept with it.</p>
+  <p data-pid="f711bd">Bypass-block technique: <b>to read a large current, pass it through a block of known small resistance made of an alloy whose resistance barely changes with heat, and read the voltage across it on separate small terminals with a millivolt meter scaled in amps; the block is named by its current and its voltage at that current, and its resistance is their ratio.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·meas6.2.1</span><span class="ph understand">understand</span>Why does a meter for large currents read the voltage on separate small terminals of its bypass, and why is the bypass made of an alloy rather than copper?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9meas63">
+  <h2 class="sthead"><span class="stno">9meas63</span>One Knob, Many Ranges</h2>
+  <p data-pid="7f1ef5">Sarah’s bench meter shows up to 1999 on a digital display. Behind the knob, every range ends at one part: a converter that turns a voltage up to 199.9 mV into a count. The knob chooses what feeds it. For voltage, a string of resistors of 10 MΩ in all is joined across the leads, and the knob takes the converter’s input from a tap on it (8elec1).</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>range</th><th>part of the string below the tap</th><th>share passed on</th></tr>
+    <tr><td>200 mV</td><td>the converter directly</td><td>1</td></tr>
+    <tr><td>2 V</td><td>1 MΩ</td><td>a tenth</td></tr>
+    <tr><td>20 V</td><td>100 kΩ</td><td>a hundredth</td></tr>
+    <tr><td>200 V</td><td>10 kΩ</td><td>a thousandth</td></tr>
+  </table></div>
+  <p data-pid="20f8d1">So the meter’s resistance is 10 MΩ on every voltage range, not 8meas21’s ohms for each volt times the range. For current, the knob puts a bypass across the converter: 1 Ω gives 200 mV at 200 mA, and a separate jack for up to 10 A has a 0.01 Ω strip. For resistance, the meter drives a known small current through the part and reads the voltage: 1 mA through 200 Ω gives the full 200 mV.</p>
+  <p data-pid="a20b69">Each current jack has a fuse, and the 10 A one is large and filled with sand. If the leads are left in a current jack and put across a supply, the bypass and leads, a fraction of an ohm, join the supply’s ends, and thousands of amps would flow; the fuse must break that safely. Meters are also marked for how near the supply’s source they may be used, since surges are larger there. Rung 10 counts how sure a digital reading is (10meas3).</p>
+  <p data-pid="c100ee">Multimeter technique: <b>a multimeter is one converter of a small voltage range, fed through a knob from a divider string for voltage, a bypass for current, or a known current for resistance; its voltage ranges share one high resistance, its current jacks are fused, and the leads go in the current jack only when the meter is to sit in the loop.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·meas6.3.1</span><span class="ph understand">understand</span>How does one small converter in a multimeter read voltage, current and resistance on many ranges, and why are its current jacks fused?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9meas64">
+  <h2 class="sthead"><span class="stno">9meas64</span>What a Meter Joined In Changes</h2>
+  <p data-pid="5cc796">Jean reads the middle of a sensor’s divider, two 1 MΩ resistors across 10 V, with Sarah’s 10 MΩ meter. 9phys21 says the divider, seen from its middle and its bottom, is one battery behind one resistor: 5 V behind the two resistors side by side, 0.5 MΩ. The meter and that resistor form a new divider, so the reading is a function of the meter’s resistance, and it can be run backwards (9f).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s divider">
+V_{\text{read}} = V_{\text{open}} \cdot \tfrac{R_m}{R_m + R_s} @@ the source’s R_s and the meter
+= 5 \cdot \tfrac{10}{10.5} \approx 4.762\ \text{V} @@ 
+\htmlClass{new}{V_{\text{open}} = V_{\text{read}} \cdot \tfrac{R_m + R_s}{R_m} = 5.000\ \text{V}} @@ undone
+  </pre>
+  <p data-pid="bdfa53">A current meter sits in the loop and adds its own resistance there. Terry’s loop is 1.5 V behind 15 Ω, so 100 mA flows. On the 200 mA range the meter adds its 1 Ω bypass plus about 0.5 Ω of fuse and leads. From here on, a meter’s <i>drop</i> is the voltage across it while it carries the current it reads.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s loop">
+I_{\text{read}} = I_{\text{true}} \cdot \tfrac{R_s}{R_s + R_m} = 100 \cdot \tfrac{15}{16.5} @@ 
+\approx 90.9\ \text{mA},\ \ \text{drop } 0.136\ \text{V} @@ a tenth of the cell
+\htmlClass{new}{I_{\text{true}} = 90.9 \cdot \tfrac{16.5}{15} \approx 100\ \text{mA}} @@ undone
+  </pre>
+  <p data-pid="1931b5">Joining-in technique: <b>see the circuit from the meter’s terminals as one battery behind one resistor; a voltage meter reads the open voltage times its resistance over the sum of the two, and a current meter reads the true current times the source’s resistance over the sum; know both resistances and run the function backwards to undo the change, or choose a meter for which the ratio is nearly 1.</b> For a current meter, that means its drop must be small beside the loop’s voltage.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·meas6.4.1</span><span class="ph understand">understand</span>How does seeing a circuit as one battery behind one resistor tell how much a meter changes what it reads, and how is the change undone?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9meas65">
+  <h2 class="sthead"><span class="stno">9meas65</span>Two Meters: Which Goes Inside</h2>
+  <p data-pid="3e7f89">Randy finds a resistance by reading the current through it and the voltage across it at once. He can join the voltage meter across the part alone, so the current meter also counts the voltage meter’s own small current; or across the part and the current meter together, so the voltage meter also counts the current meter’s drop. His current meter is 1.5 Ω, his voltage meter 10 MΩ.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what each way reads">
+\text{across the part: } \tfrac{R\, R_V}{R + R_V},\ \text{off by about } \tfrac{R}{R_V} @@ side by side (7phys4)
+\text{across both: } R + R_A,\ \text{off by } \tfrac{R_A}{R} @@ in a row
+\tfrac{R}{R_V} = \tfrac{R_A}{R} \text{ at } R = \sqrt{R_A R_V} @@ where the two ways tie (8f3)
+\htmlClass{new}{\sqrt{1.5 \times 10^{7}} \approx 3900\ \Omega} @@ Randy’s dividing line
+  </pre>
+  <p data-pid="47b8d9">A 100 Ω part read across the part alone is off by a hundred-thousandth; across both, by 1.5%. A 1 MΩ part read across itself alone reads about 909 kΩ, 9% low; across both, almost exactly. From here on, the <i>dividing line</i> of a pair of meters is the square root of the product of their resistances.</p>
+  <p data-pid="b20c2a">Two-meter technique: <b>to read a resistance from a current and a voltage taken together, join the voltage meter across the part alone when the part is below the square root of the two meters’ resistances, and across the part and the current meter together when it is above; the error is the part over the voltage meter’s resistance in the first way, and the current meter’s resistance over the part in the second.</b> Far below the line, 7phys47’s four wires do better still.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·meas6.5.1</span><span class="ph understand">understand</span>When a resistance is found from a current meter and a voltage meter used together, how do you decide which meter goes inside the other’s reach?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9meas66">
+  <h2 class="sthead"><span class="stno">9meas66</span>A Current Read Through Jaws</h2>
+  <p data-pid="96adbd">Randy checks the current in one core of a motor’s feed cable, about 300 A, without undoing anything. His clamp meter has jaws of layered iron that open, close round the core and form a ring. 8elec25 gave a coil’s drive as current times turns: the core passes through the ring once, so its drive is its current.</p>
+  <p data-pid="0a61b5">For a current that reverses many times a second, as the mains does, a winding of many turns round the jaw carries a current whose drive cancels the core’s; why only a changing current does this waits for a later rung. For a steady current, a small sensor that reads the field sits in a thin gap in the ring, and the field there is the drive over the gap’s hindrance (8elec25).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s clamp">
+1 \times 300 = 1000 \times I_w @@ the drives cancel
+I_w = 0.3\ \text{A}: \ 0.3 \times 0.1\ \Omega = 30\ \text{mV} @@ read by the converter
+0.4\ \text{A wire through 5 times: reads } 2.0\ \text{A} @@ a small current
+\htmlClass{new}{\text{live and return both inside: } 300 - 300 = 0} @@ the drives cancel (7elec5)
+  </pre>
+  <p data-pid="5cdbcd">Dirt on the jaw faces or jaws not fully shut add a gap, and the reading falls. The steady-current kind must be zeroed with the jaws shut and empty, since the iron keeps a little field from its last reading and the earth’s field adds to it. Clamping a whole cable reads the difference between what goes out and what comes back, normally nothing, which is how a leak to ground is found. For busbars too large for jaws, a flexible coil wrapped round the bar does the same. The clamp adds almost nothing to the circuit it reads.</p>
+  <p data-pid="4aea51">Clamp technique: <b>close a ring of iron round one conductor, whose drive is its current; read a changing current by a many-turn winding whose current cancels that drive, and a steady one by a field sensor in a gap, zeroed first; clamp one core only, keep the jaws clean and shut, and loop a small current through several times and divide by the turns.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·meas6.6.1</span><span class="ph understand">understand</span>How does a clamp meter read a current without being joined into the circuit, and why does clamping round a whole cable read nothing?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9meas67">
+  <h2 class="sthead"><span class="stno">9meas67</span>Moves to Watch Out For</h2>
+  <p data-pid="d69a84">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{class 1.5 means } 1.5\% \text{ of the reading}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it is a share of full scale, so low readings are far worse (9meas61)
+\text{bolt the meter’s leads to the cable lugs}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; take them from the block’s own small screws (9meas62)
+\text{leads left in the amp jack across a supply}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; move the lead to the voltage jack first; the bypass is a short (9meas63)
+\text{the meter reads the circuit as it was}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it reads the circuit with the meter in it; undo it by the source’s resistance (9meas64)
+\text{voltage meter always across the part alone}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only below the square root of the two meters’ resistances (9meas65)
+\text{clamp the whole cable}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; out and back cancel; clamp one core (9meas66)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·meas6.7.1</span><span class="ph understand">understand</span>Which move above reads a joined-in meter as if it changed nothing, and what must be known to undo the change?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">9·meas6.8.1</span><span class="tagq">do</span>Read a battery’s voltage with a multimeter, then read it again through a large resistor in a row with the meter, and work out the meter’s resistance from the two readings.</div>
+  <div class="chq"><span class="chid">9·meas6.8.2</span><span class="tagq">make</span>Make a current meter for a range of your choosing from a moving-coil meter and a bypass, and say how you would join it so that the bypass’s connections do not change the reading.</div>
+  <div class="chq"><span class="chid">9·meas6.8.3</span><span class="tagq">converse</span>A coil in an even gap held by springs gives an angle in proportion to its current. Decide whether a meter with an even scale must have its twist in proportion to the current, and give a reason.</div>
+  <div class="chq"><span class="chid">9·meas6.8.4</span><span class="tagq">edge</span>Say what a voltage meter reads as the source’s resistance grows far beyond the meter’s, and what a current meter reads as its drop approaches the loop’s whole voltage.</div>
+  <div class="chq"><span class="chid">9·meas6.8.5</span><span class="tagq">open</span>Every meter joined into a circuit changes it a little. Try to design a way of reading a current or a voltage that takes nothing from the circuit at all, and say what would limit it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r09meas5.html">← 9·meas5 · how does a gauge read pressure?</a><a href="r09meas7.html">9·meas7 · how dense is it? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="1a50ea">The moving needle is a <b>moving-coil meter</b> or <b>d’Arsonval movement</b>, a kind of <b>galvanometer</b>; its springs are <b>hairsprings</b>, its frame’s braking <b>eddy current damping</b>, its pivots often <b>jewel bearings</b> or a <b>taut band</b>, and the mirror strip an <b>anti-parallax mirror</b>; the class is its <b>accuracy class</b>. The bypass block is a <b>current shunt</b> or <b>ammeter shunt</b>, with <b>current terminals</b> and <b>potential</b> or <b>sense terminals</b> (a <b>four-terminal shunt</b>), commonly rated at <b>50 mV</b> or <b>75 mV</b> and made of <b>manganin</b>. The bench meter is a <b>digital multimeter</b> (DMM), its range string the <b>input divider</b> with an <b>input impedance</b> of 10 MΩ, its fuses <b>high rupturing capacity</b> (HRC) fuses, and its safety marks <b>measurement categories</b> CAT II, CAT III and CAT IV. What a joined meter changes is <b>loading</b>, the voltage meter’s <b>loading effect</b> and the current meter’s <b>burden voltage</b>; the source seen as a battery behind a resistor is its <b>Thévenin equivalent</b>. The two ways of joining two meters are the <b>voltmeter-ammeter method</b> with the voltmeter on the <b>load side</b> or the <b>source side</b>. The jaws are a <b>clamp meter</b> or <b>current clamp</b>, working as a <b>current transformer</b> for alternating current and with a <b>Hall effect sensor</b> for direct current; the flexible coil is a <b>Rogowski coil</b>, and clamping a whole cable reads a <b>residual</b> or <b>leakage current</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="a62241">Johann Schweigger made the first needle galvanometer in 1820. Jacques-Arsène d’Arsonval and Marcel Deprez built the moving-coil galvanometer in 1882, and Edward Weston made it a portable, direct-reading meter in the late 1880s and introduced the manganin-type alloys for resistors around 1890. Donald Macadie of the British Post Office made the first many-range meter in a single case, the AVOmeter, about 1923. Clamp meters came into use in the 1930s, and Walter Rogowski described his coil in 1912 (not yet revisited).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

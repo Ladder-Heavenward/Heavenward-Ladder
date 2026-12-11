@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>13·meas · How Does an Atomic Clock Tick?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r13rail2.html">← 13·rail2 how does a train change tracks?</a><a href="r13meas2.html">next: 13·meas2 how do you measure speed? →</a></p>
+  <div class="tags"><span class="tag vcls">time and frequency</span><span class="tag meas">13·meas · measuring instruments</span></div>
+  <h1>How Does an Atomic Clock Tick?</h1>
+  <p data-pid="766adf">How does an atomic clock tick? 13n4 says the second is fixed by a frequency of the caesium atom, but a frequency is not a clock. Something has to send atoms through a field, find the frequency at which they answer, steer an ordinary oscillator onto it, and count. Then the count has to be shared: by radio to a wall clock, by a leap second to keep in step with the turning Earth, by satellite between laboratories a continent apart. This page builds each instrument and finds its errors, with 13a’s slopes, 13m8’s relative errors, 13n’s units, 5nav12’s counts of seconds and 9nav2’s stamps sent out and back.</p>
+  <p class="gesture" data-pid="936135">Every atomic clock is a quartz or laser oscillator with a referee. The atoms answer most strongly at one frequency; the clock tries a little above and a little below, and steers toward the side that answered more. Judge it by its rate share, how far its frequency is off over the frequency: that share is the slope of its time error, so it says how many nanoseconds the clock gains in a day.</p>
+</header>
+
+<section class="class step" data-step="13meas1">
+  <h2 class="sthead"><span class="stno">13meas1</span>A Beam of Atoms Steers a Quartz</h2>
+  <p data-pid="14c151">Randy looks after a caesium beam clock, a box the size of a suitcase. Inside, an oven warms a little caesium until atoms stream out of a slit. A magnet sorts them, letting through only atoms in one of the two states that 13n4’s frequency joins. The beam flies down a tube through a bent metal pipe that carries microwaves, then through a second magnet that sends only atoms that changed state onto a hot wire, which counts them.</p>
+  <p data-pid="2df64d">The microwaves come from a quartz oscillator (5meas26), its frequency multiplied up. If the microwaves are exactly at 9,192,631,770 cycles a second, the most atoms change state and the count is highest. From here on, the <i>answer</i> is the count of atoms that changed state, and its <i>peak</i> is the frequency where it is greatest.</p>
+  <p data-pid="0fd075">The clock cannot see the peak; it can only compare. Many times a second it tries the frequency a little above and a little below its present setting. If the answer is higher above, the chord slope across the peak is positive (13a1), so the setting is low and the quartz is steered up; if higher below, it is steered down. At the peak the two answers match.</p>
+  <pre class="lines" data-k="ember" data-label="this page: steering onto the peak">
+A(f + d) - A(f - d) > 0 @@ answer higher above: steer up
+A(f + d) - A(f - d) < 0 @@ higher below: steer down
+\htmlClass{new}{A(f + d) = A(f - d)} @@ balanced: on the peak
+  </pre>
+  <p data-pid="8244d2">Lock technique: <b>an atomic clock is an ordinary oscillator steered by atoms: it tries frequencies just above and below its setting, moves toward the side where more atoms answer, and sits where both answer alike; the clock’s seconds are then counts of the steered oscillator’s cycles.</b> If the atoms are lost, the oscillator carries on alone and drifts like any quartz.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·meas.1.1</span><span class="ph understand">understand</span>How does an atomic clock find the frequency at which its atoms answer most, when it can never see the peak directly?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13meas2">
+  <h2 class="sthead"><span class="stno">13meas2</span>How Sharp the Peak, and What Moves It</h2>
+  <p data-pid="a82c88">The pipe gives the atoms two short bursts of microwaves at two places down the tube. Between them each atom carries its own beat, and the second burst compares it with the microwaves. The longer an atom flies between the bursts, the more finely a small mistune shows: the peak’s width is about one over twice that flight time.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s beam, and a fountain">
+1 \text{ m at } 250 \text{ m/s}:\ T = 0.004 \text{ s} @@ flight between the bursts
+\tfrac{1}{2T} = 125 \text{ Hz wide} @@ the beam’s peak
+\text{tossed up, back in } T \approx 0.5 \text{ s} @@ a fountain of slowed atoms
+\htmlClass{new}{\tfrac{1}{2T} \approx 1 \text{ Hz wide}} @@ a hundred times sharper
+  </pre>
+  <p data-pid="feb0a7">A national laboratory’s best clock slows a ball of caesium atoms with laser light until they barely move, tosses it up about a metre through one microwave zone, and lets it fall back through the same zone. From here on, a clock’s <i>rate share</i> is how far its frequency is off, over the frequency. A sharper peak lets the steering find the middle to a smaller rate share.</p>
+  <p data-pid="88672b">Even a perfectly found peak can sit in the wrong place. A weak magnetic field is kept along the flight path on purpose, so the atoms have a clear direction, and it moves the peak by a known amount that is measured and taken off. The warmth of the walls bathes the atoms and moves the peak too; so do the atoms’ speeds and collisions between them. Each is measured, often by changing it on purpose and watching the peak move, and listed with its uncertainty.</p>
+  <pre class="lines" data-k="ember" data-label="this page: rate share as a slope (13a, 13n1)">
+x(t) = \text{clock} - \text{true time} @@ the time error
+x\,{}^\prime = y \text{, in s per s} @@ its slope is the rate share
+y = 10^{-15}:\ 86\,400 \times 10^{-15} \text{ s} @@ one day
+\htmlClass{new}{\approx 0.09 \text{ ns a day}} @@ about 32 ns a year
+  </pre>
+  <p data-pid="3ecf1a">Shifts technique: <b>a clock’s peak is sharper the longer each atom is watched, about one over twice the watching time wide, and its place is moved by fields, warmth and motion, each measured and taken off with an uncertainty; the rate share left over is the slope of the clock’s time error.</b> A suitcase beam clock keeps to a few parts in ten million million; a fountain to about one in ten thousand million million. The world’s second is the weighted average of hundreds of clocks, steered by a few fountains.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·meas.2.1</span><span class="ph understand">understand</span>What makes one atomic clock’s peak sharper than another’s, and why must a sharp peak still be checked for things that move it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13meas3">
+  <h2 class="sthead"><span class="stno">13meas3</span>Light Instead of Microwaves</h2>
+  <p data-pid="3751bd">Sarah works on a strontium clock. Laser light, not microwaves, makes the atoms change state, at about 429 million million cycles a second, some 47,000 times caesium’s. A peak a hertz wide is then a far smaller rate share. The atoms are held still in a lattice of crossing laser beams, so their motion barely moves the peak.</p>
+  <p data-pid="d566ea">No counter can count light’s cycles. The link is a laser that sends very short flashes at a steady rate, whose light is a row of evenly spaced frequencies, like the teeth of a comb. From here on, the <i>comb</i> is that row: its teeth stand at one fixed step apart, shifted from zero by an offset, and both the step and the offset are radio frequencies a counter can count.</p>
+  <pre class="lines" data-k="ember" data-label="this page: reading light by its nearest tooth">
+f_n = n \cdot s + o @@ the nth tooth: step s, offset o
+f = n \cdot s + o + b @@ the clock laser beats with it at b
+\htmlClass{new}{s,\ o,\ b \text{ counted; } n \text{ found by a rough reading}} @@ light measured by radio counts
+  </pre>
+  <p data-pid="f16436">At this level the clock feels its height. Light from a clock one centimetre higher arrives at a lower clock running fast by about one part in a million million million; 27·nav shows why. Two optical clocks compared through a fibre can measure a height difference between two buildings, and a clock moved upstairs must have its height entered.</p>
+  <p data-pid="f92d64">Optical clock technique: <b>an optical clock steers a laser onto an atom’s answer at a light frequency, so a peak of the same width is a far smaller rate share; a comb of evenly spaced frequencies carries its count down to radio frequencies that can be counted, and its chief errors are the warmth of the walls, the light that holds the atoms and the clock’s own height.</b> The best keep to about one part in a million million million, and the second is expected to be fixed by such a clock in place of caesium.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·meas.3.1</span><span class="ph understand">understand</span>Why does steering on light instead of microwaves make a clock so much finer, and how is light’s frequency brought down to something a counter can count?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13meas4">
+  <h2 class="sthead"><span class="stno">13meas4</span>Seconds by Radio, and the Leap Second</h2>
+  <p data-pid="f7f30a">Joy’s wall clock sets itself from a long-wave radio station a few hundred kilometres away. The station’s transmitter is kept on an atomic count, and at the start of every second it drops its power for a tenth or a fifth of a second. A short drop is a 0, a long drop a 1; the missing drop in the last second marks the minute. In a minute the station spells out the hour, minute, date and whether a leap second is coming.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what the radio path costs">
+\tfrac{600 \text{ km}}{300\,000 \text{ km/s}} = 0.002 \text{ s} @@ the signal’s trip
+\text{edge read to } \approx 0.01 \text{ s} @@ a slow drop on a weak signal
+\htmlClass{new}{\text{good to a few hundredths}} @@ plenty for a wall clock
+  </pre>
+  <p data-pid="ca1061">The civil count keeps the turning Earth within 0.9 s (5nav12). A bureau of astronomers measures the Earth’s turning by watching distant radio sources, and about six months ahead it announces whether a second will be added at the end of June or December. That minute runs 23:59:59, 23:59:60, then 00:00:00, and the radio code carries a warning bit beforehand.</p>
+  <p data-pid="5e7064">Radio pips on the hour work the same way: the start of the last pip marks the hour, and a seventh pip is sounded when a leap second is added. A digital broadcast can arrive seconds late, because the sound is coded and stored on the way, so its pips are no use for setting a clock. Many computer networks avoid the 61st second altogether by slowing their clocks very slightly over a day around it.</p>
+  <p data-pid="e566d6">Time signal technique: <b>a time signal carries an atomic count by marking the start of each second and spelling the date in a code, and a receiver is late by the signal’s trip and by any coding on the way; leap seconds are announced months ahead and put in as a 61st second, which equipment must either accept or spread over a longer time.</b> Adding them is to stop by 2035 (5nav4), and the radio code’s warning bit will then fall silent.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·meas.4.1</span><span class="ph understand">understand</span>How does a radio time signal say both when each second starts and what time it is, and what makes a receiver late?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13meas5">
+  <h2 class="sthead"><span class="stno">13meas5</span>Time Shared by Satellite</h2>
+  <p data-pid="d3d2e5">Each positioning satellite carries atomic clocks and sends a signal stamped with its own time and place. A receiver reads four or more satellites and solves for four unknowns: its three place numbers and its own clock’s offset, much as 5g8 solved for two. A receiver at a place surveyed beforehand needs only the offset, and gives time on the satellite count, 19 s behind the atomic count (5nav12).</p>
+  <pre class="lines" data-k="ember" data-label="this page: why cables matter">
+300\,000 \text{ km/s} \to 30 \text{ cm a nanosecond} @@ light in air
+\text{in cable } \approx \tfrac23 \text{ as fast} @@ about 20 cm a nanosecond
+\htmlClass{new}{10 \text{ m of cable} \approx 50 \text{ ns}} @@ measured and taken off
+  </pre>
+  <p data-pid="5f8733">Terry’s laboratory steers a quartz oscillator by such a receiver. Over seconds the quartz is steadier; over hours the satellites are, so the steering is slow. If the signal is lost, the quartz holds the time alone, drifting as 9nav2 worked out. From here on, <i>common view</i> is two laboratories reading the same satellite at the same moment and sending each other their readings.</p>
+  <p data-pid="1102c9">Subtract the two readings and the satellite’s own clock error, the same in both, falls out, leaving the difference of the two laboratories’ clocks to a few nanoseconds. Better still, each laboratory sends a signal to the other through one satellite at the same time; the trips out and back nearly match, so, as with 9nav2’s four stamps, half the difference of the two readings is the clock difference, to about a nanosecond.</p>
+  <p data-pid="9673ff">Time transfer technique: <b>a receiver at a known place reads a satellite’s time and corrects for the trip, and two laboratories compare clocks either by reading one satellite at once and subtracting, so its clock error cancels, or by signalling each other both ways, so the trip cancels; every metre of cable and every receiver’s delay must be measured, usually by carrying one calibrated receiver from laboratory to laboratory.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·meas.5.1</span><span class="ph understand">understand</span>How do two distant laboratories compare their clocks through a satellite, and which error does each way of comparing cancel?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13meas6">
+  <h2 class="sthead"><span class="stno">13meas6</span>Moves to Watch Out For</h2>
+  <p data-pid="859c3e">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{caesium oscillates and is counted}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a quartz or laser is counted; the atoms only steer it (13meas1)
+\text{longer tube, same peak}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a longer flight between the bursts makes a narrower peak (13meas2)
+\text{peak found, so no error}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; fields, warmth and motion move the peak and must be taken off (13meas2)
+\text{count light cycles directly}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; no counter is that fast; a comb brings the count down to radio (13meas3)
+\text{the last pip, by digital radio}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; coding on the way makes it seconds late (13meas4)
+\text{common view: trip cancels}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; common view cancels the satellite’s clock; the two-way method cancels the trip (13meas5)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·meas.6.1</span><span class="ph understand">understand</span>Which move above confuses the oscillator that is counted with the atoms that steer it, and which footing separates them?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">13·meas.7.1</span><span class="tagq">do</span>Take a clock whose rate share you know or can find, and work out how long it would take to be a millisecond, a microsecond and a nanosecond wrong.</div>
+  <div class="chq"><span class="chid">13·meas.7.2</span><span class="tagq">make</span>Plan a check of a satellite-steered clock in a building: list every cable and box between the antenna and the clock, say how you would measure each delay, and say how you would show that the total is right.</div>
+  <div class="chq"><span class="chid">13·meas.7.3</span><span class="tagq">converse</span>A clock with a sharper peak can be steered to a smaller rate share. Decide whether a clock with a smaller rate share must have had a sharper peak, and give a reason or an example.</div>
+  <div class="chq"><span class="chid">13·meas.7.4</span><span class="tagq">edge</span>Say what a clock set by a radio time code, a satellite timing receiver and a computer that spreads the leap second each show during a minute with a leap second, and how far apart they are at its end.</div>
+  <div class="chq"><span class="chid">13·meas.7.5</span><span class="tagq">open</span>An optical clock feels a centimetre of height. Say what you would measure, and with what, to decide whether such clocks can map the shape of the ground better than levelling can.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r13rail2.html">← 13·rail2 · how does a train change tracks?</a><a href="r13meas2.html">13·meas2 · how do you measure speed? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="984aba">The suitcase clock is a <b>caesium beam frequency standard</b>; its two states are the <b>hyperfine</b> levels of the ground state, the sorting magnets are <b>state selectors</b>, the bent pipe is a <b>Ramsey cavity</b> and two bursts are <b>Ramsey’s method of separated oscillatory fields</b>, the hot wire is a <b>hot-wire ionizer</b>, and the steering is a <b>servo</b> or <b>frequency lock loop</b>. The tossed clock is an <b>atomic fountain</b> cooled by <b>laser cooling</b>; the kept magnetic field is the <b>C-field</b> and its shift the <b>quadratic Zeeman shift</b>, the walls’ warmth gives the <b>blackbody radiation shift</b>, and the list of shifts is the clock’s <b>uncertainty budget</b>. The rate share is the <b>fractional frequency offset</b>, and the world’s average is <b>International Atomic Time</b> (TAI), steered by <b>primary frequency standards</b>. The strontium clock is an <b>optical lattice clock</b>, single trapped ions make <b>ion clocks</b>, the comb is an <b>optical frequency comb</b> with its <b>repetition rate</b> and <b>carrier envelope offset</b>, and the height effect is <b>gravitational redshift</b>, used in <b>relativistic geodesy</b>. Long-wave stations include <b>DCF77</b>, <b>MSF</b> and <b>WWVB</b>, sending a <b>time code</b>; the pips are the <b>Greenwich Time Signal</b>; the bureau is the <b>International Earth Rotation and Reference Systems Service</b> (IERS) and its announcement <b>Bulletin C</b>; the turning Earth’s count is <b>UT1</b>, and spreading the second is a <b>leap smear</b>. Positioning satellites form <b>GNSS</b>, such as <b>GPS</b> and <b>Galileo</b>; a steered quartz is a <b>GNSS-disciplined oscillator</b>, coasting is <b>holdover</b>, and the two comparisons are <b>common-view time transfer</b> and <b>two-way satellite time and frequency transfer</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="30c4cb">Isidor Rabi proposed an atomic beam clock in 1945, and Norman Ramsey invented the separated fields in 1949, sharing the 1989 Nobel Prize in Physics for it. Louis Essen and Jack Parry ran the first working caesium clock at the National Physical Laboratory in 1955. The second was defined by caesium in 1967. Jerrold Zacharias tried a fountain in the 1950s; the first working caesium fountain ran in Paris in the early 1990s. John Hall and Theodor Hänsch shared the 2005 Nobel Prize in Physics for work on the comb, and Hidetoshi Katori proposed the optical lattice clock in the early 2000s. Leap seconds began in 1972, and 27 had been added by the end of 2016. The six pips began on British radio in 1924. David Allan and Marc Weiss described common-view time transfer in 1980.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

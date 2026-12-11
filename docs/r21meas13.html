@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>21·meas13 · How Does a Telescope Measure the Sky?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r21meas12.html">← 21·meas12 how does a lab tell what is in a mixture?</a><a href="r21concl.html">next: 21·∎ conclusion →</a></p>
+  <div class="tags"><span class="tag vcls">astronomy</span><span class="tag meas">21·meas13 · measuring instruments</span></div>
+  <h1>How Does a Telescope Measure the Sky?</h1>
+  <p data-pid="3a95dd">How does a telescope measure the sky? Everything it reads is an angle or a colour: how close two points of light can be and still be seen as two, where a star sits against its neighbours, and how far its lines of colour have slid. The angles that matter are seconds of arc and far smaller, so each instrument is built round one fight: against the blur of its own opening, the shimmer of the air, the turning of the earth, or its own slow drift. 16meas3 and 21bio53 gave the smallest detail for a microscope, 21meas53 the yearly shift of a star, 21meas69 the timing of two dishes, and 21meas55 and 21phys151 the stretch of a line and the speed it gives. This page goes to the instruments: the blur of a telescope’s opening and the bending mirror that undoes the air, the centre of a star on a sensor, reference stars and timed crossings, telescopes joined by delay lines, and the stepped grating and the ruler of lines laid over the starlight, with rung 21’s small arcs, sums and slopes.</p>
+  <p class="gesture" data-pid="01b5c2">For each instrument, ask what sets the smallest angle it can read: the wavelength over the opening, the air, the count of light, or the stability of the instrument. Then find what it is checked against: catalogue stars, a reversed axle, a laser along a carriage, or lines of known wavelength laid on the light itself. Averages over many counts, many stars or many lines shrink the scatter by the square root of their number; only a reference removes a lean.</p>
+</header>
+
+<section class="class step" data-step="21meas131">
+  <h2 class="sthead"><span class="stno">21meas131</span>The Blur Set by the Opening</h2>
+  <p data-pid="7d89d7">Jean points a telescope 100 mm wide at a single star. However well it is focused, the star is not a point on her sensor but a small bright spot ringed by fainter rings. The light from the far side of the opening and from the near side reaches each point of the picture by paths of different lengths, and the paths cancel at certain angles (21then4).</p>
+  <p data-pid="a7ffff">Split the opening into two halves. Each ray in the upper half has a partner D/2 below it in the lower half. At an angle θ from the star, the partners’ paths differ by (D/2) sin θ; where that is half a wavelength, every pair cancels and the picture goes dark. For a slit that is the first dark line. A round opening, whose edges are shorter than its middle, puts the first dark ring a little farther out.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s telescope in green light">
+\tfrac{D}{2}\sin\theta = \tfrac{\lambda}{2} @@ pairs cancel (21then4)
+\theta \approx \dfrac{\lambda}{D} @@ a slit; small arc (21f3)
+\text{round: } \theta \approx 1.22\,\dfrac{\lambda}{D} @@ the 1.22: a later rung
+1.22 \times \dfrac{550 \times 10^{-9}}{0.1} \approx 6.7 \times 10^{-6} @@ radians
+\htmlClass{new}{\times 206\,265 \approx 1.4^{\prime\prime}} @@ seconds of arc (21nav203)
+  </pre>
+  <p data-pid="7366cb">Two equal stars are just told apart when the centre of one falls on the first dark ring of the other, the same rule as 16meas3’s microscope. Watchers of close pairs of stars found by trial a slightly kinder rule for a pair of equal brightness: 116 over the width in millimetres, in seconds of arc, 1.16″ for Jean’s telescope. Only a wider opening shrinks the blur; more power in the eyepiece only enlarges it (16meas2).</p>
+  <p data-pid="85107e">The sensor must not throw the blur away. Jean’s telescope focuses at 1000 mm, so each millimetre of picture spans about 206″ (21nav203), and each light cell 0.0038 mm wide spans 0.78″. The 1.4″ blur covers about two cells, as 14meas6 asks: two samples or more to each repetition. From here on, the <i>opening’s blur</i> is the angle from a star’s centre to its first dark ring.</p>
+  <p data-pid="75655f">Opening technique: <b>a telescope of width D cannot show detail finer than its opening’s blur, about λ/D for a slit and 1.22 λ/D for a round opening, in radians; two equal points are just parted when one sits on the other’s first dark ring; and the sensor’s cells should be small enough that the blur spans two of them or more.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·meas13.1.1</span><span class="ph understand">understand</span>What sets the smallest angle a telescope’s opening can show, why does a wider opening help and more eyepiece power not, and how small should the sensor’s cells be?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21meas132">
+  <h2 class="sthead"><span class="stno">21meas132</span>The Air’s Blur, and a Mirror That Bends Back</h2>
+  <p data-pid="85541b">Jean’s friend Evita works at a telescope 4 m wide. By the opening’s blur it should part stars thirty times closer than Jean’s. In fact, on a good night its star images are about 1″ across, hardly better than Jean’s. Warm and cool air drift over the telescope in cells about 100 mm across, each bending the light a little its own way (20phys3), and the picture shimmers and smears.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the opening against the air">
+1.22 \times \dfrac{550 \times 10^{-9}}{4} \times 206\,265 @@ 4 m opening
+\approx 0.035^{\prime\prime} @@ what the glass allows
+\dfrac{550 \times 10^{-9}}{0.1} \times 206\,265 \approx 1.1^{\prime\prime} @@ one air cell as the opening
+\htmlClass{new}{\text{the air’s blur wins by about } 30} @@ 
+  </pre>
+  <p data-pid="b8307a">From here on, the <i>air’s blur</i> is the width of a star’s image set by the air, and an <i>air cell</i> the width over which the air bends the light alike. A telescope wider than one air cell sees no finer than the air’s blur; the extra width buys light (21nav202), not detail. That is why the best telescopes sit on high, dry, still mountains.</p>
+  <p data-pid="639487">Evita’s telescope can undo most of the air. A small part of the light is sent to a sensor behind a sheet of tiny lenses, each catching one patch of the beam as wide as one air cell on the main mirror. Each tiny lens makes its own spot. Where the air has tilted the light over that patch, the spot slides sideways by the tilt times the tiny lens’s focus distance (21f3).</p>
+  <pre class="lines" data-k="ember" data-label="this page: one patch of the narrowed beam">
+\text{tilt} = \dfrac{0.002 \text{ mm}}{4 \text{ mm}} = 0.0005 @@ spot slide over focus distance
+\text{step} = 0.0005 \times 0.3 \text{ mm} = 150 \text{ nm} @@ across the patch
+\htmlClass{new}{\text{mirror push} = 75 \text{ nm}} @@ a reflection doubles a push (17meas31)
+  </pre>
+  <p data-pid="9a816d">A computer turns all the tilts into a map of how far the light’s front is bent, and pushes the back of a thin bendable mirror, with hundreds of pushers, to cancel it. The air changes within a hundredth of a second, so this is done several hundred times a second. It needs a bright star near the target to read; where there is none, a laser makes a glowing spot high in the air to serve as one.</p>
+  <p data-pid="1fb11d">Bending-mirror technique: <b>a telescope wider than an air cell is limited by the air’s blur, about the wavelength over the cell’s width; to undo it, read the tilt of each patch of the light from the slide of a tiny lens’s spot over its focus distance, turn the tilts into the shape of the light’s front, and push a bendable mirror by half of each step, many times faster than the air changes.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·meas13.2.1</span><span class="ph understand">understand</span>Why does a telescope much wider than the air’s cells see no finer detail than a small one, and how does a bendable mirror read and cancel what the air does?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21meas133">
+  <h2 class="sthead"><span class="stno">21meas133</span>The Centre of a Blurred Star</h2>
+  <p data-pid="f6e13f">Joy wants the place of a star far more finely than its blur. On her sensor the star spreads over a few cells. She subtracts the sky’s own glow from each cell, and along one row the cells left of centre, at the centre and right of centre hold 200, 600 and 400 counts of light.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one row of Joy’s star">
+\text{centre} = \dfrac{\sum (\text{place} \times \text{count})}{\sum \text{count}} @@ a weighted mean (16g5)
+= \dfrac{-200 + 0 + 400}{1200} \approx 0.17 \text{ cell} @@ 
+\htmlClass{new}{0.17 \times 0.78 \approx 0.13^{\prime\prime}} @@ right of the middle cell
+  </pre>
+  <p data-pid="122c7e">From here on, a star’s <i>centre</i> is the mean place of its light, each cell weighted by its count. Each count of light lands at a place scattered about the true centre with the spread of the blur. The squares of unrelated spreads add (10meas5), so N counts add to a spread √N times one count’s, and their mean has a spread of one count’s over √N.</p>
+  <pre class="lines" data-k="ember" data-label="this page: how finely the centre is known">
+\text{spread of the mean} = \dfrac{\sigma}{\sqrt{N}} @@ squares add (10meas5)
+\dfrac{0.6^{\prime\prime}}{\sqrt{10\,000}} = 0.006^{\prime\prime} @@ a blur of spread 0.6″
+\htmlClass{new}{\text{a two-hundredth of the blur}} @@ 
+  </pre>
+  <p data-pid="9acce8">That is the scatter only. Leans enter too: sky glow not fully taken off pulls the centre toward the middle cell, a faint neighbour pulls it toward itself, and cells that answer light unequally pull it toward the keener ones. So every picture is divided, cell by cell, by a picture of an evenly lit screen, and stars with close neighbours are fitted together or left out.</p>
+  <p data-pid="6246bb">Centre technique: <b>find a star’s place as the mean of the cells’ places weighted by their counts, after taking off the sky’s glow and dividing out the cells’ unequal keenness; the scatter of that centre is the blur’s spread over the square root of the count of light, and the leans of sky, neighbours and cells must be removed separately, since counting longer does not shrink them.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·meas13.3.1</span><span class="ph understand">understand</span>How is the centre of a blurred star found to a small share of its blur, what sets how finely it is known, and which errors do not shrink with more light?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21meas134">
+  <h2 class="sthead"><span class="stno">21meas134</span>From Cells to Sky by Reference Stars</h2>
+  <p data-pid="411da1">Claire has measured centres in cells on her picture. To turn them into places on the sky she uses reference stars in the same picture whose places are already known from a catalogue. Near the middle of a small field the sky is near enough flat, so the picture is the sky slid, turned and scaled (20j4).</p>
+  <p data-pid="5fffb5">She puts a reference star B at the origin of both the picture and the sky. Star A sits 1000 cells to the right of B on the picture, and the catalogue puts A 780″ east and 14″ north of B. That one pair fixes the scale and the turn.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s picture">
+\xi = a x - b y, \quad \eta = b x + a y @@ turn and stretch (20j4)
+a = 0.780^{\prime\prime}, \ b = 0.014^{\prime\prime} \text{ per cell} @@ from star A
+\text{scale } \sqrt{a^2 + b^2} \approx 0.780^{\prime\prime} @@ 
+\text{turn } \tan^{-1} \tfrac{b}{a} \approx 1.0^\circ @@ trig backwards (21m2)
+(400, 300):\ \xi = 312 - 4.2 = 307.8^{\prime\prime} @@ east
+\htmlClass{new}{\eta = 5.6 + 234 = 239.6^{\prime\prime}} @@ north
+  </pre>
+  <p data-pid="1f909e">From here on, the <i>picture rule</i> is the slide, turn and scale that carry places on the picture to places on the sky. Two reference stars fix it, but each catalogue place has its own error, so Claire uses dozens and fits the rule that misses them least, as the one best line is fitted (13stat2). A star that misses by far more than the rest has moved since the catalogue or is double, and is dropped.</p>
+  <p data-pid="b8d719">Before fitting, every place is corrected for what bends the light on the way in: the air’s lift (21phys310) and the slant the earth’s motion gives to arriving light (21nav194). A wide field also needs the picture rule to bend, since a lens stretches the edges of its picture a little more than the middle; added terms in the squares and cubes of the place take that up, and need more reference stars.</p>
+  <p data-pid="0e63f7">Picture-rule technique: <b>correct the measured centres and the catalogue places for the air and the earth’s motion, then fit, through many reference stars in the same picture, the slide, turn and scale that carry the picture to the sky, with extra terms for a wide field; drop stars that miss far more than the rest, and read every other star’s place through the fitted rule.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·meas13.4.1</span><span class="ph understand">understand</span>How do reference stars of known place turn a centre on a picture into a place on the sky, and why are many used and not just two?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21meas135">
+  <h2 class="sthead"><span class="stno">21meas135</span>Timing a Star’s Crossing</h2>
+  <p data-pid="cee8ab">Before cameras, star places were read with a telescope that could swing only up and down in the north-south plane, on an axle laid east and west. Terry runs one. The sky turns past it, and the moment a star crosses the middle wire in the eyepiece, read on a clock that keeps the sky’s own time, gives the star’s place east and west. A circle on the axle, read through small microscopes, gives its height, and so its place north and south.</p>
+  <p data-pid="b138f2">The sky turns about 15″ of arc in each second of time on the sky’s equator, and 15 cos δ at a turn δ from it (21nav204). A timing good to a twentieth of a second is a place good to less than a second of arc, and the eyepiece carries many wires so that one crossing gives many timings.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one star at 60° from the sky’s equator">
+15 \cos 60^\circ = 7.5^{\prime\prime} \text{ each second} @@ the sky’s turn (21nav204)
+0.05 \text{ s} \times 7.5 \approx 0.38^{\prime\prime} @@ one wire
+\htmlClass{new}{\tfrac{0.38}{\sqrt{10}} \approx 0.12^{\prime\prime}} @@ ten wires averaged (21meas133)
+  </pre>
+  <p data-pid="1d4cdb">Three errors of the build are found from the sky itself. If the sight line is not square to the axle, lifting the telescope out of its bearings and laying it back end for end flips the error’s sign, so half the difference between the two timings is the error, as with 21meas’s wobble. If the axle is not level, a hanging level shows it (12meas2). If the axle is not exactly east and west, stars near the pole and near the equator disagree in a way that gives the turn.</p>
+  <p data-pid="8215f7">A star-mapping spacecraft (21meas53) works the same way in space. It spins slowly, so the stars drift across its sensor at a steady rate, and it moves each cell’s charge along with the drifting image; the moment the image leaves gives its place along the spin. From here on, a <i>crossing timing</i> is a place read as the time a star crosses a fixed line as the sky, or the instrument, turns.</p>
+  <p data-pid="073adc">Crossing technique: <b>fix a telescope to swing in one plane and time each star across its wires; the time, at 15 cos δ seconds of arc each second, gives the place along the turn, averaged over many wires, and a circle gives the place across; reverse the telescope to find a sight line that is not square, and use a level and stars at two heights for the axle’s tilt and turn.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·meas13.5.1</span><span class="ph understand">understand</span>How does timing a star across a wire give its place, why does a star nearer the pole need a finer timing for the same place, and how are errors of the build found by reversing?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21meas136">
+  <h2 class="sthead"><span class="stno">21meas136</span>Two Telescopes, One Set of Bands</h2>
+  <p data-pid="e385dd">Randy and Sarah join two small telescopes a distance B apart, called the <i>joining gap</i> from here on, and bring both beams together on one sensor. A star a small angle α off the line both are pointed along reaches one telescope by a path B sin α longer than the other. The joined light is bright where the paths differ by whole wavelengths and dark between (21then4), so as α changes it makes bands.</p>
+  <pre class="lines" data-k="ember" data-label="this page: bands from one star">
+\text{path gap} = B\sin\alpha \approx B\alpha @@ small arc (21f3)
+\text{bright when } B\alpha = k\lambda @@ whole waves (21then4)
+\htmlClass{new}{\text{band spacing on the sky} = \tfrac{\lambda}{B}} @@ 
+  </pre>
+  <p data-pid="41efe2">Now point at a pair of equal stars a small angle s apart. Each makes its own bands, slid by s. Where one’s bright bands fall on the other’s dark ones, the bands wash out. From here on, the <i>band contrast</i> is the brightest less the dimmest over their sum: 1 for clean bands, 0 for none.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two equal stars, a gap s apart">
+\cos a + \cos b = 2\cos\tfrac{a + b}{2}\cos\tfrac{a - b}{2} @@ sums into products (21k3)
+\text{contrast} = \Big|\cos \dfrac{\pi B s}{\lambda}\Big| @@ 
+\text{zero at } B = \dfrac{\lambda}{2s} @@ first wash-out
+B = 5 \text{ m}:\ s = \dfrac{600 \times 10^{-9}}{10} = 6 \times 10^{-8} @@ radian
+\htmlClass{new}{\times 206\,265 \approx 0.012^{\prime\prime}} @@ a hundred times finer than 21meas131
+  </pre>
+  <p data-pid="8b7ac6">So Randy and Sarah widen the gap step by step and watch the contrast. Where it first falls to nothing, the pair’s gap is λ over twice the joining gap. A single star with a round disc washes the bands out too, at a gap of 1.22 λ over its width (the 1.22 again waits for a later rung), and that is how the first widths of stars were read. Unequal stars dim the contrast without ever reaching zero, and the lowest contrast gives their brightness ratio.</p>
+  <p data-pid="5952d6">Joined-telescope technique: <b>join two telescopes a gap B apart and their light makes bands spaced λ/B on the sky; a pair of equal points a small angle s apart washes the bands out when B is λ/2s, and a round disc when B is 1.22 λ over its width; so the gap at which the contrast first vanishes measures an angle far finer than either telescope’s own blur.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·meas13.6.1</span><span class="ph understand">understand</span>How do two joined telescopes make bands, and how does the change of band contrast with the gap between them measure an angle finer than either can show alone?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21meas137">
+  <h2 class="sthead"><span class="stno">21meas137</span>Keeping the Paths Equal as the Sky Turns</h2>
+  <p data-pid="b5bb99">Starlight is a jumble of short trains of waves, so bands appear only where the two paths are equal to within a few wavelengths (17meas32). A star at angle θ from the line joining the telescopes reaches the far one later by an extra path B cos θ (21meas69), and as the earth turns, θ changes and so does the extra path.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a 100 m gap">
+\text{extra path} = B\cos\theta @@ (21meas69)
+\text{its rate} = -B\sin\theta \times \text{(rate of } \theta) @@ slope of cos (21g2)
+\text{earth’s turn} = \tfrac{2\pi}{86\,164} \approx 7.3 \times 10^{-5} @@ radians a second
+\htmlClass{new}{100 \times 7.3 \times 10^{-5} \approx 7.3 \text{ mm/s}} @@ at most
+  </pre>
+  <p data-pid="87307e">So the light from the nearer telescope is sent down a long tunnel to a pair of mirrors on a carriage running on rails, which adds just the missing path and keeps adding it as the sky turns, up to several millimetres a second. A laser measures the carriage’s place by counting bands (17meas34), and the carriage is held to a small share of a wavelength. From here on, a <i>path keeper</i> is such a carriage.</p>
+  <p data-pid="5a37d9">Radio waves are long enough to be recorded whole. Each dish records its signal with times from its own atomic clock (13meas), and the recordings are later shifted by the extra path and multiplied together in a computer, which does the joining. With dishes on different continents, the joining gap is nearly the earth’s width: about 25 millionths of a second of arc at a wavelength of 1.3 mm.</p>
+  <p data-pid="4a45dd">As the earth turns, the gap seen from the star changes length and direction, so one pair of telescopes reads the contrast at many gaps through a night, and many pairs read more. A picture is then built from all those contrasts; how is a later rung’s waves. Path-keeper technique: <b>to join telescopes, add to the nearer one’s light the extra path B cos θ on a moving carriage, tracked by a laser and kept equal to within a few wavelengths as the sky turns at up to B times the earth’s turning rate; for radio, record each dish against an atomic clock and join the recordings later, shifted by the same path.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·meas13.7.1</span><span class="ph understand">understand</span>Why must the paths from joined telescopes be kept equal as the sky turns, how fast must the correction move, and how is the joining done for radio dishes?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21meas138">
+  <h2 class="sthead"><span class="stno">21meas138</span>A Stepped Grating Spreads the Colours Wide</h2>
+  <p data-pid="efb3d3">Mike wants a star’s speed toward or away from him to about a metre a second. A line’s wavelength shifts by the speed over light’s speed as a share (21phys151), so that is a shift of three parts in a thousand million. 21meas55’s spectrograph, with its fine grating used at a gentle angle, cannot spread the colours nearly widely enough.</p>
+  <p data-pid="999339">His spectrograph uses a coarse grating with steep, stepped grooves, tilted so that light meets each step face on at a steep angle θ, and used in a high order m. The grating rule g sin θ = mλ (21meas55) gives, by the slope of sine (21g1), how fast the angle moves with the colour.</p>
+  <pre class="lines" data-k="ember" data-label="this page: how far one metre a second moves the light">
+g\cos\theta \times (\text{slope of } \theta) = m @@ slope of sin (21g1)
+\text{slope of } \theta = \dfrac{m}{g\cos\theta} = \dfrac{\tan\theta}{\lambda} @@ put m = g sin θ / λ
+\Delta\theta \approx \tan\theta \times \dfrac{v}{c} @@ the shift as a share (21phys151)
+4 \times \dfrac{1}{3 \times 10^{8}} \approx 1.3 \times 10^{-8} @@ tan θ = 4, v = 1 m/s
+\htmlClass{new}{\times 1000 \text{ mm} \approx 13 \text{ nm on the sensor}} @@ a camera of 1 m
+  </pre>
+  <p data-pid="ea0a52">The spread depends only on the steepness, not on the grooves: a grating at tan θ = 4 spreads colours four times as much as one at 45°. With grooves 0.0316 mm apart, green light leaves in order 56 or so. Neighbouring orders land on top of each other, so a prism set across the first spreading lifts each order to its own row, and the sensor holds dozens of short stacked strips of the whole spectrum. From here on, a <i>stepped grating</i> is such a coarse, steep grating.</p>
+  <p data-pid="73b700">Even so, one metre a second moves the light 13 nm on the sensor, about a thousandth of one cell. Stepped-grating technique: <b>to spread colours widely, use a coarse grating at a steep angle θ in a high order; the angle then moves with colour as tan θ over λ, so a speed v along the line moves each line by about tan θ times v over c, times the camera’s focus distance on the sensor; a prism across it stacks the overlapping orders in rows.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·meas13.8.1</span><span class="ph understand">understand</span>Why does a steep, coarse grating spread colours more than a fine one at a gentle angle, and how small is the movement on the sensor for a slow speed along the line?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21meas139">
+  <h2 class="sthead"><span class="stno">21meas139</span>A Ruler of Lines Laid Over the Starlight</h2>
+  <p data-pid="b72d7d">A thousandth of a cell is far less than Mike’s spectrograph moves by itself: a tenth of a degree of warming or a small change of air pressure slides every line by more (17meas35). So the spectrograph sits in a sealed tank emptied of air, in a room held to a hundredth of a degree, and the starlight comes to it along a glass fibre, which scrambles the light so a star a little off centre on the slit gives the same lines.</p>
+  <p data-pid="319ba5">And it is checked against lines of known wavelength laid over the starlight itself, not taken before and after (21meas55). One way puts a warmed glass cell of iodine vapour in the starlight before the slit: the iodine prints thousands of fine dark lines on the star’s own, and any drift of the spectrograph moves both alike. Another sends lamp light or a ruler of laser frequencies (21meas76) down a second fibre beside the star’s, so its drift is read at the same moment.</p>
+  <p data-pid="892109">No single line is good to a metre a second, but a star has thousands. Each line’s centre is found as Joy found her star’s (21meas133), and the scatter of the mean falls as the square root of the number of lines.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s night">
+\tfrac{200}{\sqrt{4000}} \approx 3.2 \text{ m/s} @@ many lines (21meas133)
+465 \times 7.3 \times 10^{-5} \times 900 \approx 30 \text{ m/s} @@ the earth’s spin part, 15 minutes
+\htmlClass{new}{\text{time each reading at the light’s middle}} @@ 
+  </pre>
+  <p data-pid="711c09">The earth’s own motion is taken off (21meas55), but its spin part changes by up to 30 m/s within a 15-minute exposure (21g2). So a small meter counts the light as it arrives, and the correction is worked for the moment when half the light has come. Then a planet like Jupiter swinging the sun at about 12 m/s is plain (21nav213); one like the earth, at about a tenth of a metre a second, is still hidden under the boiling of the star’s own surface.</p>
+  <p data-pid="9b22fd">Ruler-of-lines technique: <b>hold the spectrograph sealed and still, feed it by fibre, and lay lines of known wavelength over or beside the starlight during the exposure, so its drift is read and removed; average the shifts of thousands of lines, whose scatter falls as the square root of their number; and correct for the earth’s motion at the moment of the exposure’s middle of light.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·meas13.9.1</span><span class="ph understand">understand</span>Why must the reference lines be laid on the starlight during the exposure and not taken before and after, and how do thousands of lines and a timed correction for the earth’s motion reach a speed far finer than one line can?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21meas1310">
+  <h2 class="sthead"><span class="stno">21meas1310</span>Moves to Watch Out For</h2>
+  <p data-pid="0eca10">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{more eyepiece power, finer detail}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only a wider opening shrinks the blur (21meas131)
+\text{a wider telescope always shows finer}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; past one air cell it buys light, not detail, unless a bending mirror undoes the air (21meas132)
+\text{the brightest cell is the star’s place}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; take the count-weighted mean of the cells, after the sky is taken off (21meas133)
+\text{expose longer and every error shrinks}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only the scatter shrinks, as one over the root of the count; leans need a reference (21meas133)
+\text{bands gone, so no light reached}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the bands wash out at a gap set by the pair’s angle, which is the measurement (21meas136)
+\text{lamp lines at dusk set the whole night}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the spectrograph drifts; lay the reference over the starlight during each exposure (21meas139)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·meas13.10.1</span><span class="ph understand">understand</span>Which move above expects a longer exposure to remove every error, and which errors does it leave untouched?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">21·meas13.11.1</span><span class="tagq">do</span>Choose a telescope you could use, find its opening’s blur in seconds of arc, and compare it with the air’s blur on an ordinary night; say which limits it.</div>
+  <div class="chq"><span class="chid">21·meas13.11.2</span><span class="tagq">make</span>Plan a measurement of the place of a faint moving object on a set of pictures: which reference stars, how many, what corrections, and how finely you expect to know its place.</div>
+  <div class="chq"><span class="chid">21·meas13.11.3</span><span class="tagq">converse</span>Bands that wash out can mean a pair of points at a certain gap. Decide whether every wash-out of the bands must come from a pair of points, and give a reason.</div>
+  <div class="chq"><span class="chid">21·meas13.11.4</span><span class="tagq">edge</span>Say what happens to the contrast of two joined telescopes’ bands when the joining gap is made very short, and what that tells about any source.</div>
+  <div class="chq"><span class="chid">21·meas13.11.5</span><span class="tagq">open</span>Small planets like the earth around stars like the sun swing their stars by less than the boiling of the stars’ surfaces moves their lines. Say what you would measure, alongside the lines, to tell a planet’s steady swing from the star’s own restlessness, and how you would test whether it worked.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r21meas12.html">← 21·meas12 · how does a lab tell what is in a mixture?</a><a href="r21concl.html">21·∎ · conclusion →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="9b6cb0">The opening’s blur is the <b>diffraction limit</b> and the <b>angular resolution</b>; the spot and its rings are the <b>Airy disk</b> and <b>Airy pattern</b>, the rule of one on the other’s dark ring the <b>Rayleigh criterion</b>, the rule for a pair of equal stars <b>Dawes’ limit</b>, the angle per millimetre the <b>plate scale</b>, and two cells to the blur <b>Nyquist sampling</b>. The air’s blur is <b>astronomical seeing</b>, the air cell’s width the <b>Fried parameter</b> r<sub>0</sub>, and the undoing <b>adaptive optics</b>, with a <b>Shack-Hartmann wavefront sensor</b> of <b>lenslets</b>, a <b>deformable mirror</b> with <b>actuators</b>, a <b>natural guide star</b> or a <b>laser guide star</b> in the <b>sodium layer</b>. The centre is the <b>centroid</b> of the <b>point spread function</b>, its scatter set by <b>photon noise</b> (shot noise), the even-screen picture a <b>flat field</b>, and the measuring of places <b>astrometry</b>. The picture rule is the set of <b>plate constants</b> in <b>standard coordinates</b> on the <b>tangent plane</b>, fitted by <b>least squares</b> to a <b>reference catalogue</b>; the slant from the earth’s motion is <b>aberration of light</b> and the lens’s stretch <b>distortion</b>. The swinging telescope is a <b>transit instrument</b> or, with its circle, a <b>meridian circle</b>, the clock keeps <b>sidereal time</b>, the two places are <b>right ascension</b> and <b>declination</b>, and the three errors <b>collimation error</b>, <b>level error</b> and <b>azimuth error</b>; moving the charge with the image is <b>time delay integration</b> or <b>drift scanning</b>. Joined telescopes are an <b>astronomical interferometer</b>, the first a <b>Michelson stellar interferometer</b>; the joining gap is the <b>baseline</b>, the bands <b>fringes</b>, the band contrast the <b>fringe visibility</b>, and the path keeper an <b>optical delay line</b> correcting the <b>optical path difference</b>; the radio form is <b>radio interferometry</b> with a <b>correlator</b>, across continents <b>very long baseline interferometry</b> (VLBI), as in the <b>Event Horizon Telescope</b>, and building a picture as the earth turns is <b>aperture synthesis</b> or <b>earth-rotation synthesis</b>. The stepped grating is an <b>echelle grating</b>, its step angle the <b>blaze angle</b>, and the prism across it a <b>cross-disperser</b>; the speed along the line is the <b>radial velocity</b>, read by the <b>radial velocity method</b> or <b>Doppler spectroscopy</b>, with an <b>iodine absorption cell</b>, a <b>thorium-argon lamp</b> or a <b>laser frequency comb</b>, a <b>fibre scrambler</b>, an <b>exposure meter</b> giving the <b>flux-weighted midpoint</b> for the <b>barycentric correction</b>, and the star’s restlessness <b>stellar jitter</b> from <b>granulation</b> and <b>starspots</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="08fc05">George Airy worked out the pattern of a round opening in 1835, Lord Rayleigh stated his rule in 1879, and William Rutter Dawes gave his limit for double stars in 1867. Horace Babcock proposed undoing the air with a bendable mirror in 1953; the sheet of tiny lenses is Roland Shack’s, about 1971, building on Johannes Hartmann’s screen of holes of 1900. Ole Rømer built an early transit instrument about 1690. Hippolyte Fizeau suggested joining parts of a telescope’s opening in 1868, and Albert Michelson and Francis Pease measured the width of the star Betelgeuse, about 0.047″, in 1920. Martin Ryle developed building radio pictures as the earth turns, sharing a Nobel prize in 1974; joining dishes across continents began in 1967, and the Event Horizon Telescope showed the first picture of the dark shadow at a galaxy’s centre in 2019. George Harrison developed the modern stepped grating at about 1949. Bruce Campbell and Gordon Walker laid a gas cell’s lines over starlight in the 1980s, Geoffrey Marcy and Paul Butler made the iodine cell standard in the 1990s, and Michel Mayor and Didier Queloz found the first planet round a sun-like star by its swing in 1995. The star-mapping spacecraft Hipparcos flew from 1989 to 1993, and Gaia was launched in 2013.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

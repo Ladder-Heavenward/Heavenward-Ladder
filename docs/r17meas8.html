@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·meas8 · How Do You Measure a Magnetic Field?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17meas7.html">← 17·meas7 how do you take a temperature from across a room?</a><a href="r17meas9.html">next: 17·meas9 how is electrical energy metered? →</a></p>
+  <div class="tags"><span class="tag vcls">electricity and magnetism</span><span class="tag meas">17·meas8 · measuring instruments</span></div>
+  <h1>How Do You Measure a Magnetic Field?</h1>
+  <p data-pid="83e51a">How do you measure a magnetic field? The field near a lifting magnet is about a tesla, the Earth’s about fifty millionths of one, the field of a magnetised pebble a few thousand millionths of the Earth’s. Sixteen tenfolds separate the strongest laboratory magnets from the smallest field a laboratory can read, and no one instrument spans them. 16meas23 drove an iron core both ways to find a heading, and 8phys22 towed a magnet sensor across a ridge to read the seafloor’s stripes. This page reads strong fields with a strip of semiconductor, holds a fluxgate at zero with a second coil to read the Earth’s field to a fraction of a millionth of a tesla, lets protons in a bottle of water count out the field as a turning rate, counts quanta of field through a cold ring, and joins them into one chain of checks.</p>
+  <p class="gesture" data-pid="a3a424">For each instrument, ask what it compares the field with: a current and a strip’s carriers, a coil’s known current, a constant of nature, a quantum. The instrument whose comparison is fixed by nature needs no checking and checks the others; the instruments that read finer or faster, or give the field’s direction, are checked against it.</p>
+</header>
+
+<section class="class step" data-step="17meas81">
+  <h2 class="sthead"><span class="stno">17meas81</span>A Voltage Across a Strip</h2>
+  <p data-pid="dc9567">Sarah reads the field in the gap of a lab electromagnet with a hand-held teslameter. In its probe tip is a strip of semiconductor a few hundredths of a millimetre thick, carrying a steady current of 1 mA along it. A field through the face of the strip crowds the moving charges toward one edge, and a small voltage appears across the strip’s width. Why the field pushes moving charges sideways waits for rung 28; here the size of the voltage is taken as measured.</p>
+  <p data-pid="f28ba8">From here on, the <i>across voltage</i> is that voltage. It grows in proportion to the current and the field, and falls as the strip is thicker or holds more moving charges for each cubic metre. A metal holds millions of times more than a semiconductor, so its across voltage is millions of times smaller; that is why probes are semiconductor.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a strip of 10 μm, field 0.1 T">
+V = \tfrac{I B}{n q t} @@ n carriers per cubic metre, q each
+\tfrac{10^{-3} \cdot 0.1}{10^{22} \cdot 1.6 \times 10^{-19} \cdot 10^{-5}} \approx 6\ \text{mV} @@ a semiconductor
+\htmlClass{new}{\text{copper: } n \approx 8.5 \times 10^{28},\ \text{under a nanovolt}} @@ too small to use
+  </pre>
+  <p data-pid="c08d6f">The strip’s contacts are never exactly opposite, so it shows a small voltage with no field at all. Sarah sets the probe in a <i>zero chamber</i>, a closed can of magnetic metal that shuts out the Earth’s field, and reads that offset. Then she sets it in a reference magnet whose field is known (17meas85), and reads the span, as 15meas31 did for any sensor. The strip’s carriers change with warmth, so the probe carries a temperature sensor and the meter corrects for it. And the strip reads only the part of the field square to its face: the probe must be turned for the largest reading.</p>
+  <pre class="lines" data-k="ember" data-label="this page: zero, span, and a reading (15meas31)">
+\text{zero chamber: } 0.40\ \text{mV} @@ the offset
+\text{at } 0.500\ \text{T: } 31.65\ \text{mV} \to \tfrac{31.25}{0.5} = 62.5\ \text{mV per T} @@ the span
+\htmlClass{new}{\tfrac{13.15 - 0.40}{62.5} = 0.204\ \text{T}} @@ the gap’s field
+  </pre>
+  <p data-pid="24b744">Across-voltage technique: <b>a Hall probe passes a steady current along a thin semiconductor strip and reads the voltage across it, which grows in proportion to the current and to the part of the field square to the strip, and falls with the strip’s thickness and number of carriers; its offset is read in a zero chamber, its span in a known field, its sensitivity is corrected for warmth, and the probe is turned until the reading is largest.</b> It reads from about a hundred thousandth of a tesla to many tesla, and is the usual instrument for strong fields.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas8.1.1</span><span class="ph understand">understand</span>Why are field probes of this kind made of semiconductor rather than metal, and what three things must be done before their readings are trusted?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17meas82">
+  <h2 class="sthead"><span class="stno">17meas82</span>A Fluxgate Held at Zero</h2>
+  <p data-pid="09843b">Evita runs the instruments at a magnetic observatory. Her sensor is three fluxgates square to each other, each the core of 16meas23, driven to its limit both ways and heard at twice the drive’s rate. A bare fluxgate’s reading depends on its core, its drive and its warmth, which drift. So each core has a third coil, and the instrument feeds it whatever current makes the core’s signal zero.</p>
+  <p data-pid="feb866">From here on, the <i>null coil</i> is that coil. When the core reads zero, the null coil’s field exactly cancels the outside field along the core, and the outside field is the coil’s field for each milliampere times the current. The core is only a null detector, as 7phys45’s meter was; the reading rests on the coil’s shape and a measured current, which stay steady.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one axis held at zero">
+\text{coil: } 20\,000\ \text{nT per mA} @@ from its shape, checked (17meas85)
+\text{null current } 1.067\ \text{mA} @@ 
+\htmlClass{new}{20\,000 \cdot 1.067 = 21\,340\ \text{nT}} @@ the field along this axis
+  </pre>
+  <p data-pid="fbc2e5">A small offset remains, from the electronics and the core. Evita finds it by reading, then turning the sensor end for end: the field’s part along the axis changes sign, the offset does not. Half the sum is the offset, half the difference the field. The sensor is also kept at a steady warmth, on a pier of stone, far from steel.</p>
+  <pre class="lines" data-k="ember" data-label="this page: turned end for end">
+\text{reads } {+}21\,350,\ \text{turned } {-}21\,330\ \text{nT} @@ 
+\tfrac{21\,350 + (-21\,330)}{2} = 10\ \text{nT} @@ the offset
+\htmlClass{new}{\tfrac{21\,350 - (-21\,330)}{2} = 21\,340\ \text{nT}} @@ the field
+  </pre>
+  <p data-pid="88fa7e">Null-coil technique: <b>a fluxgate magnetometer reads each axis by feeding a null coil the current that cancels the outside field along the core, so the field is the coil’s field for each unit of current times that current, and the core serves only to show zero; its remaining offset is found by turning the sensor end for end, the offset being half the sum of the two readings and the field half their difference.</b> Three such axes give the field’s direction as well as its size, to about a tenth of a nanotesla.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas8.2.1</span><span class="ph understand">understand</span>Why does feeding a coil to hold a fluxgate’s core at zero give a steadier reading than the core’s own signal, and how does turning the sensor end for end separate its offset from the field?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17meas83">
+  <h2 class="sthead"><span class="stno">17meas83</span>Protons That Count Out the Field</h2>
+  <p data-pid="1edf56">Mike surveys a field for buried old foundations with a proton magnetometer: a bottle of water wound with a coil, on a staff. A strong current in the coil for a few seconds lines up the spinning protons in the water across the Earth’s field. Then the current is cut. Each proton swings round the Earth’s field like a tilted top, and the swinging magnetism makes a tiny voltage, a few millionths of a volt, in the same coil.</p>
+  <p data-pid="04e3f7">From here on, the <i>turning rate</i> is how many times a second the protons swing round. It is in exact proportion to the field’s size, at a rate fixed by the proton itself, about 0.0426 turns a second for each nanotesla. That figure is a constant of nature known to better than a part in ten million, so the instrument needs no calibration and cannot drift. It reads only the field’s size, not its direction.</p>
+  <pre class="lines" data-k="ember" data-label="this page: counting the turning rate">
+2000 \text{ swings} = 9\,394\,633 \text{ ticks at } 10^{7} \text{ per s} @@ a gate timer (14meas32)
+f = \tfrac{2000}{0.939\,463\,3\ \text{s}} \approx 2128.88\ \text{Hz} @@ 
+B = \tfrac{2128.88}{0.042\,577\,5} \approx 50\,000\ \text{nT} @@ 
+\htmlClass{new}{\text{one tick in } 9.4 \text{ million} \to 0.005\ \text{nT}} @@ the count’s limit
+  </pre>
+  <p data-pid="ea537c">The signal dies away as the protons fall out of step, falling as e to the minus time over a fade time of a second or two (17j). The count runs only while the signal stands well above the noise. Where the field changes sharply across the bottle, protons in different parts swing at different rates, the fade is quicker and the count shorter. So Mike keeps his keys and steel tools well away, and takes one reading every few seconds rather than a smooth trace.</p>
+  <pre class="lines" data-k="ember" data-label="this page: how long the count may run (17j)">
+A = A_0\, e^{-t/T},\ T = 1.5\ \text{s} @@ the signal fades
+A_0 = 100 \times \text{noise};\ \text{stop at } 10 \times @@ 
+\htmlClass{new}{t = 1.5 \ln 10 \approx 3.5\ \text{s}} @@ the counting window
+  </pre>
+  <p data-pid="691faf">Proton technique: <b>line up the protons of a liquid with a strong coil, cut the current, and count the rate at which they swing round the field; the field’s size is that rate over the proton’s fixed rate for each unit of field, so the reading needs no calibration; time many swings against a crystal for fineness, count only while the fading signal stands well above the noise, and keep the field across the bottle even, or the signal fades too fast to count.</b> A variant keeps the protons lined up all the time by help from a second kind of spin in the liquid, and reads continuously.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas8.3.1</span><span class="ph understand">understand</span>Why does a magnetometer that counts how fast protons swing round a field need no calibration, and what shortens the time over which it can count?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17meas84">
+  <h2 class="sthead"><span class="stno">17meas84</span>A Cold Ring That Counts Quanta of Field</h2>
+  <p data-pid="5fd8e1">Jean measures how strongly a small rock core is magnetised, to read the field it froze in when it cooled, as 8phys22’s stripes did. The core’s field is far smaller than the Earth’s. Her instrument has a ring of a metal that loses all resistance when cooled in liquid helium, interrupted at two points by thin insulating barriers that current can still cross. It sits in a can that shuts out the Earth’s field.</p>
+  <p data-pid="58bf5d">From here on, the <i>flux</i> through a loop is the field square to it times the loop’s area. The flux through a cold ring comes in whole numbers of one tiny amount, the <i>flux quantum</i>, about 2.07 × 10⁻¹⁵ tesla square metres. With a steady current through the ring, the voltage across it rises and falls once for every quantum of flux added. A pickup loop of wire, also cold, gathers the field near the sample and carries it into the ring.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one quantum through a pickup loop of 1 cm²">
+B = \tfrac{2.07 \times 10^{-15}}{10^{-4}} @@ flux over area
+\htmlClass{new}{B \approx 2 \times 10^{-11}\ \text{T}} @@ twenty millionths of a millionth of a tesla
+  </pre>
+  <p data-pid="14e5fa">The electronics do not count rises and falls. Like 17meas82’s null coil, they feed a small coil whatever current holds the ring at one point of its pattern, and the current is the reading. That splits a quantum about a millionth part, so after the pickup’s losses the instrument reads a few femtotesla. It reads only changes since it was locked; if the field changes faster than the feedback can follow, the lock slips by whole quanta and the reading jumps. Two pickup loops wound opposite ways cancel a distant field that is the same in both and keep a near one, which is strong in the near loop only.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two loops wound opposite ways">
+\text{near loop: } 50\,000 + 2.00\ \text{pT} @@ distant field, plus the sample
+\text{far loop: } 50\,000 + 0.25\ \text{pT} @@ 
+\htmlClass{new}{\text{difference: } 1.75\ \text{pT}} @@ the distant field cancels
+  </pre>
+  <p data-pid="9ffd5d">Quantum-ring technique: <b>a SQUID reads tiny fields with a cold ring broken by two thin barriers, whose voltage rises and falls once for each quantum of flux; feedback holds the ring at one point and the feedback current is the reading, splitting a quantum finely; it reads changes only, slips by whole quanta if the field changes too fast, and two pickup loops wound opposite ways keep a near source and cancel distant fields.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas8.4.1</span><span class="ph understand">understand</span>How does a cold ring broken by thin barriers measure a field far smaller than one quantum of flux, and why are two pickup loops wound opposite ways?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17meas85">
+  <h2 class="sthead"><span class="stno">17meas85</span>Sixteen Tenfolds, One Chain of Checks</h2>
+  <p data-pid="ae4f77">Claire runs the field laboratory that checks the others’ instruments. She lays them out on a scale of tenfolds, as 17meas2 read a ladder of sizes: each instrument covers some tenfolds, and their ranges overlap.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>instrument</th><th>finest step</th><th>fields it works in</th><th>what it gives</th></tr>
+    <tr><td>cold ring</td><td>a few femtotesla</td><td>changes up to about a microtesla</td><td>changes only</td></tr>
+    <tr><td>null-coil fluxgate</td><td>a tenth of a nanotesla</td><td>up to about 100 microtesla</td><td>size and direction</td></tr>
+    <tr><td>proton bottle</td><td>a hundredth of a nanotesla</td><td>about 20 to 100 microtesla</td><td>size only, fixed by nature</td></tr>
+    <tr><td>Hall probe</td><td>about 10 microtesla</td><td>up to many tesla</td><td>the part square to the strip</td></tr>
+  </table></div>
+  <p data-pid="4c64f1">The protons are the only one fixed by nature, so the chain starts with them. In a strong magnet the protons in a small sample of water swing millions of times a second, and her meter reads that rate as a radio frequency. That sets the reference magnet for Hall probes (17meas81). A coil whose field for each milliampere is found by a proton reading inside it sets the null coils of fluxgates (17meas82).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the reference magnet, by protons">
+f = 21.289\ \text{MHz} @@ protons in the magnet’s gap
+B = \tfrac{21.289 \times 10^{6}}{42.5775 \times 10^{6}} @@ at the proton’s rate for each tesla
+\htmlClass{new}{B \approx 0.5000\ \text{T}} @@ the Hall probe’s span point
+\log_{10} \tfrac{10}{10^{-15}} = 16 @@ tenfolds from femtotesla to ten tesla
+  </pre>
+  <p data-pid="77f50e">Chain-of-checks technique: <b>choose a field instrument by where the field sits on the scale of tenfolds and by whether its direction or only its size is wanted; set the instrument fixed by nature, the proton’s swing rate, at the head of the chain, read reference magnets and coil constants with it, and check every other instrument against those within its own range.</b> The cold ring needs no scale of its own beyond its quantum and its feedback coil, but it reads only changes, so its zero comes from the sample being moved in and out.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas8.5.1</span><span class="ph understand">understand</span>Why does the chain of checks for field instruments start with the protons, and how is an instrument chosen for a field of a given size?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17meas86">
+  <h2 class="sthead"><span class="stno">17meas86</span>Moves to Watch Out For</h2>
+  <p data-pid="cd2f32">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{probe tilted, reading taken}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it reads only the part square to the strip; turn it for the largest reading (17meas81)
+\text{field} = \text{core signal, no null coil}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; legal, but it drifts with the core and the warmth; null it (17meas82)
+\text{offset} = \text{half the difference}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the offset is half the sum; the field is half the difference (17meas82)
+\text{proton reading, keys in the pocket}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; steel bends the field across the bottle and the signal fades too fast (17meas83)
+\text{cold ring gives the whole field}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it reads changes since it was locked, and can slip by whole quanta (17meas84)
+\text{check the protons against a Hall probe}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the chain runs the other way: protons set the magnets (17meas85)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas8.6.1</span><span class="ph understand">understand</span>Which move above confuses how the offset and the field are found from two readings taken with the sensor turned end for end, and which is which?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·meas8.7.1</span><span class="tagq">do</span>With a phone’s field sensor or any small magnetometer, read the field in one place, then turn the sensor end for end on each axis, and find each axis’s offset as half the sum of the two readings.</div>
+  <div class="chq"><span class="chid">17·meas8.7.2</span><span class="tagq">make</span>Make up a proton magnetometer’s counting plan: choose a field, a crystal’s rate, a fade time and a noise level, and work out how long the count may run and how fine its reading is.</div>
+  <div class="chq"><span class="chid">17·meas8.7.3</span><span class="tagq">converse</span>An instrument fixed by a constant of nature needs no calibration. Decide whether such an instrument can still read wrongly, and name what could make it do so.</div>
+  <div class="chq"><span class="chid">17·meas8.7.4</span><span class="tagq">edge</span>Say what a Hall probe reads when its face lies along the field, and what a proton magnetometer reads where the field across the bottle changes very sharply.</div>
+  <div class="chq"><span class="chid">17·meas8.7.5</span><span class="tagq">open</span>The cold ring reads the smallest fields known but needs extreme cold. Say what an instrument that matched it at room warmth would need to do, and what makes that hard.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17meas7.html">← 17·meas7 · how do you take a temperature from across a room?</a><a href="r17meas9.html">17·meas9 · how is electrical energy metered? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="90dc8e">The field is the <b>magnetic flux density</b> B, in <b>tesla</b> (T), with the <b>nanotesla</b> and <b>gamma</b> in surveying; an instrument for it is a <b>magnetometer</b>, a <b>gaussmeter</b> or a <b>teslameter</b>. The across voltage is the <b>Hall voltage</b> of the <b>Hall effect</b>, read by a <b>Hall probe</b> or <b>Hall effect sensor</b>; n is the <b>charge carrier density</b>, the offset the <b>misalignment voltage</b>, cancelled in chips by <b>current spinning</b>, and the zero chamber a <b>zero-gauss chamber</b> of <b>mu-metal</b>. The null-coil instrument is a <b>fluxgate magnetometer</b> run in <b>feedback</b> or <b>null</b> mode, with three axes a <b>three-axis</b> or <b>vector magnetometer</b>; turning it end for end is <b>reversal</b> to find its <b>offset</b>, and an observatory checks its <b>baseline</b> against absolute readings. The proton bottle is a <b>proton precession magnetometer</b>; the swinging is <b>Larmor precession</b>, the turning rate the <b>Larmor frequency</b>, and the proton’s rate for each tesla its <b>gyromagnetic ratio</b>, 42.577 MHz per tesla; the fade is the <b>free induction decay</b>, its fade time the <b>T2</b> time, and the field’s change across the bottle the <b>field gradient</b>. The continuous variant is the <b>Overhauser magnetometer</b>; a total-field instrument is a <b>scalar magnetometer</b>. The cold ring is a <b>SQUID</b>, a <b>superconducting quantum interference device</b>, here a <b>DC SQUID</b> with two <b>Josephson junctions</b>; the flux quantum is the <b>magnetic flux quantum</b> Φ₀ = h/2e; the feedback is a <b>flux-locked loop</b>, its slips <b>flux jumps</b>, the pickup a <b>flux transformer</b>, and opposite loops a <b>gradiometer</b>; measuring the field frozen in rock is <b>paleomagnetism</b> with a <b>rock magnetometer</b>. The strong-field proton meter is an <b>NMR teslameter</b>, and the coil a <b>Helmholtz coil</b> or calibration <b>solenoid</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="d1c5fe">Carl Friedrich Gauss made the first absolute measurement of the Earth’s field in 1832. Edwin Hall found the across voltage in 1879. Felix Bloch and Edward Purcell measured the swinging of nuclei in 1946, and Martin Packard and Russell Varian built the first proton precession magnetometer in the early 1950s (not yet revisited). Brian Josephson predicted the current across a thin barrier between superconductors in 1962, and Robert Jaklevic, John Lambe, Arnold Silver and James Mercereau made the first SQUID in 1964. The tesla was named in 1960.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12·meas2 · How Do You Know a Surface Is Level?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r12meas.html">← 12·meas how is land measured?</a><a href="r12meas3.html">next: 12·meas3 how does a load cell weigh a truck or a grain? →</a></p>
+  <div class="tags"><span class="tag vcls">angle and direction</span><span class="tag meas">12·meas2 · measuring instruments</span></div>
+  <h1>How Do You Know a Surface Is Level?</h1>
+  <p data-pid="b93e1e">How do you know a surface is level? 4cvl1 carried a level with a tube of water, and 8nav3 showed that a bubble runs along its curved glass by the radius times the slope, and that turning a level end for end separates its own fault from the tilt of the ground. In a workshop and on a site the same ideas are built into instruments that read a tilt to a few seconds of arc: a fine level with a ruled vial, two pots of water joined by a hose, a laser swept round a room, a weight on a pivot held still by a current, a chip with a tiny mass on springs, and a telescope that reads the tilt of a mirror. This page takes each apart: what is read, how it is calibrated, and where its errors come from; and it uses 12a5’s no-gaps technique and 12e’s halving to level a platform by a sensor.</p>
+  <p class="gesture" data-pid="c379c9">Every level compares a surface with something that knows down by itself: a bubble, still water, a hanging weight, a tiny mass, or, for the telescope, a beam of light sent back by a mirror. Read the comparison, then read it again with the instrument turned round or swapped, so that the instrument’s own fault comes in once with each sign and the mean leaves it behind.</p>
+</header>
+
+<section class="class step" data-step="12meas21">
+  <h2 class="sthead"><span class="stno">12meas21</span>A Fine Level Read in Divisions</h2>
+  <p data-pid="53ef5f">Randy is setting up a lathe on its feet. He uses a fine level: a cast iron base about 200 mm long, ground flat underneath, carrying a glass vial whose inside is ground to a curve of about 100 m radius and nearly filled with spirit. The vial is ruled with lines 2 mm apart. The maker states that one division is a slope of 0.02 mm in a metre.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one division">
+\tfrac{0.02}{1000} = \tfrac{1}{50\,000} @@ the slope
+100\ \text{m} \times \tfrac{1}{50\,000} = 2\ \text{mm} @@ run is radius times slope (8nav3)
+\htmlClass{new}{\approx 4\ \text{seconds of arc}} @@ a division, in angle
+  </pre>
+  <p data-pid="658f4b">The bubble grows longer in the cold and shorter when warmed, by a hand or a lamp, so Randy reads both its ends and takes the middle: left end 2.5 divisions to the left, right end 4.5 to the right, middle 1.0 to the right. Then he turns the level end for end on the same spot and reads 0.6 to the left. By 8nav3, half the difference is the tilt of the bed and half the sum is the level’s own fault.</p>
+  <pre class="lines" data-k="ember" data-label="this page: turned end for end">
+\tfrac{1.0 - (-0.6)}{2} = 0.8 @@ divisions of tilt
+\tfrac{1.0 + (-0.6)}{2} = 0.2 @@ the level’s fault
+\htmlClass{new}{0.8 \times 0.02 \times 1.5 = 0.024\ \text{mm}} @@ rise over a 1.5 m bed
+  </pre>
+  <p data-pid="994568">From here on, a <i>fine level</i> is a level whose vial is ruled in divisions of slope. Fine-level technique: <b>read both ends of the bubble and take the middle, so that a change in its length cancels; turn the level end for end and take half the difference for the surface and half the sum for the level’s fault; multiply divisions by the slope per division and by the length to get the rise.</b> The fault is taken out with the adjusting screw at one end, and a level is left to reach the room’s warmth before it is read.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·meas2.1.1</span><span class="ph understand">understand</span>Why is the middle of a bubble read rather than one end, and how does a fine level turned end for end give both the surface’s tilt and its own fault?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12meas22">
+  <h2 class="sthead"><span class="stno">12meas22</span>Two Pots of Water Joined by a Hose</h2>
+  <p data-pid="9ba2cb">Sarah must check that two marks 40 m apart on a long factory floor are at one height, to a hundredth of a millimetre. A fine level stepped 40 m would pile up small errors. She uses two pots of water joined at the bottom by a hose, as in 4cvl1, and joined at the top by a second hose so the air over both is the same. Each pot sits on a mark and carries a screw with a fine point that she lowers until it just touches the water; the screw’s dial reads the distance from the pot’s base down to the water.</p>
+  <p data-pid="ed185c">The two pots are never quite alike, so a reading from one is not a reading from the other. She reads with pot one on A and pot two on B, then swaps them. Let d be how much higher B is, and z how much pot two reads more than pot one at the same height.</p>
+  <pre class="lines" data-k="ember" data-label="this page: swapped pots, in millimetres">
+B - A = 25.087 - 23.412 = 1.675 = d + z @@ pot two on B
+B - A = 26.455 - 24.930 = 1.525 = d - z @@ pot one on B
+d = \tfrac{1.675 + 1.525}{2} = 1.600 @@ B is higher
+\htmlClass{new}{z = \tfrac{1.675 - 1.525}{2} = 0.075} @@ the pots’ difference
+  </pre>
+  <p data-pid="cbfebd">Warm water is lighter, so where the hose runs through a warm patch the water there stands higher. Water grows by about 0.0002 of its height for each degree, so a hose that dips half a metre below the pots with one side two degrees warmer puts 0.2 mm into the reading. She keeps the hose nearly level, away from heaters, and waits for the water to stop swaying. A bubble in the hose breaks the level altogether, as 4cvl1 warned.</p>
+  <p data-pid="be20b9">From here on, a <i>two-pot level</i> is this pair of pots. Two-pot technique: <b>let still water in two joined pots, with their air also joined, carry one height between them; read each pot’s distance to the water, swap the pots and read again, and take half the sum of the two differences for the height and half their difference for the pots’ own offset; keep the water at one warmth and free of bubbles.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·meas2.2.1</span><span class="ph understand">understand</span>How does swapping the two pots separate the height between two marks from a difference between the pots, and why must the water in the hose be at one warmth?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12meas23">
+  <h2 class="sthead"><span class="stno">12meas23</span>A Laser Swept Level, and Its Test</h2>
+  <p data-pid="6ab002">Mike is setting a suspended ceiling across a room 30 m wide. He sets a sweeping laser on a tripod: a head that levels itself and then spins a laser beam round, drawing a level plane of light. Inside, a motor turns two screws until two tilt sensors at right angles read level; tipped beyond its range, about five degrees, the head stops and blinks rather than sweep a tilted plane. On a staff, a detector with two light cells beeps quickly above the beam, slowly below it, and steadily on it.</p>
+  <p data-pid="771669">The head is only as level as its sensors are true, so Mike runs 8nav4’s sight-line test on the beam. He sets up halfway between two staffs 30 m apart, where any tilt reaches both alike, then beside the first staff.</p>
+  <pre class="lines" data-k="ember" data-label="this page: halfway, then beside A">
+1.412 - 1.268 = 0.144 @@ true difference, from halfway
+\text{beside A: A reads } 1.300 @@ 
+\text{B should read } 1.300 - 0.144 = 1.156 @@ 
+\htmlClass{new}{1.159 - 1.156 = 0.003} @@ 3 mm high in 30 m
+  </pre>
+  <p data-pid="6e32a3">The maker allows 1.5 mm in 30 m, so the head goes back for adjustment. A sweeping beam can lean in any direction, so the test is made with the head turned to face each of four ways. Far off, the beam spreads wider than a fingernail, and over hot ground it shimmers, so the detector is used where the eye fails.</p>
+  <p data-pid="b3fdf8">From here on, a <i>sweeping laser</i> is a self-levelling head that spins a level beam. Sweeping-laser technique: <b>a head levels itself by sensors and spins a beam that marks a level plane; test it as a level is tested, from halfway between two staffs and then beside one, in each of four directions, and adjust it when the far reading departs by more than the maker allows.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·meas2.3.1</span><span class="ph understand">understand</span>How does a self-levelling laser mark a level plane, and how is the test for a level’s sight line used to check it in every direction?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12meas24">
+  <h2 class="sthead"><span class="stno">12meas24</span>A Hanging Weight Held Still by a Current</h2>
+  <p data-pid="816239">Jean is watching whether a tall chimney leans more over a season. She bolts a tilt meter to its base: a small weight hung on a thin flexible strip inside a sealed case. When the case tilts, the weight starts to swing toward the new down. A sensor beside it, two plates whose stored charge changes as the gap closes, sees the first movement, and a coil pushes the weight back to the middle. The current the coil needs is the reading.</p>
+  <p data-pid="95b731">Because the weight never really moves, the strip’s spring and its wear do not enter the reading; only the coil’s push does. The current grows with the tilt, in step with it for small tilts; the exact rule waits for rung 21’s sine. An older kind is a glass vial holding a bubble in a liquid that carries current, with metal pins at its ends: as the bubble moves, the liquid covers more of one pin and less of the other, and the two pin resistances are read in 8meas23’s bridge.</p>
+  <p data-pid="ea4bff">Errors: the zero drifts with warmth and age, the current per tilt drifts too, and a shake or a push looks like a tilt, since the weight cannot tell a lean from a shove. Jean finds the zero by 8nav3’s turn-round test, reading the meter, turning it half round on its mount, and reading again; she checks the current per tilt by tipping it on 9meas43’s height bar by known angles; and she averages over minutes to let the shaking die out.</p>
+  <p data-pid="460208">From here on, a <i>held pendulum</i> is a weight kept at the middle by a coil. Held-pendulum technique: <b>let a weight on a flexible strip feel the tilt, sense its first movement, and push it back with a coil; the current needed is the tilt, free of the strip’s spring; find its zero by turning it half round, its scale by known tilts, and keep shaking out of the reading by averaging.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·meas2.4.1</span><span class="ph understand">understand</span>Why does holding the weight still with a coil give a better reading than letting it swing, and how are the zero and the scale of such a meter checked?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12meas25">
+  <h2 class="sthead"><span class="stno">12meas25</span>A Tilt Chip, and Level Found by Halving</h2>
+  <p data-pid="848a7a">Claire builds a camera platform that levels itself. Its sensor is a tilt chip: a fleck of silicon, smaller than a grain of rice, holding a tiny mass on springs between comb-shaped plates. As the chip tilts, the mass sags along it and the plates’ stored charge changes. Three such masses at right angles read tilt both ways and down. A chip is cheap but its zero wanders with warmth, it is noisy, and every bump of the motor reads as a tilt.</p>
+  <p data-pid="57139d">A screw under one corner sets the tilt. At 0 turns the chip reads −0.84 degrees, at 8 turns +0.52. The reading changes without jumps as the screw turns, so by 12a5 somewhere between 0 and 8 turns it reads 0. Claire’s controller halves the trap as 12e did.</p>
+  <pre class="lines" data-k="ember" data-label="this page: halving the screw">
+4:\ -0.18 \Rightarrow [4, 8] @@ zero is to the right
+6:\ +0.17 \Rightarrow [4, 6] @@ 
+5:\ -0.01 \Rightarrow [5, 6] @@ 
+\htmlClass{new}{\text{width } \tfrac{8}{2^3} = 1 \text{ turn}} @@ 12e5, after three halvings
+  </pre>
+  <p data-pid="5adb3f">Halving stops being useful when the step is smaller than the chip’s noise: after enough halvings the chip’s jitter, not the screw, decides the sign. So the controller averages many readings at each test, and its zero is first set by turning the platform half round, as for every level here.</p>
+  <p data-pid="907025">From here on, a <i>tilt chip</i> is a silicon chip that reads tilt from a mass on springs. Halving-level technique: <b>when a sensor’s reading changes without jumps as a screw turns, and reads below level at one setting and above at another, a level setting lies between; halve the stretch, keep the half whose ends still disagree in sign, and stop when the stretch is smaller than the sensor’s averaged noise.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·meas2.5.1</span><span class="ph understand">understand</span>Why must a level setting lie between a screw setting that reads below level and one that reads above, and what decides when halving should stop?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12meas26">
+  <h2 class="sthead"><span class="stno">12meas26</span>A Telescope That Reads a Mirror’s Tilt</h2>
+  <p data-pid="39f2fd">Terry must check a polished table for tilt to a fraction of a second, where no bubble is fine enough. He uses a return telescope. A lamp lights a fine cross at the focus of its lens, so the cross’s light leaves the lens as a parallel beam, as 9meas22’s rule gives for a point at the focus. A flat mirror on the table sends it back, and the lens brings it to a focus beside the cross, where an eyepiece with a fine scale reads how far the returned cross has moved.</p>
+  <p data-pid="cb7ed3">Tilt the mirror by an angle, and the line square to its face turns by that angle; the light comes in on one side of that line and leaves at the same angle on the other, so the returned beam turns by twice the tilt. A tilt of one second of arc is a slope of about 4.85 µm in a metre (why, rung 21), and a lens of 300 mm focus moves the returned cross by twice that slope times its focus.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one second of tilt">
+2 \times 300\ \text{mm} \times \tfrac{4.85}{1\,000\,000} @@ doubled, times the focus
+\htmlClass{new}{\approx 0.0029\ \text{mm}} @@ about 3 µm at the eyepiece
+  </pre>
+  <p data-pid="694b92">Because the beam is parallel, the reading does not depend on how far away the mirror is: a mirror 1 m or 20 m off gives the same shift for the same tilt. An electronic return telescope puts a camera at the eyepiece and reads hundredths of a second. Its scale is checked by tilting a mirror through known small angles on a height bar driven by a fine screw (9meas43). Its errors are warm air moving across a long beam, a mirror that is not flat and acts as a weak lens, and dust on the glass; it reads tilt about two axes, never a turn about the beam itself.</p>
+  <p data-pid="765f1e">From here on, a <i>return telescope</i> sends a parallel beam to a mirror and reads where it comes back. Return-telescope technique: <b>send a lit cross out as a parallel beam, let a mirror on the surface return it, and read the shift of the returned cross: it is twice the tilt times the focus distance, and it does not change with the mirror’s distance; calibrate the scale by known tilts and shield the beam from moving air.</b> Read against each face of a polished many-sided steel block, it runs 9meas47’s closing test on a dividing head or on 9meas45’s angle blocks.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·meas2.6.1</span><span class="ph understand">understand</span>Why does a mirror’s tilt turn the returned beam by twice as much, and why does the reading of a return telescope not depend on how far away the mirror is?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12meas27">
+  <h2 class="sthead"><span class="stno">12meas27</span>A Straight Bed From a Row of Tilts</h2>
+  <p data-pid="6ba863">Is the lathe bed of footing 1 straight, not just level? Randy sets the mirror on a small bridge with two feet 206 mm apart and steps it along the bed, foot to foot, reading the return telescope at each step. The spacing is chosen so that one second of tilt is a rise of 1 µm over the bridge: 206 mm times 4.85 µm a metre.</p>
+  <pre class="lines" data-k="ember" data-label="this page: eight steps, in seconds then µm">
+\text{tilts: } +2,\ +3,\ +1,\ 0,\ -1,\ -2,\ +1,\ +2 @@ one per step
+\text{heights: } 2,\ 5,\ 6,\ 6,\ 5,\ 3,\ 4,\ 6 @@ running sums (4f)
+\text{end line: } 0.75,\ 1.5,\ 2.25,\ 3,\ \ldots,\ 6 @@ from 0 to 6 in eight equal steps (9h1)
+\htmlClass{new}{1.25,\ 3.5,\ 3.75,\ 3,\ 1.25,\ -1.5,\ -1.25,\ 0} @@ height less end line
+  </pre>
+  <p data-pid="539191">The bed rises in the middle by 3.75 µm and dips near the end by 1.5 µm against the straight line joining its ends: it is straight to 5.25 µm. A fine level stepped the same way does the same job against gravity, and a return telescope does it against a beam of light, which also works on a wall or a sloping slide.</p>
+  <p data-pid="aa521d">From here on, a <i>tilt walk</i> is this stepping of a short bridge along a surface. Tilt-walk technique: <b>step a bridge of known foot spacing along the surface, read its tilt at each step, turn each tilt into a rise by multiplying by the spacing, add the rises into heights, and take away the straight line joining the two ends; the spread of what remains is the straightness.</b> A best line drawn through all the heights instead of the ends waits for rung 31.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·meas2.7.1</span><span class="ph understand">understand</span>How does a row of tilts read on a short bridge become a profile of a surface, and why is the straight line between the ends taken away?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12meas28">
+  <h2 class="sthead"><span class="stno">12meas28</span>Moves to Watch Out For</h2>
+  <p data-pid="b8fb25">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{read one end of the bubble}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the bubble’s length changes with warmth; read both ends and take the middle (12meas21)
+\text{one reading of the two pots is enough}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the pots differ; swap them and take the mean (12meas22)
+\text{the laser levels itself, so it is true}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it is only as true as its sensors; test it from halfway and beside a staff (12meas23)
+\text{a jolt on the sensor is a tilt}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a weight cannot tell a push from a lean; average the shaking out (12meas24)
+\text{halve until the trap is as small as you like}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; below the sensor’s noise the sign is chance; stop there (12meas25)
+\text{the returned cross moves by the tilt}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a mirror turns the beam by twice its tilt (12meas26)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·meas2.8.1</span><span class="ph understand">understand</span>Which move above trusts a self-levelling instrument without a test, and what test shows whether it is true?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">12·meas2.9.1</span><span class="tagq">do</span>Lay a spirit level on a table, read its bubble, turn it end for end on the same spot and read again, and work out both the table’s tilt and the level’s own fault.</div>
+  <div class="chq"><span class="chid">12·meas2.9.2</span><span class="tagq">make</span>Make a water level from two clear bottles and a hose, mark one height on two walls with it, then swap the bottles and say how far the two marks of each wall disagree and why.</div>
+  <div class="chq"><span class="chid">12·meas2.9.3</span><span class="tagq">converse</span>A tilt walk that ends at the same height it started may still not be straight. Decide whether a surface whose every tilt reading is the same must be straight, and give a reason or a case.</div>
+  <div class="chq"><span class="chid">12·meas2.9.4</span><span class="tagq">edge</span>Say what a return telescope reads when its mirror is turned about the beam itself, and what a held pendulum reads when it is tipped past where the coil can push.</div>
+  <div class="chq"><span class="chid">12·meas2.9.5</span><span class="tagq">open</span>Every level here compares with something that knows down, and down itself leans a little near mountains and over dense rock. Say how you would find out whether a long machine bed set level by a fine level is also level by a light beam, and which to trust.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r12meas.html">← 12·meas · how is land measured?</a><a href="r12meas3.html">12·meas3 · how does a load cell weigh a truck or a grain? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="49c45c">The fine level is a <b>precision level</b>, <b>machinist’s level</b> or, with a square frame, a <b>frame level</b>; its sensitivity is stated as <b>0.02 mm/m per division</b>, and reading both ends of the bubble is standard practice. The two-pot level is a <b>hydrostatic level</b>; many pots read by sensors make a <b>hydrostatic levelling system</b> (HLS) for long structures. The sweeping laser is a <b>rotary laser level</b> with a <b>laser detector</b> or receiver; the test is the laser form of the <b>two-peg test</b>. The held pendulum is a <b>servo inclinometer</b> or <b>force-balance inclinometer</b>, its plates a <b>capacitive sensor</b>, and the bubble with pins an <b>electrolytic tilt sensor</b>. The tilt chip is a <b>MEMS accelerometer</b> used as an <b>inclinometer</b> or <b>tilt sensor</b>, the mass its <b>proof mass</b>. The return telescope is an <b>autocollimator</b>, and an electronic one an <b>electronic autocollimator</b>; the many-sided block is an <b>optical polygon</b>. The tilt walk is <b>straightness measurement</b> by the <b>step method</b>, its bridge the <b>reflector base</b>, and the end line the <b>end-point reference line</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="af0d44">Melchisédech Thévenot described the spirit level around 1661. The laser was first made to work by Theodore Maiman in 1960, and self-levelling rotating laser levels came onto building sites in the later twentieth century. Silicon accelerometers of the comb kind were made in large numbers from the 1990s, first for car airbags. Who first built an autocollimator and a hydrostatic levelling system is not settled here.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

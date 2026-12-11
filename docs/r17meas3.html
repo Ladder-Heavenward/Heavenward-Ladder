@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·meas3 · How Does an Interferometer Count Light Waves?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17space10.html">← 17·space10 how is a rocket made ready to fly again?</a><a href="r17meas4.html">next: 17·meas4 how old is it? →</a></p>
+  <div class="tags"><span class="tag vcls">length and position</span><span class="tag meas">17·meas3 · measuring instruments</span></div>
+  <h1>How Does an Interferometer Count Light Waves?</h1>
+  <p data-pid="6406fb">How does an interferometer count light waves? A slide on a bench, a fine screw in a teaching lab, a lapped seal face and the table of a milling machine are each measured to less than a thousandth of a millimetre with no ruler at all. Each splits light in two, lets the halves travel different paths and joins them again, and reads the light and dark bands that come out. 13phys35 counted those bands to time a falling mirror and 17phys1 said why they appear. This page goes to the instruments: how the bands are counted and split, how the two-arm instrument is built, how a glass flat reads a surface, how a two-frequency laser measures a machine, and where the errors come from, using 5j’s proportions and 13m8’s rule for relative errors.</p>
+  <p class="gesture" data-pid="558e9d">For each instrument, write what one band stands for: half a wavelength of mirror travel, or half a wavelength of air gap. Then count bands, or read a share of one, and multiply. Finally list what changes the wavelength or the path without anything moving, and size each as a share of the length.</p>
+</header>
+
+<section class="class step" data-step="17meas31">
+  <h2 class="sthead"><span class="stno">17meas31</span>Counting Bands as a Mirror Slides</h2>
+  <p data-pid="24f42e">Jean wants to check how far a slide on her bench really moves when its screw is turned. She sends a red laser beam, 633 nm long, to a half-silvered plate. Half the light goes to a mirror fixed to the bench and half to a mirror on the slide; both come back, meet again at the plate, and fall on one light detector. As the slide moves, the detector’s brightness rises and falls, over and over.</p>
+  <p data-pid="601be2">Where crests meet crests the light is bright, and where crests meet troughs it is dark (17phys1). The light to the slide goes out and back, so a move of the slide changes that path by twice the move. One full rise and fall, one band, is a change of one wavelength in the path, so it is half a wavelength of the slide’s move. That is 13phys35’s band count, now used as a ruler.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s slide, moved 1 mm">
+\text{path change} = 2 \times \text{move} @@ out and back
+\text{one band} = \tfrac{\lambda}{2} = 316.5 \text{ nm} @@ of the slide’s move
+\text{move} = N \times \tfrac{\lambda}{2} @@ N bands counted
+\htmlClass{new}{N = \tfrac{1 \text{ mm}}{316.5 \text{ nm}} \approx 3160} @@ bands in one millimetre
+  </pre>
+  <p data-pid="6fe8f2">The instrument’s counter adds one for each full rise and fall. Its electronics also read how far the brightness has gone between its darkest and brightest, and so split the band in progress into many parts, down to a few nanometres. One detector cannot tell which way the slide moves, since the brightness rises the same either way; a second detector that sees the bands a quarter band later tells the direction, as 18meas1 shows for tracks of bars. If the beam is blocked for an instant, bands pass uncounted and the count is lost.</p>
+  <p data-pid="c156de">Band-count technique: <b>an interferometer reads the move of a mirror as the number of bands counted times half the wavelength, with the band in progress split finer by its brightness; the count must run unbroken from where it started, so the instrument measures a change of place, never a place, and a blocked beam spoils it.</b> Its ruler is the wavelength, so the laser’s wavelength must itself be known; lasers held to one colour by a control loop are known to a part in a hundred million or better.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas3.1.1</span><span class="ph understand">understand</span>Why does one band stand for half a wavelength of mirror travel, and why does an interferometer read a change of position rather than a position?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17meas32">
+  <h2 class="sthead"><span class="stno">17meas32</span>Two Arms Split From One Beam</h2>
+  <p data-pid="4cf1a1">Sarah’s teaching lab has the classic two-arm instrument on a heavy iron base. Its parts are in the table. Light enters, the splitter plate sends it down two arms at right angles to each other, two mirrors send it back, and the splitter joins it again toward an eyepiece or a detector.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>part</th><th>what it does</th></tr>
+    <tr><th>light source</th><td>a lamp, a one-colour lamp or a laser</td></tr>
+    <tr><th>splitter plate</th><td>glass with a thin half-silvered face: half passes, half reflects</td></tr>
+    <tr><th>compensator plate</th><td>the same glass, the same thickness, not silvered, set in one arm</td></tr>
+    <tr><th>fixed mirror</th><td>held on two fine tilt screws</td></tr>
+    <tr><th>moving mirror</th><td>driven along its arm by a fine screw with a drum</td></tr>
+    <tr><th>eyepiece or detector</th><td>where the two beams are seen together</td></tr>
+  </table></div>
+  <p data-pid="88f827">One beam crosses the splitter’s glass on its way and the other does not, so the compensator gives the second arm the same glass. Glass slows each colour by its own amount, so without it the arms would be equal for one colour only, and white light would show no bands at all. With one mirror tilted a hair, the two returning beams are slightly out of line, and the view shows straight parallel bands; moving the mirror sweeps them sideways, one band for each half wavelength of move, counted past a mark.</p>
+  <p data-pid="5d025e">Sarah checks the screw. She counts 1000 bands of the 633 nm laser pass the mark while the drum says the mirror moved 0.320 mm.</p>
+  <pre class="lines" data-k="ember" data-label="this page: checking the screw">
+1000 \times 316.5 \text{ nm} = 0.3165 \text{ mm} @@ the true move
+\tfrac{0.320 - 0.3165}{0.3165} \approx 0.011 @@ 
+\htmlClass{new}{\text{the drum reads about } 1.1\% \text{ long}} @@ 
+  </pre>
+  <p data-pid="a62e34">Lamp light is a jumble of short trains of waves, so its bands show only where the two arms are equal to within one train. For white light that is a few wavelengths: a handful of coloured bands, with one dark band at the exact point of equal paths. Laser light keeps in step over far longer, so its bands survive arms that differ by metres. From here on, the <i>equal-path band</i> is that one band in white light. Split-arm technique: <b>a splitter plate sends one beam down two arms and joins the returns; a compensator gives both arms the same glass, a slight tilt of one mirror lays straight bands across the view that sweep one band per half wavelength of mirror move, and white light, whose bands last only near equal paths, marks the equal point while a laser counts long moves.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas3.2.1</span><span class="ph understand">understand</span>What does the compensator plate do in a two-arm interferometer, and why does white light mark the point of equal paths while a laser can count long moves?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17meas33">
+  <h2 class="sthead"><span class="stno">17meas33</span>Bands Under a Glass Flat</h2>
+  <p data-pid="bbf347">Terry has lapped the face of a pump seal and must know whether it is flat. He lays a clear glass disc on it, polished flat to a small share of a wavelength, and lights it with a yellow lamp of one colour, 588 nm. The glass touches the seal along one edge and is held up a hair at the other by a speck of air, so a thin wedge of air lies between. Bands appear across the face.</p>
+  <p data-pid="3f522b">Light reflects from the underside of the glass and from the seal; the second has crossed the air gap twice. So from one band to the next the gap grows by half a wavelength, here 294 nm. Each band joins points of the same gap, like a contour line on a map. On a flat seal the gap grows in step with the distance from the touching edge, a straight-line graph, so the bands are straight, parallel and evenly spaced.</p>
+  <p data-pid="4e0ca0">Where the seal has a hill, the gap is smaller there, so the same gap is reached only farther from the touching edge: the middle of each band lies farther from the touching edge than its ends. A valley bends the bands the other way. Terry lays a straight edge along a band and sees its middle stand off from the line by a quarter of the spacing between bands.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s seal">
+\text{one band} = \tfrac{588}{2} = 294 \text{ nm} @@ of gap
+\text{bend} = \tfrac14 \text{ of the spacing} @@ read against a straight edge
+\htmlClass{new}{\tfrac14 \times 294 \approx 74 \text{ nm}} @@ the height of the hill
+  </pre>
+  <p data-pid="b1ef37">If the glass rests on a dome at its centre, the bands are rings, and the number of rings out to the edge times half a wavelength is the dome’s height. Dust under the glass tips the wedge steep and crowds the bands; the glass is wiped and pressed lightly until they are few and broad. The glass is itself checked against a master flat, and a master is made true by 8meas31’s three plates. Glass-flat technique: <b>a flat glass laid on a surface at a slight wedge shows bands that join points of equal gap, a band for each half wavelength of gap; straight, evenly spaced bands mean flat, and a band bent by a share of the spacing marks a hill or valley of that share of half a wavelength, a hill when the band’s middle lies farther from the touching edge than its ends.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas3.3.1</span><span class="ph understand">understand</span>How does a glass flat on a surface turn an air gap into bands, and how are the size and the sign of a hill or valley read from the bands?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17meas34">
+  <h2 class="sthead"><span class="stno">17meas34</span>A Laser Scale Along a Machine’s Travel</h2>
+  <p data-pid="a83bea">Randy must check the table of a milling machine over its 500 mm of travel. A laser head stands on a tripod at one end. A block of optics with a fixed reflector is clamped to the machine’s head, and a second reflector rides on the table. Each reflector is a glass corner that sends light straight back the way it came, so a small tilt of the table does not lose the beam.</p>
+  <p data-pid="d498da">The laser gives two colours whose frequencies differ by about 2 million cycles a second, out of about 474 million million. The optics send one to the moving reflector and one to the fixed one, then join them. Two close notes sounded together throb slowly at the difference of their frequencies; two close colours do the same, so the detector sees a throb at about 2 MHz. A second detector in the head reads the throb straight from the laser, as a reference. When the table moves, each half wavelength of move passes one band, which adds or takes away one throb from the measuring detector against the reference. So the difference of the two counts is the band count, with its sign giving the direction. The counter counts throbs, not brightness, so a beam that dims as it crosses the room still counts. The table must not move so fast that the band rate reaches the throb itself.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the speed limit">
+\text{bands a second} = \tfrac{v}{\lambda/2} @@ speed over one band
+\tfrac{v}{\lambda/2} < 2 \times 10^{6} @@ 
+\htmlClass{new}{v < 2 \times 10^{6} \times 316.5 \times 10^{-9} \approx 0.63 \text{ m/s}} @@ 
+  </pre>
+  <p data-pid="172b84">Randy steps the table 100 mm at a time and writes what the machine thinks against what the laser reads. The machine’s controller can store these as corrections. From here on, an <i>error map</i> is such a table of a machine’s readings against a laser’s.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>machine says, mm</th><th>laser reads, mm</th><th>error, µm</th></tr>
+    <tr><th>0</th><td>0.0000</td><td>0</td></tr>
+    <tr><th>100</th><td>100.0030</td><td>+3</td></tr>
+    <tr><th>200</th><td>200.0050</td><td>+5</td></tr>
+    <tr><th>300</th><td>300.0040</td><td>+4</td></tr>
+    <tr><th>400</th><td>400.0080</td><td>+8</td></tr>
+    <tr><th>500</th><td>500.0100</td><td>+10</td></tr>
+  </table></div>
+  <p data-pid="f7697e">Two-colour technique: <b>a laser of two close frequencies sends one to a moving reflector and one to a fixed one; the throb of the joined pair gains or loses one cycle against a reference for each half wavelength moved, so the difference of the two counts gives distance and direction and survives a dimming beam, as long as the band rate stays below the throb.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas3.4.1</span><span class="ph understand">understand</span>How does a two-frequency laser interferometer give both distance and direction, and what limits how fast the moving reflector may travel?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17meas35">
+  <h2 class="sthead"><span class="stno">17meas35</span>What the Air and the Set-Up Add</h2>
+  <p data-pid="546812">Randy’s shop is at 26 °C and 990 hPa. The laser’s wavelength is known in empty space; in air it is shorter by the factor n, the air’s slowing factor, about 1.00027 at 20 °C and 1013 hPa. The excess n − 1 goes in step with the air’s density, so, by the gas law (9chem3), with its pressure over its temperature in kelvins.</p>
+  <pre class="lines" data-k="ember" data-label="this page: how the excess moves">
+\lambda_{\text{air}} = \tfrac{\lambda_{\text{vac}}}{n},\ \ n - 1 \approx 2.7 \times 10^{-4} @@ 
+\tfrac{\Delta(n - 1)}{n - 1} \approx \tfrac{\Delta p}{p} - \tfrac{\Delta T}{T} @@ relative errors through a quotient (13m8)
+\Delta T = 1 \text{ K}:\ 2.7 \times 10^{-4} \times \tfrac{1}{293} \approx 0.9 \times 10^{-6} @@ 
+\htmlClass{new}{\Delta p = 1 \text{ hPa}:\ 2.7 \times 10^{-4} \times \tfrac{1}{1013} \approx 0.27 \times 10^{-6}} @@ 
+  </pre>
+  <p data-pid="3323e8">So one degree of air temperature is about a micrometre in a metre, and so are three or four hectopascals. The head carries a small weather station that reads air temperature, pressure and wetness and corrects the wavelength. The table itself grows with heat (12strc12): steel by about 11.5 µm a metre for each degree, and lengths are stated at 20 °C, so a steel part at 26 °C is long by about 69 µm a metre, far more than the air’s share.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s 500 mm, uncorrected">
+\text{air: } 6 \times 0.9 + 23 \times 0.27 \approx 11.7 @@ parts per million: warmer and lower both thin it
+\text{part: } 6 \times 11.5 = 69 @@ parts per million
+\htmlClass{new}{500 \text{ mm}:\ \text{about } 6 \text{ µm and } 35 \text{ µm}} @@ air, then part
+  </pre>
+  <p data-pid="b34fe1">Two errors come from the set-up. The beam between the optics and the point where counting starts still lies in air that drifts, and its drift is counted though nothing moved; from here on, that stretch is the <i>idle path</i>, kept short. And the beam should run along the line of the point that matters, the cutter or the probe: if it runs an offset away, a tilt of the table as it moves becomes a length error of about the offset times the tilt, the tilt written as a slope. A table that tilts 20 µm in a metre, read 50 mm off line, is out by 1 µm; why the product holds is rung 18’s similar triangles. A beam laid at a slant to the travel reads short, and the set-up is lined up until the returned spot stays still over the whole travel; the size of that error waits for rungs 18 and 21.</p>
+  <p data-pid="1cda00">Air-and-line-up technique: <b>a laser length is only as good as its wavelength in air, which shifts about one part in a million for each degree of air temperature and for every three or four hectopascals, so the air is read and corrected; then the part is corrected to 20 °C, the idle path kept short, and the beam laid on the line of the point that matters, since an offset times a tilt is an error.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas3.5.1</span><span class="ph understand">understand</span>Which readings of the air must a laser interferometer correct for, and why do the part’s temperature and the beam’s offset from the working point matter too?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17meas36">
+  <h2 class="sthead"><span class="stno">17meas36</span>Moves to Watch Out For</h2>
+  <p data-pid="1e594d">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{move} = N \times \lambda\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the light goes out and back, so one band is half a wavelength of move (17meas31)
+\text{switch on and read where the mirror is}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a band count measures a change from where counting started, not a place (17meas31)
+\text{leave out the compensator: same bands}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; one arm then holds more glass, and white light’s equal-path band is lost (17meas32)
+\text{a bent band always means a hill}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a band whose middle lies nearer the touching edge than its ends marks a valley (17meas33)
+\text{a faster table only counts faster}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; once the band rate reaches the throb between the two colours, counts are lost (17meas34)
+\text{use the empty-space wavelength in the shop}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; air shortens it by a part in a million per degree; correct it, and the part to 20 °C (17meas35)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas3.6.1</span><span class="ph understand">understand</span>Which move above forgets that the light goes out and back, and what does one band then stand for?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·meas3.7.1</span><span class="tagq">do</span>Choose a laser wavelength and a travel of your own, and find how many bands pass and how many parts of a band the electronics must split to read the travel to a nanometre.</div>
+  <div class="chq"><span class="chid">17·meas3.7.2</span><span class="tagq">make</span>Make a chart that a worker could hold beside a glass flat, showing bands for a flat face, a hill, a valley and a dome, with a line under each saying how to read its height from the bands.</div>
+  <div class="chq"><span class="chid">17·meas3.7.3</span><span class="tagq">converse</span>An interferometer turns a known wavelength into a length. Explain how the same instrument, with a length known another way, could be run backwards to measure an unknown wavelength, and what it would need to count.</div>
+  <div class="chq"><span class="chid">17·meas3.7.4</span><span class="tagq">edge</span>Say what an interferometer reports if the beam is blocked for an instant while the reflector moves, and what a user must do before trusting any later reading.</div>
+  <div class="chq"><span class="chid">17·meas3.7.5</span><span class="tagq">open</span>Air limits a laser length to about a part in a million per degree. Suggest how two lasers of different colours, sent down the same path, might measure the air’s effect without reading the weather, and say what would have to be known first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17space10.html">← 17·space10 · how is a rocket made ready to fly again?</a><a href="r17meas4.html">17·meas4 · how old is it? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="9ce72b">The bands are <b>interference fringes</b>, counting them <b>fringe counting</b>, and splitting a fringe by its brightness <b>fringe interpolation</b>; the quarter-band second detector gives <b>quadrature</b> signals. The two-arm instrument is the <b>Michelson interferometer</b>, with a <b>beam splitter</b> and a <b>compensator plate</b>; how long light keeps in step is its <b>coherence length</b>, and the equal-path band is the <b>white-light fringe</b> of <b>white-light interferometry</b>. The glass disc is an <b>optical flat</b>, the bands on it <b>Fizeau fringes</b> of an air wedge, the rings <b>Newton’s rings</b>, and a flat’s quality is stated as a fraction of a wavelength, such as λ/10. The machine instrument is a <b>displacement measuring interferometer</b> or <b>laser interferometer</b>; the two-colour laser is a <b>two-frequency</b> or <b>Zeeman-split</b> helium-neon laser, the throb a <b>beat</b>, and the method <b>heterodyne interferometry</b>; the glass corner is a <b>corner-cube retroreflector</b>. The air’s slowing factor is its <b>refractive index</b>, given by the <b>Edlén equation</b>, and the weather station is <b>environmental compensation</b>. The idle path is the <b>dead path</b>, the offset error the <b>Abbe error</b> of the <b>Abbe principle</b>, the slant error the <b>cosine error</b>, and the error map a <b>pitch error compensation</b> table. 20 °C is the <b>standard reference temperature</b> for lengths.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="c5fba9">Robert Hooke described coloured rings in thin films in 1665, and Isaac Newton measured the rings named for him, publishing them in his Opticks of 1704. Thomas Young showed light’s bands from two sources in the early 1800s. Albert Michelson built his two-arm instrument in 1881 and, with Edward Morley, used it in 1887; with Jean-René Benoît he measured the metre in wavelengths of cadmium light in 1892 to 1893. Ernst Abbe stated his principle for measuring machines in 1890. The metre was defined by a wavelength of krypton light from 1960 and by the speed of light from 1983. 20 °C was fixed as the reference temperature for lengths in 1931. Bengt Edlén published his formula for the air in 1966. Two-frequency laser interferometers for machines were sold from about 1970.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

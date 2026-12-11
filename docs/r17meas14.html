@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·meas14 · How Big Was the Earthquake?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17meas13.html">← 17·meas13 how do you count particles of radiation?</a><a href="r17meas15.html">next: 17·meas15 how do weather balloons and radars sound the sky? →</a></p>
+  <div class="tags"><span class="tag vcls">earth, weather and ocean</span><span class="tag meas">17·meas14 · measuring instruments</span></div>
+  <h1>How Big Was the Earthquake?</h1>
+  <p data-pid="deb31c">How big was the earthquake? Minutes after a quake, a number goes out with a place and a depth, and all three come from instruments that may stand thousands of kilometres from the break. 16meas36 and 16meas37 built the sensors: a mass that stays still on a soft spring, or a mass held still by a coil. 17phys162 sized a quake from the fault that slipped, and 17then3 met the magnitude as a log. This page builds the whole station round the sensor, takes the instrument out of its record, finds how far away a quake was from the gap between two waves, fixes where and when it broke, reads magnitudes from the largest swing near and far, and then turns to the slow instruments that watch the ground stretch and tilt between quakes.</p>
+  <p class="gesture" data-pid="4151c6">A seismograph is a sensor, a clock and a record, and every number taken from it is first turned back into the ground’s own motion. Distance comes from the gap between the first wave and the second, the place from where the circles meet, the size from the log of the largest swing with a correction for distance; and the slow stretch and tilt of the ground are checked against the tides of the solid earth.</p>
+</header>
+
+<section class="class step" data-step="17meas141">
+  <h2 class="sthead"><span class="stno">17meas141</span>A Station: Three Sensors, a Clock and a Record</h2>
+  <p data-pid="7c5840">Evita’s school station sits in a cellar on a slab cast straight onto rock. Under an insulated cover stands one case holding three held-mass sensors (16meas37): one reads the ground’s speed up and down, one north and south, one east and west. A quake shakes the ground every way at once, and the three together record all of it.</p>
+  <p data-pid="061028">The sensor gives a voltage. A box beside it, the digitiser, turns that voltage into whole-number counts 100 times a second, with about 16 million steps from its lowest reading to its highest. The station’s scale is the sensor’s volts for each metre a second times the digitiser’s counts for each volt.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s station, read">
+1500 \tfrac{\text{V}}{\text{m/s}} \times 400\,000 \tfrac{\text{counts}}{\text{V}} @@ sensor, then digitiser
+= 6 \times 10^{8} \text{ counts per m/s} @@ the station’s scale
+\htmlClass{new}{\tfrac{6000}{6 \times 10^8} = 10^{-5} \text{ m/s}} @@ a reading of 6000 counts
+  </pre>
+  <p data-pid="e1b99b">Every sample carries a time from a satellite receiver, as 13meas35 kept time. A wave crosses rock at several kilometres a second, so a clock 0.01 s wrong puts a quake tens of metres in the wrong place; a clock a second wrong, kilometres. The station checks its clock lock every hour and flags any sample taken while it was lost.</p>
+<div class="eqline c6" data-tex="0.01 \text{ s} \times 6000 \text{ m/s} = 60 \text{ m}"></div>
+  <p data-pid="8101f0">From here on, a <i>station</i> is three sensors at right angles on rock, a digitiser and a clock, and its <i>record</i> is the three lines of timed counts. Station technique: <b>record the ground’s motion along three directions at right angles, turn each voltage into counts at a steady rate, stamp every sample with a satellite time, and keep the scale as the sensor’s volts for each unit of motion times the digitiser’s counts for each volt; a timing error moves every distance by the wave’s speed times the error.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas14.1.1</span><span class="ph understand">understand</span>Why does a seismograph station record three directions at once, and how are its counts turned back into the ground’s speed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17meas142">
+  <h2 class="sthead"><span class="stno">17meas142</span>Taking the Instrument Out of the Record</h2>
+  <p data-pid="5b9b91">Evita’s sensor reads the ground’s speed truly only over a band of rates: from about one wave in 120 seconds up to about 50 a second. Slower than that its spring lets the mass drift with the case (16meas36), and faster the digitiser cuts the signal off on purpose. From here on, a station’s <i>reply chart</i> is its scale drawn against the rate of shaking.</p>
+  <p data-pid="208c4f">To get the ground’s motion, the record is split into its rates (16meas35), each rate is divided by the reply chart at that rate, and the pieces are put back together. The method waits for rung 32; here it is enough that the chart must be known. Every month the station sends a known current through the sensor’s second coil, a known push as 16meas37 did, and the record of that push redraws the chart; a change means a fault.</p>
+  <p data-pid="cfb5f8">The quietest ground is never still. Waves on the oceans hammer the coasts, and their throb reaches every station as a slow swell with a beat of several seconds, strongest in winter storms. Wind on trees and buildings, traffic and the station’s own warmth add more. A quake is read only where it stands above that floor.</p>
+  <p data-pid="a9fc83">A large quake nearby overloads the sensitive sensor: its record hits the largest count and stays there, flat-topped. So beside it stands a strong-motion acceleration sensor (16meas31), a thousand times less sensitive, that reads up to twice the pull of gravity. The station keeps both, and uses whichever was not overloaded.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>sensor</th><th>reads</th><th>used for</th></tr>
+    <tr><th>held mass, broadband</th><td>tiny speeds, slow to fast</td><td>distant and small quakes</td></tr>
+    <tr><th>strong-motion</th><td>large accelerations</td><td>nearby large quakes</td></tr>
+    <tr><th>both together</th><td>the whole range</td><td>one station, every quake</td></tr>
+  </table></div>
+  <p data-pid="16ec0f">Reply technique: <b>a seismograph reads truly only across its band of rates, so its record is turned back into ground motion by dividing each rate by the station’s reply chart; redraw the chart regularly with a known push from a calibration coil, read only what stands above the ground’s own background, and keep a strong-motion sensor beside the sensitive one for shaking that overloads it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas14.2.1</span><span class="ph understand">understand</span>Why must a seismograph’s record be divided by its reply chart before it is read, and why does a station keep a second, less sensitive sensor?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17meas143">
+  <h2 class="sthead"><span class="stno">17meas143</span>Distance From the Gap Between Two Waves</h2>
+  <p data-pid="e68170">Mike reads a record from a small quake. First comes a sharp up and down kick: the push wave, which squeezes the rock along its path and travels fastest. Some seconds later comes a larger sideways swing: the shear wave, which shakes the rock across its path and travels at about 0.58 of the push wave’s speed. From here on, they are the <i>first wave</i> and the <i>second wave</i>.</p>
+  <p data-pid="e34288">Both left the break at the same moment, so the gap between their arrivals grows in step with distance. In the upper crust the first wave runs at about 6 km/s and the second at about 3.5 km/s.</p>
+  <pre class="lines" data-k="ember" data-label="this page: distance from the gap">
+\text{gap} = \tfrac{d}{3.5} - \tfrac{d}{6} @@ each wave’s travel time
+= d \cdot \tfrac{6 - 3.5}{21} = \tfrac{d}{8.4} @@ 
+\htmlClass{new}{d \approx 8.4 \times \text{gap}} @@ kilometres, gap in seconds
+\text{gap } 4.4 \text{ s} \Rightarrow d \approx 37 \text{ km} @@ Mike’s quake
+  </pre>
+  <p data-pid="2ddd00">The same gap gives the moment the rock broke. Plot each station’s gap against its first wave’s arrival: the farther stations have both later arrivals and longer gaps, on a straight line. Where the line reaches a gap of zero is the moment of the break, since a station at the break would have both waves at once.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two stations, seconds after the minute">
+A:\ 12.0,\ \text{gap } 4.4 \quad B:\ 18.0,\ \text{gap } 8.8 @@ 
+\text{slope} = \tfrac{8.8 - 4.4}{18.0 - 12.0} \approx 0.73 @@ (13a1)
+\htmlClass{new}{t_0 = 12.0 - \tfrac{4.4}{0.73} \approx 6.0} @@ where the gap is zero
+  </pre>
+  <p data-pid="57810e">Wave-gap technique: <b>a station’s distance from a quake is its gap between the first and second waves times a factor set by the two speeds, about 8 km for each second of gap in the crust; plotted against the first arrival, the gaps of several stations lie on a line that reaches zero at the moment of the break, and its slope checks the ratio of the two speeds.</b> The factor holds only near the surface; for far quakes the waves dive through faster rock, and the distance is read from tables of travel time.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas14.3.1</span><span class="ph understand">understand</span>How does the gap between the first and second waves give a station’s distance from a quake and the moment it broke?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17meas144">
+  <h2 class="sthead"><span class="stno">17meas144</span>Three Circles, Then a Best Fit</h2>
+  <p data-pid="d41230">Mike has gaps from three stations. On a map he draws a circle round each station with its distance as radius. Two circles meet in two points; the third picks one. Where all three cross is the point on the surface above the break.</p>
+  <p data-pid="7f88dd">The circles rarely meet in a point. The break lies some kilometres down, so each station’s distance runs on a slant and is longer than its distance across the map: the three circles overlap, and the small patch they share holds the point above the break. How the slant, the depth and the distance across the map fit together waits for rung 18’s right-triangle rule; the deeper the quake, the larger the patch.</p>
+  <p data-pid="5fb216">A network does the same by trial. It guesses a place, a depth and a moment, predicts each station’s arrivals from tables of wave speed, and takes each station’s misfit: the arrival read less the arrival predicted. It moves the guess to lower the sum of the squares of the misfits, as 14h found a lowest point, and repeats until the sum stops falling.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one round of the fit">
+\text{misfit}_i = \text{read}_i - \text{predicted}_i @@ for each station
+S = \textstyle\sum \text{misfit}_i^{\,2} @@ the sum to make small
+\htmlClass{new}{\text{move the guess while } S \text{ falls}} @@ place, depth, moment
+  </pre>
+  <p data-pid="bf0556">Where it goes wrong: arrivals read a few hundredths of a second off; wave speeds that differ from the tables, as in soft basins; and stations all on one side, which leave the place stretched along one direction. Depth is the hardest, because a deeper, earlier break and a shallower, later one give nearly the same arrivals unless a station stands close above.</p>
+  <p data-pid="fc44b5">Locating technique: <b>draw each station’s distance as a circle and find where the circles meet; then fit the place, depth and moment by predicting every arrival and lowering the sum of the squares of the misfits; trust the fit most when stations surround the quake and one stands near it, since one-sided stations stretch the error and distant ones leave the depth loose.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas14.4.1</span><span class="ph understand">understand</span>How do the circles from several stations locate a quake, and why is its depth the hardest of its numbers to fix?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17meas145">
+  <h2 class="sthead"><span class="stno">17meas145</span>Size From the Largest Swing</h2>
+  <p data-pid="1ec580">Terry’s observatory keeps an old reference seismograph: a small copper cylinder hung on a thin taut wire, which twists as the ground moves sideways. A mirror on the cylinder throws a spot of light onto photographic paper, magnifying the motion about 2800 times. Its own swing takes 0.8 s, and a magnet slows it so it does not ring. From here on, this is the <i>twisting-wire seismograph</i>.</p>
+  <p data-pid="f78f54">The near magnitude was defined on it. From here on, a quake’s <i>near magnitude</i> is the log to base 10 of the largest swing on that paper, in millimetres, plus a correction for distance that rises as the swing fades with distance. The scale is pinned so that a swing of 1 mm at 100 km is magnitude 3.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s quake, 200 km away, swing 10 mm">
+M = \log_{10} A + 1.11 \log_{10} \tfrac{r}{100} @@ A in mm, r in km
+\quad + 0.00189\,(r - 100) + 3 @@ the distance correction
+= 1 + 0.334 + 0.189 + 3 @@ 
+\htmlClass{new}{M \approx 4.5} @@ the near magnitude
+  </pre>
+  <p data-pid="e6c1ee">Few stations still run such paper. Instead the computer passes each modern record through the twisting-wire seismograph’s reply chart, as 17meas142 did backwards, and reads the swing that instrument would have drawn. Each of the two sideways sensors gives a magnitude, the two are averaged, and the stations’ values are averaged too, after each station’s own long-run bias, from its rock, is taken off.</p>
+  <p data-pid="25fe0d">Near-magnitude technique: <b>turn the record into what the twisting-wire seismograph would have drawn, read its largest sideways swing in millimetres, and add to its log to base 10 a correction for distance pinned so that 1 mm at 100 km is magnitude 3; average both sideways sensors and many stations, each corrected for its site.</b> A tenfold swing is one step up, as 17then3 said; but the correction was fitted for one region and holds only to a few hundred kilometres.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas14.5.1</span><span class="ph understand">understand</span>How is a quake’s near magnitude read from a record, and why must every modern record first be turned into what a reference instrument would have drawn?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17meas146">
+  <h2 class="sthead"><span class="stno">17meas146</span>Magnitudes From Far Away, and Where They Stop Growing</h2>
+  <p data-pid="28eb03">For a quake on another continent, the observatory reads the long, rolling waves that travel round the surface, those that pass with a beat of about 20 seconds. From here on, the <i>long-wave magnitude</i> is the log to base 10 of their largest ground motion A, in micrometres, over their beat T, in seconds, plus a correction for the distance Δ, measured as the angle at the Earth’s centre in degrees.</p>
+  <pre class="lines" data-k="ember" data-label="this page: A = 20 micrometres, T = 20 s, at 50 degrees">
+M_s = \log_{10} \tfrac{A}{T} + 1.66 \log_{10} \Delta + 3.3 @@ the long-wave rule
+= \log_{10} 1 + 1.66 \times 1.699 + 3.3 @@ 
+\htmlClass{new}{M_s \approx 6.1} @@ 
+  </pre>
+  <p data-pid="7862d3">Another, the <i>first-wave magnitude</i>, reads the first wave’s largest swing over its beat of about one second, with its own table of corrections for distance and depth. It comes in minutes, before the slow waves arrive, so it is the first number sent out for a distant quake.</p>
+  <p data-pid="f3dec6">Each reads a wave of one beat, and a large fault takes far longer to break than that beat. Beyond a certain size, a longer break adds energy at slower beats, but the swing at the beat being read hardly grows. So the first-wave magnitude stops growing near 6 and the long-wave magnitude near 8. From here on, that is a magnitude’s <i>ceiling</i>. The moment magnitude of 17phys162 has none, because the moment is read from the slowest swings of the whole record, and it is the one given for every large quake.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>magnitude</th><th>reads</th><th>stops growing near</th></tr>
+    <tr><th>near</th><td>largest swing, reference seismograph, near</td><td>about 6.5 (not yet revisited)</td></tr>
+    <tr><th>first-wave</th><td>first wave, beat about 1 s</td><td>about 6</td></tr>
+    <tr><th>long-wave</th><td>surface waves, beat about 20 s</td><td>about 8</td></tr>
+    <tr><th>moment</th><td>the whole slip (17phys162)</td><td>no ceiling</td></tr>
+  </table></div>
+  <p data-pid="acd4a2">Magnitude-family technique: <b>each magnitude is the log of a swing over its beat, corrected for distance, and read from one kind of wave at one beat; each stops growing once the fault breaks for longer than that beat, so read the fast ones for a first number and the moment magnitude for the true size of a large quake.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas14.6.1</span><span class="ph understand">understand</span>Why do magnitudes read from a single kind of wave stop growing for the largest quakes, and which magnitude does not?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17meas147">
+  <h2 class="sthead"><span class="stno">17meas147</span>Stretching Rock Read in a Borehole</h2>
+  <p data-pid="36b29b">Between quakes the rock near a fault is slowly stretched or squeezed. Randy’s team lowers a steel cylinder full of oil down a borehole 200 m deep and sets it in cement, so the rock grips it. When the rock squeezes, the cylinder squeezes, and the oil is pushed up into a small bellows whose movement a sensor reads. From here on, a <i>borehole strain meter</i> reads the rock’s change in size over its size.</p>
+  <p data-pid="b33ce2">It reads changes of a billionth: a kilometre of rock changing by a thousandth of a millimetre. A second kind holds a long beam in a tunnel and counts its changes of length with an interferometer, as 17meas31 counted bands, so it cannot drift as cement does.</p>
+  <p data-pid="dd3b8d">The cement settles for months after it is set, and the meter reads that settling as a large squeeze dying away. Randy fits it as a constant times an exponential, by 17then1: the log of what is left falls in a straight line.</p>
+  <pre class="lines" data-k="ember" data-label="this page: settling left at day 30 and at day 90">
+800 \to 200 \text{ billionths} @@ a factor of 4 in 60 days
+\tfrac{60}{\tau} = \ln 4 \Rightarrow \tau \approx 43 \text{ days} @@ semi-log (17then1)
+\htmlClass{new}{\text{day } 180:\ 200\,e^{-90/43} \approx 25} @@ still in the reading
+  </pre>
+  <p data-pid="2b8df7">The scale is checked against the solid earth itself. The pulls of the Moon and the Sun stretch the ground twice a day by about a hundredth of a millimetre in a kilometre, and that tide can be worked out for any place and time. The meter’s scale is fixed by matching its twice-daily swing to the worked tide. Rain loading the ground, the water table and the air pressure push the rock too, and are taken off from records kept beside it.</p>
+  <p data-pid="ea5da1">Strain-meter technique: <b>grip a sealed sensor in cement deep in rock, or span a tunnel with a beam read by interferometer, to read the rock’s change in size over its size; take off the settling as a dying exponential fitted on a semi-log plot, fix the scale by the earth tide’s known stretch, and take off rain, ground water and air pressure.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas14.7.1</span><span class="ph understand">understand</span>How does a borehole strain meter read the rock’s stretch, and how are its slow settling and its scale handled?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17meas148">
+  <h2 class="sthead"><span class="stno">17meas148</span>Tilt of the Ground, Checked Against the Tides</h2>
+  <p data-pid="40571a">On a volcano, Joy’s team watches the ground for tilt. As melted rock collects underneath, the mountain swells and its sides tilt outward; as it drains, they tilt back. A borehole tilt meter is 12meas24’s held pendulum, a weight kept at the middle by a coil, sealed in a narrow tube and set in sand at the bottom of a hole a few metres deep, where daily warmth hardly reaches.</p>
+  <p data-pid="197331">A slope of a millimetre in a kilometre is large for a volcano; the instrument reads a thousandth of that. On level sites a second kind, 12meas22’s two pots joined by a hose, is stretched out to tens of metres or a whole tunnel, so a small difference of water level reads a very small slope over the long base.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s volcano, a slope read over a week">
+\text{tilt} = \tfrac{\text{rise}}{\text{run}} @@ (13a1)
+0.0004 \text{ mm in } 1 \text{ m} = 0.4 \text{ mm in } 1 \text{ km} @@ 
+\htmlClass{new}{\text{outward on every side: swelling}} @@ compare stations round the cone
+  </pre>
+  <p data-pid="ec16ee">The tide tilts the ground too, by a few hundredths of a millimetre in a kilometre twice a day, and gives a free check of scale and direction, as it did for strain. The meter’s zero is found by turning it half round in its hole (12meas21). A shallow hole feels rain and sun: a wet hillside bends under the water’s weight, and a warmed slope bows. So the team looks for tilt outward at several stations round the cone at once, which a local shower cannot mimic.</p>
+  <p data-pid="4ba97c">Tilt-meter technique: <b>set a held pendulum deep in a sealed hole, or stretch two joined water pots over a long base, to read the ground’s slope; check its scale and direction against the earth tide’s known twice-daily tilt, its zero by turning it half round, and trust only a pattern seen at several stations together, since rain and warmth tilt one site alone.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas14.8.1</span><span class="ph understand">understand</span>How is a ground tilt meter kept free of the warmth and rain near the surface, and why does a volcano team trust a tilt only when several stations show it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17meas149">
+  <h2 class="sthead"><span class="stno">17meas149</span>Moves to Watch Out For</h2>
+  <p data-pid="0d6aa7">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{station clock off by a second: no matter}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; every distance moves by the wave’s speed times the clock error (17meas141)
+\text{read the swing straight off the raw counts}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; divide by the reply chart first, then read what the reference instrument would show (17meas142)
+d = \text{gap} \times \text{first wave speed}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the distance is the gap times the two speeds’ product over their difference (17meas143)
+\text{three circles miss a point: bad stations}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a break below the surface makes the circles overlap; the patch holds the place (17meas144)
+\text{long-wave magnitude } 8.0 = \text{true size}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; it has reached its ceiling; read the moment magnitude for a large quake (17meas146)
+\text{tilt at one site: the volcano swells}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; rain and warmth tilt one site; look for outward tilt round the cone (17meas148)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas14.9.1</span><span class="ph understand">understand</span>Which move above reads a large quake’s size from a single kind of wave, and which footing shows what is lost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·meas14.10.1</span><span class="tagq">do</span>Take a first-wave arrival and a gap at each of three stations, find each distance and the moment of the break, and say where on a map you would draw the circles.</div>
+  <div class="chq"><span class="chid">17·meas14.10.2</span><span class="tagq">make</span>Plan a small station for a quiet site: the three sensors, the digitiser’s scale, the clock, the second sensor for strong shaking, and how often you would redraw its reply chart.</div>
+  <div class="chq"><span class="chid">17·meas14.10.3</span><span class="tagq">converse</span>A larger quake gives a larger swing at a given distance. Say whether a larger swing at one station means a larger quake, and what else you would need to know.</div>
+  <div class="chq"><span class="chid">17·meas14.10.4</span><span class="tagq">edge</span>Say what the gap between the two waves is at a station right above the break, what the near magnitude does for a station very far away, and what a strain meter reads on the day its cement is set.</div>
+  <div class="chq"><span class="chid">17·meas14.10.5</span><span class="tagq">open</span>Slow stretching and tilting are watched in the hope of seeing a fault or a volcano prepare to fail. Say what pattern in strain and tilt records you would look for, and why a pattern seen once may not warn the next time.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17meas13.html">← 17·meas13 · how do you count particles of radiation?</a><a href="r17meas15.html">17·meas15 · how do weather balloons and radars sound the sky? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="7d3c7e">A station is a <b>seismic station</b> or <b>seismograph</b>, its three sensors a <b>three-component seismometer</b> (vertical, north, east), its record a <b>seismogram</b>, the box a <b>digitiser</b> or <b>data logger</b>, the scale its <b>sensitivity</b> or <b>gain</b>, and satellite time <b>GPS timing</b>. The reply chart is the <b>instrument response</b>, dividing by it <b>instrument correction</b> or <b>deconvolution</b>, the known push a <b>calibration pulse</b>; the ocean’s throb is the <b>microseism</b>, an overloaded record is <b>clipped</b>, and the second sensor a <b>strong-motion accelerometer</b>. The first wave is the <b>P wave</b> (primary, compressional) and the second the <b>S wave</b> (secondary, shear); the gap is the <b>S minus P time</b>, the plot of gaps against arrivals a <b>Wadati diagram</b>, and the speed ratio <b>Vp/Vs</b>. The point above the break is the <b>epicentre</b>, the break itself the <b>hypocentre</b> or <b>focus</b>, the moment the <b>origin time</b>; the circles are <b>trilateration</b>, the fit <b>Geiger’s method</b>, a least-squares inversion, its misfits <b>residuals</b>, and tables of travel time <b>travel-time curves</b> or models such as <b>iasp91</b>. The twisting-wire seismograph is the <b>Wood-Anderson torsion seismometer</b>; the near magnitude is the <b>local magnitude</b> M<sub>L</sub>, the <b>Richter scale</b>, its correction the <b>−log A₀</b> or <b>distance correction</b> (the form here is Hutton and Boore’s for southern California), and a site’s bias a <b>station correction</b>. The long-wave magnitude is the <b>surface-wave magnitude</b> M<sub>s</sub> (its rule the <b>Prague formula</b>), the first-wave magnitude the <b>body-wave magnitude</b> m<sub>b</sub>, the ceiling <b>magnitude saturation</b>, and the moment magnitude M<sub>w</sub>. The borehole strain meter is a <b>borehole strainmeter</b>, the oil-filled kind a <b>Sacks-Evertson dilatometer</b>, and the tunnel kind a <b>laser strainmeter</b> or <b>extensometer</b>; a billionth is a <b>nanostrain</b>. The tide of the solid earth is the <b>earth tide</b> or <b>solid-earth tide</b>. The tilt meter is a <b>borehole tiltmeter</b>, the long two-pot kind a <b>water-tube tiltmeter</b>, and a volcano’s swelling <b>inflation</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="4de8a1">Andrija Mohorovičić and others used arrival times to locate quakes at the start of the 1900s, and Ludwig Geiger gave the fitting method in 1910. Kiyoo Wadati drew the gaps against arrivals around 1933. Harry Wood and John Anderson built the torsion seismometer in the 1920s, and Charles Richter defined the local magnitude on it in 1935. Beno Gutenberg and Richter extended magnitudes to distant quakes with surface and body waves in the 1930s and 1940s, and a group meeting in Prague agreed the surface-wave formula in 1962. Hiroo Kanamori defined the moment magnitude in 1977. L. K. Hutton and David Boore fitted the distance correction used here in 1987. Hugo Benioff built a long strain meter in the 1930s; Selwyn Sacks and Dale Evertson built the oil-filled borehole dilatometer around 1970, and laser strainmeters followed in the same decade. Satellite timing came to seismograph networks in the 1990s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

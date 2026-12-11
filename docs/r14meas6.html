@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>14·meas6 · How Does an Oscilloscope Draw a Signal?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r14meas5.html">← 14·meas5 how high is the water?</a><a href="r14meas7.html">next: 14·meas7 how thick is a liquid? →</a></p>
+  <div class="tags"><span class="tag vcls">electricity and magnetism</span><span class="tag meas">14·meas6 · measuring instruments</span></div>
+  <h1>How Does an Oscilloscope Draw a Signal?</h1>
+  <p data-pid="435c64">How does an oscilloscope draw a signal? 14meas34 gave its sweep and its start level, 14meas35 its own climb time, and 14meas6, the last footing of 14·meas, the rule for how often to sample. Those are enough to read a clean repeating wave. They are not enough for a burst of pulses that will not stand still, a probe that rounds every corner, a long record that quietly samples too slowly, an edge faster than any converter can follow, or a bus of sixteen wires at once. This page sets the trigger’s modes and its hold-off, divides by ten with a probe and trims it square, adds up the climb times of the whole chain, counts what the memory holds, stitches a picture of a very fast edge from many repeats, and reads many wires as yes or no with a logic analyser.</p>
+  <p class="gesture" data-pid="9476b9">Treat the scope as a chain: probe, input, amplifier, converter, memory, trigger, screen. Each link can only spoil the signal, and each has a figure that says how much: a division ratio, a capacitance, a climb time, a sample spacing, a record length, a hold-off. Before trusting a trace, ask which link is the weakest for this signal.</p>
+</header>
+
+<section class="class step" data-step="14meas61">
+  <h2 class="sthead"><span class="stno">14meas61</span>A Trigger That Waits, Holds Off, and Looks Back</h2>
+  <p data-pid="a674ff">Evita watches a remote-control chip send bursts of three pulses, each burst a millisecond after the last, the pulses a tenth of a millisecond apart. She sets 5 μs per division to see one pulse’s edge. The trace is a jumble of three overlapping pictures, because each sweep ends long before the next pulse, and the scope starts again on whichever pulse comes next.</p>
+  <p data-pid="b46a53">From here on, the <i>hold-off</i> is a time after each sweep during which the scope ignores its start level. It must outlast the rest of the burst, so the scope skips the second and third pulses, and end before the next burst, so it is ready for that burst’s first pulse.</p>
+  <pre class="lines" data-k="ember" data-label="this page: setting the hold-off (8g)">
+\text{sweep: } 10 \cdot 5\ \mu\text{s} = 0.05\ \text{ms} @@ ends at 0.05 ms
+0.05 + h > 0.2 @@ past the third pulse
+0.05 + h < 1.0 @@ before the next burst
+\htmlClass{new}{0.15\ \text{ms} < h < 0.95\ \text{ms}} @@ she sets 0.5 ms
+  </pre>
+  <p data-pid="d861c4">A trigger runs in one of three modes. In <i>auto</i> the scope sweeps anyway if no start level comes within a short wait, so a flat or missing signal still shows a line. In <i>normal</i> it sweeps only when triggered and keeps the last picture otherwise. In <i>single</i> it takes one sweep and stops, for an event that happens once. A digital scope keeps samples from before the trigger too, so the start point can sit in the middle of the screen and show what led up to it. Noise on a slow edge can cross the start level twice; a noise-reject setting gives the trigger two levels, as 8elec6’s comparator had.</p>
+  <p data-pid="030427">Trigger technique: <b>start each sweep on a chosen level and direction, and after each sweep ignore further crossings for a hold-off longer than the rest of a repeating group and shorter than the gap to the next group, so every sweep starts at the same point; use auto mode to see a signal that may be absent, normal for a picture that updates only on a true trigger, single for a one-off event, and the stored samples before the trigger to see what led up to it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·meas6.1.1</span><span class="ph understand">understand</span>What must a hold-off be longer than and shorter than for a repeating group of pulses to stand still, and when is each trigger mode the right one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14meas62">
+  <h2 class="sthead"><span class="stno">14meas62</span>A Probe That Divides by Ten and Must Be Trimmed</h2>
+  <p data-pid="17cb5e">Jean’s scope input is 1 MΩ side by side with about 15 pF, and a plain lead adds about 70 pF of cable. Hung on a circuit, that is a heavy load (8meas21). Her probe instead has a 9 MΩ resistor in its tip, so the circuit sees 10 MΩ, and the scope sees a tenth of the voltage: a divide-by-ten probe.</p>
+  <p data-pid="a7f966">Fast parts of a signal are shared by the capacitances, slow parts by the resistors. In a row, capacitors carry the same charge, so each takes a share of voltage inversely as its capacitance (7phys24). For every part of the signal to arrive at one tenth, the tip’s capacitance must be one ninth of the capacitance at the scope end. From here on, the <i>trimmer</i> is a small adjustable capacitor at the scope end that sets this.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s probe (7phys24)">
+\text{tip: } 9\ \text{M}\Omega \text{ beside } 11\ \text{pF} @@ 
+\text{scope end: } 15 + 70 + \text{trim} = 9 \cdot 11 @@ one ninth at the tip
+\text{trim} = 99 - 85 = 14\ \text{pF} @@ 
+\htmlClass{new}{\text{load: } \tfrac{1}{1/11 + 1/99} \approx 9.9\ \text{pF}} @@ not 85 pF
+  </pre>
+  <p data-pid="e08613">To set the trimmer, Jean touches the probe to the scope’s own square-wave output, made for the job. Trimmed right, the corners are square. With too much capacitance at the tip the corners shoot up then settle; with too little they are rounded. A probe moved to another scope must be trimmed again, because the input’s capacitance differs.</p>
+  <p data-pid="461bd5">Probe technique: <b>a divide-by-ten probe puts nine times the scope’s input resistance in its tip, so the circuit sees ten times the resistance and about a tenth of the capacitance; for every part of the signal to arrive divided alike, the tip’s capacitance must be one ninth of the scope end’s, set with a trimmer against the scope’s own square wave until the corners are square, and reset on each new scope.</b> The scope must be told the probe divides by ten, or every reading is a tenth of the truth.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·meas6.2.1</span><span class="ph understand">understand</span>Why must the capacitances of a dividing probe be in the same ratio as its resistances, and how does a square wave show that they are?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14meas63">
+  <h2 class="sthead"><span class="stno">14meas63</span>The Climb Time of the Whole Chain</h2>
+  <p data-pid="73b4a2">Mike checks a data line whose edges climb in about 1 ns. His scope’s amplifier is rated 350 MHz and his probe 500 MHz. Each has its own climb time, about 0.35 over its bandwidth (14meas35), and for smooth edges climb times add as squares along the chain.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the chain, then the edge">
+\tfrac{0.35}{350\ \text{MHz}} = 1.0\ \text{ns},\ \ \tfrac{0.35}{500\ \text{MHz}} = 0.7\ \text{ns} @@ scope, probe
+\sqrt{1.0^2 + 0.7^2} \approx 1.22\ \text{ns} @@ the chain (14meas35)
+\tfrac{0.35}{1.22\ \text{ns}} \approx 290\ \text{MHz} @@ the chain’s bandwidth
+\htmlClass{new}{\sqrt{1.0^2 + 1.22^2} \approx 1.58\ \text{ns shown}} @@ a 1 ns edge reads half again too slow
+  </pre>
+  <p data-pid="c0e986">From here on, a scope’s <i>bandwidth</i> is the rate of a smooth wave that it shows at about seven tenths of its true size. A wave at the bandwidth reads three tenths short, so for sizes good to a few per cent a scope is chosen three to five times faster than the fastest wave in the signal. Why the fall is gradual is carried by rung 32.</p>
+  <p data-pid="831074">The probe’s long earth clip spoils this. Its loop of wire, some 15 cm round, rings on a fast edge and adds a wobble that is not in the circuit. Mike swaps it for a short spring that touches the earth pad beside the tip. The scope’s vertical scale is checked against a known voltage, and its sweep against its crystal, as 14meas34 did for time.</p>
+  <p data-pid="79b17a">Chain technique: <b>the climb time a scope shows is the square root of the sum of the squares of the signal’s, the probe’s and the amplifier’s climb times, each about 0.35 over its bandwidth; choose the chain several times faster than the edge, read the bandwidth as the rate shown at about seven tenths of its size, and keep the probe’s earth connection as short as possible, since a long earth loop rings on fast edges.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·meas6.3.1</span><span class="ph understand">understand</span>How do the probe and the amplifier together limit the fastest edge a scope can show, and why does a long earth lead spoil a fast reading?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14meas64">
+  <h2 class="sthead"><span class="stno">14meas64</span>How Many Samples Fit in the Memory</h2>
+  <p data-pid="319ec7">Claire’s digital scope samples at up to a thousand million times a second and keeps ten thousand samples a sweep. From here on, the <i>record length</i> is the number of samples kept in one sweep. Ten divisions of sweep must fit in the record, so at slow sweeps the scope samples more slowly, whatever its top rate.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the rate the record allows">
+10 \cdot 1\ \mu\text{s} = 10\ \mu\text{s}:\ \tfrac{10\,000}{10\ \mu\text{s}} = 10^{9}\ \text{per s} @@ the top rate
+10 \cdot 1\ \text{ms} = 10\ \text{ms}:\ \tfrac{10\,000}{10\ \text{ms}} = 10^{6}\ \text{per s} @@ 
+\htmlClass{new}{\text{a } 2\ \text{MHz ring at } 10^{6}\ \text{per s}} @@ far under two samples a cycle (14meas6)
+  </pre>
+  <p data-pid="febae0">At 1 ms per division Claire’s scope samples a million times a second, and a 2 MHz ring on her power supply becomes a false slow wave (14meas6), or vanishes between samples. Unlike 14meas6’s converter, a scope has no filter set to half its sampling rate, because that rate changes with the sweep. So she reads the sample rate on the screen whenever she slows the sweep, uses a longer record if the scope has one, or turns on <i>peak catching</i>: the converter runs fast, and each kept point is the highest and lowest of the fast samples since the last.</p>
+  <p data-pid="7ae94b">Record technique: <b>a digital scope’s sample rate is its record length over the time across the screen, capped by its top rate; at slow sweeps the rate falls and a fast part of the signal can show as a false slow wave or be missed, so read the sample rate shown, lengthen the record, or keep the highest and lowest of fast samples in each kept point.</b> Drawing a smooth curve between samples, which the screen does, needs at least two and a half samples a cycle and rung 32’s sums of turnings.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·meas6.4.1</span><span class="ph understand">understand</span>Why does a digital scope’s sample rate fall as its sweep slows, and what can a slow sweep show that is not in the signal?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14meas65">
+  <h2 class="sthead"><span class="stno">14meas65</span>A Picture Stitched From Many Repeats</h2>
+  <p data-pid="1770ed">Randy tests a fibre-optic receiver whose edges climb in about 20 ps. No converter samples a hundred thousand million times a second. But his signal repeats exactly, and his sampling scope uses that. After each trigger it takes one sample only, and each sample a little later after its trigger than the one before.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one sample per repeat">
+\text{sample } k \text{ taken at } k \cdot 2\ \text{ps after trigger } k @@ 
+500 \text{ repeats} \to 500 \cdot 2\ \text{ps} = 1\ \text{ns} @@ the screen’s span
+\htmlClass{new}{\text{a } 20\ \text{ps edge holds } 10 \text{ samples}} @@ enough to read its climb
+  </pre>
+  <p data-pid="bd2511">From here on, a <i>stitched picture</i> is one built from one sample of each of many repeats. The sampling gate opens for only a few picoseconds, so the scope’s own climb time is tiny, while its converter runs slowly. The price: the signal must repeat exactly, and the trigger must arrive at exactly the same point of each repeat. Any wobble in the trigger’s timing smears every edge sideways by that wobble, and it adds as squares with the edge’s own climb time (14meas35).</p>
+  <p data-pid="f04e13">A one-off event cannot be stitched: it needs a real-time scope fast enough to catch it whole. Stitched scopes are checked against a step of known climb time and a timing reference, and they are the instruments that read the fastest repeating edges in fibre and radio links.</p>
+  <p data-pid="de555e">Stitched-sampling technique: <b>to draw a repeating signal faster than any converter can sample, take one very short sample after each trigger, each a set step later than the last, and lay the samples side by side; the picture’s time step is that delay step, its climb time is the sampling gate’s, and it works only for a signal that repeats exactly, with every edge smeared by the trigger’s own timing wobble.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·meas6.5.1</span><span class="ph understand">understand</span>How can a scope with a slow converter draw a very fast edge, and what must be true of the signal and of the trigger for the picture to be right?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14meas66">
+  <h2 class="sthead"><span class="stno">14meas66</span>Many Wires Read as Yes or No</h2>
+  <p data-pid="0d4cc0">Terry debugs a board whose processor talks to its memory over sixteen data wires, sixteen address wires and a clock. A scope has four inputs. His logic analyser has sixty-four, but each one only compares its wire with a threshold and records yes or no (8elec6). For 3.3 V logic he sets the threshold halfway, at 1.65 V.</p>
+  <p data-pid="782cb1">It records in two ways. In <i>own-clock mode</i> it samples every wire on its own fast clock, say 500 million times a second, and shows timing: each edge is placed to within one sample, 2 ns. In <i>circuit-clock mode</i> it samples every wire once on each rising edge of the board’s clock, and so records exactly the values the processor saw, one row a clock. Its trigger looks for a pattern across many wires, such as one address, or a sequence of patterns, and it keeps what came before the trigger, as a scope does.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two ways to read one bus">
+\text{own clock: } \tfrac{1}{500 \times 10^{6}} = 2\ \text{ns} @@ edges placed to a sample
+\text{board clock } 100\ \text{MHz}:\ 5 \text{ samples a cycle} @@ 
+\htmlClass{new}{\text{circuit clock: one row a cycle}} @@ the values the processor saw
+  </pre>
+  <p data-pid="11794d">Errors come from the analyser’s own wires: each probe lead delays its signal a little differently, so edges that are simultaneous can show a sample apart. In circuit-clock mode, data must be steady for a short set time either side of the clock edge, or the analyser and the processor may read it differently. A pulse narrower than a sample can fall between samples; a <i>glitch catch</i> setting marks any change seen between samples. Many analysers also decode serial lines into the bytes they carry.</p>
+  <p data-pid="15da71">Logic-analyser technique: <b>read many digital wires at once by comparing each with a threshold suited to the logic and recording only yes or no; sample on the analyser’s own fast clock to see timing to within one sample, or on the circuit’s clock to see exactly the values the circuit used; trigger on a pattern or sequence across the wires, keep what came before it, and allow for differences in delay between the probe leads.</b> Where a voltage’s shape matters, a scope reads it; where many wires’ values matter, the analyser does.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·meas6.6.1</span><span class="ph understand">understand</span>When should a logic analyser sample on its own clock and when on the circuit’s clock, and what does each way show that the other cannot?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14meas67">
+  <h2 class="sthead"><span class="stno">14meas67</span>Moves to Watch Out For</h2>
+  <p data-pid="56e695">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{hold-off longer than the whole repeat}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; then whole bursts are skipped; end it before the next burst (14meas61)
+\text{probe moved to a new scope, untrimmed}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the input capacitance differs; trim it again on the square wave (14meas62)
+\text{chain} = \text{the slower of probe and scope}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; climb times add as squares along the whole chain (14meas63)
+\text{slow sweep, same sample rate}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the rate is the record length over the screen’s time; read it (14meas64)
+\text{stitch a one-off event}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; stitching needs a signal that repeats exactly (14meas65)
+\text{two edges a sample apart, so not together}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the probe leads’ own delays differ; allow for them (14meas66)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·meas6.7.1</span><span class="ph understand">understand</span>Which move above expects a scope to keep its fastest sampling at every sweep speed, and what sets the sampling rate instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">14·meas6.8.1</span><span class="tagq">do</span>On any scope you can use, trim a dividing probe on the scope’s own square wave, then set it too high and too low on purpose, and sketch the three shapes of corner.</div>
+  <div class="chq"><span class="chid">14·meas6.8.2</span><span class="tagq">make</span>Make up a repeating group of pulses of your own and work out the range of hold-off that makes it stand still at a sweep of your choosing.</div>
+  <div class="chq"><span class="chid">14·meas6.8.3</span><span class="tagq">converse</span>A scope several times faster than an edge shows it almost unchanged. Decide whether a trace that looks clean on a fast scope proves the circuit has no ringing, and give a reason.</div>
+  <div class="chq"><span class="chid">14·meas6.8.4</span><span class="tagq">edge</span>Say what a stitched picture shows if the signal changes slightly between repeats, and what a logic analyser in circuit-clock mode records if the circuit’s clock stops.</div>
+  <div class="chq"><span class="chid">14·meas6.8.5</span><span class="tagq">open</span>Signals keep getting faster while converters are limited in how fast they can sample. Say how you might draw a one-off edge faster than any single converter can sample, and what that approach would cost.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r14meas5.html">← 14·meas5 · how high is the water?</a><a href="r14meas7.html">14·meas7 · how thick is a liquid? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="2a051e">The start level is the <b>trigger</b>, the hold-off is <b>trigger holdoff</b>, the modes are <b>auto</b>, <b>normal</b> and <b>single-shot</b> triggering, keeping samples from before the trigger is <b>pre-trigger</b> capture, and noise-reject is trigger <b>hysteresis</b>. The divide-by-ten probe is a <b>10:1 passive probe</b> or <b>×10 probe</b>, a kind of <b>test probe</b>; its trimmer is the <b>compensation capacitor</b>, setting it is <b>probe compensation</b>, the scope’s square wave its <b>probe compensation output</b> or <b>calibrator</b>, and the corners show <b>overcompensation</b> and <b>undercompensation</b>; the circuit seen by the probe is <b>probe loading</b>, and the short spring a <b>ground spring</b>. Bandwidth is the <b>−3 dB bandwidth</b>; the climb time is the <b>rise time</b>, and the whole chain’s is the <b>system rise time</b>. The record length is <b>record length</b> or <b>memory depth</b>; peak catching is <b>peak detect</b> mode; the false slow is <b>aliasing</b>, and drawing between samples is <b>sin(x)/x interpolation</b>. A scope that samples a whole event at once is a <b>real-time</b> digital storage oscilloscope; the stitched picture is <b>equivalent-time sampling</b>, in its stepped form <b>sequential sampling</b>, by a <b>sampling oscilloscope</b>; the trigger’s timing wobble is <b>trigger jitter</b>. The many-wire instrument is a <b>logic analyser</b>; own-clock mode is <b>timing analysis</b> with <b>asynchronous sampling</b>, circuit-clock mode is <b>state analysis</b> with <b>synchronous sampling</b>; the set times either side of the clock edge are <b>setup time</b> and <b>hold time</b>; the delay differences are <b>channel skew</b>; glitch catch is <b>glitch capture</b>; decoding serial lines is <b>protocol decoding</b>. A scope with logic inputs as well is a <b>mixed-signal oscilloscope</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="a4f9be">Karl Ferdinand Braun made the cathode-ray tube in 1897. Howard Vollum and Jack Murdock founded Tektronix in 1946, and its first scope, of 1947, made the triggered sweep common (not yet revisited). Sampling oscilloscopes that stitched fast repeating signals from many repeats were sold from about 1960 (not yet revisited). Digital storage oscilloscopes came into use in the 1970s and became the usual kind in the 1990s (not yet revisited). Logic analysers were first sold in 1973 (not yet revisited).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

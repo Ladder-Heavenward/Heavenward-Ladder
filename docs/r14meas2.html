@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>14·meas2 · How Does Light Measure a Distance?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r14meas.html">← 14·meas how does a sensor turn the world into a signal?</a><a href="r14meas3.html">next: 14·meas3 how do you time something very short? →</a></p>
+  <div class="tags"><span class="tag vcls">length and position</span><span class="tag meas">14·meas2 · measuring instruments</span></div>
+  <h1>How Does Light Measure a Distance?</h1>
+  <p data-pid="52d7d8">How does light measure a distance? A tape must be carried along the ground, but light crosses a valley, reaches a ceiling or sweeps a building without anyone walking there. Light can measure a distance in two ways: by the direction it arrives from at two windows a known gap apart, or by the time it takes to go out and come back. This page takes the instruments that do it: the rangefinder that lines up two pictures, the distance meter that reads a flicker’s share of a cycle, the checks that keep it honest, the laser tracker that follows a ball to a few micrometres, and the scanner that turns a room into millions of points. 13a’s slopes and 13k’s nearby line show how each one’s errors grow.</p>
+  <p class="gesture" data-pid="5989be">Turn a distance into something light can show: a sideways shift between two views, a share of a flicker’s cycle, a count of bands, or a time of flight. Then find the slope of the distance against that reading, because the slope says how far the distance moves for the smallest step the instrument can read, and where in its range it is weakest.</p>
+</header>
+
+<section class="class step" data-step="14meas21">
+  <h2 class="sthead"><span class="stno">14meas21</span>Range From Two Windows a Gap Apart</h2>
+  <p data-pid="d0052d">Sarah focuses an old film camera by its rangefinder. In the viewfinder she sees the scene, and in a small bright patch at its centre a second picture of it, taken in through a window a little way along the camera’s top. A mirror behind that window turns as she turns the lens. When the two pictures of a post lie exactly on top of each other, the lens is focused on the post.</p>
+  <p data-pid="0c799c">From here on, the <i>base</i> is the gap between the two windows, and the <i>turn</i> is how far the mirror must swing to bring the pictures together, written as the sideways shift it gives per unit of distance ahead. A far post needs almost no turn; a near one needs more. The turn is in inverse proportion to the distance (5j3), the base over the distance. Why is similar triangles and small angles, which 18f and rung 21 carry.</p>
+  <pre class="lines" data-k="ember" data-label="this page: how fine the range is">
+a = \tfrac{b}{z},\ \ z = \tfrac{b}{a} @@ turn and distance
+\tfrac{dz}{da} = -\tfrac{b}{a^2} = -\tfrac{z^2}{b} @@ the slope of 1/x (13a6)
+\Delta z \approx \tfrac{z^2}{b}\,\Delta a @@ the nearby line (13k4)
+z = 3:\ \tfrac{9}{0.05} \times 0.0003 \approx 0.05 \text{ m} @@ base 0.05 m, the eye sees 0.0003
+\htmlClass{new}{z = 6:\ \tfrac{36}{0.05} \times 0.0003 \approx 0.22 \text{ m}} @@ twice as far, four times as coarse
+  </pre>
+  <p data-pid="84e52e">The base that counts is the real gap times the viewfinder’s enlargement, so a viewfinder that shrinks the scene shortens it. The maker sets the mirror so the pictures meet on a far skyline with no turn, then checks at a near mark at a measured distance. A laser spot sensor on a factory line works the same way over a few centimetres: a lens beside the laser sees the spot land on a row of light cells, and the place it lands gives the range to micrometres; 18meas3 returns to it.</p>
+  <p data-pid="b35640">Two-window technique: <b>a distance can be found from the turn needed to bring together two views taken a base apart; the turn is the base over the distance, so one smallest readable step of turn is a range step of about the square of the distance over the base: the range coarsens as the square of the distance, and a longer base or a larger enlargement buys it back.</b> The instrument is set at a far skyline and checked at a measured near mark.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·meas2.1.1</span><span class="ph understand">understand</span>Why does the error of a range found from two views a base apart grow as the square of the distance, and what does a longer base buy?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14meas22">
+  <h2 class="sthead"><span class="stno">14meas22</span>Distance From a Flicker’s Share of a Cycle</h2>
+  <p data-pid="e2bf19">Jean measures across a valley with a distance meter on a tripod and a glass reflector on the far side. The reflector is a corner of three mirrors at right angles, which sends light back the way it came even if it is aimed only roughly. The meter sends out an infrared beam whose brightness rises and falls smoothly 15 million times a second.</p>
+  <p data-pid="3d2e50">Light covers 20 m in one of those cycles. Going there and back, a distance of 10 m adds one whole cycle of lag. From here on, that 10 m is the meter’s <i>unit length</i>: half the flicker’s length in air. The meter compares the returning flicker with the outgoing one and reads the lag as a share of a cycle. The share gives the part of a unit but not the number of whole units, so the meter also flickers 100 times more slowly, with a unit length of 1000 m.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two flickers, one distance">
+0.4372 \times 10 = 4.372 \text{ m} @@ fine flicker: part of a unit
+0.3144 \times 1000 \approx 314.4 \text{ m} @@ slow flicker: good to about a metre
+304.372,\ 314.372,\ 324.372 @@ whole tens that fit the fine share
+\htmlClass{new}{314.372 \text{ m}} @@ the one near 314.4
+  </pre>
+  <p data-pid="28ac7d">Each share is read to about one part in a few thousand of its unit length, so the fine flicker sets the precision and the slow one only settles the whole units. With no reflector the meter can also time the light scattered from a wall or a rock face, over shorter range, and the spot it lights must be on the thing meant, not on a leaf in front of it.</p>
+  <p data-pid="c2914e">Flicker-share technique: <b>send out light whose brightness rises and falls at a known rate, read the lag of the returning light as a share of a cycle, and multiply by the unit length, half the flicker’s length in air; one or more slower flickers with longer unit lengths fix the whole number of units, and the fastest one sets the precision.</b> Reading the share from a smooth flicker takes rung 21’s sine and cosine; here it is read off the meter.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·meas2.2.1</span><span class="ph understand">understand</span>How does a distance meter turn a lag into a distance, and why does it need more than one flicker?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14meas23">
+  <h2 class="sthead"><span class="stno">14meas23</span>Checking a Distance Meter</h2>
+  <p data-pid="34f55f">Before a long survey Mike checks his meter on a test line: three pillars, A, B and C, in a straight row. He measures AB, BC and AC. If the meter adds the same wrong amount to every reading, from the reflector or the meter’s own wiring, AB and BC each carry it once and AC carries it once too, so the two short ones together carry it once more than the long one.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the fixed error from three lengths">
+AB + BC - AC = k @@ every reading carries k once
+210.137 + 290.212 - 500.358 = -0.009 @@ 
+\htmlClass{new}{k = -9 \text{ mm}:\ \text{add 9 mm to each reading}} @@ the fixed error
+  </pre>
+  <p data-pid="3f4feb">From here on, a <i>part in a million</i> is a millionth of the distance. Light moves a little slower in air than in empty space, and how much slower depends on the air’s temperature and pressure. The meter’s unit length is set for one state of the air; warmer air, or air at lower pressure, makes the true unit longer, so the reading is too short. Mike’s meter is set for 12 °C and 1013 hectopascals; the day is 27 °C and 1000.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the air’s correction">
+15 \times 1 = +15 \text{ parts in a million} @@ 1 per degree warmer
+13 \times 0.3 \approx +4 \text{ parts in a million} @@ 0.3 per hectopascal lower
+\htmlClass{new}{314.372 \times 0.000019 \approx +6 \text{ mm}} @@ for footing 2’s distance
+  </pre>
+  <p data-pid="466e0d">A third error comes from a little of the outgoing signal leaking into the receiver: it shifts the read share by an amount that repeats every unit length. Mike finds it by moving the reflector along a bench in small steps across one unit length and comparing each reading with the bench’s scale. The rate of the meter’s flicker is checked against a frequency counter once a year; an error of rate is an error of scale, so many parts in a million.</p>
+  <p data-pid="f5b170">Meter-check technique: <b>find the fixed error as the sum of two short lengths less the length of the whole on a straight test line, correct for the air by about one part in a million per degree and three tenths of one per hectopascal, find the repeating error across one unit length on a bench, and check the flicker’s rate against a counter; a fixed error matters most on short lines, the air and the rate on long ones.</b> By 13m7, the errors add up to a few millimetres plus a few parts in a million.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·meas2.3.1</span><span class="ph understand">understand</span>How does measuring three lengths on a straight test line reveal a meter’s fixed error, and which errors grow with the distance and which do not?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14meas24">
+  <h2 class="sthead"><span class="stno">14meas24</span>A Laser That Follows a Ball</h2>
+  <p data-pid="9736e0">Randy checks the shape of a large assembly frame with a laser tracker. The tracker’s beam goes to a steel ball 38.1 mm across, with a corner of three mirrors set inside it so that the corner sits exactly at the ball’s centre. Whichever way the ball is turned, the distance to its centre is the distance the light measures. He moves the ball over the frame by hand, and the beam follows it.</p>
+  <p data-pid="16af90">Along the beam, the tracker counts light bands as 13phys3’s falling mirror did: each band is half a wavelength of movement. The count only says how far the ball has moved since the count began, so the ball starts in a cup on the tracker at a known distance. If someone walks through the beam, the count is lost; a second meter, a flicker-share meter as in footing 2, finds the distance afresh in a moment.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the band count">
+\tfrac{633 \text{ nm}}{2} = 316.5 \text{ nm} @@ one band
+3\,160\,000 \times 316.5 \text{ nm} = 1.000140 \text{ m} @@ counted since the cup
+\htmlClass{new}{1 \text{ degree warmer}: 1 \text{ part in a million}} @@ about 10 micrometres at 10 m
+  </pre>
+  <p data-pid="c86852">Two angle readers on the tracker’s axes give the beam’s direction. A small sensor split into four parts sees the returning beam; when the ball moves sideways, the beam lands off centre, and motors turn the head until it is centred again. Along the beam the tracker is good to about half a micrometre per metre of range; across it, about ten times worse. So Randy keeps the tracker near the frame and measures the parts that matter from two or more places, and takes the ball’s radius off each point along the surface.</p>
+  <p data-pid="f75c64">Tracker technique: <b>a laser tracker finds a ball’s centre in space from a band count along its beam, started at a known cup and restored by a flicker-share meter when the beam is broken, and from two angle readings for its direction, while a four-part sensor keeps the beam on the ball; the range is far better than the direction, so errors across the beam grow with the range, and the air’s temperature must be measured.</b> Turning a range and two angles into a place in space waits for rung 21.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·meas2.4.1</span><span class="ph understand">understand</span>How does a laser tracker find a ball’s centre, why must its band count start at a known point, and why is it weaker across the beam than along it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14meas25">
+  <h2 class="sthead"><span class="stno">14meas25</span>A Scanner That Makes Millions of Points</h2>
+  <p data-pid="f0b161">Claire scans the inside of an old hall. Her scanner sends out short pulses of laser light, hundreds of thousands a second, while a mirror spins them round in an upright circle and the head turns slowly round. Each pulse times its own flight there and back, and with the mirror’s and the head’s angles gives one point. From here on, all the points from a scan are a <i>point cloud</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: flight time and distance">
+d = \tfrac{c\,t}{2} @@ there and back
+1 \text{ ns} \to 0.15 \text{ m} @@ c is 0.3 m per nanosecond
+\htmlClass{new}{1 \text{ mm} \to 6.7 \text{ ps of flight}} @@ the timing a millimetre needs
+  </pre>
+  <p data-pid="bfec31">The scanner starts its clock when the return rises past a set level. Say each return rises along a straight line to its peak in 1 ns. A strong return, ten times the set level, crosses it after 0.1 ns; a weak one from a dark wall, twice the set level, after 0.5 ns. The weak one reads 0.4 ns late: 60 mm too far. If instead the clock stops when each return reaches half of its own peak, every return crosses after 0.5 ns, strong or weak. A wobble of noise on the rising edge moves the crossing by the wobble over the edge’s slope (13k4), so a steeper edge times better.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a set level against half the peak">
+\text{set level}: \tfrac{1}{10} \text{ ns against } \tfrac{1}{2} \text{ ns} @@ strong and weak cross apart
+\htmlClass{new}{\text{half the peak}: \tfrac12 \text{ ns for both}} @@ the strength drops out
+  </pre>
+  <p data-pid="ac0a54">The beam also widens: Claire’s leaves the scanner 3 mm across and grows 0.3 mm per metre, so it is 18 mm across at 50 m. A spot that falls half on a pillar’s edge and half on the wall behind returns a blend and reports a point between them, floating in the air. Through leaves, one pulse can return several times, first from the leaves and last from the ground. To join scans from several places, she sets out at least three round targets that each pair of scans can see, and the software moves one cloud until the targets agree.</p>
+  <p data-pid="2f78d5">Scanner technique: <b>time each pulse’s flight there and back, at half the return’s own peak so that bright and dark surfaces read alike, and pair each range with the two angles of the mirror and the head to make one point; expect false points where a widening spot straddles an edge, several returns through gaps, and join scans by three or more targets seen in both.</b> Turning a range and two angles into a point in space waits for rung 21.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·meas2.5.1</span><span class="ph understand">understand</span>Why does a scanner that starts its clock at a set level read dark surfaces too far, and how does timing at half of each return’s peak cure it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14meas26">
+  <h2 class="sthead"><span class="stno">14meas26</span>Moves to Watch Out For</h2>
+  <p data-pid="f24185">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{twice as far, twice the range error}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; from two windows the error grows as the square of the distance (14meas21)
+\text{one flicker gives the distance}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; its share gives only the part of a unit; a slower flicker fixes the whole units (14meas22)
+\text{a long line on the test pillars is enough}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the fixed error appears only as two short lengths less the whole (14meas23)
+\text{the air does not matter to light}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it reads, but warm or thin air leaves it short by parts in a million (14meas23)
+\text{a tracker is as good sideways as along}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; its direction is far weaker than its range, and that error grows with range (14meas24)
+\text{start the clock at a set level}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it times, but dark surfaces read long; time at half the peak (14meas25)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·meas2.6.1</span><span class="ph understand">understand</span>Which move above forgets that a single flicker’s share repeats every unit length, and what settles the whole number of units?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">14·meas2.7.1</span><span class="tagq">do</span>For a range found from two views a base apart, choose a base and a smallest readable turn, and find the distance beyond which the range error passes a tenth of the distance.</div>
+  <div class="chq"><span class="chid">14·meas2.7.2</span><span class="tagq">make</span>Design a test line of pillars on which a distance meter’s fixed error and its repeating error can both be found, and say how many lengths you would measure.</div>
+  <div class="chq"><span class="chid">14·meas2.7.3</span><span class="tagq">converse</span>Timing at half the peak makes the strength of a return drop out. Decide whether it also removes the error from a widening spot that straddles an edge, and say why.</div>
+  <div class="chq"><span class="chid">14·meas2.7.4</span><span class="tagq">edge</span>Say what a flicker-share reading gives when the distance is exactly a whole number of unit lengths, and what the two-window range gives when the two views already agree with no turn.</div>
+  <div class="chq"><span class="chid">14·meas2.7.5</span><span class="tagq">open</span>Light’s speed in air is known only as well as the air along the whole path is known. Say how a distance meter could measure the air along its own path instead of at its two ends.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r14meas.html">← 14·meas · how does a sensor turn the world into a signal?</a><a href="r14meas3.html">14·meas3 · how do you time something very short? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="15841e">The two-window instrument is a <b>coincidence rangefinder</b>, in a camera a <b>coupled rangefinder</b>; the base times the viewfinder’s enlargement is the <b>effective base length</b>. The laser spot sensor is a <b>laser triangulation sensor</b>. The flicker-share meter is an <b>electronic distance meter</b> (EDM) using the <b>phase shift</b> method; the flicker is the <b>modulation</b>, the unit length half the <b>modulation wavelength</b>, and the slower flickers resolve the <b>ambiguity</b>. The reflector is a <b>corner-cube retroreflector</b> or survey prism, and measuring without one is <b>reflectorless</b> measurement. The fixed error is the <b>additive constant</b> or <b>zero error</b>, including the <b>prism constant</b>; the error of rate the <b>scale error</b>; the air’s correction the <b>atmospheric correction</b> in <b>parts per million</b>; the repeating error the <b>cyclic error</b>; and the pillars an <b>EDM calibration baseline</b>. The tracker is a <b>laser tracker</b>, the ball a <b>spherically mounted retroreflector</b> (SMR), the band counter an <b>interferometer</b>, the second meter an <b>absolute distance meter</b> (ADM), the cup its <b>home</b> position, and the four-part sensor a <b>position-sensitive detector</b>. The scanner is a <b>terrestrial laser scanner</b> using <b>lidar</b>; the timing error with strength is <b>range walk</b>, cured by a <b>constant fraction discriminator</b>; the widening is <b>beam divergence</b>, the floating points <b>mixed pixels</b>, the several returns <b>multiple returns</b>, and joining scans <b>registration</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="cb5476">Erik Bergstrand built the Geodimeter, a distance meter using flickering light, in the late 1940s, and Trevor Wadley the Tellurometer, using microwaves, in 1957. Leitz put a coupled rangefinder in the Leica camera in 1932. The constant fraction discriminator was described by Gedcke and McDonald in 1967. Kam Lau and others built the first laser trackers in the 1980s. Laser scanners for buildings and sites came into general use from the late 1990s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

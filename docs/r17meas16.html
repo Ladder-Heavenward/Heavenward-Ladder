@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·meas16 · How Bright Is a Star?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17meas15.html">← 17·meas15 how do weather balloons and radars sound the sky?</a><a href="r17concl.html">next: 17·∎ conclusion →</a></p>
+  <div class="tags"><span class="tag vcls">astronomy</span><span class="tag meas">17·meas16 · measuring instruments</span></div>
+  <h1>How Bright Is a Star?</h1>
+  <p data-pid="4b3e69">How bright is a star? 17phys51 set up the magnitude, minus 2.5 times the log of a ratio of light, and 17phys61 read a star’s colour as a difference of two magnitudes. Neither said how the light is caught, counted and turned into a number that two observatories can agree on. This page counts a star’s light inside a ring and takes off the sky, opens the detectors, from the counting tube to the camera chip, and the filters that fix each band of colour, takes out the dimming of the air, ties the counts to standard stars and their colours, and then follows a star that changes, against its neighbours and through its period.</p>
+  <p class="gesture" data-pid="c149ea">A star’s magnitude starts as a count: light inside a ring, less the sky, per second, turned into minus 2.5 times its log. Clean the count of the detector’s zero, warmth and uneven pixels, take out the air by a straight line in the air mass, and tie it to standard stars with a small colour correction; for a star that changes, compare it with steady neighbours in the same picture, and fold its times by the trial period.</p>
+</header>
+
+<section class="class step" data-step="17meas161">
+  <h2 class="sthead"><span class="stno">17meas161</span>Counting a Star’s Light in a Ring, Less the Sky</h2>
+  <p data-pid="c2d965">Joy points her telescope’s camera at a star and takes a 30 second picture. The star is a small round blur a few pixels across. She draws a ring round it, 50 pixels inside, and adds up the counts there: 152 000. But the night sky glows too, and some of that sum is sky. In a wider band round the ring, with no stars in it, the sky gives 200 counts a pixel.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s star">
+152\,000 - 50 \times 200 = 142\,000 @@ star less sky
+\tfrac{142\,000}{30} \approx 4733 \text{ a second} @@ 
+\htmlClass{new}{m = -2.5 \log_{10} 4733 \approx -9.19} @@ the count magnitude
+  </pre>
+  <p data-pid="1efe6b">From here on, a star’s <i>count magnitude</i> is minus 2.5 times the log to base 10 of its counts a second, less sky: a magnitude on the instrument’s own scale, as 17phys51’s difference with an unknown star in place of the second. It becomes a true magnitude only once the zero of 17meas165 is added.</p>
+  <p data-pid="1be782">Light arrives in lumps (17phys6), and a count of N lumps scatters by about the square root of N from one picture to the next, taken here as measured. The magnitude changes by 2.5 over ln 10, about 1.086, times the share by which the light changes, by 17g4’s slope of a log. So a scatter of one part in a few hundred is a few thousandths of a magnitude.</p>
+  <pre class="lines" data-k="ember" data-label="this page: how sure the count is">
+dm = -\tfrac{2.5}{\ln 10}\,\tfrac{dF}{F} \approx -1.086\,\tfrac{dF}{F} @@ (17g4, 13k)
+\sqrt{152\,000} \approx 390,\ \ \tfrac{390}{142\,000} \approx \tfrac{1}{364} @@ star and sky both scatter
+\htmlClass{new}{\sigma_m \approx \tfrac{1.086}{364} \approx 0.003} @@ magnitudes
+  </pre>
+  <p data-pid="acac59">Ring technique: <b>add the counts in a ring round the star, take off the sky read in a band round it times the ring’s pixels, divide by the exposure and take minus 2.5 times the log; the magnitude’s scatter is about 1.086 over the ratio of the star’s count to its scatter, so a faint star on a bright sky is read worst, and a ring too small loses light while one too large adds sky.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas16.1.1</span><span class="ph understand">understand</span>How is a star’s light separated from the sky’s in a picture, and what sets how sure its magnitude is?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17meas162">
+  <h2 class="sthead"><span class="stno">17meas162</span>The Detector: From Counting Tube to Camera Chip</h2>
+  <p data-pid="ef97b4">Randy’s observatory still keeps an old photometer. Light from one star passes a small hole that shuts out its neighbours and falls on a tube. Each lump of light that strikes its coated window knocks out an electron (17phys6), and a chain of plates inside, each at a higher voltage, multiplies that one electron about a million times into a pulse that is counted. From here on, this is a <i>counting tube</i>.</p>
+  <p data-pid="77d085">After each pulse the counter is blind for a moment, about 20 billionths of a second, so at high rates it misses some. The share missed is the rate read times the blind time, and the true rate is the rate read over one less that share.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a bright star, 20 ns blind">
+n_{\text{true}} = \tfrac{n}{1 - n\,\delta} @@ δ the blind time
+\tfrac{10^6}{1 - 10^6 \times 2 \times 10^{-8}} = \tfrac{10^6}{0.98} @@ 
+\htmlClass{new}{\approx 1.02 \times 10^6 \text{ a second}} @@ 2% were missed
+  </pre>
+  <p data-pid="6fb396">Joy’s camera chip is a grid of a million or more pixels, each a small well that collects the electrons its light knocks free, read out as counts at the end of the picture. Three pictures clean every star picture. A picture of no time at all gives the zero each pixel reads anyway. A long picture with the shutter shut gives the counts warmth makes, so the chip is cooled far below freezing. A picture of an evenly lit screen or the twilight sky shows how much more or less each pixel collects than the rest.</p>
+  <pre class="lines" data-k="ember" data-label="this page: cleaning one pixel">
+\text{clean} = \tfrac{\text{raw} - \text{zero} - \text{warmth}}{\text{even-light share}} @@ 
+\tfrac{1500 - 300 - 20}{0.98} \approx 1204 @@ a pixel 2% slow
+  </pre>
+  <p data-pid="e2bf25">A well holds only so many electrons. Near its top the count stops growing in step with the light, so the brightest star in the picture must be kept well below that, or given a shorter picture. Dust on the filter casts faint doughnut shadows that the even-light picture takes out, but only if nothing has moved between the two.</p>
+  <p data-pid="66136f">Detector technique: <b>a counting tube counts each lump of light as a pulse and is corrected for the share it misses while blind; a camera chip collects electrons in every pixel and is cleaned by taking off a zero picture and a warmth picture and dividing by an even-light picture; keep every star well below where its count stops growing in step with the light.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas16.2.1</span><span class="ph understand">understand</span>How do a counting tube and a camera chip turn starlight into counts, and what must be taken out of each before the counts can be used?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17meas163">
+  <h2 class="sthead"><span class="stno">17meas163</span>Filters and the Band They Pass</h2>
+  <p data-pid="f8b9a9">In front of Joy’s camera turns a wheel of filters: glass, or glass coated in thin layers, each passing one band of colour. Her V filter passes yellow-green light, centred near 550 billionths of a metre and about 90 wide; her B filter passes blue, centred near 440. A magnitude through one filter is written by its letter.</p>
+  <p data-pid="2d9cee">The light counted is not set by the filter alone. It is the star’s light at each wavelength times every share that light keeps on its way: through the air, off the mirrors, through the filter, and into the detector, whose sensitivity changes with wavelength too.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>what the light passes</th><th>what it keeps</th></tr>
+    <tr><th>the air</th><td>less in the blue, more low in the sky</td></tr>
+    <tr><th>mirrors and lenses</th><td>a share that ages as coatings tarnish</td></tr>
+    <tr><th>the filter</th><td>its band, with sloping edges</td></tr>
+    <tr><th>the detector</th><td>its own share at each wavelength</td></tr>
+    <tr><th>all together</th><td>the band the instrument really sees</td></tr>
+  </table></div>
+  <p data-pid="539dac">So two observatories, each with a V filter, see slightly different bands. For a star whose light is even across the band they agree; for a very red or very blue star, one band reaches further into the light the star has more of, and the two disagree by a few hundredths of a magnitude. That is why a standard band is defined by its original instruments and a list of stars measured with them, and every other instrument is tied to the list, as 17meas165 does.</p>
+  <p data-pid="92a7c5">Filter technique: <b>a filter passes one band of colour, but the band an instrument really sees is the product of the air’s, the optics’, the filter’s and the detector’s shares at each wavelength; instruments with the same named filter differ most for very red and very blue stars, so each is tied to a standard list of stars.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas16.3.1</span><span class="ph understand">understand</span>What sets the band of colour an instrument actually measures through a filter, and why do two instruments with the same named filter disagree for very red or blue stars?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17meas164">
+  <h2 class="sthead"><span class="stno">17meas164</span>Taking Out the Air</h2>
+  <p data-pid="3d3495">Through a night, Claire measures the same star again and again as it climbs and sinks. Low in the sky it looks fainter, because its light crosses more air. From here on, the <i>air mass</i> is the length of air the light crosses, as a share of the length straight up: 1 overhead, 2 when the star stands 30 degrees above the horizon, read from a table here; the reason waits for rung 21’s sine.</p>
+  <p data-pid="d98ba7">Each stretch of air takes the same share of the light, so the light left is a dying exponential in the air mass (17j), and its magnitude, a log, is a straight line in the air mass. The line’s slope is the <i>dimming per air mass</i>; where it reaches air mass zero is the magnitude above the air.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s star through V">
+F = F_0\,e^{-\tau X} \Rightarrow m = m_0 + 1.086\,\tau X @@ a log of an exponential
+X = 1.1:\ -9.020,\ \ X = 2.0:\ -8.885 @@ count magnitudes
+k = \tfrac{-8.885 + 9.020}{2.0 - 1.1} = 0.15 @@ per air mass
+\htmlClass{new}{m_0 = -9.020 - 0.15 \times 1.1 = -9.185} @@ above the air
+  </pre>
+  <p data-pid="c6e352">Blue light is dimmed more than yellow, so the dimming through B is larger than through V and a star looks redder low down. The slope changes from night to night with dust and haze, so it is measured each night, from a few stars followed over a wide range of air mass, and a night whose points do not lie on a line, because thin cloud passed, is not used for this.</p>
+  <p data-pid="7c5fe8">Air-line technique: <b>the light left after the air is a dying exponential in the air mass, so the magnitude is a straight line in it; follow stars from high to low each night, fit the line, and read the magnitude above the air where it meets air mass zero; the slope is larger in the blue, and a night whose points scatter off the line is cloudy and unfit for it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas16.4.1</span><span class="ph understand">understand</span>Why is a star’s magnitude a straight line in the air mass, and how is that line used to find its magnitude above the air?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17meas165">
+  <h2 class="sthead"><span class="stno">17meas165</span>Tied to Standard Stars, With a Colour Correction</h2>
+  <p data-pid="182fb0">Claire’s above-air magnitudes are still on her instrument’s scale. On the same night she measures a set of standard stars, near the sky’s equator so every observatory can reach them, whose V and B − V were measured once with great care. Each gives the difference between the standard V and her count magnitude above the air.</p>
+  <p data-pid="9b28c3">If her band matched the standard exactly, that difference would be the same for every star: the zero. It drifts a little with the star’s colour, because her band is not quite the standard one (17meas163). So she fits it as a zero plus a small colour share times B − V, solving for two unknowns as 5g8 did, or fitting a line through many stars.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two standard stars">
+B - V = 0.20:\ \ 10.00 - (-8.10) = 18.10 @@ V less count magnitude
+B - V = 1.20:\ \ 11.00 - (-7.07) = 18.07 @@ 
+\varepsilon = \tfrac{18.07 - 18.10}{1.00} = -0.03 @@ colour share
+\htmlClass{new}{Z = 18.10 + 0.03 \times 0.20 = 18.106} @@ the zero
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s star, B − V = 0.65">
+V = -9.185 + 18.106 - 0.03 \times 0.65 @@ 
+\htmlClass{new}{V \approx 8.90} @@ 
+  </pre>
+  <p data-pid="db01dd">The colour itself is tied the same way: her count B less count V, above the air, is fitted to the standard B − V as a zero plus a factor near 1 times her colour. That turns 17phys61’s colour number from a difference on her instrument into one any observatory can use. From here on, the zero and the colour share are a night’s <i>tie</i>.</p>
+  <p data-pid="a19950">Standard-star technique: <b>measure standard stars of known magnitude and colour through the same air line, fit the standard magnitude less the count magnitude as a zero plus a colour share times the colour, and add both to every star; fit the colour itself the same way; stars bluer or redder than every standard lie outside the fit and are not trusted.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas16.5.1</span><span class="ph understand">understand</span>How do standard stars turn an instrument’s count magnitudes into magnitudes that every observatory shares, and why is a colour share needed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17meas166">
+  <h2 class="sthead"><span class="stno">17meas166</span>A Star Compared With Its Neighbours</h2>
+  <p data-pid="86770f">Long before cameras, Randy’s club estimated changing stars by eye. He picks two steady stars of known magnitude, one a little brighter than the changing star and one a little fainter, and judges where it falls between them: a third of the way from the brighter, say. The estimate is good to about a tenth of a magnitude.</p>
+  <p data-pid="49469b">Terry does the same with a camera. In each picture he measures the changing star and a steady neighbour in the same field, and takes their difference. Both lights crossed the same air at the same moment, through the same thin cloud, so the air and the cloud take the same share of each and cancel in the ratio.</p>
+  <pre class="lines" data-k="ember" data-label="this page: differences cancel the air">
+m_t - m_c = -2.5 \log_{10} \tfrac{a F_t}{a F_c} @@ a the share the air leaves
+\htmlClass{new}{= -2.5 \log_{10} \tfrac{F_t}{F_c}} @@ a cancels
+  </pre>
+  <p data-pid="bfb37f">From here on, the steady neighbour is the <i>comparison star</i>, and a second steady neighbour is the <i>check star</i>. The check star less the comparison star should stay level all night; if it wanders, one of them is changing, or one sits on a bad pixel. Choose comparison stars close in colour to the target, since air dims blue more and a large colour difference leaves a small trend with air mass, and close in brightness, so both are read equally well.</p>
+  <p data-pid="dac415">Neighbour technique: <b>read a changing star as its difference from a steady comparison star in the same picture, so that air, thin cloud and the instrument’s drift cancel; watch a check star against the comparison to prove it steady, and choose neighbours close in colour and brightness to the target.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas16.6.1</span><span class="ph understand">understand</span>Why does comparing a changing star with a neighbour in the same picture cancel the air and thin cloud, and what does the check star prove?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17meas167">
+  <h2 class="sthead"><span class="stno">17meas167</span>A Light Curve, Folded by Its Period</h2>
+  <p data-pid="a0d089">Terry follows the star Algol, which dims by more than a magnitude for a few hours every few days and is otherwise steady: a second, fainter star passes in front of the bright one. From here on, a star’s <i>light curve</i> is its magnitude difference drawn against time.</p>
+  <p data-pid="3eb189">First, each time is corrected to when the light would have reached the Sun. The Earth swings round the Sun, so over a year the light reaches it up to about 8.3 minutes early or late, and over a season the eclipses would seem to drift. The correction comes from the star’s direction and the Earth’s place on each date.</p>
+  <p data-pid="775eaf">Second, the period. For a trial period P, each time t is given its <i>phase</i>, the part after the whole number of (t − t₀)/P. Drawn against phase, all the nights fall on one tidy curve only when P is right; a P slightly wrong smears them. Terry tries many P and keeps the one with the least scatter between neighbouring points.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one time folded, P = 2.8673 days">
+\tfrac{t - t_0}{P} = \tfrac{20.10}{2.8673} \approx 7.010 @@ 
+\htmlClass{new}{\text{phase} \approx 0.010} @@ just after the eclipse
+  </pre>
+  <p data-pid="2f371b">Third, a watch on the period. Each eclipse is predicted at t₀ plus a whole number of periods; the time seen less the time predicted, drawn against the count of periods, is level if the period holds, a slope if the period was slightly wrong, and a curve if it is slowly changing.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the hundredth eclipse">
+C = t_0 + 100 \times 2.8673 = t_0 + 286.73 @@ predicted
+O - C = +0.02 \text{ days} \approx 29 \text{ min} @@ seen less predicted
+\htmlClass{new}{P \approx 2.8673 + \tfrac{0.02}{100} = 2.8675} @@ if the slope is steady
+  </pre>
+  <p data-pid="e7d6e9">Light-curve technique: <b>correct each time to when the light would reach the Sun, give each a phase for a trial period and keep the period that folds the nights into the tidiest curve, then watch the times of minimum seen less predicted, whose slope corrects the period and whose bend shows it changing.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas16.7.1</span><span class="ph understand">understand</span>How is a changing star’s period found from scattered nights of measurement, and how is a slowly changing period noticed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17meas168">
+  <h2 class="sthead"><span class="stno">17meas168</span>Moves to Watch Out For</h2>
+  <p data-pid="5ad5df">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{sum the ring and take the log}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; take off the sky inside the ring first, then divide by the exposure (17meas161)
+\text{camera counts used straight}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; take off the zero and warmth pictures and divide by the even-light picture first (17meas162)
+\text{the same V filter, so the same V}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the band seen is the product of air, optics, filter and detector (17meas163)
+\text{one dimming per air mass for every night}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; dust and haze change it; fit the air line each night (17meas164)
+\text{tie a very red star to blue standards}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; outside the standards’ colours the colour share is not known (17meas165)
+\text{a comparison star of any colour}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; a large colour difference leaves a trend with air mass (17meas166)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·meas16.8.1</span><span class="ph understand">understand</span>Which move above uses camera counts before the detector’s own effects are taken out, and which footing lists them?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·meas16.9.1</span><span class="tagq">do</span>Measure a star in a picture: choose a ring and a sky band, take off the sky, find the count magnitude and how sure it is, and say how the answer would change with a smaller ring.</div>
+  <div class="chq"><span class="chid">17·meas16.9.2</span><span class="tagq">make</span>Plan a night of photometry: the cleaning pictures, the standard stars, which stars you would follow to fit the air line, and how you would check the night was clear.</div>
+  <div class="chq"><span class="chid">17·meas16.9.3</span><span class="tagq">converse</span>A steady star gives a level line against its comparison star. Say whether a level line proves both stars steady, and what the check star adds.</div>
+  <div class="chq"><span class="chid">17·meas16.9.4</span><span class="tagq">edge</span>Say what a star’s count magnitude is when its ring holds no more than the sky, what the air line gives on a night of changing haze, and what folding does when the trial period is half the true one.</div>
+  <div class="chq"><span class="chid">17·meas16.9.5</span><span class="tagq">open</span>Standard bands differ slightly from one instrument to the next, and every tie leaves a little behind. Say how you would make magnitudes from many observatories over many years agree to a thousandth, and what you think would be left.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17meas15.html">← 17·meas15 · how do weather balloons and radars sound the sky?</a><a href="r17concl.html">17·∎ · conclusion →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="51afb3">Counting light in a ring is <b>aperture photometry</b>, the band round it the <b>sky annulus</b>, the count magnitude the <b>instrumental magnitude</b>, and the scatter of a count of lumps <b>shot noise</b> or <b>Poisson noise</b>, its ratio the <b>signal-to-noise ratio</b>. The counting tube is a <b>photomultiplier tube</b> in a <b>photoelectric photometer</b>, its chain of plates the <b>dynodes</b>, counting its pulses <b>photon counting</b>, and its blind time <b>dead time</b>. The camera chip is a <b>CCD</b> (charge-coupled device) or a CMOS sensor, its well the <b>full well</b>, and the three cleaning pictures the <b>bias frame</b>, the <b>dark frame</b> and the <b>flat field</b>; the doughnuts are dust shadows, and the count that stops growing in step <b>non-linearity</b> and <b>saturation</b>. The filters belong to <b>photometric systems</b>, the best known the <b>UBV</b> or <b>Johnson system</b> and its extensions <b>UBVRI</b> (Johnson-Cousins); the band seen is the <b>system response</b> or <b>passband</b>. The air mass is the <b>airmass</b>, the dimming <b>atmospheric extinction</b>, its slope the <b>extinction coefficient</b>, and the air line the <b>Bouguer line</b> or <b>Bouguer-Langley method</b>. The standard stars are <b>photometric standards</b> such as <b>Landolt standard fields</b>; the tie is a <b>transformation</b> with a <b>zero point</b> and a <b>colour term</b>, and the colour a <b>colour index</b>. Comparing with neighbours is <b>differential photometry</b> with a <b>comparison star</b> and <b>check star</b>; eye estimates are <b>visual estimation</b> by the <b>fractional</b> or <b>step method</b>. A changing star is a <b>variable star</b>, Algol an <b>eclipsing binary</b>; times corrected to the Sun are <b>heliocentric Julian dates</b> (or barycentric), folding is <b>phase folding</b>, choosing the tidiest fold <b>phase dispersion minimisation</b>, and the seen less predicted plot an <b>O − C diagram</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="ad0fe9">Hipparchus sorted the stars into six classes in the 100s BCE, and Norman Pogson fixed five magnitudes as a factor of 100 in 1856. Pierre Bouguer measured the dimming of light through air in 1729. Friedrich Argelander set out the step method for eye estimates in the 1840s. Joel Stebbins measured stars with light-sensitive cells from about 1907, and photomultiplier photometers came into use in the 1940s. Harold Johnson and William Morgan defined the UBV system in 1953, and Arlo Landolt published standard star fields from 1973. Willard Boyle and George Smith invented the CCD in 1969, and it took over astronomy from the 1980s. John Goodricke found Algol’s period in 1782 and 1783. Robert Stellingwerf published the tidiest-fold method in 1978.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>10·meas · How Sure Is a Reading?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r10stat3.html">← 10·stat3 how do you get more from the same sample?</a><a href="r10concl.html">next: 10·∎ conclusion →</a></p>
+  <div class="tags"><span class="tag vcls">foundations of measurement</span><span class="tag meas">10·meas · measuring instruments</span></div>
+  <h1>How Sure Is a Reading?</h1>
+  <p data-pid="e4a006">How sure is a reading? 8phys4 kept only the figures that were measured, 8meas3 added tolerances worst case, 8·meas’s guard band (8meas4) took a tool’s error off before trusting a reading, and 8meas45 read a certificate’s stated doubt. But where does a doubt come from, and how are several of them put together? This page reads a micrometer down to its last division, tells a reading’s scatter from its lean, sets the last digit a reading may carry, finds the spread hidden in a rounded reading as a limit, adds unrelated doubts by their squares into a budget, and tests a whole measuring system, people included, against the tolerance it serves.</p>
+  <p class="gesture" data-pid="fbd932">Ask three questions of every reading: how finely can it be read, how far does it scatter when repeated, and how far does it lean from the truth. Give each cause of doubt a spread, add the spreads by the rule their relation allows, and let the largest one tell you what to improve.</p>
+</header>
+
+<section class="class step" data-step="10meas1">
+  <h2 class="sthead"><span class="stno">10meas1</span>Reading a Micrometer to Its Last Division</h2>
+  <p data-pid="8663df">Jean measures a pin with a micrometer. A screw of pitch 0.5 mm carries a spindle toward a fixed anvil, so one turn closes the gap by half a millimetre. The sleeve carries a line marked in millimetres above and half millimetres below; the thimble that turns the screw is ruled in 50 divisions round its edge. A ratchet on the end slips at a set force, so each reading is taken at the same squeeze.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one reading">
+\tfrac{0.5}{50} = 0.01\ \text{mm} @@ one thimble division
+\text{sleeve: } 7.5 @@ last half millimetre showing
+\text{thimble: } 22 \cdot 0.01 = 0.22 @@ 
+\htmlClass{new}{7.5 + 0.22 = 7.72\ \text{mm}} @@ 
+  </pre>
+  <p data-pid="a861ee">A vernier of ten lines on the sleeve splits each thimble division into tenths, and a digital micrometer shows the same thousandths on a display. From here on, an instrument’s <i>resolution</i> is the smallest change its scale or display can show: 0.01 mm for Jean’s plain micrometer, 0.001 mm with the vernier.</p>
+  <p data-pid="bd5a25">A fine resolution is not a right reading. Dirt or a worn face on the anvil, an error in the screw’s pitch (checked at 8meas45’s odd sizes), the warmth of a hand on the frame, and a squeeze past the ratchet all move the reading by more than a division. So the zero is checked with the faces closed and clean, or on a setting rod for larger sizes, and the frame is held by its insulated pads.</p>
+  <p data-pid="be291c">Resolution technique: <b>an instrument’s resolution is the smallest change its scale or display can show, set by how its smallest reading is divided, such as a screw’s pitch over the thimble’s divisions; no reading is finer than its resolution, and the resolution alone says nothing about whether the reading is right.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">10·meas.1.1</span><span class="ph understand">understand</span>What sets an instrument’s resolution, and why does a fine resolution not make a reading right?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="10meas2">
+  <h2 class="sthead"><span class="stno">10meas2</span>Scatter and Lean</h2>
+  <p data-pid="be4b11">Mike measures a 10.000 mm gauge block, whose certificate doubt is far below a micrometre, ten times with a vernier micrometer, lifting it off and setting it again each time. He writes each reading as micrometres above 10.000 mm.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>readings, μm above 10.000 mm</th></tr>
+    <tr><td>2, 3, 2, 1, 3, 2, 2, 4, 2, 3</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: mean and spread">
+\bar{x} = \tfrac{24}{10} = 2.4\ \mu\text{m} @@ the mean
+\textstyle\sum (x_i - \bar{x})^2 = 6.4 @@ 
+\sigma = \sqrt{0.64} = 0.8\ \mu\text{m} @@ the spread (8stat1)
+\htmlClass{new}{\text{lean } = 2.4 - 0 = 2.4\ \mu\text{m}} @@ mean less true
+  </pre>
+  <p data-pid="b4127d">From here on, an instrument’s <i>repeatability</i> is the spread of repeated readings of one thing, by one person, with one instrument, over a short time; its <i>lean</i> is the mean of such readings less the true value; and its <i>accuracy</i> is how close a single reading comes to the true value, with scatter and lean together.</p>
+  <p data-pid="1a8736">More readings pin the mean down better, because scatter either way partly cancels. But the lean does not cancel: the mean of a thousand of Mike’s readings would still sit about 2.4 μm high. A lean is found only by measuring something whose true value is known, such as the block, and then it is taken off as a correction (8meas45).</p>
+  <p data-pid="907700">Scatter-and-lean technique: <b>repeat a reading of a thing of known size; the spread of the repeats is the repeatability, and their mean less the true size is the lean; averaging shrinks the scatter’s part of the doubt but not the lean, which only a known standard can show and a correction can remove.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">10·meas.2.1</span><span class="ph understand">understand</span>What is the difference between how far a reading scatters and how far it leans, and why can averaging remove one but not the other?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="10meas3">
+  <h2 class="sthead"><span class="stno">10meas3</span>The Last Digit a Reading May Carry</h2>
+  <p data-pid="fe40ed">Evita reads a battery on a digital meter whose display runs up to 1999. On its 20 V range it shows 9.47. The maker’s sheet gives the meter’s doubt as half a percent of the reading plus two counts, where a count is one step of the last digit on the range in use.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one battery, two ranges">
+\text{20 V range: } 0.005 \cdot 9.47 + 2 \cdot 0.01 @@ a count is 0.01 V
+= 0.047 + 0.02 \approx 0.067\ \text{V} @@ 
+\to\ 9.47 \pm 0.07\ \text{V} @@ rounded up
+\text{200 V range: } 0.005 \cdot 9.5 + 2 \cdot 0.1 @@ a count is 0.1 V
+\htmlClass{new}{\approx 0.25\ \text{V}\ \to\ 9.5 \pm 0.3\ \text{V}} @@ a coarser last digit
+  </pre>
+  <p data-pid="b33023">8phys4 kept the figures a measurement earned. With a stated doubt the rule is sharper. The doubt is written to one significant figure, or two when the first is a 1 or 2, and rounded up, never down. The reading is then rounded to the same decimal place as the doubt. Writing 9.4736 ± 0.07 claims figures nobody measured; writing 9 ± 0.07 throws measured ones away.</p>
+  <p data-pid="dfe748">An analogue scale is read the same way. On a dial gauge ruled in hundredths of a millimetre, a careful reader can place the needle to about a fifth of a division, and writes that last estimated figure, no more.</p>
+  <p data-pid="1b12f5">Last-digit technique: <b>a reading carries digits down to the decimal place its doubt reaches and no further: state the doubt to one or two significant figures, rounded up, and round the reading to the same place; a digital meter’s doubt is a share of the reading plus a number of counts of its last digit, so the range in use sets the last digit as well as the doubt.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">10·meas.3.1</span><span class="ph understand">understand</span>How does a stated doubt decide how many digits a reading may carry, and why does a digital meter’s range change its doubt?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="10meas4">
+  <h2 class="sthead"><span class="stno">10meas4</span>The Spread Hidden in a Rounding</h2>
+  <p data-pid="d0a8cd">Jean’s plain micrometer shows 7.72 mm. The true size could be anywhere from 7.715 to 7.725 mm, and nothing favours one place over another. What spread should that rounding count as in a budget? Not half a step: that is the farthest the error can go, not its spread.</p>
+  <p data-pid="44d2cc">Take the step as one unit and split it into n equal cells, n even, with one value at the middle of each. Their mean is 0, by the even placing either way. 5math32’s sum of squares counts the rest.</p>
+  <pre class="lines" data-k="ember" data-label="this page: n even values across one step">
+\pm\tfrac{1}{2n},\ \pm\tfrac{3}{2n},\ \dots,\ \pm\tfrac{n - 1}{2n} @@ the cell middles
+\sigma^2 = \tfrac{n^2 - 1}{12\,n^2} = \tfrac{1}{12} - \tfrac{1}{12\,n^2} @@ mean of the squares
+n = 10:\ \sigma^2 = 0.0825,\ \sigma = 0.287 @@ 
+\htmlClass{new}{\lim_{n \to \infty} \sigma^2 = \tfrac{1}{12}} @@ the limit (10c5, 10f5)
+\htmlClass{new}{\sigma = \tfrac{1}{\sqrt{12}} \approx 0.29 \text{ of a step}} @@ 
+  </pre>
+  <p data-pid="3ef2c6">From here on, an <i>even band</i> is a range inside which an error is equally likely to be anywhere. The same limit gives any even band its spread: a band of width w has spread w over the square root of twelve, so a band of ± a, of width 2a, has spread a over the square root of three. Jean’s step of 0.01 mm counts as 2.9 μm; a maker’s “within ± 2 μm” with nothing more said counts as 1.15 μm.</p>
+  <p data-pid="f9f96b">Rounding-spread technique: <b>an error spread evenly across a band of width w has spread w over the square root of twelve, the limit of the spread of ever finer even lists across the band; so a reading rounded to a step d hides a spread of about 0.29 d, and a bare “within ± a” counts as a over the square root of three.</b> Rung 15’s areas reach the same twelfth directly.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">10·meas.4.1</span><span class="ph understand">understand</span>Why is the spread hidden in a rounded reading smaller than half the step, and how is it found as a limit?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="10meas5">
+  <h2 class="sthead"><span class="stno">10meas5</span>A Budget Added by Squares</h2>
+  <p data-pid="68f15e">Two unrelated errors u and v ride on every reading. Over many readings, with each error’s mean taken as zero, the square of their sum spreads out as follows, and unrelated means 8stat4’s r is zero, so the middle term vanishes.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why unrelated spreads add by squares">
+\textstyle\sum (u_i + v_i)^2 @@ 
+= \textstyle\sum u_i^2 + 2\sum u_i v_i + \sum v_i^2 @@ squaring out
+\textstyle\sum u_i v_i = 0 @@ unrelated: r = 0 (8stat4)
+\htmlClass{new}{\sigma^2 = \sigma_u^2 + \sigma_v^2} @@ divide by n
+  </pre>
+  <p data-pid="677e48">Mike now measures a 25 mm steel shaft with his vernier micrometer. He lists every cause that can move the reading and turns each into a spread, in micrometres. From here on, an <i>error budget</i> is such a list, with each cause’s spread and its square, and their total.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>cause</th><th>found from</th><th>spread, μm</th><th>square</th></tr>
+    <tr><th>certificate</th><td>1.4 over its factor 2 (8meas45)</td><td>0.70</td><td>0.49</td></tr>
+    <tr><th>resolution</th><td>1 μm step over √12</td><td>0.29</td><td>0.08</td></tr>
+    <tr><th>repeatability</th><td>Mike’s repeats (10meas2)</td><td>0.80</td><td>0.64</td></tr>
+    <tr><th>temperature</th><td>up to 2 degrees, ± 0.58, over √3</td><td>0.33</td><td>0.11</td></tr>
+    <tr><th>total</th><td>square root of the sum</td><td>1.15</td><td>1.32</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: the stated doubt">
+\sqrt{1.32} \approx 1.15\ \mu\text{m} @@ added by squares
+0.70 + 0.29 + 0.80 + 0.33 = 2.12 @@ added straight
+\htmlClass{new}{2 \cdot 1.15 = 2.3\ \mu\text{m}} @@ stated, factor two
+  </pre>
+  <p data-pid="1e02a7">Squares favour the big terms. Halving the repeatability term alone, by a firmer stand, would cut the total to about 0.9 μm; halving the resolution term would change it by a few hundredths. Causes that move together, such as two readings taken on one leaning instrument, are related, and are added straight, worst case, as 8meas3 added tolerances.</p>
+  <p data-pid="7d8f41">Error-budget technique: <b>list every cause that can move a reading and give each a spread: a certificate’s doubt over its factor, a step over the square root of twelve, a band of ± a over the square root of three, a spread of repeats as it stands; add the squares of unrelated spreads, take the square root, and state twice it; add related ones straight; and improve the largest term first.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">10·meas.5.1</span><span class="ph understand">understand</span>Why do unrelated spreads add by their squares rather than straight, and why does the largest term decide where to improve?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="10meas6">
+  <h2 class="sthead"><span class="stno">10meas6</span>Several People, Several Parts, Several Times</h2>
+  <p data-pid="ba043c">Joy, Randy and Terry all check shafts drawn 25 mm ± 10 μm, with the same model of micrometer. Before the readings are trusted, the shop runs a study: ten shafts chosen to span the sizes the lathe makes, each measured twice by each person, in an order shuffled and hidden from them so nobody remembers a last reading.</p>
+  <p data-pid="ef32a5">From the readings come two spreads. Within each person’s pairs on the same shaft, the gaps show the instrument’s repeatability. Between the three people’s means over all shafts, the gaps show how differently they work. From here on, a system’s <i>reproducibility</i> is the spread between people, or setups, measuring the same things. The people’s means carry a little of the repeatability too, and the full method takes that share off.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the study’s summary">
+\text{repeatability: } 0.4\ \mu\text{m} @@ within each person
+\text{reproducibility: } 0.3\ \mu\text{m} @@ between people
+\sqrt{0.4^2 + 0.3^2} = 0.5\ \mu\text{m} @@ unrelated (10meas5)
+\htmlClass{new}{\tfrac{6 \cdot 0.5}{20} = 15\%} @@ of the tolerance band
+  </pre>
+  <p data-pid="ab06ae">The system’s spread is judged against the tolerance band, here 20 μm wide, using six spreads, which hold nearly all readings of a bell-shaped scatter. Under a tenth, the system is good; between a tenth and three tenths, it may serve, depending on the part; over three tenths, it is not fit. Which spread is larger says what to fix: a large repeatability points at the instrument or how the part is held; a large reproducibility points at how people use it, such as squeezing past the ratchet, and is cured by a common method or a fixture.</p>
+  <p data-pid="49f5e8">Repeat-and-reproduce technique: <b>to judge a measuring system, have several people measure the same parts, spanning the real range, several times each in a hidden order; the spread within each person’s repeats is the repeatability, the spread between people is the reproducibility, and their squares add to the system’s own spread; six of that spread as a share of the tolerance band judges the system, and the larger of the two says what to fix.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">10·meas.6.1</span><span class="ph understand">understand</span>How does a study of several people measuring several parts several times split a system’s spread into two parts, and what does each part point at?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="10meas7">
+  <h2 class="sthead"><span class="stno">10meas7</span>Moves to Watch Out For</h2>
+  <p data-pid="f72dfb">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{it shows thousandths, so it is good to them}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; resolution is only the step shown; rightness needs a check (10meas1)
+\text{average enough readings to remove the lean}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; averaging shrinks scatter, never the lean; only a known standard shows it (10meas2)
+\text{keep every digit the display gives}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the reading stops at the place its doubt reaches (10meas3)
+\text{a rounding counts as half a step}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; half a step is the farthest; the spread is a step over the root of twelve (10meas4)
+\text{add all the doubts straight}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; safe, but too large for unrelated causes; add their squares (10meas5)
+\text{one person checked it twice, so it is fit}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; reproducibility needs several people on several parts (10meas6)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">10·meas.7.1</span><span class="ph understand">understand</span>Which move above expects averaging to cure a lean, and what does a lean need instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">10·meas.8.1</span><span class="tagq">do</span>Measure one object ten times with any instrument you can use, lifting and setting it each time, and find the repeatability; then find what, if anything, you could measure with it whose true size you know.</div>
+  <div class="chq"><span class="chid">10·meas.8.2</span><span class="tagq">make</span>Make an error budget for a measurement you can make: list every cause, give each a spread with its reason, add them, and say which single change would shrink the total most.</div>
+  <div class="chq"><span class="chid">10·meas.8.3</span><span class="tagq">converse</span>Unrelated errors add by their squares. Decide whether errors whose spreads add by their squares in one set of readings must be unrelated, and give a reason.</div>
+  <div class="chq"><span class="chid">10·meas.8.4</span><span class="tagq">edge</span>Say what repeated readings show when the instrument’s resolution is coarser than its scatter, so that every repeat shows the same figure, and what that does to the repeatability term of a budget.</div>
+  <div class="chq"><span class="chid">10·meas.8.5</span><span class="tagq">open</span>A budget gives each cause a spread and assumes the causes found are all the causes. Say how a laboratory could ever learn that its budget has left a cause out, and what kind of comparison would show it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r10stat3.html">← 10·stat3 · how do you get more from the same sample?</a><a href="r10concl.html">10·∎ · conclusion →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="0a9b83">The micrometer’s parts are the <b>frame</b>, <b>anvil</b>, <b>spindle</b>, <b>sleeve</b> (or barrel), <b>thimble</b>, <b>ratchet stop</b> and <b>lock nut</b>; the extra scale is a <b>vernier scale</b>, and the rod a <b>setting standard</b>. Resolution is <b>resolution</b> or <b>readability</b>; scatter on repeating is <b>repeatability</b>, the lean is <b>bias</b> or <b>systematic error</b>, scatter is <b>random error</b>, and accuracy and <b>precision</b> together are <b>trueness</b> and precision. A digital meter running to 1999 is a <b>3½-digit</b> display of 2000 <b>counts</b>, its doubt stated as <b>± (% of reading + counts)</b>; the reading’s last place follows the <b>significant figures</b> of the <b>uncertainty</b>. The even band is a <b>uniform</b> or <b>rectangular distribution</b>, and its spread the <b>standard uncertainty</b> d over √12; a doubt found from repeats is <b>Type A</b> and one found otherwise <b>Type B</b>. Adding by squares is <b>root-sum-square</b> combination, giving the <b>combined standard uncertainty</b>; the list is an <b>uncertainty budget</b> or error budget; related causes are <b>correlated</b>. The study is a <b>gauge repeatability and reproducibility</b> study, <b>gauge R&amp;R</b>, part of <b>measurement system analysis</b>; repeatability is <b>equipment variation</b> (EV), reproducibility <b>appraiser variation</b> (AV), the spread of the shafts <b>part variation</b>, and the share of the band <b>%GRR</b> against tolerance, computed by the <b>average and range method</b> with tabled factors, or by <b>analysis of variance</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="4aa4ab">Jean Laurent Palmer patented a hand micrometer in France in 1848, and Brown and Sharpe in the United States made it a common shop tool from 1867. Pierre Vernier described his scale in 1631. Carl Friedrich Gauss used the root of the summed squares for combining errors early in the nineteenth century. The International Organization for Standardization’s guide to uncertainty in measurement of 1993 set the present rules for budgets, Type A and Type B. Gauge repeatability and reproducibility studies, with the ten and thirty percent limits, were set out by the Automotive Industry Action Group’s measurement system analysis manual in the early 1990s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12·meas3 · How Does a Load Cell Weigh a Truck or a Grain?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r12meas2.html">← 12·meas2 how do you know a surface is level?</a><a href="r12meas4.html">next: 12·meas4 how do you measure a force or a twist? →</a></p>
+  <div class="tags"><span class="tag vcls">mass and weight</span><span class="tag meas">12·meas3 · measuring instruments</span></div>
+  <h1>How Does a Load Cell Weigh a Truck or a Grain?</h1>
+  <p data-pid="723371">How does a load cell weigh a truck or a grain? Rung 5’s 5·meas3 weighed with beams, poises and springs read by eye. Most weighing now ends in a voltage: a steel body bends a little under the load, and gauges glued to it change their resistance. This page builds that load cell and its bridge, sets several cells under one lorry deck, holds a laboratory pan still with a coil and reads the current, weighs packs as they run past on a belt, and grades the known masses every scale is checked against. Each reading is a line through known points, run backwards (9e, 9d), as 9phys35 checked a gauge.</p>
+  <p class="gesture" data-pid="03cef8">Find what bends, what turns the bend into a voltage, and what cancels on the way: warmth, the supply, the leads, the drift. Then find the known mass the scale was last set against, and the mass that one was set against.</p>
+</header>
+
+<section class="class step" data-step="12meas31">
+  <h2 class="sthead"><span class="stno">12meas31</span>Gauges in a Bridge</h2>
+  <p data-pid="5b9e8f">Terry’s mill weighs grain in a hopper hung from a steel block shaped like an S. Its middle is cut thin, so the load bends it a little. On the thin part sit four stretch gauges: each a zigzag of metal foil on a plastic backing, glued down. Where the steel stretches, a gauge is pulled longer and thinner and its resistance rises; where it squeezes, the resistance falls. From here on, a <i>load cell</i> is such a steel body with its gauges, and a gauge’s <i>stretch</i> is the change in its length over its length.</p>
+  <p data-pid="c5338b">A foil gauge’s resistance changes by about twice its stretch, as a share. That is far too small to read on a meter, so the four gauges make the four arms of 7phys44’s balance bridge, the two stretched gauges in opposite arms and the two squeezed ones in the other two. With no load the bridge is balanced and gives no output. Under load every arm moves the output the same way.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s cell at its full 1000 kg">
+\text{stretch} = \tfrac{1}{1000} @@ the thin steel at full load
+\tfrac{\Delta R}{R} = 2 \times \tfrac{1}{1000} = 0.002 @@ the gauge factor, about 2
+0.002 \times 350\ \Omega = 0.7\ \Omega @@ each gauge moves
+\text{output} = 10\ \text{V} \times 0.002 = 20\ \text{mV} @@ four arms, a 10 V supply
+\htmlClass{new}{\tfrac{20\ \text{mV}}{10\ \text{V}} = 2\ \text{mV per V}} @@ the cell’s rated output
+  </pre>
+  <p data-pid="92f331">The weighing box reads the output over the supply, so a supply that sags makes no error. Six wires run to the cell: two carry the supply, two sense the supply at the cell itself, as 7phys47’s four wires read past their leads, and two bring the output back. Warmth that changes all four gauges alike leaves the bridge balanced. Terry sets the zero with the hopper empty, hangs two known masses to fix the line (9e), and checks with a third (9phys35).</p>
+  <p data-pid="dc766f">Load-cell technique: <b>glue stretch gauges to a steel body where the load bends it, two stretching and two squeezing, in the four arms of a balance bridge with like gauges opposite; the output over the supply is the gauge factor times the stretch, in proportion to the load, and changes common to all four arms cancel.</b> The body’s shape, an S, a bending beam, a column or a beam cut to shear, is chosen for the load and for how well it ignores a load pushed in slightly off its line.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·meas3.1.1</span><span class="ph understand">understand</span>How does a load cell turn a load into a voltage, and why are the stretched gauges placed in opposite arms of the bridge?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12meas32">
+  <h2 class="sthead"><span class="stno">12meas32</span>Many Cells Under One Deck</h2>
+  <p data-pid="27a40c">Mike’s quarry weighbridge is an 18 m steel deck on eight column load cells, each standing on a rocking pin so that the deck can grow in the sun without pushing the cells sideways. The cells’ wires meet in a box where their outputs are joined side by side, each through a small trimming resistor, and one cable goes on to the weighing box. A lorry on the deck shares its load among the cells in a way that depends on where it stands, but the shares always add up to the whole.</p>
+  <p data-pid="362a5a">That holds only if each cell gives the same output for the same share. So the fitter sets a 2 t test weight over each cell in turn and turns that cell’s trimmer until all eight read alike, as 5meas35’s corner test did for levers. Then a test lorry with a known load checks the span near the bridge’s working range.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s bridge after trimming">
+5.1 + 4.9 + 4.8 + 5.2 + 5.0 + 5.0 + 5.1 + 4.9 @@ eight shares of one lorry, in t
+= 40.0 \text{ t} @@ the shares add to the whole
+\text{held half an hour: } 40\,000 \to 40\,008 \text{ kg} @@ the reading creeps up
+\htmlClass{new}{20 \text{ t rising } 20\,000,\ \ \text{falling } 20\,010} @@ up and down differ
+  </pre>
+  <p data-pid="2c511e">From here on, <i>creep</i> is a cell’s slow drift under a load held still, and <i>lag</i> is the difference between a load reached rising and the same load reached falling. Both come from the steel and the glue, and both are tested by holding and by loading up then down. The weighing box shows the bridge in steps of 20 kg on its 60 t range: three thousand steps, and a good cell’s creep and lag must stay under a step. The box also follows a slow drift of the empty zero while the deck is empty, and refuses to follow it while a lorry is on.</p>
+  <p data-pid="162937">Summing technique: <b>under a deck on several load cells, join the cells’ outputs through trimmers and adjust each until one test weight reads alike over every cell; then the shares add to the whole load wherever it stands, and a known load near the working range sets the span.</b> Its errors: creep and lag, a cell pushed sideways when the deck grows, water in a joint, and dirt bridging the gap between the deck and the pit wall.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·meas3.2.1</span><span class="ph understand">understand</span>Why must each cell under a deck be trimmed before the cells’ outputs can be added, and how are creep and lag found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12meas33">
+  <h2 class="sthead"><span class="stno">12meas33</span>Holding the Pan Still</h2>
+  <p data-pid="947c5d">Sarah weighs out 25 mg of a dye on a laboratory balance that reads to a hundredth of a milligram, behind glass doors. No spring stretches in it. Under the pan is a lever; at its far end a coil sits in the gap of a strong magnet. A thin flag on the lever lies across a slit of light falling on two light cells, which see at once if the lever moves by a hair. A circuit sends just enough current through the coil to push the lever back to where the light cells balance.</p>
+  <p data-pid="bea8a4">A coil in a magnet’s gap pushes with a force in proportion to the current through it, the push that swings a meter’s pointer (8meas21). So the current that holds the lever still is in proportion to the load. The current flows through a steady resistor, and the voltage across it is counted. To find the scale, a small motor lowers a built-in weight of known mass onto the lever and the balance notes the current it needs.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s balance">
+100 \text{ g built-in weight} \to 400.00\ \text{mA} @@ the scale, set by the balance itself
+\text{dye} \to 0.100\,0\ \text{mA} @@ the current that holds it
+\htmlClass{new}{100 \times \tfrac{0.1}{400} = 0.025 \text{ g} = 25 \text{ mg}} @@ in proportion (5j3)
+  </pre>
+  <p data-pid="8ac9af">From here on, a <i>holding balance</i> is a balance that keeps its pan in one place with a coil and reads the current. Since nothing moves, nothing creeps, and the built-in weight resets the scale whenever the room warms. Its errors: a draught, so the doors stay shut; a warm sample, whose rising air lifts the pan; static on a dry plastic dish; a sample that is itself magnetic; a balance not level, read off its bubble; and the air’s lift on a bulky sample (12phys24). The smallest of these balances read to a ten-thousandth of a milligram, enough to weigh a single grain of pollen.</p>
+  <p data-pid="08edba">Holding technique: <b>hold the pan still with a coil’s push, read the current that does it, and scale that current by the current a built-in weight of known mass needs; the reading is free of a spring’s creep, and the built-in weight resets the span when the temperature changes.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·meas3.3.1</span><span class="ph understand">understand</span>Why does a balance that holds its pan still read a load from a current, and how does a built-in weight keep its scale right?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12meas34">
+  <h2 class="sthead"><span class="stno">12meas34</span>Check Weighers on a Line</h2>
+  <p data-pid="22f57a">Jean’s bakery fills bags of flour marked 500 g at two a second. After the filler, each bag crosses a short weighing belt carried on a load cell, then passes an arm that can push it off the line. The bag must be wholly on the weighing belt while it is weighed, so the belt’s length and speed set the time the cell has to settle.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s line">
+\tfrac{0.30 - 0.20}{0.50} = 0.2 \text{ s} @@ belt 0.30 m, bag 0.20 m, at 0.50 m/s
+500 - 15 = 485 \text{ g} @@ the allowed shortfall for this size
+500 - 2 \times 15 = 470 \text{ g} @@ none may weigh less
+\htmlClass{new}{\text{last 20 bags: mean } 497 \text{ g} \to \text{filler } +3} @@ the average must reach the label
+  </pre>
+  <p data-pid="8335b3">The rule for packed goods sold by weight here asks three things of a batch: its mean is at least the marked amount; only a small share fall short by more than the allowed shortfall; and none falls short by twice it. The check weigher pushes off every bag under 485 g and keeps a running mean of the last twenty, which it sends back to the filler to trim its setting. Between bags the empty belt is read, so its own zero is taken again and again.</p>
+  <p data-pid="0a7b00">From here on, a <i>check weigher</i> is a scale that weighs each pack as it passes and sorts it. It is tested by sending one pack of known mass through again and again, whose readings show how far the moving weighing scatters, and by sending a pack known to be light, which must be pushed off every time. Its errors come from the belt’s shaking, air from fans, packs that touch, and a speed too high for the cell to settle.</p>
+  <p data-pid="aa9117">Check-weigh technique: <b>weigh each pack in the time it is wholly on a weighing belt, push off any below the limit, re-zero on the empty belt between packs, and feed the running mean back to the filler; test with a known pack sent through many times and a known light pack that must always go.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·meas3.4.1</span><span class="ph understand">understand</span>How does a check weigher weigh a moving pack, and why does it send a running mean back to the filler as well as rejecting light packs?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12meas35">
+  <h2 class="sthead"><span class="stno">12meas35</span>Calibration Masses and Classes</h2>
+  <p data-pid="a8e17b">Claire runs a calibration room. Scales from shops, mills and laboratories are set against her masses, and her masses are set against better ones. Masses are sorted into classes by how far each may be from its marked value; for a 1 kg piece the allowed error grows about threefold from class to class.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>class</th><th>allowed error, 1 kg</th><th>what it checks</th></tr>
+    <tr><th>E1</th><td>0.5 mg</td><td>E2 masses</td></tr>
+    <tr><th>E2</th><td>1.6 mg</td><td>F1 masses, the finest balances</td></tr>
+    <tr><th>F1</th><td>5 mg</td><td>F2 masses, laboratory balances</td></tr>
+    <tr><th>F2</th><td>16 mg</td><td>M1 masses, good shop scales</td></tr>
+    <tr><th>M1</th><td>50 mg</td><td>shop scales, weighbridge test weights</td></tr>
+    <tr><th>M2</th><td>160 mg</td><td>rough trade scales</td></tr>
+    <tr><th>M3</th><td>500 mg</td><td>the coarsest work</td></tr>
+  </table></div>
+  <p data-pid="033d00">To check a mass she compares it with her reference on a comparator, a holding balance (12meas33) that reads only a small difference near its load. Its zero drifts slowly as the room warms, so she does not read reference then test once. She reads the reference, the test mass twice, then the reference again. A drift that grows in a line with time (9e) adds the same to both middle readings as to both outer ones, and cancels.</p>
+  <pre class="lines" data-k="ember" data-label="this page: reference A, test B, drift d each reading">
+A_1 = a,\ \ B_1 = b + d @@ first two readings
+B_2 = b + 2d,\ \ A_2 = a + 3d @@ last two
+(B_1 + B_2) - (A_1 + A_2) = 2(b - a) @@ the d terms cancel
+\htmlClass{new}{b - a = \tfrac12\big((B_1 + B_2) - (A_1 + A_2)\big)} @@ the true difference
+  </pre>
+  <p data-pid="ffc5ea">Classes technique: <b>grade masses by the error each class allows, check each class against masses of the class above whose doubt is at most a third of that error, and compare reference, test, test, reference so that a steady drift cancels; the chain runs up to the national copy of the kilogram.</b> Fine masses are of steel nearly as dense as the reference so that the air’s lift cancels (12phys24), are polished, handled with gloves and tongs, and left for hours to reach the room’s warmth. Rung 13’s 13n4 tells what now fixes the top of the chain.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·meas3.5.1</span><span class="ph understand">understand</span>Why does reading the reference, the test mass twice, then the reference again cancel a steady drift, and how is each class of mass checked?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12meas36">
+  <h2 class="sthead"><span class="stno">12meas36</span>Moves to Watch Out For</h2>
+  <p data-pid="20da9c">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{both stretched gauges in one half}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; like gauges go in opposite arms, or their changes cancel (12meas31)
+\text{one corner checked, so the deck is right}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; trim every cell with one test weight before adding the shares (12meas32)
+\text{read the instant the load lands}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a moving pack must be wholly on the belt; a held load creeps (12meas32)
+\text{a warm sample weighs true}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; its rising air lifts the pan; let it cool behind shut doors (12meas33)
+\text{mean at the label, so every pack passes}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the shortfall limits apply to single packs as well (12meas34)
+A,\ B \text{ once: the difference}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; read reference, test, test, reference so the drift cancels (12meas35)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·meas3.6.1</span><span class="ph understand">understand</span>Which move above lets a slow drift into a mass comparison, and what order of readings removes it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">12·meas3.7.1</span><span class="tagq">do</span>Take a load cell’s rated output in millivolts per volt, its supply and its capacity, and find the output at a part load and the smallest change of load a meter of given resolution can see.</div>
+  <div class="chq"><span class="chid">12·meas3.7.2</span><span class="tagq">make</span>Make a weighing scale from parts: a strip of metal, stretch gauges or a bought cell, and a bridge; set its zero and span with known masses, and measure its creep by holding a load for an hour.</div>
+  <div class="chq"><span class="chid">12·meas3.7.3</span><span class="tagq">converse</span>Trimmed cells read a test weight alike over every support. Turn it round: if one weight reads alike everywhere, must the cells’ outputs add correctly for a load spread over the whole deck? Say what else would have to be true.</div>
+  <div class="chq"><span class="chid">12·meas3.7.4</span><span class="tagq">edge</span>A check weigher is run faster and faster. Say what happens to the time each pack is weighed, to the scatter of its readings, and to how far above the label the filler must aim.</div>
+  <div class="chq"><span class="chid">12·meas3.7.5</span><span class="tagq">open</span>A holding balance resets its scale with a built-in weight. Say what would have to be known to trust that weight for years without sending it away, and whether any balance could check itself with no outside mass at all.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r12meas2.html">← 12·meas2 · how do you know a surface is level?</a><a href="r12meas4.html">12·meas4 · how do you measure a force or a twist? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="684327">A stretch gauge is a <b>strain gauge</b>, its share the <b>gauge factor</b>, and stretch is <b>strain</b>; the bridge is a <b>Wheatstone bridge</b> in its <b>full bridge</b> form. The steel body with gauges is a <b>load cell</b>: an <b>S-type</b>, <b>bending beam</b>, <b>column</b> or <b>canister</b>, or <b>shear beam</b> cell. Output over supply is <b>rated output</b> in mV/V and reading it so is <b>ratiometric</b>; the supply is the <b>excitation</b>, and the two extra wires <b>sense lines</b> in a <b>six-wire</b> cell. The joining box is a <b>junction box</b> or <b>summing box</b>, the corner test the <b>eccentricity test</b>, lag is <b>hysteresis</b>, following the empty zero is <b>zero tracking</b>, and the 20 kg step the <b>verification scale interval</b>. A holding balance is an <b>electromagnetic force restoration</b> or <b>force compensation</b> balance; it is an <b>analytical balance</b>, a <b>semi-micro</b>, <b>micro</b> or <b>ultra-micro balance</b> by its step; the built-in weight is <b>internal calibration</b>. A check weigher is a <b>checkweigher</b> or <b>automatic catchweighing instrument</b>; the batch rules are the <b>average quantity system</b> marked with the <b>℮</b>, and the shortfall is the <b>tolerable negative error</b>. The classes E1 to M3 are those of <b>OIML R 111</b>, the error a <b>maximum permissible error</b>, the comparator a <b>mass comparator</b>, the order of readings <b>ABBA weighing</b>, and the chain <b>metrological traceability</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="83e705">Samuel Hunter Christie described the bridge in 1833 and Charles Wheatstone made it known in 1843. Edward Simmons and Arthur Ruge made the bonded wire strain gauge in 1938, and strain gauge load cells followed in the 1940s. Balances that hold the pan with a coil came into laboratories in the 1970s. The rules for packed goods by average quantity were set across the European Economic Community in 1976. The International Organization of Legal Metrology was founded in 1955 and publishes the mass classes as its R 111.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

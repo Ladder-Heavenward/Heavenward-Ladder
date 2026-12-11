@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>21·meas5 · How Far Away Are the Stars?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r21meas4.html">← 21·meas4 how do you see and measure an atom?</a><a href="r21meas6.html">next: 21·meas6 how is the shape of the earth measured? →</a></p>
+  <div class="tags"><span class="tag vcls">length and position</span><span class="tag meas">21·meas5 · measuring instruments</span></div>
+  <h1>How Far Away Are the Stars?</h1>
+  <p data-pid="64caad">How far away are the stars? No tape reaches even the Moon, yet its distance is known to a few millimetres, the nearer stars’ to a few parts in a hundred and the far galaxies’ to a few in ten. Each step out uses a different instrument: a radar dish timing an echo, a laser timing single returning lumps of light, a telescope watching a star shift as the earth goes round the sun, a camera reading a beacon’s light, and a spectrograph reading how far a galaxy’s light is stretched. 21nav19 and 17phys5 gave the principles: the scale of the planets from an echo, the parsec, beacons and the ladder of distances. This page goes to the instruments, how they are read and checked, and where their errors come from, with rung 21’s small arcs and sines and 13m8’s relative errors.</p>
+  <p class="gesture" data-pid="59dbf2">For each instrument, write what it really reads: a time, a shift on a picture, a seen brightness, a wavelength. Write the distance as a formula in that reading and find how a slip in the reading moves it, as a share. Then ask what the instrument was checked against, since every step out leans on the step below.</p>
+</header>
+
+<section class="class step" data-step="21meas51">
+  <h2 class="sthead"><span class="stno">21meas51</span>An Echo From a Planet</h2>
+  <p data-pid="de4659">Randy’s radio dish, 70 m across, sends a strong signal to Venus, then turns to listen with the same dish. 21nav193 used one such echo time to set the scale of every planet. To make the instrument work, three things must be dealt with: how weak the echo is, how it is smeared in time, and what slows it on the way.</p>
+  <p data-pid="caaf1d">The signal spreads over a sphere on the way out, so the power reaching the planet falls as one over the distance squared (17space61). The planet sends it back spread over another sphere, so the echo falls as one over the fourth power of the distance.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Venus against the Moon">
+\text{echo} \propto \tfrac{1}{d^4} @@ two spreads, out and back
+\tfrac{4.14 \times 10^{10}}{3.84 \times 10^{8}} \approx 108 @@ Venus at its nearest, over the Moon
+\htmlClass{new}{108^4 \approx 1.4 \times 10^{8}} @@ times weaker, for the same planet size
+  </pre>
+  <p data-pid="9e8f6a">So the dish sends a long signal marked with a code of flips, and the receiver slides the code along what comes back to find where it fits best, adding many echoes. A round planet does not return one sharp echo: the point nearest the dish answers first and the edges later. The extra trip to an edge is about the planet’s radius out and the radius back, so Venus, 6052 km in radius, smears its echo over about 2 × 6052 km over c, 40 ms. The first edge of the echo gives the nearest point, and the radius is added to reach the centre.</p>
+  <p data-pid="cd24d4">Planet-echo technique: <b>a radar echo falls as one over the fourth power of the distance, so a long coded signal is sent and matched against the return; a round planet smears its echo over twice its radius over c, and the leading edge gives the nearest point, to which the radius is added.</b> The charged gas between the planets and the earth’s air each delay the signal a little and are corrected; the sun’s pull delays it too, which a later rung’s gravity carries.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·meas5.1.1</span><span class="ph understand">understand</span>Why is a radar echo from a planet so weak, and how is the distance to the planet’s centre read from an echo smeared in time?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21meas52">
+  <h2 class="sthead"><span class="stno">21meas52</span>Laser Pulses to Mirrors on the Moon</h2>
+  <p data-pid="d00d35">Three crewed landings and two robot rovers left panels of glass corners on the Moon’s face, each corner sending light straight back the way it came. Sarah’s station fires green laser pulses 532 nm long in wavelength, each lasting about 100 ps, through a telescope 3.5 m across, and times the round trip of about 2.5 s. One millimetre of range is 2 mm of path, 6.7 ps of time.</p>
+  <p data-pid="0a0e87">The earth’s air spreads the beam by about one second of arc, 4.85 × 10⁻⁶ radians (21j3), so the spot on the Moon is nearly 2 km wide, and a panel of a hundred corners, each 3.8 cm across, catches a tiny share of it. Each small corner spreads its return by about its wavelength over its width, so the light comes home as a patch about 13 km wide, of which the telescope catches a tiny share again.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the shares, roughly">
+3.84 \times 10^{8} \times 4.85 \times 10^{-6} \approx 1.9 \text{ km} @@ the spot on the Moon
+\tfrac{0.11 \text{ m}^2}{2.7 \times 10^{6} \text{ m}^2} \approx 4 \times 10^{-8} @@ the panel’s share
+\tfrac{9.6 \text{ m}^2}{1.3 \times 10^{8} \text{ m}^2} \approx 7 \times 10^{-8} @@ the telescope’s share of the return
+\htmlClass{new}{3 \times 10^{17} \times 3 \times 10^{-15} \approx 900} @@ lumps of light per pulse, before losses
+  </pre>
+  <p data-pid="927800">Losses in mirrors, filters, the air twice and the detector cut that to about one returning lump of light per pulse at the best station, and to one in a hundred pulses at others. So each lump is timed alone, picked out from daylight and moonlight by a narrow colour filter and by listening only in a window a few nanoseconds wide round the predicted return, and thousands of returns are combined. The panel tilts as the Moon rocks, so returns from its near and far corners spread in time; the air delays the light by about 2.3 m straight up, more at a slant, and is corrected from pressure readings.</p>
+  <p data-pid="dab2fd">Moon-ranging technique: <b>short laser pulses sent to corner-reflector panels on the Moon return about one lump of light per pulse at best, so each lump is timed alone inside a narrow window and colour filter and thousands are combined; correcting the air’s delay and the panel’s tilt gives the range to a few millimetres.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·meas5.2.1</span><span class="ph understand">understand</span>Why does a laser sent to the Moon return only single lumps of light, and how does a station pick them out and turn them into a range?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21meas53">
+  <h2 class="sthead"><span class="stno">21meas53</span>A Star’s Yearly Shift Against Far Ones</h2>
+  <p data-pid="307af2">A star at x parsecs swings 1/x seconds of arc to each side of its middle place as the earth goes round the sun (21nav195). Joy’s telescope photographs a field round a near star a few times a year for three years. She measures the star’s place against faint stars around it, which lie so far off that they barely shift.</p>
+  <p data-pid="5a09e9">Two motions mix in her readings. The star drifts steadily across the sky (21nav195), and its yearly shift runs round a small ellipse. Seen from a star whose direction makes an angle β with the plane of the earth’s orbit, the ellipse has half-widths p across and p sin β the other way, so a star near that plane swings back and forth on a line. The drift grows year on year while the swing repeats, so three years separate them.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one reading along one direction">
+\text{place} = \text{start} + \mu t + p \times \text{(yearly pattern)} @@ 
+\text{yearly pattern: known from the date} @@ where the earth was
+\htmlClass{new}{\text{fit start, } \mu \text{ and } p \text{ to all readings}} @@ three unknowns per direction
+  </pre>
+  <p data-pid="96c89c">The far stars still shift a little, so Joy’s p is the shift relative to theirs, and their own small average shift, estimated from their faintness and colour, is added back. A telescope on the ground smears a star over a second of arc, but the centre of the smear is found to about a hundredth of that. A space telescope does far better: it spins slowly, looking in two directions a wide fixed angle apart, so stars far apart on the sky are measured against each other and the shifts come out whole, needing no far stars; far galaxies’ cores, which do not shift at all, check its zero.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two stars, the same slip">
+\tfrac{\Delta d}{d} = \tfrac{\Delta p}{p} @@ d = 1/p (13m8)
+p = 0.0050^{\prime\prime} \pm 0.0001^{\prime\prime}:\ \ 200 \text{ pc} \pm 2\% @@ 
+\htmlClass{new}{p = 0.0005^{\prime\prime} \pm 0.0001^{\prime\prime}:\ \ 2000 \text{ pc} \pm 20\%} @@ too loose to trust alone
+  </pre>
+  <p data-pid="9a4c05">Yearly-shift technique: <b>photograph a star over several years, fit its place as a start, a steady drift and a yearly ellipse of half-widths p and p sin β, and correct the shift for the small shift of the background; the distance is 1/p parsecs, with the same share of error as p, so a shift is trusted alone only when its error is a small share of it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·meas5.3.1</span><span class="ph understand">understand</span>How is a star’s yearly shift told apart from its steady drift, and why does the error in the distance grow so fast for small shifts?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21meas54">
+  <h2 class="sthead"><span class="stno">21meas54</span>Reading a Beacon’s Light</h2>
+  <p data-pid="912ef9">Beacons, 17phys58’s pulsing giants and exploding stars, give distances once their seen brightness is measured, and a photometer measures it (17meas16). Three things must be got right for a beacon in another galaxy: its rhythm, the dust in front of it, and other stars crowded into its image. Claire times a pulsing giant: its first peak falls on day 3.2 and, after twenty cycles, a peak on day 603.6, each read to about half a day.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the rhythm over many cycles">
+P = \tfrac{603.6 - 3.2}{20} = 30.02 \text{ days} @@ 
+\htmlClass{new}{\pm \tfrac{0.5}{20} \approx \pm 0.03 \text{ days}} @@ the slip is shared by twenty cycles
+  </pre>
+  <p data-pid="22df66">Dust dims blue light more than yellow, in a fixed proportion: the dimming in yellow is about 3.1 times the extra reddening of the colour. The rhythm says what colour the star would show without dust, 17phys61’s colour as a difference of magnitudes, so the extra redness measures the dust. Claire reads yellow magnitude 24.00 and blue less yellow 0.95, where a dust-free star of that rhythm shows 0.65.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the dust taken off">
+\text{reddening} = 0.95 - 0.65 = 0.30 @@ 
+\text{dimming} = 3.1 \times 0.30 = 0.93 @@ magnitudes in yellow
+\htmlClass{new}{24.00 - 0.93 = 23.07} @@ what the star would read with no dust
+  </pre>
+  <p data-pid="146733">In a far galaxy other stars fall inside the beacon’s blur and make it seem brighter; space telescopes and infrared light, which dust dims less, shrink both troubles. Exploding stars are not quite equal: the brighter ones fade more slowly, so the drop in brightness over the fifteen days after the peak is measured and a calibrated line corrects the peak, after dividing the times by the light’s stretch (21nav197). Beacon-reading technique: <b>time a pulsing beacon’s rhythm over many cycles so the timing slip is shared among them, take off the dust by its reddening, about 3.1 times the colour excess in yellow light, beware stars crowded into the image, and correct an exploding star’s peak by how fast it fades.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·meas5.4.1</span><span class="ph understand">understand</span>Why is a beacon’s rhythm timed over many cycles, and how does the colour of a beacon measure the dust that dims it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21meas55">
+  <h2 class="sthead"><span class="stno">21meas55</span>Stretched Lines in a Spectrograph</h2>
+  <p data-pid="48c416">Mike’s spectrograph takes the light of a galaxy through a narrow slit, makes it parallel with a mirror, spreads it into colours with a grating, a glass ruled with thousands of fine grooves a millimetre, and lays the colours along a row of light cells. Before and after, he lets in light from a lamp of neon and argon, whose lines have known wavelengths; their places on the cells give the rule from cell to wavelength (17meas10).</p>
+  <p data-pid="53231b">Grooves a spacing g apart send light of wavelength λ out at an angle θ where neighbours’ paths differ by whole waves, g sin θ = mλ for light arriving square, the same path count as 21meas44. A line of hydrogen made at 656.28 nm in a lab reads 669.41 nm in Mike’s galaxy.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one stretched line">
+z = \tfrac{\lambda_{\text{seen}} - \lambda_{\text{made}}}{\lambda_{\text{made}}} @@ 
+z = \tfrac{669.41 - 656.28}{656.28} \approx 0.0200 @@ 
+\htmlClass{new}{v \approx cz \approx 6000 \text{ km/s}} @@ for small z (21phys151)
+  </pre>
+  <p data-pid="e909ac">The earth itself moves round the sun at up to 30 km/s along the line, so each reading is corrected to how it would look from the sun (21phys151). Each galaxy also moves on its own, a few hundred km/s, by the pull of its neighbours, and that cannot be corrected from its light. Stretch technique: <b>a spectrograph spreads light by a grating, the lamp lines set the rule from cell to wavelength, and a galaxy’s stretch z is the shift of a known line over its made wavelength; for small z the speed away is cz, corrected for the earth’s motion, and uncertain by the galaxy’s own motion.</b> Larger stretches need 21nav197’s three distances.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·meas5.5.1</span><span class="ph understand">understand</span>How does a spectrograph turn a galaxy’s light into a stretch, and which motions must be corrected or allowed for before the stretch gives a speed away?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21meas56">
+  <h2 class="sthead"><span class="stno">21meas56</span>Hanging the Far Galaxies on the Ladder</h2>
+  <p data-pid="29875d">Far galaxies move away at a speed in step with their distance: v = H₀d. If H₀ is known, a stretch alone gives a distance, and a stretch can be read for millions of galaxies far too faint for beacons. H₀ is found by climbing: yearly shifts scale the pulsing giants, pulsing giants in a few near galaxies scale the exploding stars there, and exploding stars in far galaxies give distances to set against their stretches (17phys58).</p>
+  <p data-pid="372ed4">Evita has one exploding star in a galaxy whose stretch is 0.0200, about 6000 km/s, and whose distance from the star is 85 million parsecs. The galaxy’s own motion of about 300 km/s is a 5% share of that speed; in a galaxy ten times nearer it would be a 50% share, so far galaxies are used.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one galaxy">
+H_0 = \tfrac{v}{d} = \tfrac{6000}{85} \approx 70.6 @@ km/s for each million parsecs
+\tfrac{\Delta H_0}{H_0} \approx \tfrac{\Delta v}{v} + \tfrac{\Delta d}{d} @@ 13m8
+\htmlClass{new}{0.05 + 0.07 \approx 12\%} @@ own motion, then the ladder’s ±0.15 magnitudes
+  </pre>
+  <p data-pid="aa8427">Hundreds of such galaxies average out their own motions, but the ladder’s errors are shared by every one, so only better steps below shrink them. Ladder-anchor technique: <b>H₀ is the speed from the stretch over the distance from beacons, taken in galaxies far enough that their own motions are a small share; the own-motion errors average away over many galaxies, the ladder’s errors do not, and once H₀ is fixed any small stretch gives a distance as cz over H₀.</b> H₀ from this ladder comes out near 73, while H₀ read from the faint glow of the early universe comes out near 67, and the gap is larger than either side’s stated error.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·meas5.6.1</span><span class="ph understand">understand</span>How is the growth rate of the universe found from beacons and stretches, and which errors average away over many galaxies and which do not?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21meas57">
+  <h2 class="sthead"><span class="stno">21meas57</span>Moves to Watch Out For</h2>
+  <p data-pid="0afd13">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{echo} \propto \tfrac{1}{d^2}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it spreads out and spreads back: one over the fourth power (21meas51)
+\text{echo time} \times \tfrac{c}{2} = \text{distance to the centre}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the leading edge is the nearest point; add the radius (21meas51)
+\text{one pulse, one range}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; most pulses bring back nothing; single returns are timed and thousands combined (21meas52)
+\text{a shift of } p \pm \Delta p \text{ is always a good distance}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the distance has the same share of error as the shift, large when the shift is small (21meas53)
+\text{seen magnitude straight into } m - M\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; take off the dust by the reddening first (21meas54)
+H_0 \text{ from the nearest galaxies}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; their own motions are a large share of their speeds away (21meas56)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·meas5.7.1</span><span class="ph understand">understand</span>Which move above puts a seen magnitude straight into the distance, and what must be taken off first?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">21·meas5.8.1</span><span class="tagq">do</span>Choose a planet and its distance at closest approach, and find how much weaker its radar echo is than the Moon’s and how long its echo is smeared in time.</div>
+  <div class="chq"><span class="chid">21·meas5.8.2</span><span class="tagq">make</span>Make a table of the distance instruments on this page, from the Moon to the far galaxies, with what each reads, what it is checked against and the share of error it adds.</div>
+  <div class="chq"><span class="chid">21·meas5.8.3</span><span class="tagq">converse</span>A yearly shift gives a distance from a known orbit of the earth. Explain how a star’s distance known another way could be used backwards to check the zero of a space telescope’s shifts.</div>
+  <div class="chq"><span class="chid">21·meas5.8.4</span><span class="tagq">edge</span>Say what a laser-ranging station records when a pulse returns no light at all, and what it records when one lump of daylight happens to fall in its window.</div>
+  <div class="chq"><span class="chid">21·meas5.8.5</span><span class="tagq">open</span>The growth rate found by climbing the ladder and the one read from the early universe disagree by more than their stated errors. Say what kinds of hidden error on either side might explain it, and what new measurement you would want to settle which it is.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r21meas4.html">← 21·meas4 · how do you see and measure an atom?</a><a href="r21meas6.html">21·meas6 · how is the shape of the earth measured? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="21dba3">Echo ranging of planets is <b>planetary radar</b> or <b>radar astronomy</b>, the echo falling as the fourth power by the <b>radar equation</b>, the coded signal <b>pulse compression</b>, and the smear the echo’s <b>delay depth</b>; the delay by the sun’s pull is the <b>Shapiro delay</b>. The Moon work is <b>lunar laser ranging</b>, the panels <b>retroreflector arrays</b> of <b>corner cubes</b>, the window <b>range gating</b>, and the air’s delay the <b>tropospheric delay</b>. The yearly shift is <b>stellar parallax</b>, measured against background stars as <b>relative parallax</b> and corrected to <b>absolute parallax</b>; the drift is <b>proper motion</b>, the measuring of places <b>astrometry</b>, and the spinning space telescopes are <b>Hipparcos</b> and <b>Gaia</b>, whose two views are set apart by the <b>basic angle</b>; the zero check uses <b>quasars</b>, and the zero itself is the <b>parallax zero point</b>. The pulsing giants are <b>Cepheid variables</b>, whose rhythm and brightness follow the <b>period-luminosity relation</b> or <b>Leavitt law</b>; the dimming is <b>interstellar extinction</b>, the extra reddening the <b>colour excess</b> E(B−V), the 3.1 the <b>ratio of total to selective extinction</b> R<sub>V</sub>, and crowded images <b>blending</b>. The exploding stars are <b>Type Ia supernovae</b>, corrected by the <b>Phillips relation</b>. The stretch is <b>redshift</b>, the instrument a <b>spectrograph</b> with a <b>diffraction grating</b> and an <b>arc lamp</b> for <b>wavelength calibration</b>, the earth’s correction the <b>barycentric correction</b>, the galaxy’s own motion its <b>peculiar velocity</b>, the steps together the <b>cosmic distance ladder</b>, v = H₀d <b>Hubble’s law</b>, H₀ the <b>Hubble constant</b>, and the disagreement the <b>Hubble tension</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="649877">Radar echoes were first had from the Moon in 1946 and from Venus around 1961, which fixed the sun’s distance far better than before. Retroreflectors were left on the Moon by Apollo 11 in 1969 and by Apollo 14 and 15, and the two Lunokhod rovers carried others; ranging to them began within weeks of the first landing. Friedrich Bessel measured the first stellar parallax, of 61 Cygni, in 1838. The Hipparcos satellite flew from 1989 to 1993, and Gaia was launched in 2013. Henrietta Swan Leavitt found the rhythm-brightness rule in 1912. Edwin Hubble set galaxies’ distances against their speeds in 1929, building on stretches measured by Vesto Slipher. Mark Phillips gave the fading correction for exploding stars in 1993.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>
